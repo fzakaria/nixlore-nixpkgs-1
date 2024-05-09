@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mkdocs-git-revision-date-localized-plugin: 1.2.4 -> 1.2.5
-Date: Thu, 09 May 2024 15:39:16 +0000
-Message-ID: <309903.merged.1715269156@nixpkgs.nixlore.dev>
-In-Reply-To: <309903@nixpkgs.nixlore.dev>
-References: <309903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ags: 1.8.0 -> 1.8.2
+Date: Thu, 09 May 2024 15:39:25 +0000
+Message-ID: <309806.c2102913741@nixpkgs.nixlore.dev>
+In-Reply-To: <309806@nixpkgs.nixlore.dev>
+References: <309806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309903
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309806#issuecomment-2102913741
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffc0a27e3120b0199c0f65dc10a429757fcf67e3.
+No need to format when you update unless it helps with further edits, otherwise it's just commit clutter because the formatting will be done in a batch and the commit will be added to `.git-blame-ignore-revs`.

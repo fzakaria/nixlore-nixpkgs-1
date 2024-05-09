@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix build in macOS sandbox
-Date: Thu, 09 May 2024 20:22:30 +0000
-Message-ID: <308830.c2103360059@nixpkgs.nixlore.dev>
-In-Reply-To: <308830@nixpkgs.nixlore.dev>
-References: <308830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle: reinit at 1.0.0-rc.8
+Date: Thu, 09 May 2024 20:26:27 +0000
+Message-ID: <309050.c2103367259@nixpkgs.nixlore.dev>
+In-Reply-To: <309050@nixpkgs.nixlore.dev>
+References: <309050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308830#issuecomment-2103360059
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309050#issuecomment-2103367259
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was with a current nixpkgs staging checkout (ff804251598)
+Do you know if this will be available in 24.05 by any chance? Out of curiosity really :)

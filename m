@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: unstable-2023-12-16 -> 0.9.0
-Date: Thu, 09 May 2024 11:15:40 +0000
-Message-ID: <309719.merged.1715253340@nixpkgs.nixlore.dev>
-In-Reply-To: <309719@nixpkgs.nixlore.dev>
-References: <309719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: Remove "http://" prefix from default log file definition
+Date: Thu, 09 May 2024 12:00:06 +0000
+Message-ID: <309908.c2102527492@nixpkgs.nixlore.dev>
+In-Reply-To: <309908@nixpkgs.nixlore.dev>
+References: <309908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309719
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309908#issuecomment-2102527492
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42769f4fe45dca22031cf1570ee665c1b2149b01.
+@techknowlogick @Br1ght0ne @emilylange (as I can't request reviews the normal way)

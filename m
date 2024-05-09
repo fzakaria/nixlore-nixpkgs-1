@@ -1,25 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge-XT: 1.3.1 -> 1.3.2
-Date: Thu, 09 May 2024 13:24:37 +0000
-Message-ID: <310268.r2047958220@nixpkgs.nixlore.dev>
-In-Reply-To: <310268@nixpkgs.nixlore.dev>
-References: <310268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencomposite: unstable-2024-03-04 -> 0-unstable-2024-05-08
+Date: Thu, 09 May 2024 13:25:04 +0000
+Message-ID: <310066.r2047959174@nixpkgs.nixlore.dev>
+In-Reply-To: <310066@nixpkgs.nixlore.dev>
+References: <310066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310268#pullrequestreview-2047958220
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310066#pullrequestreview-2047959174
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and runs.
-
-Result of `nixpkgs-review pr 310268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- surge-XT
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

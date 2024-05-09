@@ -1,487 +1,966 @@
 From: "admercs" <adam.michael.erickson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/79] remote updates
-Date: Thu, 09 May 2024 22:31:17 +0000
-Message-ID: <310445.patch.02f58cd0628b@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/79] update docs
+Date: Thu, 09 May 2024 22:31:18 +0000
+Message-ID: <310445.patch.afce74200be2@nixpkgs.nixlore.dev>
 In-Reply-To: <310445@nixpkgs.nixlore.dev>
 References: <310445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/02f58cd0628b829f8e65d2c7fd877fbcf8e51fbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/afce74200be2f928f72399ad074dcdc6b101f38c
 X-GitHub-Login: admercs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- Botnix.sln                                    | 18 +++++++
- pkgs/by-name/es/espflash/package.nix          | 51 +++++++++++++++++++
- .../development/embedded/espflash/default.nix | 39 --------------
- .../development/libraries/httplib/default.nix |  4 +-
- .../python-modules/iminuit/default.nix        |  4 +-
- .../python-modules/py-aosmith/default.nix     |  5 +-
- .../tools/rust/cargo-espflash/default.nix     | 49 ------------------
- .../tor/torsocks-gethostbyaddr-darwin.patch   | 33 ++++++++++++
- pkgs/tools/security/tor/torsocks.nix          | 47 ++++++++++++-----
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  6 +--
- 11 files changed, 143 insertions(+), 114 deletions(-)
- create mode 100644 pkgs/by-name/es/espflash/package.nix
- delete mode 100644 pkgs/development/embedded/espflash/default.nix
- delete mode 100644 pkgs/development/tools/rust/cargo-espflash/default.nix
- create mode 100644 pkgs/tools/security/tor/torsocks-gethostbyaddr-darwin.patch
+ doc/README.md                                 |  348 ---
+ doc/build-helpers.md                          |   28 -
+ doc/build-helpers/fetchers.chapter.md         |  283 ---
+ doc/build-helpers/images.md                   |   13 -
+ .../images/appimagetools.section.md           |  167 --
+ .../images/binarycache.section.md             |   58 -
+ .../images/dockertools.section.md             | 1569 ------------
+ .../images/makediskimage.section.md           |  108 -
+ doc/build-helpers/images/ocitools.section.md  |   37 -
+ .../images/portableservice.section.md         |   81 -
+ doc/build-helpers/images/snaptools.section.md |   71 -
+ doc/build-helpers/special.md                  |   12 -
+ .../special/checkpoint-build.section.md       |   39 -
+ doc/build-helpers/special/fakenss.section.md  |   77 -
+ .../special/fhs-environments.section.md       |   56 -
+ .../special/makesetuphook.section.md          |   37 -
+ doc/build-helpers/special/mkshell.section.md  |   41 -
+ doc/build-helpers/special/vm-tools.section.md |  148 --
+ doc/build-helpers/testers.chapter.md          |  270 ---
+ .../trivial-build-helpers.chapter.md          |  595 -----
+ doc/common.nix                                |    4 -
+ doc/contributing.md                           |   10 -
+ .../coding-conventions.chapter.md             |   63 -
+ .../contributing-to-documentation.chapter.md  |   11 -
+ doc/contributing/quick-start.chapter.md       |    3 -
+ .../reviewing-contributions.chapter.md        |   35 -
+ .../submitting-changes.chapter.md             |   88 -
+ .../vulnerability-roundup.chapter.md          |   11 -
+ doc/default.nix                               |  175 --
+ doc/development.md                            |   10 -
+ doc/development/opening-issues.chapter.md     |    7 -
+ doc/doc-support/lib-function-docs.nix         |   41 -
+ doc/doc-support/lib-function-locations.nix    |   75 -
+ doc/functions.md                              |   11 -
+ doc/functions/debug.section.md                |    5 -
+ doc/functions/generators.section.md           |   56 -
+ doc/functions/library.md.in                   |    5 -
+ doc/functions/library/.gitkeep                |    0
+ doc/functions/nix-gitignore.section.md        |   49 -
+ doc/functions/prefer-remote-fetch.section.md  |   17 -
+ doc/hooks/autoconf.section.md                 |    3 -
+ doc/hooks/automake.section.md                 |    3 -
+ doc/hooks/autopatchelf.section.md             |   11 -
+ doc/hooks/bmake.section.md                    |    7 -
+ doc/hooks/breakpoint.section.md               |   15 -
+ doc/hooks/cmake.section.md                    |    3 -
+ doc/hooks/gdk-pixbuf.section.md               |    3 -
+ doc/hooks/ghc.section.md                      |    3 -
+ doc/hooks/gnome.section.md                    |    3 -
+ doc/hooks/index.md                            |   35 -
+ doc/hooks/installShellFiles.section.md        |   25 -
+ doc/hooks/libiconv.section.md                 |    3 -
+ doc/hooks/libxml2.section.md                  |    3 -
+ doc/hooks/meson.section.md                    |   83 -
+ doc/hooks/mpi-check-hook.section.md           |   24 -
+ doc/hooks/ninja.section.md                    |    5 -
+ doc/hooks/patch-rc-path-hooks.section.md      |   50 -
+ doc/hooks/perl.section.md                     |    3 -
+ doc/hooks/pkg-config.section.md               |    3 -
+ doc/hooks/postgresql-test-hook.section.md     |   66 -
+ doc/hooks/python.section.md                   |    3 -
+ doc/hooks/scons.section.md                    |    3 -
+ doc/hooks/tetex-tex-live.section.md           |    3 -
+ doc/hooks/unzip.section.md                    |    3 -
+ doc/hooks/validatePkgConfig.section.md        |    3 -
+ doc/hooks/waf.section.md                      |   58 -
+ doc/hooks/xcbuild.section.md                  |    3 -
+ doc/hooks/zig.section.md                      |   63 -
+ doc/languages-frameworks/agda.section.md      |  256 --
+ doc/languages-frameworks/android.section.md   |  349 ---
+ doc/languages-frameworks/beam.section.md      |  392 ---
+ doc/languages-frameworks/bower.section.md     |  123 -
+ doc/languages-frameworks/chicken.section.md   |   78 -
+ doc/languages-frameworks/coq.section.md       |  145 --
+ doc/languages-frameworks/crystal.section.md   |   73 -
+ doc/languages-frameworks/cuda.section.md      |  147 --
+ doc/languages-frameworks/cuelang.section.md   |   93 -
+ doc/languages-frameworks/dart.section.md      |  136 --
+ doc/languages-frameworks/dhall.section.md     |  464 ----
+ doc/languages-frameworks/dotnet.section.md    |  260 --
+ .../emscripten.section.md                     |  167 --
+ doc/languages-frameworks/gnome.section.md     |  214 --
+ doc/languages-frameworks/go.section.md        |  270 ---
+ doc/languages-frameworks/haskell.section.md   | 1306 ----------
+ doc/languages-frameworks/hy.section.md        |   31 -
+ doc/languages-frameworks/idris.section.md     |  143 --
+ doc/languages-frameworks/idris2.section.md    |   47 -
+ doc/languages-frameworks/index.md             |   47 -
+ doc/languages-frameworks/ios.section.md       |  225 --
+ doc/languages-frameworks/java.section.md      |  100 -
+ .../javascript.section.md                     |  380 ---
+ doc/languages-frameworks/julia.section.md     |   69 -
+ doc/languages-frameworks/lisp.section.md      |  299 ---
+ doc/languages-frameworks/lua.section.md       |  258 --
+ doc/languages-frameworks/maven.section.md     |  439 ----
+ doc/languages-frameworks/nim.section.md       |  125 -
+ doc/languages-frameworks/ocaml.section.md     |  133 --
+ doc/languages-frameworks/octave.section.md    |   92 -
+ doc/languages-frameworks/perl.section.md      |  163 --
+ doc/languages-frameworks/php.section.md       |  293 ---
+ .../pkg-config.section.md                     |   51 -
+ doc/languages-frameworks/python.section.md    | 2100 -----------------
+ doc/languages-frameworks/qt.section.md        |   90 -
+ doc/languages-frameworks/r.section.md         |  127 -
+ doc/languages-frameworks/ruby.section.md      |  294 ---
+ doc/languages-frameworks/rust.section.md      | 1006 --------
+ doc/languages-frameworks/swift.section.md     |  176 --
+ doc/languages-frameworks/texlive.section.md   |  230 --
+ doc/languages-frameworks/titanium.section.md  |  110 -
+ doc/languages-frameworks/vim.section.md       |  271 ---
+ doc/lib.md                                    |    6 -
+ doc/manpage-urls.json                         |  322 ---
+ doc/manual.md.in                              |   15 -
+ doc/module-system/module-system.chapter.md    |  105 -
+ doc/old/cross.txt                             |  329 ---
+ doc/overrides.css                             |   22 -
+ doc/packages/cataclysm-dda.section.md         |  129 -
+ doc/packages/citrix.section.md                |   32 -
+ doc/packages/darwin-builder.section.md        |  177 --
+ doc/packages/dlib.section.md                  |   13 -
+ doc/packages/eclipse.section.md               |   64 -
+ doc/packages/elm.section.md                   |   11 -
+ doc/packages/emacs.section.md                 |  115 -
+ doc/packages/etc-files.section.md             |   18 -
+ doc/packages/firefox.section.md               |   55 -
+ doc/packages/fish.section.md                  |   50 -
+ doc/packages/fuse.section.md                  |   45 -
+ doc/packages/ibus.section.md                  |   40 -
+ doc/packages/index.md                         |   28 -
+ doc/packages/kakoune.section.md               |    9 -
+ doc/packages/linux.section.md                 |  113 -
+ doc/packages/locales.section.md               |    5 -
+ doc/packages/nginx.section.md                 |   11 -
+ doc/packages/opengl.section.md                |   15 -
+ doc/packages/shell-helpers.section.md         |   12 -
+ doc/packages/steam.section.md                 |   63 -
+ doc/packages/urxvt.section.md                 |   71 -
+ doc/packages/weechat.section.md               |   85 -
+ doc/packages/xorg.section.md                  |   34 -
+ doc/preface.chapter.md                        |   50 -
+ doc/shell.nix                                 |   20 -
+ doc/stdenv.md                                 |    9 -
+ doc/stdenv/cross-compilation.chapter.md       |  254 --
+ doc/stdenv/meta.chapter.md                    |  274 ---
+ doc/stdenv/multiple-output.chapter.md         |   94 -
+ doc/stdenv/platform-notes.chapter.md          |   67 -
+ doc/stdenv/stdenv.chapter.md                  | 1640 -------------
+ doc/style.css                                 |  291 ---
+ doc/tests/manpage-urls.py                     |  109 -
+ doc/using-nixpkgs.md                          |    8 -
+ doc/using/configuration.chapter.md            |  372 ---
+ doc/using/overlays.chapter.md                 |  167 --
+ doc/using/overrides.chapter.md                |  124 -
+ doc/using/platform-support.chapter.md         |   18 -
+ docs/README.md                                |  348 +++
+ docs/build-helpers.md                         |   28 +
+ docs/build-helpers/fetchers.chapter.md        |  283 +++
+ docs/build-helpers/images.md                  |   13 +
+ .../images/appimagetools.section.md           |  167 ++
+ .../images/binarycache.section.md             |   58 +
+ .../images/dockertools.section.md             | 1569 ++++++++++++
+ .../images/makediskimage.section.md           |  108 +
+ docs/build-helpers/images/ocitools.section.md |   37 +
+ .../images/portableservice.section.md         |   81 +
+ .../build-helpers/images/snaptools.section.md |   71 +
+ docs/build-helpers/special.md                 |   12 +
+ .../special/checkpoint-build.section.md       |   39 +
+ docs/build-helpers/special/fakenss.section.md |   77 +
+ .../special/fhs-environments.section.md       |   56 +
+ .../special/makesetuphook.section.md          |   37 +
+ docs/build-helpers/special/mkshell.section.md |   41 +
+ .../build-helpers/special/vm-tools.section.md |  148 ++
+ docs/build-helpers/testers.chapter.md         |  270 +++
+ .../trivial-build-helpers.chapter.md          |  595 +++++
+ docs/common.nix                               |    4 +
+ docs/contributing.md                          |   10 +
+ .../coding-conventions.chapter.md             |   63 +
+ .../contributing-to-documentation.chapter.md  |   11 +
+ docs/contributing/quick-start.chapter.md      |    3 +
+ .../reviewing-contributions.chapter.md        |   35 +
+ .../submitting-changes.chapter.md             |   88 +
+ .../vulnerability-roundup.chapter.md          |   11 +
+ docs/default.nix                              |  175 ++
+ docs/development.md                           |   10 +
+ docs/development/opening-issues.chapter.md    |    7 +
+ docs/doc-support/lib-function-docs.nix        |   41 +
+ docs/doc-support/lib-function-locations.nix   |   75 +
+ docs/functions.md                             |   11 +
+ docs/functions/debug.section.md               |    5 +
+ docs/functions/generators.section.md          |   56 +
+ docs/functions/library.md.in                  |    5 +
+ docs/functions/library/.gitkeep               |    0
+ docs/functions/nix-gitignore.section.md       |   49 +
+ docs/functions/prefer-remote-fetch.section.md |   17 +
+ docs/hooks/autoconf.section.md                |    3 +
+ docs/hooks/automake.section.md                |    3 +
+ docs/hooks/autopatchelf.section.md            |   11 +
+ docs/hooks/bmake.section.md                   |    7 +
+ docs/hooks/breakpoint.section.md              |   15 +
+ docs/hooks/cmake.section.md                   |    3 +
+ docs/hooks/gdk-pixbuf.section.md              |    3 +
+ docs/hooks/ghc.section.md                     |    3 +
+ docs/hooks/gnome.section.md                   |    3 +
+ docs/hooks/index.md                           |   35 +
+ docs/hooks/installShellFiles.section.md       |   25 +
+ docs/hooks/libiconv.section.md                |    3 +
+ docs/hooks/libxml2.section.md                 |    3 +
+ docs/hooks/meson.section.md                   |   83 +
+ docs/hooks/mpi-check-hook.section.md          |   24 +
+ docs/hooks/ninja.section.md                   |    5 +
+ docs/hooks/patch-rc-path-hooks.section.md     |   50 +
+ docs/hooks/perl.section.md                    |    3 +
+ docs/hooks/pkg-config.section.md              |    3 +
+ docs/hooks/postgresql-test-hook.section.md    |   66 +
+ docs/hooks/python.section.md                  |    3 +
+ docs/hooks/scons.section.md                   |    3 +
+ docs/hooks/tetex-tex-live.section.md          |    3 +
+ docs/hooks/unzip.section.md                   |    3 +
+ docs/hooks/validatePkgConfig.section.md       |    3 +
+ docs/hooks/waf.section.md                     |   58 +
+ docs/hooks/xcbuild.section.md                 |    3 +
+ docs/hooks/zig.section.md                     |   63 +
+ docs/index.md                                 |   24 +
+ docs/javascripts/extra.js                     |    0
+ docs/javascripts/mathjax.js                   |    0
+ docs/languages-frameworks/agda.section.md     |  256 ++
+ docs/languages-frameworks/android.section.md  |  349 +++
+ docs/languages-frameworks/beam.section.md     |  392 +++
+ docs/languages-frameworks/bower.section.md    |  123 +
+ docs/languages-frameworks/chicken.section.md  |   78 +
+ docs/languages-frameworks/coq.section.md      |  145 ++
+ docs/languages-frameworks/crystal.section.md  |   73 +
+ docs/languages-frameworks/cuda.section.md     |  147 ++
+ docs/languages-frameworks/cuelang.section.md  |   93 +
+ docs/languages-frameworks/dart.section.md     |  136 ++
+ docs/languages-frameworks/dhall.section.md    |  464 ++++
+ docs/languages-frameworks/dotnet.section.md   |  260 ++
+ .../emscripten.section.md                     |  167 ++
+ docs/languages-frameworks/gnome.section.md    |  214 ++
+ docs/languages-frameworks/go.section.md       |  270 +++
+ docs/languages-frameworks/haskell.section.md  | 1306 ++++++++++
+ docs/languages-frameworks/hy.section.md       |   31 +
+ docs/languages-frameworks/idris.section.md    |  143 ++
+ docs/languages-frameworks/idris2.section.md   |   47 +
+ docs/languages-frameworks/index.md            |   47 +
+ docs/languages-frameworks/ios.section.md      |  225 ++
+ docs/languages-frameworks/java.section.md     |  100 +
+ .../javascript.section.md                     |  380 +++
+ docs/languages-frameworks/julia.section.md    |   69 +
+ docs/languages-frameworks/lisp.section.md     |  299 +++
+ docs/languages-frameworks/lua.section.md      |  258 ++
+ docs/languages-frameworks/maven.section.md    |  439 ++++
+ docs/languages-frameworks/nim.section.md      |  125 +
+ docs/languages-frameworks/ocaml.section.md    |  133 ++
+ docs/languages-frameworks/octave.section.md   |   92 +
+ docs/languages-frameworks/perl.section.md     |  163 ++
+ docs/languages-frameworks/php.section.md      |  293 +++
+ .../pkg-config.section.md                     |   51 +
+ docs/languages-frameworks/python.section.md   | 2100 +++++++++++++++++
+ docs/languages-frameworks/qt.section.md       |   90 +
+ docs/languages-frameworks/r.section.md        |  127 +
+ docs/languages-frameworks/ruby.section.md     |  294 +++
+ docs/languages-frameworks/rust.section.md     | 1006 ++++++++
+ docs/languages-frameworks/swift.section.md    |  176 ++
+ docs/languages-frameworks/texlive.section.md  |  230 ++
+ docs/languages-frameworks/titanium.section.md |  110 +
+ docs/languages-frameworks/vim.section.md      |  271 +++
+ docs/lib.md                                   |    6 +
+ docs/manpage-urls.json                        |  322 +++
+ docs/manual.md.in                             |   15 +
+ docs/media/botnix_simple_narrow_bw_1000w.png  |  Bin 0 -> 22851 bytes
+ ...raven_rgi_modern_blueye_xwerx_bw_1000h.png |  Bin 0 -> 61079 bytes
+ docs/module-system/module-system.chapter.md   |  105 +
+ docs/old/cross.txt                            |  329 +++
+ docs/overrides.css                            |   22 +
+ docs/packages/cataclysm-dda.section.md        |  129 +
+ docs/packages/citrix.section.md               |   32 +
+ docs/packages/darwin-builder.section.md       |  177 ++
+ docs/packages/dlib.section.md                 |   13 +
+ docs/packages/eclipse.section.md              |   64 +
+ docs/packages/elm.section.md                  |   11 +
+ docs/packages/emacs.section.md                |  115 +
+ docs/packages/etc-files.section.md            |   18 +
+ docs/packages/firefox.section.md              |   55 +
+ docs/packages/fish.section.md                 |   50 +
+ docs/packages/fuse.section.md                 |   45 +
+ docs/packages/ibus.section.md                 |   40 +
+ docs/packages/index.md                        |   28 +
+ docs/packages/kakoune.section.md              |    9 +
+ docs/packages/linux.section.md                |  113 +
+ docs/packages/locales.section.md              |    5 +
+ docs/packages/nginx.section.md                |   11 +
+ docs/packages/opengl.section.md               |   15 +
+ docs/packages/shell-helpers.section.md        |   12 +
+ docs/packages/steam.section.md                |   63 +
+ docs/packages/urxvt.section.md                |   71 +
+ docs/packages/weechat.section.md              |   85 +
+ docs/packages/xorg.section.md                 |   34 +
+ docs/preface.chapter.md                       |   50 +
+ docs/shell.nix                                |   20 +
+ docs/stdenv.md                                |    9 +
+ docs/stdenv/cross-compilation.chapter.md      |  254 ++
+ docs/stdenv/meta.chapter.md                   |  274 +++
+ docs/stdenv/multiple-output.chapter.md        |   94 +
+ docs/stdenv/platform-notes.chapter.md         |   67 +
+ docs/stdenv/stdenv.chapter.md                 | 1640 +++++++++++++
+ docs/style.css                                |  291 +++
+ docs/stylesheets/extra.css                    |   10 +
+ docs/tests/manpage-urls.py                    |  109 +
+ docs/using-nixpkgs.md                         |    8 +
+ docs/using/configuration.chapter.md           |  372 +++
+ docs/using/overlays.chapter.md                |  167 ++
+ docs/using/overrides.chapter.md               |  124 +
+ docs/using/platform-support.chapter.md        |   18 +
+ mkdocs.yml                                    |  118 +
+ 315 files changed, 22619 insertions(+), 22467 deletions(-)
+ delete mode 100644 doc/README.md
+ delete mode 100644 doc/build-helpers.md
+ delete mode 100644 doc/build-helpers/fetchers.chapter.md
+ delete mode 100644 doc/build-helpers/images.md
+ delete mode 100644 doc/build-helpers/images/appimagetools.section.md
+ delete mode 100644 doc/build-helpers/images/binarycache.section.md
+ delete mode 100644 doc/build-helpers/images/dockertools.section.md
+ delete mode 100644 doc/build-helpers/images/makediskimage.section.md
+ delete mode 100644 doc/build-helpers/images/ocitools.section.md
+ delete mode 100644 doc/build-helpers/images/portableservice.section.md
+ delete mode 100644 doc/build-helpers/images/snaptools.section.md
+ delete mode 100644 doc/build-helpers/special.md
+ delete mode 100644 doc/build-helpers/special/checkpoint-build.section.md
+ delete mode 100644 doc/build-helpers/special/fakenss.section.md
+ delete mode 100644 doc/build-helpers/special/fhs-environments.section.md
+ delete mode 100644 doc/build-helpers/special/makesetuphook.section.md
+ delete mode 100644 doc/build-helpers/special/mkshell.section.md
+ delete mode 100644 doc/build-helpers/special/vm-tools.section.md
+ delete mode 100644 doc/build-helpers/testers.chapter.md
+ delete mode 100644 doc/build-helpers/trivial-build-helpers.chapter.md
+ delete mode 100644 doc/common.nix
+ delete mode 100644 doc/contributing.md
+ delete mode 100644 doc/contributing/coding-conventions.chapter.md
+ delete mode 100644 doc/contributing/contributing-to-documentation.chapter.md
+ delete mode 100644 doc/contributing/quick-start.chapter.md
+ delete mode 100644 doc/contributing/reviewing-contributions.chapter.md
+ delete mode 100644 doc/contributing/submitting-changes.chapter.md
+ delete mode 100644 doc/contributing/vulnerability-roundup.chapter.md
+ delete mode 100644 doc/default.nix
+ delete mode 100644 doc/development.md
+ delete mode 100644 doc/development/opening-issues.chapter.md
+ delete mode 100644 doc/doc-support/lib-function-docs.nix
+ delete mode 100644 doc/doc-support/lib-function-locations.nix
+ delete mode 100644 doc/functions.md
+ delete mode 100644 doc/functions/debug.section.md
+ delete mode 100644 doc/functions/generators.section.md
+ delete mode 100644 doc/functions/library.md.in
+ delete mode 100644 doc/functions/library/.gitkeep
+ delete mode 100644 doc/functions/nix-gitignore.section.md
+ delete mode 100644 doc/functions/prefer-remote-fetch.section.md
+ delete mode 100644 doc/hooks/autoconf.section.md
+ delete mode 100644 doc/hooks/automake.section.md
+ delete mode 100644 doc/hooks/autopatchelf.section.md
+ delete mode 100644 doc/hooks/bmake.section.md
+ delete mode 100644 doc/hooks/breakpoint.section.md
+ delete mode 100644 doc/hooks/cmake.section.md
+ delete mode 100644 doc/hooks/gdk-pixbuf.section.md
+ delete mode 100644 doc/hooks/ghc.section.md
+ delete mode 100644 doc/hooks/gnome.section.md
+ delete mode 100644 doc/hooks/index.md
+ delete mode 100644 doc/hooks/installShellFiles.section.md
+ delete mode 100644 doc/hooks/libiconv.section.md
+ delete mode 100644 doc/hooks/libxml2.section.md
+ delete mode 100644 doc/hooks/meson.section.md
+ delete mode 100644 doc/hooks/mpi-check-hook.section.md
+ delete mode 100644 doc/hooks/ninja.section.md
+ delete mode 100644 doc/hooks/patch-rc-path-hooks.section.md
+ delete mode 100644 doc/hooks/perl.section.md
+ delete mode 100644 doc/hooks/pkg-config.section.md
+ delete mode 100644 doc/hooks/postgresql-test-hook.section.md
+ delete mode 100644 doc/hooks/python.section.md
+ delete mode 100644 doc/hooks/scons.section.md
+ delete mode 100644 doc/hooks/tetex-tex-live.section.md
+ delete mode 100644 doc/hooks/unzip.section.md
+ delete mode 100644 doc/hooks/validatePkgConfig.section.md
+ delete mode 100644 doc/hooks/waf.section.md
+ delete mode 100644 doc/hooks/xcbuild.section.md
+ delete mode 100644 doc/hooks/zig.section.md
+ delete mode 100644 doc/languages-frameworks/agda.section.md
+ delete mode 100644 doc/languages-frameworks/android.section.md
+ delete mode 100644 doc/languages-frameworks/beam.section.md
+ delete mode 100644 doc/languages-frameworks/bower.section.md
+ delete mode 100644 doc/languages-frameworks/chicken.section.md
+ delete mode 100644 doc/languages-frameworks/coq.section.md
+ delete mode 100644 doc/languages-frameworks/crystal.section.md
+ delete mode 100644 doc/languages-frameworks/cuda.section.md
+ delete mode 100644 doc/languages-frameworks/cuelang.section.md
+ delete mode 100644 doc/languages-frameworks/dart.section.md
+ delete mode 100644 doc/languages-frameworks/dhall.section.md
+ delete mode 100644 doc/languages-frameworks/dotnet.section.md
+ delete mode 100644 doc/languages-frameworks/emscripten.section.md
+ delete mode 100644 doc/languages-frameworks/gnome.section.md
+ delete mode 100644 doc/languages-frameworks/go.section.md
+ delete mode 100644 doc/languages-frameworks/haskell.section.md
+ delete mode 100644 doc/languages-frameworks/hy.section.md
+ delete mode 100644 doc/languages-frameworks/idris.section.md
+ delete mode 100644 doc/languages-frameworks/idris2.section.md
+ delete mode 100644 doc/languages-frameworks/index.md
+ delete mode 100644 doc/languages-frameworks/ios.section.md
+ delete mode 100644 doc/languages-frameworks/java.section.md
+ delete mode 100644 doc/languages-frameworks/javascript.section.md
+ delete mode 100644 doc/languages-frameworks/julia.section.md
+ delete mode 100644 doc/languages-frameworks/lisp.section.md
+ delete mode 100644 doc/languages-frameworks/lua.section.md
+ delete mode 100644 doc/languages-frameworks/maven.section.md
+ delete mode 100644 doc/languages-frameworks/nim.section.md
+ delete mode 100644 doc/languages-frameworks/ocaml.section.md
+ delete mode 100644 doc/languages-frameworks/octave.section.md
+ delete mode 100644 doc/languages-frameworks/perl.section.md
+ delete mode 100644 doc/languages-frameworks/php.section.md
+ delete mode 100644 doc/languages-frameworks/pkg-config.section.md
+ delete mode 100644 doc/languages-frameworks/python.section.md
+ delete mode 100644 doc/languages-frameworks/qt.section.md
+ delete mode 100644 doc/languages-frameworks/r.section.md
+ delete mode 100644 doc/languages-frameworks/ruby.section.md
+ delete mode 100644 doc/languages-frameworks/rust.section.md
+ delete mode 100644 doc/languages-frameworks/swift.section.md
+ delete mode 100644 doc/languages-frameworks/texlive.section.md
+ delete mode 100644 doc/languages-frameworks/titanium.section.md
+ delete mode 100644 doc/languages-frameworks/vim.section.md
+ delete mode 100644 doc/lib.md
+ delete mode 100644 doc/manpage-urls.json
+ delete mode 100644 doc/manual.md.in
+ delete mode 100644 doc/module-system/module-system.chapter.md
+ delete mode 100644 doc/old/cross.txt
+ delete mode 100644 doc/overrides.css
+ delete mode 100644 doc/packages/cataclysm-dda.section.md
+ delete mode 100644 doc/packages/citrix.section.md
+ delete mode 100644 doc/packages/darwin-builder.section.md
+ delete mode 100644 doc/packages/dlib.section.md
+ delete mode 100644 doc/packages/eclipse.section.md
+ delete mode 100644 doc/packages/elm.section.md
+ delete mode 100644 doc/packages/emacs.section.md
+ delete mode 100644 doc/packages/etc-files.section.md
+ delete mode 100644 doc/packages/firefox.section.md
+ delete mode 100644 doc/packages/fish.section.md
+ delete mode 100644 doc/packages/fuse.section.md
+ delete mode 100644 doc/packages/ibus.section.md
+ delete mode 100644 doc/packages/index.md
+ delete mode 100644 doc/packages/kakoune.section.md
+ delete mode 100644 doc/packages/linux.section.md
+ delete mode 100644 doc/packages/locales.section.md
+ delete mode 100644 doc/packages/nginx.section.md
+ delete mode 100644 doc/packages/opengl.section.md
+ delete mode 100644 doc/packages/shell-helpers.section.md
+ delete mode 100644 doc/packages/steam.section.md
+ delete mode 100644 doc/packages/urxvt.section.md
+ delete mode 100644 doc/packages/weechat.section.md
+ delete mode 100644 doc/packages/xorg.section.md
+ delete mode 100644 doc/preface.chapter.md
+ delete mode 100644 doc/shell.nix
+ delete mode 100644 doc/stdenv.md
+ delete mode 100644 doc/stdenv/cross-compilation.chapter.md
+ delete mode 100644 doc/stdenv/meta.chapter.md
+ delete mode 100644 doc/stdenv/multiple-output.chapter.md
+ delete mode 100644 doc/stdenv/platform-notes.chapter.md
+ delete mode 100644 doc/stdenv/stdenv.chapter.md
+ delete mode 100644 doc/style.css
+ delete mode 100755 doc/tests/manpage-urls.py
+ delete mode 100644 doc/using-nixpkgs.md
+ delete mode 100644 doc/using/configuration.chapter.md
+ delete mode 100644 doc/using/overlays.chapter.md
+ delete mode 100644 doc/using/overrides.chapter.md
+ delete mode 100644 doc/using/platform-support.chapter.md
+ create mode 100644 docs/README.md
+ create mode 100644 docs/build-helpers.md
+ create mode 100644 docs/build-helpers/fetchers.chapter.md
+ create mode 100644 docs/build-helpers/images.md
+ create mode 100644 docs/build-helpers/images/appimagetools.section.md
+ create mode 100644 docs/build-helpers/images/binarycache.section.md
+ create mode 100644 docs/build-helpers/images/dockertools.section.md
+ create mode 100644 docs/build-helpers/images/makediskimage.section.md
+ create mode 100644 docs/build-helpers/images/ocitools.section.md
+ create mode 100644 docs/build-helpers/images/portableservice.section.md
+ create mode 100644 docs/build-helpers/images/snaptools.section.md
+ create mode 100644 docs/build-helpers/special.md
+ create mode 100644 docs/build-helpers/special/checkpoint-build.section.md
+ create mode 100644 docs/build-helpers/special/fakenss.section.md
+ create mode 100644 docs/build-helpers/special/fhs-environments.section.md
+ create mode 100644 docs/build-helpers/special/makesetuphook.section.md
+ create mode 100644 docs/build-helpers/special/mkshell.section.md
+ create mode 100644 docs/build-helpers/special/vm-tools.section.md
+ create mode 100644 docs/build-helpers/testers.chapter.md
+ create mode 100644 docs/build-helpers/trivial-build-helpers.chapter.md
+ create mode 100644 docs/common.nix
+ create mode 100644 docs/contributing.md
+ create mode 100644 docs/contributing/coding-conventions.chapter.md
+ create mode 100644 docs/contributing/contributing-to-documentation.chapter.md
+ create mode 100644 docs/contributing/quick-start.chapter.md
+ create mode 100644 docs/contributing/reviewing-contributions.chapter.md
+ create mode 100644 docs/contributing/submitting-changes.chapter.md
+ create mode 100644 docs/contributing/vulnerability-roundup.chapter.md
+ create mode 100644 docs/default.nix
+ create mode 100644 docs/development.md
+ create mode 100644 docs/development/opening-issues.chapter.md
+ create mode 100644 docs/doc-support/lib-function-docs.nix
+ create mode 100644 docs/doc-support/lib-function-locations.nix
+ create mode 100644 docs/functions.md
+ create mode 100644 docs/functions/debug.section.md
+ create mode 100644 docs/functions/generators.section.md
+ create mode 100644 docs/functions/library.md.in
+ create mode 100644 docs/functions/library/.gitkeep
+ create mode 100644 docs/functions/nix-gitignore.section.md
+ create mode 100644 docs/functions/prefer-remote-fetch.section.md
+ create mode 100644 docs/hooks/autoconf.section.md
+ create mode 100644 docs/hooks/automake.section.md
+ create mode 100644 docs/hooks/autopatchelf.section.md
+ create mode 100644 docs/hooks/bmake.section.md
+ create mode 100644 docs/hooks/breakpoint.section.md
+ create mode 100644 docs/hooks/cmake.section.md
+ create mode 100644 docs/hooks/gdk-pixbuf.section.md
+ create mode 100644 docs/hooks/ghc.section.md
+ create mode 100644 docs/hooks/gnome.section.md
+ create mode 100644 docs/hooks/index.md
+ create mode 100644 docs/hooks/installShellFiles.section.md
+ create mode 100644 docs/hooks/libiconv.section.md
+ create mode 100644 docs/hooks/libxml2.section.md
+ create mode 100644 docs/hooks/meson.section.md
+ create mode 100644 docs/hooks/mpi-check-hook.section.md
+ create mode 100644 docs/hooks/ninja.section.md
+ create mode 100644 docs/hooks/patch-rc-path-hooks.section.md
+ create mode 100644 docs/hooks/perl.section.md
+ create mode 100644 docs/hooks/pkg-config.section.md
+ create mode 100644 docs/hooks/postgresql-test-hook.section.md
+ create mode 100644 docs/hooks/python.section.md
+ create mode 100644 docs/hooks/scons.section.md
+ create mode 100644 docs/hooks/tetex-tex-live.section.md
+ create mode 100644 docs/hooks/unzip.section.md
+ create mode 100644 docs/hooks/validatePkgConfig.section.md
+ create mode 100644 docs/hooks/waf.section.md
+ create mode 100644 docs/hooks/xcbuild.section.md
+ create mode 100644 docs/hooks/zig.section.md
+ create mode 100644 docs/index.md
+ create mode 100644 docs/javascripts/extra.js
+ create mode 100644 docs/javascripts/mathjax.js
+ create mode 100644 docs/languages-frameworks/agda.section.md
+ create mode 100644 docs/languages-frameworks/android.section.md
+ create mode 100644 docs/languages-frameworks/beam.section.md
+ create mode 100644 docs/languages-frameworks/bower.section.md
+ create mode 100644 docs/languages-frameworks/chicken.section.md
+ create mode 100644 docs/languages-frameworks/coq.section.md
+ create mode 100644 docs/languages-frameworks/crystal.section.md
+ create mode 100644 docs/languages-frameworks/cuda.section.md
+ create mode 100644 docs/languages-frameworks/cuelang.section.md
+ create mode 100644 docs/languages-frameworks/dart.section.md
+ create mode 100644 docs/languages-frameworks/dhall.section.md
+ create mode 100644 docs/languages-frameworks/dotnet.section.md
+ create mode 100644 docs/languages-frameworks/emscripten.section.md
+ create mode 100644 docs/languages-frameworks/gnome.section.md
+ create mode 100644 docs/languages-frameworks/go.section.md
+ create mode 100644 docs/languages-frameworks/haskell.section.md
+ create mode 100644 docs/languages-frameworks/hy.section.md
+ create mode 100644 docs/languages-frameworks/idris.section.md
+ create mode 100644 docs/languages-frameworks/idris2.section.md
+ create mode 100644 docs/languages-frameworks/index.md
+ create mode 100644 docs/languages-frameworks/ios.section.md
+ create mode 100644 docs/languages-frameworks/java.section.md
+ create mode 100644 docs/languages-frameworks/javascript.section.md
+ create mode 100644 docs/languages-frameworks/julia.section.md
+ create mode 100644 docs/languages-frameworks/lisp.section.md
+ create mode 100644 docs/languages-frameworks/lua.section.md
+ create mode 100644 docs/languages-frameworks/maven.section.md
+ create mode 100644 docs/languages-frameworks/nim.section.md
+ create mode 100644 docs/languages-frameworks/ocaml.section.md
+ create mode 100644 docs/languages-frameworks/octave.section.md
+ create mode 100644 docs/languages-frameworks/perl.section.md
+ create mode 100644 docs/languages-frameworks/php.section.md
+ create mode 100644 docs/languages-frameworks/pkg-config.section.md
+ create mode 100644 docs/languages-frameworks/python.section.md
+ create mode 100644 docs/languages-frameworks/qt.section.md
+ create mode 100644 docs/languages-frameworks/r.section.md
+ create mode 100644 docs/languages-frameworks/ruby.section.md
+ create mode 100644 docs/languages-frameworks/rust.section.md
+ create mode 100644 docs/languages-frameworks/swift.section.md
+ create mode 100644 docs/languages-frameworks/texlive.section.md
+ create mode 100644 docs/languages-frameworks/titanium.section.md
+ create mode 100644 docs/languages-frameworks/vim.section.md
+ create mode 100644 docs/lib.md
+ create mode 100644 docs/manpage-urls.json
+ create mode 100644 docs/manual.md.in
+ create mode 100644 docs/media/botnix_simple_narrow_bw_1000w.png
+ create mode 100644 docs/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+ create mode 100644 docs/module-system/module-system.chapter.md
+ create mode 100644 docs/old/cross.txt
+ create mode 100644 docs/overrides.css
+ create mode 100644 docs/packages/cataclysm-dda.section.md
+ create mode 100644 docs/packages/citrix.section.md
+ create mode 100644 docs/packages/darwin-builder.section.md
+ create mode 100644 docs/packages/dlib.section.md
+ create mode 100644 docs/packages/eclipse.section.md
+ create mode 100644 docs/packages/elm.section.md
+ create mode 100644 docs/packages/emacs.section.md
+ create mode 100644 docs/packages/etc-files.section.md
+ create mode 100644 docs/packages/firefox.section.md
+ create mode 100644 docs/packages/fish.section.md
+ create mode 100644 docs/packages/fuse.section.md
+ create mode 100644 docs/packages/ibus.section.md
+ create mode 100644 docs/packages/index.md
+ create mode 100644 docs/packages/kakoune.section.md
+ create mode 100644 docs/packages/linux.section.md
+ create mode 100644 docs/packages/locales.section.md
+ create mode 100644 docs/packages/nginx.section.md
+ create mode 100644 docs/packages/opengl.section.md
+ create mode 100644 docs/packages/shell-helpers.section.md
+ create mode 100644 docs/packages/steam.section.md
+ create mode 100644 docs/packages/urxvt.section.md
+ create mode 100644 docs/packages/weechat.section.md
+ create mode 100644 docs/packages/xorg.section.md
+ create mode 100644 docs/preface.chapter.md
+ create mode 100644 docs/shell.nix
+ create mode 100644 docs/stdenv.md
+ create mode 100644 docs/stdenv/cross-compilation.chapter.md
+ create mode 100644 docs/stdenv/meta.chapter.md
+ create mode 100644 docs/stdenv/multiple-output.chapter.md
+ create mode 100644 docs/stdenv/platform-notes.chapter.md
+ create mode 100644 docs/stdenv/stdenv.chapter.md
+ create mode 100644 docs/style.css
+ create mode 100644 docs/stylesheets/extra.css
+ create mode 100644 docs/tests/manpage-urls.py
+ create mode 100644 docs/using-nixpkgs.md
+ create mode 100644 docs/using/configuration.chapter.md
+ create mode 100644 docs/using/overlays.chapter.md
+ create mode 100644 docs/using/overrides.chapter.md
+ create mode 100644 docs/using/platform-support.chapter.md
+ create mode 100644 mkdocs.yml
 
-diff --git a/Botnix.sln b/Botnix.sln
-index ccb36327c841..84b141ef7c29 100644
---- a/Botnix.sln
-+++ b/Botnix.sln
-@@ -4,6 +4,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
- VisualStudioVersion = 17.5.002.0
- MinimumVisualStudioVersion = 10.0.40219.1
- <<<<<<< HEAD
-+<<<<<<< HEAD
- Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pkgs", "pkgs", "{6130D792-F095-4961-83C9-95A33A0197DD}"
- EndProject
- Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{01D698B6-7174-4EFF-8E7F-4EDDD40DC39A}"
-@@ -16,6 +17,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Application", "pkgs\test\do
- EndProject
- Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Library", "pkgs\test\dotnet\project-references\library\Library.csproj", "{0E67C6F6-A98D-45D8-A5BA-BE9A22977FB7}"
- =======
-+=======
-+>>>>>>> 936ce8e3e7cdad55daa5d2e9639f7864e5790ce5
- Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pkgs", "pkgs", "{5409EC02-F605-4206-BA35-E5E783FF9775}"
- EndProject
- Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{73A99F38-4CC2-4FDB-82F9-AF8B4207786A}"
-@@ -27,7 +30,10 @@ EndProject
- Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Application", "pkgs\test\dotnet\project-references\application\Application.csproj", "{708527A6-9A19-4BE5-898B-A343719AF9BE}"
- EndProject
- Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Library", "pkgs\test\dotnet\project-references\library\Library.csproj", "{88C21A8E-95F3-43F9-94CE-7F260E3E33DE}"
-+<<<<<<< HEAD
- >>>>>>> 7e445334801d (update)
-+=======
-+>>>>>>> 936ce8e3e7cdad55daa5d2e9639f7864e5790ce5
- EndProject
- Global
- 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-@@ -35,6 +41,7 @@ Global
- 		Release|Any CPU = Release|Any CPU
- 	EndGlobalSection
- 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-+<<<<<<< HEAD
- <<<<<<< HEAD
- 		{7E543928-7509-4C08-9406-FF0220CEF4BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
- 		{7E543928-7509-4C08-9406-FF0220CEF4BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
-@@ -45,6 +52,8 @@ Global
- 		{0E67C6F6-A98D-45D8-A5BA-BE9A22977FB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
- 		{0E67C6F6-A98D-45D8-A5BA-BE9A22977FB7}.Release|Any CPU.Build.0 = Release|Any CPU
- =======
-+=======
-+>>>>>>> 936ce8e3e7cdad55daa5d2e9639f7864e5790ce5
- 		{708527A6-9A19-4BE5-898B-A343719AF9BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
- 		{708527A6-9A19-4BE5-898B-A343719AF9BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
- 		{708527A6-9A19-4BE5-898B-A343719AF9BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-@@ -53,12 +62,16 @@ Global
- 		{88C21A8E-95F3-43F9-94CE-7F260E3E33DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
- 		{88C21A8E-95F3-43F9-94CE-7F260E3E33DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
- 		{88C21A8E-95F3-43F9-94CE-7F260E3E33DE}.Release|Any CPU.Build.0 = Release|Any CPU
-+<<<<<<< HEAD
- >>>>>>> 7e445334801d (update)
-+=======
-+>>>>>>> 936ce8e3e7cdad55daa5d2e9639f7864e5790ce5
- 	EndGlobalSection
- 	GlobalSection(SolutionProperties) = preSolution
- 		HideSolutionNode = FALSE
- 	EndGlobalSection
- 	GlobalSection(NestedProjects) = preSolution
-+<<<<<<< HEAD
- <<<<<<< HEAD
- 		{01D698B6-7174-4EFF-8E7F-4EDDD40DC39A} = {6130D792-F095-4961-83C9-95A33A0197DD}
- 		{FD6ACDFC-C198-461E-ACE7-85450D720C82} = {01D698B6-7174-4EFF-8E7F-4EDDD40DC39A}
-@@ -69,6 +82,8 @@ Global
- 	GlobalSection(ExtensibilityGlobals) = postSolution
- 		SolutionGuid = {CD8F1C37-CDA1-4C27-9212-834EED90FD5D}
- =======
-+=======
-+>>>>>>> 936ce8e3e7cdad55daa5d2e9639f7864e5790ce5
- 		{73A99F38-4CC2-4FDB-82F9-AF8B4207786A} = {5409EC02-F605-4206-BA35-E5E783FF9775}
- 		{A95D24EF-9546-4B84-9859-467D7AD175B2} = {73A99F38-4CC2-4FDB-82F9-AF8B4207786A}
- 		{AAE750D6-77FD-4A76-A5FB-FB8A382488B0} = {A95D24EF-9546-4B84-9859-467D7AD175B2}
-@@ -77,6 +92,9 @@ Global
- 	EndGlobalSection
- 	GlobalSection(ExtensibilityGlobals) = postSolution
- 		SolutionGuid = {FE60C3BE-48C8-410B-BDFA-E3C719C4DFE0}
-+<<<<<<< HEAD
- >>>>>>> 7e445334801d (update)
-+=======
-+>>>>>>> 936ce8e3e7cdad55daa5d2e9639f7864e5790ce5
- 	EndGlobalSection
- EndGlobal
-diff --git a/pkgs/by-name/es/espflash/package.nix b/pkgs/by-name/es/espflash/package.nix
-new file mode 100644
-index 000000000000..c56f347b4709
---- /dev/null
-+++ b/pkgs/by-name/es/espflash/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, udev
-+, stdenv
-+, Security
-+, nix-update-script
-+, openssl
-+, SystemConfiguration
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "espflash";
-+  version = "2.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "esp-rs";
-+    repo = "espflash";
-+    rev = "v${version}";
-+    hash = "sha256-Nv2/33VYpCkPYyUhlVDYJR1BkbtEvEPtmgyZXfVn1ug=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  # Needed to get openssl-sys to use pkg-config.
-+  OPENSSL_NO_VENDOR = 1;
-+
-+  buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [
-+    udev
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Security
-+    SystemConfiguration
-+  ];
-+
-+  cargoHash = "sha256-Xj5FVTssC3e+mMhDHmKqV6lUQgaIv3aVc1yewbQSy9E=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "Serial flasher utility for Espressif SoCs and modules based on esptool.py";
-+    homepage = "https://github.com/esp-rs/espflash";
-+    changelog = "https://github.com/esp-rs/espflash/blob/v${version}/CHANGELOG.md";
-+    mainProgram = "espflash";
-+    license = with licenses; [ mit /* or */ asl20 ];
-+    maintainers = with maintainers; [ matthiasbeyer ];
-+  };
-+}
-diff --git a/pkgs/development/embedded/espflash/default.nix b/pkgs/development/embedded/espflash/default.nix
-deleted file mode 100644
-index 8b3540111a71..000000000000
---- a/pkgs/development/embedded/espflash/default.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{ lib
--, rustPlatform
--, fetchCrate
--, pkg-config
--, stdenv
--, udev
--, Security
--, SystemConfiguration
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "espflash";
--  version = "2.1.0";
--
--  src = fetchCrate {
--    inherit pname version;
--    hash = "sha256-Gd+8pA36mO+BCA0EFshboBi0etNjsiQFQU1wBYf/o6I=";
--  };
--
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = lib.optionals stdenv.isLinux [
--    udev
--  ] ++ lib.optionals stdenv.isDarwin [
--    Security
--    SystemConfiguration
--  ];
--
--  cargoHash = "sha256-IObAbsyrVBXt5zldirRezU7vS3R3aUihMFy2yIRWIlk=";
--
--  meta = with lib; {
--    description = "Serial flasher utility for Espressif SoCs and modules";
--    homepage = "https://github.com/esp-rs/espflash";
--    changelog = "https://github.com/esp-rs/espflash/blob/v${version}/CHANGELOG.md";
--    mainProgram = "espflash";
--    license = with licenses; [ asl20 /* or */ mit ];
--    maintainers = with maintainers; [ newam ];
--  };
--}
-diff --git a/pkgs/development/libraries/httplib/default.nix b/pkgs/development/libraries/httplib/default.nix
-index ad27a98fa60b..4736326b4a30 100644
---- a/pkgs/development/libraries/httplib/default.nix
-+++ b/pkgs/development/libraries/httplib/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "httplib";
--  version = "0.15.2";
-+  version = "0.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "yhirose";
-     repo = "cpp-httplib";
-     rev = "v${version}";
--    hash = "sha256-DNktnRckqiZf0EQ96LfweDvBNgcX8u3Gry1LCs/Qj74=";
-+    hash = "sha256-+YAjmsZvBkOk5bsjE07weTNUmevHd1ZXP0bv5QbkZMs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-diff --git a/pkgs/development/python-modules/iminuit/default.nix b/pkgs/development/python-modules/iminuit/default.nix
-index 675a751f0096..1028512694b7 100644
---- a/pkgs/development/python-modules/iminuit/default.nix
-+++ b/pkgs/development/python-modules/iminuit/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "iminuit";
--  version = "2.25.0";
-+  version = "2.25.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-e99ZRg05Dy0DznVcAVGy7D0gMwC8UVQb+Ch7Q8EgTGY=";
-+    hash = "sha256-uCn/wdte1nHc0aSeBFk3duZXXPOmbMfOdHf8ZkI/hj4=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/python-modules/py-aosmith/default.nix b/pkgs/development/python-modules/py-aosmith/default.nix
-index b21cdda8f662..bce96a1d320b 100644
---- a/pkgs/development/python-modules/py-aosmith/default.nix
-+++ b/pkgs/development/python-modules/py-aosmith/default.nix
-@@ -1,9 +1,9 @@
- { lib
--, aiohttp
- , buildPythonPackage
-+, pythonOlder
- , fetchFromGitHub
- , poetry-core
--, pythonOlder
-+, aiohttp
- , tenacity
- }:
- 
-@@ -38,7 +38,6 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python client library for A. O. Smith water heaters";
-     homepage = "https://github.com/bdr99/py-aosmith";
--    changelog = "https://github.com/bdr99/py-aosmith/releases/tag/${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
-diff --git a/pkgs/development/tools/rust/cargo-espflash/default.nix b/pkgs/development/tools/rust/cargo-espflash/default.nix
-deleted file mode 100644
-index b8c6243e97bd..000000000000
---- a/pkgs/development/tools/rust/cargo-espflash/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{
--  lib
--, rustPlatform
--, fetchFromGitHub
--, pkg-config
--, udev
--, stdenv
--, Security
--, nix-update-script
--, openssl
--, SystemConfiguration
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "cargo-espflash";
--  version = "2.1.0";
--
--  src = fetchFromGitHub {
--    owner = "esp-rs";
--    repo = "espflash";
--    rev = "v${version}";
--    hash = "sha256-Nv2/33VYpCkPYyUhlVDYJR1BkbtEvEPtmgyZXfVn1ug=";
--  };
--
--  nativeBuildInputs = [
--    pkg-config
--  ];
--
--  # Needed to get openssl-sys to use pkg-config.
--  OPENSSL_NO_VENDOR = 1;
--
--  buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [
--    udev
--  ] ++ lib.optionals stdenv.isDarwin [
--    Security
--    SystemConfiguration
--  ];
--
--  cargoHash = "sha256-FpBc92a2JQHRLe5S6yh3l0FpRI8LpkGGEma/4v5X4xs=";
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = with lib; {
--    description = "Serial flasher utility for Espressif SoCs and modules based on esptool.py";
--    homepage = "https://github.com/esp-rs/cargo-espflash";
--    license = with licenses; [ mit /* or */ asl20 ];
--    maintainers = with maintainers; [ matthiasbeyer ];
--  };
--}
-diff --git a/pkgs/tools/security/tor/torsocks-gethostbyaddr-darwin.patch b/pkgs/tools/security/tor/torsocks-gethostbyaddr-darwin.patch
-new file mode 100644
-index 000000000000..d7d834271a94
---- /dev/null
-+++ b/pkgs/tools/security/tor/torsocks-gethostbyaddr-darwin.patch
-@@ -0,0 +1,33 @@
-+diff --git a/tests/test_dns.c b/tests/test_dns.c
-+index 7e07663..acf095c 100644
-+--- a/tests/test_dns.c
-++++ b/tests/test_dns.c
-+@@ -76,6 +76,8 @@ static void test_gethostbyname(const struct test_host *host)
-+ 	return;
-+ }
-+ 
-++#ifdef __linux__
-++
-+ static void test_gethostbyaddr_r_failed(void)
-+ {
-+ 	int result;
-+@@ -129,6 +131,8 @@ static void test_gethostbyaddr_r(const struct test_host *host)
-+   ok(1, "Resolved address");
-+ }
-+ 
-++#endif
-++
-+ static void test_gethostbyaddr(const struct test_host *host)
-+ {
-+ 	struct hostent *he;
-+@@ -199,8 +203,10 @@ int main(int argc, char **argv)
-+ 	test_getaddrinfo(&tor_check);
-+ 	test_gethostbyname(&tor_dir_auth1);
-+ 	test_gethostbyaddr(&tor_dir_auth2);
-++#ifdef __linux__
-+ 	test_gethostbyaddr_r(&tor_dir_auth2);
-+ 	test_gethostbyaddr_r_failed();
-++#endif
-+ 	test_getaddrinfo(&tor_localhost);
-+ 
-+ end:
-diff --git a/pkgs/tools/security/tor/torsocks.nix b/pkgs/tools/security/tor/torsocks.nix
-index 16eeca0ffad7..6c5be8fcc7bd 100644
---- a/pkgs/tools/security/tor/torsocks.nix
-+++ b/pkgs/tools/security/tor/torsocks.nix
-@@ -1,22 +1,39 @@
--{ lib, stdenv, fetchgit, fetchurl, autoreconfHook, libcap }:
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, fetchpatch
-+, autoreconfHook
-+, libcap
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "torsocks";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
--  src = fetchgit {
--    url    = "https://git.torproject.org/torsocks.git";
--    rev    = "refs/tags/v${version}";
--    sha256 = "0x0wpcigf22sjxg7bm0xzqihmsrz51hl4v8xf91qi4qnmr4ny1hb";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.torproject.org";
-+    group = "tpo";
-+    owner = "core";
-+    repo = "torsocks";
-+    rev = "v${version}";
-+    sha256 = "sha256-ocJkoF9LMLC84ukFrm5pzjp/1gaXqDz8lzr9TdG+f88=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook ];
--
--  patches = lib.optional stdenv.isDarwin
--    (fetchurl {
--       url = "https://trac.torproject.org/projects/tor/raw-attachment/ticket/28538/0001-Fix-macros-for-accept4-2.patch";
--       sha256 = "97881f0b59b3512acc4acb58a0d6dfc840d7633ead2f400fad70dda9b2ba30b0";
--     });
-+  patches = [
-+    # fix compatibility with C99
-+    # https://gitlab.torproject.org/tpo/core/torsocks/-/merge_requests/9
-+    (fetchpatch {
-+      url = "https://gitlab.torproject.org/tpo/core/torsocks/-/commit/1171bf2fd4e7a0cab02cf5fca59090b65af9cd29.patch";
-+      hash = "sha256-qu5/0fy72+02QI0cVE/6YrR1kPuJxsZfG8XeODqVOPY=";
-+    })
-+    # tsocks_libc_accept4 only exists on Linux, use tsocks_libc_accept on other platforms
-+    (fetchpatch {
-+      url = "https://gitlab.torproject.org/tpo/core/torsocks/uploads/eeec9833512850306a42a0890d283d77/0001-Fix-macros-for-accept4-2.patch";
-+      hash = "sha256-XWi8+UFB8XgBFSl5QDJ+hLu/dH4CvAwYbeZz7KB10Bs=";
-+    })
-+    # no gethostbyaddr_r on darwin
-+    ./torsocks-gethostbyaddr-darwin.patch
-+  ];
- 
-   postPatch = ''
-     # Patch torify_app()
-@@ -29,12 +46,14 @@ stdenv.mkDerivation rec {
-       src/bin/torsocks.in
-   '';
- 
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-   doInstallCheck = true;
-   installCheckTarget = "check-recursive";
- 
-   meta = {
-     description      = "Wrapper to safely torify applications";
--    homepage         = "https://github.com/dgoulet/torsocks";
-+    homepage         = "https://gitlab.torproject.org/tpo/core/torsocks";
-     license          = lib.licenses.gpl2;
-     platforms        = lib.platforms.unix;
-     maintainers      = with lib.maintainers; [ thoughtpolice ];
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 01ae1c147908..dc05363a7058 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -141,6 +141,7 @@ mapAliases ({
-   cadence = throw "cadence has been removed from nixpkgs, as it was archived upstream"; # Added 2023-10-28
-   cask = emacs.pkgs.cask; # Added 2022-11-12
-   cargo-embed = throw "cargo-embed is now part of the probe-rs package"; # Added 2023-07-03
-+  cargo-espflash = espflash;
-   cargo-flash = throw "cargo-flash is now part of the probe-rs package"; # Added 2023-07-03
-   catfish = throw "'catfish' has been renamed to/replaced by 'xfce.catfish'"; # Converted to throw 2023-09-10
-   cawbird = throw "cawbird has been abandoned upstream and is broken anyways due to Twitter closing its API";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 18f033b29104..25df85255eee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16859,10 +16859,6 @@ with pkgs;
- 
-   cargo2junit = callPackage ../development/tools/rust/cargo2junit { };
- 
--  cargo-espflash = callPackage ../development/tools/rust/cargo-espflash {
--    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
--  };
--
-   cargo-web = callPackage ../development/tools/rust/cargo-web {
-     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
-   };
-@@ -31241,7 +31237,7 @@ with pkgs;
- 
-   espeakup = callPackage ../applications/accessibility/espeakup { };
- 
--  espflash = callPackage ../development/embedded/espflash {
-+  espflash = callPackage ../by-name/es/espflash/package.nix {
-     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-   };
- 
+[nixlore: this patch is 2203168 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/README.md b/doc/README.md
+diff --git a/doc/build-helpers.md b/doc/build-helpers.md
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+diff --git a/doc/build-helpers/images.md b/doc/build-helpers/images.md
+diff --git a/doc/build-helpers/images/appimagetools.section.md b/doc/build-helpers/images/appimagetools.section.md
+diff --git a/doc/build-helpers/images/binarycache.section.md b/doc/build-helpers/images/binarycache.section.md
+diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+diff --git a/doc/build-helpers/images/makediskimage.section.md b/doc/build-helpers/images/makediskimage.section.md
+diff --git a/doc/build-helpers/images/ocitools.section.md b/doc/build-helpers/images/ocitools.section.md
+diff --git a/doc/build-helpers/images/portableservice.section.md b/doc/build-helpers/images/portableservice.section.md
+diff --git a/doc/build-helpers/images/snaptools.section.md b/doc/build-helpers/images/snaptools.section.md
+diff --git a/doc/build-helpers/special.md b/doc/build-helpers/special.md
+diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
+diff --git a/doc/build-helpers/special/fakenss.section.md b/doc/build-helpers/special/fakenss.section.md
+diff --git a/doc/build-helpers/special/fhs-environments.section.md b/doc/build-helpers/special/fhs-environments.section.md
+diff --git a/doc/build-helpers/special/makesetuphook.section.md b/doc/build-helpers/special/makesetuphook.section.md
+diff --git a/doc/build-helpers/special/mkshell.section.md b/doc/build-helpers/special/mkshell.section.md
+diff --git a/doc/build-helpers/special/vm-tools.section.md b/doc/build-helpers/special/vm-tools.section.md
+diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+diff --git a/doc/common.nix b/doc/common.nix
+diff --git a/doc/contributing.md b/doc/contributing.md
+diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+diff --git a/doc/contributing/quick-start.chapter.md b/doc/contributing/quick-start.chapter.md
+diff --git a/doc/contributing/reviewing-contributions.chapter.md b/doc/contributing/reviewing-contributions.chapter.md
+diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+diff --git a/doc/contributing/vulnerability-roundup.chapter.md b/doc/contributing/vulnerability-roundup.chapter.md
+diff --git a/doc/default.nix b/doc/default.nix
+diff --git a/doc/development.md b/doc/development.md
+diff --git a/doc/development/opening-issues.chapter.md b/doc/development/opening-issues.chapter.md
+diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
+diff --git a/doc/doc-support/lib-function-locations.nix b/doc/doc-support/lib-function-locations.nix
+diff --git a/doc/functions.md b/doc/functions.md
+diff --git a/doc/functions/debug.section.md b/doc/functions/debug.section.md
+diff --git a/doc/functions/generators.section.md b/doc/functions/generators.section.md
+diff --git a/doc/functions/library.md.in b/doc/functions/library.md.in
+diff --git a/doc/functions/library/.gitkeep b/doc/functions/library/.gitkeep
+diff --git a/doc/functions/nix-gitignore.section.md b/doc/functions/nix-gitignore.section.md
+diff --git a/doc/functions/prefer-remote-fetch.section.md b/doc/functions/prefer-remote-fetch.section.md
+diff --git a/doc/hooks/autoconf.section.md b/doc/hooks/autoconf.section.md
+diff --git a/doc/hooks/automake.section.md b/doc/hooks/automake.section.md
+diff --git a/doc/hooks/autopatchelf.section.md b/doc/hooks/autopatchelf.section.md
+diff --git a/doc/hooks/bmake.section.md b/doc/hooks/bmake.section.md
+diff --git a/doc/hooks/breakpoint.section.md b/doc/hooks/breakpoint.section.md
+diff --git a/doc/hooks/cmake.section.md b/doc/hooks/cmake.section.md
+diff --git a/doc/hooks/gdk-pixbuf.section.md b/doc/hooks/gdk-pixbuf.section.md
+diff --git a/doc/hooks/ghc.section.md b/doc/hooks/ghc.section.md
+diff --git a/doc/hooks/gnome.section.md b/doc/hooks/gnome.section.md
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
+diff --git a/doc/hooks/libiconv.section.md b/doc/hooks/libiconv.section.md
+diff --git a/doc/hooks/libxml2.section.md b/doc/hooks/libxml2.section.md
+diff --git a/doc/hooks/meson.section.md b/doc/hooks/meson.section.md
+diff --git a/doc/hooks/mpi-check-hook.section.md b/doc/hooks/mpi-check-hook.section.md
+diff --git a/doc/hooks/ninja.section.md b/doc/hooks/ninja.section.md
+diff --git a/doc/hooks/patch-rc-path-hooks.section.md b/doc/hooks/patch-rc-path-hooks.section.md
+diff --git a/doc/hooks/perl.section.md b/doc/hooks/perl.section.md
+diff --git a/doc/hooks/pkg-config.section.md b/doc/hooks/pkg-config.section.md
+diff --git a/doc/hooks/postgresql-test-hook.section.md b/doc/hooks/postgresql-test-hook.section.md
+diff --git a/doc/hooks/python.section.md b/doc/hooks/python.section.md
+diff --git a/doc/hooks/scons.section.md b/doc/hooks/scons.section.md
+diff --git a/doc/hooks/tetex-tex-live.section.md b/doc/hooks/tetex-tex-live.section.md
+diff --git a/doc/hooks/unzip.section.md b/doc/hooks/unzip.section.md
+diff --git a/doc/hooks/validatePkgConfig.section.md b/doc/hooks/validatePkgConfig.section.md
+diff --git a/doc/hooks/waf.section.md b/doc/hooks/waf.section.md
+diff --git a/doc/hooks/xcbuild.section.md b/doc/hooks/xcbuild.section.md
+diff --git a/doc/hooks/zig.section.md b/doc/hooks/zig.section.md
+diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
+diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+diff --git a/doc/languages-frameworks/bower.section.md b/doc/languages-frameworks/bower.section.md
+diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
+diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+diff --git a/doc/languages-frameworks/crystal.section.md b/doc/languages-frameworks/crystal.section.md
+diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+diff --git a/doc/languages-frameworks/cuelang.section.md b/doc/languages-frameworks/cuelang.section.md
+diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
+diff --git a/doc/languages-frameworks/dhall.section.md b/doc/languages-frameworks/dhall.section.md
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+diff --git a/doc/languages-frameworks/emscripten.section.md b/doc/languages-frameworks/emscripten.section.md
+diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
+diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+diff --git a/doc/languages-frameworks/hy.section.md b/doc/languages-frameworks/hy.section.md
+diff --git a/doc/languages-frameworks/idris.section.md b/doc/languages-frameworks/idris.section.md
+diff --git a/doc/languages-frameworks/idris2.section.md b/doc/languages-frameworks/idris2.section.md
+diff --git a/doc/languages-frameworks/index.md b/doc/languages-frameworks/index.md
+diff --git a/doc/languages-frameworks/ios.section.md b/doc/languages-frameworks/ios.section.md
+diff --git a/doc/languages-frameworks/java.section.md b/doc/languages-frameworks/java.section.md
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+diff --git a/doc/languages-frameworks/julia.section.md b/doc/languages-frameworks/julia.section.md
+diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
+diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
+diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+diff --git a/doc/languages-frameworks/nim.section.md b/doc/languages-frameworks/nim.section.md
+diff --git a/doc/languages-frameworks/ocaml.section.md b/doc/languages-frameworks/ocaml.section.md
+diff --git a/doc/languages-frameworks/octave.section.md b/doc/languages-frameworks/octave.section.md
+diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
+diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+diff --git a/doc/languages-frameworks/pkg-config.section.md b/doc/languages-frameworks/pkg-config.section.md
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+diff --git a/doc/languages-frameworks/r.section.md b/doc/languages-frameworks/r.section.md
+diff --git a/doc/languages-frameworks/ruby.section.md b/doc/languages-frameworks/ruby.section.md
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+diff --git a/doc/languages-frameworks/swift.section.md b/doc/languages-frameworks/swift.section.md
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+diff --git a/doc/languages-frameworks/titanium.section.md b/doc/languages-frameworks/titanium.section.md
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+diff --git a/doc/lib.md b/doc/lib.md
+diff --git a/doc/manpage-urls.json b/doc/manpage-urls.json
+diff --git a/doc/manual.md.in b/doc/manual.md.in
+diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
+diff --git a/doc/old/cross.txt b/doc/old/cross.txt
+diff --git a/doc/overrides.css b/doc/overrides.css
+diff --git a/doc/packages/cataclysm-dda.section.md b/doc/packages/cataclysm-dda.section.md
+diff --git a/doc/packages/citrix.section.md b/doc/packages/citrix.section.md
+diff --git a/doc/packages/darwin-builder.section.md b/doc/packages/darwin-builder.section.md
+diff --git a/doc/packages/dlib.section.md b/doc/packages/dlib.section.md
+diff --git a/doc/packages/eclipse.section.md b/doc/packages/eclipse.section.md
+diff --git a/doc/packages/elm.section.md b/doc/packages/elm.section.md
+diff --git a/doc/packages/emacs.section.md b/doc/packages/emacs.section.md
+diff --git a/doc/packages/etc-files.section.md b/doc/packages/etc-files.section.md
+diff --git a/doc/packages/firefox.section.md b/doc/packages/firefox.section.md
+diff --git a/doc/packages/fish.section.md b/doc/packages/fish.section.md
+diff --git a/doc/packages/fuse.section.md b/doc/packages/fuse.section.md
+diff --git a/doc/packages/ibus.section.md b/doc/packages/ibus.section.md
+diff --git a/doc/packages/index.md b/doc/packages/index.md
+diff --git a/doc/packages/kakoune.section.md b/doc/packages/kakoune.section.md
+diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
+diff --git a/doc/packages/locales.section.md b/doc/packages/locales.section.md
+diff --git a/doc/packages/nginx.section.md b/doc/packages/nginx.section.md
+diff --git a/doc/packages/opengl.section.md b/doc/packages/opengl.section.md
+diff --git a/doc/packages/shell-helpers.section.md b/doc/packages/shell-helpers.section.md
+diff --git a/doc/packages/steam.section.md b/doc/packages/steam.section.md
+diff --git a/doc/packages/urxvt.section.md b/doc/packages/urxvt.section.md
+diff --git a/doc/packages/weechat.section.md b/doc/packages/weechat.section.md
+diff --git a/doc/packages/xorg.section.md b/doc/packages/xorg.section.md
+diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
+diff --git a/doc/shell.nix b/doc/shell.nix
+diff --git a/doc/stdenv.md b/doc/stdenv.md
+diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+diff --git a/doc/stdenv/multiple-output.chapter.md b/doc/stdenv/multiple-output.chapter.md
+diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+diff --git a/doc/style.css b/doc/style.css
+diff --git a/doc/tests/manpage-urls.py b/doc/tests/manpage-urls.py
+diff --git a/doc/using-nixpkgs.md b/doc/using-nixpkgs.md
+diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+diff --git a/doc/using/overlays.chapter.md b/doc/using/overlays.chapter.md
+diff --git a/doc/using/overrides.chapter.md b/doc/using/overrides.chapter.md
+diff --git a/doc/using/platform-support.chapter.md b/doc/using/platform-support.chapter.md
+diff --git a/docs/README.md b/docs/README.md
+diff --git a/docs/build-helpers.md b/docs/build-helpers.md
+diff --git a/docs/build-helpers/fetchers.chapter.md b/docs/build-helpers/fetchers.chapter.md
+diff --git a/docs/build-helpers/images.md b/docs/build-helpers/images.md
+diff --git a/docs/build-helpers/images/appimagetools.section.md b/docs/build-helpers/images/appimagetools.section.md
+diff --git a/docs/build-helpers/images/binarycache.section.md b/docs/build-helpers/images/binarycache.section.md
+diff --git a/docs/build-helpers/images/dockertools.section.md b/docs/build-helpers/images/dockertools.section.md
+diff --git a/docs/build-helpers/images/makediskimage.section.md b/docs/build-helpers/images/makediskimage.section.md
+diff --git a/docs/build-helpers/images/ocitools.section.md b/docs/build-helpers/images/ocitools.section.md
+diff --git a/docs/build-helpers/images/portableservice.section.md b/docs/build-helpers/images/portableservice.section.md
+diff --git a/docs/build-helpers/images/snaptools.section.md b/docs/build-helpers/images/snaptools.section.md
+diff --git a/docs/build-helpers/special.md b/docs/build-helpers/special.md
+diff --git a/docs/build-helpers/special/checkpoint-build.section.md b/docs/build-helpers/special/checkpoint-build.section.md
+diff --git a/docs/build-helpers/special/fakenss.section.md b/docs/build-helpers/special/fakenss.section.md
+diff --git a/docs/build-helpers/special/fhs-environments.section.md b/docs/build-helpers/special/fhs-environments.section.md
+diff --git a/docs/build-helpers/special/makesetuphook.section.md b/docs/build-helpers/special/makesetuphook.section.md
+diff --git a/docs/build-helpers/special/mkshell.section.md b/docs/build-helpers/special/mkshell.section.md
+diff --git a/docs/build-helpers/special/vm-tools.section.md b/docs/build-helpers/special/vm-tools.section.md
+diff --git a/docs/build-helpers/testers.chapter.md b/docs/build-helpers/testers.chapter.md
+diff --git a/docs/build-helpers/trivial-build-helpers.chapter.md b/docs/build-helpers/trivial-build-helpers.chapter.md
+diff --git a/docs/common.nix b/docs/common.nix
+diff --git a/docs/contributing.md b/docs/contributing.md
+diff --git a/docs/contributing/coding-conventions.chapter.md b/docs/contributing/coding-conventions.chapter.md
+diff --git a/docs/contributing/contributing-to-documentation.chapter.md b/docs/contributing/contributing-to-documentation.chapter.md
+diff --git a/docs/contributing/quick-start.chapter.md b/docs/contributing/quick-start.chapter.md
+diff --git a/docs/contributing/reviewing-contributions.chapter.md b/docs/contributing/reviewing-contributions.chapter.md
+diff --git a/docs/contributing/submitting-changes.chapter.md b/docs/contributing/submitting-changes.chapter.md
+diff --git a/docs/contributing/vulnerability-roundup.chapter.md b/docs/contributing/vulnerability-roundup.chapter.md
+diff --git a/docs/default.nix b/docs/default.nix
+diff --git a/docs/development.md b/docs/development.md
+diff --git a/docs/development/opening-issues.chapter.md b/docs/development/opening-issues.chapter.md
+diff --git a/docs/doc-support/lib-function-docs.nix b/docs/doc-support/lib-function-docs.nix
+diff --git a/docs/doc-support/lib-function-locations.nix b/docs/doc-support/lib-function-locations.nix
+diff --git a/docs/functions.md b/docs/functions.md
+diff --git a/docs/functions/debug.section.md b/docs/functions/debug.section.md
+diff --git a/docs/functions/generators.section.md b/docs/functions/generators.section.md
+diff --git a/docs/functions/library.md.in b/docs/functions/library.md.in
+diff --git a/docs/functions/library/.gitkeep b/docs/functions/library/.gitkeep
+diff --git a/docs/functions/nix-gitignore.section.md b/docs/functions/nix-gitignore.section.md
+diff --git a/docs/functions/prefer-remote-fetch.section.md b/docs/functions/prefer-remote-fetch.section.md
+diff --git a/docs/hooks/autoconf.section.md b/docs/hooks/autoconf.section.md
+diff --git a/docs/hooks/automake.section.md b/docs/hooks/automake.section.md
+diff --git a/docs/hooks/autopatchelf.section.md b/docs/hooks/autopatchelf.section.md
+diff --git a/docs/hooks/bmake.section.md b/docs/hooks/bmake.section.md
+diff --git a/docs/hooks/breakpoint.section.md b/docs/hooks/breakpoint.section.md
+diff --git a/docs/hooks/cmake.section.md b/docs/hooks/cmake.section.md
+diff --git a/docs/hooks/gdk-pixbuf.section.md b/docs/hooks/gdk-pixbuf.section.md
+diff --git a/docs/hooks/ghc.section.md b/docs/hooks/ghc.section.md
+diff --git a/docs/hooks/gnome.section.md b/docs/hooks/gnome.section.md
+diff --git a/docs/hooks/index.md b/docs/hooks/index.md
+diff --git a/docs/hooks/installShellFiles.section.md b/docs/hooks/installShellFiles.section.md
+diff --git a/docs/hooks/libiconv.section.md b/docs/hooks/libiconv.section.md
+diff --git a/docs/hooks/libxml2.section.md b/docs/hooks/libxml2.section.md
+diff --git a/docs/hooks/meson.section.md b/docs/hooks/meson.section.md
+diff --git a/docs/hooks/mpi-check-hook.section.md b/docs/hooks/mpi-check-hook.section.md
+diff --git a/docs/hooks/ninja.section.md b/docs/hooks/ninja.section.md
+diff --git a/docs/hooks/patch-rc-path-hooks.section.md b/docs/hooks/patch-rc-path-hooks.section.md
+diff --git a/docs/hooks/perl.section.md b/docs/hooks/perl.section.md
+diff --git a/docs/hooks/pkg-config.section.md b/docs/hooks/pkg-config.section.md
+diff --git a/docs/hooks/postgresql-test-hook.section.md b/docs/hooks/postgresql-test-hook.section.md
+diff --git a/docs/hooks/python.section.md b/docs/hooks/python.section.md
+diff --git a/docs/hooks/scons.section.md b/docs/hooks/scons.section.md
+diff --git a/docs/hooks/tetex-tex-live.section.md b/docs/hooks/tetex-tex-live.section.md
+diff --git a/docs/hooks/unzip.section.md b/docs/hooks/unzip.section.md
+diff --git a/docs/hooks/validatePkgConfig.section.md b/docs/hooks/validatePkgConfig.section.md
+diff --git a/docs/hooks/waf.section.md b/docs/hooks/waf.section.md
+diff --git a/docs/hooks/xcbuild.section.md b/docs/hooks/xcbuild.section.md
+diff --git a/docs/hooks/zig.section.md b/docs/hooks/zig.section.md
+diff --git a/docs/index.md b/docs/index.md
+diff --git a/docs/javascripts/extra.js b/docs/javascripts/extra.js
+diff --git a/docs/javascripts/mathjax.js b/docs/javascripts/mathjax.js
+diff --git a/docs/languages-frameworks/agda.section.md b/docs/languages-frameworks/agda.section.md
+diff --git a/docs/languages-frameworks/android.section.md b/docs/languages-frameworks/android.section.md
+diff --git a/docs/languages-frameworks/beam.section.md b/docs/languages-frameworks/beam.section.md
+diff --git a/docs/languages-frameworks/bower.section.md b/docs/languages-frameworks/bower.section.md
+diff --git a/docs/languages-frameworks/chicken.section.md b/docs/languages-frameworks/chicken.section.md
+diff --git a/docs/languages-frameworks/coq.section.md b/docs/languages-frameworks/coq.section.md
+diff --git a/docs/languages-frameworks/crystal.section.md b/docs/languages-frameworks/crystal.section.md
+diff --git a/docs/languages-frameworks/cuda.section.md b/docs/languages-frameworks/cuda.section.md
+diff --git a/docs/languages-frameworks/cuelang.section.md b/docs/languages-frameworks/cuelang.section.md
+diff --git a/docs/languages-frameworks/dart.section.md b/docs/languages-frameworks/dart.section.md
+diff --git a/docs/languages-frameworks/dhall.section.md b/docs/languages-frameworks/dhall.section.md
+diff --git a/docs/languages-frameworks/dotnet.section.md b/docs/languages-frameworks/dotnet.section.md
+diff --git a/docs/languages-frameworks/emscripten.section.md b/docs/languages-frameworks/emscripten.section.md
+diff --git a/docs/languages-frameworks/gnome.section.md b/docs/languages-frameworks/gnome.section.md
+diff --git a/docs/languages-frameworks/go.section.md b/docs/languages-frameworks/go.section.md
+diff --git a/docs/languages-frameworks/haskell.section.md b/docs/languages-frameworks/haskell.section.md
+diff --git a/docs/languages-frameworks/hy.section.md b/docs/languages-frameworks/hy.section.md
+diff --git a/docs/languages-frameworks/idris.section.md b/docs/languages-frameworks/idris.section.md
+diff --git a/docs/languages-frameworks/idris2.section.md b/docs/languages-frameworks/idris2.section.md
+diff --git a/docs/languages-frameworks/index.md b/docs/languages-frameworks/index.md
+diff --git a/docs/languages-frameworks/ios.section.md b/docs/languages-frameworks/ios.section.md
+diff --git a/docs/languages-frameworks/java.section.md b/docs/languages-frameworks/java.section.md
+diff --git a/docs/languages-frameworks/javascript.section.md b/docs/languages-frameworks/javascript.section.md
+diff --git a/docs/languages-frameworks/julia.section.md b/docs/languages-frameworks/julia.section.md
+diff --git a/docs/languages-frameworks/lisp.section.md b/docs/languages-frameworks/lisp.section.md
+diff --git a/docs/languages-frameworks/lua.section.md b/docs/languages-frameworks/lua.section.md
+diff --git a/docs/languages-frameworks/maven.section.md b/docs/languages-frameworks/maven.section.md
+diff --git a/docs/languages-frameworks/nim.section.md b/docs/languages-frameworks/nim.section.md
+diff --git a/docs/languages-frameworks/ocaml.section.md b/docs/languages-frameworks/ocaml.section.md
+diff --git a/docs/languages-frameworks/octave.section.md b/docs/languages-frameworks/octave.section.md
+diff --git a/docs/languages-frameworks/perl.section.md b/docs/languages-frameworks/perl.section.md
+diff --git a/docs/languages-frameworks/php.section.md b/docs/languages-frameworks/php.section.md
+diff --git a/docs/languages-frameworks/pkg-config.section.md b/docs/languages-frameworks/pkg-config.section.md
+diff --git a/docs/languages-frameworks/python.section.md b/docs/languages-frameworks/python.section.md
+diff --git a/docs/languages-frameworks/qt.section.md b/docs/languages-frameworks/qt.section.md
+diff --git a/docs/languages-frameworks/r.section.md b/docs/languages-frameworks/r.section.md
+diff --git a/docs/languages-frameworks/ruby.section.md b/docs/languages-frameworks/ruby.section.md
+diff --git a/docs/languages-frameworks/rust.section.md b/docs/languages-frameworks/rust.section.md
+diff --git a/docs/languages-frameworks/swift.section.md b/docs/languages-frameworks/swift.section.md
+diff --git a/docs/languages-frameworks/texlive.section.md b/docs/languages-frameworks/texlive.section.md
+diff --git a/docs/languages-frameworks/titanium.section.md b/docs/languages-frameworks/titanium.section.md
+diff --git a/docs/languages-frameworks/vim.section.md b/docs/languages-frameworks/vim.section.md
+diff --git a/docs/lib.md b/docs/lib.md
+diff --git a/docs/manpage-urls.json b/docs/manpage-urls.json
+diff --git a/docs/manual.md.in b/docs/manual.md.in
+diff --git a/docs/media/botnix_simple_narrow_bw_1000w.png b/docs/media/botnix_simple_narrow_bw_1000w.png
+diff --git a/docs/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png b/docs/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+diff --git a/docs/module-system/module-system.chapter.md b/docs/module-system/module-system.chapter.md
+diff --git a/docs/old/cross.txt b/docs/old/cross.txt
+diff --git a/docs/overrides.css b/docs/overrides.css
+diff --git a/docs/packages/cataclysm-dda.section.md b/docs/packages/cataclysm-dda.section.md
+diff --git a/docs/packages/citrix.section.md b/docs/packages/citrix.section.md
+diff --git a/docs/packages/darwin-builder.section.md b/docs/packages/darwin-builder.section.md
+diff --git a/docs/packages/dlib.section.md b/docs/packages/dlib.section.md
+diff --git a/docs/packages/eclipse.section.md b/docs/packages/eclipse.section.md
+diff --git a/docs/packages/elm.section.md b/docs/packages/elm.section.md
+diff --git a/docs/packages/emacs.section.md b/docs/packages/emacs.section.md
+diff --git a/docs/packages/etc-files.section.md b/docs/packages/etc-files.section.md
+diff --git a/docs/packages/firefox.section.md b/docs/packages/firefox.section.md
+diff --git a/docs/packages/fish.section.md b/docs/packages/fish.section.md
+diff --git a/docs/packages/fuse.section.md b/docs/packages/fuse.section.md
+diff --git a/docs/packages/ibus.section.md b/docs/packages/ibus.section.md
+diff --git a/docs/packages/index.md b/docs/packages/index.md
+diff --git a/docs/packages/kakoune.section.md b/docs/packages/kakoune.section.md
+diff --git a/docs/packages/linux.section.md b/docs/packages/linux.section.md
+diff --git a/docs/packages/locales.section.md b/docs/packages/locales.section.md
+diff --git a/docs/packages/nginx.section.md b/docs/packages/nginx.section.md
+diff --git a/docs/packages/opengl.section.md b/docs/packages/opengl.section.md
+diff --git a/docs/packages/shell-helpers.section.md b/docs/packages/shell-helpers.section.md
+diff --git a/docs/packages/steam.section.md b/docs/packages/steam.section.md
+diff --git a/docs/packages/urxvt.section.md b/docs/packages/urxvt.section.md
+diff --git a/docs/packages/weechat.section.md b/docs/packages/weechat.section.md
+diff --git a/docs/packages/xorg.section.md b/docs/packages/xorg.section.md
+diff --git a/docs/preface.chapter.md b/docs/preface.chapter.md
+diff --git a/docs/shell.nix b/docs/shell.nix
+diff --git a/docs/stdenv.md b/docs/stdenv.md
+diff --git a/docs/stdenv/cross-compilation.chapter.md b/docs/stdenv/cross-compilation.chapter.md
+diff --git a/docs/stdenv/meta.chapter.md b/docs/stdenv/meta.chapter.md
+diff --git a/docs/stdenv/multiple-output.chapter.md b/docs/stdenv/multiple-output.chapter.md
+diff --git a/docs/stdenv/platform-notes.chapter.md b/docs/stdenv/platform-notes.chapter.md
+diff --git a/docs/stdenv/stdenv.chapter.md b/docs/stdenv/stdenv.chapter.md
+diff --git a/docs/style.css b/docs/style.css
+diff --git a/docs/stylesheets/extra.css b/docs/stylesheets/extra.css
+diff --git a/docs/tests/manpage-urls.py b/docs/tests/manpage-urls.py
+diff --git a/docs/using-nixpkgs.md b/docs/using-nixpkgs.md
+diff --git a/docs/using/configuration.chapter.md b/docs/using/configuration.chapter.md
+diff --git a/docs/using/overlays.chapter.md b/docs/using/overlays.chapter.md
+diff --git a/docs/using/overrides.chapter.md b/docs/using/overrides.chapter.md
+diff --git a/docs/using/platform-support.chapter.md b/docs/using/platform-support.chapter.md
+diff --git a/mkdocs.yml b/mkdocs.yml
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/afce74200be2f928f72399ad074dcdc6b101f38c.patch

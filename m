@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vesktop settings missing in vesktop menu
-Date: Thu, 09 May 2024 21:08:38 +0000
-Message-ID: <310227.c2103423118@nixpkgs.nixlore.dev>
-In-Reply-To: <310227@nixpkgs.nixlore.dev>
-References: <310227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-ls: 0.0.15 -> 0.0.16
+Date: Thu, 09 May 2024 21:09:33 +0000
+Message-ID: <310381.r2048844429@nixpkgs.nixlore.dev>
+In-Reply-To: <310381@nixpkgs.nixlore.dev>
+References: <310381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310227#issuecomment-2103423118
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310381#pullrequestreview-2048844429
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I sadly can't reproduce this. Can one of you check the JavaScript console by pressing `Ctrl` + `Shift` + `I`
+Approved.
+
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

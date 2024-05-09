@@ -1,56 +1,58 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{glyphslib, glyphsets}: update to unbreak
+Subject: [PATCH 1/1] tbs: 20231210 -> 20240506
 Date: Thu, 09 May 2024 06:12:56 +0000
-Message-ID: <310282.c2102012610@nixpkgs.nixlore.dev>
-In-Reply-To: <310282@nixpkgs.nixlore.dev>
-References: <310282@nixpkgs.nixlore.dev>
+Message-ID: <310283.patch.7d414b938fa3@nixpkgs.nixlore.dev>
+In-Reply-To: <310283@nixpkgs.nixlore.dev>
+References: <310283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310282#issuecomment-2102012610
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310283/commits/7d414b938fa31580fc3352465eeb2a2fde31f201
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrating fontmake to pyproject fixes the immediate build error but now needs updated dependencies from staging-next and an update to ufo2ft which needs to go thru staging. fira-math fails due to fontmake (also broken on master)
+---
+ pkgs/os-specific/linux/tbs/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build:
-
-- fira-math
-- python311Packages.fontmake
-- python311Packages.fontmake.dist
-- python312Packages.fontmake
-- python312Packages.fontmake.dist
-
-  28 packages built:
-
-- fontbakery (python311Packages.fontbakery)
-- fontbakery.dist (python311Packages.fontbakery.dist)
-- python311Packages.babelfont
-- python311Packages.babelfont.dist
-- python311Packages.collidoscope
-- python311Packages.collidoscope.dist
-- python311Packages.fontfeatures
-- python311Packages.fontfeatures.dist
-- python311Packages.glyphsets
-- python311Packages.glyphsets.dist
-- python311Packages.glyphslib
-- python311Packages.glyphslib.dist
-- python311Packages.glyphtools
-- python311Packages.glyphtools.dist
-- python312Packages.babelfont
-- python312Packages.babelfont.dist
-- python312Packages.collidoscope
-- python312Packages.collidoscope.dist
-- python312Packages.fontbakery
-- python312Packages.fontbakery.dist
-- python312Packages.fontfeatures
-- python312Packages.fontfeatures.dist
-- python312Packages.glyphsets
-- python312Packages.glyphsets.dist
-- python312Packages.glyphslib
-- python312Packages.glyphslib.dist
-- python312Packages.glyphtools
-- python312Packages.glyphtools.dist
+diff --git a/pkgs/os-specific/linux/tbs/default.nix b/pkgs/os-specific/linux/tbs/default.nix
+index 5805a400c1e2..4d4a1a96ce5f 100644
+--- a/pkgs/os-specific/linux/tbs/default.nix
++++ b/pkgs/os-specific/linux/tbs/default.nix
+@@ -5,22 +5,22 @@ let
+     name = repo;
+     owner = "tbsdtv";
+     repo = "linux_media";
+-    rev = "d0a7e44358f28064697e0eed309db03166dcd83b";
+-    hash = "sha256-BTHlnta5qv2bdPjD2bButwYGpwR/bq99/AUoZqTHHYw=";
++    rev = "d8d1ff33c0c47e34fe3e860b52b4d6c457520866";
++    hash = "sha256-1Z9itZ5GFpfUeRtp5xTnS+I91LUZLDhsEcF2v8ThaCs=";
+   };
+ 
+   build = fetchFromGitHub rec {
+     name = repo;
+     owner = "tbsdtv";
+     repo = "media_build";
+-    rev = "88764363a3e3d36b3c59a0a2bf2244e262035d47";
+-    hash = "sha256-LFTxYVPudflxqYTSBIDNkTrGs09MOuYBXwpGYqWfEFQ=";
++    rev = "8cd12a6e90999f3a341018812a5d66d7e6b30913";
++    hash = "sha256-+I0NrML54ni37qgDHbRUQiLmmw/UZgXmoFoiDNDeH5A=";
+   };
+ 
+ in
+ stdenv.mkDerivation {
+   pname = "tbs";
+-  version = "20231210-${kernel.version}";
++  version = "20240506-${kernel.version}";
+ 
+   srcs = [ media build ];
+   sourceRoot = build.name;
+@@ -66,6 +66,6 @@ stdenv.mkDerivation {
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ ck3d ];
+     priority = -1;
+-    broken = kernel.kernelOlder "4.14" || kernel.kernelAtLeast "6.6";
++    broken = kernel.kernelOlder "4.14" || kernel.kernelAtLeast "6.9";
+   };
+ }

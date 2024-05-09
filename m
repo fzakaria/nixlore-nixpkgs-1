@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] galene: 0.8.1 -> 0.8.2
-Date: Thu, 09 May 2024 05:23:56 +0000
-Message-ID: <310278.patch.d14678461f9a@nixpkgs.nixlore.dev>
-In-Reply-To: <310278@nixpkgs.nixlore.dev>
-References: <310278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halo: init at 2.15.1
+Date: Thu, 09 May 2024 05:34:46 +0000
+Message-ID: <310156.rc1594986000@nixpkgs.nixlore.dev>
+In-Reply-To: <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
+References: <310156@nixpkgs.nixlore.dev> <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310278/commits/d14678461f9a10586367b4658cdf4b1d94d949de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1594986000
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/galene/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  meta = {
+> +    homepage = "https://www.halo.run";
+> +    description = "Self-hosted dynamic blogging program";
+> +    maintainers = with lib.maintainers; [ yah ];
+> +    license = lib.licenses.gpl3Only;
+> +    platforms = [ "aarch64-linux" "x86_64-linux" ];
+> +    mainProgram = "halo";
 
-diff --git a/pkgs/servers/web-apps/galene/default.nix b/pkgs/servers/web-apps/galene/default.nix
-index 73503242378a..cdbdd675a92d 100644
---- a/pkgs/servers/web-apps/galene/default.nix
-+++ b/pkgs/servers/web-apps/galene/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "galene";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "jech";
-     repo = "galene";
-     rev = "galene-${version}";
--    hash = "sha256-CeyxeZPvClKxjEU5GYqZzV2SCyHNAktHNQbmN9wUa+4=";
-+    hash = "sha256-536n2ZCKlWDV9MqiNBpWocwnDUFekRcN+N5DuIzq9a4=";
-   };
- 
--  vendorHash = "sha256-NT6bNVoh26I4z/QUSJWwF5YDuzf3LUc/7OQgtslc4ME=";
-+  vendorHash = "sha256-J0pQm2TqlYwtMNuR/53SnpAwl9L9rq7FpVd3F9M0qso=";
- 
-   ldflags = [ "-s" "-w" ];
-   preCheck = "export TZ=UTC";
+```suggestion
+    mainProgram = "halo";
+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+```
+
+https://github.com/NixOS/nixpkgs/blob/1b8f21cb6152b964662fd5c79b54b3b52eb00368/doc/stdenv/meta.chapter.md#source-provenance-sec-meta-sourceprovenance

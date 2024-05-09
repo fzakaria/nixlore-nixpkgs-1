@@ -1,17 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 1.39.0 -> 1.45.1
-Date: Thu, 09 May 2024 19:13:34 +0000
-Message-ID: <309402.c2103263827@nixpkgs.nixlore.dev>
-In-Reply-To: <309402@nixpkgs.nixlore.dev>
-References: <309402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 124.0.2478.67 -> 124.0.2478.80
+Date: Thu, 09 May 2024 19:31:16 +0000
+Message-ID: <309246.c2103288557@nixpkgs.nixlore.dev>
+In-Reply-To: <309246@nixpkgs.nixlore.dev>
+References: <309246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309402#issuecomment-2103263827
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309246#issuecomment-2103288557
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-Looks like github ate the webhook for ofborg... retriggering...
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-309246-to-release-23.11 origin/release-23.11
+cd .worktree/backport-309246-to-release-23.11
+git switch --create backport-309246-to-release-23.11
+git cherry-pick -x ef3ee8602ed4d47caead727855c7e2e5e6d474f8
+```

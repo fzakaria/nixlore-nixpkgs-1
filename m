@@ -1,17 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nekoray: enable strictDeps, fix dependency location
-Date: Thu, 09 May 2024 00:18:19 +0000
-Message-ID: <310206.r2046953859@nixpkgs.nixlore.dev>
-In-Reply-To: <310206@nixpkgs.nixlore.dev>
-References: <310206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Update liquidsoap and its dependencies
+Date: Thu, 09 May 2024 00:20:50 +0000
+Message-ID: <310112.rc1594829695@nixpkgs.nixlore.dev>
+In-Reply-To: <310112.rc1594331450@nixpkgs.nixlore.dev>
+References: <310112@nixpkgs.nixlore.dev> <310112.rc1594331450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310206#pullrequestreview-2046953859
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310112#discussion_r1594829695
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/ffmpeg/base.nix b/pkgs/development/ocaml-modules/ffmpeg/base.nix
+> @@ -1,13 +1,13 @@
+> [...]
+> +  version = "1.1.11";
+>  
+>    src = fetchFromGitHub {
+>      owner = "savonet";
+>      repo = "ocaml-ffmpeg";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-XqZATaxpW0lEdrRTXVTc0laQAx437+eoa/zOzZV1kHk=";
+> +    rev = "refs/tags/v${version}";
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+> Is there a branch with the same name?
+
+Yes

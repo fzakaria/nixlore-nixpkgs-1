@@ -1,70 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.todoist-api-python: 2.1.3 -> 2.1.4
-Date: Thu, 09 May 2024 15:49:18 +0000
-Message-ID: <310358.patch.228dc4659d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <310358@nixpkgs.nixlore.dev>
-References: <310358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.100 -> 1.34.101
+Date: Thu, 09 May 2024 15:49:38 +0000
+Message-ID: <310359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310358/commits/228dc4659d0dd7fd8c15788b5fb8e1a9538d747f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310359
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Doist/todoist-api-python/compare/refs/tags/v2.1.3...v2.1.4
+## Description of changes
 
-Changelog: https://github.com/Doist/todoist-api-python/blob/v2.1.4/CHANGELOG.md
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../todoist-api-python/default.nix            | 22 +++++--------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/todoist-api-python/default.nix b/pkgs/development/python-modules/todoist-api-python/default.nix
-index 1c4ff4eafcd8..c5368ec677a0 100644
---- a/pkgs/development/python-modules/todoist-api-python/default.nix
-+++ b/pkgs/development/python-modules/todoist-api-python/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   poetry-core,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -13,30 +12,21 @@
- 
- buildPythonPackage rec {
-   pname = "todoist-api-python";
--  version = "2.1.3";
--  format = "pyproject";
-+  version = "2.1.4";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "Doist";
--    repo = pname;
-+    repo = "todoist-api-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Xi3B/Nl5bMbW0lYwrkEbBgFTEl07YkFyN18kN0WyGyw=";
-+    hash = "sha256-CyIruMXz5zpDYUHknyFc4feD2rGQ3V4gifwrEqzFTFU=";
-   };
- 
--  patches = [
--    # Switch to poetry-core, https://github.com/Doist/todoist-api-python/pull/81
--    (fetchpatch {
--      name = "switch-to-poetry-core.patch";
--      url = "https://github.com/Doist/todoist-api-python/commit/42288e066d2f0c69611ab50cb57ca98b8c6bd1ca.patch";
--      hash = "sha256-yq+VVvjPYywvUn+ydyWVQPkiYPYWe9U6w38G54L2lkE=";
--    })
--  ];
--
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [ requests ];
-+  dependencies = [ requests ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310359
+base-commit: c54f029eb96f7e16dfa3d9b0fcffd0443db7abe8

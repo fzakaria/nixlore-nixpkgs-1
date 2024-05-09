@@ -1,73 +1,63 @@
-From: "Emily Trau" <me@angus.ws>
+From: "vringar" <git@zabka.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ghidra-extensions.machinelearning: init at 11.0.2
-Date: Thu, 09 May 2024 14:16:23 +0000
-Message-ID: <310343.patch.0c4afba0b342@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] make vringar maintainer
+Date: Thu, 09 May 2024 14:16:24 +0000
+Message-ID: <310343.patch.a44a2981efcd@nixpkgs.nixlore.dev>
 In-Reply-To: <310343@nixpkgs.nixlore.dev>
 References: <310343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343/commits/0c4afba0b34275f3ea8fd8468a561db87a7f6241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343/commits/a44a2981efcd3f964434f600efeddb6cb14a88e7
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ghidra/extensions.nix     |  2 ++
- .../extensions/machinelearning/default.nix    | 34 +++++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/security/ghidra/extensions/machinelearning/default.nix
+ maintainers/maintainer-list.nix                | 6 ++++++
+ pkgs/tools/security/ghidra/build-extension.nix | 2 +-
+ pkgs/tools/security/ghidra/build.nix           | 2 +-
+ 3 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/ghidra/extensions.nix b/pkgs/tools/security/ghidra/extensions.nix
-index e282b9b16f93..3f30dd8ab40a 100644
---- a/pkgs/tools/security/ghidra/extensions.nix
-+++ b/pkgs/tools/security/ghidra/extensions.nix
-@@ -7,6 +7,8 @@ lib.makeScope newScope (self: {
- 
-   gnudisassembler = self.callPackage ./extensions/gnudisassembler { inherit ghidra; };
- 
-+  machinelearning = self.callPackage ./extensions/machinelearning { inherit ghidra; };
-+
-   sleighdevtools = self.callPackage ./extensions/sleighdevtools { inherit ghidra; };
- 
- })
-diff --git a/pkgs/tools/security/ghidra/extensions/machinelearning/default.nix b/pkgs/tools/security/ghidra/extensions/machinelearning/default.nix
-new file mode 100644
-index 000000000000..ba1e315c7512
---- /dev/null
-+++ b/pkgs/tools/security/ghidra/extensions/machinelearning/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildGhidraExtension
-+, ghidra
-+}:
-+
-+buildGhidraExtension {
-+  pname = "machinelearning";
-+  version = lib.getVersion ghidra;
-+
-+  src = "${ghidra}/lib/ghidra/Extensions/Ghidra/${ghidra.distroPrefix}_MachineLearning.zip";
-+  dontUnpack = true;
-+
-+  # Built as part ghidra
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/ghidra/Ghidra/Extensions
-+    unzip -d $out/lib/ghidra/Ghidra/Extensions $src
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    inherit (ghidra.meta) homepage license;
-+    description = "Finds functions using ML";
-+    downloadPage = "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Extensions/MachineLearning";
-+    sourceProvenance = with sourceTypes; [
-+      fromSource
-+      binaryBytecode  # deps
-+    ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6755910f1a8f..c02ff746dcdd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21576,6 +21576,12 @@
+     name = "Kostas Karachalios";
+     githubId = 81346;
+   };
++  vringar = {
++    email = "git@zabka.it";
++    github = "vringar";
++    name = "Stefan Zabka";
++    githubId = 13276717;
 +  };
-+}
+   vrthra = {
+     email = "rahul@gopinath.org";
+     github = "vrthra";
+diff --git a/pkgs/tools/security/ghidra/build-extension.nix b/pkgs/tools/security/ghidra/build-extension.nix
+index dfec17d8834a..373f35784e54 100644
+--- a/pkgs/tools/security/ghidra/build-extension.nix
++++ b/pkgs/tools/security/ghidra/build-extension.nix
+@@ -9,7 +9,7 @@
+ let
+   metaCommon = oldMeta:
+     oldMeta // (with lib; {
+-      maintainers = (oldMeta.maintainers or []) ++ (with maintainers; [ emilytrau ]);
++      maintainers = (oldMeta.maintainers or []) ++ (with maintainers; [ vringar ]);
+       platforms = oldMeta.platforms or ghidra.meta.platforms;
+     });
+ 
+diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+index fe4d37c6a9f2..c0a8dca4cd0e 100644
+--- a/pkgs/tools/security/ghidra/build.nix
++++ b/pkgs/tools/security/ghidra/build.nix
+@@ -215,7 +215,7 @@ in stdenv.mkDerivation (finalAttrs: {
+       binaryBytecode  # deps
+     ];
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ roblabla emilytrau ];
++    maintainers = with maintainers; [ roblabla vringar ];
+     broken = stdenv.isDarwin && stdenv.isx86_64;
+   };
+ 

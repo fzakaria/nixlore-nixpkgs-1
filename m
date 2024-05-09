@@ -1,15 +1,19 @@
-From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
+From: "admercs" <admercs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: 4.9.2 -> 4.9.3
-Date: Thu, 09 May 2024 22:27:10 +0000
-Message-ID: <310384.closed.1715293630@nixpkgs.nixlore.dev>
-In-Reply-To: <310384@nixpkgs.nixlore.dev>
-References: <310384@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/79] Admercs patch 1
+Date: Thu, 09 May 2024 22:30:16 +0000
+Message-ID: <310445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310384
-X-GitHub-Login: FedX-sudo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445
+X-GitHub-Login: admercs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## Description of changes
+
+Commented something out.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310445
+base-commit: 901fa83cc0fe832ed45960fc4cc35f2acbd9a2c8

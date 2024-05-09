@@ -1,37 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python312Packages.superqt: disable pythonImportsCheck
+Subject: [PATCH 6/6] pretalx: adopt and set up code ownership
 Date: Thu, 09 May 2024 15:57:09 +0000
-Message-ID: <310365.patch.69b1f5cbc9dd@nixpkgs.nixlore.dev>
-In-Reply-To: <310365@nixpkgs.nixlore.dev>
-References: <310365@nixpkgs.nixlore.dev>
+Message-ID: <310366.patch.622af635bb4e@nixpkgs.nixlore.dev>
+In-Reply-To: <310366@nixpkgs.nixlore.dev>
+References: <310366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310365/commits/69b1f5cbc9dd7975b24def71b051ffd137a30fec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310366/commits/622af635bb4e1c65b39bba4a0cbcb0334edb4952
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Segmentation faults on Python 3.11 and 3.12
 ---
- pkgs/development/python-modules/superqt/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .github/CODEOWNERS                          | 3 +++
+ nixos/modules/services/web-apps/pretalx.nix | 2 +-
+ pkgs/by-name/pr/pretalx/package.nix         | 2 +-
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
-index 032c4e13bb49..7012efc0e906 100644
---- a/pkgs/development/python-modules/superqt/default.nix
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -51,9 +51,11 @@ buildPythonPackage rec {
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 3d45e69971b1..71176023cc74 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -345,8 +345,11 @@ pkgs/development/tools/continuous-integration/buildbot @Mic92 @zowoq
  
-   nativeCheckInputs = [ pytestCheckHook ];
+ # Pretix
+ pkgs/by-name/pr/pretix/ @mweinelt
++pkgs/by-name/pr/pretalx/ @mweinelt
+ nixos/modules/services/web-apps/pretix.nix @mweinelt
++nixos/modules/services/web-apps/pretalx.nix @mweinelt
+ nixos/tests/web-apps/pretix.nix @mweinelt
++nixos/tests/web-apps/pretalx.nix @mweinelt
  
--  doCheck = false; # Segfaults...
-+  # Segmentation fault
-+  doCheck = false;
+ # incus/lxc/lxd
+ nixos/maintainers/scripts/lxd/          @adamcstephens
+diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+index ee1236391d81..d0b1512f77c5 100644
+--- a/nixos/modules/services/web-apps/pretalx.nix
++++ b/nixos/modules/services/web-apps/pretalx.nix
+@@ -24,7 +24,7 @@ in
  
--  pythonImportsCheck = [ "superqt" ];
-+  # Segmentation fault
-+  # pythonImportsCheck = [ "superqt" ];
- 
+ {
    meta = with lib; {
-     description = "Missing widgets and components for Qt-python (napari/superqt)";
+-    maintainers = teams.c3d2.members;
++    maintainers = with maintainers; [ hexa] ++ teams.c3d2.members;
+   };
+ 
+   options.services.pretalx = {
+diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
+index 266beb9364ba..78b2f8d4df0b 100644
+--- a/pkgs/by-name/pr/pretalx/package.nix
++++ b/pkgs/by-name/pr/pretalx/package.nix
+@@ -42,7 +42,7 @@ let
+     homepage = "https://github.com/pretalx/pretalx";
+     changelog = "https://docs.pretalx.org/en/latest/changelog.html";
+     license = licenses.asl20;
+-    maintainers = teams.c3d2.members;
++    maintainers = with maintainers; [ hexa] ++ teams.c3d2.members;
+     platforms = platforms.linux;
+   };
+ 

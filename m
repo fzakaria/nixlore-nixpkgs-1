@@ -1,54 +1,60 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: throttled: service fails to start (python/ introspection typelib missing at runtime)
-Date: Thu, 09 May 2024 18:51:40 +0000
-Message-ID: <310408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quickemu: 4.9.2 -> 4.9.4
+Date: Thu, 09 May 2024 18:52:41 +0000
+Message-ID: <310409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310408
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310409
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-This is on nixos-unstable: b211b392
+New upstream release of Quickemu, which changes how some of the internals work which is why the dependencies have changed.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. try to activate a system with throttled enabled
-```
+- https://github.com/quickemu-project/quickemu/releases/tag/4.9.3
 
-× throttled.service - Stop Intel throttling
-     Loaded: loaded (/etc/systemd/system/throttled.service; enabled; preset: enabled)
-    Drop-In: /nix/store/vv1i9gmp6pshdjzhbicwd6vrimh8dffl-system-units/throttled.service.d
-             └─overrides.conf
-     Active: failed (Result: exit-code) since Thu 2024-05-09 11:49:45 PDT; 87ms ago
-   Duration: 112ms
-    Process: 117803 ExecStart=/nix/store/0h35zm7gfa42sy5rvy523wryxgg6mwp1-throttled-0.10.0/bin/throttled.py (code=exited, status=1/FAILURE)
-   Main PID: 117803 (code=exited, status=1/FAILURE)
-         IP: 0B in, 0B out
-        CPU: 95ms
+I am the upstream developer of Quickemu and I've added myself as a maintainer.
 
-May 09 11:49:45 xeep systemd[1]: Started Stop Intel throttling.
-May 09 11:49:45 xeep throttled.py[117803]: Traceback (most recent call last):
-May 09 11:49:45 xeep throttled.py[117803]:   File "/nix/store/0h35zm7gfa42sy5rvy523wryxgg6mwp1-throttled-0.10.0/bin/.throttled.py-wrapped", line 25, in <module>
-May 09 11:49:45 xeep throttled.py[117803]:     from gi.repository import GLib
-May 09 11:49:45 xeep throttled.py[117803]:   File "/nix/store/40cddha2iiqzbqd6dpal3rlrgvb4p0yc-python3.11-pygobject-3.48.2/lib/python3.11/site-packages/gi/importer.py", line 133, in create_module
-May 09 11:49:45 xeep throttled.py[117803]:     raise ImportError('cannot import name %s, '
-May 09 11:49:45 xeep throttled.py[117803]: ImportError: cannot import name GLib, introspection typelib not found
-May 09 11:49:45 xeep systemd[1]: throttled.service: Main process exited, code=exited, status=1/FAILURE
-May 09 11:49:45 xeep systemd[1]: throttled.service: Failed with result 'exit-code'.
-```
-### Expected behavior
-It works.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- quickemu
+- quickgui
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/310408
+GitHub: https://github.com/NixOS/nixpkgs/pull/310409
+base-commit: cc40af1ab3e545191fe25aeef2e82df3c9f79417

@@ -1,48 +1,51 @@
-From: "John Napoli" <jnapoli@itsporkroll.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-vpn: 2024.1 -> 2024.3
-Date: Thu, 09 May 2024 22:06:38 +0000
-Message-ID: <310441.patch.063e7c664794@nixpkgs.nixlore.dev>
-In-Reply-To: <310441@nixpkgs.nixlore.dev>
-References: <310441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacarte: init at 3.52.0
+Date: Thu, 09 May 2024 22:14:01 +0000
+Message-ID: <310442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310441/commits/063e7c6647947252ec352978f3ccdef0fa481672
-X-GitHub-Login: DogeRam1500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310442
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mullvad-vpn/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index 6c3f30266e14..8ea081575441 100644
---- a/pkgs/applications/networking/mullvad-vpn/default.nix
-+++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -64,7 +64,11 @@ let
-     systemd
-   ];
- 
-+<<<<<<< HEAD
-   version = "2024.1";
-+=======
-+  version = "2024.3";
-+>>>>>>> 5c584ea4b0ee (mullvad-vpn: 2024.1 -> 2024.3)
- 
-   selectSystem = attrs: attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-@@ -74,8 +78,13 @@ let
-   };
- 
-   hash = selectSystem {
-+<<<<<<< HEAD
-     x86_64-linux = "sha256-io6ROUHoSBij1ah6yi1Gbni6yWVVoYZKUd7BR+GXKLg=";
-     aarch64-linux = "sha256-bzKTASfqjmjyKZecr8MGaChd6g48aQhfpuc+gUqwoPI=";
-+=======
-+    x86_64-linux = "sha256-LfuLBYGHlVEcVpHSdRSAEf9D7QChRd/fhx8EoCBZbSc=";
-+    aarch64-linux = "sha256-7uUgewZ9KVLyMUax6u0R6ZN1YS3L4c43meVqJQD77lA=";
-+>>>>>>> 5c584ea4b0ee (mullvad-vpn: 2024.1 -> 2024.3)
-   };
- in
- 
+Adds Alacarte, a menu editor for GNOME using the freedesktop.org menu specification.
+
+Closes #310382
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310442
+base-commit: 9defb411b4a6639ecff3f2f4757f88514289b6c2

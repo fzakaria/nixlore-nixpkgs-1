@@ -1,32 +1,82 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbluray: fix withJava
-Date: Thu, 09 May 2024 22:44:41 +0000
-Message-ID: <310447.patch.9f796ed55e22@nixpkgs.nixlore.dev>
-In-Reply-To: <310447@nixpkgs.nixlore.dev>
-References: <310447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.3 -> 0.4.4
+Date: Thu, 09 May 2024 22:49:34 +0000
+Message-ID: <310440.c2103565900@nixpkgs.nixlore.dev>
+In-Reply-To: <310440@nixpkgs.nixlore.dev>
+References: <310440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310447/commits/9f796ed55e22fbb441f8ad2ff8c5d2892ae88945
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310440#issuecomment-2103565900
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds okay without this, but doesn’t actually work. Was removed in
-616f7e3b7e9287ac309f1d397d76aebe22b02d4e.
----
- pkgs/development/libraries/libbluray/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 310440` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libbluray/default.nix b/pkgs/development/libraries/libbluray/default.nix
-index f50172851d61..672908281b0e 100644
---- a/pkgs/development/libraries/libbluray/default.nix
-+++ b/pkgs/development/libraries/libbluray/default.nix
-@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = lib.optional withAACS libaacs;
- 
-+  env.JAVA_HOME = lib.optionalString withJava jdk17.home; # Fails at runtime without this
-   env.NIX_LDFLAGS = lib.optionalString withAACS "-L${libaacs}/lib -laacs"
-     + lib.optionalString withBDplus " -L${libbdplus}/lib -lbdplus";
- 
+  16 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- sasview
+- sasview.dist
+
+  45 packages built:
+
+- nbqa
+- nbqa.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- shell-gpt
+- shell-gpt.dist
+- vunnel
+- vunnel.dist

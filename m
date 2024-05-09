@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytest-playwright: 0.4.4 -> 0.5.0
-Date: Thu, 09 May 2024 15:40:29 +0000
-Message-ID: <309901.merged.1715269229@nixpkgs.nixlore.dev>
-In-Reply-To: <309901@nixpkgs.nixlore.dev>
-References: <309901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ags: 1.8.0 -> 1.8.2
+Date: Thu, 09 May 2024 15:40:56 +0000
+Message-ID: <309806.merged.1715269256@nixpkgs.nixlore.dev>
+In-Reply-To: <309806@nixpkgs.nixlore.dev>
+References: <309806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309901
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309806
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 777bb8f017c90b48b6ac319d7b3c0d7f4d5abdbe.
+Merged into master as 194e56c326d12d192c828b920a113046db9fca4f.

@@ -1,54 +1,47 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] deepin.dtk6gui: init at 6.0.15
-Date: Thu, 09 May 2024 09:11:34 +0000
-Message-ID: <310294.patch.bdc7fd3ca999@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] deepin.dtk6widget: init at 6.0.15
+Date: Thu, 09 May 2024 09:11:35 +0000
+Message-ID: <310294.patch.703ccfb34aa3@nixpkgs.nixlore.dev>
 In-Reply-To: <310294@nixpkgs.nixlore.dev>
 References: <310294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310294/commits/bdc7fd3ca999ed697e19404f6ed4407d81f3f0e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310294/commits/703ccfb34aa3bdfc61399e53c72a671dc48958a8
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/default.nix              |  3 +-
- .../deepin/library/dtk6gui/default.nix        | 74 +++++++++++++++++++
- .../library/dtk6gui/fix-pkgconfig-path.patch  | 16 ++++
- .../deepin/library/dtk6gui/fix-pri-path.patch | 17 +++++
- 4 files changed, 109 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/desktops/deepin/library/dtk6gui/default.nix
- create mode 100644 pkgs/desktops/deepin/library/dtk6gui/fix-pkgconfig-path.patch
- create mode 100644 pkgs/desktops/deepin/library/dtk6gui/fix-pri-path.patch
+ pkgs/desktops/deepin/default.nix              |  1 +
+ .../deepin/library/dtk6widget/default.nix     | 83 +++++++++++++++++++
+ .../dtk6widget/fix-build-on-qt-6_7.patch      | 20 +++++
+ .../dtk6widget/fix-pkgconfig-path.patch       | 14 ++++
+ .../library/dtk6widget/fix-pri-path.patch     | 17 ++++
+ 5 files changed, 135 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/library/dtk6widget/default.nix
+ create mode 100644 pkgs/desktops/deepin/library/dtk6widget/fix-build-on-qt-6_7.patch
+ create mode 100644 pkgs/desktops/deepin/library/dtk6widget/fix-pkgconfig-path.patch
+ create mode 100644 pkgs/desktops/deepin/library/dtk6widget/fix-pri-path.patch
 
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 2b4a78283478..234cad9d4b6a 100644
+index 234cad9d4b6a..b0249c0f4625 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -7,7 +7,6 @@ let
-     #### LIBRARIES
-     dtkcommon = callPackage ./library/dtkcommon { };
-     dtkcore = callPackage ./library/dtkcore { };
--    dtk6core = callPackage ./library/dtk6core { };
-     dtkgui = callPackage ./library/dtkgui { };
-     dtkwidget = callPackage ./library/dtkwidget { };
-     dtkdeclarative = callPackage ./library/dtkdeclarative { };
-@@ -24,6 +23,8 @@ let
-     image-editor = callPackage ./library/image-editor { };
-     udisks2-qt5 = callPackage ./library/udisks2-qt5 { };
+@@ -25,6 +25,7 @@ let
      util-dfm = callPackage ./library/util-dfm { };
-+    dtk6core = callPackage ./library/dtk6core { };
-+    dtk6gui = callPackage ./library/dtk6gui { };
+     dtk6core = callPackage ./library/dtk6core { };
+     dtk6gui = callPackage ./library/dtk6gui { };
++    dtk6widget = callPackage ./library/dtk6widget { };
  
      #### CORE
      deepin-kwin = callPackage ./core/deepin-kwin { };
-diff --git a/pkgs/desktops/deepin/library/dtk6gui/default.nix b/pkgs/desktops/deepin/library/dtk6gui/default.nix
+diff --git a/pkgs/desktops/deepin/library/dtk6widget/default.nix b/pkgs/desktops/deepin/library/dtk6widget/default.nix
 new file mode 100644
-index 000000000000..73638c39e62f
+index 000000000000..3c1870581988
 --- /dev/null
-+++ b/pkgs/desktops/deepin/library/dtk6gui/default.nix
-@@ -0,0 +1,74 @@
++++ b/pkgs/desktops/deepin/library/dtk6widget/default.nix
+@@ -0,0 +1,83 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
@@ -56,48 +49,57 @@ index 000000000000..73638c39e62f
 +, pkg-config
 +, doxygen
 +, qt6Packages
-+, dtk6core
-+, librsvg
++, dtk6gui
++, cups
++, libstartup_notification
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "dtk6gui";
++  pname = "dtk6widget";
 +  version = "6.0.15";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
-+    repo = "dtk6gui";
++    repo = "dtk6widget";
 +    rev = finalAttrs.version;
-+    hash = "sha256-B/A3VXPCon+NIUhO+IVGoojACVjut2h0nH5pLdJYufw=";
++    hash = "sha256-QCdRjkD4JTPecLeZK+Y5U/H9pBgKI4DHRuchz/GymWQ=";
 +  };
 +
 +  patches = [
 +    ./fix-pkgconfig-path.patch
 +    ./fix-pri-path.patch
++    ./fix-build-on-qt-6_7.patch
 +  ];
++
++  postPatch = ''
++    substituteInPlace src/widgets/dapplication.cpp \
++      --replace-fail "auto dataDirs = DStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);" \
++                "auto dataDirs = DStandardPaths::standardLocations(QStandardPaths::GenericDataLocation) << \"$out/share\";"
++  '';
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
 +    doxygen
++    pkg-config
 +    qt6Packages.qttools
 +    qt6Packages.wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    qt6Packages.qtbase
-+    librsvg
-+  ];
++    cups
++    libstartup_notification
++  ] ++ (with qt6Packages; [
++    qtbase
++    qtmultimedia
++    qtsvg
++  ]);
 +
-+  propagatedBuildInputs = [
-+    dtk6core
-+    qt6Packages.qtimageformats
-+  ];
++  propagatedBuildInputs = [ dtk6gui ];
 +
 +  cmakeFlags = [
 +    "-DDTK_VERSION=${finalAttrs.version}"
 +    "-DBUILD_DOCS=ON"
-+    "-DMKSPECS_INSTALL_DIR=${placeholder "out"}/mkspecs/modules"
++    "-DMKSPECS_INSTALL_DIR=${placeholder "dev"}/mkspecs/modules"
 +    "-DQCH_INSTALL_DESTINATION=${placeholder "doc"}/share/doc"
 +  ];
 +
@@ -110,61 +112,85 @@ index 000000000000..73638c39e62f
 +  outputs = [ "out" "dev" "doc" ];
 +
 +  postFixup = ''
-+    for binary in $out/libexec/dtk6/DGui/bin/*; do
++    for binary in $out/lib/dtk6/DWidget/bin/*; do
 +      wrapQtApp $binary
 +    done
 +  '';
 +
 +  meta = {
-+    description = "Deepin Toolkit, gui module for DDE look and feel";
-+    homepage = "https://github.com/linuxdeepin/dtk6gui";
++    description = "Deepin graphical user interface library";
++    homepage = "https://github.com/linuxdeepin/dtk6widget";
 +    license = lib.licenses.lgpl3Plus;
 +    platforms = lib.platforms.linux;
 +    maintainers = lib.teams.deepin.members;
 +  };
 +})
-diff --git a/pkgs/desktops/deepin/library/dtk6gui/fix-pkgconfig-path.patch b/pkgs/desktops/deepin/library/dtk6gui/fix-pkgconfig-path.patch
+diff --git a/pkgs/desktops/deepin/library/dtk6widget/fix-build-on-qt-6_7.patch b/pkgs/desktops/deepin/library/dtk6widget/fix-build-on-qt-6_7.patch
 new file mode 100644
-index 000000000000..1485baccc204
+index 000000000000..16d2d2ec9b54
 --- /dev/null
-+++ b/pkgs/desktops/deepin/library/dtk6gui/fix-pkgconfig-path.patch
-@@ -0,0 +1,16 @@
-+diff --git a/misc/dtkgui.pc.in b/misc/dtkgui.pc.in
-+index 89fdbbf..ad817c4 100644
-+--- a/misc/dtkgui.pc.in
-++++ b/misc/dtkgui.pc.in
-+@@ -1,8 +1,8 @@
++++ b/pkgs/desktops/deepin/library/dtk6widget/fix-build-on-qt-6_7.patch
+@@ -0,0 +1,20 @@
++diff --git a/src/widgets/dkeysequenceedit.cpp b/src/widgets/dkeysequenceedit.cpp
++index a99e17ae..0e1c57f6 100644
++--- a/src/widgets/dkeysequenceedit.cpp
+++++ b/src/widgets/dkeysequenceedit.cpp
++@@ -276,13 +276,13 @@ void DKeySequenceEdit::keyPressEvent(QKeyEvent *e)
++     }
++ 
++     if (e->modifiers() & Qt::ShiftModifier) {
++-        QList<int> possibleKeys = QKeyMapper::possibleKeys(e);
+++        auto possibleKeys = QKeyMapper::possibleKeys(e);
++         int pkTotal = possibleKeys.count();
++         if (!pkTotal)
++             return;
++         bool found = false;
++         for (int i = 0; i < possibleKeys.size(); ++i) {
++-            if (possibleKeys.at(i) - nextKey == int(e->modifiers())
+++            if (static_cast<int>(possibleKeys.at(i)) - nextKey == static_cast<int>(e->modifiers())
++                 || (possibleKeys.at(i) == nextKey && e->modifiers() == Qt::ShiftModifier)) {
++                 nextKey = possibleKeys.at(i);
++                 found = true;
+diff --git a/pkgs/desktops/deepin/library/dtk6widget/fix-pkgconfig-path.patch b/pkgs/desktops/deepin/library/dtk6widget/fix-pkgconfig-path.patch
+new file mode 100644
+index 000000000000..df4452259580
+--- /dev/null
++++ b/pkgs/desktops/deepin/library/dtk6widget/fix-pkgconfig-path.patch
+@@ -0,0 +1,14 @@
++diff --git a/misc/DtkWidget.pc.in b/misc/DtkWidget.pc.in
++index 3c610669..b6ed04ca 100644
++--- a/misc/DtkWidget.pc.in
+++++ b/misc/DtkWidget.pc.in
++@@ -1,7 +1,7 @@
 + prefix=@CMAKE_INSTALL_PREFIX@
 + exec_prefix=${prefix}
 +-libdir=${prefix}/@LIBRARY_INSTALL_DIR@
 +-includedir=${prefix}/@INCLUDE_INSTALL_DIR@
-+-tooldir=${prefix}/@PACKAGE_TOOL_INSTALL_DIR@
 ++libdir=@LIBRARY_INSTALL_DIR@
 ++includedir=@INCLUDE_INSTALL_DIR@
-++tooldir=@PACKAGE_TOOL_INSTALL_DIR@
 + 
-+ Name: dtk@DTK_VERSION_MAJOR@gui
-+ Description: Deepin Tool Kit dtkgui header files
-diff --git a/pkgs/desktops/deepin/library/dtk6gui/fix-pri-path.patch b/pkgs/desktops/deepin/library/dtk6gui/fix-pri-path.patch
++ Name: dtk@DTK_VERSION_MAJOR@widget
++ Description: Deepin Tool Kit dtkwidget header files
+diff --git a/pkgs/desktops/deepin/library/dtk6widget/fix-pri-path.patch b/pkgs/desktops/deepin/library/dtk6widget/fix-pri-path.patch
 new file mode 100644
-index 000000000000..b746d34b1c79
+index 000000000000..cf2faac94855
 --- /dev/null
-+++ b/pkgs/desktops/deepin/library/dtk6gui/fix-pri-path.patch
++++ b/pkgs/desktops/deepin/library/dtk6widget/fix-pri-path.patch
 @@ -0,0 +1,17 @@
-+diff --git a/misc/qt_lib_dtkgui.pri.in b/misc/qt_lib_dtkgui.pri.in
-+index 28308ee..9fb25e6 100644
-+--- a/misc/qt_lib_dtkgui.pri.in
-++++ b/misc/qt_lib_dtkgui.pri.in
-+@@ -4,9 +4,9 @@ QT.dtkgui.MINOR_VERSION = @PROJECT_VERSION_MINOR@
-+ QT.dtkgui.PATCH_VERSION = @PROJECT_VERSION_PATCH@
-+ QT.dtkgui.name = dtkgui
-+ QT.dtkgui.module = dtk@DTK_VERSION_MAJOR@gui
-+-QT.dtkgui.tools = @CMAKE_INSTALL_PREFIX@/@TOOL_INSTALL_DIR@
-+-QT.dtkgui.libs = @CMAKE_INSTALL_PREFIX@/@LIBRARY_INSTALL_DIR@
-+-QT.dtkgui.includes = @CMAKE_INSTALL_PREFIX@/@INCLUDE_INSTALL_DIR@
-++QT.dtkgui.tools = @TOOL_INSTALL_DIR@
-++QT.dtkgui.libs = @LIBRARY_INSTALL_DIR@
-++QT.dtkgui.includes = @INCLUDE_INSTALL_DIR@
-+ QT.dtkgui.frameworks =
-+ QT.dtkgui.depends = core gui dtkcore gui_private dbus network
-+ QT.dtkgui.module_config = v2 internal_module ltcg
++diff --git a/misc/qt_lib_DtkWidget.pri.in b/misc/qt_lib_DtkWidget.pri.in
++index 623878d3..561f5186 100644
++--- a/misc/qt_lib_DtkWidget.pri.in
+++++ b/misc/qt_lib_DtkWidget.pri.in
++@@ -4,9 +4,9 @@ QT.dtkwidget.MINOR_VERSION = @PROJECT_VERSION_MINOR@
++ QT.dtkwidget.PATCH_VERSION = @PROJECT_VERSION_PATCH@
++ QT.dtkwidget.name = dtkwidget
++ QT.dtkwidget.module = dtk@DTK_VERSION_MAJOR@widget
++-QT.dtkwidget.tools = @CMAKE_INSTALL_PREFIX@/@TOOL_INSTALL_DIR@
++-QT.dtkwidget.libs = @CMAKE_INSTALL_PREFIX@/@LIBRARY_INSTALL_DIR@
++-QT.dtkwidget.includes = @CMAKE_INSTALL_PREFIX@/@INCLUDE_INSTALL_DIR@
+++QT.dtkwidget.tools = @TOOL_INSTALL_DIR@
+++QT.dtkwidget.libs = @LIBRARY_INSTALL_DIR@
+++QT.dtkwidget.includes = @INCLUDE_INSTALL_DIR@
++ QT.dtkwidget.frameworks =
++ QT.dtkwidget.depends = core gui dtkcore network concurrent dtkgui printsupport printsupport_private widgets widgets_private gui_private x11extras dbus
++ QT.dtkwidget.module_config = v2 internal_module ltcg

@@ -1,35 +1,32 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckstation: 0.1-6292 -> 0.1-6658
-Date: Thu, 09 May 2024 10:09:28 +0000
-Message-ID: <309064.rc1595249685@nixpkgs.nixlore.dev>
-In-Reply-To: <309064.patch.d9a096606cf6@nixpkgs.nixlore.dev>
-References: <309064@nixpkgs.nixlore.dev> <309064.patch.d9a096606cf6@nixpkgs.nixlore.dev>
+Subject: Re: booting with bcachefs compression on is broken
+Date: Thu, 09 May 2024 11:15:55 +0000
+Message-ID: <309388.c2102467642@nixpkgs.nixlore.dev>
+In-Reply-To: <309388@nixpkgs.nixlore.dev>
+References: <309388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309064#discussion_r1595249685
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309388#issuecomment-2102467642
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2664,7 +2664,21 @@ with pkgs;
-> [...]
->    };
->  
-> -  duckstation = qt6Packages.callPackage ../applications/emulators/duckstation { };
-> +  duckstation = callPackage ../by-name/du/duckstation/package.nix {
-> +    shaderc = shaderc.overrideAttrs (old: {
-> +      patches = (old.patches or [ ]) ++ [
-> +        (fetchpatch {
-> +          url = "file://${duckstation.src}/scripts/shaderc-changes.patch";
-
-This is a bit weird. Is there an IFD limitation to use this:
+Having the same issue here:
 
 ```nix
-patches = [
-  ${duckstation.src}/scripts/shaderc-changes.patch
-];
+fileSystems."/" = {
+  device = "UUID=5f910790-3f93-4e9e-baf4-13b69719dc6a";
+  fsType = "bcachefs";
+  options = [
+    "compression=lz4"
+    "fix_errors=yes"
+    "nojournal_transaction_names"
+    "relatime"
+    "discard"
+    "background_compression=lz4"
+  ];
+};
 ```
 
-? I was also thinking, since you promote the `pkgs/by-name` usage, how about putting these details inside the expression, inside the `let` `in`? Then you could leave `all-packages.nix` completely.
+It looks like an issue with bcachefs-tools version 1.6.4 forward. Would it make sense to either downgrade the nixpkgs version to 1.6.3 or mark the package broken?

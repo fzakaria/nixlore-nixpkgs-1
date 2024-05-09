@@ -1,22 +1,27 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coost: 3.0.0 -> 3.0.2, migrate to by-name
-Date: Thu, 09 May 2024 14:19:31 +0000
-Message-ID: <310221.rc1595517920@nixpkgs.nixlore.dev>
-In-Reply-To: <310221.rc1595466173@nixpkgs.nixlore.dev>
-References: <310221@nixpkgs.nixlore.dev> <310221.rc1595466173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liboqs: 0.8.0 -> 0.10.0, migrate to by name
+Date: Thu, 09 May 2024 14:22:31 +0000
+Message-ID: <310224.rc1595521861@nixpkgs.nixlore.dev>
+In-Reply-To: <310224.rc1595464282@nixpkgs.nixlore.dev>
+References: <310224@nixpkgs.nixlore.dev> <310224.rc1595464282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310221#discussion_r1595517920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310224#discussion_r1595521861
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coost/package.nix b/pkgs/by-name/co/coost/package.nix
-> @@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
->      "-DBUILD_SHARED_LIBS=ON"
->    ] ++ lib.optional withCurl "-DWITH_LIBCURL=ON" ++ lib.optional withOpenSSL "-DWITH_OPENSSL=ON";
+> diff --git a/pkgs/by-name/li/liboqs/package.nix b/pkgs/by-name/li/liboqs/package.nix
+> @@ -3,24 +3,35 @@
+> [...]
+> +      url = "https://github.com/open-quantum-safe/liboqs/commit/f0e6b8646c5eae0e8052d029079ed3efa498f220.patch";
+> +      hash = "sha256-tDfWzcDnFGikzq2ADEWiUgcUt1NSLWQ9/HVWA3rKuzc=";
+> +      revert = true;
+> +    })
+> +  ];
 >  
-> +  output = [ "out" "dev" ];
+> -  nativeBuildInputs = [ cmake ];
+> +  nativeBuildInputs = [ cmake ninja ];
 
-Oh yeah, you are right
+The README showcase build with ninja: https://github.com/open-quantum-safe/liboqs?tab=readme-ov-file#linux-and-mac

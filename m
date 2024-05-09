@@ -1,34 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Wed, 08 May 2024 22:09:50 +0000
-Message-ID: <290715.c2101585758@nixpkgs.nixlore.dev>
-In-Reply-To: <290715@nixpkgs.nixlore.dev>
-References: <290715@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2024 01:55:58 +0000
+Message-ID: <290715.rc1594874144@nixpkgs.nixlore.dev>
+In-Reply-To: <290715.r2047020806@nixpkgs.nixlore.dev>
+References: <290715@nixpkgs.nixlore.dev> <290715.r2047020806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2101585758
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#discussion_r1594874144
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having trouble packaging https://github.com/bash-lsp/bash-language-server (that has [this `pnpm-lock.yaml`](https://github.com/bash-lsp/bash-language-server/blob/main/pnpm-lock.yaml) file). I'm getting:
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +          name = "pnpm-config-hook";
+> +          propagatedBuildInputs = [ pnpm ];
+> +        } ./pnpm-config-hook.sh;
+> +
+> +      __functor = self: self.fetchPnpmDeps;
+> +    };
+> +
+> +  mkFetchPnpmDepsAttrs = fnVersion: pnpm: nameValuePair "fetchPnpmDeps${toString fnVersion}" (mkFetchPnpmDeps pnpm);
 
-```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/4f0wfhml6zm3wq9150569riycdh4lc5r-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-Running phase: installPhase
- WARN  using --force I sure hope you know what you are doing
- ERR_PNPM_LOCKFILE_CONFIG_MISMATCH  Cannot proceed with the frozen installation. The current "overrides" configuration doesn't match the value found in the lockfile
-
-Update your lockfile using "pnpm install --no-frozen-lockfile"
-```
-
-Any idea what to do?
+i would strongly suggest going back to the original naming scheme of lockfile version -- or alternative, use the pnpm version
+using the really arbitrary index of a version in a list gives callers no real information on what that variant is for

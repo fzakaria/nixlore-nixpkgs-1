@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] async-profiler: 2.9 -> 3.0, migrate to by-name & modernize
-Date: Thu, 09 May 2024 15:57:57 +0000
-Message-ID: <310081.merged.1715270277@nixpkgs.nixlore.dev>
-In-Reply-To: <310081@nixpkgs.nixlore.dev>
-References: <310081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.gradio-client: 0.14.0 -> 0.16.1, python311Packages.gradio: 4.27.0 -> 4.29.0
+Date: Thu, 09 May 2024 15:58:12 +0000
+Message-ID: <310295.c2102948941@nixpkgs.nixlore.dev>
+In-Reply-To: <310295@nixpkgs.nixlore.dev>
+References: <310295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310081
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310295#issuecomment-2102948941
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2726f38dcde4ccacf0531938b444a776b7b39de6.
+@GaetanLepage Is it ready to be merged? I see this is broken on some archs, can we fix this?

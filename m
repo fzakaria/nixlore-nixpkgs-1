@@ -1,108 +1,78 @@
 From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] ghidra-extensions.gnudisassembler: init at 11.0.2
-Date: Thu, 09 May 2024 14:16:21 +0000
-Message-ID: <310343.patch.5a7c5c4c48f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] ghidra-extensions.sleighdevtools: init at 11.0.2
+Date: Thu, 09 May 2024 14:16:22 +0000
+Message-ID: <310343.patch.85dc0632cd7b@nixpkgs.nixlore.dev>
 In-Reply-To: <310343@nixpkgs.nixlore.dev>
 References: <310343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343/commits/5a7c5c4c48f9866a0bffde3ede36259f32396257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343/commits/85dc0632cd7b05b6e5f7ff84623dc7c1781d13f4
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ghidra/extensions.nix     |  2 +
- .../extensions/gnudisassembler/default.nix    | 71 +++++++++++++++++++
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/tools/security/ghidra/extensions/gnudisassembler/default.nix
+ pkgs/tools/security/ghidra/extensions.nix     |  3 ++
+ .../extensions/sleighdevtools/default.nix     | 40 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/security/ghidra/extensions/sleighdevtools/default.nix
 
 diff --git a/pkgs/tools/security/ghidra/extensions.nix b/pkgs/tools/security/ghidra/extensions.nix
-index 2f3669c797a9..cce48635f23b 100644
+index cce48635f23b..e282b9b16f93 100644
 --- a/pkgs/tools/security/ghidra/extensions.nix
 +++ b/pkgs/tools/security/ghidra/extensions.nix
-@@ -4,4 +4,6 @@ lib.makeScope newScope (self: {
-   inherit (callPackage ./build-extension.nix { inherit ghidra; }) buildGhidraExtension buildGhidraScripts;
- 
+@@ -6,4 +6,7 @@ lib.makeScope newScope (self: {
    ghidraninja-ghidra-scripts = self.callPackage ./extensions/ghidraninja-ghidra-scripts { };
+ 
+   gnudisassembler = self.callPackage ./extensions/gnudisassembler { inherit ghidra; };
 +
-+  gnudisassembler = self.callPackage ./extensions/gnudisassembler { inherit ghidra; };
++  sleighdevtools = self.callPackage ./extensions/sleighdevtools { inherit ghidra; };
++
  })
-diff --git a/pkgs/tools/security/ghidra/extensions/gnudisassembler/default.nix b/pkgs/tools/security/ghidra/extensions/gnudisassembler/default.nix
+diff --git a/pkgs/tools/security/ghidra/extensions/sleighdevtools/default.nix b/pkgs/tools/security/ghidra/extensions/sleighdevtools/default.nix
 new file mode 100644
-index 000000000000..7ca4b056842e
+index 000000000000..d8fd0182ab9d
 --- /dev/null
-+++ b/pkgs/tools/security/ghidra/extensions/gnudisassembler/default.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/tools/security/ghidra/extensions/sleighdevtools/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
-+, stdenv
-+, fetchurl
 +, buildGhidraExtension
 +, ghidra
-+, flex
-+, bison
-+, texinfo
-+, perl
-+, zlib
-+, xcbuild
++, python3
 +}:
 +
-+let
-+  # Incorporates source from binutils
-+  # https://github.com/NationalSecurityAgency/ghidra/blob/7ab9bf6abffb6938d61d072040fc34ad3331332b/GPL/GnuDisassembler/build.gradle#L34-L35
-+  binutils-version = "2.41";
-+  binutils-src = fetchurl {
-+    url = "mirror://gnu/binutils/binutils-${binutils-version}.tar.bz2";
-+    sha256 = "sha256-pMS+wFL3uDcAJOYDieGUN38/SLVmGEGOpRBn9nqqsws=";
-+  };
-+in
 +buildGhidraExtension {
-+  pname = "gnudisassembler";
++  pname = "sleighdevtools";
 +  version = lib.getVersion ghidra;
 +
-+  src = "${ghidra}/lib/ghidra/Extensions/Ghidra/${ghidra.distroPrefix}_GnuDisassembler.zip";
++  src = "${ghidra}/lib/ghidra/Extensions/Ghidra/${ghidra.distroPrefix}_SleighDevTools.zip";
++  dontUnpack = true;
 +
-+  postPatch = ''
-+    ln -s ${binutils-src} binutils-${binutils-version}.tar.bz2
-+  '';
-+
-+  # Don't modify ELF stub resources
-+  dontPatchELF = true;
-+  dontStrip = true;
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeBuildInputs = [
-+    flex
-+    bison
-+    texinfo
-+    perl
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    xcbuild
-+  ];
-+
-+  buildInputs = [
-+    zlib
-+  ];
++  # Built as part ghidra
++  dontBuild = true;
++  buildInputs = [ python3 ];
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    EXTENSIONS_ROOT=$out/lib/ghidra/Ghidra/Extensions
-+    mkdir -p $EXTENSIONS_ROOT
-+    unzip -d $EXTENSIONS_ROOT $src
-+
-+    mkdir -p $EXTENSIONS_ROOT/GnuDisassembler/build
-+    cp -r build/os $EXTENSIONS_ROOT/GnuDisassembler/build/
++    mkdir -p $out/lib/ghidra/Ghidra/Extensions
++    unzip -d $out/lib/ghidra/Ghidra/Extensions $src
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    description = "Leverage the binutils disassembler capabilities for various processors";
-+    homepage = "https://ghidra-sre.org/";
-+    downloadPage = "https://github.com/NationalSecurityAgency/ghidra/tree/master/GPL/GnuDisassembler";
-+    license = licenses.gpl2Only;
++    inherit (ghidra.meta) homepage license;
++    description = "Sleigh language development tools including external disassembler capabilities";
++    longDescription = ''
++      Sleigh language development tools including external disassembler capabilities.
++      The GnuDisassembler extension may be also be required as a disassembly provider.
++    '';
++    downloadPage = "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Extensions/SleighDevTools";
++    sourceProvenance = with sourceTypes; [
++      fromSource
++      binaryBytecode  # deps
++    ];
 +  };
 +}

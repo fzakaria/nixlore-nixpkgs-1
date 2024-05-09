@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul-template: 0.37.5 -> 0.37.6
-Date: Thu, 09 May 2024 13:39:39 +0000
-Message-ID: <310215.merged.1715261979@nixpkgs.nixlore.dev>
-In-Reply-To: <310215@nixpkgs.nixlore.dev>
-References: <310215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ols: 0-unstable-2024-04-28 -> 0-unstable-2024-05-06
+Date: Thu, 09 May 2024 13:40:09 +0000
+Message-ID: <310210.r2047990483@nixpkgs.nixlore.dev>
+In-Reply-To: <310210@nixpkgs.nixlore.dev>
+References: <310210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310210#pullrequestreview-2047990483
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0de8488908d977c6d8b94dabd7a471a52d19ab8b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surge-XT: 1.3.1 -> 1.3.2
-Date: Thu, 09 May 2024 02:58:55 +0000
-Message-ID: <310268.patch.491a55381a52@nixpkgs.nixlore.dev>
-In-Reply-To: <310268@nixpkgs.nixlore.dev>
-References: <310268@nixpkgs.nixlore.dev>
+Subject: Re: BlackBox Terminal doesn't seems to support Sixel
+Date: Thu, 09 May 2024 03:03:31 +0000
+Message-ID: <310193.c2101848572@nixpkgs.nixlore.dev>
+In-Reply-To: <310193@nixpkgs.nixlore.dev>
+References: <310193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310268/commits/491a55381a5218b9c164980031c339d1b77d2a5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310193#issuecomment-2101848572
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/surge-XT/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://www.arewesixelyet.com/#black-box
 
-diff --git a/pkgs/applications/audio/surge-XT/default.nix b/pkgs/applications/audio/surge-XT/default.nix
-index 63cf1110d784..08dd794275d6 100644
---- a/pkgs/applications/audio/surge-XT/default.nix
-+++ b/pkgs/applications/audio/surge-XT/default.nix
-@@ -16,14 +16,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "surge-XT";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "surge-synthesizer";
-     repo = "surge";
-     rev = "release_xt_${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-xcbZ5TC2W2PVzAkpoKPFIgW1oRGaC+ynQYot3cb5NAQ=";
-+    sha256 = "sha256-r8CZxjmH9lfCizc95jRB4je+R/74zMqRMlGIZxxxriw=";
-   };
- 
-   nativeBuildInputs = [
+Basically Blackbox [uses GNOME VTE](https://gitlab.gnome.org/raggesilver/blackbox/-/wikis/FAQ#will-black-box-ever-support-font-ligatures-or-custom-escape-sequences) and [VTE doesn't support it](https://gitlab.gnome.org/GNOME/vte/-/issues/253). That's not really a bug, just a missing feature, and you'll have to follow upstream.

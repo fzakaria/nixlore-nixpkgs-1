@@ -1,36 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aman9das" <Aman9das@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openipmi: 2.0.34 -> 2.0.35
-Date: Thu, 09 May 2024 02:15:18 +0000
-Message-ID: <310264.patch.36b4eac4e74a@nixpkgs.nixlore.dev>
-In-Reply-To: <310264@nixpkgs.nixlore.dev>
-References: <310264@nixpkgs.nixlore.dev>
+Subject: Vivaldi fails to render webpage in Wayland
+Date: Thu, 09 May 2024 02:16:22 +0000
+Message-ID: <310265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310264/commits/36b4eac4e74af099aa01b4ab2e779bc144b86f32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310265
+X-GitHub-Login: Aman9das
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/openipmi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Vivaldi opens but its window is completely blac blank.
 
-diff --git a/pkgs/tools/system/openipmi/default.nix b/pkgs/tools/system/openipmi/default.nix
-index 189452c65d63..e1616460413d 100644
---- a/pkgs/tools/system/openipmi/default.nix
-+++ b/pkgs/tools/system/openipmi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "OpenIPMI";
--  version = "2.0.34";
-+  version = "2.0.35";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/openipmi/OpenIPMI-${version}.tar.gz";
--    sha256 = "sha256-kyJ+Q8crXDvVlJMj4GaapVJ9GpcUc6OjZa8D+4KEqV8=";
-+    sha256 = "sha256-sFkRT2KZ1z8E/252oIV6Crgao2Le6ZZE0layI4ckN60=";
-   };
- 
-   buildInputs = [ ncurses popt python3 readline ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. update to Vivaldi v6.7
+2. switch to wayland based desktop environment (tested on cinnamon Wayland and hyprland)
+3. Vivaldi window opens but fails to render webpage.
+
+### Expected behavior
+Vivaldi should render properly like 6.6 version
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/39594914/fe521fe9-ccaa-4196-acca-77377cb4d33b)
+
+### Additional context
+There's no 6.7 release specific traceback
+
+### Notify maintainers
+@otwieracz
+@badmutex
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240505.25865a4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/3pif36ks3f56py4wb1dkq6sh0nkf3ygj-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310265

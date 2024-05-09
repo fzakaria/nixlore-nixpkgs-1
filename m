@@ -1,15 +1,32 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ags: 1.8.0 -> 1.8.2
-Date: Thu, 09 May 2024 16:02:59 +0000
-Message-ID: <309806.c2102956993@nixpkgs.nixlore.dev>
-In-Reply-To: <309806@nixpkgs.nixlore.dev>
-References: <309806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.filedate: init at 3.0
+Date: Thu, 09 May 2024 16:06:12 +0000
+Message-ID: <309885.rc1595661852@nixpkgs.nixlore.dev>
+In-Reply-To: <309885.patch.2ec7c081dfbc@nixpkgs.nixlore.dev>
+References: <309885@nixpkgs.nixlore.dev> <309885.patch.2ec7c081dfbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309806#issuecomment-2102956993
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309885#discussion_r1595661852
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Understood. I will keep that in mind.
+> diff --git a/pkgs/development/python-modules/filedate/default.nix b/pkgs/development/python-modules/filedate/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "filedate";
+> +  version = "3.0";
+> +  format = "setuptools";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kubinka0505";
+> +    repo = pname;
+
+```suggestion
+    repo = "filedate";
+```
+`repo` and `pname` are semantically different, so we should not use `repo = pname`.
+
+see also https://github.com/NixOS/nixpkgs/issues/277994

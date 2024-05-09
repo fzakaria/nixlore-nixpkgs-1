@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "tomcur" <tomcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: prevent automatic Widevine DRM download
-Date: Thu, 09 May 2024 15:14:46 +0000
-Message-ID: <310209.c2102861719@nixpkgs.nixlore.dev>
-In-Reply-To: <310209@nixpkgs.nixlore.dev>
-References: <310209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient: deprecate `use`, implement `use{v4,v6}`
+Date: Thu, 09 May 2024 15:15:26 +0000
+Message-ID: <310303.c2102863100@nixpkgs.nixlore.dev>
+In-Reply-To: <310303@nixpkgs.nixlore.dev>
+References: <310303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310209#issuecomment-2102861719
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310303#issuecomment-2102863100
+X-GitHub-Login: tomcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also manually tested `chromium`, `ungoogled-chromium` (both with and without Widevine) and `element-desktop` on wayland.
+> Nit: Commit message should start with "nixos/ddclient: ...".
+
+Whoops, fixed.

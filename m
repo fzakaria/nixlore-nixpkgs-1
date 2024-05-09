@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Remove long (18+ months) broken packages
-Date: Thu, 09 May 2024 18:43:22 +0000
-Message-ID: <310394.c2103220826@nixpkgs.nixlore.dev>
-In-Reply-To: <310394@nixpkgs.nixlore.dev>
-References: <310394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.8.10 -> 10.9.0
+Date: Thu, 09 May 2024 18:43:23 +0000
+Message-ID: <310120.merged.1715280203@nixpkgs.nixlore.dev>
+In-Reply-To: <310120@nixpkgs.nixlore.dev>
+References: <310120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310394#issuecomment-2103220826
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310120
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What message should i use in the `top/aliases.nix` throw?
-
-Is this good?
-
-> 'name' has been removed because it has been broken for two over 18 months
+Merged into master as 17040d797b85a63c7f443fa4b73301dbdcb2ef10.

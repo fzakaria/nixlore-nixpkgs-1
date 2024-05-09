@@ -1,91 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.4.3 -> 0.4.4
-Date: Thu, 09 May 2024 23:05:01 +0000
-Message-ID: <310440.c2103578482@nixpkgs.nixlore.dev>
-In-Reply-To: <310440@nixpkgs.nixlore.dev>
-References: <310440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: add an option to ignore warnings
+Date: Thu, 09 May 2024 23:06:24 +0000
+Message-ID: <310199.r2048972012@nixpkgs.nixlore.dev>
+In-Reply-To: <310199@nixpkgs.nixlore.dev>
+References: <310199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310440#issuecomment-2103578482
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310199#pullrequestreview-2048972012
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
-
-- khoj
-- khoj.dist
-
-  6 packages failed to build:
-
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-
-  59 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- maigret
-- maigret.dist
-- nbqa
-- nbqa.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- sasview
-- sasview.dist
-- shell-gpt
-- shell-gpt.dist
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- vunnel
-- vunnel.dist
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash-completion: 2.13.0 -> 2.14.0
-Date: Thu, 09 May 2024 12:22:32 +0000
-Message-ID: <310322.patch.7e5879ff42e6@nixpkgs.nixlore.dev>
-In-Reply-To: <310322@nixpkgs.nixlore.dev>
-References: <310322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antares: 0.7.23 -> 0.7.24
+Date: Thu, 09 May 2024 12:29:56 +0000
+Message-ID: <310236.r2047843476@nixpkgs.nixlore.dev>
+In-Reply-To: <310236@nixpkgs.nixlore.dev>
+References: <310236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310322/commits/7e5879ff42e61ab4247916288864dda367705e79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310236#pullrequestreview-2047843476
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/bash/bash-completion/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/shells/bash/bash-completion/default.nix b/pkgs/shells/bash/bash-completion/default.nix
-index 80f5ffeff951..3bdef89e722e 100644
---- a/pkgs/shells/bash/bash-completion/default.nix
-+++ b/pkgs/shells/bash/bash-completion/default.nix
-@@ -1,5 +1,4 @@
- { lib, stdenv, fetchurl
--, fetchpatch
- , autoreconfHook
- , perl
- , ps
-@@ -9,15 +8,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bash-completion";
--  version = "2.13.0";
-+  version = "2.14.0";
- 
-   # Using fetchurl because fetchGithub or fetchzip will have trouble on
-   # e.g. APFS filesystems (macOS) because of non UTF-8 characters in some of the
-   # test fixtures that are part of the repository.
-   # See discussion in https://github.com/NixOS/nixpkgs/issues/107768
-   src = fetchurl {
--    url = "https://github.com/scop/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-xfmaOeQPDRVMA/8VQ46H7OH1rGZjNqRFmJni/0vt89E=";
-+    url = "https://github.com/scop/bash-completion/releases/download/${version}/bash-completion-${version}.tar.xz";
-+    sha256 = "sha256-XHSU+WgoCDLWrbWqGfdFpW8aed8xHlkzjF76b3KF4Wg=";
-   };
- 
-   strictDeps = true;
+tested it is ok
+
+Reviewed-by: hatch01 <hatch01@users.noreply.github.com>

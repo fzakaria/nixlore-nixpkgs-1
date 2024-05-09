@@ -1,46 +1,53 @@
-From: "Isa" <hi@f2k1.de>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireguard: add option preShutdown for commands called before interface deletion
-Date: Thu, 09 May 2024 14:36:51 +0000
-Message-ID: <310345.patch.7533d4407935@nixpkgs.nixlore.dev>
-In-Reply-To: <310345@nixpkgs.nixlore.dev>
-References: <310345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea-actions-runner: 0.2.6 -> 0.2.10
+Date: Thu, 09 May 2024 14:37:20 +0000
+Message-ID: <310346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310345/commits/7533d4407935616869c2b93d4c6bc375823d0e81
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310346
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wireguard.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
 
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index 3f68af3a86c9..81abae2c9303 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -80,6 +80,15 @@ let
-         description = "Commands called at the end of the interface setup.";
-       };
- 
-+      preShutdown = mkOption {
-+        example = literalExpression ''"''${pkgs.iproute2}/bin/ip netns del foo"'';
-+        default = "";
-+        type = with types; coercedTo (listOf str) (concatStringsSep "\n") lines;
-+        description = ''
-+          Commands called before shutting down the interface.
-+        '';
-+      };
-+
-       postShutdown = mkOption {
-         example = literalExpression ''"''${pkgs.openresolv}/bin/resolvconf -d wg0"'';
-         default = "";
-@@ -497,6 +506,7 @@ let
-         '';
- 
-         postStop = ''
-+          ${values.preShutdown}
-           ${ipPostMove} link del dev "${name}"
-           ${values.postShutdown}
-         '';
+Upstream changelog:
+- https://gitea.com/gitea/act_runner/releases/tag/v0.2.7
+- https://gitea.com/gitea/act_runner/releases/tag/v0.2.8
+- https://gitea.com/gitea/act_runner/releases/tag/v0.2.9
+- https://gitea.com/gitea/act_runner/releases/tag/v0.2.10
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310346
+base-commit: 004627cd834b2c778dbd805f10342914093c9450

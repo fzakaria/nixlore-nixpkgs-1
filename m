@@ -1,10 +1,12 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakoune: 2023.08.05 -> 2024.05.09
-Date: Thu, 09 May 2024 14:00:04 +0000
-Message-ID: <310339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakoune: 2023.08.05 -> 2024.05.09
+Date: Thu, 09 May 2024 14:00:05 +0000
+Message-ID: <310339.patch.1f6513a145cc@nixpkgs.nixlore.dev>
+In-Reply-To: <310339@nixpkgs.nixlore.dev>
+References: <310339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310339/commits/1f6513a145cc61dd1533a4a385ba3e995835001a
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,56 @@ Content-Transfer-Encoding: 8bit
 
 - switch to finalAttrs
 - remove upstreamed patch
-
-## Description of changes
-
-https://github.com/mawww/kakoune/releases/tag/v2024.05.09
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- move version to postPatch (props: @alois31)
 ---
+ pkgs/applications/editors/kakoune/default.nix | 28 ++++++-------------
+ 1 file changed, 8 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310339
-base-commit: c1aeaf2db5243ec11e8a1bf4da5c8940e1dcce6b
+diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
+index fa0e485d7128..9a3522c5a531 100644
+--- a/pkgs/applications/editors/kakoune/default.nix
++++ b/pkgs/applications/editors/kakoune/default.nix
+@@ -1,30 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch }:
++{ lib, stdenv, fetchFromGitHub }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kakoune-unwrapped";
+-  version = "2023.08.05";
++  version = "2024.05.09";
+   src = fetchFromGitHub {
+     repo = "kakoune";
+     owner = "mawww";
+-    rev = "v${version}";
+-    sha256 = "sha256-RR3kw39vEjsg+6cIY6cK2i3ecGHlr1yzuBKaDtGlOGo=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Dfp33zk9ZUMrCZRfPNfoSX6rgQKItvOQx+CuRNQgtTA=";
+   };
+-  patches = [
+-    # Use explicit target types for gather calls to bypass clang regression
+-    #
+-    # Since clang-16 there has been a regression in the P0522R0 support.
+-    # (Bug report at https://github.com/llvm/llvm-project/issue/63281)
+-    #
+-    # Closes mawww/kakoune#4892
+-    (fetchpatch {
+-      url = "https://github.com/mawww/kakoune/commit/7577fa1b668ea81eb9b7b9af690a4161187129dd.patch";
+-      hash = "sha256-M0jKaEDhkpvX+n7k8Jf2lWaRNy8bqZ1kRHR4eG4npss=";
+-    })
+-  ];
+   makeFlags = [ "debug=no" "PREFIX=${placeholder "out"}" ];
+ 
+-  preConfigure = ''
+-    export version="v${version}"
++  postPatch = ''
++    echo "v${finalAttrs.version}" >.version
+   '';
+ 
+   enableParallelBuilding = true;
+@@ -51,4 +39,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ vrthra ];
+     platforms = platforms.unix;
+   };
+-}
++})

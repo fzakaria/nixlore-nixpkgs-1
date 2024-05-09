@@ -1,165 +1,165 @@
 From: "admercs" <adam.michael.erickson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/79] update docs
-Date: Thu, 09 May 2024 22:31:31 +0000
-Message-ID: <310445.patch.ecedc63c5ff1@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/79] update docs
+Date: Thu, 09 May 2024 22:31:32 +0000
+Message-ID: <310445.patch.1b3300061175@nixpkgs.nixlore.dev>
 In-Reply-To: <310445@nixpkgs.nixlore.dev>
 References: <310445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/ecedc63c5ff18bbc36b6e9a2989bbd02674a7890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/1b33000611758170b1e63ede46abe4e805b3cd0b
 X-GitHub-Login: admercs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- build_docs/404.html                           | 422 +++++++++++++++--
- build_docs/build-helpers.html                 | 424 ++++++++++++++++--
- .../build-helpers/fetchers.chapter.html       | 424 ++++++++++++++++--
- build_docs/build-helpers/images.html          | 424 ++++++++++++++++--
- .../images/appimagetools.section.html         | 424 ++++++++++++++++--
- .../images/binarycache.section.html           | 424 ++++++++++++++++--
- .../images/dockertools.section.html           | 424 ++++++++++++++++--
- .../images/makediskimage.section.html         | 424 ++++++++++++++++--
- .../images/ocitools.section.html              | 424 ++++++++++++++++--
- .../images/portableservice.section.html       | 424 ++++++++++++++++--
- .../images/snaptools.section.html             | 424 ++++++++++++++++--
- build_docs/build-helpers/special.html         | 424 ++++++++++++++++--
- .../special/checkpoint-build.section.html     | 424 ++++++++++++++++--
- .../special/fakenss.section.html              | 424 ++++++++++++++++--
- .../special/fhs-environments.section.html     | 424 ++++++++++++++++--
- .../special/makesetuphook.section.html        | 424 ++++++++++++++++--
- .../special/mkshell.section.html              | 424 ++++++++++++++++--
- .../special/vm-tools.section.html             | 424 ++++++++++++++++--
- build_docs/build-helpers/testers.chapter.html | 424 ++++++++++++++++--
- .../trivial-build-helpers.chapter.html        | 424 ++++++++++++++++--
- build_docs/contributing.html                  | 424 ++++++++++++++++--
- .../coding-conventions.chapter.html           | 424 ++++++++++++++++--
- ...contributing-to-documentation.chapter.html | 424 ++++++++++++++++--
- .../contributing/quick-start.chapter.html     | 424 ++++++++++++++++--
- .../reviewing-contributions.chapter.html      | 424 ++++++++++++++++--
- .../submitting-changes.chapter.html           | 424 ++++++++++++++++--
- .../vulnerability-roundup.chapter.html        | 424 ++++++++++++++++--
- build_docs/development.html                   | 424 ++++++++++++++++--
- .../development/opening-issues.chapter.html   | 424 ++++++++++++++++--
- build_docs/functions.html                     | 424 ++++++++++++++++--
- build_docs/functions/debug.section.html       | 424 ++++++++++++++++--
- build_docs/functions/generators.section.html  | 424 ++++++++++++++++--
- .../functions/nix-gitignore.section.html      | 424 ++++++++++++++++--
- .../prefer-remote-fetch.section.html          | 424 ++++++++++++++++--
- build_docs/hooks/autoconf.section.html        | 424 ++++++++++++++++--
- build_docs/hooks/automake.section.html        | 424 ++++++++++++++++--
- build_docs/hooks/autopatchelf.section.html    | 424 ++++++++++++++++--
- build_docs/hooks/bmake.section.html           | 424 ++++++++++++++++--
- build_docs/hooks/breakpoint.section.html      | 424 ++++++++++++++++--
- build_docs/hooks/cmake.section.html           | 424 ++++++++++++++++--
- build_docs/hooks/gdk-pixbuf.section.html      | 424 ++++++++++++++++--
- build_docs/hooks/ghc.section.html             | 424 ++++++++++++++++--
- build_docs/hooks/gnome.section.html           | 424 ++++++++++++++++--
- build_docs/hooks/index.html                   | 424 ++++++++++++++++--
- .../hooks/installShellFiles.section.html      | 424 ++++++++++++++++--
- build_docs/hooks/libiconv.section.html        | 424 ++++++++++++++++--
- build_docs/hooks/libxml2.section.html         | 424 ++++++++++++++++--
- build_docs/hooks/meson.section.html           | 424 ++++++++++++++++--
- build_docs/hooks/mpi-check-hook.section.html  | 424 ++++++++++++++++--
- build_docs/hooks/ninja.section.html           | 424 ++++++++++++++++--
- .../hooks/patch-rc-path-hooks.section.html    | 424 ++++++++++++++++--
- build_docs/hooks/perl.section.html            | 424 ++++++++++++++++--
- build_docs/hooks/pkg-config.section.html      | 424 ++++++++++++++++--
- .../hooks/postgresql-test-hook.section.html   | 424 ++++++++++++++++--
- build_docs/hooks/python.section.html          | 424 ++++++++++++++++--
- build_docs/hooks/scons.section.html           | 424 ++++++++++++++++--
- build_docs/hooks/tetex-tex-live.section.html  | 424 ++++++++++++++++--
- build_docs/hooks/unzip.section.html           | 424 ++++++++++++++++--
- .../hooks/validatePkgConfig.section.html      | 424 ++++++++++++++++--
- build_docs/hooks/waf.section.html             | 424 ++++++++++++++++--
- build_docs/hooks/xcbuild.section.html         | 424 ++++++++++++++++--
- build_docs/hooks/zig.section.html             | 424 ++++++++++++++++--
- build_docs/index.html                         | 424 ++++++++++++++++--
- .../languages-frameworks/agda.section.html    | 424 ++++++++++++++++--
- .../languages-frameworks/android.section.html | 424 ++++++++++++++++--
- .../languages-frameworks/beam.section.html    | 424 ++++++++++++++++--
- .../languages-frameworks/bower.section.html   | 424 ++++++++++++++++--
- .../languages-frameworks/chicken.section.html | 424 ++++++++++++++++--
- .../languages-frameworks/coq.section.html     | 424 ++++++++++++++++--
- .../languages-frameworks/crystal.section.html | 424 ++++++++++++++++--
- .../languages-frameworks/cuda.section.html    | 424 ++++++++++++++++--
- .../languages-frameworks/cuelang.section.html | 424 ++++++++++++++++--
- .../languages-frameworks/dart.section.html    | 424 ++++++++++++++++--
- .../languages-frameworks/dhall.section.html   | 424 ++++++++++++++++--
- .../languages-frameworks/dotnet.section.html  | 424 ++++++++++++++++--
- .../emscripten.section.html                   | 424 ++++++++++++++++--
- .../languages-frameworks/gnome.section.html   | 424 ++++++++++++++++--
- .../languages-frameworks/go.section.html      | 424 ++++++++++++++++--
- .../languages-frameworks/haskell.section.html | 424 ++++++++++++++++--
- .../languages-frameworks/hy.section.html      | 424 ++++++++++++++++--
- .../languages-frameworks/idris.section.html   | 424 ++++++++++++++++--
- .../languages-frameworks/idris2.section.html  | 424 ++++++++++++++++--
- build_docs/languages-frameworks/index.html    | 424 ++++++++++++++++--
- .../languages-frameworks/ios.section.html     | 424 ++++++++++++++++--
- .../languages-frameworks/java.section.html    | 424 ++++++++++++++++--
- .../javascript.section.html                   | 424 ++++++++++++++++--
- .../languages-frameworks/julia.section.html   | 424 ++++++++++++++++--
- .../languages-frameworks/lisp.section.html    | 424 ++++++++++++++++--
- .../languages-frameworks/lua.section.html     | 424 ++++++++++++++++--
- .../languages-frameworks/maven.section.html   | 424 ++++++++++++++++--
- .../languages-frameworks/nim.section.html     | 424 ++++++++++++++++--
- .../languages-frameworks/ocaml.section.html   | 424 ++++++++++++++++--
- .../languages-frameworks/octave.section.html  | 424 ++++++++++++++++--
- .../languages-frameworks/perl.section.html    | 424 ++++++++++++++++--
- .../languages-frameworks/php.section.html     | 424 ++++++++++++++++--
- .../pkg-config.section.html                   | 424 ++++++++++++++++--
- .../languages-frameworks/python.section.html  | 424 ++++++++++++++++--
- .../languages-frameworks/qt.section.html      | 424 ++++++++++++++++--
- .../languages-frameworks/r.section.html       | 424 ++++++++++++++++--
- .../languages-frameworks/ruby.section.html    | 424 ++++++++++++++++--
- .../languages-frameworks/rust.section.html    | 424 ++++++++++++++++--
- .../languages-frameworks/swift.section.html   | 424 ++++++++++++++++--
- .../languages-frameworks/texlive.section.html | 424 ++++++++++++++++--
- .../titanium.section.html                     | 424 ++++++++++++++++--
- .../languages-frameworks/vim.section.html     | 424 ++++++++++++++++--
- build_docs/lib.html                           | 424 ++++++++++++++++--
- .../module-system/module-system.chapter.html  | 424 ++++++++++++++++--
- .../packages/cataclysm-dda.section.html       | 424 ++++++++++++++++--
- build_docs/packages/citrix.section.html       | 424 ++++++++++++++++--
- .../packages/darwin-builder.section.html      | 424 ++++++++++++++++--
- build_docs/packages/dlib.section.html         | 424 ++++++++++++++++--
- build_docs/packages/eclipse.section.html      | 424 ++++++++++++++++--
- build_docs/packages/elm.section.html          | 424 ++++++++++++++++--
- build_docs/packages/emacs.section.html        | 424 ++++++++++++++++--
- build_docs/packages/etc-files.section.html    | 424 ++++++++++++++++--
- build_docs/packages/firefox.section.html      | 424 ++++++++++++++++--
- build_docs/packages/fish.section.html         | 424 ++++++++++++++++--
- build_docs/packages/fuse.section.html         | 424 ++++++++++++++++--
- build_docs/packages/ibus.section.html         | 424 ++++++++++++++++--
- build_docs/packages/index.html                | 424 ++++++++++++++++--
- build_docs/packages/kakoune.section.html      | 424 ++++++++++++++++--
- build_docs/packages/linux.section.html        | 424 ++++++++++++++++--
- build_docs/packages/locales.section.html      | 424 ++++++++++++++++--
- build_docs/packages/nginx.section.html        | 424 ++++++++++++++++--
- build_docs/packages/opengl.section.html       | 424 ++++++++++++++++--
- .../packages/shell-helpers.section.html       | 424 ++++++++++++++++--
- build_docs/packages/steam.section.html        | 424 ++++++++++++++++--
- build_docs/packages/urxvt.section.html        | 424 ++++++++++++++++--
- build_docs/packages/weechat.section.html      | 424 ++++++++++++++++--
- build_docs/packages/xorg.section.html         | 424 ++++++++++++++++--
- build_docs/preface.chapter.html               | 424 ++++++++++++++++--
+ build_docs/404.html                           | 422 ++---------------
+ build_docs/build-helpers.html                 | 424 ++----------------
+ .../build-helpers/fetchers.chapter.html       | 424 ++----------------
+ build_docs/build-helpers/images.html          | 424 ++----------------
+ .../images/appimagetools.section.html         | 424 ++----------------
+ .../images/binarycache.section.html           | 424 ++----------------
+ .../images/dockertools.section.html           | 424 ++----------------
+ .../images/makediskimage.section.html         | 424 ++----------------
+ .../images/ocitools.section.html              | 424 ++----------------
+ .../images/portableservice.section.html       | 424 ++----------------
+ .../images/snaptools.section.html             | 424 ++----------------
+ build_docs/build-helpers/special.html         | 424 ++----------------
+ .../special/checkpoint-build.section.html     | 424 ++----------------
+ .../special/fakenss.section.html              | 424 ++----------------
+ .../special/fhs-environments.section.html     | 424 ++----------------
+ .../special/makesetuphook.section.html        | 424 ++----------------
+ .../special/mkshell.section.html              | 424 ++----------------
+ .../special/vm-tools.section.html             | 424 ++----------------
+ build_docs/build-helpers/testers.chapter.html | 424 ++----------------
+ .../trivial-build-helpers.chapter.html        | 424 ++----------------
+ build_docs/contributing.html                  | 424 ++----------------
+ .../coding-conventions.chapter.html           | 424 ++----------------
+ ...contributing-to-documentation.chapter.html | 424 ++----------------
+ .../contributing/quick-start.chapter.html     | 424 ++----------------
+ .../reviewing-contributions.chapter.html      | 424 ++----------------
+ .../submitting-changes.chapter.html           | 424 ++----------------
+ .../vulnerability-roundup.chapter.html        | 424 ++----------------
+ build_docs/development.html                   | 424 ++----------------
+ .../development/opening-issues.chapter.html   | 424 ++----------------
+ build_docs/functions.html                     | 424 ++----------------
+ build_docs/functions/debug.section.html       | 424 ++----------------
+ build_docs/functions/generators.section.html  | 424 ++----------------
+ .../functions/nix-gitignore.section.html      | 424 ++----------------
+ .../prefer-remote-fetch.section.html          | 424 ++----------------
+ build_docs/hooks/autoconf.section.html        | 424 ++----------------
+ build_docs/hooks/automake.section.html        | 424 ++----------------
+ build_docs/hooks/autopatchelf.section.html    | 424 ++----------------
+ build_docs/hooks/bmake.section.html           | 424 ++----------------
+ build_docs/hooks/breakpoint.section.html      | 424 ++----------------
+ build_docs/hooks/cmake.section.html           | 424 ++----------------
+ build_docs/hooks/gdk-pixbuf.section.html      | 424 ++----------------
+ build_docs/hooks/ghc.section.html             | 424 ++----------------
+ build_docs/hooks/gnome.section.html           | 424 ++----------------
+ build_docs/hooks/index.html                   | 424 ++----------------
+ .../hooks/installShellFiles.section.html      | 424 ++----------------
+ build_docs/hooks/libiconv.section.html        | 424 ++----------------
+ build_docs/hooks/libxml2.section.html         | 424 ++----------------
+ build_docs/hooks/meson.section.html           | 424 ++----------------
+ build_docs/hooks/mpi-check-hook.section.html  | 424 ++----------------
+ build_docs/hooks/ninja.section.html           | 424 ++----------------
+ .../hooks/patch-rc-path-hooks.section.html    | 424 ++----------------
+ build_docs/hooks/perl.section.html            | 424 ++----------------
+ build_docs/hooks/pkg-config.section.html      | 424 ++----------------
+ .../hooks/postgresql-test-hook.section.html   | 424 ++----------------
+ build_docs/hooks/python.section.html          | 424 ++----------------
+ build_docs/hooks/scons.section.html           | 424 ++----------------
+ build_docs/hooks/tetex-tex-live.section.html  | 424 ++----------------
+ build_docs/hooks/unzip.section.html           | 424 ++----------------
+ .../hooks/validatePkgConfig.section.html      | 424 ++----------------
+ build_docs/hooks/waf.section.html             | 424 ++----------------
+ build_docs/hooks/xcbuild.section.html         | 424 ++----------------
+ build_docs/hooks/zig.section.html             | 424 ++----------------
+ build_docs/index.html                         | 424 ++----------------
+ .../languages-frameworks/agda.section.html    | 424 ++----------------
+ .../languages-frameworks/android.section.html | 424 ++----------------
+ .../languages-frameworks/beam.section.html    | 424 ++----------------
+ .../languages-frameworks/bower.section.html   | 424 ++----------------
+ .../languages-frameworks/chicken.section.html | 424 ++----------------
+ .../languages-frameworks/coq.section.html     | 424 ++----------------
+ .../languages-frameworks/crystal.section.html | 424 ++----------------
+ .../languages-frameworks/cuda.section.html    | 424 ++----------------
+ .../languages-frameworks/cuelang.section.html | 424 ++----------------
+ .../languages-frameworks/dart.section.html    | 424 ++----------------
+ .../languages-frameworks/dhall.section.html   | 424 ++----------------
+ .../languages-frameworks/dotnet.section.html  | 424 ++----------------
+ .../emscripten.section.html                   | 424 ++----------------
+ .../languages-frameworks/gnome.section.html   | 424 ++----------------
+ .../languages-frameworks/go.section.html      | 424 ++----------------
+ .../languages-frameworks/haskell.section.html | 424 ++----------------
+ .../languages-frameworks/hy.section.html      | 424 ++----------------
+ .../languages-frameworks/idris.section.html   | 424 ++----------------
+ .../languages-frameworks/idris2.section.html  | 424 ++----------------
+ build_docs/languages-frameworks/index.html    | 424 ++----------------
+ .../languages-frameworks/ios.section.html     | 424 ++----------------
+ .../languages-frameworks/java.section.html    | 424 ++----------------
+ .../javascript.section.html                   | 424 ++----------------
+ .../languages-frameworks/julia.section.html   | 424 ++----------------
+ .../languages-frameworks/lisp.section.html    | 424 ++----------------
+ .../languages-frameworks/lua.section.html     | 424 ++----------------
+ .../languages-frameworks/maven.section.html   | 424 ++----------------
+ .../languages-frameworks/nim.section.html     | 424 ++----------------
+ .../languages-frameworks/ocaml.section.html   | 424 ++----------------
+ .../languages-frameworks/octave.section.html  | 424 ++----------------
+ .../languages-frameworks/perl.section.html    | 424 ++----------------
+ .../languages-frameworks/php.section.html     | 424 ++----------------
+ .../pkg-config.section.html                   | 424 ++----------------
+ .../languages-frameworks/python.section.html  | 424 ++----------------
+ .../languages-frameworks/qt.section.html      | 424 ++----------------
+ .../languages-frameworks/r.section.html       | 424 ++----------------
+ .../languages-frameworks/ruby.section.html    | 424 ++----------------
+ .../languages-frameworks/rust.section.html    | 424 ++----------------
+ .../languages-frameworks/swift.section.html   | 424 ++----------------
+ .../languages-frameworks/texlive.section.html | 424 ++----------------
+ .../titanium.section.html                     | 424 ++----------------
+ .../languages-frameworks/vim.section.html     | 424 ++----------------
+ build_docs/lib.html                           | 424 ++----------------
+ .../module-system/module-system.chapter.html  | 424 ++----------------
+ .../packages/cataclysm-dda.section.html       | 424 ++----------------
+ build_docs/packages/citrix.section.html       | 424 ++----------------
+ .../packages/darwin-builder.section.html      | 424 ++----------------
+ build_docs/packages/dlib.section.html         | 424 ++----------------
+ build_docs/packages/eclipse.section.html      | 424 ++----------------
+ build_docs/packages/elm.section.html          | 424 ++----------------
+ build_docs/packages/emacs.section.html        | 424 ++----------------
+ build_docs/packages/etc-files.section.html    | 424 ++----------------
+ build_docs/packages/firefox.section.html      | 424 ++----------------
+ build_docs/packages/fish.section.html         | 424 ++----------------
+ build_docs/packages/fuse.section.html         | 424 ++----------------
+ build_docs/packages/ibus.section.html         | 424 ++----------------
+ build_docs/packages/index.html                | 424 ++----------------
+ build_docs/packages/kakoune.section.html      | 424 ++----------------
+ build_docs/packages/linux.section.html        | 424 ++----------------
+ build_docs/packages/locales.section.html      | 424 ++----------------
+ build_docs/packages/nginx.section.html        | 424 ++----------------
+ build_docs/packages/opengl.section.html       | 424 ++----------------
+ .../packages/shell-helpers.section.html       | 424 ++----------------
+ build_docs/packages/steam.section.html        | 424 ++----------------
+ build_docs/packages/urxvt.section.html        | 424 ++----------------
+ build_docs/packages/weechat.section.html      | 424 ++----------------
+ build_docs/packages/xorg.section.html         | 424 ++----------------
+ build_docs/preface.chapter.html               | 424 ++----------------
  build_docs/sitemap.xml.gz                     | Bin 1271 -> 1271 bytes
- build_docs/stdenv.html                        | 424 ++++++++++++++++--
- .../stdenv/cross-compilation.chapter.html     | 424 ++++++++++++++++--
- build_docs/stdenv/meta.chapter.html           | 424 ++++++++++++++++--
- .../stdenv/multiple-output.chapter.html       | 424 ++++++++++++++++--
- build_docs/stdenv/platform-notes.chapter.html | 424 ++++++++++++++++--
- build_docs/stdenv/stdenv.chapter.html         | 424 ++++++++++++++++--
- build_docs/using-nixpkgs.html                 | 424 ++++++++++++++++--
- build_docs/using/configuration.chapter.html   | 424 ++++++++++++++++--
- build_docs/using/overlays.chapter.html        | 424 ++++++++++++++++--
- build_docs/using/overrides.chapter.html       | 424 ++++++++++++++++--
- .../using/platform-support.chapter.html       | 424 ++++++++++++++++--
- mkdocs.yml                                    |   7 +-
- 144 files changed, 56662 insertions(+), 3551 deletions(-)
+ build_docs/stdenv.html                        | 424 ++----------------
+ .../stdenv/cross-compilation.chapter.html     | 424 ++----------------
+ build_docs/stdenv/meta.chapter.html           | 424 ++----------------
+ .../stdenv/multiple-output.chapter.html       | 424 ++----------------
+ build_docs/stdenv/platform-notes.chapter.html | 424 ++----------------
+ build_docs/stdenv/stdenv.chapter.html         | 424 ++----------------
+ build_docs/using-nixpkgs.html                 | 424 ++----------------
+ build_docs/using/configuration.chapter.html   | 424 ++----------------
+ build_docs/using/overlays.chapter.html        | 424 ++----------------
+ build_docs/using/overrides.chapter.html       | 424 ++----------------
+ .../using/platform-support.chapter.html       | 424 ++----------------
+ mkdocs.yml                                    |   2 +-
+ 144 files changed, 3551 insertions(+), 56657 deletions(-)
 
-[nixlore: this patch is 1860333 bytes, so its hunks are left out. The file headers below are complete.]
+[nixlore: this patch is 1860116 bytes, so its hunks are left out. The file headers below are complete.]
 
 diff --git a/build_docs/404.html b/build_docs/404.html
 diff --git a/build_docs/build-helpers.html b/build_docs/build-helpers.html
@@ -306,4 +306,4 @@ diff --git a/build_docs/using/overrides.chapter.html b/build_docs/using/override
 diff --git a/build_docs/using/platform-support.chapter.html b/build_docs/using/platform-support.chapter.html
 diff --git a/mkdocs.yml b/mkdocs.yml
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ecedc63c5ff18bbc36b6e9a2989bbd02674a7890.patch
+The whole patch: https://github.com/NixOS/nixpkgs/commit/1b33000611758170b1e63ede46abe4e805b3cd0b.patch

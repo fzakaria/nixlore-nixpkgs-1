@@ -1,19 +1,15 @@
-From: "javaes" <javaes@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slumber: fix darwin build
-Date: Wed, 08 May 2024 23:49:07 +0000
-Message-ID: <309875.r2046932502@nixpkgs.nixlore.dev>
-In-Reply-To: <309875@nixpkgs.nixlore.dev>
-References: <309875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.glymur: 0.12.5 -> 0.13.2, unbreak, refactor
+Date: Thu, 09 May 2024 00:03:24 +0000
+Message-ID: <309998.c2101688123@nixpkgs.nixlore.dev>
+In-Reply-To: <309998@nixpkgs.nixlore.dev>
+References: <309998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309875#pullrequestreview-2046932502
-X-GitHub-Login: javaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309998#issuecomment-2101688123
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the fix @afh , all checks passed, it looks good to merge.
-
-Reviewed-by: javaes <javaes@users.noreply.github.com>
+@ofborg build python312Packages.glymur

@@ -1,51 +1,76 @@
-From: "denisraison" <denisraison@users.noreply.github.com>
+From: "Denis Raison" <deeraison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adding mirrord dev tool
-Date: Thu, 09 May 2024 00:31:10 +0000
-Message-ID: <310241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adding mirrord dev tool
+Date: Thu, 09 May 2024 00:31:11 +0000
+Message-ID: <310241.patch.cf7ac3e91cf4@nixpkgs.nixlore.dev>
+In-Reply-To: <310241@nixpkgs.nixlore.dev>
+References: <310241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310241/commits/cf7ac3e91cf4d1031091db4d22ef86f13663e692
 X-GitHub-Login: denisraison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[mirrord lets developers run local processes in the context of their Kubernetes environment](https://mirrord.dev/). It’s meant to provide the benefits of running your service on a cloud environment (e.g. staging) without actually going through the hassle of deploying it there, and without disrupting the environment by deploying untested code. It comes as a Visual Studio Code extension, an IntelliJ plugin and a CLI tool. You can read more about it [here](https://mirrord.dev/docs/overview/introduction/).
-
-https://github.com/metalbear-co/mirrord
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/mirrord/default.nix | 51 ++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/development/tools/mirrord/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310241
-base-commit: 0182045cc45d723a12e60b3bbcac509964966774
+diff --git a/pkgs/development/tools/mirrord/default.nix b/pkgs/development/tools/mirrord/default.nix
+new file mode 100644
+index 000000000000..11a083f47aa3
+--- /dev/null
++++ b/pkgs/development/tools/mirrord/default.nix
+@@ -0,0 +1,51 @@
++{ stdenv, fetchurl, lib, unzip }:
++let
++  inherit (stdenv.hostPlatform) system;
++  throwSystem = throw "Unsupported system: ${system}";
++
++  plat = {
++    x86_64-linux = "linux_x86_64";
++    x86_64-darwin = "mac_universal";
++    aarch64-linux = "linux_aarch64";
++    aarch64-darwin = "mac_universal";
++  }.${system} or throwSystem;
++
++  sha256 = {
++    x86_64-linux = "0iqmgvbjpsls28ky1r3milzy44jjz7hf70b0vvhby5xnwbc38bx2";
++    x86_64-darwin = "1w2bhsh8q9yqbp4y9a1g3rzf9b5nby42qas2531pkf1jzl06di44";
++    aarch64-linux = "0vj8wv8plm1pj10p2p1g5g50h9l7i5qzag5n3frgpsaz4dd53rkj";
++    aarch64-darwin = "1w2bhsh8q9yqbp4y9a1g3rzf9b5nby42qas2531pkf1jzl06di44";
++  }.${system} or throwSystem;
++in
++  stdenv.mkDerivation rec {
++    pname = "mirrord";
++    version = "3.100.1";
++
++    src = fetchurl {
++      url = "https://github.com/metalbear-co/${pname}/releases/download/${version}/${pname}_${plat}.zip";
++      inherit sha256;
++    };
++
++    nativeBuildInputs = [ unzip ];
++    dontBuild = true;
++    dontConfigure = true;
++    noDumpEnvVars = true;
++
++    unpackPhase = ''
++      mkdir -p $out/unpacked
++      unzip $src -d $out/unpacked
++    '';
++
++    installPhase = ''
++      mkdir -p $out/bin
++      mv $out/unpacked/* $out/bin/
++      chmod +x $out/bin/*
++    '';
++
++    meta = {
++      description = "mirrord lets developers run local processes in the context of their Kubernetes environment";
++      homepage = "https://github.com/metalbear-co/mirrord";
++      license = lib.licenses.mit;
++      platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
++    };
++  }

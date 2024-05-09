@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gcc14, gfortran14, gnat14, gccgo14: init at 14.1.0
-Date: Thu, 09 May 2024 23:24:57 +0000
-Message-ID: <309788.c2103595221@nixpkgs.nixlore.dev>
-In-Reply-To: <309788@nixpkgs.nixlore.dev>
-References: <309788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
+Date: Thu, 09 May 2024 23:38:08 +0000
+Message-ID: <309937.c2103607007@nixpkgs.nixlore.dev>
+In-Reply-To: <309937@nixpkgs.nixlore.dev>
+References: <309937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309788#issuecomment-2103595221
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2103607007
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened https://github.com/NixOS/nixpkgs/pull/310450 to fix bBuilding gnat{11,12,13} on x86_64-darwin.
+Seems like you were able to solve the last issue without me. I'm happy to say now that the commits are perfect. Great job!

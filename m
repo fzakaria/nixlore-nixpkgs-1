@@ -1,15 +1,22 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Appropriate package guidelines, for package requests
+Subject: Re: [PATCH 0/2] coost: 3.0.0 -> 3.0.2, migrate to by-name
 Date: Thu, 09 May 2024 13:38:35 +0000
-Message-ID: <310220.c2102682188@nixpkgs.nixlore.dev>
-In-Reply-To: <310220@nixpkgs.nixlore.dev>
-References: <310220@nixpkgs.nixlore.dev>
+Message-ID: <310221.rc1595466173@nixpkgs.nixlore.dev>
+In-Reply-To: <310221.patch.1b448e33fe12@nixpkgs.nixlore.dev>
+References: <310221@nixpkgs.nixlore.dev> <310221.patch.1b448e33fe12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310220#issuecomment-2102682188
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310221#discussion_r1595466173
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be trivial to add a checklist to the [Packaging Request](https://github.com/NixOS/nixpkgs/blob/master/.github/ISSUE_TEMPLATE/packaging_request.md) template. Other templates like [Missing Documentation](https://github.com/NixOS/nixpkgs/blob/master/.github/ISSUE_TEMPLATE/missing_documentation.md) already have one.
+> diff --git a/pkgs/by-name/co/coost/package.nix b/pkgs/by-name/co/coost/package.nix
+> @@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
+>      "-DBUILD_SHARED_LIBS=ON"
+>    ] ++ lib.optional withCurl "-DWITH_LIBCURL=ON" ++ lib.optional withOpenSSL "-DWITH_OPENSSL=ON";
+>  
+> +  output = [ "out" "dev" ];
+
+outputs?

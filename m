@@ -1,17 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
-Date: Thu, 09 May 2024 15:59:25 +0000
-Message-ID: <309937.c2102950939@nixpkgs.nixlore.dev>
-In-Reply-To: <309937@nixpkgs.nixlore.dev>
-References: <309937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: 0.5.4 -> 0.5.6
+Date: Thu, 09 May 2024 16:01:55 +0000
+Message-ID: <309955.merged.1715270515@nixpkgs.nixlore.dev>
+In-Reply-To: <309955@nixpkgs.nixlore.dev>
+References: <309955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2102950939
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309955
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I was originally asking you to run that command, there were 5 commits, hence the `HEAD~5`. The numbering starts from 1, where 1 is the latest commit *(as `HEAD~1`)*, and as you increment the number, you go further down the commit history
-
-EDIT: You can read further about `HEAD` on https://git-scm.com/docs/gitglossary#def_HEAD
+Merged into master as add660a86300693fdbac2d569817a0c77dfe575c.

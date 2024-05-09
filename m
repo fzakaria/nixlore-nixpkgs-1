@@ -1,13 +1,13 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] halo: init at 2.15.1
-Date: Thu, 09 May 2024 05:58:02 +0000
-Message-ID: <310156.rc1595001305@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2024 06:07:30 +0000
+Message-ID: <310156.rc1595007509@nixpkgs.nixlore.dev>
 In-Reply-To: <310156.rc1594992745@nixpkgs.nixlore.dev>
 References: <310156@nixpkgs.nixlore.dev> <310156.rc1594992745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1595001305
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1595007509
+X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --add-flags "org.springframework.boot.loader.launch.JarLauncher"
 > +  '';
 
-You should always add those `runHook`s, as the user might use 
-```nix
-pkgs.foo.overrideAttrs { 
-  postInstall = ''
-    cp ./foo/bar $out
-  ''; 
-}
-``` 
-to override the package.
+Got it, this explanation is perfect. Thank you.

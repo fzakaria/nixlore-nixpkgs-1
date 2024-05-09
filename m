@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n2n: 3.0 -> 3.1.1
-Date: Thu, 09 May 2024 05:55:43 +0000
-Message-ID: <310281.patch.2bfd725102f8@nixpkgs.nixlore.dev>
-In-Reply-To: <310281@nixpkgs.nixlore.dev>
-References: <310281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halo: init at 2.15.1
+Date: Thu, 09 May 2024 05:58:02 +0000
+Message-ID: <310156.rc1595001305@nixpkgs.nixlore.dev>
+In-Reply-To: <310156.rc1594992745@nixpkgs.nixlore.dev>
+References: <310156@nixpkgs.nixlore.dev> <310156.rc1594992745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310281/commits/2bfd725102f836061ebb56d9cb01055b319237e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1595001305
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/n2n/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    makeWrapper ${temurin-jre-bin}/bin/java $out/bin/${pname} \
+> +      --chdir $out/application \
+> +      --set-default HALO_WORK_DIR "/var/lib/${pname}" \
+> +      --set-default JVM_OPTS "-Xms256m -Xmx256m" \
+> +      --set SPRING_CONFIG_LOCATION "optional:classpath:/;optional:file:\`\$HALO_WORK_DIR\`/" \
+> +      --add-flags "-server \$JVM_OPTS" \
+> +      --add-flags "org.springframework.boot.loader.launch.JarLauncher"
+> +  '';
 
-diff --git a/pkgs/tools/networking/n2n/default.nix b/pkgs/tools/networking/n2n/default.nix
-index cde49d1c392d..fc0ef2c82b9c 100644
---- a/pkgs/tools/networking/n2n/default.nix
-+++ b/pkgs/tools/networking/n2n/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "n2n";
--  version = "3.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "ntop";
-     repo = "n2n";
-     rev = version;
--    hash = "sha256-OXmcc6r+fTHs/tDNF3akSsynB/bVRKB6Fl5oYxmu+E0=";
-+    hash = "sha256-/Yb6L6Pt2vR7fzVS1QS9Z46yaR26fqE7LPrAEHl5sbw=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+You should always add those `runHook`s, as the user might use 
+```nix
+pkgs.foo.overrideAttrs { 
+  postInstall = ''
+    cp ./foo/bar $out
+  ''; 
+}
+``` 
+to override the package.

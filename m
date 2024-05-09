@@ -1,47 +1,47 @@
 From: "admercs" <adam.michael.erickson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/79] readme, code, and graphics
-Date: Thu, 09 May 2024 22:30:21 +0000
-Message-ID: <310445.patch.ecd20f004dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/79] updated README
+Date: Thu, 09 May 2024 22:30:22 +0000
+Message-ID: <310445.patch.4eb9cbc6a344@nixpkgs.nixlore.dev>
 In-Reply-To: <310445@nixpkgs.nixlore.dev>
 References: <310445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/ecd20f004dd16b29b746274f90273e7ce1a72d3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/4eb9cbc6a344702db4a5260741f33c1ded6f458c
 X-GitHub-Login: admercs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- CODE_OF_CONDUCT.md                       | 123 +++++++++++
- COPYING                                  |  20 --
- NOTICE                                   |   2 +
- README.md                                | 254 ++++++++++++++++++-----
- media/botnix_crab_friendly_bw_1000w.png  | Bin 0 -> 197380 bytes
- media/botnix_robot_friendly_bw_1000w.png | Bin 0 -> 45607 bytes
- media/botnix_simple_narrow_bw_1000w.png  | Bin 0 -> 22851 bytes
- sublicenses/LLAMA2                       | 120 +++++++++++
- sublicenses/NIXOS                        |  20 ++
- 9 files changed, 468 insertions(+), 71 deletions(-)
- create mode 100644 CODE_OF_CONDUCT.md
- delete mode 100644 COPYING
- create mode 100644 NOTICE
- create mode 100644 media/botnix_crab_friendly_bw_1000w.png
- create mode 100644 media/botnix_robot_friendly_bw_1000w.png
- create mode 100644 media/botnix_simple_narrow_bw_1000w.png
- create mode 100644 sublicenses/LLAMA2
- create mode 100644 sublicenses/NIXOS
+ README.md | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-[nixlore: this patch is 383339 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/CODE_OF_CONDUCT.md b/CODE_OF_CONDUCT.md
-diff --git a/COPYING b/COPYING
-diff --git a/NOTICE b/NOTICE
 diff --git a/README.md b/README.md
-diff --git a/media/botnix_crab_friendly_bw_1000w.png b/media/botnix_crab_friendly_bw_1000w.png
-diff --git a/media/botnix_robot_friendly_bw_1000w.png b/media/botnix_robot_friendly_bw_1000w.png
-diff --git a/media/botnix_simple_narrow_bw_1000w.png b/media/botnix_simple_narrow_bw_1000w.png
-diff --git a/sublicenses/LLAMA2 b/sublicenses/LLAMA2
-diff --git a/sublicenses/NIXOS b/sublicenses/NIXOS
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ecd20f004dd16b29b746274f90273e7ce1a72d3b.patch
+index f795c8475184..51a1e898f888 100644
+--- a/README.md
++++ b/README.md
+@@ -95,7 +95,7 @@ but have run across some challenges along the way:
+    libraries, and deep learning frameworks. An entirely separate package manager such as
+    [conda](https://docs.conda.io/en/latest/) or 
+    [micromamba](https://mamba.readthedocs.io/en/latest/) is often used for dependecy
+-   management. If we begin with the 'right' package manager (e.g., Nix), all of this added
++   management. If we begin with the 'right' package manager (e.g., `Nix`), all of this added
+    complexity becomes unnecessary.
+ 4. Popular flight control system (FCS) software (e.g., ArduPilot, PX4, BetaFlight) projects
+    remain focused on microcontroller-based real-time OSes for unmanned aircraft systems (UAS).
+@@ -114,6 +114,15 @@ but have run across some challenges along the way:
+    configuring and deploying robotic systems, which we call RoboDevSecOps.
+ 8. [OSTree](https://ostreedev.github.io/ostree/) is yet another solution designed without
+    robotics in mind that must be arduously adapted to our use case.
++9. [GNU Guix](https://guix.gnu.org/) is the next best thing to `NixOS` with some theoretical
++   advantages. In practice though, we found `Guix` to be less reliable and supported than
++   `NixOS`. While the potential there, we were more comfortable moving forward with the large
++   and rapidly growing `Nix` community.
++10. Although we love unikernels or Library operating systems (libOSes), they are often
++   slow and painful to deploy using common tools. Certaintly, automation can alleviate
++   much of this headache and thankfully `Nix` does just that. That's right, [you can use `Nix`
++   to build and deploy `MirageOS` unikernels](https://tarides.com/blog/2022-12-14-hillingar-mirageos-unikernels-on-nixos/). The two systems are not mutually
++   exclusive.
+ 
+ After careful consideration, we decided that the focus of `Botnix` substantially differs from
+ that of `NixOS` and other communities, given our sole focus on AI for robotics. There are

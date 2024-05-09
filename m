@@ -1,56 +1,44 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "thornycrackers" <thornycrackers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: Remove "http://" prefix from default log file definition
-Date: Thu, 09 May 2024 21:01:14 +0000
-Message-ID: <309908.c2103413706@nixpkgs.nixlore.dev>
-In-Reply-To: <309908@nixpkgs.nixlore.dev>
-References: <309908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.filedate: init at 3.0
+Date: Thu, 09 May 2024 21:40:18 +0000
+Message-ID: <309885.rc1596014741@nixpkgs.nixlore.dev>
+In-Reply-To: <309885.rc1595639190@nixpkgs.nixlore.dev>
+References: <309885@nixpkgs.nixlore.dev> <309885.rc1595639190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309908#issuecomment-2103413706
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309885#discussion_r1596014741
+X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow, that vhost implementation really isn't all that good -- especially considering that the issue is literally part of our vm test:  https://github.com/NixOS/nixpkgs/blob/cc6431d5598071f0021efc6c009c79e5b5fe1617/nixos/tests/caddy.nix#L32-L35
+> diff --git a/pkgs/development/python-modules/filedate/default.nix b/pkgs/development/python-modules/filedate/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  fetchFromGitHub,
+> +  pip,
+> +  python-dateutil,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "filedate";
+> +  version = "3.0";
+> +  format = "setuptools";
 
-Your fix lgtm, except that there are even more footguns.
-
-For example, a valid vhost block may contain multiple hostnames/domains. Though I do acknoledge, that we have `services.caddy.virtualHosts.serverAliases` for that, technically.
-
-E.g. 
-
-```diff
-diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
-index 0efe8f94e39d..78ddbe3ba288 100644
---- a/nixos/tests/caddy.nix
-+++ b/nixos/tests/caddy.nix
-@@ -30,7 +30,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-       };
-       specialisation.multiple-configs.configuration = {
-         services.caddy.virtualHosts = {
--          "http://localhost:8080" = { };
-+          "http://localhost:8080 http://localhost:9090" = { };
-           "http://localhost:8081" = { };
-         };
-       };
+Updated. I also had to add `setuptools` to buildInputs or else I got the following error:
 ```
-
-fails with
-```
-caddy[1014]: {"level":"info","ts":1715286869.6120179,"msg":"using provided configuration","config_file":"/etc/caddy/caddy_config","config_adapter":"caddyfile"}
-caddy[1014]: Error: adapting config using caddyfile: parsing caddyfile tokens for 'log': wrong argument count or unexpected line ending after 'http://localhost:9090.log', at /etc/caddy/caddy_config:15
-systemd[1]: caddy.service: Control process exited, code=exited, status=1/FAILURE
-systemd[1]: Reload failed for Caddy.
-```
-
-Because the filename isn't quoted.
-
-Maybe something like
+warning: Git tree '/home/thorny/Work/mine/nixpkgs/code' is dirty
+error: builder for '/nix/store/cmaj76942mxlqk846w53nap8pg55dnyh-python3.11-filedate-3.0.drv' failed with exit code 1;
+       last 10 log lines:
+       >   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+       >   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+       >   File "<frozen importlib._bootstrap>", line 1126, in _find_and_load_unlocked
+       >   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+       >   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+       >   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+       >   File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
+       > ModuleNotFoundError: No module named 'setuptools'
+       >
+       > ERROR Backend 'setuptools.build_meta:__legacy__' is not available.
+       For full logs, run 'nix log /nix/store/cmaj76942mxlqk846w53nap8pg55dnyh-python3.11-filedate-3.0.drv'.
 
 ```
-nix-repl> lib.replaceStrings [ "/" " " ] [ "_" "_" ] "http://localhost:8080 http://localhost:9090"
-"http:__localhost:8080_http:__localhost:9090"
-```
-
-together with quotes?

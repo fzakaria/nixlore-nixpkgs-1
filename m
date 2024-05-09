@@ -1,17 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: unbreak enableWebService
-Date: Thu, 09 May 2024 16:53:33 +0000
-Message-ID: <308824.c2103042520@nixpkgs.nixlore.dev>
-In-Reply-To: <308824@nixpkgs.nixlore.dev>
-References: <308824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvas-smb: init at 22.5.6
+Date: Thu, 09 May 2024 17:38:36 +0000
+Message-ID: <308588.c2103125192@nixpkgs.nixlore.dev>
+In-Reply-To: <308588@nixpkgs.nixlore.dev>
+References: <308588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308824#issuecomment-2103042520
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308588#issuecomment-2103125192
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is ready for review. Tests look good. I'm not so concerned about JDK 8, as (as I said) it's still maintained and not really relevant for any security functions.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-We can still look into packaging metro-jax-ws (for wsimport) or disabling the webservices and java support alltogether, but that is another discussion.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3909

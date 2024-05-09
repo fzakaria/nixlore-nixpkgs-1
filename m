@@ -1,67 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python312Packages.app-model: format with nixfmt
-Date: Thu, 09 May 2024 15:57:02 +0000
-Message-ID: <310365.patch.b22ba0ead9e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python311Packages.napari-console: refactor
+Date: Thu, 09 May 2024 15:57:03 +0000
+Message-ID: <310365.patch.d22297f52d28@nixpkgs.nixlore.dev>
 In-Reply-To: <310365@nixpkgs.nixlore.dev>
 References: <310365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310365/commits/b22ba0ead9e741af00d75ea41c08c840bf38b67f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310365/commits/d22297f52d287bd212c51583f740dc3d50f5d23c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/app-model/default.nix      | 33 +++++++++----------
- 1 file changed, 15 insertions(+), 18 deletions(-)
+ .../development/python-modules/napari-console/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/app-model/default.nix b/pkgs/development/python-modules/app-model/default.nix
-index d7fa932800a4..bf2130e22417 100644
---- a/pkgs/development/python-modules/app-model/default.nix
-+++ b/pkgs/development/python-modules/app-model/default.nix
-@@ -1,15 +1,16 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, hatch-vcs
--, hatchling
--, in-n-out
--, psygnal
--, pydantic
--, pydantic-compat
--, pytestCheckHook
--, pythonOlder
--, typing-extensions
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-+  in-n-out,
-+  psygnal,
-+  pydantic,
-+  pydantic-compat,
-+  pytestCheckHook,
-+  pythonOlder,
-+  typing-extensions,
- }:
- 
+diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
+index 9072ada93f42..f8cfe8bcb63d 100644
+--- a/pkgs/development/python-modules/napari-console/default.nix
++++ b/pkgs/development/python-modules/napari-console/default.nix
+@@ -13,22 +13,22 @@
  buildPythonPackage rec {
-@@ -39,13 +40,9 @@ buildPythonPackage rec {
-     typing-extensions
+   pname = "napari-console";
+   version = "0.0.7";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "napari";
+-    repo = pname;
++    repo = "napari-console";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-vHLCVMgrcs54pGb48wQpc0h7QBIfE6r7hCSoDNI3QvA=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools-scm
    ];
  
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "app_model"
--  ];
-+  pythonImportsCheck = [ "app_model" ];
- 
-   meta = with lib; {
-     description = "Module to implement generic application schema";
+-  propagatedBuildInputs = [
++  dependencies = [
+     imageio
+     ipykernel
+     ipython

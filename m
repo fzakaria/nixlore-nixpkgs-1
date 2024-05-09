@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steamtinkerlaunch: 12.12 -> 12.12-unstable-2024-05-03
-Date: Thu, 09 May 2024 03:54:53 +0000
-Message-ID: <305277.merged.1715226893@nixpkgs.nixlore.dev>
-In-Reply-To: <305277@nixpkgs.nixlore.dev>
-References: <305277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xonsh: refactor
+Date: Thu, 09 May 2024 08:09:50 +0000
+Message-ID: <305316.rc1595119897@nixpkgs.nixlore.dev>
+In-Reply-To: <305316.patch.5f6207016443@nixpkgs.nixlore.dev>
+References: <305316@nixpkgs.nixlore.dev> <305316.patch.5f6207016443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305277
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305316#discussion_r1595119897
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8cc9d60e67644928e1464b688aac78a13367db4.
+> diff --git a/nixos/modules/programs/xonsh.nix b/nixos/modules/programs/xonsh.nix
+> @@ -63,17 +53,14 @@ in
+> [...]
+> -    environment.shells =
+> -      [ "/run/current-system/sw/bin/xonsh"
+> -        "${cfg.package}/bin/xonsh"
+> -      ];
+> -
+> +    environment.shells = [
+> +      "/run/current-system/sw/bin/xonsh"
+> +      "${cfg.package}/bin/xonsh"
+
+why not `(lib.getExe cfg.package)`?
+
+also probably need to set `meta.mainProgram` [here](https://github.com/NixOS/nixpkgs/pull/305316/files#r1595129816)

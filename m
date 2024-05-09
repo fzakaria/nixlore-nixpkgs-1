@@ -1,32 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jrobinson-uk" <jrobinson-uk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.filedate: init at 3.0
-Date: Thu, 09 May 2024 15:46:56 +0000
-Message-ID: <309885.rc1595639190@nixpkgs.nixlore.dev>
-In-Reply-To: <309885.patch.2ec7c081dfbc@nixpkgs.nixlore.dev>
-References: <309885@nixpkgs.nixlore.dev> <309885.patch.2ec7c081dfbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
+Date: Thu, 09 May 2024 15:51:53 +0000
+Message-ID: <309937.c2102938199@nixpkgs.nixlore.dev>
+In-Reply-To: <309937@nixpkgs.nixlore.dev>
+References: <309937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309885#discussion_r1595639190
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2102938199
+X-GitHub-Login: jrobinson-uk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/filedate/default.nix b/pkgs/development/python-modules/filedate/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  fetchFromGitHub,
-> +  pip,
-> +  python-dateutil,
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "filedate";
-> +  version = "3.0";
-> +  format = "setuptools";
+> Almost correct! Reset again _but carefully rebase,_ as to not pick up anyone else commits
 
-```suggestion
-  pyproject = true;
-```
-Could you please use `pyproject` instead `format` to avoid a legacy build?
-Also, we need to add `setuptools` to `build-system`.
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters
+Is that just down to the number of commits in the `HEAD~5` bit I thought is was just viewing the last 5, but is it actually "include last 5 commits"?

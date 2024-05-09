@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 124.0.2478.67 -> 124.0.2478.80
-Date: Thu, 09 May 2024 19:31:16 +0000
-Message-ID: <309246.c2103288557@nixpkgs.nixlore.dev>
-In-Reply-To: <309246@nixpkgs.nixlore.dev>
-References: <309246@nixpkgs.nixlore.dev>
+Subject: Re: booting with bcachefs compression on is broken
+Date: Thu, 09 May 2024 19:43:49 +0000
+Message-ID: <309388.c2103305455@nixpkgs.nixlore.dev>
+In-Reply-To: <309388@nixpkgs.nixlore.dev>
+References: <309388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309246#issuecomment-2103288557
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309388#issuecomment-2103305455
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> @JohnRTitor: What kernel version is 24.05 expected to ship with?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-309246-to-release-23.11 origin/release-23.11
-cd .worktree/backport-309246-to-release-23.11
-git switch --create backport-309246-to-release-23.11
-git cherry-pick -x ef3ee8602ed4d47caead727855c7e2e5e6d474f8
-```
+https://github.com/koverstreet/bcachefs-tools/issues/261#issuecomment-2103297285
+
+TLDR: 6.9, I'm tracking this, and will downgrade at the end of the merge window for 24.05, if it comes to it.

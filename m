@@ -1,13 +1,13 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] halo: init at 2.15.1
-Date: Thu, 09 May 2024 05:45:35 +0000
-Message-ID: <310156.rc1594992745@nixpkgs.nixlore.dev>
-In-Reply-To: <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
-References: <310156@nixpkgs.nixlore.dev> <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2024 05:52:17 +0000
+Message-ID: <310156.rc1594997298@nixpkgs.nixlore.dev>
+In-Reply-To: <310156.rc1594992745@nixpkgs.nixlore.dev>
+References: <310156@nixpkgs.nixlore.dev> <310156.rc1594992745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1594992745
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1594997298
+X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --add-flags "org.springframework.boot.loader.launch.JarLauncher"
 > +  '';
 
-Please add missing `runHook`
-
-For example:
-```nix
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out
-    cp -r ./* $out
-
-    runHook postInstall
-  '';
-```
+What does it mean here? Do I need to set it even if there is no pre-step? Or do I need to split it out?

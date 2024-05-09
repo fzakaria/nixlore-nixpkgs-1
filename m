@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] actionlint: 1.6.27 -> 1.7.0
-Date: Thu, 09 May 2024 00:25:25 +0000
-Message-ID: <310238.patch.c2dd071843f0@nixpkgs.nixlore.dev>
-In-Reply-To: <310238@nixpkgs.nixlore.dev>
-References: <310238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Update liquidsoap and its dependencies
+Date: Thu, 09 May 2024 00:25:55 +0000
+Message-ID: <310112.rc1594831924@nixpkgs.nixlore.dev>
+In-Reply-To: <310112.rc1594332459@nixpkgs.nixlore.dev>
+References: <310112@nixpkgs.nixlore.dev> <310112.rc1594332459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310238/commits/c2dd071843f0d11038ef2a5c3e97e6a965cc0d1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310112#discussion_r1594831924
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/actionlint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
+> @@ -98,8 +99,9 @@ stdenv.mkDerivation {
+>      ocamlPackages.fdkaac
+>      ocamlPackages.flac
+>      ocamlPackages.frei0r
+> -    ocamlPackages.gd4o
+> +    ocamlPackages.gd
+>      ocamlPackages.graphics
+> +    # ocamlPackages.gstreamer
 
-diff --git a/pkgs/development/tools/analysis/actionlint/default.nix b/pkgs/development/tools/analysis/actionlint/default.nix
-index 71b361b61516..a17b62998e0b 100644
---- a/pkgs/development/tools/analysis/actionlint/default.nix
-+++ b/pkgs/development/tools/analysis/actionlint/default.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule rec {
-   pname = "actionlint";
--  version = "1.6.27";
-+  version = "1.7.0";
- 
-   subPackages = [ "cmd/actionlint" ];
- 
-@@ -18,10 +18,10 @@ buildGoModule rec {
-     owner = "rhysd";
-     repo = "actionlint";
-     rev = "v${version}";
--    hash = "sha256-v8RuSsayIVA31ADLiAOcWwXY3HKjG15FZ/PHnY651Ac=";
-+    hash = "sha256-+Mnlqsdk4VzXtdBUtCRvnTJ6EIDPIsBNNQJ30TIO9kQ=";
-   };
- 
--  vendorHash = "sha256-DhZHfcnLm700i0M4pcvwlPdynbLRnG5rYsp5CrIDybw=";
-+  vendorHash = "sha256-v0bmugCOP1XUrfe9xqN7gYKFchv6l/WpUK016xfyiCE=";
- 
-   nativeBuildInputs = [ makeWrapper ronn installShellFiles ];
- 
+I was confused as to why gstreamer was not detected, realized it was just not included later. Added it commented out as it is broken, but as a reminder for why it isn't part of the build.
+
+This is a big enough missing feature that I think spelling it out is warranted in this case.

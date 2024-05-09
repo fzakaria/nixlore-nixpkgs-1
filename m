@@ -1,107 +1,99 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dgsh: remove
-Date: Thu, 09 May 2024 17:53:46 +0000
-Message-ID: <310391.patch.00057480db51@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] adom: remove
+Date: Thu, 09 May 2024 17:53:47 +0000
+Message-ID: <310391.patch.c632a8011a6f@nixpkgs.nixlore.dev>
 In-Reply-To: <310391@nixpkgs.nixlore.dev>
 References: <310391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310391/commits/00057480db51a5afe077ec9d931e5c95032160f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310391/commits/c632a8011a6ff4ff0e6efec5dd9c0acb33039be1
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/dgsh/default.nix      | 48 -------------------------------
- pkgs/shells/dgsh/glibc-2.26.patch | 12 --------
- pkgs/top-level/all-packages.nix   |  2 --
- 3 files changed, 62 deletions(-)
- delete mode 100644 pkgs/shells/dgsh/default.nix
- delete mode 100644 pkgs/shells/dgsh/glibc-2.26.patch
+ pkgs/games/adom/default.nix     | 60 ---------------------------------
+ pkgs/top-level/all-packages.nix |  2 --
+ 2 files changed, 62 deletions(-)
+ delete mode 100644 pkgs/games/adom/default.nix
 
-diff --git a/pkgs/shells/dgsh/default.nix b/pkgs/shells/dgsh/default.nix
+diff --git a/pkgs/games/adom/default.nix b/pkgs/games/adom/default.nix
 deleted file mode 100644
-index 2c98938b46d7..000000000000
---- a/pkgs/shells/dgsh/default.nix
+index bef9d1b42d32..000000000000
+--- a/pkgs/games/adom/default.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, autoconf, automake, pkg-config,
--  libtool, check, bison, git, gperf,
--  perl, texinfo, help2man, gettext, ncurses
--}:
+@@ -1,60 +0,0 @@
+-{ lib, stdenv, fetchurl, patchelf, zlib, libmad, libpng12, libcaca, libGLU, libGL, alsa-lib, libpulseaudio
+-, xorg }:
 -
--stdenv.mkDerivation {
--  pname = "dgsh-unstable";
--  version = "2017-02-05";
+-let
 -
--  src = fetchFromGitHub {
--    owner = "dspinellis";
--    repo = "dgsh";
--    rev = "bc4fc2e8009c069ee4df5140c32a2fc15d0acdec";
--    sha256 = "0k3hmnarz56wphw45mabn5zcc427l5p77jldh1qqy89pxqy1wnql";
--    fetchSubmodules = true;
+-  inherit (xorg) libXext libX11;
+-
+-  lpath = "${stdenv.cc.cc.lib}/lib64:" + lib.makeLibraryPath [
+-      zlib libmad libpng12 libcaca libXext libX11 libGLU libGL alsa-lib libpulseaudio];
+-
+-in
+-stdenv.mkDerivation rec {
+-  name = "adom-${version}-noteye";
+-  version = "1.2.0_pre23";
+-
+-  src = fetchurl {
+-    url = "http://ancardia.uk.to/download/adom_noteye_linux_ubuntu_64_${version}.tar.gz";
+-    sha256 = "0sbn0csaqb9cqi0z5fdwvnymkf84g64csg0s9mm6fzh0sm2mi0hz";
 -  };
 -
--  patches = [ ./glibc-2.26.patch ];
+-  buildCommand = ''
+-    . $stdenv/setup
 -
--  nativeBuildInputs = [ autoconf automake pkg-config libtool check
--    bison git gettext gperf perl texinfo help2man ncurses
--  ];
+-    unpackPhase
 -
--  configurePhase = ''
--    cp -r ./unix-tools/coreutils/gnulib gnulib
--    perl -pi -e \
--      's#./bootstrap #./bootstrap --no-bootstrap-sync --skip-po --no-git --gnulib-srcdir='$PWD/gnulib' #g' \
--      unix-tools/Makefile
--    find . -name \*.diff | xargs rm -f
--    rm -rf unix-tools/*/gnulib
--    patchShebangs unix-tools/diffutils/man/help2man
--    export RSYNC=true # set to rsync binary, eventhough it is not used.
--    make PREFIX=$out config
+-    mkdir -pv $out
+-    cp -r -t $out adom/*
+-
+-    chmod u+w $out/lib
+-    for l in $out/lib/*so* ; do
+-      chmod u+w $l
+-      ${patchelf}/bin/patchelf \
+-        --set-rpath "$out/lib:${lpath}" \
+-        $l
+-    done
+-
+-    ${patchelf}/bin/patchelf \
+-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath "$out/lib:${lpath}" \
+-      $out/adom
+-
+-    mkdir $out/bin
+-    cat >$out/bin/adom <<EOF
+-    #! ${stdenv.shell}
+-    (cd $out; exec $out/adom ; )
+-    EOF
+-    chmod +x $out/bin/adom
 -  '';
 -
--  enableParallelBuilding = true;
--
 -  meta = with lib; {
--    description = "The Directed Graph Shell";
--    homepage = "http://www.dmst.aueb.gr/dds/sw/dgsh";
--    license = with licenses; asl20;
--    maintainers = with maintainers; [ vrthra ];
--    platforms = with platforms; all;
--    # lib/freadseek.c:68:3: error: #error "Please port gnulib freadseek.c to your platform! Look at the definition of getc, getc_unlocked on your >
--    # 68 |  #error "Please port gnulib freadseek.c to your platform! Look at the definition of getc, getc_unlocked on your system, then report >
--    broken = true; # marked 2022-05-06
+-    description = "A rogue-like game with nice graphical interface";
+-    homepage = "http://adom.de/";
+-    license = licenses.unfreeRedistributable;
+-    maintainers = [maintainers.smironov];
+-
+-    # Please, notify me (smironov) if you need the x86 version
+-    platforms = ["x86_64-linux"];
+-    broken = true; # at 2022-09-30, failed download.
 -  };
 -}
-diff --git a/pkgs/shells/dgsh/glibc-2.26.patch b/pkgs/shells/dgsh/glibc-2.26.patch
-deleted file mode 100644
-index c66768151316..000000000000
---- a/pkgs/shells/dgsh/glibc-2.26.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/core-tools/src/dgsh-httpval.c b/core-tools/src/dgsh-httpval.c
--index 8b5dce3..7b43c3d 100644
----- a/core-tools/src/dgsh-httpval.c
--+++ b/core-tools/src/dgsh-httpval.c
--@@ -40,6 +40,7 @@
-- #include <sys/stat.h>
-- #include <unistd.h>
-- #include <stdlib.h>
--+#include <stdint.h>
-- #include <stdio.h>
-- #include <string.h>
-- #include <ctype.h>
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51e50cb494ee..3b64a86a71ad 100644
+index 3b64a86a71ad..b5045a877ad2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3710,8 +3710,6 @@ with pkgs;
+@@ -36524,8 +36524,6 @@ with pkgs;
  
-   djmount = callPackage ../tools/filesystems/djmount { };
+   abuse = callPackage ../games/abuse { };
  
--  dgsh = callPackage ../shells/dgsh { };
+-  adom = callPackage ../games/adom { };
 -
-   dkimpy = with python3Packages; toPythonApplication dkimpy;
+   airshipper = callPackage ../games/airshipper { };
  
-   dl-librescore = callPackage ../tools/audio/dl-librescore { };
+   airstrike = callPackage ../games/airstrike { };

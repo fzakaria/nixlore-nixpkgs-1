@@ -1,53 +1,56 @@
-From: "jrobinson-uk" <jrobinson-uk@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
-Date: Thu, 09 May 2024 20:45:08 +0000
-Message-ID: <309937.c2103393605@nixpkgs.nixlore.dev>
-In-Reply-To: <309937@nixpkgs.nixlore.dev>
-References: <309937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: Remove "http://" prefix from default log file definition
+Date: Thu, 09 May 2024 21:01:14 +0000
+Message-ID: <309908.c2103413706@nixpkgs.nixlore.dev>
+In-Reply-To: <309908@nixpkgs.nixlore.dev>
+References: <309908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2103393605
-X-GitHub-Login: jrobinson-uk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309908#issuecomment-2103413706
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You just need to squash [9d16a5f](https://github.com/NixOS/nixpkgs/commit/9d16a5fb3c26655257d84b53b3bf0a05894878ae)
+Oh wow, that vhost implementation really isn't all that good -- especially considering that the issue is literally part of our vm test:  https://github.com/NixOS/nixpkgs/blob/cc6431d5598071f0021efc6c009c79e5b5fe1617/nixos/tests/caddy.nix#L32-L35
 
-I was sure I did, hmmm
+Your fix lgtm, except that there are even more footguns.
 
-So...
-```
-git reset --hard HEAD@{812}
-Updating files: 100% (45716/45716), done.
-HEAD is now at bb280d1bc875 brickstore: v2024.5.2 Fixing editorconfig issue
+For example, a valid vhost block may contain multiple hostnames/domains. Though I do acknoledge, that we have `services.caddy.virtualHosts.serverAliases` for that, technically.
+
+E.g. 
+
+```diff
+diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
+index 0efe8f94e39d..78ddbe3ba288 100644
+--- a/nixos/tests/caddy.nix
++++ b/nixos/tests/caddy.nix
+@@ -30,7 +30,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+       };
+       specialisation.multiple-configs.configuration = {
+         services.caddy.virtualHosts = {
+-          "http://localhost:8080" = { };
++          "http://localhost:8080 http://localhost:9090" = { };
+           "http://localhost:8081" = { };
+         };
+       };
 ```
 
-then `git rebase -i HEAD~5` produces:
+fails with
 ```
-pick 229bf85d5fa8 rustpython: 0.3.0 -> 0.3.1
-pick 9d16a5fb3c26 Last Sync: 2024-05-07 21:00:42 (Xen)
-pick 7fed93b6e68f brickstore: init at 2024.5.2 https://github.com/rgriebl/brickstore/releases/tag/v2024.5.2
-pick d49b7d30f35a brickstore: v2024.5.2 Adding no-download patch to ensure qcoro is fetched and built via fetchFromGitHub
-pick bb280d1bc875 brickstore: v2024.5.2 Fixing editorconfig issue
+caddy[1014]: {"level":"info","ts":1715286869.6120179,"msg":"using provided configuration","config_file":"/etc/caddy/caddy_config","config_adapter":"caddyfile"}
+caddy[1014]: Error: adapting config using caddyfile: parsing caddyfile tokens for 'log': wrong argument count or unexpected line ending after 'http://localhost:9090.log', at /etc/caddy/caddy_config:15
+systemd[1]: caddy.service: Control process exited, code=exited, status=1/FAILURE
+systemd[1]: Reload failed for Caddy.
 ```
 
-which goes to far, so then I `git rebase --abort` and `git rebase -i HEAD~4`, which I edit to:
+Because the filename isn't quoted.
+
+Maybe something like
+
 ```
-pick 9d16a5fb3c26 Last Sync: 2024-05-07 21:00:42 (Xen)
-squash 7fed93b6e68f brickstore: init at 2024.5.2 https://github.com/rgriebl/brickstore/releases/tag/v2024.5.2
-squash d49b7d30f35a brickstore: v2024.5.2 Adding no-download patch to ensure qcoro is fetched and built via fetchFromGitHub
-squash bb280d1bc875 brickstore: v2024.5.2 Fixing editorconfig issue
+nix-repl> lib.replaceStrings [ "/" " " ] [ "_" "_" ] "http://localhost:8080 http://localhost:9090"
+"http:__localhost:8080_http:__localhost:9090"
 ```
-then 
-```
-git reset --soft HEAD~1
-git rm pkgs/applications/misc/brickstore/default.nix  -f
-git rm pkgs/applications/misc/brickstore/no-download.patch -f
-git commit -m "maintainers: add legojames!
-mkdir pkgs/by-name/br/brickstore
-cp /etc/nixos/pkgs/brickstore.nix pkgs/by-name/br/brickstore/package.nix
-git add pkgs/by-name/br/brickstore/package.nix
-git commit  -m "brickstore: init at 0-unstable-2024-05-02"
-git push --force
-```
+
+together with quotes?

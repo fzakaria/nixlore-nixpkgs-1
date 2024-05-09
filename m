@@ -1,17 +1,88 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emilua: 0.7.2 -> 0.7.3, reformat
-Date: Thu, 09 May 2024 22:22:32 +0000
-Message-ID: <310425.r2048927751@nixpkgs.nixlore.dev>
-In-Reply-To: <310425@nixpkgs.nixlore.dev>
-References: <310425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.3 -> 0.4.4
+Date: Thu, 09 May 2024 22:23:54 +0000
+Message-ID: <310440.c2103506635@nixpkgs.nixlore.dev>
+In-Reply-To: <310440@nixpkgs.nixlore.dev>
+References: <310440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310425#pullrequestreview-2048927751
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310440#issuecomment-2103506635
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 310440` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: manipuladordedados <manipuladordedados@users.noreply.github.com>
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  6 packages failed to build:
+
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+
+  56 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- nbqa
+- nbqa.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- sasview
+- sasview.dist
+- shell-gpt
+- shell-gpt.dist
+- vunnel
+- vunnel.dist

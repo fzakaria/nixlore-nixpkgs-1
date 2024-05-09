@@ -1,29 +1,38 @@
-From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: 4.9.2 -> 4.9.4
-Date: Thu, 09 May 2024 22:32:16 +0000
-Message-ID: <310409.rc1596059370@nixpkgs.nixlore.dev>
-In-Reply-To: <310409.patch.49d656d258d1@nixpkgs.nixlore.dev>
-References: <310409@nixpkgs.nixlore.dev> <310409.patch.49d656d258d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mizani: 0.11.2 -> 0.11.3
+Date: Thu, 09 May 2024 22:32:17 +0000
+Message-ID: <310444.c2103551904@nixpkgs.nixlore.dev>
+In-Reply-To: <310444@nixpkgs.nixlore.dev>
+References: <310444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310409#discussion_r1596059370
-X-GitHub-Login: FedX-sudo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310444#issuecomment-2103551904
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
-> @@ -90,9 +90,9 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    meta = with lib; {
-> -    description = "Quickly create and run optimised Windows, macOS and Linux desktop virtual machines";
-> +    description = "Quickly create and run optimised Windows, macOS and Linux virtual machines";
->      homepage = "https://github.com/quickemu-project/quickemu";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ fedx-sudo ];
-> +    maintainers = with maintainers; [ fedx-sudo flexiondotorg ];
+Result of `nixpkgs-review pr 310444` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    maintainers = with lib.maintainers; [ fedx-sudo flexiondotorg ];
-```
+  6 packages marked as broken and skipped:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+
+  4 packages failed to build:
+
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+
+  4 packages built:
+
+- python311Packages.mizani
+- python311Packages.mizani.dist
+- python312Packages.mizani
+- python312Packages.mizani.dist

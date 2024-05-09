@@ -1,29 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] brainflow: init at 5.12.1
-Date: Thu, 09 May 2024 22:07:37 +0000
-Message-ID: <303718.rc1596034622@nixpkgs.nixlore.dev>
-In-Reply-To: <303718.rc1596032913@nixpkgs.nixlore.dev>
-References: <303718@nixpkgs.nixlore.dev> <303718.rc1596032913@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2024 23:32:18 +0000
+Message-ID: <303718.c2103602809@nixpkgs.nixlore.dev>
+In-Reply-To: <303718@nixpkgs.nixlore.dev>
+References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718#discussion_r1596034622
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718#issuecomment-2103602809
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/brainflow/default.nix b/pkgs/development/python-modules/brainflow/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +        typish
-> +      ];
-> +
-> +      disabledTestPaths = [
-> +        "tests/test_functions/test_get_type.py"
-> +        "tests/test_functions/test_py_type.py"
-> +      ];
-> +    }))
+Result of `nixpkgs-review pr 303718` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-currently I don't think there is a better way. 
+  5 packages built:
 
-you can create issue/PR upstream to update code so that it compatible with nptyping  2.x
+- brainflow
+- python311Packages.brainflow
+- python311Packages.brainflow.dist
+- python312Packages.brainflow
+- python312Packages.brainflow.dist

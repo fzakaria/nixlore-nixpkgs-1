@@ -1,15 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-agent: 0.16.5 -> 0.16.6
-Date: Thu, 09 May 2024 03:29:19 +0000
-Message-ID: <309070.merged.1715225359@nixpkgs.nixlore.dev>
-In-Reply-To: <309070@nixpkgs.nixlore.dev>
-References: <309070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/consul: add options for registering services
+Date: Thu, 09 May 2024 04:40:46 +0000
+Message-ID: <309084.rc1594955036@nixpkgs.nixlore.dev>
+In-Reply-To: <309084.rc1592462301@nixpkgs.nixlore.dev>
+References: <309084@nixpkgs.nixlore.dev> <309084.rc1592462301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309070
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309084#discussion_r1594955036
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 022d562f74956c6ce87135c5c56b9c6b625dc6e3.
+> diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
+> @@ -13,7 +13,14 @@ let
+>      };
+>    } // cfg.extraConfig;
+>  
+> +  jsonFormat = pkgs.formats.json { };
+> +  enabledServices = attrValues (filterAttrs (_: svc: svc.enable) cfg.services);
+> +  servicesCfg = jsonFormat.generate "consul-services.json" {
+> +    services = map (filterAttrs (k: _: k != "enable")) enabledServices;
+
+I'm not deeply attached to having the `enable` property if we're worried that sets a precedent for adding Nix-only options here, but I'm not sure how likely that is tbh.

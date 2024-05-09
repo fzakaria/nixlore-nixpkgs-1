@@ -1,17 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2024-05-05 -> 2024-05-09
-Date: Thu, 09 May 2024 16:20:14 +0000
-Message-ID: <310368.r2048339396@nixpkgs.nixlore.dev>
-In-Reply-To: <310368@nixpkgs.nixlore.dev>
-References: <310368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.125.5 -> 0.125.6
+Date: Thu, 09 May 2024 16:20:16 +0000
+Message-ID: <310226.c2102989246@nixpkgs.nixlore.dev>
+In-Reply-To: <310226@nixpkgs.nixlore.dev>
+References: <310226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310368#pullrequestreview-2048339396
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310226#issuecomment-2102989246
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Oh crap @NickCao I didn't see your comment in time, do you want me to revert it ?
 
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+That's fine, you can just bump to the next version.

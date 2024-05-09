@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inhibridge: init at 0.3.0
-Date: Thu, 09 May 2024 17:38:00 +0000
-Message-ID: <268276.r2048483263@nixpkgs.nixlore.dev>
-In-Reply-To: <268276@nixpkgs.nixlore.dev>
-References: <268276@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2024 19:28:08 +0000
+Message-ID: <268276.rc1595882662@nixpkgs.nixlore.dev>
+In-Reply-To: <268276.rc1595771377@nixpkgs.nixlore.dev>
+References: <268276@nixpkgs.nixlore.dev> <268276.rc1595771377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268276#pullrequestreview-2048483263
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268276#discussion_r1595882662
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/in/inhibridge/package.nix b/pkgs/by-name/in/inhibridge/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  pname = "inhibridge";
+> +  version = "0.3.0";
+> +
+> +  src = fetchFromGitea {
+> +    domain = "codeberg.org";
+> +    owner = "Scrumplex";
+> +    repo = "inhibridge";
+> +    rev = version;
+
+IIRC `rustPlatform.buildRustPackage` doesn't support function based attributes

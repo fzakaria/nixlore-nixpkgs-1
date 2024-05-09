@@ -1,20 +1,18 @@
-From: "ASHGOLDOFFICIAL" <ASHGOLDOFFICIAL@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulationstation-de: 2.2.1 -> 3.0.2
-Date: Thu, 09 May 2024 08:49:12 +0000
-Message-ID: <299298.c2102234020@nixpkgs.nixlore.dev>
-In-Reply-To: <299298@nixpkgs.nixlore.dev>
-References: <299298@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Improve documentation for Intel & AMD Wiki pages
+Date: Thu, 09 May 2024 12:54:42 +0000
+Message-ID: <299526.c2102606617@nixpkgs.nixlore.dev>
+In-Reply-To: <299526@nixpkgs.nixlore.dev>
+References: <299526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299298#issuecomment-2102234020
-X-GitHub-Login: ASHGOLDOFFICIAL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299526#issuecomment-2102606617
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for adding a desktop file. But can you please add an icon as well? [Here it is.](https://gitlab.com/es-de/emulationstation-de/-/blob/master/es-app/assets/org.es_de.frontend.svg)
-I think the needed lines are
-```
-mkdir -p $out/share/icons/hicolor/scalable/apps
-cp ../es-app/assets/org.es_de.frontend.svg $out/share/icons/hicolor/scalable/apps
-```
+@boustanihani feel free to update the official version of it:
+
+https://wiki.nixos.org/wiki/Nvidia https://wiki.nixos.org/wiki/AMD_GPU and 
+https://wiki.nixos.org/wiki/Intel_Graphics

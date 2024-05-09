@@ -1,19 +1,26 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pub2nix.generatePackageConfig: Use logical paths for pubspec.yaml
-Date: Thu, 09 May 2024 16:04:52 +0000
-Message-ID: <310059.r2048309081@nixpkgs.nixlore.dev>
-In-Reply-To: <310059@nixpkgs.nixlore.dev>
-References: <310059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: 2023.08.05 -> 2024.05.09
+Date: Thu, 09 May 2024 16:05:26 +0000
+Message-ID: <310339.r2048310146@nixpkgs.nixlore.dev>
+In-Reply-To: <310339@nixpkgs.nixlore.dev>
+References: <310339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310059#pullrequestreview-2048309081
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310339#pullrequestreview-2048310146
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I don't think I really understood from the description when the symlink it will resolve will have `..`. or when that symlink will be the result of a `linkFarm`. But I think I understand the problem it's fixing..
+Changes lgtm, nix-review'ed on aarch64-darwin:
 
-Reviewed-by: FlafyDev <FlafyDev@users.noreply.github.com>
+```
+3 packages built:
+kakoune kakoune-unwrapped kakounePlugins.kak-plumb
+```
+
+And tested the binary :)
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

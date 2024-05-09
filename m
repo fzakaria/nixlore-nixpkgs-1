@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-shell: 1.1.0 -> 1.1.1
-Date: Thu, 09 May 2024 21:42:38 +0000
-Message-ID: <310435.patch.28e25a6ddcb1@nixpkgs.nixlore.dev>
-In-Reply-To: <310435@nixpkgs.nixlore.dev>
-References: <310435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emilua: 0.7.2 -> 0.7.3, reformat
+Date: Thu, 09 May 2024 21:43:08 +0000
+Message-ID: <310425.c2103464032@nixpkgs.nixlore.dev>
+In-Reply-To: <310425@nixpkgs.nixlore.dev>
+References: <310425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310435/commits/28e25a6ddcb1746fcd23c836c83723e60447ab46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310425#issuecomment-2103464032
+X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/nixos-shell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Line 87 is no longer required in this new release; this issue was fixed in [this commit](https://gitlab.com/emilua/emilua/-/commit/9a149c194cdb987c19251a83bfba64c804bc9155).
 
-diff --git a/pkgs/tools/virtualization/nixos-shell/default.nix b/pkgs/tools/virtualization/nixos-shell/default.nix
-index 6f7340835523..14924de4e32d 100644
---- a/pkgs/tools/virtualization/nixos-shell/default.nix
-+++ b/pkgs/tools/virtualization/nixos-shell/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nixos-shell";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nixos-shell";
-     rev = version;
--    sha256 = "sha256-5hHkokfSY3Z4VqjNm/j564l9Bgynw5H5McX0hTruGoI=";
-+    sha256 = "sha256-r5qNuv8MAo9He2g2jMPYlpxwaMzKomDvxvjNoS0JKDI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`(lib.mesonOption "ipc_actor_msg_max_members_number" "40")`

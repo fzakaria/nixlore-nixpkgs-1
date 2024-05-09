@@ -1,15 +1,15 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: improve runtime patching
-Date: Thu, 09 May 2024 12:40:28 +0000
-Message-ID: <310182.c2102585933@nixpkgs.nixlore.dev>
-In-Reply-To: <310182@nixpkgs.nixlore.dev>
-References: <310182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildsupport/php: add passthru.updateScript
+Date: Thu, 09 May 2024 12:40:54 +0000
+Message-ID: <310318.r2047867403@nixpkgs.nixlore.dev>
+In-Reply-To: <310318@nixpkgs.nixlore.dev>
+References: <310318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310182#issuecomment-2102585933
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310318#pullrequestreview-2047867403
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@WxNzEMof how do I test this? Never reviewed/tested a nixpkgs PR before.
+Please correct the second commit, as it's not the correct formatter. The formatter we use in nixpkgs is from the package `nixfmt-rfc-style`.

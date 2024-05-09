@@ -1,49 +1,27 @@
-From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.astroquery: add missing pytest pluggins
-Date: Thu, 09 May 2024 11:35:25 +0000
-Message-ID: <310311.patch.98919aa46a44@nixpkgs.nixlore.dev>
-In-Reply-To: <310311@nixpkgs.nixlore.dev>
-References: <310311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halo: init at 2.15.1
+Date: Thu, 09 May 2024 11:37:27 +0000
+Message-ID: <310156.rc1595333891@nixpkgs.nixlore.dev>
+In-Reply-To: <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
+References: <310156@nixpkgs.nixlore.dev> <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310311/commits/98919aa46a442a0e6b327702f0688b58c82b8ca2
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1595333891
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/astroquery/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    makeWrapper ${temurin-jre-bin}/bin/java $out/bin/${pname} \
+> +      --chdir $out/application \
+> +      --set-default HALO_WORK_DIR "/var/lib/${pname}" \
+> +      --set-default JVM_OPTS "-Xms256m -Xmx256m" \
+> +      --set SPRING_CONFIG_LOCATION "optional:classpath:/;optional:file:\`\$HALO_WORK_DIR\`/" \
+> +      --add-flags "-server \$JVM_OPTS" \
+> +      --add-flags "org.springframework.boot.loader.launch.JarLauncher"
 
-diff --git a/pkgs/development/python-modules/astroquery/default.nix b/pkgs/development/python-modules/astroquery/default.nix
-index 070238d8b2c4..79bb6b03c243 100644
---- a/pkgs/development/python-modules/astroquery/default.nix
-+++ b/pkgs/development/python-modules/astroquery/default.nix
-@@ -10,6 +10,8 @@
- , pillow
- , pytest
- , pytest-astropy
-+, pytest-dependency
-+, pytest-rerunfailures
- , pytestCheckHook
- , pyvo
- , astropy-helpers
-@@ -46,11 +48,16 @@ buildPythonPackage rec {
-   '';
- 
-   nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  checkInputs = [
-     matplotlib
-     pillow
-     pytest
-     pytest-astropy
--    pytestCheckHook
-+    pytest-dependency
-+    pytest-rerunfailures
-   ];
- 
-   pytestFlagsArray = [
+Not sure if these options should be hardcoded here. It's better to put them in a module.

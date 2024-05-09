@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "importantblimp" <importantblimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kddockwidgets: 2.0.0 -> 2.1.0
-Date: Thu, 09 May 2024 01:41:04 +0000
-Message-ID: <310258.patch.a57720022005@nixpkgs.nixlore.dev>
-In-Reply-To: <310258@nixpkgs.nixlore.dev>
-References: <310258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Mindustry category fix
+Date: Thu, 09 May 2024 01:41:12 +0000
+Message-ID: <310231.rc1594866665@nixpkgs.nixlore.dev>
+In-Reply-To: <310231.rc1594826128@nixpkgs.nixlore.dev>
+References: <310231@nixpkgs.nixlore.dev> <310231.rc1594826128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310258/commits/a577200220051578df938a199e4cb80f3e7e1478
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310231#discussion_r1594866665
+X-GitHub-Login: importantblimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kddockwidgets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8659,6 +8659,11 @@
+>        fingerprint = "F5B2 BE1B 9AAD 98FE 2916  5597 3665 FFF7 9D38 7BAA";
+>      }];
+>    };
+> +  importantblimp = {
+> +    github = "importantblimp";
+> +    githubId = 20533356;
+> +    name = "GY";
+> +  };
 
-diff --git a/pkgs/development/libraries/kddockwidgets/default.nix b/pkgs/development/libraries/kddockwidgets/default.nix
-index a1020fe98679..a5cf5cb6fef2 100644
---- a/pkgs/development/libraries/kddockwidgets/default.nix
-+++ b/pkgs/development/libraries/kddockwidgets/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "KDDockWidgets";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "KDAB";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-V4BMD1kYyaMlqNBo8otpV5yBt/PICzhBTkEMX9N3lbk=";
-+    sha256 = "sha256-gKtW4UjeMUVzBIbV3GuSMtgzIy+N/VlaCc7PPZEHmmg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Good to know, thanks - removed

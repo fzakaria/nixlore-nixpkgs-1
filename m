@@ -1,309 +1,91 @@
 From: "admercs" <adam.michael.erickson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/79] update docs
-Date: Thu, 09 May 2024 22:31:22 +0000
-Message-ID: <310445.patch.fadfb48df36a@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/79] update docs
+Date: Thu, 09 May 2024 22:31:23 +0000
+Message-ID: <310445.patch.3d76f0d2e3a9@nixpkgs.nixlore.dev>
 In-Reply-To: <310445@nixpkgs.nixlore.dev>
 References: <310445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/fadfb48df36a7eb2eb79be92ce7c66a1095fb1c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/3d76f0d2e3a918ab2b5151d87453c2d94b316107
 X-GitHub-Login: admercs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- build_docs/404.html                           |   4 ++--
- build_docs/build-helpers.html                 |   4 ++--
- .../build-helpers/fetchers.chapter.html       |   4 ++--
- build_docs/build-helpers/images.html          |   4 ++--
- .../images/appimagetools.section.html         |   4 ++--
- .../images/binarycache.section.html           |   4 ++--
- .../images/dockertools.section.html           |   4 ++--
- .../images/makediskimage.section.html         |   4 ++--
- .../images/ocitools.section.html              |   4 ++--
- .../images/portableservice.section.html       |   4 ++--
- .../images/snaptools.section.html             |   4 ++--
- build_docs/build-helpers/special.html         |   4 ++--
- .../special/checkpoint-build.section.html     |   4 ++--
- .../special/fakenss.section.html              |   4 ++--
- .../special/fhs-environments.section.html     |   4 ++--
- .../special/makesetuphook.section.html        |   4 ++--
- .../special/mkshell.section.html              |   4 ++--
- .../special/vm-tools.section.html             |   4 ++--
- build_docs/build-helpers/testers.chapter.html |   4 ++--
- .../trivial-build-helpers.chapter.html        |   4 ++--
- build_docs/contributing.html                  |   4 ++--
- .../coding-conventions.chapter.html           |   4 ++--
- ...contributing-to-documentation.chapter.html |   4 ++--
- .../contributing/quick-start.chapter.html     |   4 ++--
- .../reviewing-contributions.chapter.html      |   4 ++--
- .../submitting-changes.chapter.html           |   4 ++--
- .../vulnerability-roundup.chapter.html        |   4 ++--
- build_docs/development.html                   |   4 ++--
- .../development/opening-issues.chapter.html   |   4 ++--
- build_docs/functions.html                     |   4 ++--
- build_docs/functions/debug.section.html       |   4 ++--
- build_docs/functions/generators.section.html  |   4 ++--
- .../functions/nix-gitignore.section.html      |   4 ++--
- .../prefer-remote-fetch.section.html          |   4 ++--
- build_docs/hooks/autoconf.section.html        |   4 ++--
- build_docs/hooks/automake.section.html        |   4 ++--
- build_docs/hooks/autopatchelf.section.html    |   4 ++--
- build_docs/hooks/bmake.section.html           |   4 ++--
- build_docs/hooks/breakpoint.section.html      |   4 ++--
- build_docs/hooks/cmake.section.html           |   4 ++--
- build_docs/hooks/gdk-pixbuf.section.html      |   4 ++--
- build_docs/hooks/ghc.section.html             |   4 ++--
- build_docs/hooks/gnome.section.html           |   4 ++--
- build_docs/hooks/index.html                   |   4 ++--
- .../hooks/installShellFiles.section.html      |   4 ++--
- build_docs/hooks/libiconv.section.html        |   4 ++--
- build_docs/hooks/libxml2.section.html         |   4 ++--
- build_docs/hooks/meson.section.html           |   4 ++--
- build_docs/hooks/mpi-check-hook.section.html  |   4 ++--
- build_docs/hooks/ninja.section.html           |   4 ++--
- .../hooks/patch-rc-path-hooks.section.html    |   4 ++--
- build_docs/hooks/perl.section.html            |   4 ++--
- build_docs/hooks/pkg-config.section.html      |   4 ++--
- .../hooks/postgresql-test-hook.section.html   |   4 ++--
- build_docs/hooks/python.section.html          |   4 ++--
- build_docs/hooks/scons.section.html           |   4 ++--
- build_docs/hooks/tetex-tex-live.section.html  |   4 ++--
- build_docs/hooks/unzip.section.html           |   4 ++--
- .../hooks/validatePkgConfig.section.html      |   4 ++--
- build_docs/hooks/waf.section.html             |   4 ++--
- build_docs/hooks/xcbuild.section.html         |   4 ++--
- build_docs/hooks/zig.section.html             |   4 ++--
+ README.md                                     |   4 ++--
  build_docs/index.html                         |   4 ++--
- .../languages-frameworks/agda.section.html    |   4 ++--
- .../languages-frameworks/android.section.html |   4 ++--
- .../languages-frameworks/beam.section.html    |   4 ++--
- .../languages-frameworks/bower.section.html   |   4 ++--
- .../languages-frameworks/chicken.section.html |   4 ++--
- .../languages-frameworks/coq.section.html     |   4 ++--
- .../languages-frameworks/crystal.section.html |   4 ++--
- .../languages-frameworks/cuda.section.html    |   4 ++--
- .../languages-frameworks/cuelang.section.html |   4 ++--
- .../languages-frameworks/dart.section.html    |   4 ++--
- .../languages-frameworks/dhall.section.html   |   4 ++--
- .../languages-frameworks/dotnet.section.html  |   4 ++--
- .../emscripten.section.html                   |   4 ++--
- .../languages-frameworks/gnome.section.html   |   4 ++--
- .../languages-frameworks/go.section.html      |   4 ++--
- .../languages-frameworks/haskell.section.html |   4 ++--
- .../languages-frameworks/hy.section.html      |   4 ++--
- .../languages-frameworks/idris.section.html   |   4 ++--
- .../languages-frameworks/idris2.section.html  |   4 ++--
- build_docs/languages-frameworks/index.html    |   4 ++--
- .../languages-frameworks/ios.section.html     |   4 ++--
- .../languages-frameworks/java.section.html    |   4 ++--
- .../javascript.section.html                   |   4 ++--
- .../languages-frameworks/julia.section.html   |   4 ++--
- .../languages-frameworks/lisp.section.html    |   4 ++--
- .../languages-frameworks/lua.section.html     |   4 ++--
- .../languages-frameworks/maven.section.html   |   4 ++--
- .../languages-frameworks/nim.section.html     |   4 ++--
- .../languages-frameworks/ocaml.section.html   |   4 ++--
- .../languages-frameworks/octave.section.html  |   4 ++--
- .../languages-frameworks/perl.section.html    |   4 ++--
- .../languages-frameworks/php.section.html     |   4 ++--
- .../pkg-config.section.html                   |   4 ++--
- .../languages-frameworks/python.section.html  |   4 ++--
- .../languages-frameworks/qt.section.html      |   4 ++--
- .../languages-frameworks/r.section.html       |   4 ++--
- .../languages-frameworks/ruby.section.html    |   4 ++--
- .../languages-frameworks/rust.section.html    |   4 ++--
- .../languages-frameworks/swift.section.html   |   4 ++--
- .../languages-frameworks/texlive.section.html |   4 ++--
- .../titanium.section.html                     |   4 ++--
- .../languages-frameworks/vim.section.html     |   4 ++--
- build_docs/lib.html                           |   4 ++--
- .../module-system/module-system.chapter.html  |   4 ++--
- .../packages/cataclysm-dda.section.html       |   4 ++--
- build_docs/packages/citrix.section.html       |   4 ++--
- .../packages/darwin-builder.section.html      |   4 ++--
- build_docs/packages/dlib.section.html         |   4 ++--
- build_docs/packages/eclipse.section.html      |   4 ++--
- build_docs/packages/elm.section.html          |   4 ++--
- build_docs/packages/emacs.section.html        |   4 ++--
- build_docs/packages/etc-files.section.html    |   4 ++--
- build_docs/packages/firefox.section.html      |   4 ++--
- build_docs/packages/fish.section.html         |   4 ++--
- build_docs/packages/fuse.section.html         |   4 ++--
- build_docs/packages/ibus.section.html         |   4 ++--
- build_docs/packages/index.html                |   4 ++--
- build_docs/packages/kakoune.section.html      |   4 ++--
- build_docs/packages/linux.section.html        |   4 ++--
- build_docs/packages/locales.section.html      |   4 ++--
- build_docs/packages/nginx.section.html        |   4 ++--
- build_docs/packages/opengl.section.html       |   4 ++--
- .../packages/shell-helpers.section.html       |   4 ++--
- build_docs/packages/steam.section.html        |   4 ++--
- build_docs/packages/urxvt.section.html        |   4 ++--
- build_docs/packages/weechat.section.html      |   4 ++--
- build_docs/packages/xorg.section.html         |   4 ++--
- build_docs/preface.chapter.html               |   4 ++--
+ .../media/botnix_simple_narrow_bw_1000w.png   | Bin 22851 -> 0 bytes
+ .../images/botnix_simple_narrow_bw_1000w.png  | Bin 0 -> 22851 bytes
+ ...raven_rgi_modern_blueye_xwerx_bw_1000h.png | Bin 0 -> 61079 bytes
+ build_docs/media/images/rune.svg              | Bin 0 -> 2680 bytes
+ ...raven_rgi_modern_blueye_xwerx_bw_1000h.png | Bin 61079 -> 0 bytes
  build_docs/sitemap.xml.gz                     | Bin 1271 -> 1271 bytes
- build_docs/stdenv.html                        |   4 ++--
- .../stdenv/cross-compilation.chapter.html     |   4 ++--
- build_docs/stdenv/meta.chapter.html           |   4 ++--
- .../stdenv/multiple-output.chapter.html       |   4 ++--
- build_docs/stdenv/platform-notes.chapter.html |   4 ++--
- build_docs/stdenv/stdenv.chapter.html         |   4 ++--
- build_docs/using-nixpkgs.html                 |   4 ++--
- build_docs/using/configuration.chapter.html   |   4 ++--
- build_docs/using/overlays.chapter.html        |   4 ++--
- build_docs/using/overrides.chapter.html       |   4 ++--
- .../using/platform-support.chapter.html       |   4 ++--
+ docs/index.md                                 |   4 ++--
+ docs/media/botnix_simple_narrow_bw_1000w.png  | Bin 22851 -> 0 bytes
+ .../images/botnix_simple_narrow_bw_1000w.png  | Bin 0 -> 22851 bytes
+ ...raven_rgi_modern_blueye_xwerx_bw_1000h.png | Bin 0 -> 61079 bytes
+ docs/media/images/rune.svg                    | Bin 0 -> 2680 bytes
+ ...raven_rgi_modern_blueye_xwerx_bw_1000h.png | Bin 61079 -> 0 bytes
+ media/botnix_crab_friendly_bw_1000w.png       | Bin 197380 -> 0 bytes
+ media/botnix_robot_friendly_bw_1000w.png      | Bin 45607 -> 0 bytes
+ media/botnix_simple_narrow_bw_1000w.png       | Bin 22851 -> 0 bytes
+ .../images/botnix_crab_friendly_bw_1000w.png  | Bin 0 -> 197380 bytes
+ .../images/botnix_robot_friendly_bw_1000w.png | Bin 0 -> 45607 bytes
+ .../images/botnix_simple_narrow_bw_1000w.png  | Bin 0 -> 22851 bytes
+ ...raven_rgi_modern_blueye_xwerx_bw_1000h.png | Bin 0 -> 61079 bytes
+ .../logo_block_wide_rgi_xwerx_bw_1000w.png    | Bin 0 -> 23843 bytes
+ ...raven_rgi_modern_blueye_xwerx_bw_1000h.png | Bin 61079 -> 0 bytes
+ media/logo_block_wide_rgi_xwerx_bw_1000w.png  | Bin 23843 -> 0 bytes
  mkdocs.yml                                    |   2 +-
- 144 files changed, 285 insertions(+), 285 deletions(-)
+ 25 files changed, 7 insertions(+), 7 deletions(-)
+ delete mode 100644 build_docs/media/botnix_simple_narrow_bw_1000w.png
+ create mode 100644 build_docs/media/images/botnix_simple_narrow_bw_1000w.png
+ create mode 100644 build_docs/media/images/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+ create mode 100644 build_docs/media/images/rune.svg
+ delete mode 100644 build_docs/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+ delete mode 100644 docs/media/botnix_simple_narrow_bw_1000w.png
+ create mode 100644 docs/media/images/botnix_simple_narrow_bw_1000w.png
+ create mode 100644 docs/media/images/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+ create mode 100644 docs/media/images/rune.svg
+ delete mode 100644 docs/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+ delete mode 100644 media/botnix_crab_friendly_bw_1000w.png
+ delete mode 100644 media/botnix_robot_friendly_bw_1000w.png
+ delete mode 100644 media/botnix_simple_narrow_bw_1000w.png
+ create mode 100644 media/images/botnix_crab_friendly_bw_1000w.png
+ create mode 100644 media/images/botnix_robot_friendly_bw_1000w.png
+ create mode 100644 media/images/botnix_simple_narrow_bw_1000w.png
+ create mode 100644 media/images/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+ create mode 100644 media/images/logo_block_wide_rgi_xwerx_bw_1000w.png
+ delete mode 100644 media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+ delete mode 100644 media/logo_block_wide_rgi_xwerx_bw_1000w.png
 
-[nixlore: this patch is 309708 bytes, so its hunks are left out. The file headers below are complete.]
+[nixlore: this patch is 1370616 bytes, so its hunks are left out. The file headers below are complete.]
 
-diff --git a/build_docs/404.html b/build_docs/404.html
-diff --git a/build_docs/build-helpers.html b/build_docs/build-helpers.html
-diff --git a/build_docs/build-helpers/fetchers.chapter.html b/build_docs/build-helpers/fetchers.chapter.html
-diff --git a/build_docs/build-helpers/images.html b/build_docs/build-helpers/images.html
-diff --git a/build_docs/build-helpers/images/appimagetools.section.html b/build_docs/build-helpers/images/appimagetools.section.html
-diff --git a/build_docs/build-helpers/images/binarycache.section.html b/build_docs/build-helpers/images/binarycache.section.html
-diff --git a/build_docs/build-helpers/images/dockertools.section.html b/build_docs/build-helpers/images/dockertools.section.html
-diff --git a/build_docs/build-helpers/images/makediskimage.section.html b/build_docs/build-helpers/images/makediskimage.section.html
-diff --git a/build_docs/build-helpers/images/ocitools.section.html b/build_docs/build-helpers/images/ocitools.section.html
-diff --git a/build_docs/build-helpers/images/portableservice.section.html b/build_docs/build-helpers/images/portableservice.section.html
-diff --git a/build_docs/build-helpers/images/snaptools.section.html b/build_docs/build-helpers/images/snaptools.section.html
-diff --git a/build_docs/build-helpers/special.html b/build_docs/build-helpers/special.html
-diff --git a/build_docs/build-helpers/special/checkpoint-build.section.html b/build_docs/build-helpers/special/checkpoint-build.section.html
-diff --git a/build_docs/build-helpers/special/fakenss.section.html b/build_docs/build-helpers/special/fakenss.section.html
-diff --git a/build_docs/build-helpers/special/fhs-environments.section.html b/build_docs/build-helpers/special/fhs-environments.section.html
-diff --git a/build_docs/build-helpers/special/makesetuphook.section.html b/build_docs/build-helpers/special/makesetuphook.section.html
-diff --git a/build_docs/build-helpers/special/mkshell.section.html b/build_docs/build-helpers/special/mkshell.section.html
-diff --git a/build_docs/build-helpers/special/vm-tools.section.html b/build_docs/build-helpers/special/vm-tools.section.html
-diff --git a/build_docs/build-helpers/testers.chapter.html b/build_docs/build-helpers/testers.chapter.html
-diff --git a/build_docs/build-helpers/trivial-build-helpers.chapter.html b/build_docs/build-helpers/trivial-build-helpers.chapter.html
-diff --git a/build_docs/contributing.html b/build_docs/contributing.html
-diff --git a/build_docs/contributing/coding-conventions.chapter.html b/build_docs/contributing/coding-conventions.chapter.html
-diff --git a/build_docs/contributing/contributing-to-documentation.chapter.html b/build_docs/contributing/contributing-to-documentation.chapter.html
-diff --git a/build_docs/contributing/quick-start.chapter.html b/build_docs/contributing/quick-start.chapter.html
-diff --git a/build_docs/contributing/reviewing-contributions.chapter.html b/build_docs/contributing/reviewing-contributions.chapter.html
-diff --git a/build_docs/contributing/submitting-changes.chapter.html b/build_docs/contributing/submitting-changes.chapter.html
-diff --git a/build_docs/contributing/vulnerability-roundup.chapter.html b/build_docs/contributing/vulnerability-roundup.chapter.html
-diff --git a/build_docs/development.html b/build_docs/development.html
-diff --git a/build_docs/development/opening-issues.chapter.html b/build_docs/development/opening-issues.chapter.html
-diff --git a/build_docs/functions.html b/build_docs/functions.html
-diff --git a/build_docs/functions/debug.section.html b/build_docs/functions/debug.section.html
-diff --git a/build_docs/functions/generators.section.html b/build_docs/functions/generators.section.html
-diff --git a/build_docs/functions/nix-gitignore.section.html b/build_docs/functions/nix-gitignore.section.html
-diff --git a/build_docs/functions/prefer-remote-fetch.section.html b/build_docs/functions/prefer-remote-fetch.section.html
-diff --git a/build_docs/hooks/autoconf.section.html b/build_docs/hooks/autoconf.section.html
-diff --git a/build_docs/hooks/automake.section.html b/build_docs/hooks/automake.section.html
-diff --git a/build_docs/hooks/autopatchelf.section.html b/build_docs/hooks/autopatchelf.section.html
-diff --git a/build_docs/hooks/bmake.section.html b/build_docs/hooks/bmake.section.html
-diff --git a/build_docs/hooks/breakpoint.section.html b/build_docs/hooks/breakpoint.section.html
-diff --git a/build_docs/hooks/cmake.section.html b/build_docs/hooks/cmake.section.html
-diff --git a/build_docs/hooks/gdk-pixbuf.section.html b/build_docs/hooks/gdk-pixbuf.section.html
-diff --git a/build_docs/hooks/ghc.section.html b/build_docs/hooks/ghc.section.html
-diff --git a/build_docs/hooks/gnome.section.html b/build_docs/hooks/gnome.section.html
-diff --git a/build_docs/hooks/index.html b/build_docs/hooks/index.html
-diff --git a/build_docs/hooks/installShellFiles.section.html b/build_docs/hooks/installShellFiles.section.html
-diff --git a/build_docs/hooks/libiconv.section.html b/build_docs/hooks/libiconv.section.html
-diff --git a/build_docs/hooks/libxml2.section.html b/build_docs/hooks/libxml2.section.html
-diff --git a/build_docs/hooks/meson.section.html b/build_docs/hooks/meson.section.html
-diff --git a/build_docs/hooks/mpi-check-hook.section.html b/build_docs/hooks/mpi-check-hook.section.html
-diff --git a/build_docs/hooks/ninja.section.html b/build_docs/hooks/ninja.section.html
-diff --git a/build_docs/hooks/patch-rc-path-hooks.section.html b/build_docs/hooks/patch-rc-path-hooks.section.html
-diff --git a/build_docs/hooks/perl.section.html b/build_docs/hooks/perl.section.html
-diff --git a/build_docs/hooks/pkg-config.section.html b/build_docs/hooks/pkg-config.section.html
-diff --git a/build_docs/hooks/postgresql-test-hook.section.html b/build_docs/hooks/postgresql-test-hook.section.html
-diff --git a/build_docs/hooks/python.section.html b/build_docs/hooks/python.section.html
-diff --git a/build_docs/hooks/scons.section.html b/build_docs/hooks/scons.section.html
-diff --git a/build_docs/hooks/tetex-tex-live.section.html b/build_docs/hooks/tetex-tex-live.section.html
-diff --git a/build_docs/hooks/unzip.section.html b/build_docs/hooks/unzip.section.html
-diff --git a/build_docs/hooks/validatePkgConfig.section.html b/build_docs/hooks/validatePkgConfig.section.html
-diff --git a/build_docs/hooks/waf.section.html b/build_docs/hooks/waf.section.html
-diff --git a/build_docs/hooks/xcbuild.section.html b/build_docs/hooks/xcbuild.section.html
-diff --git a/build_docs/hooks/zig.section.html b/build_docs/hooks/zig.section.html
+diff --git a/README.md b/README.md
 diff --git a/build_docs/index.html b/build_docs/index.html
-diff --git a/build_docs/languages-frameworks/agda.section.html b/build_docs/languages-frameworks/agda.section.html
-diff --git a/build_docs/languages-frameworks/android.section.html b/build_docs/languages-frameworks/android.section.html
-diff --git a/build_docs/languages-frameworks/beam.section.html b/build_docs/languages-frameworks/beam.section.html
-diff --git a/build_docs/languages-frameworks/bower.section.html b/build_docs/languages-frameworks/bower.section.html
-diff --git a/build_docs/languages-frameworks/chicken.section.html b/build_docs/languages-frameworks/chicken.section.html
-diff --git a/build_docs/languages-frameworks/coq.section.html b/build_docs/languages-frameworks/coq.section.html
-diff --git a/build_docs/languages-frameworks/crystal.section.html b/build_docs/languages-frameworks/crystal.section.html
-diff --git a/build_docs/languages-frameworks/cuda.section.html b/build_docs/languages-frameworks/cuda.section.html
-diff --git a/build_docs/languages-frameworks/cuelang.section.html b/build_docs/languages-frameworks/cuelang.section.html
-diff --git a/build_docs/languages-frameworks/dart.section.html b/build_docs/languages-frameworks/dart.section.html
-diff --git a/build_docs/languages-frameworks/dhall.section.html b/build_docs/languages-frameworks/dhall.section.html
-diff --git a/build_docs/languages-frameworks/dotnet.section.html b/build_docs/languages-frameworks/dotnet.section.html
-diff --git a/build_docs/languages-frameworks/emscripten.section.html b/build_docs/languages-frameworks/emscripten.section.html
-diff --git a/build_docs/languages-frameworks/gnome.section.html b/build_docs/languages-frameworks/gnome.section.html
-diff --git a/build_docs/languages-frameworks/go.section.html b/build_docs/languages-frameworks/go.section.html
-diff --git a/build_docs/languages-frameworks/haskell.section.html b/build_docs/languages-frameworks/haskell.section.html
-diff --git a/build_docs/languages-frameworks/hy.section.html b/build_docs/languages-frameworks/hy.section.html
-diff --git a/build_docs/languages-frameworks/idris.section.html b/build_docs/languages-frameworks/idris.section.html
-diff --git a/build_docs/languages-frameworks/idris2.section.html b/build_docs/languages-frameworks/idris2.section.html
-diff --git a/build_docs/languages-frameworks/index.html b/build_docs/languages-frameworks/index.html
-diff --git a/build_docs/languages-frameworks/ios.section.html b/build_docs/languages-frameworks/ios.section.html
-diff --git a/build_docs/languages-frameworks/java.section.html b/build_docs/languages-frameworks/java.section.html
-diff --git a/build_docs/languages-frameworks/javascript.section.html b/build_docs/languages-frameworks/javascript.section.html
-diff --git a/build_docs/languages-frameworks/julia.section.html b/build_docs/languages-frameworks/julia.section.html
-diff --git a/build_docs/languages-frameworks/lisp.section.html b/build_docs/languages-frameworks/lisp.section.html
-diff --git a/build_docs/languages-frameworks/lua.section.html b/build_docs/languages-frameworks/lua.section.html
-diff --git a/build_docs/languages-frameworks/maven.section.html b/build_docs/languages-frameworks/maven.section.html
-diff --git a/build_docs/languages-frameworks/nim.section.html b/build_docs/languages-frameworks/nim.section.html
-diff --git a/build_docs/languages-frameworks/ocaml.section.html b/build_docs/languages-frameworks/ocaml.section.html
-diff --git a/build_docs/languages-frameworks/octave.section.html b/build_docs/languages-frameworks/octave.section.html
-diff --git a/build_docs/languages-frameworks/perl.section.html b/build_docs/languages-frameworks/perl.section.html
-diff --git a/build_docs/languages-frameworks/php.section.html b/build_docs/languages-frameworks/php.section.html
-diff --git a/build_docs/languages-frameworks/pkg-config.section.html b/build_docs/languages-frameworks/pkg-config.section.html
-diff --git a/build_docs/languages-frameworks/python.section.html b/build_docs/languages-frameworks/python.section.html
-diff --git a/build_docs/languages-frameworks/qt.section.html b/build_docs/languages-frameworks/qt.section.html
-diff --git a/build_docs/languages-frameworks/r.section.html b/build_docs/languages-frameworks/r.section.html
-diff --git a/build_docs/languages-frameworks/ruby.section.html b/build_docs/languages-frameworks/ruby.section.html
-diff --git a/build_docs/languages-frameworks/rust.section.html b/build_docs/languages-frameworks/rust.section.html
-diff --git a/build_docs/languages-frameworks/swift.section.html b/build_docs/languages-frameworks/swift.section.html
-diff --git a/build_docs/languages-frameworks/texlive.section.html b/build_docs/languages-frameworks/texlive.section.html
-diff --git a/build_docs/languages-frameworks/titanium.section.html b/build_docs/languages-frameworks/titanium.section.html
-diff --git a/build_docs/languages-frameworks/vim.section.html b/build_docs/languages-frameworks/vim.section.html
-diff --git a/build_docs/lib.html b/build_docs/lib.html
-diff --git a/build_docs/module-system/module-system.chapter.html b/build_docs/module-system/module-system.chapter.html
-diff --git a/build_docs/packages/cataclysm-dda.section.html b/build_docs/packages/cataclysm-dda.section.html
-diff --git a/build_docs/packages/citrix.section.html b/build_docs/packages/citrix.section.html
-diff --git a/build_docs/packages/darwin-builder.section.html b/build_docs/packages/darwin-builder.section.html
-diff --git a/build_docs/packages/dlib.section.html b/build_docs/packages/dlib.section.html
-diff --git a/build_docs/packages/eclipse.section.html b/build_docs/packages/eclipse.section.html
-diff --git a/build_docs/packages/elm.section.html b/build_docs/packages/elm.section.html
-diff --git a/build_docs/packages/emacs.section.html b/build_docs/packages/emacs.section.html
-diff --git a/build_docs/packages/etc-files.section.html b/build_docs/packages/etc-files.section.html
-diff --git a/build_docs/packages/firefox.section.html b/build_docs/packages/firefox.section.html
-diff --git a/build_docs/packages/fish.section.html b/build_docs/packages/fish.section.html
-diff --git a/build_docs/packages/fuse.section.html b/build_docs/packages/fuse.section.html
-diff --git a/build_docs/packages/ibus.section.html b/build_docs/packages/ibus.section.html
-diff --git a/build_docs/packages/index.html b/build_docs/packages/index.html
-diff --git a/build_docs/packages/kakoune.section.html b/build_docs/packages/kakoune.section.html
-diff --git a/build_docs/packages/linux.section.html b/build_docs/packages/linux.section.html
-diff --git a/build_docs/packages/locales.section.html b/build_docs/packages/locales.section.html
-diff --git a/build_docs/packages/nginx.section.html b/build_docs/packages/nginx.section.html
-diff --git a/build_docs/packages/opengl.section.html b/build_docs/packages/opengl.section.html
-diff --git a/build_docs/packages/shell-helpers.section.html b/build_docs/packages/shell-helpers.section.html
-diff --git a/build_docs/packages/steam.section.html b/build_docs/packages/steam.section.html
-diff --git a/build_docs/packages/urxvt.section.html b/build_docs/packages/urxvt.section.html
-diff --git a/build_docs/packages/weechat.section.html b/build_docs/packages/weechat.section.html
-diff --git a/build_docs/packages/xorg.section.html b/build_docs/packages/xorg.section.html
-diff --git a/build_docs/preface.chapter.html b/build_docs/preface.chapter.html
+diff --git a/build_docs/media/botnix_simple_narrow_bw_1000w.png b/build_docs/media/botnix_simple_narrow_bw_1000w.png
+diff --git a/build_docs/media/images/botnix_simple_narrow_bw_1000w.png b/build_docs/media/images/botnix_simple_narrow_bw_1000w.png
+diff --git a/build_docs/media/images/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png b/build_docs/media/images/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+diff --git a/build_docs/media/images/rune.svg b/build_docs/media/images/rune.svg
+diff --git a/build_docs/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png b/build_docs/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
 diff --git a/build_docs/sitemap.xml.gz b/build_docs/sitemap.xml.gz
-diff --git a/build_docs/stdenv.html b/build_docs/stdenv.html
-diff --git a/build_docs/stdenv/cross-compilation.chapter.html b/build_docs/stdenv/cross-compilation.chapter.html
-diff --git a/build_docs/stdenv/meta.chapter.html b/build_docs/stdenv/meta.chapter.html
-diff --git a/build_docs/stdenv/multiple-output.chapter.html b/build_docs/stdenv/multiple-output.chapter.html
-diff --git a/build_docs/stdenv/platform-notes.chapter.html b/build_docs/stdenv/platform-notes.chapter.html
-diff --git a/build_docs/stdenv/stdenv.chapter.html b/build_docs/stdenv/stdenv.chapter.html
-diff --git a/build_docs/using-nixpkgs.html b/build_docs/using-nixpkgs.html
-diff --git a/build_docs/using/configuration.chapter.html b/build_docs/using/configuration.chapter.html
-diff --git a/build_docs/using/overlays.chapter.html b/build_docs/using/overlays.chapter.html
-diff --git a/build_docs/using/overrides.chapter.html b/build_docs/using/overrides.chapter.html
-diff --git a/build_docs/using/platform-support.chapter.html b/build_docs/using/platform-support.chapter.html
+diff --git a/docs/index.md b/docs/index.md
+diff --git a/docs/media/botnix_simple_narrow_bw_1000w.png b/docs/media/botnix_simple_narrow_bw_1000w.png
+diff --git a/docs/media/images/botnix_simple_narrow_bw_1000w.png b/docs/media/images/botnix_simple_narrow_bw_1000w.png
+diff --git a/docs/media/images/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png b/docs/media/images/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+diff --git a/docs/media/images/rune.svg b/docs/media/images/rune.svg
+diff --git a/docs/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png b/docs/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+diff --git a/media/botnix_crab_friendly_bw_1000w.png b/media/botnix_crab_friendly_bw_1000w.png
+diff --git a/media/botnix_robot_friendly_bw_1000w.png b/media/botnix_robot_friendly_bw_1000w.png
+diff --git a/media/botnix_simple_narrow_bw_1000w.png b/media/botnix_simple_narrow_bw_1000w.png
+diff --git a/media/images/botnix_crab_friendly_bw_1000w.png b/media/images/botnix_crab_friendly_bw_1000w.png
+diff --git a/media/images/botnix_robot_friendly_bw_1000w.png b/media/images/botnix_robot_friendly_bw_1000w.png
+diff --git a/media/images/botnix_simple_narrow_bw_1000w.png b/media/images/botnix_simple_narrow_bw_1000w.png
+diff --git a/media/images/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png b/media/images/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+diff --git a/media/images/logo_block_wide_rgi_xwerx_bw_1000w.png b/media/images/logo_block_wide_rgi_xwerx_bw_1000w.png
+diff --git a/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png b/media/logo_block_raven_rgi_modern_blueye_xwerx_bw_1000h.png
+diff --git a/media/logo_block_wide_rgi_xwerx_bw_1000w.png b/media/logo_block_wide_rgi_xwerx_bw_1000w.png
 diff --git a/mkdocs.yml b/mkdocs.yml
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/fadfb48df36a7eb2eb79be92ce7c66a1095fb1c3.patch
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3d76f0d2e3a918ab2b5151d87453c2d94b316107.patch

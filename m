@@ -1,41 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python311Packages.napari-console: 0.0.7 -> 0.0.9
+Subject: [PATCH 1/6] nixos/pretix: fix state directory mode
 Date: Thu, 09 May 2024 15:57:04 +0000
-Message-ID: <310365.patch.7dc168a5d469@nixpkgs.nixlore.dev>
-In-Reply-To: <310365@nixpkgs.nixlore.dev>
-References: <310365@nixpkgs.nixlore.dev>
+Message-ID: <310366.patch.a4193dba8fca@nixpkgs.nixlore.dev>
+In-Reply-To: <310366@nixpkgs.nixlore.dev>
+References: <310366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310365/commits/7dc168a5d4690e9af4ab5207fce09a3ea16a6f92
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310366/commits/a4193dba8fca54fe6cfd9a6c70430c3df249a4b0
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/napari/napari-console/compare/refs/tags/v0.0.7...v0.0.9
----
- pkgs/development/python-modules/napari-console/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The state directory contains static files that need to be accessible by
+a webserver, but homeMode defaults to 0750 and switching the generation
+will always force the homeMode, thereby breaking access to the assets.
 
-diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
-index f8cfe8bcb63d..b4025e26667e 100644
---- a/pkgs/development/python-modules/napari-console/default.nix
-+++ b/pkgs/development/python-modules/napari-console/default.nix
-@@ -12,7 +12,7 @@
+Instead, fully rely on systemd to provide the StateDirectory with the
+correct mode.
+---
+ nixos/modules/services/web-apps/pretix.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/pretix.nix b/nixos/modules/services/web-apps/pretix.nix
+index 22ee9769aa92..0e8e4cac6782 100644
+--- a/nixos/modules/services/web-apps/pretix.nix
++++ b/nixos/modules/services/web-apps/pretix.nix
+@@ -569,11 +569,9 @@ in
+     };
  
- buildPythonPackage rec {
-   pname = "napari-console";
--  version = "0.0.7";
-+  version = "0.0.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "napari";
-     repo = "napari-console";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-vHLCVMgrcs54pGb48wQpc0h7QBIfE6r7hCSoDNI3QvA=";
-+    hash = "sha256-3gOfiPx06G5c4eaLQ5kP45hUr6yw91esznJFacpO66Q=";
-   };
- 
-   build-system = [
+     users = {
+-      groups."${cfg.group}" = {};
+-      users."${cfg.user}" = {
++      groups.${cfg.group} = {};
++      users.${cfg.user} = {
+         isSystemUser = true;
+-        createHome = true;
+-        home = cfg.settings.pretix.datadir;
+         inherit (cfg) group;
+       };
+     };

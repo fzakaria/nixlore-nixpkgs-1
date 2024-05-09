@@ -1,60 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.dbus-fast: format with nixfmt
-Date: Thu, 09 May 2024 16:00:08 +0000
-Message-ID: <310371.patch.378345e8ffd8@nixpkgs.nixlore.dev>
-In-Reply-To: <310371@nixpkgs.nixlore.dev>
-References: <310371@nixpkgs.nixlore.dev>
+Subject: Re: BlackBox Terminal doesn't seems to support Sixel
+Date: Thu, 09 May 2024 16:02:12 +0000
+Message-ID: <310193.c2102955590@nixpkgs.nixlore.dev>
+In-Reply-To: <310193@nixpkgs.nixlore.dev>
+References: <310193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310371/commits/378345e8ffd8ae47ca9b35e210eb9189d83f480d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310193#issuecomment-2102955590
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dbus-fast/default.nix      | 27 +++++++++----------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+Hi guys, I see you have reopened the issue. I understand that **by default it is disabled**, that's exactly what I wanted to mention yesterday, when I opened the issue. _Sorry if I opened the issue and mislabeled it_, that was my mistake for sure! I want to know if you/I can enable sixel from the configuration or at least understand why it is disabled?
 
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index 88eedd9f8d96..736605ebece8 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -1,14 +1,15 @@
--{ lib
--, async-timeout
--, buildPythonPackage
--, cython
--, fetchFromGitHub
--, poetry-core
--, pytest-asyncio
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, wheel
-+{
-+  lib,
-+  async-timeout,
-+  buildPythonPackage,
-+  cython,
-+  fetchFromGitHub,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  wheel,
- }:
- 
- buildPythonPackage rec {
-@@ -36,9 +37,7 @@ buildPythonPackage rec {
-     wheel
-   ];
- 
--  dependencies = [
--    async-timeout
--  ];
-+  dependencies = [ async-timeout ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
+I also understand that it is not yet supported, as mentioned. However in the Blackbox repository tracking you see that some users enabled it, and it was working.

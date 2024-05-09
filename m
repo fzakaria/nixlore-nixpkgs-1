@@ -1,15 +1,24 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
-Date: Thu, 09 May 2024 13:13:12 +0000
-Message-ID: <309937.c2102635869@nixpkgs.nixlore.dev>
-In-Reply-To: <309937@nixpkgs.nixlore.dev>
-References: <309937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-norg: init at 0.2.4-1
+Date: Thu, 09 May 2024 13:30:27 +0000
+Message-ID: <309935.rc1595456658@nixpkgs.nixlore.dev>
+In-Reply-To: <309935.patch.2bee49aff724@nixpkgs.nixlore.dev>
+References: <309935@nixpkgs.nixlore.dev> <309935.patch.2bee49aff724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2102635869
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309935#discussion_r1595456658
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries! Run `git reflog`. This will open up a log of the git commands you've done. Afterwards, you just need to find which line was the one before the merge conflict and then copy the "HEAD." It will look something like this: `HEAD@{X}`. After that, you will just need to run `git reset --hard HEAD@{X}`, which allows you to essentially "go back in time" and redo the rebase again, and then you can force push the changes.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -725,6 +727,20 @@ in
+>  
+>    });
+>  
+> +  tree-sitter-norg = prev.tree-sitter-norg.overrideAttrs (oa: {
+> +    nativeBuildInputs = let
+> +      # HACK: luarocks-nix doesn't pick up rockspec build dependencies,
+
+it will after staging-next is merged

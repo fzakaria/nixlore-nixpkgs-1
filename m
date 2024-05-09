@@ -1,21 +1,15 @@
-From: "mgdigital" <mgdigital@users.noreply.github.com>
+From: "rafa-dot-el" <rafa-dot-el@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitmagnet: 0.7.14 -> 0.8.0
-Date: Thu, 09 May 2024 07:49:54 +0000
-Message-ID: <309673.c2102140380@nixpkgs.nixlore.dev>
-In-Reply-To: <309673@nixpkgs.nixlore.dev>
-References: <309673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zap: 2.14.0 -> 2.15.0
+Date: Thu, 09 May 2024 07:52:46 +0000
+Message-ID: <309994.c2102144239@nixpkgs.nixlore.dev>
+In-Reply-To: <309994@nixpkgs.nixlore.dev>
+References: <309994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309673#issuecomment-2102140380
-X-GitHub-Login: mgdigital
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309994#issuecomment-2102144239
+X-GitHub-Login: rafa-dot-el
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mgdigital have you tested this?
-
-I haven't tested but looks like it should work - do we maybe wanna add this `ldflags` option which would make the version number available in the UI/API: https://github.com/bitmagnet-io/bitmagnet/blob/main/Dockerfile#L14
-
-```
--X github.com/bitmagnet-io/bitmagnet/internal/version.GitTag=v${version}
-```
+I have tested and looks good to me.

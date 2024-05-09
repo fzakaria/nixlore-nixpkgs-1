@@ -1,15 +1,19 @@
-From: "dvtkrlbs" <dvtkrlbs@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter package in dev shell fails to build for ios
-Date: Thu, 09 May 2024 11:24:06 +0000
-Message-ID: <310296.c2102479131@nixpkgs.nixlore.dev>
-In-Reply-To: <310296@nixpkgs.nixlore.dev>
-References: <310296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmarc-report-converter: 0.7.2 -> 0.8.0
+Date: Thu, 09 May 2024 11:33:55 +0000
+Message-ID: <310191.r2047753935@nixpkgs.nixlore.dev>
+In-Reply-To: <310191@nixpkgs.nixlore.dev>
+References: <310191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310296#issuecomment-2102479131
-X-GitHub-Login: dvtkrlbs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310191#pullrequestreview-2047753935
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #243448
+Approved.
+
+Works.
+
+Reviewed-by: Nebucatnetzer <Nebucatnetzer@users.noreply.github.com>

@@ -1,71 +1,49 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Superfluous use of `finalAttrs.{pname,version}` introducing overriding traps
-Date: Thu, 09 May 2024 16:15:22 +0000
-Message-ID: <310373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] affine: 0.13.3 -> 0.14.3
+Date: Thu, 09 May 2024 16:15:25 +0000
+Message-ID: <310374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310373
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310374
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+https://github.com/toeverything/AFFiNE/releases/tag/v0.14.3
 
-There are many code adopting `finalAttrs` to reuse variables, rather than provide an overridable option. Specifically, using `finalAttrs.version` and `finalAttrs.pname` in `src = ` is incorrect since overriding them will NOT cause it to automatically use the source from new name/version, because the hash literal is still unchanged. It will be a silent incorrect behavior when the FOD is cached locally (reusing the old one), and will be a hash-mismatch error if it's not, both causing a hard-to-debug trap.
-There are also usages in build script like `cp -r ${finalAttrs.pname}-${finalAttrs.version}/* $out`, which is still incorrect for `.overideAttrs { pname = "foo-patched"; }` use case.
+## Description of changes
 
-```nix
-mkDerivation (finalAttrs: {
-  version = "1.2.3";
-  src = fetchFromGitHub {
-    repo = finalAttrs.pname; # so adding a `-patched` suffix would try to use another repo?
-    rev = "v${finalAttrs.version}"; # oops, changing version will not fetch the new src, because of unchanged hash.
-    hash = "..some literal hash..";
-  };
-  # So overriding either `pname` or `version` makes it fail to build.
-  installPhase = ''
-    cp -r ${finalAttrs.pname}-${finalAttrs.version}/* $out
-  '';
-})
-```
+## Things done
 
-A quick search shows that there are even more incorrect usages than correct usages on the first glance:
-- `finalAttrs.version`: https://github.com/search?q=finalAttrs.version&type=code
-- `finalAttrs.pname`: https://github.com/search?q=finalAttrs.pname&type=code
-
-
-
-### Expected usage
-
-Users should always override `src` manually, thus making a overridable illusion via `finalAttrs` is more misleading than not supporting it at all.
-
-```nix
-mkDerivation rec {
-  pname = "some-pkg";
-  version = "1.2.3";
-  src = fetchFromGitHub {
-    repo = "some-pkg"; # or `pname`
-    rev = "v1.2.3"; # or `"v${version}"`
-    hash = "..some literal hash..";
-  };
-  installPhase = ''
-    cp -r some-pkg-*/* $out
-    # Or cp -r ${some-pkg}-*/* $out
-  '';
-}
-```
-
-It seems the even the good old `rec` is more correct for the `pname` usages because it's fixed at parse time and will not be overridden anyway, which is the intended behavior for `repo` and `installPhase`. :thinking: 
-
-Inspired by #277994. cc @AndersonTorres
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/310373
+GitHub: https://github.com/NixOS/nixpkgs/pull/310374
+base-commit: b655095e46df23e2022dbfb854eb8ac6dc97ee43

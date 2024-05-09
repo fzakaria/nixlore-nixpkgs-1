@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offat: 0.17.3 -> 0.17.5
-Date: Thu, 09 May 2024 07:45:05 +0000
-Message-ID: <310080.merged.1715240705@nixpkgs.nixlore.dev>
-In-Reply-To: <310080@nixpkgs.nixlore.dev>
-References: <310080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubescape: 3.0.9 -> 3.0.10
+Date: Thu, 09 May 2024 07:50:37 +0000
+Message-ID: <310211.c2102141331@nixpkgs.nixlore.dev>
+In-Reply-To: <310211@nixpkgs.nixlore.dev>
+References: <310211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310211#issuecomment-2102141331
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec8e05e7d374aa6186cdefd249ca434bc10b2362.
+Result of `nixpkgs-review pr 310211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kubescape

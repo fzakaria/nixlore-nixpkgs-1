@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: unbreak haveibeenpwned
-Date: Thu, 09 May 2024 20:30:57 +0000
-Message-ID: <309170.merged.1715286657@nixpkgs.nixlore.dev>
-In-Reply-To: <309170@nixpkgs.nixlore.dev>
-References: <309170@nixpkgs.nixlore.dev>
+Subject: Re: Orca-slicer not starting
+Date: Thu, 09 May 2024 21:02:45 +0000
+Message-ID: <309310.c2103415549@nixpkgs.nixlore.dev>
+In-Reply-To: <309310@nixpkgs.nixlore.dev>
+References: <309310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309170
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309310#issuecomment-2103415549
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 5689282bf0403e0855ae5d6e96aa7e6879242625.
+i tried backporting bambu-slicer to 23.11 and ran into many issues,
+
+the good news is 24.05 is just around a corner, so upgrading to unstable now is essentially same as upgrading to 24.05

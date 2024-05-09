@@ -1,15 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
-Date: Thu, 09 May 2024 10:08:28 +0000
-Message-ID: <309937.c2102362052@nixpkgs.nixlore.dev>
-In-Reply-To: <309937@nixpkgs.nixlore.dev>
-References: <309937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.31.0 -> 1.32.0
+Date: Thu, 09 May 2024 10:47:15 +0000
+Message-ID: <309733.r2047684037@nixpkgs.nixlore.dev>
+In-Reply-To: <309733@nixpkgs.nixlore.dev>
+References: <309733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2102362052
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309733#pullrequestreview-2047684037
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because you typed  `-` instead of `~`
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

@@ -1,42 +1,69 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/pretix: fix state directory mode
-Date: Thu, 09 May 2024 15:57:04 +0000
-Message-ID: <310366.patch.a4193dba8fca@nixpkgs.nixlore.dev>
-In-Reply-To: <310366@nixpkgs.nixlore.dev>
-References: <310366@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python311Packages.napari-console: format with nixfmt
+Date: Thu, 09 May 2024 15:57:05 +0000
+Message-ID: <310365.patch.a99f6f04f074@nixpkgs.nixlore.dev>
+In-Reply-To: <310365@nixpkgs.nixlore.dev>
+References: <310365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310366/commits/a4193dba8fca54fe6cfd9a6c70430c3df249a4b0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310365/commits/a99f6f04f074bfe52167e5ed444046ce2418ba51
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The state directory contains static files that need to be accessible by
-a webserver, but homeMode defaults to 0750 and switching the generation
-will always force the homeMode, thereby breaking access to the assets.
-
-Instead, fully rely on systemd to provide the StateDirectory with the
-correct mode.
 ---
- nixos/modules/services/web-apps/pretix.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../python-modules/napari-console/default.nix | 29 +++++++++----------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/pretix.nix b/nixos/modules/services/web-apps/pretix.nix
-index 22ee9769aa92..0e8e4cac6782 100644
---- a/nixos/modules/services/web-apps/pretix.nix
-+++ b/nixos/modules/services/web-apps/pretix.nix
-@@ -569,11 +569,9 @@ in
-     };
+diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
+index b4025e26667e..ab1dcd12503b 100644
+--- a/pkgs/development/python-modules/napari-console/default.nix
++++ b/pkgs/development/python-modules/napari-console/default.nix
+@@ -1,13 +1,14 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, imageio
+-, ipykernel
+-, ipython
+-, napari-plugin-engine
+-, pythonOlder
+-, qtconsole
+-, setuptools-scm
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  imageio,
++  ipykernel,
++  ipython,
++  napari-plugin-engine,
++  pythonOlder,
++  qtconsole,
++  setuptools-scm,
+ }:
  
-     users = {
--      groups."${cfg.group}" = {};
--      users."${cfg.user}" = {
-+      groups.${cfg.group} = {};
-+      users.${cfg.user} = {
-         isSystemUser = true;
--        createHome = true;
--        home = cfg.settings.pretix.datadir;
-         inherit (cfg) group;
-       };
-     };
+ buildPythonPackage rec {
+@@ -24,9 +25,7 @@ buildPythonPackage rec {
+     hash = "sha256-3gOfiPx06G5c4eaLQ5kP45hUr6yw91esznJFacpO66Q=";
+   };
+ 
+-  build-system = [
+-    setuptools-scm
+-  ];
++  build-system = [ setuptools-scm ];
+ 
+   dependencies = [
+     imageio
+@@ -39,9 +38,7 @@ buildPythonPackage rec {
+   # Circular dependency: napari
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "napari_console"
+-  ];
++  pythonImportsCheck = [ "napari_console" ];
+ 
+   meta = with lib; {
+     description = "A plugin that adds a console to napari";

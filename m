@@ -1,27 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cyrus-imapd: init at 3.8.2
-Date: Fri, 10 May 2024 09:06:56 +0000
-Message-ID: <305538.rc1596495669@nixpkgs.nixlore.dev>
-In-Reply-To: <305538.patch.7a020d9dc330@nixpkgs.nixlore.dev>
-References: <305538@nixpkgs.nixlore.dev> <305538.patch.7a020d9dc330@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 09:07:19 +0000
+Message-ID: <305538.r2049658557@nixpkgs.nixlore.dev>
+In-Reply-To: <305538@nixpkgs.nixlore.dev>
+References: <305538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#discussion_r1596495669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#pullrequestreview-2049658557
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cy/cyrus-imapd/package.nix b/pkgs/by-name/cy/cyrus-imapd/package.nix
-> @@ -0,0 +1,191 @@
-> [...]
-> +    (lib.enableFeature withJMAP "jmap")
-> +    (lib.enableFeature withNNTP "nntp")
-> +    (lib.enableFeature withXapian "xapian")
-> +    (lib.enableFeature withCalalarmd "calalarmd")
-> +    (lib.withFeature withMySQL "mysql")
-> +    (lib.withFeature withPgSQL "pgsql")
-> +    (lib.withFeature withSQLite "sqlite")
-> +  ];
+Changes requested.
 
-Can't we use feature flags?
+Thanks for the PR, I added some comments. Let me know if this is clear.

@@ -1,139 +1,215 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "Rafael Kraut" <14234815+RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/76] python311Packages.pandas-stubs: 2.2.0.240218 -> 2.2.2.240603, update/fix deps and tests
-Date: Fri, 10 May 2024 23:53:36 +0000
-Message-ID: <310701.patch.30d0d41bab8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/76] mailpit: implement `passthru.updateScript` (#324302)
+Date: Fri, 10 May 2024 23:53:37 +0000
+Message-ID: <310701.patch.7ebb3fb8e3bc@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/30d0d41bab8c063494f68540dde088fe129957c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/7ebb3fb8e3bc851ebec7e671088faae32ea5f150
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pandas-stubs/default.nix   | 51 ++++++++++++-------
- 1 file changed, 34 insertions(+), 17 deletions(-)
+ pkgs/servers/mail/mailpit/default.nix | 55 +++++++++++++-------
+ pkgs/servers/mail/mailpit/source.nix  |  6 +++
+ pkgs/servers/mail/mailpit/update.sh   | 73 +++++++++++++++++++++++++++
+ 3 files changed, 115 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/servers/mail/mailpit/source.nix
+ create mode 100755 pkgs/servers/mail/mailpit/update.sh
 
-diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
-index 322c3a39744a..843ae520be02 100644
---- a/pkgs/development/python-modules/pandas-stubs/default.nix
-+++ b/pkgs/development/python-modules/pandas-stubs/default.nix
-@@ -1,9 +1,20 @@
- {
-   lib,
-   stdenv,
--  beautifulsoup4,
-   buildPythonPackage,
-+  pythonOlder,
-   fetchFromGitHub,
-+
-+  # build-system
-+  poetry-core,
-+
-+  # dependencies
-+  numpy,
-+  types-pytz,
-+
-+  # tests
-+  pytestCheckHook,
-+  beautifulsoup4,
-   html5lib,
-   jinja2,
-   lxml,
-@@ -11,16 +22,12 @@
-   odfpy,
-   openpyxl,
-   pandas,
--  poetry-core,
-   pyarrow,
-   pyreadstat,
--  pytestCheckHook,
--  pythonOlder,
-   scipy,
-   sqlalchemy,
-   tables,
-   tabulate,
--  types-pytz,
-   typing-extensions,
-   xarray,
-   xlsxwriter,
-@@ -28,7 +35,7 @@
+diff --git a/pkgs/servers/mail/mailpit/default.nix b/pkgs/servers/mail/mailpit/default.nix
+index 273489107580..da62efd9f7a2 100644
+--- a/pkgs/servers/mail/mailpit/default.nix
++++ b/pkgs/servers/mail/mailpit/default.nix
+@@ -1,24 +1,29 @@
+-{ lib
+-, stdenv
+-, buildGoModule
+-, nodejs
+-, python3
+-, libtool
+-, npmHooks
+-, fetchFromGitHub
+-, fetchNpmDeps
+-, testers
+-, mailpit
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  nodejs,
++  python3,
++  libtool,
++  npmHooks,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  testers,
++  mailpit,
+ }:
  
- buildPythonPackage rec {
-   pname = "pandas-stubs";
--  version = "2.2.0.240218";
-+  version = "2.2.2.240603";
-   pyproject = true;
+ let
+-  version = "1.15.1";
++  source = import ./source.nix;
++
++  inherit (source)
++    version
++    vendorHash;
  
-   disabled = pythonOlder "3.9";
-@@ -37,17 +44,18 @@ buildPythonPackage rec {
-     owner = "pandas-dev";
-     repo = "pandas-stubs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-416vyaHcSfTfkSNKZ05edozfsMmNKcpOZAoPenCLFzQ=";
-+    hash = "sha256-wJ7lN1+BGNqhwgPLmmpb3foX6rIEy3R62rOvu0mr8xs=";
+   src = fetchFromGitHub {
+     owner = "axllent";
+     repo = "mailpit";
+     rev = "v${version}";
+-    hash = "sha256-5QEn4sEZgtoFrVonZsAtvzhEkxYGDEWwhJOxqwWQJTk=";
++    hash = source.hash;
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+   # Separate derivation, because if we mix this in buildGoModule, the separate
+@@ -30,7 +35,7 @@ let
  
--  propagatedBuildInputs = [
--    pandas
-+  dependencies = [
-+    numpy
-     types-pytz
-   ];
+     npmDeps = fetchNpmDeps {
+       inherit src;
+-      hash = "sha256-5F68ia2V8mw4iPAjSoz0b8z1lplWtAg98BgDXYOmMKs=";
++      hash = source.npmDepsHash;
+     };
  
-   nativeCheckInputs = [
-+    pytestCheckHook
-     beautifulsoup4
-     html5lib
-     jinja2
-@@ -55,9 +63,9 @@ buildPythonPackage rec {
-     matplotlib
-     odfpy
-     openpyxl
-+    pandas
-     pyarrow
-     pyreadstat
--    pytestCheckHook
-     scipy
-     sqlalchemy
-     tables
-@@ -65,19 +73,28 @@ buildPythonPackage rec {
-     typing-extensions
-     xarray
-     xlsxwriter
+     env = lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
+@@ -39,7 +44,12 @@ let
+       NIX_CFLAGS_COMPILE = "-D__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=101300";
+     };
+ 
+-    nativeBuildInputs = [ nodejs python3 libtool npmHooks.npmConfigHook ];
++    nativeBuildInputs = [
++      nodejs
++      python3
++      libtool
++      npmHooks.npmConfigHook
++    ];
+ 
+     buildPhase = ''
+       npm run package
+@@ -54,13 +64,15 @@ in
+ 
+ buildGoModule {
+   pname = "mailpit";
+-  inherit src version;
+-
+-  vendorHash = "sha256-e2mlOwGDU5NlKZSstHMdTidSfhNeeY6cBgtW+W9nwV8=";
++  inherit src version vendorHash;
+ 
+   CGO_ENABLED = 0;
+ 
+-  ldflags = [ "-s" "-w" "-X github.com/axllent/mailpit/config.Version=${version}" ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/axllent/mailpit/config.Version=${version}"
++  ];
+ 
+   preBuild = ''
+     cp -r ${ui} server/ui/dist
+@@ -71,6 +83,11 @@ buildGoModule {
+     command = "mailpit version";
+   };
+ 
++  passthru.updateScript = {
++    supportedFeatures = [ "commit" ];
++    command = ./update.sh;
++  };
 +
-+    # missing dependencies in nixpkgs
-+    # python-calamine
-   ];
- 
-   disabledTests =
-     [
--      # AttributeErrors, missing dependencies, error and warning checks
--      "test_types_groupby"
--      "test_frame_groupby_resample"
--      "test_orc"
--      "test_all_read_without_lxml_dtype_backend"
-+      # Missing dependencies, error and warning checks
-+      "test_all_read_without_lxml_dtype_backend" # pyarrow.orc
-+      "test_orc" # pyarrow.orc
-+      "test_read_excel" # python-calamine
-+      "test_plotting" # UserWarning: No artists with labels found to put in legend.
-+      "test_spss" # FutureWarning: ChainedAssignmentError: behaviour will change in pandas 3.0!
-       "test_show_version"
-     ]
-     ++ lib.optionals stdenv.isDarwin [
--      "test_plotting" # Fatal Python error: Illegal instruction
-+      "test_clipboard" # FileNotFoundError: [Errno 2] No such file or directory: 'pbcopy'
-+    ]
-+    ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-+      # Disable tests for types that are not supported on aarch64 in `numpy` < 2.0
-+      "test_astype_float" # `f16` and `float128`
-+      "test_astype_complex" # `c32` and `complex256`
-     ];
- 
-   pythonImportsCheck = [ "pandas" ];
+   meta = with lib; {
+     description = "Email and SMTP testing tool with API for developers";
+     homepage = "https://github.com/axllent/mailpit";
+diff --git a/pkgs/servers/mail/mailpit/source.nix b/pkgs/servers/mail/mailpit/source.nix
+new file mode 100644
+index 000000000000..d04d36e80489
+--- /dev/null
++++ b/pkgs/servers/mail/mailpit/source.nix
+@@ -0,0 +1,6 @@
++{
++  version = "1.15.1";
++  hash = "sha256-5QEn4sEZgtoFrVonZsAtvzhEkxYGDEWwhJOxqwWQJTk=";
++  npmDepsHash = "sha256-5F68ia2V8mw4iPAjSoz0b8z1lplWtAg98BgDXYOmMKs=";
++  vendorHash = "sha256-e2mlOwGDU5NlKZSstHMdTidSfhNeeY6cBgtW+W9nwV8=";
++}
+diff --git a/pkgs/servers/mail/mailpit/update.sh b/pkgs/servers/mail/mailpit/update.sh
+new file mode 100755
+index 000000000000..979cd11cda8a
+--- /dev/null
++++ b/pkgs/servers/mail/mailpit/update.sh
+@@ -0,0 +1,73 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix coreutils curl jq nix-prefetch-git prefetch-npm-deps
++
++set -euo pipefail
++
++OWNER=axllent
++REPO=mailpit
++
++TARGET_TAG="$(curl -L -s ${GITHUB_TOKEN:+-u ":${GITHUB_TOKEN}"} "https://api.github.com/repos/$OWNER/$REPO/releases/latest" | jq -r '.tag_name')"
++TARGET_VERSION="$(echo "$TARGET_TAG" | sed -e 's/^v//')"
++
++if [[ "$UPDATE_NIX_OLD_VERSION" == "$TARGET_VERSION" ]]; then
++    # mailpit is up-to-date
++    if [[ -n "$UPDATE_NIX_ATTR_PATH" ]]; then
++        echo "[{}]";
++    fi
++
++    exit 0
++fi
++
++extractVendorHash() {
++    original="${1?original hash missing}"
++    result="$(nix-build -A mailpit.goModules 2>&1 | tail -n3 | grep 'got:' | cut -d: -f2- | xargs echo || true)"
++    [ -z "$result" ] && { echo "$original"; } || { echo "$result"; }
++}
++
++TMP="$(mktemp -d)"
++trap 'rm -rf "$TMP"' exit
++
++NIXPKGS_MAILPIT_PATH=$(cd $(dirname ${BASH_SOURCE[0]}); pwd -P)/
++VERSIONS_NIX="$NIXPKGS_MAILPIT_PATH/versions.nix"
++
++PREFETCH_JSON=$TMP/prefetch.json
++nix-prefetch-git --rev "$TARGET_TAG" --url "https://github.com/$OWNER/$REPO" > "$PREFETCH_JSON"
++PREFETCH_HASH="$(jq '.hash' -r < "$PREFETCH_JSON")"
++PREFETCH_PATH="$(jq '.path' -r < "$PREFETCH_JSON")"
++NPM_DEPS_HASH="$(prefetch-npm-deps $PREFETCH_PATH/package-lock.json)"
++
++FAKE_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++
++cat > $VERSIONS_NIX <<-EOF
++{
++  version = "$TARGET_VERSION";
++  hash = "$PREFETCH_HASH";
++  npmDepsHash = "$NPM_DEPS_HASH";
++  vendorHash = "$FAKE_HASH";
++}
++EOF
++
++GO_HASH="$(nix-instantiate --eval -A mailpit.vendorHash | tr -d '"')"
++VENDOR_HASH=$(extractVendorHash "$GO_HASH")
++
++cat > $VERSIONS_NIX <<-EOF
++{
++  version = "$TARGET_VERSION";
++  hash = "$PREFETCH_HASH";
++  npmDepsHash = "$NPM_DEPS_HASH";
++  vendorHash = "$VENDOR_HASH";
++}
++EOF
++
++if [[ -z "$UPDATE_NIX_ATTR_PATH" ]]; then
++    exit 0
++fi
++
++cat <<-EOF
++[{
++  "attrPath": "$UPDATE_NIX_ATTR_PATH",
++  "oldVersion": "$UPDATE_NIX_OLD_VERSION",
++  "newVersion": "$TARGET_VERSION",
++  "files": ["$VERSIONS_NIX"]
++}]
++EOF

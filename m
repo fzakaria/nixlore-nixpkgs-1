@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] microsoft-edge: 124.0.2478.51 -> 124.0.2478.67
-Date: Fri, 10 May 2024 07:41:21 +0000
-Message-ID: <310407.merged.1715326881@nixpkgs.nixlore.dev>
-In-Reply-To: <310407@nixpkgs.nixlore.dev>
-References: <310407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-ldap: disable on python 3.12
+Date: Fri, 10 May 2024 07:52:54 +0000
+Message-ID: <310413.r2049492605@nixpkgs.nixlore.dev>
+In-Reply-To: <310413@nixpkgs.nixlore.dev>
+References: <310413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310407
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310413#pullrequestreview-2049492605
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 539109ac2f3d7c5b832307c102e6d3447c0c363b.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

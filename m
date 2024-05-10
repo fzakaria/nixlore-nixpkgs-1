@@ -1,55 +1,189 @@
 From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Correct password option docs and add related tests
-Date: Fri, 10 May 2024 02:22:04 +0000
-Message-ID: <310484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/users-groups: Correct and refactor password override documentation
+Date: Fri, 10 May 2024 02:22:05 +0000
+Message-ID: <310484.patch.52ce5caf3669@nixpkgs.nixlore.dev>
+In-Reply-To: <310484@nixpkgs.nixlore.dev>
+References: <310484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310484/commits/52ce5caf366985c13f501f49473078b35296281b
 X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This attempts to clarify the true behavior of password option overrides, as the documentation seems to be wrong (and appears to have been for at least 10 years). These docs also clarify systemd-sysusers quirks that I coincidentally noticed someone happened to file recently [here](https://github.com/NixOS/nixpkgs/issues/307159) as well.
-
-The relevant option docs have been updated, but more importantly I created two new tests to try to show the true behavior of the overrides in their current form. This way if anything ever changes on this front it will be caught and docs can be updated accordingly.
-
-If you want to run the tests I added, you will have to change the maintainer for now as my being added to maintainers is pending [this PR](https://github.com/NixOS/nixpkgs/pull/296562) being merged.
-
-I've not used Nix for very long, so would appreciate someone who has dealt with this code in the past to validate what I've found. @nikstur and @NeQuissimus, perhaps you could both take a look as I've repurposed some of your tests that touch the same areas, so I suspect you'll both be familiar.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Testing showed that the existing documentation regarding password override
+ordering was incorrect. This commit corrects the errors and refactors
+the way the text is constructed to make updating future ordering
+changes significantly easier.
 ---
+ nixos/modules/config/users-groups.nix | 107 ++++++++++++++++++--------
+ 1 file changed, 73 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310484
-base-commit: 13c0d4c59e67b9d47d455b02f94fe558aa957533
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index 845f9fdaf68e..d225da551663 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -53,37 +53,75 @@ let
+         "*"    # password unset
+       ]);
+ 
++  overrideOrderMutable = ''
++    {option}`initialHashedPassword` -> {option}`initialPassword` -> {option}`hashedPassword` -> {option}`password` -> {option}`hashedPasswordFile`
++  '';
++
++  overrideOrderImmutable = ''
++    {option}`initialHashedPassword` -> {option}`hashedPassword` -> {option}`initialPassword` -> {option}`password` -> {option}`hashedPasswordFile`
++  '';
++
++  overrideOrderText = isMutable: ''
++    If the option {option}`users.mutableUsers` is
++    `${if isMutable then "true" else "false"}`, then the order of precedence is as shown
++    below, where values on the left are overridden by values on the right:
++    ${if isMutable then overrideOrderMutable else overrideOrderImmutable}
++  '';
++
++  multiplePasswordsWarning = ''
++    If multiple of these password options are set at the same time then a
++    specific order of precedence is followed, which can lead to surprising
++    results. The order of precedence differs depending on whether the
++    {option}`users.mutableUsers` option is set.
++  '';
++
++  overrideDescription = ''
++    ${multiplePasswordsWarning}
++
++    ${overrideOrderText false}
++
++    ${overrideOrderText true}
++  '';
++
+   passwordDescription = ''
+-    The options {option}`hashedPassword`,
+-    {option}`password` and {option}`hashedPasswordFile`
+-    controls what password is set for the user.
+-    {option}`hashedPassword` overrides both
+-    {option}`password` and {option}`hashedPasswordFile`.
+-    {option}`password` overrides {option}`hashedPasswordFile`.
+-    If none of these three options are set, no password is assigned to
+-    the user, and the user will not be able to do password logins.
+-    If the option {option}`users.mutableUsers` is true, the
+-    password defined in one of the three options will only be set when
+-    the user is created for the first time. After that, you are free to
+-    change the password with the ordinary user management commands. If
+-    {option}`users.mutableUsers` is false, you cannot change
+-    user passwords, they will always be set according to the password
+-    options.
++    The {option}`initialHashedPassword`, {option}`hashedPassword`,
++    {option}`initialPassword`, {option}`password` and
++    {option}`hashedPasswordFile` options all control what password is set for
++    the user.
++
++    In a system where [](#opt-systemd.sysusers.enable) is `false`, typically
++    only one of {option}`hashedPassword`, {option}`password`, or
++    {option}`hashedPasswordFile` will be set.
++
++    In a system where [](#opt-systemd.sysusers.enable) is `true`, typically
++    only one of {option}`initialPassword`, {option}`initialHashedPassword`,
++    or {option}`hashedPasswordFile` will be set.
++
++    If the option {option}`users.mutableUsers` is true, the password defined
++    in one of the above password options will only be set when the user is
++    created for the first time. After that, you are free to change the
++    password with the ordinary user management commands. If
++    {option}`users.mutableUsers` is false, you cannot change user passwords,
++    they will always be set according to the password options.
++
++    If none of the password options are set, then no password is assigned to
++    the user, and the user will not be able to do password-based logins.
++
++    ${overrideDescription}
+   '';
+ 
+   hashedPasswordDescription = ''
+     To generate a hashed password run `mkpasswd`.
+ 
+-    If set to an empty string (`""`), this user will
+-    be able to log in without being asked for a password (but not via remote
+-    services such as SSH, or indirectly via {command}`su` or
+-    {command}`sudo`). This should only be used for e.g. bootable
+-    live systems. Note: this is different from setting an empty password,
+-    which can be achieved using {option}`users.users.<name?>.password`.
++    If set to an empty string (`""`), this user will be able to log in without
++    being asked for a password (but not via remote services such as SSH, or
++    indirectly via {command}`su` or {command}`sudo`). This should only be used
++    for e.g. bootable live systems. Note: this is different from setting an
++    empty password, which can be achieved using
++    {option}`users.users.<name?>.password`.
+ 
+-    If set to `null` (default) this user will not
+-    be able to log in using a password (i.e. via {command}`login`
+-    command).
++    If set to `null` (default) this user will not be able to log in using a
++    password (i.e. via {command}`login` command).
+   '';
+ 
+   userOpts = { name, config, ... }: {
+@@ -281,6 +319,7 @@ let
+         default = null;
+         description = ''
+           Specifies the hashed password for the user.
++
+           ${passwordDescription}
+           ${hashedPasswordDescription}
+         '';
+@@ -294,6 +333,7 @@ let
+           Warning: do not set confidential information here
+           because it is world-readable in the Nix store. This option
+           should only be used for public accounts.
++
+           ${passwordDescription}
+         '';
+       };
+@@ -307,6 +347,7 @@ let
+           password. The password file is read on each system activation. The
+           file should contain exactly one line, which should be the password in
+           an encrypted form that is suitable for the `chpasswd -e` command.
++
+           ${passwordDescription}
+         '';
+       };
+@@ -329,9 +370,7 @@ let
+           {command}`passwd` command. Otherwise, it's
+           equivalent to setting the {option}`hashedPassword` option.
+ 
+-          Note that the {option}`hashedPassword` option will override
+-          this option if both are set.
+-
++          ${passwordDescription}
+           ${hashedPasswordDescription}
+         '';
+       };
+@@ -351,8 +390,7 @@ let
+           used for guest accounts or passwords that will be changed
+           promptly.
+ 
+-          Note that the {option}`password` option will override this
+-          option if both are set.
++          ${passwordDescription}
+         '';
+       };
+ 
+@@ -960,11 +998,12 @@ in {
+           (filter (x: x != null) (map (flip getAttr user) passwordOptions));
+       in optional (!unambiguousPasswordConfiguration) ''
+         The user '${user.name}' has multiple of the options
+-        `hashedPassword`, `password`, `hashedPasswordFile`, `initialPassword`
+-        & `initialHashedPassword` set to a non-null value.
+-        The options silently discard others by the order of precedence
+-        given above which can lead to surprising results. To resolve this warning,
+-        set at most one of the options above to a non-`null` value.
++        `initialHashedPassword`, `hashedPassword`, `initialPassword`, `password`
++        & `hashedPasswordFile` set to a non-null value.
++
++        ${multiplePasswordsWarning}
++
++        ${overrideOrderText cfg.mutableUsers}
+ 
+         The values of these options are:
+         ${concatMapStringsSep

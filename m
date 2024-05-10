@@ -1,81 +1,49 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: Provide overrideStrategy option for systemd-networkd units
-Date: Fri, 10 May 2024 03:18:25 +0000
-Message-ID: <310493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] engage: use fetchFromGitLab and update URLs
+Date: Fri, 10 May 2024 03:20:33 +0000
+Message-ID: <310494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310493
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310494
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-I would like to configure a systemd network using an upstream `.network` unit with a single small modification.
+Switches to `fetchFromGitLab` since that works now and updates URLs since the domain name changed. Doesn't actually affect the package itself.
 
-This can be achieved by creating a drop-in `.conf` file under `/etc/systemd/network`.
+## Things done
 
-For systemd services, NixOS provides an `overrideStrategy` option. But there is no corresponding option for `systemd.network.{networks,links,netdevs}`.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Steps To Reproduce
-
-Currently, to configure a drop-in, we must do:
-```
-{
-  networking.useNetworkd = true;
-  containers.example = {
-    privateNetwork = true;
-	hostAddress = "192.168.55.1";
-    localAddress = "192.168.55.2";
-    config = {
-      networking.useNetworkd = true;
-      environment.etc."systemd/network/80-container-host0.network.d/overrides.conf".text = ''
-        [Match]
-        Name=eth0
-      '';
-    };
-}
-```
-The upstream unit can be found at `/run/current-system/sw/lib/systemd/network/80-container-host0.network`.
-
-### Expected behavior
-
-It would be nicer to be able to configure the drop-in like this:
-```
-{
-  systemd.network.networks."80-container-host0" = {
-    overrideStrategy = "asDropinIfExists";
-    matchConfig.Name = "eth0";
-  };
-}
-```
-Possible values for `overrideStrategy` would be the same as for `systemd.services.<name>.overrideStrategy`, plus another option `"replace"`. This would be the default value, describing the current behaviour where a network unit defined in NixOS will mask the upstream unit from `systemd.packages`.
-
-### Additional context
-
-This is relevant to configuring systemd-networkd inside NixOS containers, because the container network interface name does not match upstream systemd.
-
-### Notify maintainers
-
-cc: @Ma27 who has been working on networkd containers (NixOS/rfcs#108).
-
-### Metadata
-```console
-rodney@tethys:~ % nix-info -m                                         
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.8, NixOS, 24.05 (Uakari), 24.05.20240502.63c3a29`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/p69bcs7ma6ijj8v9xsrg3nq3nn8ryn95-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/310493
+GitHub: https://github.com/NixOS/nixpkgs/pull/310494
+base-commit: f96fe80fc113a57dedf4d470a1ed58ccbd09f69e

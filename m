@@ -1,12 +1,12 @@
 From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: don't use system rm and mktemp
-Date: Fri, 10 May 2024 13:02:19 +0000
-Message-ID: <310195.rc1596725767@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 13:03:45 +0000
+Message-ID: <310195.rc1596727228@nixpkgs.nixlore.dev>
 In-Reply-To: <310195.rc1596153618@nixpkgs.nixlore.dev>
 References: <310195@nixpkgs.nixlore.dev> <310195.rc1596153618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310195#discussion_r1596725767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310195#discussion_r1596727228
 X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    responseFile=$(PATH=$path_utils mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
 > +    trap 'PATH=$path_utils rm -f -- "$responseFile"' EXIT
 
-Ah right. Maybe we move that line inside the if and else instead of creating another variable?
+Although `cc-wrapper-hook` probably relies on the original PATH. So nvm.

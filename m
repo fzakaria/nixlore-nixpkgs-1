@@ -1,46 +1,53 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bruno: 1.16.1 -> 1.17.0
-Date: Fri, 10 May 2024 11:00:29 +0000
-Message-ID: <310558.patch.28292d60e243@nixpkgs.nixlore.dev>
-In-Reply-To: <310558@nixpkgs.nixlore.dev>
-References: <310558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terramate: 0.4.2 -> 0.8.4
+Date: Fri, 10 May 2024 11:09:55 +0000
+Message-ID: <310559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310558/commits/28292d60e243296e5e28763b67ac82f2776e7d46
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310559
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/bruno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 0c7221679a88..3e9cf6b51fdc 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -27,20 +27,20 @@ let
- in
- buildNpmPackage' rec {
-   pname = "bruno";
--  version = "1.16.1";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "usebruno";
-     repo = "bruno";
-     rev = "v${version}";
--    hash = "sha256-rP3PHS6kuJCgbCQy4h+bJksmJAJvHDBMSysLM5FxQjk=";
-+    hash = "sha256-z4KL6CX1jtuC4lxqYA6Mg1zPSc9/OpRb530jPIQK3Is=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-     '';
-   };
- 
--  npmDepsHash = "sha256-p4rBEOK9zKGO1q3SCKpfdX3EPMkYHRvn9UnGBhsksSE=";
-+  npmDepsHash = "sha256-NIf7aMDAeE39+putw/7GTYODIdVmjJIvIwnL5O+sBmI=";
-   npmFlags = [ "--legacy-peer-deps" ];
- 
-   nativeBuildInputs = [
+changelog: https://github.com/terramate-io/terramate/releases/tag/v0.8.4
+
+This PR was created to update the existing terramate package as a newer version of terramate was requested by this PR:
+https://github.com/NixOS/nixpkgs/pull/293256
+I think it is better to update the existing package instead of introducing a separate binary distribution package of terramate.  
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310559
+base-commit: 894929122170b815a0b091a646db07693c92144d

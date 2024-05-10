@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/76] release-plz: 0.3.74 -> 0.3.79
-Date: Fri, 10 May 2024 23:54:03 +0000
-Message-ID: <310701.patch.3290bdc7cf02@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/76] chafa: 1.14.1 -> 1.14.2
+Date: Fri, 10 May 2024 23:54:04 +0000
+Message-ID: <310701.patch.8e58973f8a0c@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/3290bdc7cf02c54474a65a038fce37a2ffa9f571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/8e58973f8a0c9120e2348d0f482b118a6347cb7d
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/release-plz/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/chafa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/re/release-plz/package.nix b/pkgs/by-name/re/release-plz/package.nix
-index 49c4703aabd7..25958a05d8c8 100644
---- a/pkgs/by-name/re/release-plz/package.nix
-+++ b/pkgs/by-name/re/release-plz/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/tools/misc/chafa/default.nix b/pkgs/tools/misc/chafa/default.nix
+index a5c6cf8b6828..3a6270d19602 100644
+--- a/pkgs/tools/misc/chafa/default.nix
++++ b/pkgs/tools/misc/chafa/default.nix
+@@ -4,14 +4,14 @@
  }:
- rustPlatform.buildRustPackage rec {
-   pname = "release-plz";
--  version = "0.3.74";
-+  version = "0.3.79";
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.14.1";
++  version = "1.14.2";
+   pname = "chafa";
  
    src = fetchFromGitHub {
-     owner = "MarcoIeni";
-     repo = "release-plz";
-     rev = "release-plz-v${version}";
--    hash = "sha256-6Cj23OlIVWnuJC4jpmd7o5L4pUSUkTycZbpu8CzSVM0=";
-+    hash = "sha256-tI9/FtGxjKPIFg6L7pNeSx24G3FcfwOlIqcuF6wCTSU=";
+     owner = "hpjansson";
+     repo = "chafa";
+     rev = version;
+-    sha256 = "sha256-25GVRZGrYcQ+uo+S45HvX4jrdHKnYuSkXHQUr9NHdyY=";
++    sha256 = "sha256-BK2QTlcns+e3LL3NgcVYk4an+j/x0btpKAuBZ+QIN+Q=";
    };
  
--  cargoHash = "sha256-YAijOHu59BWIsS5cYFYbG4zGG0l+x9cqHfEGu3oL5l0=";
-+  cargoHash = "sha256-UN3SkNNY8ovaT/eNb9JyF9KQWt8KG0TX9ztLjrAnPPo=";
- 
-   nativeBuildInputs = [ installShellFiles pkg-config perl ];
-   buildInputs = [ openssl ];
+   nativeBuildInputs = [ autoconf

@@ -1,19 +1,21 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Bump all* JDK packages
-Date: Wed, 08 May 2024 23:52:35 +0000
-Message-ID: <286267.r2046934912@nixpkgs.nixlore.dev>
-In-Reply-To: <286267@nixpkgs.nixlore.dev>
-References: <286267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangayomi: init at 0.3.55
+Date: Fri, 10 May 2024 06:17:39 +0000
+Message-ID: <286512.c2103942087@nixpkgs.nixlore.dev>
+In-Reply-To: <286512@nixpkgs.nixlore.dev>
+References: <286512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267#pullrequestreview-2046934912
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286512#issuecomment-2103942087
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 286512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I've built 8, 17 and 21 and tested mainly with prismlauncher and works well. I don't use jetbrains, corretto, etc so I can't comment on those.
+  3 packages built:
 
-Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
+- mangayomi
+- mangayomi.debug
+- mangayomi.pubcache

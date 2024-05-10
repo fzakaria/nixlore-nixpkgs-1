@@ -1,17 +1,23 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.kornia-rs: unbreak darwin with libiconv
-Date: Fri, 10 May 2024 11:40:48 +0000
-Message-ID: <310555.r2049904230@nixpkgs.nixlore.dev>
-In-Reply-To: <310555@nixpkgs.nixlore.dev>
-References: <310555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.marshmallow-enum: remove
+Date: Fri, 10 May 2024 12:01:06 +0000
+Message-ID: <310496.rc1596667087@nixpkgs.nixlore.dev>
+In-Reply-To: <310496.rc1596569817@nixpkgs.nixlore.dev>
+References: <310496@nixpkgs.nixlore.dev> <310496.rc1596569817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310555#pullrequestreview-2049904230
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310496#discussion_r1596667087
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/marshmallow-dataclass/default.nix b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
+> @@ -15,7 +14,7 @@ buildPythonPackage rec {
+>    version = "8.6.1";
+>    format = "setuptools";
+>  
+> -  disabled = pythonOlder "3.6";
+> +  disabled = pythonOlder "3.7";
 
-Reviewed-by: chpatrick <chpatrick@users.noreply.github.com>
+sure

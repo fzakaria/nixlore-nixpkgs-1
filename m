@@ -1,17 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrib24: init at 1.0.4
-Date: Fri, 10 May 2024 06:13:10 +0000
-Message-ID: <292150.r2049321505@nixpkgs.nixlore.dev>
-In-Reply-To: <292150@nixpkgs.nixlore.dev>
-References: <292150@nixpkgs.nixlore.dev>
+Subject: Re: Build Failure: `biopython`
+Date: Fri, 10 May 2024 07:25:35 +0000
+Message-ID: <292138.closed.1715325935@nixpkgs.nixlore.dev>
+In-Reply-To: <292138@nixpkgs.nixlore.dev>
+References: <292138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292150#pullrequestreview-2049321505
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292138
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+Closed.

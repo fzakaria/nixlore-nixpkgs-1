@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lua51Packages.nfd` is broken
-Date: Thu, 09 May 2024 13:53:56 +0000
-Message-ID: <295022.closed.1715262836@nixpkgs.nixlore.dev>
-In-Reply-To: <295022@nixpkgs.nixlore.dev>
-References: <295022@nixpkgs.nixlore.dev>
+Subject: Re: Request: Enable intel-xe-kmd for mesa
+Date: Fri, 10 May 2024 22:08:14 +0000
+Message-ID: <294788.c2105327513@nixpkgs.nixlore.dev>
+In-Reply-To: <294788@nixpkgs.nixlore.dev>
+References: <294788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295022
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294788#issuecomment-2105327513
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Given this is fixed in 24.0.5, I don't see a reason why this issue should remain open

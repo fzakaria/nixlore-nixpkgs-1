@@ -1,17 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] add riscv32nommu uclibc cross-compile target
-Date: Fri, 10 May 2024 06:53:24 +0000
-Message-ID: <309896.c2103992134@nixpkgs.nixlore.dev>
-In-Reply-To: <309896@nixpkgs.nixlore.dev>
-References: <309896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_latest: 3.99 -> 3.100
+Date: Fri, 10 May 2024 07:06:39 +0000
+Message-ID: <309970.merged.1715324799@nixpkgs.nixlore.dev>
+In-Reply-To: <309970@nixpkgs.nixlore.dev>
+References: <309970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309896#issuecomment-2103992134
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309970
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres this allows nix to cross-compile to a nommu rv32 target
-
-the branch still needs some work, but i'm open to review comments now
+Merged into master as a4faba4ed69b1900884534e4fb5af419f9b12c98.

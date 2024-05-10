@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/56] opencomposite: use unstableGitUpdater
-Date: Fri, 10 May 2024 14:58:23 +0000
-Message-ID: <310607.patch.56dbd3cf56e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/56] opencomposite: unstable-2024-03-04 -> 0-unstable-2024-05-08
+Date: Fri, 10 May 2024 14:58:24 +0000
+Message-ID: <310607.patch.9a03c6630002@nixpkgs.nixlore.dev>
 In-Reply-To: <310607@nixpkgs.nixlore.dev>
 References: <310607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/56dbd3cf56e3a7484a505aae238848cc86a006cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/9a03c6630002b4c35647daa65ee1d681159d5fd1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/op/opencomposite/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/opencomposite/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
-index dff4e5988cda..cb6e6f8213cf 100644
+index cb6e6f8213cf..8e58c90dfdf6 100644
 --- a/pkgs/by-name/op/opencomposite/package.nix
 +++ b/pkgs/by-name/op/opencomposite/package.nix
-@@ -12,7 +12,7 @@
- , vulkan-loader
- , xorg
- 
--, nix-update-script
-+, unstableGitUpdater
- }:
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation {
-@@ -52,8 +52,9 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
+   pname = "opencomposite";
+-  version = "unstable-2024-03-04";
++  version = "0-unstable-2024-05-08";
  
--  passthru.updateScript = nix-update-script {
--    extraArgs = [ "--version=branch=openxr" ];
-+  passthru.updateScript = unstableGitUpdater {
-+    hardcodeZeroVersion = true;
-+    branch = "openxr";
+   src = fetchFromGitLab {
+     owner = "znixian";
+     repo = "OpenOVR";
+-    rev = "1bfdf67358add5f573efedbec1fa65d18b790e0e";
+-    hash = "sha256-qF5oMI9B5a1oE2gQb/scbom/39Efccja0pTPHHaHMA8=";
++    rev = "5ddd6024efafa82c7a432c9dd8a67e3d5c3f9b38";
++    hash = "sha256-m6Xhi6xlDWiVqtYyxpQP2vp5JsB2EKsoXkmd0IYtPQ8=";
    };
  
-   meta = with lib; {
+   nativeBuildInputs = [

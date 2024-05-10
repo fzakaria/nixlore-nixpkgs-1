@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_flutter_`3.19.0`_=E2=86=92_`3.19.3`?=
-Date: Fri, 10 May 2024 19:24:02 +0000
-Message-ID: <294499.closed.1715369042@nixpkgs.nixlore.dev>
-In-Reply-To: <294499@nixpkgs.nixlore.dev>
-References: <294499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
+Date: Fri, 10 May 2024 22:38:08 +0000
+Message-ID: <294504.c2105350009@nixpkgs.nixlore.dev>
+In-Reply-To: <294504@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294499
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2105350009
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> That said, this seems to be the riskiest part and even if I'd finish before 15th May, I strongly prefer to let it cook on nixos-unstable for a bit (i.e. this will be part of 24.11).
+
+Same here, actually. We also need to figure out how to make this work on darwin first.

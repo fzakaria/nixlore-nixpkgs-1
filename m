@@ -1,51 +1,61 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python311Packages.distributed: 2024.4.2 -> 2024.5.0
-Date: Fri, 10 May 2024 10:02:06 +0000
-Message-ID: <310551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python311Packages.distributed: 2024.4.2 -> 2024.5.0
+Date: Fri, 10 May 2024 10:02:07 +0000
+Message-ID: <310551.patch.c326b22baa8e@nixpkgs.nixlore.dev>
+In-Reply-To: <310551@nixpkgs.nixlore.dev>
+References: <310551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310551/commits/c326b22baa8edea448e9e75b7a3bded7b02405b2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/dask/distributed/compare/refs/tags/2024.4.2...2024.5.0
 
 Changelog: https://github.com/dask/distributed/blob/2024.5.0/docs/source/changelog.rst
-
-cc @teh
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/distributed/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310551
-base-commit: 017e73bdfb5645d4d9559bc491dc4880620a73d1
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index 890f579207ca..35c1df57422a 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -25,7 +25,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "distributed";
+-  version = "2024.4.2";
++  version = "2024.5.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     owner = "dask";
+     repo = "distributed";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-xoQ+b7qzstZl9gRNs4jssNOsGQHDdvTXU7pTjBSuyWs=";
++    hash = "sha256-9W5BpBQHw1ZXCOWiFPeIlMns/Yys1gtdwQ4Lhd7qjK8=";
+   };
+ 
+   postPatch = ''
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+       --replace 'dynamic = ["version"]' 'version = "${version}"'
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     pythonRelaxDepsHook
+     setuptools
+     setuptools-scm
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     "dask"
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     click
+     cloudpickle
+     dask

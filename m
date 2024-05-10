@@ -1,25 +1,27 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: don't use system rm and mktemp
-Date: Fri, 10 May 2024 04:27:50 +0000
-Message-ID: <310195.rc1596238827@nixpkgs.nixlore.dev>
-In-Reply-To: <310195.rc1596153618@nixpkgs.nixlore.dev>
-References: <310195@nixpkgs.nixlore.dev> <310195.rc1596153618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hmcl: 3.5.5 -> 3.5.7
+Date: Fri, 10 May 2024 04:30:51 +0000
+Message-ID: <310403.c2103842596@nixpkgs.nixlore.dev>
+In-Reply-To: <310403@nixpkgs.nixlore.dev>
+References: <310403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310195#discussion_r1596238827
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310403#issuecomment-2103842596
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -246,8 +247,8 @@ if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
->  fi
->  
->  if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
-> -    responseFile=$(mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
-> -    trap 'rm -f -- "$responseFile"' EXIT
-> +    responseFile=$(PATH=$path_utils mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
-> +    trap 'PATH=$path_utils rm -f -- "$responseFile"' EXIT
-
-It is being restored to its original value in line 240.
+For some odd reason it keeps failing with this error, I don't know why as of yet though
+```
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > no Makefile or custom buildPhase, doing nothing
+       > Running phase: glibPreInstallPhase
+       > Running phase: glibPreInstallPhase
+       > Running phase: installPhase
+       > install: cannot stat 'hmcl.png': No such file or directory
+       For full logs, run 'nix log /nix/store/frawz1jl6d8zjycpk6740gl9xfrczg5d-hmcl-3.5.7.drv'.
+```

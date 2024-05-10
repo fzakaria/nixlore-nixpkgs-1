@@ -1,35 +1,30 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-find-repos: init at 2.1.0
-Date: Fri, 10 May 2024 12:46:51 +0000
-Message-ID: <310098.rc1596710074@nixpkgs.nixlore.dev>
-In-Reply-To: <310098.patch.ae29391886a6@nixpkgs.nixlore.dev>
-References: <310098@nixpkgs.nixlore.dev> <310098.patch.ae29391886a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.gradio-client: 0.14.0 -> 0.16.1, python311Packages.gradio: 4.27.0 -> 4.29.0
+Date: Fri, 10 May 2024 12:48:27 +0000
+Message-ID: <310295.c2104551744@nixpkgs.nixlore.dev>
+In-Reply-To: <310295@nixpkgs.nixlore.dev>
+References: <310295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310098#discussion_r1596710074
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310295#issuecomment-2104551744
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/git-find-repos/default.nix b/pkgs/development/python-modules/git-find-repos/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "sha256-4TuZlt6XH4//DBHPuIMl/i3Tp6Uft62dGCTAuZ2rseE=";
-> +  };
-> +
-> +  build-system = [setuptools-scm];
-> +
-> +  meta = with lib; {
-> +    description = "A simple CLI tool for finding git repositories.";
+Result of `nixpkgs-review pr 310295` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "A simple CLI tool for finding git repositories";
-```
+  12 packages built:
 
-> Not end with a period (or any punctuation for that matter).
-
-ref: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
-
-You should not end it with a period.
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist

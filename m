@@ -1,77 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.pytrydan: format witrh nixfmt
-Date: Fri, 10 May 2024 07:17:35 +0000
-Message-ID: <310516.patch.66d3e3b8eb1e@nixpkgs.nixlore.dev>
-In-Reply-To: <310516@nixpkgs.nixlore.dev>
-References: <310516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ryzen-monitor-ng: excise (obsolete) binaries from upstream source
+Date: Fri, 10 May 2024 07:20:11 +0000
+Message-ID: <310507.c2104060532@nixpkgs.nixlore.dev>
+In-Reply-To: <310507@nixpkgs.nixlore.dev>
+References: <310507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310516/commits/66d3e3b8eb1e10c27a1493f63f73166efcb25caa
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310507#issuecomment-2104060532
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytrydan/default.nix       | 37 +++++++++----------
- 1 file changed, 17 insertions(+), 20 deletions(-)
+> `fetchFromGitHub` creates a FOD (Fixed Output Derivation), and `lib.cleanSource` works by reading directory in Nix eval process (`builtins.readDir`), not in build process, so you end up making eval process relying on the artifact in store, as so called IFD (Input From Derivation). Currently IFD is not allowed in Nixpkgs due to backward compatibility and Hydra's heavy workload.
+> 
+> The most appropriate approach here is to delete these binaries in `postPatch` or `preBuild`. If you are writing flake in the upstream source code repository, using `lib.cleanSource` can indeed solve the problem.
 
-diff --git a/pkgs/development/python-modules/pytrydan/default.nix b/pkgs/development/python-modules/pytrydan/default.nix
-index 07139bdc4e82..2a55b834ebb0 100644
---- a/pkgs/development/python-modules/pytrydan/default.nix
-+++ b/pkgs/development/python-modules/pytrydan/default.nix
-@@ -1,17 +1,18 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, httpx
--, orjson
--, poetry-core
--, pytest-asyncio
--, pytestCheckHook
--, pythonOlder
--, respx
--, rich
--, syrupy
--, tenacity
--, typer
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  httpx,
-+  orjson,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+  respx,
-+  rich,
-+  syrupy,
-+  tenacity,
-+  typer,
- }:
- 
- buildPythonPackage rec {
-@@ -33,9 +34,7 @@ buildPythonPackage rec {
-       --replace-fail " --cov=pytrydan --cov-report=term-missing:skip-covered" ""
-   '';
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     httpx
-@@ -52,9 +51,7 @@ buildPythonPackage rec {
-     syrupy
-   ];
- 
--  pythonImportsCheck = [
--    "pytrydan"
--  ];
-+  pythonImportsCheck = [ "pytrydan" ];
- 
-   meta = with lib; {
-     description = "Library to interface with V2C EVSE Trydan";
+Thanks for that, I've learned something. I think I know what to do from here.

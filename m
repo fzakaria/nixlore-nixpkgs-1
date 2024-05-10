@@ -1,46 +1,41 @@
-From: =?utf-8?q?Cl=C3=A9ment?= <clement2104.boillot@gmail.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python31{1,2}Packages.duckduckgo-search: add passthru optinal dependency lxml
-Date: Fri, 10 May 2024 12:51:35 +0000
-Message-ID: <310576.patch.28440a293f47@nixpkgs.nixlore.dev>
-In-Reply-To: <310576@nixpkgs.nixlore.dev>
-References: <310576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-jena-fuseki: fix running with nix run
+Date: Fri, 10 May 2024 12:52:07 +0000
+Message-ID: <310577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310576/commits/28440a293f47d0e160b069aaeaa56ef55ae2caec
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310577
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/duckduckgo-search/default.nix         | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-index cb09514920f6..a06c16586b0a 100644
---- a/pkgs/development/python-modules/duckduckgo-search/default.nix
-+++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
-@@ -7,7 +7,12 @@
-   setuptools,
-   orjson,
-   curl-cffi,
-+
-+  # To build orjson
-   rustPlatform,
-+
-+  # Optional dependencies
-+  lxml,
- }:
- let
-   curl-cffi_0_7_0 = curl-cffi.overrideAttrs (
-@@ -61,6 +66,10 @@ buildPythonPackage rec {
-     curl-cffi_0_7_0
-   ];
- 
-+  passthru.optional-dependencies = {
-+    lxml = [ lxml ];
-+  };
-+
-   doCheck = false; # tests require network access
- 
-   pythonImportsCheck = [ "duckduckgo_search" ];
+This PR fixes using fuseki with `nix run`.
+
+Previously `mainProgram` was unset so the correct binary was not found. fuseki also sets the FUSEKI_BASE path to `$FUSEKI_HOME/run`. However, as our FUSEKI_HOME points to the nix store and is not writeable fuseki fails to start. This PR adjustes the wrapper to set the default FUSEKI_BASE path to `$HOME/.local/fuseki`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310577
+base-commit: 7da17ece7665ebdfcc080cfe7530952aaafec496

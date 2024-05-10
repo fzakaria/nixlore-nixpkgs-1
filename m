@@ -1,31 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python311Packages.coffea: fix darwin tests by allowing local networking
-Date: Fri, 10 May 2024 10:02:13 +0000
-Message-ID: <310551.patch.f2eef16cf597@nixpkgs.nixlore.dev>
-In-Reply-To: <310551@nixpkgs.nixlore.dev>
-References: <310551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.langsmith: 0.1.54 -> 0.1.56, python312Packages.langchain-core: 0.1.51 -> 0.1.52, python312Packages.langchain-community: 0.0.37 -> 0.0.38
+Date: Fri, 10 May 2024 10:03:43 +0000
+Message-ID: <310529.r2049754866@nixpkgs.nixlore.dev>
+In-Reply-To: <310529@nixpkgs.nixlore.dev>
+References: <310529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310551/commits/f2eef16cf5977616653d7e43ed3a2e294418cbc3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310529#pullrequestreview-2049754866
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coffea/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
-index 86090e3b2556..538e25ee0157 100644
---- a/pkgs/development/python-modules/coffea/default.nix
-+++ b/pkgs/development/python-modules/coffea/default.nix
-@@ -88,6 +88,8 @@ buildPythonPackage rec {
-     "coffea"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     description = "Basic tools and wrappers for enabling not-too-alien syntax when running columnar Collider HEP analysis";
-     homepage = "https://github.com/CoffeaTeam/coffea";
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

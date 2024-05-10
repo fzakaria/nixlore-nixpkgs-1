@@ -1,18 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.fakeredis: 2.21.3 -> 2.23.0
-Date: Fri, 10 May 2024 11:33:17 +0000
-Message-ID: <310172.c2104450932@nixpkgs.nixlore.dev>
-In-Reply-To: <310172@nixpkgs.nixlore.dev>
-References: <310172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: build wlroots form submodules
+Date: Fri, 10 May 2024 11:38:25 +0000
+Message-ID: <310144.merged.1715341105@nixpkgs.nixlore.dev>
+In-Reply-To: <310144@nixpkgs.nixlore.dev>
+References: <310144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310172#issuecomment-2104450932
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310144
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes for failures:
-
-- https://github.com/NixOS/nixpkgs/pull/310562
-- https://github.com/NixOS/nixpkgs/pull/311135
+Merged into master as e8ff2ab0235abda4a6c27119160af5dcc4139fa2.

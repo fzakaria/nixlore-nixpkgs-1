@@ -1,45 +1,49 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ryzen-monitor-ng: excise (obsolete) binaries from upstream source
-Date: Fri, 10 May 2024 07:08:23 +0000
-Message-ID: <310507.c2104027132@nixpkgs.nixlore.dev>
-In-Reply-To: <310507@nixpkgs.nixlore.dev>
-References: <310507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.ax: 0.3.7 -> 0.4.0
+Date: Fri, 10 May 2024 07:09:43 +0000
+Message-ID: <310513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310507#issuecomment-2104027132
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310513
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review fault:
+## Description of changes
 
-```
-error:
-       … while querying the derivation named 'ryzen-monitor-ng-2.0.5-unstable-2023-11-05'
+ZHF cc #309482
 
-       … while calling the 'getAttr' builtin
+## Things done
 
-         at /builtin/derivation.nix:19:19: (source not available)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while calling the 'derivationStrict' builtin
+---
 
-         at /builtin/derivation.nix:9:12: (source not available)
+Add a :+1: [reaction] to [pull requests you find important].
 
-       … while evaluating derivation 'ryzen-monitor-ng-2.0.5-unstable-2023-11-05'
-         whose name attribute is located at /home/cryolitia/.cache/nixpkgs-review/pr-310507/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:331:7
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       … while evaluating attribute 'src' of derivation 'ryzen-monitor-ng-2.0.5-unstable-2023-11-05'
-
-         at /home/cryolitia/.cache/nixpkgs-review/pr-310507/nixpkgs/pkgs/by-name/ry/ryzen-monitor-ng/package.nix:10:3:
-
-            9|   # adds support for Matisse AMD CPUs.
-           10|   src = lib.cleanSource (fetchFromGitHub {
-             |   ^
-           11|     owner = "plasmin";
-
-       error: cannot build '/nix/store/77y3gs2h9fm1wv4py3790my4bx7ba90x-source.drv^out' during evaluation because the option 'allow-import-from-derivation' is disabled
-https://github.com/NixOS/nixpkgs/pull/310507 failed to build: Failed to list packages: nix-env failed with exit code 1
-```
-
-seems the same problem that ofborg fault......
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310513
+base-commit: a4faba4ed69b1900884534e4fb5af419f9b12c98

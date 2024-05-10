@@ -1,67 +1,119 @@
-From: "Cottand" <nico.dc@outlook.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/76] nomad_1_5: deprecate
-Date: Fri, 10 May 2024 23:53:14 +0000
-Message-ID: <310701.patch.315a4890ae0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/76] regreet: add options for controlling theming
+Date: Fri, 10 May 2024 23:53:15 +0000
+Message-ID: <310701.patch.e38efb242ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/315a4890ae0f7b8dfa90c52be59346eac966f1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/e38efb242ff04a4760d94faa8f47acb6b597b532
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../doc/manual/release-notes/rl-2411.section.md  |  2 ++
- .../networking/cluster/nomad/default.nix         | 16 ++++------------
- 2 files changed, 6 insertions(+), 12 deletions(-)
+ nixos/modules/programs/regreet.nix | 87 ++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index ae7de8274b51..6dd1fb04d3a7 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -154,6 +154,8 @@
-   before changing the package to `pkgs.stalwart-mail` in
-   [`services.stalwart-mail.package`](#opt-services.stalwart-mail.package).
- 
-+- The `nomad_1_5` package was dropped, as [it has reached end-of-life upstream](https://support.hashicorp.com/hc/en-us/articles/360021185113-Support-Period-and-End-of-Life-EOL-Policy). Evaluating it will throw an error.
+diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
+index 0db1f59e5912..cec3e0bf5046 100644
+--- a/nixos/modules/programs/regreet.nix
++++ b/nixos/modules/programs/regreet.nix
+@@ -58,9 +58,96 @@ in
+         modifiable properties.
+       '';
+     };
 +
- - `androidndkPkgs` has been updated to `androidndkPkgs_26`.
- 
- - Android NDK version 26 and SDK version 33 are now the default versions used for cross compilation to android.
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index 07225d762068..66403998d835 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -45,6 +45,8 @@ let
-         maintainers = with maintainers; [ rushmorem pradeepchhetri techknowlogick cottand ];
-       };
-     } // attrs');
++    theme = {
++      package = lib.mkPackageOption pkgs "gnome-themes-extra" { } // {
++        description = ''
++          The package that provides the theme given in the name option.
++        '';
++      };
 +
-+    throwUnsupportaed = version: "${version} is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade";
- in
- rec {
-   # Nomad never updates major go versions within a release series and is unsupported
-@@ -55,19 +57,9 @@ rec {
++      name = lib.mkOption {
++        type = lib.types.str;
++        default = "Adwaita";
++        description = ''
++          Name of the theme to use for regreet.
++        '';
++      };
++    };
++
++    iconTheme = {
++      package = lib.mkPackageOption pkgs "adwaita-icon-theme" { } // {
++        description = ''
++          The package that provides the icon theme given in the name option.
++        '';
++      };
++
++      name = lib.mkOption {
++        type = lib.types.str;
++        default = "Adwaita";
++        description = ''
++          Name of the icon theme to use for regreet.
++        '';
++      };
++    };
++
++    font = {
++      package = lib.mkPackageOption pkgs "cantarell-fonts" { } // {
++        description = ''
++          The package that provides the font given in the name option.
++        '';
++      };
++
++      name = lib.mkOption {
++        type = lib.types.str;
++        default = "Cantarell";
++        description = ''
++          Name of the font to use for regreet.
++        '';
++      };
++
++      size = lib.mkOption {
++        type = lib.types.ints.positive;
++        default = 16;
++        description = ''
++          Size of the font to use for regreet.
++        '';
++      };
++    };
++
++    cursorTheme = {
++      package = lib.mkPackageOption pkgs "adwaita-icon-theme" { } // {
++        description = ''
++          The package that provides the cursor theme given in the name option.
++        '';
++      };
++
++      name = lib.mkOption {
++        type = lib.types.str;
++        default = "Adwaita";
++        description = ''
++          Name of the cursor theme to use for regreet.
++        '';
++      };
++    };
+   };
  
-   nomad = nomad_1_7;
- 
--  nomad_1_4 = throw "nomad_1_4 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade";
-+  nomad_1_4 = throwUnsupportaed "nomad_1_4";
- 
--  nomad_1_5 = generic {
--    buildGoModule = buildGo121Module;
--    version = "1.5.15";
--    sha256 = "sha256-OFmGOU+ObA0+BS48y0ZyyxR+VI5DYL39peVKcyVHgGI=";
--    vendorHash = "sha256-Ds94lB43cyMNyRJZti0mZDWGTtSdwY31dDijfAUxR0I=";
--    license = lib.licenses.mpl20;
--    passthru.tests.nomad = nixosTests.nomad;
--    preCheck = ''
--      export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
--    '';
--  };
-+  nomad_1_5 = throwUnsupportaed "nomad_1_5";
- 
-   nomad_1_6 = generic {
-     buildGoModule = buildGo121Module;
+   config = lib.mkIf cfg.enable {
++    environment.systemPackages = [
++      cfg.theme.package
++      cfg.iconTheme.package
++      cfg.cursorTheme.package
++    ];
++
++    fonts.packages = [ cfg.font.package ];
++
++    programs.regreet.settings = {
++      cursor_theme_name = cfg.cursorTheme.name;
++      font_name = "${cfg.font.name} ${toString cfg.font.size}";
++      icon_theme_name = cfg.iconTheme.name;
++      theme_name = cfg.theme.name;
++    };
++
+     services.greetd = {
+       enable = lib.mkDefault true;
+       settings.default_session.command = lib.mkDefault "${pkgs.dbus}/bin/dbus-run-session ${lib.getExe pkgs.cage} ${lib.escapeShellArgs cfg.cageArgs} -- ${lib.getExe cfg.package}";

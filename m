@@ -1,43 +1,42 @@
-From: "sentientmonkey" <sentientmonkey@users.noreply.github.com>
+From: "Scott Windsor" <swindsor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x3270: add openssl and readline to build inputs
-Date: Fri, 10 May 2024 02:25:57 +0000
-Message-ID: <310486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x3270: add openssl and readline to build inputs
+Date: Fri, 10 May 2024 02:25:58 +0000
+Message-ID: <310486.patch.16e9ab20a929@nixpkgs.nixlore.dev>
+In-Reply-To: <310486@nixpkgs.nixlore.dev>
+References: <310486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310486/commits/16e9ab20a929c851f73616dbd8e52157debbb6c3
 X-GitHub-Login: sentientmonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are optional dependencies but required if you need ssl integration and readline support
-
-## Description of changes
-
-No change to package itself, but these are optional dependencies that were missing.
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These are optional dependencies but required if you need ssl integration
+and readline support
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/310486
-base-commit: 958bde70240993897ead9c9bc068e9dbde4bac55
+ pkgs/applications/terminal-emulators/x3270/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/terminal-emulators/x3270/default.nix b/pkgs/applications/terminal-emulators/x3270/default.nix
+index 010345aa03df..2e901e5af876 100644
+--- a/pkgs/applications/terminal-emulators/x3270/default.nix
++++ b/pkgs/applications/terminal-emulators/x3270/default.nix
+@@ -18,6 +18,8 @@
+ , fontbitstream100dpi
+ , tcl
+ , ncurses
++, openssl
++, readline
+ }:
+ let
+   majorVersion = "4";
+@@ -66,6 +68,8 @@ stdenv.mkDerivation rec {
+     tcl
+     ncurses
+     expat
++    openssl
++    readline
+   ] ++ lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
+ 
+   meta = with lib; {

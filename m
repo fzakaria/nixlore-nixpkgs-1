@@ -1,24 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "undefined-moe" <undefined-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/parsedmarc: Fix build and runtime
-Date: Thu, 02 May 2024 09:17:01 +0000
-Message-ID: <280940.c2089985662@nixpkgs.nixlore.dev>
-In-Reply-To: <280940@nixpkgs.nixlore.dev>
-References: <280940@nixpkgs.nixlore.dev>
+Subject: Re: pypy derivations produce broken python installation for x86_64-linux
+Date: Fri, 10 May 2024 20:14:35 +0000
+Message-ID: <280855.c2105213806@nixpkgs.nixlore.dev>
+In-Reply-To: <280855@nixpkgs.nixlore.dev>
+References: <280855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280940#issuecomment-2089985662
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280855#issuecomment-2105213806
+X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+It's now 
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-280940-to-release-23.11 origin/release-23.11
-cd .worktree/backport-280940-to-release-23.11
-git switch --create backport-280940-to-release-23.11
-git cherry-pick -x 928146bc296cbda5615de5fb1d581299d10d1aa0 21ed8adb5e6eb46008a331884d856dd077aa7997 471a8ed428b1734b2ca95358285e8803438d2d76 1f670eeed324218d7a9e6431aa9bfc244f27ff13 e82299570ee4385cb711267b3daa164116081646 896919ded57b9c8fbccc88f2e69cf44a8fe3e356
 ```
+nix-repl> pypy3
+error:
+       … while calling the 'derivationStrict' builtin
+
+         at /builtin/derivation.nix:9:12: (source not available)
+
+       … while evaluating derivation 'pypy3.9-7.3.12'
+         whose name attribute is located at /nix/store/pw3hllgllk54qir2zvahrdb0a5rrmih4-source/pkgs/stdenv/generic/make-derivation.nix:331:7
+
+       … while evaluating attribute 'C_INCLUDE_PATH' of derivation 'pypy3.9-7.3.12'
+
+         at /nix/store/pw3hllgllk54qir2zvahrdb0a5rrmih4-source/pkgs/development/interpreters/python/pypy/default.nix:74:3:
+
+           73|
+           74|   C_INCLUDE_PATH = lib.makeSearchPathOutput "dev" "include" buildInputs;
+             |   ^
+           75|   LIBRARY_PATH = lib.makeLibraryPath buildInputs;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: pycparser-2.22 not supported for interpreter pypy
+«derivation 
+```
+
+on rev ac34158a823c7596e0106c806d0b7df47885fa73.

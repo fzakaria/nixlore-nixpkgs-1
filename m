@@ -1,40 +1,31 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] buildDartApplication: fix cross compiling
-Date: Fri, 10 May 2024 16:19:46 +0000
-Message-ID: <310630.patch.4a8348b85f48@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] flutterPackages: use callPackages instead of callPackage
+Date: Fri, 10 May 2024 16:19:47 +0000
+Message-ID: <310630.patch.16bdd3dc004e@nixpkgs.nixlore.dev>
 In-Reply-To: <310630@nixpkgs.nixlore.dev>
 References: <310630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310630/commits/4a8348b85f48ed965c1826e765ef29134837c24d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310630/commits/16bdd3dc004e1aa15f9f776d92105d189a16a38f
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/dart/build-dart-application/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
-index c99b8bbf325e..5b623419ca85 100644
---- a/pkgs/build-support/dart/build-dart-application/default.nix
-+++ b/pkgs/build-support/dart/build-dart-application/default.nix
-@@ -4,7 +4,7 @@
- , runCommand
- , writeText
- , pub2nix
--, dartHooks
-+, buildPackages
- , makeWrapper
- , dart
- , nodejs
-@@ -80,7 +80,7 @@ let
-     extraSetupCommands = extraPackageConfigSetup;
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5fbe902fb8b3..349f9bd87c7d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15408,7 +15408,7 @@ with pkgs;
  
--  inherit (dartHooks.override { inherit dart; }) dartConfigHook dartBuildHook dartInstallHook dartFixupHook;
-+  inherit (buildPackages.dartHooks.override { inherit dart; }) dartConfigHook dartBuildHook dartInstallHook dartFixupHook;
+   fluidd = callPackage ../applications/misc/fluidd { };
  
-   baseDerivation = stdenv.mkDerivation (finalAttrs: (builtins.removeAttrs args [ "gitHashes" "sdkSourceBuilders" "pubspecLock" "customSourceBuilders" ]) // {
-     inherit pubspecLockFile packageConfig sdkSetupScript
+-  flutterPackages = recurseIntoAttrs (callPackage ../development/compilers/flutter { });
++  flutterPackages = recurseIntoAttrs (callPackages ../development/compilers/flutter { });
+   flutter = flutterPackages.stable;
+   flutter322 = flutterPackages.v3_22;
+   flutter319 = flutterPackages.v3_19;

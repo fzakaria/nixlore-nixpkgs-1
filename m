@@ -1,209 +1,191 @@
 From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rmfakecloud: migrate to by-name
-Date: Fri, 10 May 2024 12:33:01 +0000
-Message-ID: <310571.patch.0b1f0db71793@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pahole: migrate to by-name
+Date: Fri, 10 May 2024 12:33:02 +0000
+Message-ID: <310571.patch.6cc30987ce01@nixpkgs.nixlore.dev>
 In-Reply-To: <310571@nixpkgs.nixlore.dev>
 References: <310571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310571/commits/0b1f0db71793e91b5adaa5a5ad302138d7d7804e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310571/commits/6cc30987ce014d0b0902e0a52f6b1ee51d96ed7c
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rm/rmfakecloud/package.nix | 36 ++++++++++++++++++++++++
- pkgs/by-name/rm/rmfakecloud/webui.nix   | 37 +++++++++++++++++++++++++
- pkgs/servers/rmfakecloud/default.nix    | 36 ------------------------
- pkgs/servers/rmfakecloud/webui.nix      | 37 -------------------------
- pkgs/top-level/all-packages.nix         |  2 --
- 5 files changed, 73 insertions(+), 75 deletions(-)
- create mode 100644 pkgs/by-name/rm/rmfakecloud/package.nix
- create mode 100644 pkgs/by-name/rm/rmfakecloud/webui.nix
- delete mode 100644 pkgs/servers/rmfakecloud/default.nix
- delete mode 100644 pkgs/servers/rmfakecloud/webui.nix
+ pkgs/by-name/pa/pahole/package.nix            | 46 +++++++++++++++++++
+ .../pa/pahole/threading-reproducibility.patch | 18 ++++++++
+ .../development/tools/misc/pahole/default.nix | 46 -------------------
+ .../pahole/threading-reproducibility.patch    | 18 --------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 64 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pahole/package.nix
+ create mode 100644 pkgs/by-name/pa/pahole/threading-reproducibility.patch
+ delete mode 100644 pkgs/development/tools/misc/pahole/default.nix
+ delete mode 100644 pkgs/development/tools/misc/pahole/threading-reproducibility.patch
 
-diff --git a/pkgs/by-name/rm/rmfakecloud/package.nix b/pkgs/by-name/rm/rmfakecloud/package.nix
+diff --git a/pkgs/by-name/pa/pahole/package.nix b/pkgs/by-name/pa/pahole/package.nix
 new file mode 100644
-index 000000000000..44d7b02d721d
+index 000000000000..275044ee40c0
 --- /dev/null
-+++ b/pkgs/by-name/rm/rmfakecloud/package.nix
-@@ -0,0 +1,36 @@
-+{ lib, fetchFromGitHub, buildGoModule, callPackage, enableWebui ? true }:
-+
-+buildGoModule rec {
-+  pname = "rmfakecloud";
-+  version = "0.0.18";
-+
-+  src = fetchFromGitHub {
-+    owner = "ddvk";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-J8oB5C5FYZTVq9zopHoL6WYpfTyiiyrQ4YSGu+2eaKw=";
-+  };
-+
-+  vendorHash = "sha256-S43qNDAlDWhrkfSffCooveemR1Z7KXS18t97UoolgBM=";
-+
-+  ui = callPackage ./webui.nix { inherit version src; };
-+
-+  postPatch = if enableWebui then ''
-+    mkdir -p ui/build
-+    cp -r ${ui}/* ui/build
-+  '' else ''
-+    sed -i '/go:/d' ui/assets.go
-+  '';
-+
-+  ldflags = [
-+    "-s" "-w" "-X main.version=v${version}"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Host your own cloud for the Remarkable";
-+    homepage = "https://ddvk.github.io/rmfakecloud/";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ pacien martinetd ];
-+    mainProgram = "rmfakecloud";
-+  };
-+}
-diff --git a/pkgs/by-name/rm/rmfakecloud/webui.nix b/pkgs/by-name/rm/rmfakecloud/webui.nix
-new file mode 100644
-index 000000000000..98c4822a90b3
---- /dev/null
-+++ b/pkgs/by-name/rm/rmfakecloud/webui.nix
-@@ -0,0 +1,37 @@
-+{ version, src, stdenv, lib, fetchYarnDeps, fixup-yarn-lock, yarn, nodejs }:
++++ b/pkgs/by-name/pa/pahole/package.nix
+@@ -0,0 +1,46 @@
++{ lib
++, stdenv
++, fetchzip
++, pkg-config
++, libbpf
++, cmake
++, elfutils
++, zlib
++, argp-standalone
++, musl-obstack
++, nixosTests
++}:
 +
 +stdenv.mkDerivation rec {
-+  inherit version src;
-+
-+  pname = "rmfakecloud-webui";
-+
-+  yarnOfflineCache = fetchYarnDeps {
-+    yarnLock = "${src}/ui/yarn.lock";
-+    sha256 = "sha256-JLCrpzytMKejmW+WlM6yybsoIZiimiJdPG5dSIn1L14=";
++  pname = "pahole";
++  version = "1.26";
++  src = fetchzip {
++    url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git/snapshot/pahole-${version}.tar.gz";
++    hash = "sha256-Lf9Z4vHRFplMrUf4VhJ7EDPn+S4RaS1Emm0wyEcG2HU=";
 +  };
 +
-+  nativeBuildInputs = [ fixup-yarn-lock yarn nodejs ];
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ elfutils zlib libbpf ]
++    ++ lib.optionals stdenv.hostPlatform.isMusl [
++    argp-standalone
++    musl-obstack
++  ];
 +
-+  buildPhase = ''
-+    export HOME=$(mktemp -d)
-+    cd ui
-+    fixup-yarn-lock yarn.lock
-+    yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
-+    yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
-+    patchShebangs node_modules
-+    export PATH=$PWD/node_modules/.bin:$PATH
-+    ./node_modules/.bin/react-scripts build
-+    mkdir -p $out
-+    cd ..
-+  '';
++  patches = [ ./threading-reproducibility.patch ];
 +
-+  installPhase = ''
-+    cp -r ui/build/* $out
-+  '';
++  # Put libraries in "lib" subdirectory, not top level of $out
++  cmakeFlags = [ "-D__LIB=lib" "-DLIBBPF_EMBEDDED=OFF" ];
++
++  passthru.tests = {
++    inherit (nixosTests) bpf;
++  };
 +
 +  meta = with lib; {
-+    description = "Only the webui files for rmfakecloud";
-+    homepage = "https://ddvk.github.io/rmfakecloud/";
-+    license = licenses.agpl3Only;
++    homepage = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git/";
++    description = "Shows, manipulates, and pretty-prints debugging information in DWARF, CTF, and BTF formats";
++    license = licenses.gpl2Only;
++
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ bosu martinetd ];
 +  };
 +}
-diff --git a/pkgs/servers/rmfakecloud/default.nix b/pkgs/servers/rmfakecloud/default.nix
+diff --git a/pkgs/by-name/pa/pahole/threading-reproducibility.patch b/pkgs/by-name/pa/pahole/threading-reproducibility.patch
+new file mode 100644
+index 000000000000..15893ce2d035
+--- /dev/null
++++ b/pkgs/by-name/pa/pahole/threading-reproducibility.patch
+@@ -0,0 +1,18 @@
++diff --git a/pahole.c b/pahole.c
++index 6fc4ed6..a4e306f 100644
++--- a/pahole.c
+++++ b/pahole.c
++@@ -1687,8 +1687,11 @@ static error_t pahole__options_parser(int key, char *arg,
++ 		  class_name = arg;			break;
++ 	case 'j':
++ #if _ELFUTILS_PREREQ(0, 178)
++-		  conf_load.nr_jobs = arg ? atoi(arg) :
++-					    sysconf(_SC_NPROCESSORS_ONLN) * 1.1;
+++		  // Force single thread if reproducibility is desirable.
+++		  if (!getenv("SOURCE_DATE_EPOCH")) {
+++			  conf_load.nr_jobs = arg ? atoi(arg) :
+++						    sysconf(_SC_NPROCESSORS_ONLN) * 1.1;
+++		  }
++ #else
++ 		  fputs("pahole: Multithreading requires elfutils >= 0.178. Continuing with a single thread...\n", stderr);
++ #endif
+diff --git a/pkgs/development/tools/misc/pahole/default.nix b/pkgs/development/tools/misc/pahole/default.nix
 deleted file mode 100644
-index 44d7b02d721d..000000000000
---- a/pkgs/servers/rmfakecloud/default.nix
+index 275044ee40c0..000000000000
+--- a/pkgs/development/tools/misc/pahole/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, fetchFromGitHub, buildGoModule, callPackage, enableWebui ? true }:
--
--buildGoModule rec {
--  pname = "rmfakecloud";
--  version = "0.0.18";
--
--  src = fetchFromGitHub {
--    owner = "ddvk";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-J8oB5C5FYZTVq9zopHoL6WYpfTyiiyrQ4YSGu+2eaKw=";
--  };
--
--  vendorHash = "sha256-S43qNDAlDWhrkfSffCooveemR1Z7KXS18t97UoolgBM=";
--
--  ui = callPackage ./webui.nix { inherit version src; };
--
--  postPatch = if enableWebui then ''
--    mkdir -p ui/build
--    cp -r ${ui}/* ui/build
--  '' else ''
--    sed -i '/go:/d' ui/assets.go
--  '';
--
--  ldflags = [
--    "-s" "-w" "-X main.version=v${version}"
--  ];
--
--  meta = with lib; {
--    description = "Host your own cloud for the Remarkable";
--    homepage = "https://ddvk.github.io/rmfakecloud/";
--    license = licenses.agpl3Only;
--    maintainers = with maintainers; [ pacien martinetd ];
--    mainProgram = "rmfakecloud";
--  };
--}
-diff --git a/pkgs/servers/rmfakecloud/webui.nix b/pkgs/servers/rmfakecloud/webui.nix
-deleted file mode 100644
-index 98c4822a90b3..000000000000
---- a/pkgs/servers/rmfakecloud/webui.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ version, src, stdenv, lib, fetchYarnDeps, fixup-yarn-lock, yarn, nodejs }:
+@@ -1,46 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchzip
+-, pkg-config
+-, libbpf
+-, cmake
+-, elfutils
+-, zlib
+-, argp-standalone
+-, musl-obstack
+-, nixosTests
+-}:
 -
 -stdenv.mkDerivation rec {
--  inherit version src;
--
--  pname = "rmfakecloud-webui";
--
--  yarnOfflineCache = fetchYarnDeps {
--    yarnLock = "${src}/ui/yarn.lock";
--    sha256 = "sha256-JLCrpzytMKejmW+WlM6yybsoIZiimiJdPG5dSIn1L14=";
+-  pname = "pahole";
+-  version = "1.26";
+-  src = fetchzip {
+-    url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git/snapshot/pahole-${version}.tar.gz";
+-    hash = "sha256-Lf9Z4vHRFplMrUf4VhJ7EDPn+S4RaS1Emm0wyEcG2HU=";
 -  };
 -
--  nativeBuildInputs = [ fixup-yarn-lock yarn nodejs ];
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ elfutils zlib libbpf ]
+-    ++ lib.optionals stdenv.hostPlatform.isMusl [
+-    argp-standalone
+-    musl-obstack
+-  ];
 -
--  buildPhase = ''
--    export HOME=$(mktemp -d)
--    cd ui
--    fixup-yarn-lock yarn.lock
--    yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
--    yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
--    patchShebangs node_modules
--    export PATH=$PWD/node_modules/.bin:$PATH
--    ./node_modules/.bin/react-scripts build
--    mkdir -p $out
--    cd ..
--  '';
+-  patches = [ ./threading-reproducibility.patch ];
 -
--  installPhase = ''
--    cp -r ui/build/* $out
--  '';
+-  # Put libraries in "lib" subdirectory, not top level of $out
+-  cmakeFlags = [ "-D__LIB=lib" "-DLIBBPF_EMBEDDED=OFF" ];
+-
+-  passthru.tests = {
+-    inherit (nixosTests) bpf;
+-  };
 -
 -  meta = with lib; {
--    description = "Only the webui files for rmfakecloud";
--    homepage = "https://ddvk.github.io/rmfakecloud/";
--    license = licenses.agpl3Only;
+-    homepage = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git/";
+-    description = "Shows, manipulates, and pretty-prints debugging information in DWARF, CTF, and BTF formats";
+-    license = licenses.gpl2Only;
+-
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ bosu martinetd ];
 -  };
 -}
+diff --git a/pkgs/development/tools/misc/pahole/threading-reproducibility.patch b/pkgs/development/tools/misc/pahole/threading-reproducibility.patch
+deleted file mode 100644
+index 15893ce2d035..000000000000
+--- a/pkgs/development/tools/misc/pahole/threading-reproducibility.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/pahole.c b/pahole.c
+-index 6fc4ed6..a4e306f 100644
+---- a/pahole.c
+-+++ b/pahole.c
+-@@ -1687,8 +1687,11 @@ static error_t pahole__options_parser(int key, char *arg,
+- 		  class_name = arg;			break;
+- 	case 'j':
+- #if _ELFUTILS_PREREQ(0, 178)
+--		  conf_load.nr_jobs = arg ? atoi(arg) :
+--					    sysconf(_SC_NPROCESSORS_ONLN) * 1.1;
+-+		  // Force single thread if reproducibility is desirable.
+-+		  if (!getenv("SOURCE_DATE_EPOCH")) {
+-+			  conf_load.nr_jobs = arg ? atoi(arg) :
+-+						    sysconf(_SC_NPROCESSORS_ONLN) * 1.1;
+-+		  }
+- #else
+- 		  fputs("pahole: Multithreading requires elfutils >= 0.178. Continuing with a single thread...\n", stderr);
+- #endif
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f3dfddf3ead..60d6b8d6ee96 100644
+index 60d6b8d6ee96..41f67258286d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -39998,8 +39998,6 @@ with pkgs;
+@@ -19282,8 +19282,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
-   roadrunner = callPackage ../servers/roadrunner { };
- 
--  rmfakecloud = callPackage ../servers/rmfakecloud { };
+-  pahole = callPackage ../development/tools/misc/pahole { };
 -
-   rmfuse = callPackage ../tools/filesystems/rmfuse { };
+   panopticon = callPackage ../development/tools/analysis/panopticon { };
  
-   rmount = callPackage ../tools/filesystems/rmount { };
+   parinfer-rust = callPackage ../development/tools/parinfer-rust { };

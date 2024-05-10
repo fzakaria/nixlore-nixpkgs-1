@@ -1,51 +1,64 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uucp: fix on Darwin (and with `pkgsLLVM`)
-Date: Fri, 10 May 2024 08:34:46 +0000
-Message-ID: <310531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uucp: unbreak on Darwin/in `pkgsLLVM`
+Date: Fri, 10 May 2024 08:34:47 +0000
+Message-ID: <310531.patch.7c28930254ca@nixpkgs.nixlore.dev>
+In-Reply-To: <310531@nixpkgs.nixlore.dev>
+References: <310531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310531/commits/7c28930254ca30130b0598eac806f15b2d428883
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+`configure` contains snippets like `main(){return(0);}` which modern
+clang versions complain about (with the default warnings and errors):
+```console
+configure:1283:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+main(){return(0);}
+^
+int
+```
 
-ZHF: #309482
-
-https://hydra.nixos.org/build/257269817
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As a workaround, this commit has the package:
+  - regenerate `configure` as part of the build
+  - patches a test for `void` to not rely on `exit` being implicitly
+    defined
 ---
+ pkgs/tools/misc/uucp/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310531
-base-commit: 6878d98e5c647dc0be556e406c2f66ffaff14c64
+diff --git a/pkgs/tools/misc/uucp/default.nix b/pkgs/tools/misc/uucp/default.nix
+index 28f7a6572c18..4e1d74e4f73a 100644
+--- a/pkgs/tools/misc/uucp/default.nix
++++ b/pkgs/tools/misc/uucp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "uucp";
+@@ -13,11 +13,19 @@ stdenv.mkDerivation rec {
+ 
+   prePatch = ''
+     # do not set sticky bit in nix store
+-    substituteInPlace Makefile.in \
+-      --replace 4555 0555
+-    sed -i '/chown $(OWNER)/d' Makefile.in
++    substituteInPlace Makefile.am \
++      --replace-fail 4555 0555
++    sed -i '/chown $(OWNER)/d' Makefile.am
++
++    # don't reply on implicitly defined `exit` function in `HAVE_VOID` test:
++    substituteInPlace configure.in \
++      --replace-fail '(void) exit (0)' '(void) (0)'
+   '';
+ 
++  # Regenerate `configure`; the checked in version was generated in 2002 and
++  # contains snippets like `main(){return(0);}` that modern compilers dislike.
++  nativeBuildInputs = [ autoreconfHook ];
++
+   makeFlags = [ "AR:=$(AR)" ];
+ 
+   meta = {

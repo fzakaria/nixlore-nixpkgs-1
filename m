@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_asusctl_5.0.10_=E2=86=92_6.0.0?=
-Date: Fri, 10 May 2024 13:22:26 +0000
-Message-ID: <309474.c2104602228@nixpkgs.nixlore.dev>
-In-Reply-To: <309474@nixpkgs.nixlore.dev>
-References: <309474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] throttled: fix execution
+Date: Fri, 10 May 2024 14:11:41 +0000
+Message-ID: <309377.rc1596806583@nixpkgs.nixlore.dev>
+In-Reply-To: <309377.patch.409122886c93@nixpkgs.nixlore.dev>
+References: <309377@nixpkgs.nixlore.dev> <309377.patch.409122886c93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309474#issuecomment-2104602228
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309377#discussion_r1596806583
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a general Rust issue, see https://github.com/NixOS/nixpkgs/pull/310579
+> diff --git a/pkgs/tools/system/throttled/default.nix b/pkgs/tools/system/throttled/default.nix
+> @@ -11,7 +11,11 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-0MsPp6y4r/uZB2SplKV+SAiJoxIs2jgOQmQoQQ2ZKwI=";
+>    };
+>  
+> -  nativeBuildInputs = [ python3Packages.wrapPython ];
+> +  nativeBuildInputs = [
+> +    gobject-introspection
+> +    python3Packages.wrapPython
+> +    wrapGAppsHook3
+
+If this is not a GTK app, `wrapGAppsNoGuiHook` should be sufficient.

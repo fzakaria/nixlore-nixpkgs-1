@@ -1,23 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init MultiQC at 1.23
-Date: Wed, 08 May 2024 04:17:52 +0000
-Message-ID: <284361.rc1593363621@nixpkgs.nixlore.dev>
-In-Reply-To: <284361.rc1592811238@nixpkgs.nixlore.dev>
-References: <284361@nixpkgs.nixlore.dev> <284361.rc1592811238@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nanomq:_0.20.8_=E2=86=92_0.21.8?=
+Date: Fri, 10 May 2024 22:08:40 +0000
+Message-ID: <284345.c2105327849@nixpkgs.nixlore.dev>
+In-Reply-To: <284345@nixpkgs.nixlore.dev>
+References: <284345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284361#discussion_r1593363621
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284345#issuecomment-2105327849
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -42054,4 +42054,6 @@ with pkgs;
->    insulator2 = callPackage ../applications/misc/insulator2 {};
->  
->    animdl = python3Packages.callPackage ../applications/video/animdl { };
-> +
-> +  multiqc = callPackage ../applications/science/biology/multiqc { };
+0.21.8 addresses CVE-2024-25767
 
-Nowadays by-name is mandatory
+A "pre-release" 0.21.9 also addresses CVE-2024-31040 & CVE-2024-31041, but it's unclear how they treat "pre-releases". Might be better to add a patch for those?

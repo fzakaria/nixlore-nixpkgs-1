@@ -1,29 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cyrus-imapd: init at 3.8.2
-Date: Fri, 10 May 2024 09:32:02 +0000
-Message-ID: <305538.rc1596521972@nixpkgs.nixlore.dev>
-In-Reply-To: <305538.rc1596493152@nixpkgs.nixlore.dev>
-References: <305538@nixpkgs.nixlore.dev> <305538.rc1596493152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xonsh: refactor
+Date: Fri, 10 May 2024 20:20:39 +0000
+Message-ID: <305316.rc1597195215@nixpkgs.nixlore.dev>
+In-Reply-To: <305316.rc1595127056@nixpkgs.nixlore.dev>
+References: <305316@nixpkgs.nixlore.dev> <305316.rc1595127056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#discussion_r1596521972
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305316#discussion_r1597195215
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cy/cyrus-imapd/package.nix b/pkgs/by-name/cy/cyrus-imapd/package.nix
-> @@ -0,0 +1,191 @@
+> diff --git a/pkgs/by-name/xo/xonsh/package.nix b/pkgs/by-name/xo/xonsh/package.nix
+> @@ -1,23 +1,122 @@
 > [...]
+> +    src = fetchPypi {
+> +      pname = "prompt_toolkit";
+> +      version = "3.0.40";
+> +      hash = "sha256-o3HAa7HWbNSZ/s1wjlDAtq4ArLqYIrozxYbi8W0bc54=";
+> +    };
+> +  });
 > +
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +    pkg-config
-> +    autoreconfHook
-> +  ];
-> +  buildInputs =
-> +    [
+> +  argset = {
 
-Oh great! It's good to know that you used `nixfmt-rfc-style`, you can ignore my comment.
-
-IMHO, this kind of things should not happen, but OK...
+`finalAttrs` outside mkDerivation is not a thing yet.

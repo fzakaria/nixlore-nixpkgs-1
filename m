@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clash Verge: Clash verge doesn't display correctly.
-Date: Fri, 10 May 2024 23:18:32 +0000
-Message-ID: <309839.c2105373939@nixpkgs.nixlore.dev>
-In-Reply-To: <309839@nixpkgs.nixlore.dev>
-References: <309839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] k3s: enforce rfc 0166 format
+Date: Fri, 10 May 2024 23:25:35 +0000
+Message-ID: <309904.merged.1715383535@nixpkgs.nixlore.dev>
+In-Reply-To: <309904@nixpkgs.nixlore.dev>
+References: <309904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309839#issuecomment-2105373939
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309904
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not fixed when the clash verge updated today to 1.6.1
+Merged into master as 602a9cec5beb1e76d75013ffcf2228c4f1475396.

@@ -1,17 +1,26 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.intbitset: adopt, reformat
-Date: Fri, 10 May 2024 06:52:21 +0000
-Message-ID: <310477.r2049380652@nixpkgs.nixlore.dev>
-In-Reply-To: <310477@nixpkgs.nixlore.dev>
-References: <310477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Upgrade beancount-black and beancount-parser
+Date: Fri, 10 May 2024 06:52:22 +0000
+Message-ID: <310502.c2103990474@nixpkgs.nixlore.dev>
+In-Reply-To: <310502@nixpkgs.nixlore.dev>
+References: <310502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310477#pullrequestreview-2049380652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310502#issuecomment-2103990474
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 310502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+  8 packages built:
+
+- beancount-black (python311Packages.beancount-black)
+- beancount-black.dist (python311Packages.beancount-black.dist)
+- python311Packages.beancount-parser
+- python311Packages.beancount-parser.dist
+- python312Packages.beancount-black
+- python312Packages.beancount-black.dist
+- python312Packages.beancount-parser
+- python312Packages.beancount-parser.dist

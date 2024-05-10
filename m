@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.intbitset: adopt, reformat
-Date: Fri, 10 May 2024 15:03:56 +0000
-Message-ID: <310477.c2104770198@nixpkgs.nixlore.dev>
-In-Reply-To: <310477@nixpkgs.nixlore.dev>
-References: <310477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.marshmallow-enum: remove
+Date: Fri, 10 May 2024 15:03:57 +0000
+Message-ID: <310496.c2104770215@nixpkgs.nixlore.dev>
+In-Reply-To: <310496@nixpkgs.nixlore.dev>
+References: <310496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310477#issuecomment-2104770198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310496#issuecomment-2104770215
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

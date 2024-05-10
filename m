@@ -1,19 +1,19 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onevpl-intel-gpu: 23.4.3 -> 24.2.2
-Date: Fri, 10 May 2024 16:15:53 +0000
-Message-ID: <307642.c2104877399@nixpkgs.nixlore.dev>
-In-Reply-To: <307642@nixpkgs.nixlore.dev>
-References: <307642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xarcan: bump and add update script
+Date: Fri, 10 May 2024 16:42:29 +0000
+Message-ID: <307792.c2104915679@nixpkgs.nixlore.dev>
+In-Reply-To: <307792@nixpkgs.nixlore.dev>
+References: <307792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307642#issuecomment-2104877399
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792#issuecomment-2104915679
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus it could be on GitHub's side, this is what I see on the iOS app:
+> > realized that the hash didn't update because the rev was hardcoded
+> 
+> This is a bug or a feature?
 
-![image](https://github.com/NixOS/nixpkgs/assets/330292/4504582e-53ec-44bf-99be-9c568e575c7b)
-
-Although when I try to see the details, there are no failed checks.
+This was an intermediary state. Now it's solved. I think the only blocker for this right now is that patch.

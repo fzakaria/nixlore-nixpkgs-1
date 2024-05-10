@@ -1,17 +1,15 @@
-From: "Yeshey" <Yeshey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onedriver: doesn't work on KDE plasma - TLS/SSL support not available; install glib-networking
-Date: Fri, 10 May 2024 12:02:04 +0000
-Message-ID: <308666.c2104487574@nixpkgs.nixlore.dev>
-In-Reply-To: <308666@nixpkgs.nixlore.dev>
-References: <308666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bellows: format with nixfmt
+Date: Fri, 10 May 2024 12:49:05 +0000
+Message-ID: <309044.merged.1715345345@nixpkgs.nixlore.dev>
+In-Reply-To: <309044@nixpkgs.nixlore.dev>
+References: <309044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308666#issuecomment-2104487574
-X-GitHub-Login: Yeshey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309044
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@massix never mind, I'm dumb, forgot to change the package used in `ExecStart`, now the error doesn't appear, but the window comes up grey?
-
-![image](https://github.com/NixOS/nixpkgs/assets/41551785/6ccb93d8-c16a-4265-a707-0d6ff947d1b5)
+Merged into master as 2ddef55de9acd88bced7a3447980a92ea0f9e34c.

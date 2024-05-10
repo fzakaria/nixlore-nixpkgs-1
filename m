@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nekoray: enable strictDeps, fix dependency location
-Date: Fri, 10 May 2024 21:04:35 +0000
-Message-ID: <310206.merged.1715375075@nixpkgs.nixlore.dev>
-In-Reply-To: <310206@nixpkgs.nixlore.dev>
-References: <310206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.homematicip: 1.1.0 -> 1.1.1
+Date: Fri, 10 May 2024 21:04:51 +0000
+Message-ID: <310375.r2050876343@nixpkgs.nixlore.dev>
+In-Reply-To: <310375@nixpkgs.nixlore.dev>
+References: <310375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310206
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310375#pullrequestreview-2050876343
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7883a69b533b19538f91f43a957e64d79d76a29.
+Approved.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

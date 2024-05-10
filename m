@@ -1,15 +1,571 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] element-desktop,electron: fix cross build
-Date: Fri, 10 May 2024 13:46:54 +0000
-Message-ID: <308196.c2104641807@nixpkgs.nixlore.dev>
-In-Reply-To: <308196@nixpkgs.nixlore.dev>
-References: <308196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] SDL: adoptions and refactors
+Date: Fri, 10 May 2024 14:29:45 +0000
+Message-ID: <308379.c2104713510@nixpkgs.nixlore.dev>
+In-Reply-To: <308379@nixpkgs.nixlore.dev>
+References: <308379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308196#issuecomment-2104641807
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379#issuecomment-2104713510
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible related PR #241710 that could be closed by this one?
+Result of `nixpkgs-review pr 308379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages marked as broken and skipped:
+
+- emulationstation
+- fspy
+- golden-cheetah-bin
+- idrisPackages.sdl
+- itch
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- radicle-upstream
+
+  1 package blacklisted:
+
+- appimage-run-tests
+
+  11 packages failed to build:
+
+- armagetronad
+- badlion-client
+- btanks
+- cataclysm-dda-git
+- frogatto
+- katawa-shoujo-re-engineered
+- lmstudio
+- manaplus
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- renpy
+
+  500 packages built:
+
+- SDL2_Pango
+- SDL2_Pango.dev
+- SDL2_gfx
+- SDL2_gfx.dev
+- SDL2_ttf
+- SDL_Pango
+- SDL_audiolib
+- SDL_gfx
+- SDL_gpu
+- SDL_gpu.dev
+- SDL_image
+- SDL_image.dev
+- SDL_mixer
+- SDL_mixer.dev
+- SDL_net
+- SDL_sixel
+- SDL_sound
+- SDL_stretch
+- SDL_ttf
+- Sylk
+- _1oom
+- _1oom.doc
+- _20kly
+- airstrike
+- alephone
+- alephone.icons
+- altair
+- alvr
+- andyetitmoves
+- anilibria-winmaclinux
+- anki-bin
+- anytype
+- appimage-run
+- arcan
+- arcan-all-wrapped
+- arcan-wrapped
+- arduino-ide
+- asc
+- barrage
+- bazecor
+- beekeeper-studio
+- beeper
+- betterdiscord-installer
+- blobwars
+- blockattack
+- bloodspilot-client
+- bloomrpc
+- bootstrap-studio
+- bottles
+- brutalmaze
+- brutalmaze.dist
+- budgie.budgie-control-center
+- budgie.budgie-control-center.debug
+- buttercup-desktop
+- caido
+- caprine-bin
+- castero
+- castero.dist
+- cat9-wrapped
+- cataclysm-dda
+- chickenPackages_5.chickenEggs.sdl2-ttf
+- chrysalis
+- cider
+- clockify
+- codux
+- colobot
+- commandergenius
+- cozy-drive
+- crack_attack
+- crossfire-client
+- crrcsim
+- crypto-org-wallet
+- cuyo
+- davinci-resolve
+- davinci-resolve-studio
+- deepin.deepin-music
+- deepin.deepin-voice-note
+- deltatouch
+- deskreen
+- devdocs-desktop
+- devilutionx
+- dosbox
+- durden-wrapped
+- dwarf-fortress-packages.dwarf-fortress_0_43_05
+- dwarf-fortress-packages.dwarf-fortress_0_44_05
+- dwarf-fortress-packages.dwarf-fortress_0_44_09
+- dwarf-fortress-packages.dwarf-fortress_0_44_10
+- dwarf-fortress-packages.dwarf-fortress_0_44_11
+- dwarf-fortress-packages.dwarf-fortress_0_44_12
+- dwarf-fortress-packages.dwarf-fortress_0_47_01
+- dwarf-fortress-packages.dwarf-fortress_0_47_02
+- dwarf-fortress-packages.dwarf-fortress_0_47_04
+- dwarf-fortress-packages.dwarf-fortress_0_47_05
+- eaglemode
+- easyabc
+- egoboo
+- electron-mail
+- electronplayer
+- endgame-singularity
+- endgame-singularity.dist
+- enigma
+- fflogs
+- ffmpeg_7-full
+- ffmpeg_7-full.bin
+- ffmpeg_7-full.data
+- ffmpeg_7-full.dev
+- ffmpeg_7-full.doc
+- ffmpeg_7-full.lib
+- ffmpeg_7-full.man
+- fheroes2
+- firefly-desktop
+- fish-fillets-ng
+- flare
+- flexoptix-app
+- fluent-reader
+- framesh
+- freeciv (freeciv_gtk)
+- freeciv_qt
+- freeciv_sdl2
+- freedink
+- freedroid
+- freedroidrpg
+- freenukum
+- freerdp3
+- freewheeling
+- frescobaldi
+- frescobaldi.dist
+- frozen-bubble
+- frozen-bubble.devdoc
+- game-rs
+- gargoyle
+- gav
+- gl117
+- globulation2
+- gltron
+- gmu
+- gnome-connections
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-remote-desktop
+- gnujump
+- grafx2
+- grafx2.man
+- gravit
+- green-pdfviewer
+- gtk-frdp
+- guile-chickadee
+- guile-sdl
+- guile-sdl2
+- hamsket
+- hase
+- haskellPackages.Allure
+- haskellPackages.Allure.doc
+- haskellPackages.LambdaHack
+- haskellPackages.LambdaHack.doc
+- haskellPackages.SDL-gfx
+- haskellPackages.SDL-gfx.data
+- haskellPackages.SDL-gfx.doc
+- haskellPackages.SDL-image
+- haskellPackages.SDL-image.data
+- haskellPackages.SDL-image.doc
+- haskellPackages.SDL-mixer
+- haskellPackages.SDL-mixer.data
+- haskellPackages.SDL-mixer.doc
+- haskellPackages.SDL-ttf
+- haskellPackages.SDL-ttf.data
+- haskellPackages.SDL-ttf.doc
+- haskellPackages.sdl2-gfx
+- haskellPackages.sdl2-gfx.doc
+- haskellPackages.sdl2-ttf
+- haskellPackages.sdl2-ttf.doc
+- hedgewars
+- hex-a-hop
+- hheretic
+- hhexen
+- hifile
+- hivelytracker
+- hoppscotch
+- hyperrogue
+- idrisPackages.pacman
+- idrisPackages.sdl2
+- immersed-vr
+- instead
+- irccloud
+- jan
+- jbrowse
+- jetbrains-toolbox
+- jimtcl
+- joplin-desktop
+- kaffeine
+- kchat
+- kdePackages.elisa
+- kdePackages.elisa.debug
+- kdePackages.elisa.dev
+- kdePackages.elisa.devtools
+- kdePackages.kasts
+- kdePackages.kasts.debug
+- kdePackages.kasts.dev
+- kdePackages.kasts.devtools
+- kdePackages.phonon-vlc
+- kdePackages.phonon-vlc.debug
+- kdePackages.phonon-vlc.dev
+- kdePackages.phonon-vlc.devtools
+- keen4
+- keet
+- kmeet
+- kobodeluxe
+- kodiPackages.steam-launcher
+- kphotoalbum
+- lbreakout2
+- lbreakouthd
+- lbry
+- ldtk
+- ledger-live-desktop
+- lens
+- libsForQt5.elisa (plasma5Packages.elisa)
+- libsForQt5.elisa.dev (plasma5Packages.elisa.dev)
+- libsForQt5.phonon-backend-vlc (plasma5Packages.phonon-backend-vlc)
+- libvlc
+- libwtk-sdl2
+- libwtk-sdl2.dev
+- libwtk-sdl2.lib
+- lincity_ng
+- linthesia
+- liquidsoap
+- liquidwar
+- listen1
+- losslesscut-bin
+- lpairs2
+- ltris
+- lunar-client
+- lunatask
+- lutris
+- lutris-free
+- mame
+- mame-tools (mame-tools.tools ,mame.tools)
+- marktext
+- mathpix-snipping-tool
+- megaglest
+- mendeley
+- mepo
+- meritous
+- meterbridge
+- minari (python311Packages.minari)
+- minari.dist (python311Packages.minari.dist)
+- minigalaxy
+- minigalaxy.dist
+- minitube
+- miru
+- mjpegtoolsFull
+- mjpegtoolsFull.lib
+- mobilecoin-wallet
+- mockoon
+- molotov
+- monero-gui
+- moonlight-qt
+- motrix
+- mpd-touch-screen-gui
+- mqttx
+- museeks
+- mycrypto
+- narsil
+- neo4j-desktop
+- neverball
+- njam
+- nosql-workbench
+- notable
+- notesnook
+- notion-app-enhanced
+- np2kai
+- nsz (python311Packages.nsz)
+- nsz.dist (python311Packages.nsz.dist)
+- nuclear
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-rgb-levels-filter
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-webkitgtk
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- odamex
+- onscripter-en
+- open-watcom-v2
+- open-watcom-v2-unwrapped
+- openlens
+- openlierox
+- openmsx
+- openocd
+- openocd-rp2040
+- openxcom
+- osu-lazer-bin
+- p3x-onenote
+- parsify
+- perl536Packages.SDL
+- perl536Packages.SDL.devdoc
+- perl538Packages.SDL
+- perl538Packages.SDL.devdoc
+- phosh
+- phosh-mobile-settings
+- picoloop
+- pinball
+- pipeworld-wrapped
+- playonlinux
+- plexamp
+- pokerth
+- pokerth-server
+- polypane
+- poptracker
+- powermanga
+- principia
+- prio-wrapped
+- protontricks
+- protontricks.dist
+- protonup-qt
+- pureref
+- pympress
+- pympress.dist
+- pysolfc
+- pysolfc.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.kivy
+- python311Packages.kivy.dist
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.pyautogui
+- python311Packages.pyautogui.dist
+- python311Packages.pygame
+- python311Packages.pygame-ce
+- python311Packages.pygame-ce.dist
+- python311Packages.pygame-gui
+- python311Packages.pygame-gui.dist
+- python311Packages.pygame-sdl2
+- python311Packages.pygame-sdl2.dist
+- python311Packages.pygame.dist
+- python311Packages.pygetwindow
+- python311Packages.pygetwindow.dist
+- python311Packages.pyrect
+- python311Packages.pyrect.dist
+- python311Packages.pysdl2
+- python311Packages.pysdl2.dist
+- python311Packages.python-vlc
+- python311Packages.python-vlc.dist
+- python311Packages.pytmx
+- python311Packages.pytmx.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.kivy
+- python312Packages.kivy.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.nsz
+- python312Packages.nsz.dist
+- python312Packages.pygame
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python312Packages.pygame-sdl2
+- python312Packages.pygame-sdl2.dist
+- python312Packages.pygame.dist
+- python312Packages.pygetwindow
+- python312Packages.pygetwindow.dist
+- python312Packages.pyrect
+- python312Packages.pyrect.dist
+- python312Packages.pysdl2
+- python312Packages.pysdl2.dist
+- python312Packages.python-vlc
+- python312Packages.python-vlc.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- quantumminigolf
+- quirc
+- rambox
+- raven-reader
+- reaper
+- remmina
+- remnote
+- requestly
+- retrofe
+- rili
+- rott
+- rott-shareware
+- rrootage
+- saleae-logic-2
+- scorched3d
+- session-desktop
+- simh
+- simplex-chat-desktop
+- simutrans_binaries
+- snipes
+- solarus
+- solarus-quest-editor
+- solarus.dev
+- solarus.lib
+- sonixd
+- spacedrive
+- sparrow3d
+- sparrow3d.dev
+- ssb-patchwork
+- station
+- steam (steamPackages.steam-fhsenv)
+- steam-rom-manager
+- steam-run
+- steam-small (steamPackages.steam-fhsenv-small)
+- steam-tui
+- steamPackages.steam-fhsenv-without-steam
+- steamcmd (steamPackages.steamcmd)
+- steamos-devkit
+- steamos-devkit.dist
+- strawberry (strawberry-qt5)
+- strawberry-qt6
+- t4kcommon
+- tauon
+- tecnoballz
+- teetertorture
+- tennix
+- the-legend-of-edgar
+- timeular
+- tinygo
+- titanion
+- todoist-electron
+- tome4
+- torus-trooper
+- trackballs
+- trezor-suite
+- tumiki-fighters
+- tusk
+- tutanota-desktop
+- tuxpaint
+- tuxtype
+- ultimatestunts
+- ultrastardx
+- unscii
+- unscii.extra
+- upscayl
+- vcmi
+- vectoroids
+- via
+- vial
+- vice
+- video2midi
+- vivictpp
+- vlc
+- vlc-bittorrent
+- vp
+- vp.man
+- vpWithSixel
+- vpWithSixel.man
+- warmux
+- wesnoth (wesnoth-dev)
+- wootility
+- wtwitch
+- xarcan
+- xivlauncher
+- xlights
+- xmoto
+- xpilot-ng
+- xsw
+- zaz
+- zecwallet-lite
+- zettlr
+- zgv
+- zod
+- zulip
+
+Only breakage compared to hydra is `btanks`.
+I read all commits, looks very good. Some notes:
+
+* reports the wrong old version in the commit message:
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/9d2323c75bc7a63a8d8db75bfdb9ed7c30596fe7
+    * i assume this is a major bump as well, which is somewhat problematic during ZHF
+* silently drops a maintainer:
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/9d2323c75bc7a63a8d8db75bfdb9ed7c30596fe7
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/05877b38da747a3d34b4e17612ae6d8cab4df298
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/d6976385dd5c9fa1508ef5610db3e838b1670654 (not silent, but also not in title)
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/3059b8658183bc5f9a8d51a70da796ccb6b9a57e (not silent, but also not in title)
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/e70e83e55012e6e27f8c3f173d14ea73d1784fbb
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/56afc0cbf5e89fe2498bef165dee4ea5742601ca
+* does not "split outputs" as stated:
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/aa943986849fddeb41f598821e5f65030425f021
+* `enableSdltest` not used:
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/012dc8a507e0d6b27ff2bf032422fed731441446
+* `inits` a new attrpath and changes the default SDL input of `vp`:
+    * https://github.com/NixOS/nixpkgs/pull/308379/commits/e70e83e55012e6e27f8c3f173d14ea73d1784fbb
+
+I would also love a nixpkgs-review on darwin if this is to be merged before branch-off, considering how much of the touched logic is conditioned on `stdenv.isDarwin`, and how `guile-sdl` is now unmarked broken on darwin. I believe all dropped maintainers at least deserve a ping

@@ -1,23 +1,17 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fishPlugins.fifc: add required runtime dependencies, 0.1.1 -> 0.1.1-unstable-2024-04-07
-Date: Fri, 10 May 2024 10:21:09 +0000
-Message-ID: <310552.c2104352581@nixpkgs.nixlore.dev>
-In-Reply-To: <310552@nixpkgs.nixlore.dev>
-References: <310552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mlflow: 2.12.1 -> 2.12.2
+Date: Fri, 10 May 2024 10:22:13 +0000
+Message-ID: <310482.r2049784139@nixpkgs.nixlore.dev>
+In-Reply-To: <310482@nixpkgs.nixlore.dev>
+References: <310482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310552#issuecomment-2104352581
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310482#pullrequestreview-2049784139
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebase your commits in the following order
+Approved.
 
-```
-maintainer: add xxx
-fishPlugins.fifc: xxx
-fishPlugins.fifc: add maintainer
-```
-
-Better if it's a `git move` instead of delete and add
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

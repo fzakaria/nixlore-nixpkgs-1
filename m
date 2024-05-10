@@ -1,25 +1,15 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: don't use system rm and mktemp
-Date: Fri, 10 May 2024 13:03:45 +0000
-Message-ID: <310195.rc1596727228@nixpkgs.nixlore.dev>
-In-Reply-To: <310195.rc1596153618@nixpkgs.nixlore.dev>
-References: <310195@nixpkgs.nixlore.dev> <310195.rc1596153618@nixpkgs.nixlore.dev>
+Subject: Re: throttled: service fails to start (python/ introspection typelib missing at runtime)
+Date: Fri, 10 May 2024 13:14:49 +0000
+Message-ID: <310408.c2104590791@nixpkgs.nixlore.dev>
+In-Reply-To: <310408@nixpkgs.nixlore.dev>
+References: <310408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310195#discussion_r1596727228
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310408#issuecomment-2104590791
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -246,8 +247,8 @@ if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
->  fi
->  
->  if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
-> -    responseFile=$(mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
-> -    trap 'rm -f -- "$responseFile"' EXIT
-> +    responseFile=$(PATH=$path_utils mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
-> +    trap 'PATH=$path_utils rm -f -- "$responseFile"' EXIT
-
-Although `cc-wrapper-hook` probably relies on the original PATH. So nvm.
+I had the same problem, this pr fixed the issue https://github.com/NixOS/nixpkgs/pull/309377

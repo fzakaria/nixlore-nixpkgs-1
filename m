@@ -1,17 +1,23 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Fri, 10 May 2024 21:25:58 +0000
-Message-ID: <308097.c2105290501@nixpkgs.nixlore.dev>
-In-Reply-To: <308097@nixpkgs.nixlore.dev>
-References: <308097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] SDL: adoptions and refactors
+Date: Fri, 10 May 2024 22:08:05 +0000
+Message-ID: <308379.c2105327410@nixpkgs.nixlore.dev>
+In-Reply-To: <308379@nixpkgs.nixlore.dev>
+References: <308379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2105290501
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379#issuecomment-2105327410
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PassiveLemon you go ahead, I'm actually trying to troubleshoot an entirely new issue with ALVR, can't get the audio working at all >_<
+> (not silent, but also not in title)
 
-Also I DMed you a particular issue I saw on the ALVR Discord relating to someone's deviation of the latest ALVR release tars, that may help along updating the nixpkg too
+The body of message is not sufficient?
+I will then split the removals.
+
+> inits a new attrpath and changes the default SDL input of vp: 
+
+`vp` works very well with regular SDL1. It does not look "fair" to force SDL_sixel on it.
+So I created a `vpWithSizel`  to allow the old behavior.

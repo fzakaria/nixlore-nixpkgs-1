@@ -1,19 +1,42 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undocker: 1.0.4 -> 1.2.2
-Date: Fri, 10 May 2024 14:44:45 +0000
-Message-ID: <310567.c2104738456@nixpkgs.nixlore.dev>
-In-Reply-To: <310567@nixpkgs.nixlore.dev>
-References: <310567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e1s: init at 1.0.34
+Date: Fri, 10 May 2024 14:45:41 +0000
+Message-ID: <310602.rc1596851851@nixpkgs.nixlore.dev>
+In-Reply-To: <310602.patch.bd191d074868@nixpkgs.nixlore.dev>
+References: <310602@nixpkgs.nixlore.dev> <310602.patch.bd191d074868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310567#issuecomment-2104738456
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310602#discussion_r1596851851
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think either of these approaches would be fine. It's not strictly necessary IMO, though.
+> diff --git a/pkgs/by-name/e1/e1s/package.nix b/pkgs/by-name/e1/e1s/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Easily Manage AWS ECS Resources in Terminal 🐱";
+> +    homepage = "https://github.com/keidarcy/e1s";
+> +    changelog = "https://github.com/derailed/e1s/releases/tag/v${version}";
+> +    license = licenses.mit;
+> +    mainProgram = "e1s";
+> +    maintainers = with maintainers; [ keidarcy mdb ezafeire ];
 
-Thank you, this is awesome. I copy-pasted your derivation and just put it here with a slight adjustment -- I added an explicit `make undocker` Makefile target.
+```suggestion
+  meta = {
+    changelog = "https://github.com/derailed/e1s/releases/tag/v${version}";
+    description = "Easily Manage AWS ECS Resources in Terminal 🐱";
+    homepage = "https://github.com/keidarcy/e1s";
+    license = lib.licenses.mit;
+    mainProgram = "e1s";
+    maintainers = with maintainers; [
+      keidarcy
+      mdb
+      ezafeire
+    ];
+```
 
-I remain curious on why it needs `VSN=<...>` and why it can't pick it up from git, just like it does with sha1. But that's for another time.
+- Using with lib; is discouraged, you can learn more about it here https://nix.dev/guides/best-practices.html#with-scopes and here https://github.com/NixOS/nixpkgs/pull/293767
+- Sorted alphabetically

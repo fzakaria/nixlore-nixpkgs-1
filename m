@@ -1,17 +1,15 @@
 From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Babeltrace updates and Python modules
-Date: Thu, 09 May 2024 15:30:48 +0000
-Message-ID: <285681.c2102893033@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 18:19:48 +0000
+Message-ID: <285681.c2105070970@nixpkgs.nixlore.dev>
 In-Reply-To: <285681@nixpkgs.nixlore.dev>
 References: <285681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285681#issuecomment-2102893033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285681#issuecomment-2105070970
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed build failures with Python 3.12. The needed changes are in [my branch](https://github.com/NixOS/nixpkgs/compare/master...wentasah:nixpkgs:package/python-babeltrace), which is rebased to `nixos-unstable`. @hacker1024 feel free to cherry pick the last three patches and put them here (or let me know and I'll submit a new PR from my branch).
-
-It seems that the failures of `ceph` and `qemu` are not caused by this PR. I may have time to investigate the other failures reported by nixpkgs-review later.
+So I created a draft PR from my branch and run `nixpkgs-review` on it. Results are [here](https://github.com/NixOS/nixpkgs/pull/310617#issuecomment-2104810615). Only 3 packages fail, all due to a failure in `python3Packages.torchWithRocm`. However, this seems to be caused by non-reproducibility of the package. `nix build --rebuild .#python3Packages.torchWithRocm` complains about non-reproducibility and I can build the package on another system even with this PR.

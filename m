@@ -1,49 +1,45 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] {flutter,dart}: enable riscv64-linux
-Date: Fri, 10 May 2024 16:19:43 +0000
-Message-ID: <310630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] dart: enable riscv64-linux
+Date: Fri, 10 May 2024 16:19:44 +0000
+Message-ID: <310630.patch.1aa636b59d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <310630@nixpkgs.nixlore.dev>
+References: <310630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310630/commits/1aa636b59d0fd280aeecf45fdbe969d82edf0fa5
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR enables support for 64-bit Linux RISC-V support for Dart and Flutter.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/dart/default.nix | 2 +-
+ pkgs/development/compilers/dart/sources.nix | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310630
-base-commit: d406e6309cef01f83e739f5a5accc50a8e06d583
+diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
+index ee10acbdeb7c..5b63652ed75d 100644
+--- a/pkgs/development/compilers/dart/default.nix
++++ b/pkgs/development/compilers/dart/default.nix
+@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+       with C-style syntax. It offers compilation to JavaScript, interfaces,
+       mixins, abstract classes, reified generics, and optional typing.
+     '';
+-    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" "riscv64-linux" "x86_64-darwin" "aarch64-darwin" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.bsd3;
+   };
+diff --git a/pkgs/development/compilers/dart/sources.nix b/pkgs/development/compilers/dart/sources.nix
+index f4cce2eb2f93..c25cd01126ba 100644
+--- a/pkgs/development/compilers/dart/sources.nix
++++ b/pkgs/development/compilers/dart/sources.nix
+@@ -21,4 +21,8 @@ let version = "3.3.4"; in
+     url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-linux-ia32-release.zip";
+     sha256 = "0j5j582lvlwdaqznb8bi96x3sck13l82l0p627bqpn6nm5qv21sj";
+   };
++  "${version}-riscv64-linux" = fetchurl {
++    url = "https://storage.googleapis.com/dart-archive/channels/stable/release/${version}/sdk/dartsdk-linux-riscv64-release.zip";
++    sha256 = "sha256-oFqtEuocZRs+Cj/IwKQXNT9UzbB/+jGnJLD3aKsK8fc=";
++  };
+ }

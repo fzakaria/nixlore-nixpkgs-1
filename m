@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 124.0.2478.67 -> 124.0.2478.80
-Date: Fri, 10 May 2024 07:42:14 +0000
-Message-ID: <309246.c2104098397@nixpkgs.nixlore.dev>
-In-Reply-To: <309246@nixpkgs.nixlore.dev>
-References: <309246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dillo: 3.0.5-unstable-2021-02-09 -> 3.1.0
+Date: Fri, 10 May 2024 07:43:09 +0000
+Message-ID: <309188.rc1596391017@nixpkgs.nixlore.dev>
+In-Reply-To: <309188.patch.4e2093f58268@nixpkgs.nixlore.dev>
+References: <309188@nixpkgs.nixlore.dev> <309188.patch.4e2093f58268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309246#issuecomment-2104098397
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309188#discussion_r1596391017
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #310520
+> diff --git a/pkgs/by-name/di/dillong/package.nix b/pkgs/by-name/di/dillong/package.nix
+> @@ -1,16 +1,17 @@
+> [...]
+> +  lib,
+> +  autoreconfHook,
+> +  fetchFromGitHub,
+> +  fltk,
+> +  mbedtls_2,
+> +  pkg-config,
+> +  stdenv,
+> +  which,
+
+Nitpick: gratuitous reformatting
+
+edit: oh, I see you sorted the list

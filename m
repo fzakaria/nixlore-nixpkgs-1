@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: add new supported platforms
-Date: Fri, 10 May 2024 08:50:42 +0000
-Message-ID: <310528.merged.1715331042@nixpkgs.nixlore.dev>
-In-Reply-To: <310528@nixpkgs.nixlore.dev>
-References: <310528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.89.0 -> 1.89.1
+Date: Fri, 10 May 2024 08:51:44 +0000
+Message-ID: <310457.merged.1715331104@nixpkgs.nixlore.dev>
+In-Reply-To: <310457@nixpkgs.nixlore.dev>
+References: <310457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310457
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7578123cfe8d150eb0646e862a64caf0712e3a6.
+Merged into master as 31942c9b8b9fa10e7415d2914c3e20e294815180.

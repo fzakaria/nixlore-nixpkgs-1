@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/56] mongoc: 1.27.0 -> 1.27.1
-Date: Fri, 10 May 2024 14:58:33 +0000
-Message-ID: <310607.patch.3e97f97eddae@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/56] antares: 0.7.23 -> 0.7.24
+Date: Fri, 10 May 2024 14:58:34 +0000
+Message-ID: <310607.patch.91b51a827a89@nixpkgs.nixlore.dev>
 In-Reply-To: <310607@nixpkgs.nixlore.dev>
 References: <310607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/3e97f97eddaeb499a49250ff0cee32c4d7fe5b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/91b51a827a8912de0e224c399eca5015b37c314a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mongoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/an/antares/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/mongoc/default.nix b/pkgs/development/libraries/mongoc/default.nix
-index 082c0d9b308f..8a344a08fb7a 100644
---- a/pkgs/development/libraries/mongoc/default.nix
-+++ b/pkgs/development/libraries/mongoc/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/an/antares/package.nix b/pkgs/by-name/an/antares/package.nix
+index 7e2537d211bb..99725d863dff 100644
+--- a/pkgs/by-name/an/antares/package.nix
++++ b/pkgs/by-name/an/antares/package.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "mongoc";
--  version = "1.27.0";
-+  version = "1.27.1";
+ buildNpmPackage rec {
+   pname = "antares";
+-  version = "0.7.23";
++  version = "0.7.24";
  
    src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-c-driver";
-     rev = "refs/tags/${version}";
--    hash = "sha256-P0Mavs09FUmHxRYx/70wtjswWnrkQIo0+NrYtW4KJXo=";
-+    hash = "sha256-3+7JfgT1hZHyTiLDqYioI5GJYnqN9crE5CrXOvit0ew=";
+     owner = "antares-sql";
+     repo = "antares";
+     rev = "v${version}";
+-    hash = "sha256-7bj0f7JrUgHr2g489ABjNLfRERQFx0foDP0YqBTNkzI=";
++    hash = "sha256-jMtUDqxWwfXl9x61ycohTaacNAhWawL3Z4+OPW5nbOI=";
    };
  
-   nativeBuildInputs = [
+-  npmDepsHash = "sha256-pRrg7fY5P2awds1ncsnD/lDvKmiOKhzjNcKXKy70bcs=";
++  npmDepsHash = "sha256-GC1hdRO8rrM97AMYCxWeNtJhyVdbKgitKLkWX7kGCwg=";
+ 
+   buildInputs = [ nodejs ];
+ 

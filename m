@@ -1,57 +1,3118 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cgoban: use jdk17 instead of adoptopenjdk-bin
-Date: Fri, 10 May 2024 01:02:27 +0000
-Message-ID: <310466.patch.0979f40aeb6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openjdk: remove adoptopenjdk-bin, openjdk 12/13/14/15/16
+Date: Fri, 10 May 2024 01:02:28 +0000
+Message-ID: <310466.patch.535dd96948f0@nixpkgs.nixlore.dev>
 In-Reply-To: <310466@nixpkgs.nixlore.dev>
 References: <310466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466/commits/0979f40aeb6da0a027ece586055c9b599cae5f96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466/commits/535dd96948f070e4f61735c89472db2389f04a32
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cgoban/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+AdoptOpenJDK is a long-deprecated project, having been superceded by
+Eclipse Temurin quite a while ago. Additionally, after running the
+generate sources command, many of its subpackages fail to evaluate due
+to missing binaries for versions the package expects. Because everything
+provided by AdoptOpenJDK is either long-deprecated or also provided by
+Temurin, its removal should not cause many problems.
 
-diff --git a/pkgs/games/cgoban/default.nix b/pkgs/games/cgoban/default.nix
-index dbd14127ff67..5b453b728d4c 100644
---- a/pkgs/games/cgoban/default.nix
-+++ b/pkgs/games/cgoban/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , writers
--, adoptopenjdk-jre-bin
-+, temurin-jre-bin-17
- , fetchurl
- , makeWrapper
- }:
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-   pname = "cgoban";
-   version = "3.5.144";
+By the same token, OpenJDK 12, 13, 14, 15, and 16 have also all been long
+deemed EOL, and 13/14 are both actively broken and fail to build. These
+packages, and their associated (and unnecessary) bootstrap chain are a
+major factor in the tech debt of OpenJDK as an ecosystem in Nixpkgs.
+
+OpenJDK 16 was the only user of OpenJFX 15, so it has also been removed.
+
+By removing these packages, OpenJDK should hopefully be more
+maintainable into the future.
+---
+ .../adoptopenjdk-bin/generate-sources.py      |   68 -
+ .../adoptopenjdk-bin/jdk-darwin-base.nix      |   66 -
+ .../adoptopenjdk-bin/jdk-linux-base.nix       |  123 --
+ .../adoptopenjdk-bin/jdk11-darwin.nix         |   11 -
+ .../adoptopenjdk-bin/jdk11-linux.nix          |   12 -
+ .../adoptopenjdk-bin/jdk13-darwin.nix         |   11 -
+ .../adoptopenjdk-bin/jdk13-linux.nix          |   12 -
+ .../adoptopenjdk-bin/jdk14-darwin.nix         |   11 -
+ .../adoptopenjdk-bin/jdk14-linux.nix          |   12 -
+ .../adoptopenjdk-bin/jdk15-darwin.nix         |   11 -
+ .../adoptopenjdk-bin/jdk15-linux.nix          |   12 -
+ .../adoptopenjdk-bin/jdk16-darwin.nix         |   11 -
+ .../adoptopenjdk-bin/jdk16-linux.nix          |   12 -
+ .../adoptopenjdk-bin/jdk17-darwin.nix         |    9 -
+ .../adoptopenjdk-bin/jdk17-linux.nix          |   10 -
+ .../adoptopenjdk-bin/jdk8-darwin.nix          |   11 -
+ .../compilers/adoptopenjdk-bin/jdk8-linux.nix |   12 -
+ .../compilers/adoptopenjdk-bin/sources.json   | 1192 -----------------
+ .../compilers/adoptopenjdk-bin/sources.nix    |    1 -
+ pkgs/development/compilers/openjdk/12.nix     |  172 ---
+ pkgs/development/compilers/openjdk/13.nix     |  177 ---
+ pkgs/development/compilers/openjdk/14.nix     |  173 ---
+ pkgs/development/compilers/openjdk/15.nix     |  176 ---
+ pkgs/development/compilers/openjdk/16.nix     |  181 ---
+ .../compilers/openjdk/openjfx/15.nix          |  129 --
+ pkgs/top-level/aliases.nix                    |   20 +
+ pkgs/top-level/all-packages.nix               |   28 +-
+ pkgs/top-level/java-packages.nix              |  144 +-
+ 28 files changed, 28 insertions(+), 2779 deletions(-)
+ delete mode 100755 pkgs/development/compilers/adoptopenjdk-bin/generate-sources.py
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk11-darwin.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk11-linux.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk13-darwin.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk14-darwin.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk15-darwin.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk15-linux.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk16-darwin.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk16-linux.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk17-darwin.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk8-darwin.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/jdk8-linux.nix
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/sources.json
+ delete mode 100644 pkgs/development/compilers/adoptopenjdk-bin/sources.nix
+ delete mode 100644 pkgs/development/compilers/openjdk/12.nix
+ delete mode 100644 pkgs/development/compilers/openjdk/13.nix
+ delete mode 100644 pkgs/development/compilers/openjdk/14.nix
+ delete mode 100644 pkgs/development/compilers/openjdk/15.nix
+ delete mode 100644 pkgs/development/compilers/openjdk/16.nix
+ delete mode 100644 pkgs/development/compilers/openjdk/openjfx/15.nix
+
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/generate-sources.py b/pkgs/development/compilers/adoptopenjdk-bin/generate-sources.py
+deleted file mode 100755
+index 5ff56b2bd299..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/generate-sources.py
++++ /dev/null
+@@ -1,68 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell --pure -i python3 -p "python3.withPackages (ps: with ps; [ requests ])"
+-
+-import json
+-import re
+-import requests
+-import sys
+-
+-# openjdk15 is only for bootstrapping openjdk
+-releases = ("openjdk8", "openjdk11", "openjdk13", "openjdk14", "openjdk15", "openjdk16", "openjdk17")
+-oses = ("mac", "linux", "alpine_linux")
+-types = ("jre", "jdk")
+-impls = ("hotspot", "openj9")
+-
+-arch_to_nixos = {
+-    "x64": ("x86_64",),
+-    "aarch64": ("aarch64",),
+-    "arm": ("armv6l", "armv7l"),
+-    "ppc64le": ("powerpc64le",),
+-}
+-
+-def get_sha256(url):
+-    resp = requests.get(url)
+-    if resp.status_code != 200:
+-        print("error: could not fetch checksum from url {}: code {}".format(url, resp.status_code), file=sys.stderr)
+-        sys.exit(1)
+-    return resp.text.strip().split(" ")[0]
+-
+-def generate_sources(release, assets):
+-    out = {}
+-    for asset in assets:
+-        if asset["os"] not in oses: continue
+-        if asset["binary_type"] not in types: continue
+-        if asset["openjdk_impl"] not in impls: continue
+-        if asset["heap_size"] != "normal": continue
+-        if asset["architecture"] not in arch_to_nixos: continue
+-
+-        # examples: 11.0.1+13, 8.0.222+10
+-        version, build = asset["version_data"]["semver"].split("+")
+-
+-        type_map = out.setdefault(asset["os"], {})
+-        impl_map = type_map.setdefault(asset["binary_type"], {})
+-        arch_map = impl_map.setdefault(asset["openjdk_impl"], {
+-            "packageType": asset["binary_type"],
+-            "vmType": asset["openjdk_impl"],
+-        })
+-
+-        for nixos_arch in arch_to_nixos[asset["architecture"]]:
+-            arch_map[nixos_arch] = {
+-                "url": asset["binary_link"],
+-                "sha256": get_sha256(asset["checksum_link"]),
+-                "version": version,
+-                "build": build,
+-            }
+-
+-    return out
+-
+-out = {}
+-for release in releases:
+-    resp = requests.get("https://api.adoptopenjdk.net/v2/latestAssets/releases/" + release)
+-    if resp.status_code != 200:
+-        print("error: could not fetch data for release {} (code {})".format(release, resp.code), file=sys.stderr)
+-        sys.exit(1)
+-    out[release] = generate_sources(release, resp.json())
+-
+-with open("sources.json", "w") as f:
+-    json.dump(out, f, indent=2, sort_keys=True)
+-    f.write('\n')
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
+deleted file mode 100644
+index 68d33b657c68..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{ sourcePerArch, knownVulnerabilities ? [] }:
+-
+-{ swingSupport ? true # not used for now
+-, lib, stdenv
+-, fetchurl
+-, setJavaClassPath
+-}:
+-
+-assert (stdenv.isDarwin && stdenv.isx86_64);
+-
+-let cpuName = stdenv.hostPlatform.parsed.cpu.name;
+-    result = stdenv.mkDerivation {
+-  pname = if sourcePerArch.packageType == "jdk"
+-    then "adoptopenjdk-${sourcePerArch.vmType}-bin"
+-    else "adoptopenjdk-${sourcePerArch.packageType}-${sourcePerArch.vmType}-bin";
+-  version = sourcePerArch.${cpuName}.version or (throw "unsupported CPU ${cpuName}");
+-
+-  src = fetchurl {
+-    inherit (sourcePerArch.${cpuName}) url sha256;
+-  };
+-
+-  # See: https://github.com/NixOS/patchelf/issues/10
+-  dontStrip = 1;
+-
+-  installPhase = ''
+-    cd ..
+-
+-    mv $sourceRoot $out
+-
+-    # jni.h expects jni_md.h to be in the header search path.
+-    ln -s $out/Contents/Home/include/darwin/*_md.h $out/Contents/Home/include/
+-
+-    rm -rf $out/Home/demo
+-
+-    # Remove some broken manpages.
+-    rm -rf $out/Home/man/ja*
+-
+-    ln -s $out/Contents/Home/* $out/
+-
+-    # Propagate the setJavaClassPath setup hook from the JDK so that
+-    # any package that depends on the JDK has $CLASSPATH set up
+-    # properly.
+-    mkdir -p $out/nix-support
+-    printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
+-
+-    # Set JAVA_HOME automatically.
+-    cat <<EOF >> $out/nix-support/setup-hook
+-    if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
+-    EOF
+-  '';
+-
+-  # FIXME: use multiple outputs or return actual JRE package
+-  passthru.jre = result;
+-
+-  passthru.home = result;
+-
+-  meta = with lib; {
+-    license = licenses.gpl2Classpath;
+-    description = "AdoptOpenJDK, prebuilt OpenJDK binary";
+-    platforms = [ "x86_64-darwin" ]; # some inherit jre.meta.platforms
+-    maintainers = with lib.maintainers; [ taku0 ];
+-    inherit knownVulnerabilities;
+-    mainProgram = "java";
+-  };
+-
+-}; in result
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+deleted file mode 100644
+index 712efc2f6e4b..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
++++ /dev/null
+@@ -1,123 +0,0 @@
+-{ sourcePerArch, knownVulnerabilities ? [] }:
+-
+-{ stdenv
+-, lib
+-, fetchurl
+-, autoPatchelfHook
+-, makeWrapper
+-, setJavaClassPath
+-# minimum dependencies
+-, alsa-lib
+-, fontconfig
+-, freetype
+-, libffi
+-, xorg
+-, zlib
+-# runtime dependencies
+-, cups
+-# runtime dependencies for GTK+ Look and Feel
+-, gtkSupport ? true
+-, cairo
+-, glib
+-, gtk3
+-}:
+-
+-let
+-  cpuName = stdenv.hostPlatform.parsed.cpu.name;
+-  runtimeDependencies = [
+-    cups
+-  ] ++ lib.optionals gtkSupport [
+-    cairo glib gtk3
+-  ];
+-  runtimeLibraryPath = lib.makeLibraryPath runtimeDependencies;
+-in
+-
+-let result = stdenv.mkDerivation rec {
+-  pname = if sourcePerArch.packageType == "jdk"
+-    then "adoptopenjdk-${sourcePerArch.vmType}-bin"
+-    else "adoptopenjdk-${sourcePerArch.packageType}-${sourcePerArch.vmType}-bin";
+-
+-  version = sourcePerArch.${cpuName}.version or (throw "unsupported CPU ${cpuName}");
+-
+-  src = fetchurl {
+-    inherit (sourcePerArch.${cpuName}) url sha256;
+-  };
+-
+-  buildInputs = [
+-    alsa-lib # libasound.so wanted by lib/libjsound.so
+-    fontconfig
+-    freetype
+-    stdenv.cc.cc.lib # libstdc++.so.6
+-    xorg.libX11
+-    xorg.libXext
+-    xorg.libXi
+-    xorg.libXrender
+-    xorg.libXtst
+-    zlib
+-  ] ++ lib.optional stdenv.isAarch32 libffi;
+-
+-  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
+-
+-  # See: https://github.com/NixOS/patchelf/issues/10
+-  dontStrip = 1;
+-
+-  installPhase = ''
+-    cd ..
+-
+-    mv $sourceRoot $out
+-
+-    # jni.h expects jni_md.h to be in the header search path.
+-    ln -s $out/include/linux/*_md.h $out/include/
+-
+-    rm -rf $out/demo
+-
+-    # Remove some broken manpages.
+-    rm -rf $out/man/ja*
+-
+-    # Remove embedded freetype to avoid problems like
+-    # https://github.com/NixOS/nixpkgs/issues/57733
+-    find "$out" -name 'libfreetype.so*' -delete
+-
+-    # Propagate the setJavaClassPath setup hook from the JDK so that
+-    # any package that depends on the JDK has $CLASSPATH set up
+-    # properly.
+-    mkdir -p $out/nix-support
+-    printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
+-
+-    # Set JAVA_HOME automatically.
+-    cat <<EOF >> "$out/nix-support/setup-hook"
+-    if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
+-    EOF
+-
+-    # We cannot use -exec since wrapProgram is a function but not a command.
+-    #
+-    # jspawnhelper is executed from JVM, so it doesn't need to wrap it, and it
+-    # breaks building OpenJDK (#114495).
+-    for bin in $( find "$out" -executable -type f -not -name jspawnhelper ); do
+-      if patchelf --print-interpreter "$bin" &> /dev/null; then
+-        wrapProgram "$bin" --prefix LD_LIBRARY_PATH : "${runtimeLibraryPath}"
+-      fi
+-    done
+-  '';
+-
+-  preFixup = ''
+-    find "$out" -name libfontmanager.so -exec \
+-      patchelf --add-needed libfontconfig.so {} \;
+-  '';
+-
+-  # FIXME: use multiple outputs or return actual JRE package
+-  passthru.jre = result;
+-
+-  passthru.home = result;
+-
+-  meta = with lib; {
+-    license = licenses.gpl2Classpath;
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode binaryBytecode ];
+-    description = "AdoptOpenJDK, prebuilt OpenJDK binary";
+-    platforms = lib.mapAttrsToList (arch: _: arch + "-linux") sourcePerArch; # some inherit jre.meta.platforms
+-    maintainers = with lib.maintainers; [ taku0 ];
+-    inherit knownVulnerabilities;
+-    mainProgram = "java";
+-  };
+-
+-}; in result
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk11-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk11-darwin.nix
+deleted file mode 100644
+index f4f5108df437..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk11-darwin.nix
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{ lib }:
+-
+-let
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk11.mac.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk11.mac.jre.hotspot; };
+-  jdk-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk11.mac.jdk.openj9; };
+-  jre-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk11.mac.jre.openj9; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk11-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk11-linux.nix
+deleted file mode 100644
+index 6d5b1b036e5b..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk11-linux.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{ stdenv, lib }:
+-
+-let
+-  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.${variant}.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.${variant}.jre.hotspot; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.${variant}.jdk.openj9; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.${variant}.jre.openj9; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk13-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk13-darwin.nix
+deleted file mode 100644
+index 87beaf8ddaf8..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk13-darwin.nix
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{ lib }:
+-
+-let
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk13.mac.jdk.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jre-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk13.mac.jre.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jdk-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk13.mac.jdk.openj9; knownVulnerabilities = ["Support ended"]; };
+-  jre-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk13.mac.jre.openj9; knownVulnerabilities = ["Support ended"]; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix
+deleted file mode 100644
+index e6c000201415..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{ stdenv, lib }:
+-
+-let
+-  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.${variant}.jdk.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.${variant}.jre.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.${variant}.jdk.openj9; knownVulnerabilities = ["Support ended"]; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.${variant}.jre.openj9; knownVulnerabilities = ["Support ended"]; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk14-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk14-darwin.nix
+deleted file mode 100644
+index a4d5b1fc432e..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk14-darwin.nix
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{ lib }:
+-
+-let
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk14.mac.jdk.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jre-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk14.mac.jre.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jdk-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk14.mac.jdk.openj9; knownVulnerabilities = ["Support ended"]; };
+-  jre-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk14.mac.jre.openj9; knownVulnerabilities = ["Support ended"]; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix
+deleted file mode 100644
+index 4d357969f0ae..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{ stdenv, lib }:
+-
+-let
+-  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.${variant}.jdk.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.${variant}.jre.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.${variant}.jdk.openj9; knownVulnerabilities = ["Support ended"]; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.${variant}.jre.openj9; knownVulnerabilities = ["Support ended"]; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk15-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk15-darwin.nix
+deleted file mode 100644
+index 422e5f21e96c..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk15-darwin.nix
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{ lib }:
+-
+-let
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk15.mac.jdk.hotspot; knownVulnerabilities = [ "Support ended" ]; };
+-  jre-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk15.mac.jre.hotspot; knownVulnerabilities = [ "Support ended" ]; };
+-  jdk-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk15.mac.jdk.openj9; knownVulnerabilities = [ "Support ended" ]; };
+-  jre-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk15.mac.jre.openj9; knownVulnerabilities = [ "Support ended" ]; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk15-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk15-linux.nix
+deleted file mode 100644
+index 47bd2a5c9f9f..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk15-linux.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{ stdenv, lib }:
+-
+-let
+-  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.${variant}.jdk.hotspot; knownVulnerabilities = [ "Support ended" ]; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.${variant}.jre.hotspot; knownVulnerabilities = [ "Support ended" ]; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.${variant}.jdk.openj9; knownVulnerabilities = [ "Support ended" ]; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.${variant}.jre.openj9; knownVulnerabilities = [ "Support ended" ]; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk16-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk16-darwin.nix
+deleted file mode 100644
+index 4eef76cb6312..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk16-darwin.nix
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{ lib }:
+-
+-let
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk16.mac.jdk.hotspot; knownVulnerabilities = [ "Support ended" ]; };
+-  jre-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk16.mac.jre.hotspot; knownVulnerabilities = [ "Support ended" ]; };
+-  jdk-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk16.mac.jdk.openj9; knownVulnerabilities = [ "Support ended" ]; };
+-  jre-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk16.mac.jre.openj9; knownVulnerabilities = [ "Support ended" ]; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk16-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk16-linux.nix
+deleted file mode 100644
+index 873e0ce3549d..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk16-linux.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{ stdenv, lib }:
+-
+-let
+-  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.${variant}.jdk.hotspot; knownVulnerabilities = [ "Support ended" ]; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.${variant}.jre.hotspot; knownVulnerabilities = [ "Support ended" ]; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.${variant}.jdk.openj9; knownVulnerabilities = [ "Support ended" ]; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.${variant}.jre.openj9; knownVulnerabilities = [ "Support ended" ]; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk17-darwin.nix
+deleted file mode 100644
+index b79b39902226..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-darwin.nix
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{ lib }:
+-
+-let
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk17.mac.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk17.mac.jre.hotspot; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix
+deleted file mode 100644
+index b8bb1cbf2bab..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ stdenv, lib }:
+-
+-let
+-  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk17.${variant}.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk17.${variant}.jre.hotspot; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk8-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk8-darwin.nix
+deleted file mode 100644
+index 56028d7f25e4..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk8-darwin.nix
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{ lib }:
+-
+-let
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk8.mac.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk8.mac.jre.hotspot; };
+-  jdk-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk8.mac.jdk.openj9; };
+-  jre-openj9 = import ./jdk-darwin-base.nix { sourcePerArch = sources.openjdk8.mac.jre.openj9; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk8-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk8-linux.nix
+deleted file mode 100644
+index ee8226f6903d..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk8-linux.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{ stdenv, lib }:
+-
+-let
+-  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+-  sources = import ./sources.nix;
+-in
+-{
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.${variant}.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.${variant}.jre.hotspot; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.${variant}.jdk.openj9; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.${variant}.jre.openj9; };
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/sources.json b/pkgs/development/compilers/adoptopenjdk-bin/sources.json
+deleted file mode 100644
+index 18b8e683bc94..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/sources.json
++++ /dev/null
+@@ -1,1192 +0,0 @@
+-{
+-  "openjdk11": {
+-    "alpine_linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "45f56d75da2f55b29e7307cc790958e379abbe6b5f160a3824dc26e320c718e5",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jdk_x64_alpine-linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "b5d71cdf3032040e7d2a577712bf525e32e87686af3430219308a39878b98851",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jre_x64_alpine-linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          }
+-        }
+-      }
+-    },
+-    "linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "0c7763a19b4af4ef5fbae831781b5184e988d6f131d264482399eeaf51b6e254",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jdk_aarch64_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "armv6l": {
+-            "build": "7",
+-            "sha256": "be07af349f0d2e1ffb7e01e1e8bac8bffd76e22f6cc1354e5b627222e3395f41",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jdk_arm_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "armv7l": {
+-            "build": "7",
+-            "sha256": "be07af349f0d2e1ffb7e01e1e8bac8bffd76e22f6cc1354e5b627222e3395f41",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jdk_arm_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "1e3704c8e155f8f894953c2a6708a52e6f449bbf5a85450be6fbb2ec76581700",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jdk_ppc64le_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "5f19fb28aea3e28fcc402b73ce72f62b602992d48769502effe81c52ca39a581",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jdk_x64_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          }
+-        },
+-        "openj9": {
+-          "aarch64": {
+-            "build": "9",
+-            "sha256": "31242e10bb826679aae3ed303be17ad3ef3c2551afbbd19f031ada87dd73258f",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.11%2B9_openj9-0.26.0/OpenJDK11U-jdk_aarch64_linux_openj9_11.0.11_9_openj9-0.26.0.tar.gz",
+-            "version": "11.0.11-ea"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "9",
+-            "sha256": "691f2b252b5be5e36079177d56ff7b516e3058277f0ba852a16a9a0cd9668224",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.11%2B9_openj9-0.26.0/OpenJDK11U-jdk_ppc64le_linux_openj9_11.0.11_9_openj9-0.26.0.tar.gz",
+-            "version": "11.0.11"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "a605ab06f76533d44ce0828bd96836cc9c0e71ec3df3f8672052ea98dcbcca22",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.11%2B9_openj9-0.26.0/OpenJDK11U-jdk_x64_linux_openj9_11.0.11_9_openj9-0.26.0.tar.gz",
+-            "version": "11.0.11"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "1fe4b20d808f393422610818711c728331992a4455eeeb061d3d05b45412771d",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jre_aarch64_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "armv6l": {
+-            "build": "7",
+-            "sha256": "cb754b055177381f9f6852b7e5469904a15edddd7f8e136043c28b1e33aee47c",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jre_arm_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "armv7l": {
+-            "build": "7",
+-            "sha256": "cb754b055177381f9f6852b7e5469904a15edddd7f8e136043c28b1e33aee47c",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jre_arm_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "8019d938e5525938ec8e68e2989c4413263b0d9b7b3f20fe0c45f6d967919cfb",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jre_ppc64le_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "32dcf760664f93531594b72ce9226e9216567de5705a23c9ff5a77c797948054",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jre_x64_linux_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          }
+-        },
+-        "openj9": {
+-          "aarch64": {
+-            "build": "9",
+-            "sha256": "434219d233bdb8f1bee024b1ca5accfc3f1f832320b5221ded715eed101e705f",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.11%2B9_openj9-0.26.0/OpenJDK11U-jre_aarch64_linux_openj9_11.0.11_9_openj9-0.26.0.tar.gz",
+-            "version": "11.0.11-ea"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "9",
+-            "sha256": "f11ae15da7f2809caeeca70a7cf3b9e7f943848869f498f1b73efc10ef7170f0",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.11%2B9_openj9-0.26.0/OpenJDK11U-jre_ppc64le_linux_openj9_11.0.11_9_openj9-0.26.0.tar.gz",
+-            "version": "11.0.11"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "152bf992d965ed018e9e1c3c2eb2c1771f92e0b6485b9a1f2c6d84d282117715",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.11%2B9_openj9-0.26.0/OpenJDK11U-jre_x64_linux_openj9_11.0.11_9_openj9-0.26.0.tar.gz",
+-            "version": "11.0.11"
+-          }
+-        }
+-      }
+-    },
+-    "mac": {
+-      "jdk": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "f3b416ecccf51f45cc8c986975eb7bd35e7e1ad953656ab0a807125963fcf73b",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jdk_aarch64_mac_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "fc34c4f0e590071dcd65a0f93540913466ccac3aa8caa984826713b67afb696d",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jdk_x64_mac_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jdk",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "797cee6b9f6e18bcc026ee9dcebbce81d62ca897038402d247630b25d41efe15",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.11%2B9_openj9-0.26.0/OpenJDK11U-jdk_x64_mac_openj9_11.0.11_9_openj9-0.26.0.tar.gz",
+-            "version": "11.0.11"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "78a07bd60c278f65bafd0df93890d909ff60259ccbd22ad71a1c3b312906508e",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jre_aarch64_mac_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          },
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "87e439b2193e1a2cf1a8782168bba83b558f54e2708f88ea8296184ea2735c89",
+-            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jre_x64_mac_hotspot_11.0.19_7.tar.gz",
+-            "version": "11.0.19"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jre",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "80a0c03f0b603d6008e29c651f884878743fcaa90fc05aef15f3411749da94e7",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.11%2B9_openj9-0.26.0/OpenJDK11U-jre_x64_mac_openj9_11.0.11_9_openj9-0.26.0.tar.gz",
+-            "version": "11.0.11"
+-          }
+-        }
+-      }
+-    }
+-  },
+-  "openjdk13": {
+-    "linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "8.1",
+-            "sha256": "0e6081cb51f8a6f3062bef4f4c45dbe1fccfd3f3b4b5d52522a3edb76581e3af",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jdk_aarch64_linux_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          },
+-          "armv6l": {
+-            "build": "8.1",
+-            "sha256": "9beec080f2b2a7f6883b024272f4e8d5a0b027325e83647be318215781af1d1a",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jdk_arm_linux_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          },
+-          "armv7l": {
+-            "build": "8.1",
+-            "sha256": "9beec080f2b2a7f6883b024272f4e8d5a0b027325e83647be318215781af1d1a",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jdk_arm_linux_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "8.1",
+-            "sha256": "fb3362e34aac091a4682394d20dcdc3daea51995d369d62c28424573e0fc04aa",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jdk_ppc64le_linux_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "8.1",
+-            "sha256": "9ccc063569f19899fd08e41466f8c4cd4e05058abdb5178fa374cb365dcf5998",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jdk_x64_linux_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "8.1",
+-            "sha256": "f71513e525172dfef695b7c27b25e151f232e05b2281648c2b794650c4970832",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8_openj9-0.18.0/OpenJDK13U-jdk_ppc64le_linux_openj9_13.0.2_8_openj9-0.18.0.tar.gz",
+-            "version": "13.0.2"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "8.1",
+-            "sha256": "aeecf6d30d0c847db81d07793cf97e5dc44890c29366d7d9f8f9f397f6c52590",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8_openj9-0.18.0/OpenJDK13U-jdk_x64_linux_openj9_13.0.2_8_openj9-0.18.0.tar.gz",
+-            "version": "13.0.2"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "8.1",
+-            "sha256": "6c4b69d1609f4c65c576c80d6aa101de80048f8ce5566f890e8fff5349228bae",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jre_aarch64_linux_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "8.1",
+-            "sha256": "43d6fb71bdf7b6ad9295087c46dfc9b00bf26db1b5cdcff0c418cbe43b49904a",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jre_ppc64le_linux_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "8.1",
+-            "sha256": "897f16fe8e056395209e35d2384013bd1ff250e717465769079e3f4793628c34",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jre_x64_linux_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "8.1",
+-            "sha256": "7bf8dc4c3b95e87b154f7bc2f9388a6539413fe76d49b362bba878217ccb7ed7",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8_openj9-0.18.0/OpenJDK13U-jre_ppc64le_linux_openj9_13.0.2_8_openj9-0.18.0.tar.gz",
+-            "version": "13.0.2"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "8.1",
+-            "sha256": "a0ab38607811e282f64082edc68a2dea3fa6a5113391efb124a6d7d02883110a",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8_openj9-0.18.0/OpenJDK13U-jre_x64_linux_openj9_13.0.2_8_openj9-0.18.0.tar.gz",
+-            "version": "13.0.2"
+-          }
+-        }
+-      }
+-    },
+-    "mac": {
+-      "jdk": {
+-        "hotspot": {
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "8.1",
+-            "sha256": "0ddb24efdf5aab541898d19b7667b149a1a64a8bd039b708fc58ee0284fa7e07",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jdk_x64_mac_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jdk",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "8.1",
+-            "sha256": "dd8d92eec98a3455ec5cd065a0a6672cc1aef280c6a68c507c372ccc1d98fbaa",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8_openj9-0.18.0/OpenJDK13U-jdk_x64_mac_openj9_13.0.2_8_openj9-0.18.0.tar.gz",
+-            "version": "13.0.2"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "8.1",
+-            "sha256": "3149b9ebf0db1eaf2dc152df9efae82003e7971efb1cf550060e6a4798fe8c5c",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8/OpenJDK13U-jre_x64_mac_hotspot_13.0.2_8.tar.gz",
+-            "version": "13.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jre",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "8.1",
+-            "sha256": "6a8a636fca4c7e368241e232a37cd73c9867cdec8f0869fd158b1f58c6128cc2",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk13-binaries/releases/download/jdk-13.0.2%2B8_openj9-0.18.0/OpenJDK13U-jre_x64_mac_openj9_13.0.2_8_openj9-0.18.0.tar.gz",
+-            "version": "13.0.2"
+-          }
+-        }
+-      }
+-    }
+-  },
+-  "openjdk14": {
+-    "linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "12",
+-            "sha256": "ee87e9f03b1fbe6f328429b78fe1a9f44900026d220c90dfd747fe0bcd62d904",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jdk_aarch64_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "armv6l": {
+-            "build": "12",
+-            "sha256": "65f193496c6977ba7aed1563edc4b5be091b5ff03e3d790074bb4e389a034b36",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jdk_arm_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "armv7l": {
+-            "build": "12",
+-            "sha256": "65f193496c6977ba7aed1563edc4b5be091b5ff03e3d790074bb4e389a034b36",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jdk_arm_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "12",
+-            "sha256": "465a3b8e931896b8d95e452d479615c4bf543535c05b6ea246323ae114e67d7d",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jdk_ppc64le_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "12",
+-            "sha256": "7d5ee7e06909b8a99c0d029f512f67b092597aa5b0e78c109bd59405bbfa74fe",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jdk_x64_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "12",
+-            "sha256": "177fd161ae14df92203d70cd618559daf889ec0c172d6ee615859352f68a2371",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12_openj9-0.21.0/OpenJDK14U-jdk_ppc64le_linux_openj9_14.0.2_12_openj9-0.21.0.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "12",
+-            "sha256": "306f7138cdb65daaf2596ec36cafbde72088144c83b2e964f0193662e6caf3be",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12_openj9-0.21.0/OpenJDK14U-jdk_x64_linux_openj9_14.0.2_12_openj9-0.21.0.tar.gz",
+-            "version": "14.0.2"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "12",
+-            "sha256": "2b749ceead19d68dd7e3c28b143dc4f94bb0916378a98b7346e851318ea4da84",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jre_aarch64_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "armv6l": {
+-            "build": "12",
+-            "sha256": "4468ecf74956783ae41a46e8ba023c003c69e4d111622944aad1af764a1bc4af",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jre_arm_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "armv7l": {
+-            "build": "12",
+-            "sha256": "4468ecf74956783ae41a46e8ba023c003c69e4d111622944aad1af764a1bc4af",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jre_arm_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "12",
+-            "sha256": "0f96998be562cfbe8a4114581349dbd2609d0a23091e538fe142dcd9c83e70cf",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jre_ppc64le_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "12",
+-            "sha256": "1107845947da56e6bdad0da0b79210a079a74ec5c806f815ec5db9d09e1a9236",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jre_x64_linux_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "12",
+-            "sha256": "ad7a55a3669878c0c7d7c66faafe7c626d4341374719b6fdd81d2986c6e80945",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12_openj9-0.21.0/OpenJDK14U-jre_ppc64le_linux_openj9_14.0.2_12_openj9-0.21.0.tar.gz",
+-            "version": "14.0.2"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "12",
+-            "sha256": "3a137146a7b0bd8b029e72beb37c5fbb09dcfb9e33a10125076fff1555227cfd",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12_openj9-0.21.0/OpenJDK14U-jre_x64_linux_openj9_14.0.2_12_openj9-0.21.0.tar.gz",
+-            "version": "14.0.2"
+-          }
+-        }
+-      }
+-    },
+-    "mac": {
+-      "jdk": {
+-        "hotspot": {
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "12",
+-            "sha256": "09b7e6ab5d5eb4b73813f4caa793a0b616d33794a17988fa6a6b7c972e8f3dd3",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jdk_x64_mac_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jdk",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "12",
+-            "sha256": "95e6abcc12dde676ccd5ba65ab86f06ddaa22749dde00e31f4c6d3ea95277359",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12_openj9-0.21.0/OpenJDK14U-jdk_x64_mac_openj9_14.0.2_12_openj9-0.21.0.tar.gz",
+-            "version": "14.0.2"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "12",
+-            "sha256": "e8b5196de8ecb2b136a28494c2888784b9d9e22e29d2c38528892fb7d0c95260",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12/OpenJDK14U-jre_x64_mac_hotspot_14.0.2_12.tar.gz",
+-            "version": "14.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jre",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "12",
+-            "sha256": "2562a442d7278409358f474071db34df4ba9c555925f28d0270139f97133c8d5",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk14-binaries/releases/download/jdk-14.0.2%2B12_openj9-0.21.0/OpenJDK14U-jre_x64_mac_openj9_14.0.2_12_openj9-0.21.0.tar.gz",
+-            "version": "14.0.2"
+-          }
+-        }
+-      }
+-    }
+-  },
+-  "openjdk15": {
+-    "linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "6e8b6b037148cf20a284b5b257ec7bfdf9cc31ccc87778d0dfd95a2fddf228d4",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jdk_aarch64_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "armv6l": {
+-            "build": "7",
+-            "sha256": "ff39c0380224e419d940382c4d651cb1e6297a794854e0cc459c1fd4973b3368",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jdk_arm_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "armv7l": {
+-            "build": "7",
+-            "sha256": "ff39c0380224e419d940382c4d651cb1e6297a794854e0cc459c1fd4973b3368",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jdk_arm_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "486f2aad94c5580c0b27c9007beebadfccd4677c0bd9565a77ca5c34af5319f9",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jdk_ppc64le_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "94f20ca8ea97773571492e622563883b8869438a015d02df6028180dd9acc24d",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jdk_x64_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "b69a4bc87ed2e985d252cff02d53f1a11b8d83d39e0800cd4a1cab4521375314",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7_openj9-0.24.0/OpenJDK15U-jdk_aarch64_linux_openj9_15.0.2_7_openj9-0.24.0.tar.gz",
+-            "version": "15.0.2-ea"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "5b2158268de0be247801b7823ee3e7f739254d77718a1879848627181feee2f4",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7_openj9-0.24.0/OpenJDK15U-jdk_ppc64le_linux_openj9_15.0.2_7_openj9-0.24.0.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "5515ccd79b1b5e8d8a615b80d5fe1272f7bb41100e46d94fb78ee611ea014816",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7_openj9-0.24.0/OpenJDK15U-jdk_x64_linux_openj9_15.0.2_7_openj9-0.24.0.tar.gz",
+-            "version": "15.0.2"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "1c1fc968d76004b0be0042027712835dcbe3570a6fc3a208157a4ab6adabbef2",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jre_aarch64_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "armv6l": {
+-            "build": "7",
+-            "sha256": "304be224952dbea7000cda6223b2978b3eefdf2e3749032c3b381a213c8d9c5e",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jre_arm_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "armv7l": {
+-            "build": "7",
+-            "sha256": "304be224952dbea7000cda6223b2978b3eefdf2e3749032c3b381a213c8d9c5e",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jre_arm_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "dc2480948ac3e6b192fb77c9d37227510f44482e52a330002d6e7497a62a7d67",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jre_ppc64le_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "31af7efdb1cc0ffd001bc145c3d255266889ad6b502133283ae8bf233d11334c",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jre_x64_linux_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "37492012e75d75021dfb2b25fe5cc73664c03fee85532cec30ce4f5a4e5389c6",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7_openj9-0.24.0/OpenJDK15U-jre_aarch64_linux_openj9_15.0.2_7_openj9-0.24.0.tar.gz",
+-            "version": "15.0.2-ea"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "79f657141f1cd0e4a70d041b9215b8b00140d479ce73ed71bc4f3dd015157958",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7_openj9-0.24.0/OpenJDK15U-jre_ppc64le_linux_openj9_15.0.2_7_openj9-0.24.0.tar.gz",
+-            "version": "15.0.2"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "a4ae1b7275fcfd6d87a3387edacc8e353dc95ee44f00ca5a348ea90331ec2084",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7_openj9-0.24.0/OpenJDK15U-jre_x64_linux_openj9_15.0.2_7_openj9-0.24.0.tar.gz",
+-            "version": "15.0.2"
+-          }
+-        }
+-      }
+-    },
+-    "mac": {
+-      "jdk": {
+-        "hotspot": {
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "d358a7ff03905282348c6c80562a4da2e04eb377b60ad2152be4c90f8d580b7f",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jdk_x64_mac_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jdk",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "1336ae5529af3a0e35ae569e4188944831aeed7080a482f2490fc619380cbe53",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7_openj9-0.24.0/OpenJDK15U-jdk_x64_mac_openj9_15.0.2_7_openj9-0.24.0.tar.gz",
+-            "version": "15.0.2"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "6a7150fa3ca8277394ff5bae6f56a70f61d2144a5dbbea4f008d86a3e5498795",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7/OpenJDK15U-jre_x64_mac_hotspot_15.0.2_7.tar.gz",
+-            "version": "15.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jre",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "2c0ba5e66764d660037343db4bf32f1ed75ad27661e54e9a4df23d40cae448b0",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk15-binaries/releases/download/jdk-15.0.2%2B7_openj9-0.24.0/OpenJDK15U-jre_x64_mac_openj9_15.0.2_7_openj9-0.24.0.tar.gz",
+-            "version": "15.0.2"
+-          }
+-        }
+-      }
+-    }
+-  },
+-  "openjdk16": {
+-    "alpine_linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "85788b1a1f470ca7ddc576028f29abbc3bc3b08f82dd811a3e24371689d7dc0f",
+-            "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_x64_alpine-linux_hotspot_16.0.2_7.tar.gz",
+-            "version": "16.0.2"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "5f10ffc12056b735f5fe505ec6c481fff94de27e80c1d77ea9f9e2830669cc1d",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9/OpenJDK16U-jre_x64_alpine-linux_hotspot_16.0.1_9.tar.gz",
+-            "version": "16.0.1"
+-          }
+-        }
+-      }
+-    },
+-    "linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "cb77d9d126f97898dfdc8b5fb694d1e0e5d93d13a0a6cb2aeda76f8635384340",
+-            "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_aarch64_linux_hotspot_16.0.2_7.tar.gz",
+-            "version": "16.0.2"
+-          },
+-          "armv6l": {
+-            "build": "7",
+-            "sha256": "7721ef81416af8122a28448f3d661eb4bda40a9f78d400e4ecc55b58e627a00c",
+-            "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_arm_linux_hotspot_16.0.2_7.tar.gz",
+-            "version": "16.0.2"
+-          },
+-          "armv7l": {
+-            "build": "7",
+-            "sha256": "7721ef81416af8122a28448f3d661eb4bda40a9f78d400e4ecc55b58e627a00c",
+-            "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_arm_linux_hotspot_16.0.2_7.tar.gz",
+-            "version": "16.0.2"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "36ebe6c72f2fc19b8b17371f731390e15fa3aab08c28b55b9a8b71d0a578adc9",
+-            "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_ppc64le_linux_hotspot_16.0.2_7.tar.gz",
+-            "version": "16.0.2"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "323d6d7474a359a28eff7ddd0df8e65bd61554a8ed12ef42fd9365349e573c2c",
+-            "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_x64_linux_hotspot_16.0.2_7.tar.gz",
+-            "version": "16.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "aarch64": {
+-            "build": "9",
+-            "sha256": "abc56cd266b4acc96cc700b166ad016907dac97d7a593bd5c369d54efc4b4acd",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9_openj9-0.26.0/OpenJDK16U-jdk_aarch64_linux_openj9_16.0.1_9_openj9-0.26.0.tar.gz",
+-            "version": "16.0.1-ea"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "9",
+-            "sha256": "9200acc9ddb6b0d4facf3ea44b17d3a10035316a379b4b148382b25cacf2bb83",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9_openj9-0.26.0/OpenJDK16U-jdk_ppc64le_linux_openj9_16.0.1_9_openj9-0.26.0.tar.gz",
+-            "version": "16.0.1"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "7395aaa479a7410bbe5bd5efc43d2669718c61ba146b06657315dbd467b98bf1",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9_openj9-0.26.0/OpenJDK16U-jdk_x64_linux_openj9_16.0.1_9_openj9-0.26.0.tar.gz",
+-            "version": "16.0.1"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "9",
+-            "sha256": "4e47f1cbf46190727be74cd73445ec2b693f5ba4a74542c554d6b3285811cab5",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9/OpenJDK16U-jre_aarch64_linux_hotspot_16.0.1_9.tar.gz",
+-            "version": "16.0.1"
+-          },
+-          "armv6l": {
+-            "build": "9",
+-            "sha256": "c1f88f3ce955cb2e9a4236a916cc6660ef55231d29c4390b1a4398ebbca358b7",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9/OpenJDK16U-jre_arm_linux_hotspot_16.0.1_9.tar.gz",
+-            "version": "16.0.1"
+-          },
+-          "armv7l": {
+-            "build": "9",
+-            "sha256": "c1f88f3ce955cb2e9a4236a916cc6660ef55231d29c4390b1a4398ebbca358b7",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9/OpenJDK16U-jre_arm_linux_hotspot_16.0.1_9.tar.gz",
+-            "version": "16.0.1"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "9",
+-            "sha256": "495805e2e9bcabeac0d8271623b6c92604440608286f4ce411ea48f582854930",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9/OpenJDK16U-jre_ppc64le_linux_hotspot_16.0.1_9.tar.gz",
+-            "version": "16.0.1"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "5eca19d406c6d130e9c3a4b932b9cb0a6e9cd45932450668c3e911bded4bcf40",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9/OpenJDK16U-jre_x64_linux_hotspot_16.0.1_9.tar.gz",
+-            "version": "16.0.1"
+-          }
+-        },
+-        "openj9": {
+-          "aarch64": {
+-            "build": "9",
+-            "sha256": "01d8337d1069b8bfdcdf096b30cc24d1df42ffeede676da99fed77bef2670454",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9_openj9-0.26.0/OpenJDK16U-jre_aarch64_linux_openj9_16.0.1_9_openj9-0.26.0.tar.gz",
+-            "version": "16.0.1-ea"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "9",
+-            "sha256": "f9734c100f0e85ac63b9f9327b77135221a905e1d743cd9cd4edc0ea0e0fe8d9",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9_openj9-0.26.0/OpenJDK16U-jre_ppc64le_linux_openj9_16.0.1_9_openj9-0.26.0.tar.gz",
+-            "version": "16.0.1"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "fab572dd1a2ef00fd18ad4f5a4c373d0cf140045e61f9104cd5b8dbf6b3a517d",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9_openj9-0.26.0/OpenJDK16U-jre_x64_linux_openj9_16.0.1_9_openj9-0.26.0.tar.gz",
+-            "version": "16.0.1"
+-          }
+-        }
+-      }
+-    },
+-    "mac": {
+-      "jdk": {
+-        "hotspot": {
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "27975d9e695cfbb93861540926f9f7bcac973a254ceecbee549706a99cbbdf95",
+-            "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_x64_mac_hotspot_16.0.2_7.tar.gz",
+-            "version": "16.0.2"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jdk",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "6d4241c6ede2167fb71bd57f7a770a74564ee007c06bcae98e1abc3c1de4756f",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9_openj9-0.26.0/OpenJDK16U-jdk_x64_mac_openj9_16.0.1_9_openj9-0.26.0.tar.gz",
+-            "version": "16.0.1"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "33eeccbeea75e70b09610ba12e9591386a0e42248525b8358c9ae683bce82779",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9/OpenJDK16U-jre_x64_mac_hotspot_16.0.1_9.tar.gz",
+-            "version": "16.0.1"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jre",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "9",
+-            "sha256": "f57a6f04cf21a8470bb6f9488c57031d89db73c8b24997d74812855372f4e6b8",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9_openj9-0.26.0/OpenJDK16U-jre_x64_mac_openj9_16.0.1_9_openj9-0.26.0.tar.gz",
+-            "version": "16.0.1"
+-          }
+-        }
+-      }
+-    }
+-  },
+-  "openjdk17": {
+-    "alpine_linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "b6edac2fa669876ef16b4895b36b61d01066626e7a69feba2acc19760c8d18cb",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_x64_alpine-linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "711f837bacf8222dee9e8cd7f39941a4a0acf869243f03e6038ca3ba189f66ca",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jre_x64_alpine-linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          }
+-        }
+-      }
+-    },
+-    "linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "0084272404b89442871e0a1f112779844090532978ad4d4191b8d03fc6adfade",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "armv6l": {
+-            "build": "7",
+-            "sha256": "e7a84c3e59704588510d7e6cce1f732f397b54a3b558c521912a18a1b4d0abdc",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_arm_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "armv7l": {
+-            "build": "7",
+-            "sha256": "e7a84c3e59704588510d7e6cce1f732f397b54a3b558c521912a18a1b4d0abdc",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_arm_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "8f4366ff1eddb548b1744cd82a1a56ceee60abebbcbad446bfb3ead7ac0f0f85",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_ppc64le_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "e9458b38e97358850902c2936a1bb5f35f6cffc59da9fcd28c63eab8dbbfbc3b",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_x64_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "2ff6a4fd1fa354047c93ba8c3179967156162f27bd683aee1f6e52a480bcbe6a",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "armv6l": {
+-            "build": "7",
+-            "sha256": "5b0401199c7c9163b8395ebf25195ed395fec7b7ef7158c36302420cf993825a",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jre_arm_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "armv7l": {
+-            "build": "7",
+-            "sha256": "5b0401199c7c9163b8395ebf25195ed395fec7b7ef7158c36302420cf993825a",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jre_arm_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "cc25e74c0817cd4d943bba056b256b86e0e9148bf41d7600c5ec2e1eadb2e470",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "bb025133b96266f6415d5084bb9b260340a813968007f1d2d14690f20bd021ca",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jre_x64_linux_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          }
+-        }
+-      }
+-    },
+-    "mac": {
+-      "jdk": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "1d6aeb55b47341e8ec33cc1644d58b88dfdcce17aa003a858baa7460550e6ff9",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "50d0e9840113c93916418068ba6c845f1a72ed0dab80a8a1f7977b0e658b65fb",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_x64_mac_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "625d070a297a3c856badbaa5c65adaaa1adb3ea3813363fb8335c47709b69140",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jre_aarch64_mac_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          },
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "62559a927a8dbac2ea1d7879f590a62fea87d61bfaa92894e578d2045b8d921b",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jre_x64_mac_hotspot_17.0.7_7.tar.gz",
+-            "version": "17.0.7"
+-          }
+-        }
+-      }
+-    }
+-  },
+-  "openjdk8": {
+-    "alpine_linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "cfdf8e07c8eeb087b7a2895b90fc0a19986bcff85006f1e2b708e3964909aa8e",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jdk_x64_alpine-linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "95d8cb8b5375ec00a064ed728eb60d925d44c1a79fe92f6ca7385b5863d4f78c",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jre_x64_alpine-linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          }
+-        }
+-      }
+-    },
+-    "linux": {
+-      "jdk": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "195808eb42ab73535c84de05188914a52a47c1ac784e4bf66de95fe1fd315a5a",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jdk_aarch64_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          },
+-          "armv6l": {
+-            "build": "7",
+-            "sha256": "3f4848700a4bf856d3c138dc9c2b305b978879c8fbef5aa7df34a7c2fe1b64b8",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jdk_arm_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          },
+-          "armv7l": {
+-            "build": "7",
+-            "sha256": "3f4848700a4bf856d3c138dc9c2b305b978879c8fbef5aa7df34a7c2fe1b64b8",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jdk_arm_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "bb85303848fe402d4f1004f748f80ccb39cb11f356f50a513555d1083c3913b8",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jdk_ppc64le_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "78a0b3547d6f3d46227f2ad8c774248425f20f1cd63f399b713f0cdde2cc376c",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jdk_x64_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          }
+-        },
+-        "openj9": {
+-          "aarch64": {
+-            "build": "10",
+-            "sha256": "b168245ddc18b85135c15ed6baea5cbcc06192b49af04dcfa698458373efc061",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u292-b10_openj9-0.26.0/OpenJDK8U-jdk_aarch64_linux_openj9_8u292b10_openj9-0.26.0.tar.gz",
+-            "version": "8.0.292-ea"
+-          },
+-          "packageType": "jdk",
+-          "powerpc64le": {
+-            "build": "10",
+-            "sha256": "bc88be757a884b90a2bb91365b7e922c0e7d0fea991cd69d1f74c59b2257a4b5",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u292-b10_openj9-0.26.0/OpenJDK8U-jdk_ppc64le_linux_openj9_8u292b10_openj9-0.26.0.tar.gz",
+-            "version": "8.0.292"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "10",
+-            "sha256": "06d6c9421778575cf59d50f69b7ac6a7bb237485b3a3c2f89cfb61a056c7b2de",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u292-b10_openj9-0.26.0/OpenJDK8U-jdk_x64_linux_openj9_8u292b10_openj9-0.26.0.tar.gz",
+-            "version": "8.0.292"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "aarch64": {
+-            "build": "7",
+-            "sha256": "f8e440273c8feb3fcfaca88ba18fec291deae18a548adde8a37cd1db08107b95",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jre_aarch64_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          },
+-          "armv6l": {
+-            "build": "7",
+-            "sha256": "e58e017012838ae4f0db78293e3246cc09958e6ea9a2393c5947ec003bf736dd",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jre_arm_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          },
+-          "armv7l": {
+-            "build": "7",
+-            "sha256": "e58e017012838ae4f0db78293e3246cc09958e6ea9a2393c5947ec003bf736dd",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jre_arm_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "7",
+-            "sha256": "ba5f8141a16722e39576bf42b69d2b8ebf95fc2c05441e3200f609af4dd9f1ea",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jre_ppc64le_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          },
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "b6fdfe32085a884c11b31f66aa67ac62811df7112fb6fb08beea61376a86fbb4",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jre_x64_linux_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          }
+-        },
+-        "openj9": {
+-          "aarch64": {
+-            "build": "10",
+-            "sha256": "f87f90673e25c3ce9e868e96a6059b22665f12d05e389813f75dfbc95d970393",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u292-b10_openj9-0.26.0/OpenJDK8U-jre_aarch64_linux_openj9_8u292b10_openj9-0.26.0.tar.gz",
+-            "version": "8.0.292-ea"
+-          },
+-          "packageType": "jre",
+-          "powerpc64le": {
+-            "build": "10",
+-            "sha256": "b75216f7905cff08432a9200a78a2694a4074279f79d859d27f82a998ca1b1e9",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u292-b10_openj9-0.26.0/OpenJDK8U-jre_ppc64le_linux_openj9_8u292b10_openj9-0.26.0.tar.gz",
+-            "version": "8.0.292"
+-          },
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "10",
+-            "sha256": "6d5b67979e0935febe893895b622647bf8a59df6093ae57074db11d2ac9373ea",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u292-b10_openj9-0.26.0/OpenJDK8U-jre_x64_linux_openj9_8u292b10_openj9-0.26.0.tar.gz",
+-            "version": "8.0.292"
+-          }
+-        }
+-      }
+-    },
+-    "mac": {
+-      "jdk": {
+-        "hotspot": {
+-          "packageType": "jdk",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "9c33db312cc46b6bfe705770fdc5c08edb7d790ba70be4e8b12a98e79da5f4a1",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jdk_x64_mac_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jdk",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "10",
+-            "sha256": "d262bc226895e80b7e80d61905e65fe043ca0a3e3b930f7b88ddfacb8835e939",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u292-b10_openj9-0.26.0/OpenJDK8U-jdk_x64_mac_openj9_8u292b10_openj9-0.26.0.tar.gz",
+-            "version": "8.0.292"
+-          }
+-        }
+-      },
+-      "jre": {
+-        "hotspot": {
+-          "packageType": "jre",
+-          "vmType": "hotspot",
+-          "x86_64": {
+-            "build": "7",
+-            "sha256": "6c876ea7bfa778ae78ec5a976e557b2b981a592a3639eb0d3dc3c8d3dda8d321",
+-            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jre_x64_mac_hotspot_8u372b07.tar.gz",
+-            "version": "8.0.372"
+-          }
+-        },
+-        "openj9": {
+-          "packageType": "jre",
+-          "vmType": "openj9",
+-          "x86_64": {
+-            "build": "10",
+-            "sha256": "50cbc5ef48d0167d649d3ba2c2b8d71553541bffb98914418f4a26e0c5f69aca",
+-            "url": "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u292-b10_openj9-0.26.0/OpenJDK8U-jre_x64_mac_openj9_8u292b10_openj9-0.26.0.tar.gz",
+-            "version": "8.0.292"
+-          }
+-        }
+-      }
+-    }
+-  }
+-}
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/sources.nix b/pkgs/development/compilers/adoptopenjdk-bin/sources.nix
+deleted file mode 100644
+index 0d5dd3c6cd48..000000000000
+--- a/pkgs/development/compilers/adoptopenjdk-bin/sources.nix
++++ /dev/null
+@@ -1 +0,0 @@
+-builtins.fromJSON (builtins.readFile ./sources.json)
+diff --git a/pkgs/development/compilers/openjdk/12.nix b/pkgs/development/compilers/openjdk/12.nix
+deleted file mode 100644
+index 3f7213ea8ff6..000000000000
+--- a/pkgs/development/compilers/openjdk/12.nix
++++ /dev/null
+@@ -1,172 +0,0 @@
+-{ stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
+-, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
+-, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
+-, libXcursor, libXrandr, fontconfig, openjdk11-bootstrap, fetchpatch
+-, setJavaClassPath
+-, headless ? false
+-, enableJavaFX ? false, openjfx
+-, enableGtk ? true, gtk3, glib
+-}:
+-
+-let
+-  major = "12";
+-  update = ".0.2";
+-  build = "ga";
+-
+-  # when building a headless jdk, also bootstrap it with a headless jdk
+-  openjdk-bootstrap = openjdk11-bootstrap.override { gtkSupport = !headless; };
+-
+-  openjdk = stdenv.mkDerivation rec {
+-    pname = "openjdk" + lib.optionalString headless "-headless";
+-    version = "${major}${update}-${build}";
+-
+-    src = fetchurl {
+-      url = "http://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
+-      sha256 = "1ndlxmikyy298z7lqpr1bd0zxq7yx6xidj8y3c8mw9m9fy64h9c7";
+-    };
+-
+-    nativeBuildInputs = [ pkg-config autoconf unzip ];
+-    buildInputs = [
+-      cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
+-      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
+-      libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      gtk3 glib
+-    ];
+-
+-    patches = [
+-      ./fix-java-home-jdk10.patch
+-      ./read-truststore-from-env-jdk10.patch
+-      ./currency-date-range-jdk10.patch
+-      ./increase-javadoc-heap.patch
+-      # -Wformat etc. are stricter in newer gccs, per
+-      # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79677
+-      # so grab the work-around from
+-      # https://src.fedoraproject.org/rpms/java-openjdk/pull-request/24
+-      (fetchurl {
+-        url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
+-        sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
+-      })
+-      # Fix gnumake 4.3 incompatibility
+-      (fetchpatch {
+-        url = "https://github.com/openjdk/panama-foreign/commit/af5c725b8109ce83fc04ef0f8bf6aaf0b50c0441.patch";
+-        sha256 = "0ja84kih5wkjn58pml53s59qnavb1z92dc88cbgw7vcyqwc1gs0h";
+-      })
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      ./swing-use-gtk-jdk10.patch
+-    ];
+-
+-    prePatch = ''
+-      chmod +x configure
+-      patchShebangs --build configure
+-    '';
+-
+-    configureFlags = [
+-      "--with-boot-jdk=${openjdk-bootstrap.home}"
+-      "--with-version-pre="
+-      "--enable-unlimited-crypto"
+-      "--with-native-debug-symbols=internal"
+-      "--with-freetype=system"
+-      "--with-libjpeg=system"
+-      "--with-giflib=system"
+-      "--with-libpng=system"
+-      "--with-zlib=system"
+-      "--with-lcms=system"
+-      "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
+-      ++ lib.optional headless "--enable-headless-only"
+-      ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+-
+-    separateDebugInfo = true;
+-
+-    env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error" ];
+-
+-    NIX_LDFLAGS = lib.optionals (!headless) [
+-      "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      "-lgtk-3" "-lgio-2.0"
+-    ];
+-
+-    # -j flag is explicitly rejected by the build system:
+-    #     Error: 'make -jN' is not supported, use 'make JOBS=N'
+-    # Note: it does not make build sequential. Build system
+-    # still runs in parallel.
+-    enableParallelBuilding = false;
+-
+-    buildFlags = [ "all" ];
+-
+-    postBuild = ''
+-      cd build/linux*
+-      make images
+-      cd -
+-    '';
+-
+-    installPhase = ''
+-      mkdir -p $out/lib
+-
+-      mv build/*/images/jdk $out/lib/openjdk
+-
+-      # Remove some broken manpages.
+-      rm -rf $out/lib/openjdk/man/ja*
+-
+-      # Mirror some stuff in top-level.
+-      mkdir -p $out/share
+-      ln -s $out/lib/openjdk/include $out/include
+-      ln -s $out/lib/openjdk/man $out/share/man
+-
+-      # jni.h expects jni_md.h to be in the header search path.
+-      ln -s $out/include/linux/*_md.h $out/include/
+-
+-      # Remove crap from the installation.
+-      rm -rf $out/lib/openjdk/demo
+-      ${lib.optionalString headless ''
+-        rm $out/lib/openjdk/lib/{libjsound,libfontmanager}.so
+-      ''}
+-
+-      ln -s $out/lib/openjdk/bin $out/bin
+-    '';
+-
+-    preFixup = ''
+-      # Propagate the setJavaClassPath setup hook so that any package
+-      # that depends on the JDK has $CLASSPATH set up properly.
+-      mkdir -p $out/nix-support
+-      #TODO or printWords?  cf https://github.com/NixOS/nixpkgs/pull/27427#issuecomment-317293040
+-      echo -n "${setJavaClassPath}" > $out/nix-support/propagated-build-inputs
+-
+-      # Set JAVA_HOME automatically.
+-      mkdir -p $out/nix-support
+-      cat <<EOF > $out/nix-support/setup-hook
+-      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
+-      EOF
+-    '';
+-
+-    postFixup = ''
+-      # Build the set of output library directories to rpath against
+-      LIBDIRS=""
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        LIBDIRS="$(find $(eval echo \$$output) -name \*.so\* -exec dirname {} \+ | sort | uniq | tr '\n' ':'):$LIBDIRS"
+-      done
+-      # Add the local library paths to remove dependencies on the bootstrap
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        OUTPUTDIR=$(eval echo \$$output)
+-        BINLIBS=$(find $OUTPUTDIR/bin/ -type f; find $OUTPUTDIR -name \*.so\*)
+-        echo "$BINLIBS" | while read i; do
+-          patchelf --set-rpath "$LIBDIRS:$(patchelf --print-rpath "$i")" "$i" || true
+-          patchelf --shrink-rpath "$i" || true
+-        done
+-      done
+-    '';
+-
+-    disallowedReferences = [ openjdk-bootstrap ];
+-
+-    meta = import ./meta.nix lib version;
+-
+-    passthru = {
+-      architecture = "";
+-      home = "${openjdk}/lib/openjdk";
+-      inherit gtk3;
+-    };
+-  };
+-in openjdk
+diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
+deleted file mode 100644
+index 292470256d53..000000000000
+--- a/pkgs/development/compilers/openjdk/13.nix
++++ /dev/null
+@@ -1,177 +0,0 @@
+-{ stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
+-, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
+-, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
+-, libXcursor, libXrandr, fontconfig, openjdk13-bootstrap, fetchpatch
+-, setJavaClassPath
+-, headless ? false
+-, enableJavaFX ? false, openjfx
+-, enableGtk ? true, gtk3, glib
+-}:
+-
+-let
+-  major = "13";
+-  update = ".0.2";
+-  build = "-ga";
+-
+-  # when building a headless jdk, also bootstrap it with a headless jdk
+-  openjdk-bootstrap = openjdk13-bootstrap.override { gtkSupport = !headless; };
+-
+-  openjdk = stdenv.mkDerivation rec {
+-    pname = "openjdk" + lib.optionalString headless "-headless";
+-    version = "${major}${update}${build}";
+-
+-    src = fetchurl {
+-      url = "http://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
+-      sha256 = "1871ziss7ny19rw8f7bay5vznmhpqbfi4ihn3yygs06wyxhm0zmv";
+-    };
+-
+-    nativeBuildInputs = [ pkg-config autoconf unzip ];
+-    buildInputs = [
+-      cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
+-      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
+-      libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      gtk3 glib
+-    ];
+-
+-    patches = [
+-      ./fix-java-home-jdk10.patch
+-      ./read-truststore-from-env-jdk10.patch
+-      ./currency-date-range-jdk10.patch
+-      ./increase-javadoc-heap-jdk13.patch
+-      # -Wformat etc. are stricter in newer gccs, per
+-      # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79677
+-      # so grab the work-around from
+-      # https://src.fedoraproject.org/rpms/java-openjdk/pull-request/24
+-      (fetchurl {
+-        url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
+-        sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
+-      })
+-      # Fix gnumake 4.3 incompatibility
+-      (fetchpatch {
+-        url = "https://github.com/openjdk/panama-foreign/commit/af5c725b8109ce83fc04ef0f8bf6aaf0b50c0441.patch";
+-        sha256 = "0ja84kih5wkjn58pml53s59qnavb1z92dc88cbgw7vcyqwc1gs0h";
+-      })
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      ./swing-use-gtk-jdk13.patch
+-    ];
+-
+-    prePatch = ''
+-      chmod +x configure
+-      patchShebangs --build configure
+-    '';
+-
+-    # JDK's build system attempts to specifically detect
+-    # and special-case WSL, and we don't want it to do that,
+-    # so pass the correct platform names explicitly
+-    configurePlatforms = ["build" "host"];
+-
+-    configureFlags = [
+-      "--with-boot-jdk=${openjdk-bootstrap.home}"
+-      "--with-version-pre="
+-      "--enable-unlimited-crypto"
+-      "--with-native-debug-symbols=internal"
+-      "--with-freetype=system"
+-      "--with-libjpeg=system"
+-      "--with-giflib=system"
+-      "--with-libpng=system"
+-      "--with-zlib=system"
+-      "--with-lcms=system"
+-      "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
+-      ++ lib.optional headless "--enable-headless-only"
+-      ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+-
+-    separateDebugInfo = true;
+-
+-    env.NIX_CFLAGS_COMPILE = "-Wno-error";
+-
+-    NIX_LDFLAGS = toString (lib.optionals (!headless) [
+-      "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      "-lgtk-3" "-lgio-2.0"
+-    ]);
+-
+-    # -j flag is explicitly rejected by the build system:
+-    #     Error: 'make -jN' is not supported, use 'make JOBS=N'
+-    # Note: it does not make build sequential. Build system
+-    # still runs in parallel.
+-    enableParallelBuilding = false;
+-
+-    buildFlags = [ "all" ];
+-
+-    postBuild = ''
+-      cd build/linux*
+-      make images
+-      cd -
+-    '';
+-
+-    installPhase = ''
+-      mkdir -p $out/lib
+-
+-      mv build/*/images/jdk $out/lib/openjdk
+-
+-      # Remove some broken manpages.
+-      rm -rf $out/lib/openjdk/man/ja*
+-
+-      # Mirror some stuff in top-level.
+-      mkdir -p $out/share
+-      ln -s $out/lib/openjdk/include $out/include
+-      ln -s $out/lib/openjdk/man $out/share/man
+-
+-      # jni.h expects jni_md.h to be in the header search path.
+-      ln -s $out/include/linux/*_md.h $out/include/
+-
+-      # Remove crap from the installation.
+-      rm -rf $out/lib/openjdk/demo
+-      ${lib.optionalString headless ''
+-        rm $out/lib/openjdk/lib/{libjsound,libfontmanager}.so
+-      ''}
+-
+-      ln -s $out/lib/openjdk/bin $out/bin
+-    '';
+-
+-    preFixup = ''
+-      # Propagate the setJavaClassPath setup hook so that any package
+-      # that depends on the JDK has $CLASSPATH set up properly.
+-      mkdir -p $out/nix-support
+-      #TODO or printWords?  cf https://github.com/NixOS/nixpkgs/pull/27427#issuecomment-317293040
+-      echo -n "${setJavaClassPath}" > $out/nix-support/propagated-build-inputs
+-
+-      # Set JAVA_HOME automatically.
+-      mkdir -p $out/nix-support
+-      cat <<EOF > $out/nix-support/setup-hook
+-      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
+-      EOF
+-    '';
+-
+-    postFixup = ''
+-      # Build the set of output library directories to rpath against
+-      LIBDIRS=""
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        LIBDIRS="$(find $(eval echo \$$output) -name \*.so\* -exec dirname {} \+ | sort | uniq | tr '\n' ':'):$LIBDIRS"
+-      done
+-      # Add the local library paths to remove dependencies on the bootstrap
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        OUTPUTDIR=$(eval echo \$$output)
+-        BINLIBS=$(find $OUTPUTDIR/bin/ -type f; find $OUTPUTDIR -name \*.so\*)
+-        echo "$BINLIBS" | while read i; do
+-          patchelf --set-rpath "$LIBDIRS:$(patchelf --print-rpath "$i")" "$i" || true
+-          patchelf --shrink-rpath "$i" || true
+-        done
+-      done
+-    '';
+-
+-    disallowedReferences = [ openjdk-bootstrap ];
+-
+-    meta = (import ./meta.nix lib version) // { broken = true; };
+-
+-    passthru = {
+-      architecture = "";
+-      home = "${openjdk}/lib/openjdk";
+-      inherit gtk3;
+-    };
+-  };
+-in openjdk
+diff --git a/pkgs/development/compilers/openjdk/14.nix b/pkgs/development/compilers/openjdk/14.nix
+deleted file mode 100644
+index 5d540b6fe84f..000000000000
+--- a/pkgs/development/compilers/openjdk/14.nix
++++ /dev/null
+@@ -1,173 +0,0 @@
+-{ stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
+-, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
+-, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
+-, libXcursor, libXrandr, fontconfig, openjdk14-bootstrap
+-, setJavaClassPath
+-, headless ? false
+-, enableJavaFX ? false, openjfx
+-, enableGtk ? true, gtk3, glib
+-}:
+-
+-let
+-  major = "14";
+-  update = ".0.2";
+-  build = "-ga";
+-
+-  # when building a headless jdk, also bootstrap it with a headless jdk
+-  openjdk-bootstrap = openjdk14-bootstrap.override { gtkSupport = !headless; };
+-
+-  openjdk = stdenv.mkDerivation rec {
+-    pname = "openjdk" + lib.optionalString headless "-headless";
+-    version = "${major}${update}${build}";
+-
+-    src = fetchurl {
+-      url = "https://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
+-      sha256 = "1s1pc6ihzf0awp4hbaqfxmbica0hnrg8nr7s0yd2hfn7nan8xmf3";
+-    };
+-
+-    nativeBuildInputs = [ pkg-config autoconf unzip ];
+-    buildInputs = [
+-      cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
+-      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
+-      libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      gtk3 glib
+-    ];
+-
+-    patches = [
+-      ./fix-java-home-jdk10.patch
+-      ./read-truststore-from-env-jdk10.patch
+-      ./currency-date-range-jdk10.patch
+-      ./increase-javadoc-heap-jdk13.patch
+-      # -Wformat etc. are stricter in newer gccs, per
+-      # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79677
+-      # so grab the work-around from
+-      # https://src.fedoraproject.org/rpms/java-openjdk/pull-request/24
+-      (fetchurl {
+-        url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
+-        sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
+-      })
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      ./swing-use-gtk-jdk13.patch
+-    ];
+-
+-    prePatch = ''
+-      chmod +x configure
+-      patchShebangs --build configure
+-    '';
+-
+-    # JDK's build system attempts to specifically detect
+-    # and special-case WSL, and we don't want it to do that,
+-    # so pass the correct platform names explicitly
+-    configurePlatforms = ["build" "host"];
+-
+-    configureFlags = [
+-      "--with-boot-jdk=${openjdk-bootstrap.home}"
+-      "--with-version-pre="
+-      "--enable-unlimited-crypto"
+-      "--with-native-debug-symbols=internal"
+-      "--with-freetype=system"
+-      "--with-libjpeg=system"
+-      "--with-giflib=system"
+-      "--with-libpng=system"
+-      "--with-zlib=system"
+-      "--with-lcms=system"
+-      "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
+-      ++ lib.optional headless "--enable-headless-only"
+-      ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+-
+-    separateDebugInfo = true;
+-
+-    env.NIX_CFLAGS_COMPILE = "-Wno-error";
+-
+-    NIX_LDFLAGS = toString (lib.optionals (!headless) [
+-      "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      "-lgtk-3" "-lgio-2.0"
+-    ]);
+-
+-    # -j flag is explicitly rejected by the build system:
+-    #     Error: 'make -jN' is not supported, use 'make JOBS=N'
+-    # Note: it does not make build sequential. Build system
+-    # still runs in parallel.
+-    enableParallelBuilding = false;
+-
+-    buildFlags = [ "all" ];
+-
+-    postBuild = ''
+-      cd build/linux*
+-      make images
+-      cd -
+-    '';
+-
+-    installPhase = ''
+-      mkdir -p $out/lib
+-
+-      mv build/*/images/jdk $out/lib/openjdk
+-
+-      # Remove some broken manpages.
+-      rm -rf $out/lib/openjdk/man/ja*
+-
+-      # Mirror some stuff in top-level.
+-      mkdir -p $out/share
+-      ln -s $out/lib/openjdk/include $out/include
+-      ln -s $out/lib/openjdk/man $out/share/man
+-      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
+-
+-      # jni.h expects jni_md.h to be in the header search path.
+-      ln -s $out/include/linux/*_md.h $out/include/
+-
+-      # Remove crap from the installation.
+-      rm -rf $out/lib/openjdk/demo
+-      ${lib.optionalString headless ''
+-        rm $out/lib/openjdk/lib/{libjsound,libfontmanager}.so
+-      ''}
+-
+-      ln -s $out/lib/openjdk/bin $out/bin
+-    '';
+-
+-    preFixup = ''
+-      # Propagate the setJavaClassPath setup hook so that any package
+-      # that depends on the JDK has $CLASSPATH set up properly.
+-      mkdir -p $out/nix-support
+-      #TODO or printWords?  cf https://github.com/NixOS/nixpkgs/pull/27427#issuecomment-317293040
+-      echo -n "${setJavaClassPath}" > $out/nix-support/propagated-build-inputs
+-
+-      # Set JAVA_HOME automatically.
+-      mkdir -p $out/nix-support
+-      cat <<EOF > $out/nix-support/setup-hook
+-      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
+-      EOF
+-    '';
+-
+-    postFixup = ''
+-      # Build the set of output library directories to rpath against
+-      LIBDIRS=""
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        LIBDIRS="$(find $(eval echo \$$output) -name \*.so\* -exec dirname {} \+ | sort | uniq | tr '\n' ':'):$LIBDIRS"
+-      done
+-      # Add the local library paths to remove dependencies on the bootstrap
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        OUTPUTDIR=$(eval echo \$$output)
+-        BINLIBS=$(find $OUTPUTDIR/bin/ -type f; find $OUTPUTDIR -name \*.so\*)
+-        echo "$BINLIBS" | while read i; do
+-          patchelf --set-rpath "$LIBDIRS:$(patchelf --print-rpath "$i")" "$i" || true
+-          patchelf --shrink-rpath "$i" || true
+-        done
+-      done
+-    '';
+-
+-    disallowedReferences = [ openjdk-bootstrap ];
+-
+-    meta = (import ./meta.nix lib version) // { broken = true; };
+-
+-    passthru = {
+-      architecture = "";
+-      home = "${openjdk}/lib/openjdk";
+-      inherit gtk3;
+-    };
+-  };
+-in openjdk
+diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
+deleted file mode 100644
+index 4fc475edba64..000000000000
+--- a/pkgs/development/compilers/openjdk/15.nix
++++ /dev/null
+@@ -1,176 +0,0 @@
+-{ stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
+-, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
+-, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
+-, libXcursor, libXrandr, fontconfig, openjdk15-bootstrap
+-, setJavaClassPath
+-, headless ? false
+-, enableJavaFX ? false, openjfx
+-, enableGtk ? true, gtk3, glib
+-}:
+-
+-let
+-  version = {
+-    major = "15";
+-    update = ".0.1";
+-    build = "-ga";
+-    __toString = self: "${self.major}${self.update}${self.build}";
+-  };
+-
+-  # when building a headless jdk, also bootstrap it with a headless jdk
+-  openjdk-bootstrap = openjdk15-bootstrap.override { gtkSupport = !headless; };
+-
+-  openjdk = stdenv.mkDerivation {
+-    pname = "openjdk" + lib.optionalString headless "-headless";
+-    inherit version;
+-
+-    src = fetchurl {
+-      url = "https://hg.openjdk.java.net/jdk-updates/jdk${version.major}u/archive/jdk-${version}.tar.gz";
+-      sha256 = "1h8n5figc9q0k9p8b0qggyhvqagvxanfih1lj5j492c74cd1mx1l";
+-    };
+-
+-    nativeBuildInputs = [ pkg-config autoconf unzip zip file which ];
+-    buildInputs = [
+-      cpio perl zlib cups freetype alsa-lib libjpeg giflib
+-      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
+-      libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      gtk3 glib
+-    ];
+-
+-    patches = [
+-      ./fix-java-home-jdk10.patch
+-      ./read-truststore-from-env-jdk10.patch
+-      ./currency-date-range-jdk10.patch
+-      ./increase-javadoc-heap-jdk13.patch
+-      # -Wformat etc. are stricter in newer gccs, per
+-      # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79677
+-      # so grab the work-around from
+-      # https://src.fedoraproject.org/rpms/java-openjdk/pull-request/24
+-      (fetchurl {
+-        url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
+-        sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
+-      })
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      ./swing-use-gtk-jdk13.patch
+-    ];
+-
+-    prePatch = ''
+-      chmod +x configure
+-      patchShebangs --build configure
+-    '';
+-
+-    # JDK's build system attempts to specifically detect
+-    # and special-case WSL, and we don't want it to do that,
+-    # so pass the correct platform names explicitly
+-    configurePlatforms = ["build" "host"];
+-
+-    configureFlags = [
+-      "--with-boot-jdk=${openjdk-bootstrap.home}"
+-      "--with-version-pre="
+-      "--enable-unlimited-crypto"
+-      "--with-native-debug-symbols=internal"
+-      "--with-freetype=system"
+-      "--with-libjpeg=system"
+-      "--with-giflib=system"
+-      "--with-libpng=system"
+-      "--with-zlib=system"
+-      "--with-lcms=system"
+-      "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional headless "--enable-headless-only"
+-      ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+-
+-    separateDebugInfo = true;
+-
+-    env.NIX_CFLAGS_COMPILE = "-Wno-error";
+-
+-    NIX_LDFLAGS = toString (lib.optionals (!headless) [
+-      "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      "-lgtk-3" "-lgio-2.0"
+-    ]);
+-
+-    # -j flag is explicitly rejected by the build system:
+-    #     Error: 'make -jN' is not supported, use 'make JOBS=N'
+-    # Note: it does not make build sequential. Build system
+-    # still runs in parallel.
+-    enableParallelBuilding = false;
+-
+-    buildFlags = [ "all" ];
+-
+-    postBuild = ''
+-      cd build/linux*
+-      make images
+-      cd -
+-    '';
+-
+-    installPhase = ''
+-      mkdir -p $out/lib
+-
+-      mv build/*/images/jdk $out/lib/openjdk
+-
+-      # Remove some broken manpages.
+-      rm -rf $out/lib/openjdk/man/ja*
+-
+-      # Mirror some stuff in top-level.
+-      mkdir -p $out/share
+-      ln -s $out/lib/openjdk/include $out/include
+-      ln -s $out/lib/openjdk/man $out/share/man
+-      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
+-
+-      # jni.h expects jni_md.h to be in the header search path.
+-      ln -s $out/include/linux/*_md.h $out/include/
+-
+-      # Remove crap from the installation.
+-      rm -rf $out/lib/openjdk/demo
+-      ${lib.optionalString headless ''
+-        rm $out/lib/openjdk/lib/{libjsound,libfontmanager}.so
+-      ''}
+-
+-      ln -s $out/lib/openjdk/bin $out/bin
+-    '';
+-
+-    preFixup = ''
+-      # Propagate the setJavaClassPath setup hook so that any package
+-      # that depends on the JDK has $CLASSPATH set up properly.
+-      mkdir -p $out/nix-support
+-      #TODO or printWords?  cf https://github.com/NixOS/nixpkgs/pull/27427#issuecomment-317293040
+-      echo -n "${setJavaClassPath}" > $out/nix-support/propagated-build-inputs
+-
+-      # Set JAVA_HOME automatically.
+-      mkdir -p $out/nix-support
+-      cat <<EOF > $out/nix-support/setup-hook
+-      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
+-      EOF
+-    '';
+-
+-    postFixup = ''
+-      # Build the set of output library directories to rpath against
+-      LIBDIRS=""
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        LIBDIRS="$(find $(eval echo \$$output) -name \*.so\* -exec dirname {} \+ | sort | uniq | tr '\n' ':'):$LIBDIRS"
+-      done
+-      # Add the local library paths to remove dependencies on the bootstrap
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        OUTPUTDIR=$(eval echo \$$output)
+-        BINLIBS=$(find $OUTPUTDIR/bin/ -type f; find $OUTPUTDIR -name \*.so\*)
+-        echo "$BINLIBS" | while read i; do
+-          patchelf --set-rpath "$LIBDIRS:$(patchelf --print-rpath "$i")" "$i" || true
+-          patchelf --shrink-rpath "$i" || true
+-        done
+-      done
+-    '';
+-
+-    disallowedReferences = [ openjdk-bootstrap ];
+-
+-    pos = builtins.unsafeGetAttrPos "major" version;
+-    meta = import ./meta.nix lib version.major;
+-
+-    passthru = {
+-      architecture = "";
+-      home = "${openjdk}/lib/openjdk";
+-      inherit gtk3;
+-    };
+-  };
+-in openjdk
+diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
+deleted file mode 100644
+index 357cbb849aba..000000000000
+--- a/pkgs/development/compilers/openjdk/16.nix
++++ /dev/null
+@@ -1,181 +0,0 @@
+-{ stdenv, lib, fetchurl, fetchFromGitHub, bash, pkg-config, autoconf, cpio
+-, file, which, unzip, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib
+-, libpng, zlib, lcms2, libX11, libICE, libXrender, libXext, libXt, libXtst
+-, libXi, libXinerama, libXcursor, libXrandr, fontconfig, openjdk16-bootstrap
+-, setJavaClassPath
+-, headless ? false
+-, enableJavaFX ? false, openjfx
+-, enableGtk ? true, gtk3, glib
+-}:
+-
+-let
+-  version = {
+-    feature = "16";
+-    interim = ".0.2-ga";
+-    build = "1";
+-  };
+-
+-  # when building a headless jdk, also bootstrap it with a headless jdk
+-  openjdk-bootstrap = openjdk16-bootstrap.override { gtkSupport = !headless; };
+-
+-  openjdk = stdenv.mkDerivation {
+-    pname = "openjdk" + lib.optionalString headless "-headless";
+-    version = "${version.feature}${version.interim}+${version.build}";
+-
+-    src = fetchFromGitHub {
+-      owner = "openjdk";
+-      repo = "jdk${version.feature}u";
+-      rev = "jdk-${version.feature}${version.interim}";
+-      # rev = "jdk-${version.feature}${version.interim}+${version.build}";
+-      sha256 = "sha256-/8XHNrf9joCCXMCyPncT54JhqlF+KBL7eAf8hUW/BxU=";
+-    };
+-
+-    nativeBuildInputs = [ pkg-config autoconf unzip ];
+-    buildInputs = [
+-      cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
+-      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
+-      libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      gtk3 glib
+-    ];
+-
+-    patches = [
+-      ./fix-java-home-jdk10.patch
+-      ./read-truststore-from-env-jdk10.patch
+-      ./currency-date-range-jdk10.patch
+-      ./increase-javadoc-heap-jdk13.patch
+-      # -Wformat etc. are stricter in newer gccs, per
+-      # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79677
+-      # so grab the work-around from
+-      # https://src.fedoraproject.org/rpms/java-openjdk/pull-request/24
+-      (fetchurl {
+-        url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
+-        sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
+-      })
+-      ./fix-glibc-2.34.patch
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      ./swing-use-gtk-jdk13.patch
+-    ];
+-
+-    prePatch = ''
+-      chmod +x configure
+-      patchShebangs --build configure
+-    '';
+-
+-    # JDK's build system attempts to specifically detect
+-    # and special-case WSL, and we don't want it to do that,
+-    # so pass the correct platform names explicitly
+-    configurePlatforms = ["build" "host"];
+-
+-    configureFlags = [
+-      "--with-boot-jdk=${openjdk-bootstrap.home}"
+-      "--with-version-build=${version.build}"
+-      "--with-version-opt=nixos"
+-      "--with-version-pre="
+-      "--enable-unlimited-crypto"
+-      "--with-native-debug-symbols=internal"
+-      "--with-freetype=system"
+-      "--with-libjpeg=system"
+-      "--with-giflib=system"
+-      "--with-libpng=system"
+-      "--with-zlib=system"
+-      "--with-lcms=system"
+-      "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional headless "--enable-headless-only"
+-      ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+-
+-    separateDebugInfo = true;
+-
+-    env.NIX_CFLAGS_COMPILE = "-Wno-error";
+-
+-    NIX_LDFLAGS = toString (lib.optionals (!headless) [
+-      "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
+-    ] ++ lib.optionals (!headless && enableGtk) [
+-      "-lgtk-3" "-lgio-2.0"
+-    ]);
+-
+-    # -j flag is explicitly rejected by the build system:
+-    #     Error: 'make -jN' is not supported, use 'make JOBS=N'
+-    # Note: it does not make build sequential. Build system
+-    # still runs in parallel.
+-    enableParallelBuilding = false;
+-
+-    buildFlags = [ "all" ];
+-
+-    postBuild = ''
+-      cd build/linux*
+-      make images
+-      cd -
+-    '';
+-
+-    installPhase = ''
+-      mkdir -p $out/lib
+-
+-      mv build/*/images/jdk $out/lib/openjdk
+-
+-      # Remove some broken manpages.
+-      rm -rf $out/lib/openjdk/man/ja*
+-
+-      # Mirror some stuff in top-level.
+-      mkdir -p $out/share
+-      ln -s $out/lib/openjdk/include $out/include
+-      ln -s $out/lib/openjdk/man $out/share/man
+-      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
+-
+-      # jni.h expects jni_md.h to be in the header search path.
+-      ln -s $out/include/linux/*_md.h $out/include/
+-
+-      # Remove crap from the installation.
+-      rm -rf $out/lib/openjdk/demo
+-      ${lib.optionalString headless ''
+-        rm $out/lib/openjdk/lib/{libjsound,libfontmanager}.so
+-      ''}
+-
+-      ln -s $out/lib/openjdk/bin $out/bin
+-    '';
+-
+-    preFixup = ''
+-      # Propagate the setJavaClassPath setup hook so that any package
+-      # that depends on the JDK has $CLASSPATH set up properly.
+-      mkdir -p $out/nix-support
+-      #TODO or printWords?  cf https://github.com/NixOS/nixpkgs/pull/27427#issuecomment-317293040
+-      echo -n "${setJavaClassPath}" > $out/nix-support/propagated-build-inputs
+-
+-      # Set JAVA_HOME automatically.
+-      mkdir -p $out/nix-support
+-      cat <<EOF > $out/nix-support/setup-hook
+-      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
+-      EOF
+-    '';
+-
+-    postFixup = ''
+-      # Build the set of output library directories to rpath against
+-      LIBDIRS=""
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        LIBDIRS="$(find $(eval echo \$$output) -name \*.so\* -exec dirname {} \+ | sort | uniq | tr '\n' ':'):$LIBDIRS"
+-      done
+-      # Add the local library paths to remove dependencies on the bootstrap
+-      for output in $(getAllOutputNames); do
+-        if [ "$output" = debug ]; then continue; fi
+-        OUTPUTDIR=$(eval echo \$$output)
+-        BINLIBS=$(find $OUTPUTDIR/bin/ -type f; find $OUTPUTDIR -name \*.so\*)
+-        echo "$BINLIBS" | while read i; do
+-          patchelf --set-rpath "$LIBDIRS:$(patchelf --print-rpath "$i")" "$i" || true
+-          patchelf --shrink-rpath "$i" || true
+-        done
+-      done
+-    '';
+-
+-    disallowedReferences = [ openjdk-bootstrap ];
+-
+-    pos = builtins.unsafeGetAttrPos "feature" version;
+-    meta = import ./meta.nix lib version.feature;
+-
+-    passthru = {
+-      architecture = "";
+-      home = "${openjdk}/lib/openjdk";
+-      inherit gtk3;
+-    };
+-  };
+-in openjdk
+diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+deleted file mode 100644
+index 77c8e4678d6c..000000000000
+--- a/pkgs/development/compilers/openjdk/openjfx/15.nix
++++ /dev/null
+@@ -1,129 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, writeText, openjdk11_headless, gradle_6
+-, pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib
+-, ffmpeg_4-headless, python3, ruby
+-, withMedia ? true
+-, withWebKit ? false
+-}:
+-
+-let
+-  major = "15";
+-  update = ".0.1";
+-  build = "+1";
+-  repover = "${major}${update}${build}";
+-  gradle_ = (gradle_6.override {
+-    java = openjdk11_headless;
+-  });
+-
+-  makePackage = args: stdenv.mkDerivation ({
+-    version = "${major}${update}${build}";
+-
+-    src = fetchFromGitHub {
+-      owner = "openjdk";
+-      repo = "jfx";
+-      rev = repover;
+-      sha256 = "019glq8rhn6amy3n5jc17vi2wpf1pxpmmywvyz1ga8n09w7xscq1";
+-    };
+-
+-    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless ];
+-    nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
+-
+-    dontUseCmakeConfigure = true;
+-
+-    config = writeText "gradle.properties" (''
+-      CONF = Release
+-      JDK_HOME = ${openjdk11_headless.home}
+-    '' + args.gradleProperties or "");
+-
+-    env.NIX_CFLAGS_COMPILE = toString [
+-      #avoids errors about deprecation of GTypeDebugFlags, GTimeVal, etc.
+-      "-DGLIB_DISABLE_DEPRECATION_WARNINGS"
+-
+-      # gstreamer workaround for -fno-common toolchains:
+-      #   ld: gsttypefindelement.o:(.bss._gst_disable_registry_cache+0x0): multiple definition of
+-      #     `_gst_disable_registry_cache'; gst.o:(.bss._gst_disable_registry_cache+0x0): first defined here
+-      "-fcommon"
+-    ];
+-
+-    buildPhase = ''
+-      runHook preBuild
+-
+-      export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
+-      export GRADLE_USER_HOME=$(mktemp -d)
+-      ln -s $config gradle.properties
+-      export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
+-      gradle --no-daemon $gradleFlags sdk
+-
+-      runHook postBuild
+-    '';
+-  } // args);
+-
+-  # Fake build to pre-download deps into fixed-output derivation.
+-  # We run nearly full build because I see no other way to download everything that's needed.
+-  # Anyone who knows a better way?
+-  deps = makePackage {
+-    pname = "openjfx-deps";
+-
+-    # perl code mavenizes pathes (com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar -> com/squareup/okio/okio/1.13.0/okio-1.13.0.jar)
+-    installPhase = ''
+-      find $GRADLE_USER_HOME -type f -regex '.*/modules.*\.\(jar\|pom\)' \
+-        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
+-        | sh
+-      rm -rf $out/tmp
+-    '';
+-
+-    outputHashAlgo = "sha256";
+-    outputHashMode = "recursive";
+-    outputHash = "sha256-fGLTMM9s/Vn7eMzn6OQR3tL0cGbAYc7c4J4/aW3JvkI=";
+-  };
+-
+-in makePackage {
+-  pname = "openjfx-modular-sdk";
+-
+-  gradleProperties = ''
+-    COMPILE_MEDIA = ${lib.boolToString withMedia}
+-    COMPILE_WEBKIT = ${lib.boolToString withWebKit}
+-  '';
+-
+-  preBuild = ''
+-    swtJar="$(find ${deps} -name org.eclipse.swt\*.jar)"
+-    substituteInPlace build.gradle \
+-      --replace 'mavenCentral()' 'mavenLocal(); maven { url uri("${deps}") }' \
+-      --replace 'name: SWT_FILE_NAME' "files('$swtJar')"
+-  '';
+-
+-  installPhase = ''
+-    cp -r build/modular-sdk $out
+-  '';
+-
+-  # glib-2.62 deprecations
+-  # -fcommon: gstreamer workaround for -fno-common toolchains:
+-  #   ld: gsttypefindelement.o:(.bss._gst_disable_registry_cache+0x0): multiple definition of
+-  #     `_gst_disable_registry_cache'; gst.o:(.bss._gst_disable_registry_cache+0x0): first defined here
+-  env.NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS -fcommon";
+-
+-  stripDebugList = [ "." ];
+-
+-  postFixup = ''
+-    # Remove references to bootstrap.
+-    export openjdkOutPath='${openjdk11_headless.outPath}'
+-    find "$out" -name \*.so | while read lib; do
+-      new_refs="$(patchelf --print-rpath "$lib" | perl -pe 's,:?\Q$ENV{openjdkOutPath}\E[^:]*,,')"
+-      patchelf --set-rpath "$new_refs" "$lib"
+-    done
+-  '';
+-
+-  disallowedReferences = [ openjdk11_headless ];
+-
+-  passthru.deps = deps;
+-
+-  meta = with lib; {
+-    homepage = "http://openjdk.java.net/projects/openjfx/";
+-    license = licenses.gpl2;
+-    description = "Next-generation Java client toolkit";
+-    maintainers = with maintainers; [ abbradar ];
+-    knownVulnerabilities = [
+-      "This OpenJFX version has reached its end of life."
+-    ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a2473d767fde..4dd6c8d0fd7e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -68,6 +68,26 @@ mapAliases ({
+   acousticbrainz-client = throw "acousticbrainz-client has been removed since the AcousticBrainz project has been shut down"; # Added 2024-06-04
+   adtool = throw "'adtool' has been removed, as it was broken and unmaintained";
+   adom = throw "'adom' has been removed, as it was broken and unmaintained"; # added 2024-05-09
++  adoptopenjdk-bin = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `temurin-bin`"; # Added 2024-05-09
++  adoptopenjdk-bin-17-packages-darwin = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `temurin-bin-17`."; # Added 2024-05-09
++  adoptopenjdk-bin-17-packages-linux = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `temurin-bin-17`."; # Added 2024-05-09
++  adoptopenjdk-hotspot-bin-11 = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `temurin-bin-11`."; # Added 2024-05-09
++  adoptopenjdk-hotspot-bin-15 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 15 is also EOL. Consider using `temurin-bin-17`."; # Added 2024-05-09
++  adoptopenjdk-hotspot-bin-16 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 16 is also EOL. Consider using `temurin-bin-17` or `temurin-bin-16`."; # Added 2024-05-09
++  adoptopenjdk-hotspot-bin-8 = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `temurin-bin-8`."; # Added 2024-05-09
++  adoptopenjdk-jre-bin = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `temurin-jre-bin`."; # Added 2024-05-09
++  adoptopenjdk-jre-hotspot-bin-11 = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `temurin-jre-bin-11`."; # Added 2024-05-09
++  adoptopenjdk-jre-hotspot-bin-15 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 15 is also EOL. Consider using `temurin-jre-bin-17`."; # Added 2024-05-09
++  adoptopenjdk-jre-hotspot-bin-16 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 16 is also EOL. Consider using `temurin-jre-bin-17` or `temurin-jre-bin-16`."; # Added 2024-05-09
++  adoptopenjdk-jre-hotspot-bin-8 = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `temurin-jre-bin-8`."; # Added 2024-05-09
++  adoptopenjdk-jre-openj9-bin-11 = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `semeru-jre-bin-11`."; # Added 2024-05-09
++  adoptopenjdk-jre-openj9-bin-15 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 15 is also EOL. Consider using `semeru-jre-bin-17`."; # Added 2024-05-09
++  adoptopenjdk-jre-openj9-bin-16 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 16 is also EOL. Consider using `semeru-jre-bin-17` or `semeru-jre-bin-16`."; # Added 2024-05-09
++  adoptopenjdk-jre-openj9-bin-8 = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `semeru-jre-bin-8`."; # Added 2024-05-09
++  adoptopenjdk-openj9-bin-11 = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `semeru-bin-11`."; # Added 2024-05-09
++  adoptopenjdk-openj9-bin-15 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 15 is also EOL. Consider using `semeru-bin-17`."; # Added 2024-05-09
++  adoptopenjdk-openj9-bin-16 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 16 is also EOL. Consider using `semeru-bin-17` or `semeru-bin-16`"; # Added 2024-05-09
++  adoptopenjdk-openj9-bin-8 = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `semeru-bin-8`."; # Added 2024-05-09
+   advcpmv = throw "'advcpmv' has been removed, as it is not being actively maintained and break recent coreutils."; # Added 2024-03-29
+   # Post 24.11 branch-off, this should throw an error
+   addOpenGLRunpath = addDriverRunpath; # Added 2024-05-25
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5500cafd7a05..2d8398dcbe47 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14947,32 +14947,6 @@ with pkgs;
+   semeru-bin = semeru-bin-21;
+   semeru-jre-bin = semeru-jre-bin-21;
  
--  nativeBuildInputs = [ adoptopenjdk-jre-bin makeWrapper ];
-+  nativeBuildInputs = [ temurin-jre-bin-17 makeWrapper ];
- 
-   src = fetchurl {
-     url = "https://web.archive.org/web/20240314222506/https://files.gokgs.com/javaBin/cgoban.jar";
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
-     install -D $src $out/lib/cgoban.jar
--    makeWrapper ${adoptopenjdk-jre-bin}/bin/java $out/bin/cgoban --add-flags "-jar $out/lib/cgoban.jar"
-+    makeWrapper ${temurin-jre-bin-17}/bin/java $out/bin/cgoban --add-flags "-jar $out/lib/cgoban.jar"
-     runHook postInstall
-   '';
- 
-@@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.free;
-     maintainers = with maintainers; [ savannidgerinel ];
--    platforms = adoptopenjdk-jre-bin.meta.platforms;
-+    platforms = temurin-jre-bin-17.meta.platforms;
+-  adoptopenjdk-bin-17-packages-linux = import ../development/compilers/adoptopenjdk-bin/jdk17-linux.nix { inherit stdenv lib; };
+-  adoptopenjdk-bin-17-packages-darwin = import ../development/compilers/adoptopenjdk-bin/jdk17-darwin.nix { inherit lib; };
+-
+-  adoptopenjdk-hotspot-bin-16 = javaPackages.compiler.adoptopenjdk-16.jdk-hotspot;
+-  adoptopenjdk-jre-hotspot-bin-16 = javaPackages.compiler.adoptopenjdk-16.jre-hotspot;
+-  adoptopenjdk-openj9-bin-16 = javaPackages.compiler.adoptopenjdk-16.jdk-openj9;
+-  adoptopenjdk-jre-openj9-bin-16 = javaPackages.compiler.adoptopenjdk-16.jre-openj9;
+-
+-  adoptopenjdk-hotspot-bin-15 = javaPackages.compiler.adoptopenjdk-15.jdk-hotspot;
+-  adoptopenjdk-jre-hotspot-bin-15 = javaPackages.compiler.adoptopenjdk-15.jre-hotspot;
+-  adoptopenjdk-openj9-bin-15 = javaPackages.compiler.adoptopenjdk-15.jdk-openj9;
+-  adoptopenjdk-jre-openj9-bin-15 = javaPackages.compiler.adoptopenjdk-15.jre-openj9;
+-
+-  adoptopenjdk-hotspot-bin-11 = javaPackages.compiler.adoptopenjdk-11.jdk-hotspot;
+-  adoptopenjdk-jre-hotspot-bin-11 = javaPackages.compiler.adoptopenjdk-11.jre-hotspot;
+-  adoptopenjdk-openj9-bin-11 = javaPackages.compiler.adoptopenjdk-11.jdk-openj9;
+-  adoptopenjdk-jre-openj9-bin-11 = javaPackages.compiler.adoptopenjdk-11.jre-openj9;
+-
+-  adoptopenjdk-hotspot-bin-8 = javaPackages.compiler.adoptopenjdk-8.jdk-hotspot;
+-  adoptopenjdk-jre-hotspot-bin-8 = javaPackages.compiler.adoptopenjdk-8.jre-hotspot;
+-  adoptopenjdk-openj9-bin-8 = javaPackages.compiler.adoptopenjdk-8.jdk-openj9;
+-  adoptopenjdk-jre-openj9-bin-8 = javaPackages.compiler.adoptopenjdk-8.jre-openj9;
+-
+-  adoptopenjdk-bin = adoptopenjdk-hotspot-bin-11;
+-  adoptopenjdk-jre-bin = adoptopenjdk-jre-hotspot-bin-11;
+-
+   adoptopenjdk-icedtea-web = callPackage ../development/compilers/adoptopenjdk-icedtea-web {
+     jdk = jdk8;
    };
- }
+@@ -15887,7 +15861,7 @@ with pkgs;
+ 
+   hugs = callPackage ../development/interpreters/hugs { };
+ 
+-  inherit (javaPackages) openjfx11 openjfx15 openjfx17 openjfx19 openjfx20 openjfx21 openjfx22;
++  inherit (javaPackages) openjfx11 openjfx17 openjfx19 openjfx20 openjfx21 openjfx22;
+   openjfx = openjfx17;
+ 
+   openjdk8-bootstrap = javaPackages.compiler.openjdk8-bootstrap;
+diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+index b033b440018b..aeadc874afdc 100644
+--- a/pkgs/top-level/java-packages.nix
++++ b/pkgs/top-level/java-packages.nix
+@@ -4,7 +4,6 @@ with pkgs;
+ 
+ let
+   openjfx11 = callPackage ../development/compilers/openjdk/openjfx/11.nix { };
+-  openjfx15 = callPackage ../development/compilers/openjdk/openjfx/15.nix { };
+   openjfx17 = callPackage ../development/compilers/openjdk/openjfx/17.nix { };
+   openjfx19 = callPackage ../development/compilers/openjdk/openjfx/19.nix { };
+   openjfx20 = callPackage ../development/compilers/openjdk/openjfx/20.nix { };
+@@ -12,44 +11,9 @@ let
+   openjfx22 = callPackage ../development/compilers/openjdk/openjfx/22.nix { };
+ 
+ in {
+-  inherit openjfx11 openjfx15 openjfx17 openjfx19 openjfx20 openjfx21 openjfx22;
++  inherit openjfx11 openjfx17 openjfx19 openjfx20 openjfx21 openjfx22;
+ 
+   compiler = let
+-
+-    bootstrapArgs = {
+-      openjfx = openjfx11; /* need this despite next line :-( */
+-      enableJavaFX = false;
+-      headless = true;
+-    };
+-
+-    mkAdoptopenjdk = path-linux: path-darwin: let
+-      package-linux  = import path-linux { inherit stdenv lib; };
+-      package-darwin = import path-darwin { inherit lib; };
+-      package = if stdenv.isLinux
+-        then package-linux
+-        else package-darwin;
+-    in {
+-      inherit package-linux package-darwin;
+-      __attrsFailEvaluation = true;
+-
+-      jdk-hotspot = callPackage package.jdk-hotspot {};
+-      jre-hotspot = callPackage package.jre-hotspot {};
+-    } // lib.optionalAttrs (package?jdk-openj9) {
+-      jdk-openj9  = callPackage package.jdk-openj9  {};
+-    } // lib.optionalAttrs (package?jre-openj9) {
+-      jre-openj9  = callPackage package.jre-openj9  {};
+-    };
+-
+-    mkBootstrap = adoptopenjdk: path: args:
+-      /* adoptopenjdk not available for i686, so fall back to our old builds for bootstrapping */
+-      if   !stdenv.hostPlatform.isi686
+-      then
+-        # only linux has the gtkSupport option
+-        if stdenv.isLinux
+-        then adoptopenjdk.jdk-hotspot.override { gtkSupport = false; }
+-        else adoptopenjdk.jdk-hotspot
+-      else callPackage path args;
+-
+     mkOpenjdk = path-linux: path-darwin: args:
+       if stdenv.isLinux
+       then mkOpenjdkLinuxOnly path-linux args
+@@ -64,84 +28,16 @@ in {
+     };
+ 
+   in rec {
+-    adoptopenjdk-8 = mkAdoptopenjdk
+-      ../development/compilers/adoptopenjdk-bin/jdk8-linux.nix
+-      ../development/compilers/adoptopenjdk-bin/jdk8-darwin.nix;
+-
+-    adoptopenjdk-11 = mkAdoptopenjdk
+-      ../development/compilers/adoptopenjdk-bin/jdk11-linux.nix
+-      ../development/compilers/adoptopenjdk-bin/jdk11-darwin.nix;
+-
+-    adoptopenjdk-13 = mkAdoptopenjdk
+-      ../development/compilers/adoptopenjdk-bin/jdk13-linux.nix
+-      ../development/compilers/adoptopenjdk-bin/jdk13-darwin.nix;
+-
+-    adoptopenjdk-14 = mkAdoptopenjdk
+-      ../development/compilers/adoptopenjdk-bin/jdk14-linux.nix
+-      ../development/compilers/adoptopenjdk-bin/jdk14-darwin.nix;
+-
+-    adoptopenjdk-15 = mkAdoptopenjdk
+-      ../development/compilers/adoptopenjdk-bin/jdk15-linux.nix
+-      ../development/compilers/adoptopenjdk-bin/jdk15-darwin.nix;
+-
+-    adoptopenjdk-16 = mkAdoptopenjdk
+-      ../development/compilers/adoptopenjdk-bin/jdk16-linux.nix
+-      ../development/compilers/adoptopenjdk-bin/jdk16-darwin.nix;
+-
+-    adoptopenjdk-17 = mkAdoptopenjdk
+-      ../development/compilers/adoptopenjdk-bin/jdk17-linux.nix
+-      ../development/compilers/adoptopenjdk-bin/jdk17-darwin.nix;
+-
+     corretto11 = callPackage ../development/compilers/corretto/11.nix { };
+     corretto17 = callPackage ../development/compilers/corretto/17.nix { };
+     corretto19 = callPackage ../development/compilers/corretto/19.nix { };
+     corretto21 = callPackage ../development/compilers/corretto/21.nix { };
+ 
+-    openjdk8-bootstrap = mkBootstrap adoptopenjdk-8
+-      ../development/compilers/openjdk/bootstrap.nix
+-      { version = "8"; };
+-
+-    openjdk11-bootstrap = mkBootstrap adoptopenjdk-11
+-      ../development/compilers/openjdk/bootstrap.nix
+-      { version = "10"; };
+-
+-    openjdk13-bootstrap = mkBootstrap adoptopenjdk-13
+-      ../development/compilers/openjdk/12.nix
+-      (bootstrapArgs // {
+-        inherit openjdk11-bootstrap;
+-        /* build segfaults with gcc9 or newer, so use gcc8 like Debian does */
+-        stdenv = gcc8Stdenv;
+-      });
+-
+-    openjdk14-bootstrap = mkBootstrap adoptopenjdk-14
+-      ../development/compilers/openjdk/13.nix
+-      (bootstrapArgs // {
+-        inherit openjdk13-bootstrap;
+-      });
+-
+-    openjdk15-bootstrap = mkBootstrap adoptopenjdk-15
+-      ../development/compilers/openjdk/14.nix
+-      (bootstrapArgs // {
+-        inherit openjdk14-bootstrap;
+-      });
+-
+-    openjdk16-bootstrap = mkBootstrap adoptopenjdk-16
+-      ../development/compilers/openjdk/15.nix
+-      (bootstrapArgs // {
+-        inherit openjdk15-bootstrap;
+-      });
+-
+-    openjdk17-bootstrap = mkBootstrap adoptopenjdk-17
+-      ../development/compilers/openjdk/16.nix
+-      (bootstrapArgs // {
+-        inherit openjdk16-bootstrap;
+-      });
+-
+-    openjdk18-bootstrap = mkBootstrap adoptopenjdk-17
+-      ../development/compilers/openjdk/17.nix
+-      (bootstrapArgs // {
+-        inherit openjdk17-bootstrap;
+-      });
++    openjdk8-bootstrap = temurin-bin.jdk-8;
++
++    openjdk11-bootstrap = temurin-bin.jdk-11;
++
++    openjdk17-bootstrap = temurin-bin.jdk-17;
+ 
+     openjdk8 = mkOpenjdk
+       ../development/compilers/openjdk/8.nix
+@@ -153,32 +49,6 @@ in {
+       ../development/compilers/zulu/11.nix
+       { openjfx = openjfx11; };
+ 
+-    openjdk12 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/12.nix {
+-        /* build segfaults with gcc9 or newer, so use gcc8 like Debian does */
+-        stdenv = gcc8Stdenv;
+-        openjfx = openjfx11;
+-    };
+-
+-    openjdk13 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/13.nix {
+-      inherit openjdk13-bootstrap;
+-      openjfx = openjfx11;
+-    };
+-
+-    openjdk14 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/14.nix {
+-      inherit openjdk14-bootstrap;
+-      openjfx = openjfx11;
+-    };
+-
+-    openjdk15 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/15.nix {
+-      inherit openjdk15-bootstrap;
+-      openjfx = openjfx15;
+-    };
+-
+-    openjdk16 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/16.nix {
+-      inherit openjdk16-bootstrap;
+-      openjfx = openjfx15;
+-    };
+-
+     openjdk17 = mkOpenjdk
+       ../development/compilers/openjdk/17.nix
+       ../development/compilers/zulu/17.nix
+@@ -191,7 +61,7 @@ in {
+       ../development/compilers/openjdk/18.nix
+       ../development/compilers/zulu/18.nix
+       {
+-        inherit openjdk18-bootstrap;
++        openjdk18-bootstrap = temurin-bin.jdk-18;
+         openjfx = openjfx17;
+       };
+ 

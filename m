@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/56] ols: 0-unstable-2024-04-28 -> 0-unstable-2024-05-06
-Date: Fri, 10 May 2024 14:58:30 +0000
-Message-ID: <310607.patch.0a95f1e6a722@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/56] consul-template: 0.37.5 -> 0.37.6
+Date: Fri, 10 May 2024 14:58:31 +0000
+Message-ID: <310607.patch.3dce926637af@nixpkgs.nixlore.dev>
 In-Reply-To: <310607@nixpkgs.nixlore.dev>
 References: <310607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/0a95f1e6a72272ba363adf3b1386ed9c90947afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/3dce926637afa80181c042561fa0956939d65cd1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ols/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/system/consul-template/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ols/default.nix b/pkgs/development/tools/ols/default.nix
-index ecc5a54778ff..d4ad7f36dc4b 100644
---- a/pkgs/development/tools/ols/default.nix
-+++ b/pkgs/development/tools/ols/default.nix
+diff --git a/pkgs/tools/system/consul-template/default.nix b/pkgs/tools/system/consul-template/default.nix
+index 5494b699ed4a..d9571cfcaa8d 100644
+--- a/pkgs/tools/system/consul-template/default.nix
++++ b/pkgs/tools/system/consul-template/default.nix
 @@ -2,13 +2,13 @@
  
- stdenv.mkDerivation {
-   pname = "ols";
--  version = "0-unstable-2024-04-28";
-+  version = "0-unstable-2024-05-06";
+ buildGoModule rec {
+   pname = "consul-template";
+-  version = "0.37.5";
++  version = "0.37.6";
  
    src = fetchFromGitHub {
-     owner = "DanielGavin";
-     repo = "ols";
--    rev = "49a63471d91120a23ec86f1621e99155d1be55c2";
--    hash = "sha256-fHCSPqeN24QbCzwMCLtvK5YnR0ExveDvXRuWL2nHt8M=";
-+    rev = "5c646656e988ddcdaee09f1bea666dc00ea2ea4d";
-+    hash = "sha256-W8D+szu4+mDYwDLWvGRL3ICZ9Dr93pFweEO2+0awHfo=";
+     owner = "hashicorp";
+     repo = "consul-template";
+     rev = "v${version}";
+-    hash = "sha256-vUNOk0lvlI2K8tIgQVWDDkTwvO5gh9xnkdkx//vP1/U=";
++    hash = "sha256-YkhU8BFSQpYUfgB5CxtaRJOghfH1uu1gpvArIeWHXEI=";
    };
  
-   passthru.updateScript = unstableGitUpdater {
+   vendorHash = "sha256-3Z8EiO48+OAg/TnoKUuokLBSXnUUrxe8ZgE1nrILFSg=";

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ThePinkUnicorn6" <ThePinkUnicorn6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrib24: init at 1.0.4
-Date: Fri, 10 May 2024 09:03:55 +0000
-Message-ID: <292150.merged.1715331835@nixpkgs.nixlore.dev>
-In-Reply-To: <292150@nixpkgs.nixlore.dev>
-References: <292150@nixpkgs.nixlore.dev>
+Subject: Re: FIDO2 fails on firefox
+Date: Fri, 10 May 2024 14:26:13 +0000
+Message-ID: <292134.c2104707219@nixpkgs.nixlore.dev>
+In-Reply-To: <292134@nixpkgs.nixlore.dev>
+References: <292134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292150
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292134#issuecomment-2104707219
+X-GitHub-Login: ThePinkUnicorn6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 250bbcd0c45da0788954e779d9752ccc9f7477ba.
+Hi @fabianhjr, I gave what you suggested a go but unfortunately it did not make a difference to the result. Thanks for the suggestion though.

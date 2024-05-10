@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: remove Exec=<absolute path> in desktop entries
-Date: Fri, 10 May 2024 17:18:05 +0000
-Message-ID: <308324.c2104985304@nixpkgs.nixlore.dev>
-In-Reply-To: <308324@nixpkgs.nixlore.dev>
-References: <308324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: build from source
+Date: Fri, 10 May 2024 19:02:35 +0000
+Message-ID: <308097.c2105126678@nixpkgs.nixlore.dev>
+In-Reply-To: <308097@nixpkgs.nixlore.dev>
+References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308324#issuecomment-2104985304
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2105126678
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608: consider filing [an issue upstream](https://gitlab.com/ubports/development/core/lomiri-app-launch).
+Hey @PassiveLemon I'm not sure how ideal this is but maybe as a temporary solution til a solution is found for the source package not working properly; we could target the ALVR nixpkg to the [nightly builds](https://github.com/Meister1593/ALVR-nightly/releases)? Those still have appimage release files

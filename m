@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BUG: universal-android-debloater gui does not display any font
-Date: Fri, 10 May 2024 13:11:00 +0000
-Message-ID: <297161.c2104585040@nixpkgs.nixlore.dev>
-In-Reply-To: <297161@nixpkgs.nixlore.dev>
-References: <297161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra_unstable: 2023-12-24 -> 2024-03-08, use nix_2_20
+Date: Fri, 10 May 2024 13:21:22 +0000
+Message-ID: <297392.c2104600760@nixpkgs.nixlore.dev>
+In-Reply-To: <297392@nixpkgs.nixlore.dev>
+References: <297392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297161#issuecomment-2104585040
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297392#issuecomment-2104600760
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ran `nix shell "github:nixos/nixpkgs/nixos-unstable#universal-android-debloater"`
-which seems to get it working
+Probably time to update again. Pinning is done since hydra only supports one version of nix generally, they're tightly coupled.

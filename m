@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.luajr:
-Date: Fri, 10 May 2024 11:42:58 +0000
-Message-ID: <307191.merged.1715341378@nixpkgs.nixlore.dev>
-In-Reply-To: <307191@nixpkgs.nixlore.dev>
-References: <307191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuifimanager: Add experimental drag and drop support
+Date: Fri, 10 May 2024 15:03:53 +0000
+Message-ID: <307508.c2104770082@nixpkgs.nixlore.dev>
+In-Reply-To: <307508@nixpkgs.nixlore.dev>
+References: <307508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307191
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307508#issuecomment-2104770082
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4924b4093ba7e429ed95361edeb1325e7a4c5de5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1629

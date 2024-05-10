@@ -1,17 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Upgrade beancount-black and beancount-parser
-Date: Fri, 10 May 2024 09:07:48 +0000
-Message-ID: <310502.c2104241289@nixpkgs.nixlore.dev>
-In-Reply-To: <310502@nixpkgs.nixlore.dev>
-References: <310502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: init at 1.5.3
+Date: Fri, 10 May 2024 09:07:49 +0000
+Message-ID: <310534.r2049661274@nixpkgs.nixlore.dev>
+In-Reply-To: <310534@nixpkgs.nixlore.dev>
+References: <310534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310502#issuecomment-2104241289
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310534#pullrequestreview-2049661274
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking the time to do this @fangpenlin, I didn't have the time to do it before this week-end.
+Approved.
 
-As pointed out by @kirillrdy, please follow our commit conventions :-).
+thank you!
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

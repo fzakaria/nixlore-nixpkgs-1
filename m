@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fbneo: 0-unstable-2026-11-30 -> 0-unstable-2026-12-11
-Date: Sat, 12 Dec 2026 09:08:41 +0000
-Message-ID: <601207.patch.74a6786fba49@nixpkgs.nixlore.dev>
-In-Reply-To: <601207@nixpkgs.nixlore.dev>
-References: <601207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.peco: 0.0.29 -> 0.0.30
+Date: Fri, 10 May 2024 10:37:50 +0000
+Message-ID: <310556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601207/commits/74a6786fba499bd6adbc244fe75c239ff270caf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310556
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/fbneo.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/fbneo.nix b/pkgs/by-name/li/libretroPackages/cores/fbneo.nix
-index 13e42434fc36..0cadd4ed7821 100644
---- a/pkgs/by-name/li/libretroPackages/cores/fbneo.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/fbneo.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fbneo";
--  version = "0-unstable-2026-11-30";
-+  version = "0-unstable-2026-12-11";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fbneo";
--    rev = "20acf9f515c7e3f6efa48c10b5dd5b180db709af";
--    hash = "sha256-XLtRSGqkHddIA5hPeOGbeBtGW+wqpnTLyypUon0pbQc=";
-+    rev = "9ca62cec02f6b9a59213bfb510ab42951c1d27a3";
-+    hash = "sha256-5jLHG5EBTW21b5vK0Q+NwKyXLIXS09OyfvJ8C2b/CeI=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310556
+base-commit: 9989573986c48f0e7b82b72c8fcb449d51f1a6b6

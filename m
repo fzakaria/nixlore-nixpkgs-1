@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fin444" <fin444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.75 -> 0.76
-Date: Thu, 02 May 2024 17:12:28 +0000
-Message-ID: <290499.c2091094766@nixpkgs.nixlore.dev>
-In-Reply-To: <290499@nixpkgs.nixlore.dev>
-References: <290499@nixpkgs.nixlore.dev>
+Subject: Re: Misleading name for `services.snapper.snapshotInterval` option
+Date: Fri, 10 May 2024 00:09:11 +0000
+Message-ID: <290519.c2103629264@nixpkgs.nixlore.dev>
+In-Reply-To: <290519@nixpkgs.nixlore.dev>
+References: <290519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290499#issuecomment-2091094766
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290519#issuecomment-2103629264
+X-GitHub-Login: fin444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #308571
+Notifying maintainer: @markuskowa

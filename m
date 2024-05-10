@@ -1,51 +1,81 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform: --frozen -> --offline
-Date: Fri, 10 May 2024 16:27:01 +0000
-Message-ID: <310632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform: --frozen -> --offline
+Date: Fri, 10 May 2024 16:27:02 +0000
+Message-ID: <310632.patch.ad95d82a12e7@nixpkgs.nixlore.dev>
+In-Reply-To: <310632@nixpkgs.nixlore.dev>
+References: <310632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310632/commits/ad95d82a12e7cacf662ad56b62760cbf2a72c790
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-**Should wait until breaking changes are allowed again.**
-
---frozen is stricter than we need in Nixpkgs.  If a Cargo.lock is slightly wrong, or (in my use case) if building a subproject that is not a member of the top-level workspace, but the correct Cargo.lock can be entirely resolved from the existing top-level Cargo.lock, it should be deterministic, and shouldn't cause any problems, to let cargo generate the new Cargo.lock.  This should result in less need to bother upstreams about fixing their Cargo.lock files in cases where they could have been automatically fixed.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+--frozen is stricter than we need in Nixpkgs.  If a Cargo.lock is
+slightly wrong, or (in my use case) if building a subproject that is
+not a member of the top-level workspace, but the correct Cargo.lock
+can be entirely resolved from the existing top-level Cargo.lock, it
+should be deterministic, and shouldn't cause any problems, to let
+cargo generate the new Cargo.lock.  This should result in less need to
+bother upstreams about fixing their Cargo.lock files in cases where
+they could have been automatically fixed.
 ---
+ pkgs/build-support/rust/hooks/cargo-build-hook.sh   | 2 +-
+ pkgs/build-support/rust/hooks/cargo-check-hook.sh   | 2 +-
+ pkgs/build-support/rust/hooks/cargo-nextest-hook.sh | 2 +-
+ pkgs/build-support/rust/hooks/maturin-build-hook.sh | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310632
-base-commit: 06a521308bdbbbf667c7ec410cb2d9b2d5a1826f
+diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+index 0ac9bf51a833..26dde914f22a 100644
+--- a/pkgs/build-support/rust/hooks/cargo-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+@@ -39,7 +39,7 @@ cargoBuildHook() {
+     set -x
+     @setEnv@ cargo build -j $NIX_BUILD_CORES \
+         --target @rustHostPlatformSpec@ \
+-        --frozen \
++        --offline \
+         ${cargoBuildProfileFlag} \
+         ${cargoBuildNoDefaultFeaturesFlag} \
+         ${cargoBuildFeaturesFlag} \
+diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+index 971a140ec178..96b87dbf15b4 100644
+--- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+@@ -29,7 +29,7 @@ cargoCheckHook() {
+     fi
+ 
+     argstr="${cargoCheckProfileFlag} ${cargoCheckNoDefaultFeaturesFlag} ${cargoCheckFeaturesFlag}
+-        --target @rustHostPlatformSpec@ --frozen ${cargoTestFlags}"
++        --target @rustHostPlatformSpec@ --offline ${cargoTestFlags}"
+ 
+     (
+         set -x
+diff --git a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
+index 29ba18a6a1e3..16d32513a0d0 100644
+--- a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
+@@ -29,7 +29,7 @@ cargoNextestHook() {
+     fi
+ 
+     argstr="${cargoCheckProfileFlag} ${cargoCheckNoDefaultFeaturesFlag} ${cargoCheckFeaturesFlag}
+-        --target @rustHostPlatformSpec@ --frozen ${cargoTestFlags}"
++        --target @rustHostPlatformSpec@ --offline ${cargoTestFlags}"
+ 
+     (
+         set -x
+diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+index 028441d18160..b3cc1ced7964 100644
+--- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+@@ -11,7 +11,7 @@ maturinBuildHook() {
+     set -x
+     @setEnv@ maturin build \
+         --jobs=$NIX_BUILD_CORES \
+-        --frozen \
++        --offline \
+         --target @rustTargetPlatformSpec@ \
+         --manylinux off \
+         --strip \

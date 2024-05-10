@@ -1,15 +1,21 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: build wlroots form submodules
-Date: Fri, 10 May 2024 11:38:25 +0000
-Message-ID: <310144.merged.1715341105@nixpkgs.nixlore.dev>
-In-Reply-To: <310144@nixpkgs.nixlore.dev>
-References: <310144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halo: init at 2.15.1
+Date: Fri, 10 May 2024 11:49:19 +0000
+Message-ID: <310156.c2104471441@nixpkgs.nixlore.dev>
+In-Reply-To: <310156@nixpkgs.nixlore.dev>
+References: <310156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#issuecomment-2104471441
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ff2ab0235abda4a6c27119160af5dcc4139fa2.
+Please rebase the commits, it should be
+- maintainers: add yah
+- hola: init at 2.15.1
+
+not
+- hola: init at 2.15.1
+- maintainers: add yah

@@ -1,15 +1,15 @@
-From: "laaksonel" <laaksonel@users.noreply.github.com>
+From: "9p4" <9p4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-migrate: jailbreak because of too strict upper bound on pqueue
-Date: Fri, 10 May 2024 17:51:03 +0000
-Message-ID: <309920.c2105027435@nixpkgs.nixlore.dev>
-In-Reply-To: <309920@nixpkgs.nixlore.dev>
-References: <309920@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: quodlibet-full
+Date: Fri, 10 May 2024 17:53:51 +0000
+Message-ID: <309588.c2105033110@nixpkgs.nixlore.dev>
+In-Reply-To: <309588@nixpkgs.nixlore.dev>
+References: <309588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309920#issuecomment-2105027435
-X-GitHub-Login: laaksonel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309588#issuecomment-2105033110
+X-GitHub-Login: 9p4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/haskell-beam/beam/pull/705
+Closing as https://github.com/NixOS/nixpkgs/pull/308976 was merged.

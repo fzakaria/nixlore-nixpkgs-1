@@ -1,15 +1,19 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jack2: fix missing dependency: db (required for metadata)
-Date: Fri, 10 May 2024 11:03:30 +0000
-Message-ID: <309801.c2104411891@nixpkgs.nixlore.dev>
-In-Reply-To: <309801@nixpkgs.nixlore.dev>
-References: <309801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
+Date: Fri, 10 May 2024 11:25:23 +0000
+Message-ID: <309937.c2104440572@nixpkgs.nixlore.dev>
+In-Reply-To: <309937@nixpkgs.nixlore.dev>
+References: <309937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309801#issuecomment-2104411891
-X-GitHub-Login: fps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2104440572
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah drats, https://github.com/NixOS/nixpkgs/pull/245492 has this change as well.. Better look at that one :)
+Result of `nixpkgs-review pr 309937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- brickstore

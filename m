@@ -1,31 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.plotnine: 0.13.5 -> 0.13.6
-Date: Fri, 10 May 2024 08:53:25 +0000
-Message-ID: <310533.c2104217664@nixpkgs.nixlore.dev>
-In-Reply-To: <310533@nixpkgs.nixlore.dev>
-References: <310533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: init at 1.5.3
+Date: Fri, 10 May 2024 08:54:06 +0000
+Message-ID: <310534.rc1596478690@nixpkgs.nixlore.dev>
+In-Reply-To: <310534.patch.6134b783cbcd@nixpkgs.nixlore.dev>
+References: <310534@nixpkgs.nixlore.dev> <310534.patch.6134b783cbcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310533#issuecomment-2104217664
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310534#discussion_r1596478690
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310533` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +in
+> +
+> +buildGoModule {
+> +  inherit pname version;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = pname;
+> +    repo = pname;
 
-  6 packages marked as broken and skipped:
+Please don't use this.
 
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
+`repo = pname;` is nice for DRY but creates a binding that goes too far.
 
-  4 packages failed to build:
-
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21

@@ -1,30 +1,27 @@
-From: "command_block" <mtf@ik.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fishPlugins.fifc: add maintainer
-Date: Fri, 10 May 2024 10:06:52 +0000
-Message-ID: <310552.patch.f5d5d36be9e8@nixpkgs.nixlore.dev>
-In-Reply-To: <310552@nixpkgs.nixlore.dev>
-References: <310552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Another batch of release not edits
+Date: Fri, 10 May 2024 10:07:06 +0000
+Message-ID: <310538.rc1596558064@nixpkgs.nixlore.dev>
+In-Reply-To: <310538.patch.37ce98b4a288@nixpkgs.nixlore.dev>
+References: <310538@nixpkgs.nixlore.dev> <310538.patch.37ce98b4a288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310552/commits/f5d5d36be9e80251228c9ee043c7757ef5a03ae3
-X-GitHub-Login: Zh40Le1ZOOB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310538#discussion_r1596558064
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/fifc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -693,16 +694,16 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - `youtrack` is bumped to 2023.3. The update is not performed automatically, it requires manual interaction. See the YouTrack section in the manual for details.
+>  
+> -- QtMultimedia has changed its default backend to `QT_MEDIA_BACKEND=ffmpeg` (previously `gstreamer` on Linux or `darwin` on MacOS).
+> +- `qtmultimedia` has changed its default backend to `QT_MEDIA_BACKEND=ffmpeg` (previously `gstreamer` on Linux or `darwin` on MacOS).
 
-diff --git a/pkgs/shells/fish/plugins/fifc.nix b/pkgs/shells/fish/plugins/fifc.nix
-index f464333dd5ea..d49af51331e6 100644
---- a/pkgs/shells/fish/plugins/fifc.nix
-+++ b/pkgs/shells/fish/plugins/fifc.nix
-@@ -32,6 +32,6 @@ buildFishPlugin rec {
-     description = "Fzf powers on top of fish completion engine and allows customizable completion rules";
-     homepage = "https://github.com/gazorby/fifc";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hmajid2301 ];
-+    maintainers = with maintainers; [ hmajid2301 Zh40Le1ZOOB ];
-   };
- }
+```suggestion
+- `qt6.qtmultimedia` has changed its default backend to `QT_MEDIA_BACKEND=ffmpeg` (previously `gstreamer` on Linux or `darwin` on MacOS).
+```
+
+I'm sure it's Qt 6 only.

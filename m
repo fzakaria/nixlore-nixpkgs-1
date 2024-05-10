@@ -1,43 +1,72 @@
-From: "Fabian Freihube" <fabian@freihube.dev>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/76] xournalpp: fix missing icons that prevent start
-Date: Fri, 10 May 2024 23:53:03 +0000
-Message-ID: <310701.patch.2a32c151ff24@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/76] python312Packages.pypass: Remove nose dependency
+Date: Fri, 10 May 2024 23:53:04 +0000
+Message-ID: <310701.patch.49a3a1db8300@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/2a32c151ff243966d223ce89d496bfe3e52f8ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/49a3a1db83005883bcf9e1b308e9089fb92eec39
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/xournalpp/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/pypass/default.nix         | 28 ++++++++-----------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
-index 2c61584dae5a..3527f96bf5b9 100644
---- a/pkgs/applications/graphics/xournalpp/default.nix
-+++ b/pkgs/applications/graphics/xournalpp/default.nix
-@@ -6,6 +6,7 @@
- , wrapGAppsHook3
- , pkg-config
+diff --git a/pkgs/development/python-modules/pypass/default.nix b/pkgs/development/python-modules/pypass/default.nix
+index 3a2fc269ceda..911861a65151 100644
+--- a/pkgs/development/python-modules/pypass/default.nix
++++ b/pkgs/development/python-modules/pypass/default.nix
+@@ -8,11 +8,10 @@
+   git,
+   gnugrep,
+   gnupg,
+-  nose,
+   pbr,
+   pexpect,
+   pythonAtLeast,
+-  pythonOlder,
++  pytestCheckHook,
+   substituteAll,
+   tree,
+   xclip,
+@@ -55,26 +54,21 @@ buildPythonPackage rec {
+     pexpect
+   ];
  
-+, adwaita-icon-theme
- , alsa-lib
- , binutils
- , glib
-@@ -63,6 +64,12 @@ stdenv.mkDerivation rec {
+-  doCheck = pythonOlder "3.12";
+-
+-  nativeCheckInputs = [ nose ];
++  nativeCheckInputs = [ pytestCheckHook ];
  
-   buildFlags = [ "translations" ];
+   # Configuration so that the tests work
+   preCheck = ''
+-    HOME=$TEMP ${git}/bin/git config --global user.email "nix-builder@nixos.org"
+-    HOME=$TEMP ${git}/bin/git config --global user.name "Nix Builder"
+-    HOME=$TEMP ${git}/bin/git config --global pull.ff only
+-    HOME=$TEMP make setup_gpg
++    export HOME=$(mktemp -d)
++    export GNUPGHOME=pypass/tests/gnupg
++    ${git}/bin/git config --global user.email "nix-builder@nixos.org"
++    ${git}/bin/git config --global user.name "Nix Builder"
++    ${git}/bin/git config --global pull.ff only
++    make setup_gpg
+   '';
  
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${adwaita-icon-theme}/share"
-+    )
-+  '';
-+
+-  # Run tests but exclude the test that uses clipboard as I wasn't able to make
+-  # it work - probably the X clipboard just doesn't work in the build
+-  # environment..
+-  checkPhase = ''
+-    runHook preCheck
+-    HOME=$TEMP GNUPGHOME=pypass/tests/gnupg nosetests -v --exclude=test_show_clip .
+-    runHook postCheck
+-  '';
++  # Presumably this test needs the X clipboard, which we don't have
++  # as the test environment is non-graphical.
++  disabledTests = [ "test_show_clip" ];
+ 
    meta = with lib; {
-     description = "Xournal++ is a handwriting Notetaking software with PDF annotation support";
-     homepage    = "https://xournalpp.github.io/";
+     broken = stdenv.isDarwin;

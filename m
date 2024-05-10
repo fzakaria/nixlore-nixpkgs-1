@@ -1,32 +1,47 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "David Knaack" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/76] libreoffice: Add meta.mainProgram
-Date: Fri, 10 May 2024 23:53:16 +0000
-Message-ID: <310701.patch.9ff1474355c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/76] starship: 1.19.0 -> 1.20.0
+Date: Fri, 10 May 2024 23:53:17 +0000
+Message-ID: <310701.patch.194d3a9f935e@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/9ff1474355c3616e275c8b6ae48d80eb4537ba86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/194d3a9f935e39b596e0154d6064a76e1f15b165
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So users can leverage `lib.getExe`.
-The expectation for the main program is the general libreoffice
-program, not specific binaries for e.g. Writer or Impress.
 ---
- pkgs/applications/office/libreoffice/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/starship/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 8a3bde81ac98..8b063ad6c70e 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -642,5 +642,6 @@ in stdenv.mkDerivation (finalAttrs: {
-     license = licenses.lgpl3;
-     maintainers = with maintainers; [ raskin ];
-     platforms = platforms.linux;
-+    mainProgram = "libreoffice";
+diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
+index 06944a40eb1e..f7abf34490da 100644
+--- a/pkgs/tools/misc/starship/default.nix
++++ b/pkgs/tools/misc/starship/default.nix
+@@ -13,13 +13,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "starship";
+-  version = "1.19.0";
++  version = "1.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "starship";
+     repo = "starship";
+     rev = "v${version}";
+-    hash = "sha256-3IO9hHuhzJsCHU/6BA5ylEKQI2ik6ZiRul/iO/vzii4=";
++    hash = "sha256-TJU/pojUE+uwyZlqzJ4ULt9r+3bZpetwfaXK8kBtEG8=";
    };
- })
+ 
+   nativeBuildInputs = [ installShellFiles cmake ];
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
+     cp docs/public/presets/toml/*.toml $presetdir
+   '';
+ 
+-  cargoHash = "sha256-zX04gX40dFYsK+R6gafHNtDevzrWiGufMwrGfhqYVG0=";
++  cargoHash = "sha256-A4SipsaMjVkG7ImN1aK34ZGJxlPld9NE9IjffI0+eDA=";
+ 
+   nativeCheckInputs = [ git ];
+ 

@@ -1,15 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] FreeBSD: Rework scope + building libc
-Date: Fri, 10 May 2024 18:12:35 +0000
-Message-ID: <298849.c2105062347@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 22:18:45 +0000
+Message-ID: <298849.c2105337213@nixpkgs.nixlore.dev>
 In-Reply-To: <298849@nixpkgs.nixlore.dev>
 References: <298849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298849#issuecomment-2105062347
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298849#issuecomment-2105337213
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I came up with one last simplification in order to improve the portability of the nixpkgs code across FreeBSD versions. The rationale and usage are in the most recent commit message.
+@rhelmot do you want to undo my deleting the version 13 patches? Also see the formatter failure --- I made formatting required for all things BSD recently.

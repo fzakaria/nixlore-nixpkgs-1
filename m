@@ -1,17 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] GNOME updates 2024-05-10
-Date: Fri, 10 May 2024 14:26:57 +0000
-Message-ID: <310597.c2104708588@nixpkgs.nixlore.dev>
-In-Reply-To: <310597@nixpkgs.nixlore.dev>
-References: <310597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] arc-browser: 1.41.0-49440 -> 1.42.0-49714
+Date: Fri, 10 May 2024 14:27:40 +0000
+Message-ID: <310598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310597#issuecomment-2104708588
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310598
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@#ofborg build gnome.aisleriot gnome.file-roller gnome.gnome-calculator gnome.gnome-sudoku gnome-text-editor snapshot gnome.gnome-shell
+Bot-based backport to `release-23.11`, triggered by a label in #310456.
 
-@ofborg test gnome
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310598
+base-commit: baefb35c627d6bc698fd376774506f5f616bc1f3

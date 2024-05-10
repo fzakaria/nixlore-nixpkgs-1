@@ -1,71 +1,23 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.CopilotChat-nvim: init at 2024-05-08
-Date: Fri, 10 May 2024 22:51:10 +0000
-Message-ID: <310697.patch.5eab2adad024@nixpkgs.nixlore.dev>
-In-Reply-To: <310697@nixpkgs.nixlore.dev>
-References: <310697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: 12.18 -> 12.19, 13.14 -> 13.15, 14.11 -> 14.12, 15.6 -> 15.7, 16.2 -> 16.3, fix CVE-2024-4317 for 14+
+Date: Fri, 10 May 2024 22:51:29 +0000
+Message-ID: <310580.rc1597285857@nixpkgs.nixlore.dev>
+In-Reply-To: <310580.rc1597284693@nixpkgs.nixlore.dev>
+References: <310580@nixpkgs.nixlore.dev> <310580.rc1597284693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310697/commits/5eab2adad0242cb01c6137d49580004c6b2b4b47
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310580#discussion_r1597285857
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 3 files changed, 17 insertions(+)
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -516,6 +516,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  - `erlang_node_short_name`, `erlang_node_name`, `port` and `options` configuration parameters are gone, and have been replaced with an `environment` parameter.
+>      Use the appropriate [environment variables](https://hexdocs.pm/livebook/readme.html#environment-variables) inside `environment` to configure the service instead.
+>  
+> +- `postgresql_12` will be EOL on Nov. 14 2024 which is within the lifetime of 24.05. Thus it has been dropped.
+> +
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 616d46e65190..16c1bda468e0 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -63,6 +63,18 @@ final: prev:
-     meta.homepage = "https://github.com/vim-scripts/Colour-Sampler-Pack/";
-   };
- 
-+  CopilotChat-nvim = buildVimPlugin {
-+    pname = "CopilotChat.nvim";
-+    version = "2024-05-08";
-+    src = fetchFromGitHub {
-+      owner = "CopilotC-Nvim";
-+      repo = "CopilotChat.nvim";
-+      rev = "af18fa2fbc765ddf9bacd22e15c974642f20d19b";
-+      sha256 = "16s0sj1qydz56xc1ydgnm9q6qndrj535c86113ji8nsgxs29gk1k";
-+    };
-+    meta.homepage = "https://github.com/CopilotC-Nvim/CopilotChat.nvim/";
-+  };
-+
-   Coqtail = buildVimPlugin {
-     pname = "Coqtail";
-     version = "2024-04-19";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index c38f517d7369..5e2b5f63de76 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -442,6 +442,10 @@
-     dependencies = with self; [ completion-nvim nvim-treesitter ];
-   };
- 
-+  CopilotChat-nvim = super.CopilotChat-nvim.overrideAttrs {
-+    dependencies = with self; [ copilot-lua plenary-nvim ];
-+  };
-+
-   copilot-vim = super.copilot-vim.overrideAttrs {
-     postInstall = ''
-       substituteInPlace $out/autoload/copilot/agent.vim \
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 71da655f81ad..b262f1d7c98f 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -4,6 +4,7 @@ https://github.com/vim-scripts/BufOnly.vim/,,
- https://github.com/jackMort/ChatGPT.nvim/,HEAD,
- https://github.com/chrisbra/CheckAttach/,,
- https://github.com/vim-scripts/Colour-Sampler-Pack/,,
-+https://github.com/CopilotC-Nvim/CopilotChat.nvim/,HEAD,
- https://github.com/whonore/Coqtail/,,
- https://github.com/vim-scripts/DoxygenToolkit.vim/,,
- https://github.com/numToStr/FTerm.nvim/,,
+Would PostgreSQL 12 receive security fixes between 2024-11-15 and 2025-01-01? If not, then we should drop it.

@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/76] cargo-mutants: 24.7.0 -> 24.7.1
-Date: Fri, 10 May 2024 23:53:20 +0000
-Message-ID: <310701.patch.0530ea09a3cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/76] cargo-deny: 0.14.24 -> 0.15.0
+Date: Fri, 10 May 2024 23:53:21 +0000
+Message-ID: <310701.patch.2c060eea6b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/0530ea09a3cf03462d5e3182eb5a1698cfb0a84a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/2c060eea6b2bf5715b44a9c76ebfa5de241b2b6c
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-mutants/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-mutants/default.nix b/pkgs/development/tools/rust/cargo-mutants/default.nix
-index 1a54ba51a9a6..742000213879 100644
---- a/pkgs/development/tools/rust/cargo-mutants/default.nix
-+++ b/pkgs/development/tools/rust/cargo-mutants/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
+index 7a88815b2c1d..b76b0a2f38ac 100644
+--- a/pkgs/development/tools/rust/cargo-deny/default.nix
++++ b/pkgs/development/tools/rust/cargo-deny/default.nix
+@@ -9,16 +9,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-mutants";
--  version = "24.7.0";
-+  version = "24.7.1";
+   pname = "cargo-deny";
+-  version = "0.14.24";
++  version = "0.15.0";
  
    src = fetchFromGitHub {
-     owner = "sourcefrog";
-     repo = "cargo-mutants";
-     rev = "v${version}";
--    hash = "sha256-cDwNjPuXa6cpgGUDAAZVWZulcAYM6p5vUQrCs9njuUs=";
-+    hash = "sha256-56IIMifv5epThXeWtQbNLwee1IQ52SPKik4hsHlnv6w=";
+     owner = "EmbarkStudios";
+     repo = "cargo-deny";
+     rev = version;
+-    hash = "sha256-pCgOT1czLTlL3u4mqhQroal9Z5FHxnBR0YLx3wqp7ps=";
++    hash = "sha256-utgafrYBm9UCHmvJtxEPHMjXZ0luFUUEDrgLO6i3CJg=";
    };
  
--  cargoHash = "sha256-6igY0LzjwPNmVxXTgj+RE5GpK/EyBRhv0yqHp15051s=";
-+  cargoHash = "sha256-VRkhDgKunSUOz2/U4oC2t0YrDh5l48z4luevMazfj6o=";
+-  cargoHash = "sha256-LCdP9i+LogdPVVCI4UIhqGRy6H3GTMpEwX2QOlXbo8Q=";
++  cargoHash = "sha256-XdBcFtt7LJq6um3QiX2VBQTIMVuOAqfpy0dY3GLIXmM=";
  
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.SystemConfiguration
+   nativeBuildInputs = [
+     pkg-config

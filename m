@@ -1,37 +1,19 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Niols" <Niols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pynitrokey: unpin cryptography, nitrokey-app2: 2.1.5 -> 2.2.2, fix qt somewhat
-Date: Wed, 08 May 2024 07:47:40 +0000
-Message-ID: <304110.r2044909695@nixpkgs.nixlore.dev>
-In-Reply-To: <304110@nixpkgs.nixlore.dev>
-References: <304110@nixpkgs.nixlore.dev>
+Subject: Re: opam-publish create_process failed.
+Date: Fri, 10 May 2024 11:34:15 +0000
+Message-ID: <304372.c2104452208@nixpkgs.nixlore.dev>
+In-Reply-To: <304372@nixpkgs.nixlore.dev>
+References: <304372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304110#pullrequestreview-2044909695
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304372#issuecomment-2104452208
+X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi.
 
-Result of `nixpkgs-review pr 304110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Sorry for the late answer; I was hoping to come immediately with a fix. This is definitely not the intended result. I can reproduce easily.
 
-  4 packages built:
-
-- nitrokey-app2
-- nitrokey-app2.dist
-- pynitrokey
-- pynitrokey.dist
-
-I confirm the error I reported above appears only when executing nitropy from within the nixpkgs-review shell. When running the store path directly in another shell, everything seems to work correctly.
-```console
-$ /nix/store/r8w82sdlhldlwvwqvv1fk03fk8q8b0vk-python3.11-pynitrokey-0.4.47/bin/nitropy list
-Command line tool to interact with Nitrokey devices 0.4.47
-:: 'Nitrokey FIDO2' keys
-:: 'Nitrokey Start' keys:
-:: 'Nitrokey 3' keys
-/dev/hidraw3: Nitrokey 3 XXXX
-:: 'Nitrokey Passkey' keys
-```
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+My current guess is that it is actually a bug in OPAM 2.1, specifically https://github.com/ocaml/opam/issues/5585. This bug has been fixed by https://github.com/ocaml/opam/pull/5606 which made it into OPAM 2.2. However, nixpkgs only provides OPAM 2.1 at the moment. I tried to test this hypothesis quickly by bumping nixpkgs's version of OPAM to 2.2.0-beta2 but it is sadly more complicated than I expected. I might work some more on this (we will need this work at some point anyway) but for now I would say we should just wait for OPAM 2.2 to make it out of beta and into nixpkgs; the problem should hopefully disappear then on its own.

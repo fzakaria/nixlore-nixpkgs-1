@@ -1,46 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoo" <nicoo@debian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/76] openrefine: 3.8.1 -> 3.8.2
-Date: Fri, 10 May 2024 23:53:33 +0000
-Message-ID: <310701.patch.37ab117a8ec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/76] nixos/nix-channel: don't set `nix-path` (#327683)
+Date: Fri, 10 May 2024 23:53:34 +0000
+Message-ID: <310701.patch.8147b7dab83b@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/37ab117a8ec84d927ffa2fda6aeca0ba9dfcb298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/8147b7dab83b1cbc389b4c7714503a5512614c8f
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/openrefine/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Otherwise, the empty path in `nix.conf` takes precedence over `NIX_PATH`,
+and by extension the `nix.nixPath` configuration option.
 
-diff --git a/pkgs/applications/science/misc/openrefine/default.nix b/pkgs/applications/science/misc/openrefine/default.nix
-index 60809a420b39..6d169db23b92 100644
---- a/pkgs/applications/science/misc/openrefine/default.nix
-+++ b/pkgs/applications/science/misc/openrefine/default.nix
-@@ -10,12 +10,12 @@
- }:
+Introduced in 61afc4d1662fe426f02b28e386f2e053f887b6d6.
+---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 3 +++
+ nixos/modules/config/nix-channel.nix              | 2 --
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 6dd1fb04d3a7..4aaec6406458 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -291,6 +291,9 @@
+   {option}`services.gitlab-runner.services.<name>.authenticationTokenConfigFile` instead of the former
+   {option}`services.gitlab-runner.services.<name>.registrationConfigFile` option.
  
- let
--  version = "3.8.1";
-+  version = "3.8.2";
-   src = fetchFromGitHub {
-     owner = "openrefine";
-     repo = "openrefine";
-     rev = version;
--    hash = "sha256-MnFwFJdKIU7D8GQgnDvCO+P8r8h1Se/wmbt/Z3EX+3Q=";
-+    hash = "sha256-3KCO9ooYN8PPVirU2wh7wu4feHqugc3JSXWR2aWIanE=";
-   };
++- `nix.channel.enable = false` no longer implies `nix.settings.nix-path = []`.
++  Since Nix 2.13, a `nix-path` set in `nix.conf` cannot be overriden by the `NIX_PATH` configuration variable.
++
+ ## Detailed migration information {#sec-release-24.11-migration}
  
-   npmPkg = buildNpmPackage {
-@@ -53,7 +53,7 @@ in maven.buildMavenPackage {
+ ### `sound` options removal {#sec-release-24.11-migration-sound}
+diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
+index 6498ce6c469c..3cdd1d1b6366 100644
+--- a/nixos/modules/config/nix-channel.nix
++++ b/nixos/modules/config/nix-channel.nix
+@@ -94,8 +94,6 @@ in
+       NIX_PATH = cfg.nixPath;
+     };
  
-   mvnJdk = jdk;
-   mvnParameters = "-pl !packaging";
--  mvnHash = "sha256-FD4g0Mshz39N1h8MDAk907PhF5TguWTZ7AXKECHuhzQ=";
-+  mvnHash = "sha256-AuZp+uq5bmb4gnzKvqXeTmBrsCT6qmJOrwtJq9iCkRQ=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+-    nix.settings.nix-path = mkIf (! cfg.channel.enable) (mkDefault "");
+-
+     systemd.tmpfiles.rules = lib.mkIf cfg.channel.enable [
+       ''f /root/.nix-channels - - - - ${config.system.defaultChannel} nixos\n''
+     ];

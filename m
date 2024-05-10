@@ -1,39 +1,30 @@
 From: "command_block" <mtf@ik.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] fishPlugins.fifc: 0.1.1 -> 0.1.1-unstable-2024-04-07
-Date: Fri, 10 May 2024 10:06:51 +0000
-Message-ID: <310552.patch.88e9b949f5b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fishPlugins.fifc: add maintainer
+Date: Fri, 10 May 2024 10:06:52 +0000
+Message-ID: <310552.patch.f5d5d36be9e8@nixpkgs.nixlore.dev>
 In-Reply-To: <310552@nixpkgs.nixlore.dev>
 References: <310552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310552/commits/88e9b949f5b4dd2985d8e18b8ee2cf168029497b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310552/commits/f5d5d36be9e80251228c9ee043c7757ef5a03ae3
 X-GitHub-Login: Zh40Le1ZOOB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/fish/plugins/fifc.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/shells/fish/plugins/fifc.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/shells/fish/plugins/fifc.nix b/pkgs/shells/fish/plugins/fifc.nix
-index a984c7b43c6b..f464333dd5ea 100644
+index f464333dd5ea..d49af51331e6 100644
 --- a/pkgs/shells/fish/plugins/fifc.nix
 +++ b/pkgs/shells/fish/plugins/fifc.nix
-@@ -6,13 +6,13 @@
- }:
- buildFishPlugin rec {
-   pname = "fifc";
--  version = "0.1.1";
-+  version = "0.1.1-unstable-2024-04-07";
- 
-   src = fetchFromGitHub {
-     owner = "gazorby";
-     repo = "fifc";
--    rev = "v${version}";
--    hash = "sha256-p5E4Mx6j8hcM1bDbeftikyhfHxQ+qPDanuM1wNqGm6E=";
-+    rev = "1bc301453f674ed21fac4979c65a9a4cb7f2af61";
-+    hash = "sha256-14ORfbl18UOB6UszBHx7NKxnLdiJxUG7gzrtt0ZriCg=";
+@@ -32,6 +32,6 @@ buildFishPlugin rec {
+     description = "Fzf powers on top of fish completion engine and allows customizable completion rules";
+     homepage = "https://github.com/gazorby/fifc";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ hmajid2301 ];
++    maintainers = with maintainers; [ hmajid2301 Zh40Le1ZOOB ];
    };
- 
-   propagatedUserEnvPkgs = with pkgs; [
+ }

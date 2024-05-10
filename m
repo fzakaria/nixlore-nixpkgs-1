@@ -1,27 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uucp: fix on Darwin (and with `pkgsLLVM`)
-Date: Fri, 10 May 2024 18:33:18 +0000
-Message-ID: <310531.rc1597087010@nixpkgs.nixlore.dev>
-In-Reply-To: <310531.rc1596580479@nixpkgs.nixlore.dev>
-References: <310531@nixpkgs.nixlore.dev> <310531.rc1596580479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: init at 1.5.3
+Date: Fri, 10 May 2024 19:42:50 +0000
+Message-ID: <310534.merged.1715370170@nixpkgs.nixlore.dev>
+In-Reply-To: <310534@nixpkgs.nixlore.dev>
+References: <310534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310531#discussion_r1597087010
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310534
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/uucp/default.nix b/pkgs/tools/misc/uucp/default.nix
-> @@ -1,27 +1,40 @@
-> [...]
->  
-> +  passthru.tests.version = testers.testVersion {
-> +    package = finalAttrs.finalPackage;
-> +  };
-> +
->    meta = {
->      description = "Unix-unix cp over serial line, also includes cu program";
-> +    mainProgram = finalAttrs.pname;
-
-good catch, thanks!
+Merged into master as b655095e46df23e2022dbfb854eb8ac6dc97ee43.

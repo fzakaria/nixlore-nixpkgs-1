@@ -1,53 +1,355 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-chrome: 124.0.6367.118 -> 124.0.6367.201
-Date: Fri, 10 May 2024 19:01:05 +0000
-Message-ID: <310658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-chrome: 124.0.6367.118 -> 124.0.6367.201 move to pkgs/by-name for easier maintainance add johnrtitor as maintainer
+Date: Fri, 10 May 2024 19:01:06 +0000
+Message-ID: <310658.patch.dd6ad0baa140@nixpkgs.nixlore.dev>
+In-Reply-To: <310658@nixpkgs.nixlore.dev>
+References: <310658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310658/commits/dd6ad0baa1409224e7f29b741155de338d457add
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- Update google-chrome: 124.0.6367.118 -> 124.0.6367.201
-- move to pkgs/by-name for easier maintainance
-- add johnrtitor as maintainer
-
-I thought I would help out with maintaining this :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ .../browsers/google-chrome/default.nix        | 154 ------------------
+ pkgs/by-name/go/google-chrome/package.nix     | 154 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 154 insertions(+), 156 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/google-chrome/default.nix
+ create mode 100644 pkgs/by-name/go/google-chrome/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310658
-base-commit: 44615ede3861a0cbfd1353458ba24c073ac5b5a5
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+deleted file mode 100644
+index 8abb0f8f3ae8..000000000000
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ /dev/null
+@@ -1,154 +0,0 @@
+-{ lib, stdenv, patchelf, makeWrapper, fetchurl
+-
+-# Linked dynamic libraries.
+-, glib, fontconfig, freetype, pango, cairo, libX11, libXi, atk, nss, nspr
+-, libXcursor, libXext, libXfixes, libXrender, libXScrnSaver, libXcomposite, libxcb
+-, alsa-lib, libXdamage, libXtst, libXrandr, libxshmfence, expat, cups
+-, dbus, gtk3, gtk4, gdk-pixbuf, gcc-unwrapped, at-spi2-atk, at-spi2-core
+-, libkrb5, libdrm, libglvnd, mesa
+-, libxkbcommon, pipewire, wayland # ozone/wayland
+-
+-# Command line programs
+-, coreutils
+-
+-# command line arguments which are always set e.g "--disable-gpu"
+-, commandLineArgs ? ""
+-
+-# Will crash without.
+-, systemd
+-
+-# Loaded at runtime.
+-, libexif, pciutils
+-
+-# Additional dependencies according to other distros.
+-## Ubuntu
+-, liberation_ttf, curl, util-linux, xdg-utils, wget
+-## Arch Linux.
+-, flac, harfbuzz, icu, libpng, libopus, snappy, speechd
+-## Gentoo
+-, bzip2, libcap
+-
+-# Necessary for USB audio devices.
+-, pulseSupport ? true, libpulseaudio
+-
+-, gsettings-desktop-schemas
+-, gnome
+-
+-# For video acceleration via VA-API (--enable-features=VaapiVideoDecoder)
+-, libvaSupport ? true, libva
+-
+-# For Vulkan support (--enable-features=Vulkan)
+-, addOpenGLRunpath
+-}:
+-
+-let
+-  opusWithCustomModes = libopus.override {
+-    withCustomModes = true;
+-  };
+-
+-  deps = [
+-    glib fontconfig freetype pango cairo libX11 libXi atk nss nspr
+-    libXcursor libXext libXfixes libXrender libXScrnSaver libXcomposite libxcb
+-    alsa-lib libXdamage libXtst libXrandr libxshmfence expat cups
+-    dbus gdk-pixbuf gcc-unwrapped.lib
+-    systemd
+-    libexif pciutils
+-    liberation_ttf curl util-linux wget
+-    flac harfbuzz icu libpng opusWithCustomModes snappy speechd
+-    bzip2 libcap at-spi2-atk at-spi2-core
+-    libkrb5 libdrm libglvnd mesa coreutils
+-    libxkbcommon pipewire wayland
+-  ] ++ lib.optional pulseSupport libpulseaudio
+-    ++ lib.optional libvaSupport libva
+-    ++ [ gtk3 gtk4 ];
+-
+-in stdenv.mkDerivation (finalAttrs: {
+-  pname = "google-chrome";
+-  version = "124.0.6367.118";
+-
+-  src = fetchurl {
+-    url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
+-    hash = "sha256-H3bv6WiVBl4j38ROZ80+SD9UO9ok+xxcKFxDd9yjWNY=";
+-  };
+-
+-  nativeBuildInputs = [ patchelf makeWrapper ];
+-  buildInputs = [
+-    # needed for GSETTINGS_SCHEMAS_PATH
+-    gsettings-desktop-schemas glib gtk3
+-
+-    # needed for XDG_ICON_DIRS
+-    gnome.adwaita-icon-theme
+-  ];
+-
+-  unpackPhase = ''
+-    ar x $src
+-    tar xf data.tar.xz
+-  '';
+-
+-  rpath = lib.makeLibraryPath deps + ":" + lib.makeSearchPathOutput "lib" "lib64" deps;
+-  binpath = lib.makeBinPath deps;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    appname=chrome
+-    dist=stable
+-
+-    exe=$out/bin/google-chrome-$dist
+-
+-    mkdir -p $out/bin $out/share
+-
+-    cp -a opt/* $out/share
+-    cp -a usr/share/* $out/share
+-
+-
+-    substituteInPlace $out/share/google/$appname/google-$appname \
+-      --replace 'CHROME_WRAPPER' 'WRAPPER'
+-    substituteInPlace $out/share/applications/google-$appname.desktop \
+-      --replace /usr/bin/google-chrome-$dist $exe
+-    substituteInPlace $out/share/gnome-control-center/default-apps/google-$appname.xml \
+-      --replace /opt/google/$appname/google-$appname $exe
+-    substituteInPlace $out/share/menu/google-$appname.menu \
+-      --replace /opt $out/share \
+-      --replace $out/share/google/$appname/google-$appname $exe
+-
+-    for icon_file in $out/share/google/chrome*/product_logo_[0-9]*.png; do
+-      num_and_suffix="''${icon_file##*logo_}"
+-      if [ $dist = "stable" ]; then
+-        icon_size="''${num_and_suffix%.*}"
+-      else
+-        icon_size="''${num_and_suffix%_*}"
+-      fi
+-      logo_output_prefix="$out/share/icons/hicolor"
+-      logo_output_path="$logo_output_prefix/''${icon_size}x''${icon_size}/apps"
+-      mkdir -p "$logo_output_path"
+-      mv "$icon_file" "$logo_output_path/google-$appname.png"
+-    done
+-
+-    makeWrapper "$out/share/google/$appname/google-$appname" "$exe" \
+-      --prefix LD_LIBRARY_PATH : "$rpath" \
+-      --prefix PATH            : "$binpath" \
+-      --suffix PATH            : "${lib.makeBinPath [ xdg-utils ]}" \
+-      --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addOpenGLRunpath.driverLink}/share" \
+-      --set CHROME_WRAPPER  "google-chrome-$dist" \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+-      --add-flags ${lib.escapeShellArg commandLineArgs}
+-
+-    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,chrome_crashpad_handler}; do
+-      patchelf --set-rpath $rpath $elf
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
+-    done
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "A freeware web browser developed by Google";
+-    homepage = "https://www.google.com/chrome/browser/";
+-    license = licenses.unfree;
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; [ jnsgruk ];
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "google-chrome-stable";
+-  };
+-})
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+new file mode 100644
+index 000000000000..d31d5bafe09b
+--- /dev/null
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -0,0 +1,154 @@
++{ lib, stdenv, patchelf, makeWrapper, fetchurl
++
++# Linked dynamic libraries.
++, glib, fontconfig, freetype, pango, cairo, libX11, libXi, atk, nss, nspr
++, libXcursor, libXext, libXfixes, libXrender, libXScrnSaver, libXcomposite, libxcb
++, alsa-lib, libXdamage, libXtst, libXrandr, libxshmfence, expat, cups
++, dbus, gtk3, gtk4, gdk-pixbuf, gcc-unwrapped, at-spi2-atk, at-spi2-core
++, libkrb5, libdrm, libglvnd, mesa
++, libxkbcommon, pipewire, wayland # ozone/wayland
++
++# Command line programs
++, coreutils
++
++# command line arguments which are always set e.g "--disable-gpu"
++, commandLineArgs ? ""
++
++# Will crash without.
++, systemd
++
++# Loaded at runtime.
++, libexif, pciutils
++
++# Additional dependencies according to other distros.
++## Ubuntu
++, liberation_ttf, curl, util-linux, xdg-utils, wget
++## Arch Linux.
++, flac, harfbuzz, icu, libpng, libopus, snappy, speechd
++## Gentoo
++, bzip2, libcap
++
++# Necessary for USB audio devices.
++, pulseSupport ? true, libpulseaudio
++
++, gsettings-desktop-schemas
++, gnome
++
++# For video acceleration via VA-API (--enable-features=VaapiVideoDecoder)
++, libvaSupport ? true, libva
++
++# For Vulkan support (--enable-features=Vulkan)
++, addOpenGLRunpath
++}:
++
++let
++  opusWithCustomModes = libopus.override {
++    withCustomModes = true;
++  };
++
++  deps = [
++    glib fontconfig freetype pango cairo libX11 libXi atk nss nspr
++    libXcursor libXext libXfixes libXrender libXScrnSaver libXcomposite libxcb
++    alsa-lib libXdamage libXtst libXrandr libxshmfence expat cups
++    dbus gdk-pixbuf gcc-unwrapped.lib
++    systemd
++    libexif pciutils
++    liberation_ttf curl util-linux wget
++    flac harfbuzz icu libpng opusWithCustomModes snappy speechd
++    bzip2 libcap at-spi2-atk at-spi2-core
++    libkrb5 libdrm libglvnd mesa coreutils
++    libxkbcommon pipewire wayland
++  ] ++ lib.optional pulseSupport libpulseaudio
++    ++ lib.optional libvaSupport libva
++    ++ [ gtk3 gtk4 ];
++
++in stdenv.mkDerivation (finalAttrs: {
++  pname = "google-chrome";
++  version = "124.0.6367.201";
++
++  src = fetchurl {
++    url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
++    hash = "sha256-RvQdpDmWRcsASh1b8M0Zg+AvZprE5qhi14shfo0WlfE=";
++  };
++
++  nativeBuildInputs = [ patchelf makeWrapper ];
++  buildInputs = [
++    # needed for GSETTINGS_SCHEMAS_PATH
++    gsettings-desktop-schemas glib gtk3
++
++    # needed for XDG_ICON_DIRS
++    gnome.adwaita-icon-theme
++  ];
++
++  unpackPhase = ''
++    ar x $src
++    tar xf data.tar.xz
++  '';
++
++  rpath = lib.makeLibraryPath deps + ":" + lib.makeSearchPathOutput "lib" "lib64" deps;
++  binpath = lib.makeBinPath deps;
++
++  installPhase = ''
++    runHook preInstall
++
++    appname=chrome
++    dist=stable
++
++    exe=$out/bin/google-chrome-$dist
++
++    mkdir -p $out/bin $out/share
++
++    cp -a opt/* $out/share
++    cp -a usr/share/* $out/share
++
++
++    substituteInPlace $out/share/google/$appname/google-$appname \
++      --replace 'CHROME_WRAPPER' 'WRAPPER'
++    substituteInPlace $out/share/applications/google-$appname.desktop \
++      --replace /usr/bin/google-chrome-$dist $exe
++    substituteInPlace $out/share/gnome-control-center/default-apps/google-$appname.xml \
++      --replace /opt/google/$appname/google-$appname $exe
++    substituteInPlace $out/share/menu/google-$appname.menu \
++      --replace /opt $out/share \
++      --replace $out/share/google/$appname/google-$appname $exe
++
++    for icon_file in $out/share/google/chrome*/product_logo_[0-9]*.png; do
++      num_and_suffix="''${icon_file##*logo_}"
++      if [ $dist = "stable" ]; then
++        icon_size="''${num_and_suffix%.*}"
++      else
++        icon_size="''${num_and_suffix%_*}"
++      fi
++      logo_output_prefix="$out/share/icons/hicolor"
++      logo_output_path="$logo_output_prefix/''${icon_size}x''${icon_size}/apps"
++      mkdir -p "$logo_output_path"
++      mv "$icon_file" "$logo_output_path/google-$appname.png"
++    done
++
++    makeWrapper "$out/share/google/$appname/google-$appname" "$exe" \
++      --prefix LD_LIBRARY_PATH : "$rpath" \
++      --prefix PATH            : "$binpath" \
++      --suffix PATH            : "${lib.makeBinPath [ xdg-utils ]}" \
++      --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addOpenGLRunpath.driverLink}/share" \
++      --set CHROME_WRAPPER  "google-chrome-$dist" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --add-flags ${lib.escapeShellArg commandLineArgs}
++
++    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,chrome_crashpad_handler}; do
++      patchelf --set-rpath $rpath $elf
++      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
++    done
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A freeware web browser developed by Google";
++    homepage = "https://www.google.com/chrome/browser/";
++    license = lib.licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ jnsgruk johnrtitor ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "google-chrome-stable";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7aa15fb1b27..b2f90a3a11f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31452,8 +31452,6 @@ with pkgs;
+ 
+   googleearth-pro = libsForQt5.callPackage ../applications/misc/googleearth-pro { };
+ 
+-  google-chrome = callPackage ../applications/networking/browsers/google-chrome { };
+-
+   go-graft = callPackage ../applications/networking/go-graft { };
+ 
+   gostatic = callPackage ../applications/misc/gostatic { };

@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.goodwe: 0.3.4 -> 0.4.1
-Date: Fri, 10 May 2024 08:54:38 +0000
-Message-ID: <310536.patch.ca3f3b2c5888@nixpkgs.nixlore.dev>
-In-Reply-To: <310536@nixpkgs.nixlore.dev>
-References: <310536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: init at 1.5.3
+Date: Fri, 10 May 2024 08:54:48 +0000
+Message-ID: <310534.rc1596479460@nixpkgs.nixlore.dev>
+In-Reply-To: <310534.patch.6134b783cbcd@nixpkgs.nixlore.dev>
+References: <310534@nixpkgs.nixlore.dev> <310534.patch.6134b783cbcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310536/commits/ca3f3b2c588895c20b49c7c86f0f1af6a6d6f862
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310534#discussion_r1596479460
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/marcelblijleven/goodwe/compare/refs/tags/v0.3.4...v0.4.1
+> diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    mkdir $completions_dir
+> +    $out/bin/openfga completion bash > $completions_dir/openfga.bash
+> +    $out/bin/openfga completion zsh > $completions_dir/_openfga.zsh
+> +    $out/bin/openfga completion fish > $completions_dir/openfga.fish
+> +    installShellCompletion $completions_dir/*
+> +  '';
+> +
+> +  meta = {
 
-Changelog: https://github.com/marcelblijleven/goodwe/releases/tag/v0.4.1
----
- pkgs/development/python-modules/goodwe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/goodwe/default.nix b/pkgs/development/python-modules/goodwe/default.nix
-index 41028b942bd1..31a750c9ae58 100644
---- a/pkgs/development/python-modules/goodwe/default.nix
-+++ b/pkgs/development/python-modules/goodwe/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "goodwe";
--  version = "0.3.4";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "marcelblijleven";
-     repo = "goodwe";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RIiJs2drXOb4irs3kTDelP+Cuv94SJ+nwBrkHbqI/Jc=";
-+    hash = "sha256-5Z8eHhCqfCTswS0C56z9TUQfoIdifuqcdWOupVlOJt8=";
-   };
- 
-   postPatch = ''
+No `meta.mainProgram` ?

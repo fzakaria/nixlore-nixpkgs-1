@@ -1,12 +1,12 @@
 From: "Burgess Chang" <bsc@brsvh.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add brsvh
-Date: Fri, 10 May 2024 01:20:45 +0000
-Message-ID: <310468.patch.1801fa8d7e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] parinfer-rust-emacs: init at 0.4.6
+Date: Fri, 10 May 2024 01:20:46 +0000
+Message-ID: <310468.patch.97d44a22029a@nixpkgs.nixlore.dev>
 In-Reply-To: <310468@nixpkgs.nixlore.dev>
 References: <310468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310468/commits/1801fa8d7e7a010e2e4b5386db16b452757d643c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310468/commits/97d44a22029acf8e111ff28035a837523d07f027
 X-GitHub-Login: brsvh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Burgess Chang <bsc@brsvh.org>
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../pa/parinfer-rust-emacs/package.nix        | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/pa/parinfer-rust-emacs/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 824866dd397a..87865fe09bc8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2986,6 +2986,14 @@
-     githubId = 184563;
-     name = "Bruno Paz";
-   };
-+  brsvh = {
-+    email = "bsc@brsvh.org";
-+    github = "brsvh";
-+    githubId = 63050399;
-+    keys = [ { fingerprint = "7B74 0DB9 F2AC 6D3B 226B  C530 78D7 4502 D92E 0218"; } ];
-+    matrix = "@brsvh:mozilla.org";
-+    name = "Burgess Chang";
+diff --git a/pkgs/by-name/pa/parinfer-rust-emacs/package.nix b/pkgs/by-name/pa/parinfer-rust-emacs/package.nix
+new file mode 100644
+index 000000000000..ec1c89edb343
+--- /dev/null
++++ b/pkgs/by-name/pa/parinfer-rust-emacs/package.nix
+@@ -0,0 +1,27 @@
++{
++  fetchFromGitHub,
++  lib,
++  llvmPackages,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "parinfer-rust-emacs";
++  version = "0.4.6";
++
++  src = fetchFromGitHub {
++    owner = "justinbarclay";
++    repo = "parinfer-rust-emacs";
++    rev = "v${version}";
++    hash = "sha256-SNs/75beomxvexfE4+3v/l9Xl5w5SY0EWcORHvRitOw=";
 +  };
-   bryanasdev000 = {
-     email = "bryanasdev000@gmail.com";
-     matrix = "@bryanasdev000:matrix.org";
++
++  cargoHash = "sha256-LmfcY9iR7BGh3dF/raSZTIwburtaQRI3I3XvOZG343M=";
++
++  meta = with lib; {
++    description = "An emacs centric fork of parinfer-rust";
++    mainProgram = "parinfer-rust";
++    homepage = "https://github.com/justinbarclay/parinfer-rust-emacs";
++    license = licenses.isc;
++    maintainers = with maintainers; [ brsvh ];
++  };
++}

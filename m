@@ -1,30 +1,36 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.gradio-client: 0.14.0 -> 0.16.1, python311Packages.gradio: 4.27.0 -> 4.29.0
-Date: Fri, 10 May 2024 13:44:32 +0000
-Message-ID: <310295.c2104637988@nixpkgs.nixlore.dev>
-In-Reply-To: <310295@nixpkgs.nixlore.dev>
-References: <310295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.133.7 -> 0.134.4
+Date: Fri, 10 May 2024 14:02:33 +0000
+Message-ID: <310202.rc1596795971@nixpkgs.nixlore.dev>
+In-Reply-To: <310202.patch.e78520ec6bf9@nixpkgs.nixlore.dev>
+References: <310202@nixpkgs.nixlore.dev> <310202.patch.e78520ec6bf9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310295#issuecomment-2104637988
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310202#discussion_r1596795971
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310295` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+> @@ -137,50 +136,11 @@ rustPlatform.buildRustPackage rec {
+>  
+>    postInstall = ''
+>      mv $out/bin/Zed $out/bin/zed
+> -    install -D ${src}/crates/zed/resources/app-icon@2x.png $out/share/icons/hicolor/1024x1024@2x/apps/Zed.png
+> -    install -D ${src}/crates/zed/resources/app-icon.png $out/share/icons/hicolor/512x512/apps/Zed.png
+> +    install -D ${src}/crates/zed/resources/app-icon@2x.png $out/share/icons/hicolor/1024x1024@2x/apps/zed.png
+> +    install -D ${src}/crates/zed/resources/app-icon.png $out/share/icons/hicolor/512x512/apps/zed.png
+> +    install -Dm644 ${src}/crates/zed/resources/zed.desktop -t $out/share/applications/dev.zed.Zed.desktop
 
-  12 packages failed to build:
-
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python311Packages.gradio.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
+Something went wrong with the desktop file install location...
+```
+$ ls --tree result
+result ⇒ /nix/store/yymqkjsc84d3bk4bfn3zrz99c687y989-zed-0.134.4
+├── bin
+│   └── zed
+└── share
+    ├── applications
+    │   └── dev.zed.Zed.desktop
+    │       └── zed.desktop
+```

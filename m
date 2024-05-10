@@ -1,27 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coost: 3.0.0 -> 3.0.2, migrate to by-name
-Date: Fri, 10 May 2024 04:51:46 +0000
-Message-ID: <310221.rc1596251721@nixpkgs.nixlore.dev>
-In-Reply-To: <310221.rc1596250588@nixpkgs.nixlore.dev>
-References: <310221@nixpkgs.nixlore.dev> <310221.rc1596250588@nixpkgs.nixlore.dev>
+Subject: Re: Appropriate package guidelines, for package requests
+Date: Fri, 10 May 2024 04:56:04 +0000
+Message-ID: <310220.c2103863489@nixpkgs.nixlore.dev>
+In-Reply-To: <310220@nixpkgs.nixlore.dev>
+References: <310220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310221#discussion_r1596251721
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310220#issuecomment-2103863489
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coost/package.nix b/pkgs/by-name/co/coost/package.nix
-> @@ -10,15 +10,15 @@
-> [...]
-> +  version = "3.0.2";
->  
->    src = fetchFromGitHub {
->      owner = "idealvin";
-> -    repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "sha256-qpJh1yl0lYYszNHGo5Jkbzal2hnVzg7UUxiyg/Grva8=";
-> +    repo = finalAttrs.pname;
+> * that it's actively maintained and using modern libraries.
 
-not sure what you want me to do
+I'll point out that this is not (AFAIK) a prerequisite for nixpkgs.
+However, electron is a special case in that it basically ships a browser (chromium).
+Old versions of electron use EOL versions of chromium that are _known insecure_.
+We should not add _known insecure_ packages into nixpkgs.
+The only versions we have in the repo are electron 27 to 30, everything older has been dropped:
+https://github.com/NixOS/nixpkgs/blob/c669412a552f31c45adad47894e7fd6a8698e53f/pkgs/top-level/aliases.nix#L308-L314
+
+
+As far as actual guidelines, this is the section we currently have:
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
+This could be improved to explicitly discourage adding insecure packages.

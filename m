@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice: dark mode does not work
-Date: Fri, 10 May 2024 23:36:58 +0000
-Message-ID: <310578.c2105383460@nixpkgs.nixlore.dev>
-In-Reply-To: <310578@nixpkgs.nixlore.dev>
-References: <310578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: fix a blank space making update script not match nixfmt-rfc-styles
+Date: Fri, 10 May 2024 23:38:46 +0000
+Message-ID: <310700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310578#issuecomment-2105383460
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310700
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, seems to be broken indeed on X11, but annoyingly it doesn't complain about anything
+k3s: fix a blank space making update script not match nixfmt-rfc-styles
+
+Caught issue after update script execution. Unfortunately, a bit late.
+
+CC @wrmilling @yajo @euank @mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310700
+base-commit: 602a9cec5beb1e76d75013ffcf2228c4f1475396

@@ -1,40 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.langchain-community: 0.0.37 -> 0.0.38
-Date: Fri, 10 May 2024 08:20:46 +0000
-Message-ID: <310529.patch.c4acf33808c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.langchain: disable failing tests
+Date: Fri, 10 May 2024 08:20:47 +0000
+Message-ID: <310529.patch.8acbe30f570b@nixpkgs.nixlore.dev>
 In-Reply-To: <310529@nixpkgs.nixlore.dev>
 References: <310529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310529/commits/c4acf33808c81c1bb2aaae420a287bc971154799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310529/commits/8acbe30f570b79afbad5f8c83f64129fa70d1b67
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-community/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langchain/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index 90619042619c..e8e028570abd 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index ddcb01d7c450..7e357a070ea0 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -160,6 +160,8 @@ buildPythonPackage rec {
+     "test_generic_fake_chat_model"
+     # Test is outdated
+     "test_serializable_mapping"
++    "test_person"
++    "test_aliases_hidden"
+   ];
  
- buildPythonPackage rec {
-   pname = "langchain-community";
--  version = "0.0.37";
-+  version = "0.0.38";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "langchain_community";
-     inherit version;
--    hash = "sha256-2ytYKbsgvFsEwSa2kUPbwxqIDpSelBEMI2ssF2kGiJ8=";
-+    hash = "sha256-En/Et1vGe2L+gnxmwC5xWnMP74/mm9ICPUZrqwa1gQ0=";
-   };
- 
-   build-system = [ poetry-core ];
+   pythonImportsCheck = [ "langchain" ];

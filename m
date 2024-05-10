@@ -1,88 +1,49 @@
-From: "WilliButz" <willibutz@posteo.de>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.mm-tools: rename from vm-tools, add alias
-Date: Fri, 10 May 2024 17:49:17 +0000
-Message-ID: <310648.patch.7192c09b8aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <310648@nixpkgs.nixlore.dev>
-References: <310648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] discord-gamesdk: modernize (move to by-name, format with nixfmt-rfc-style)
+Date: Fri, 10 May 2024 17:49:32 +0000
+Message-ID: <310649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310648/commits/7192c09b8aa2ce7e853012add785be4983599808
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310649
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lore.kernel.org/all/20230103180754.129637-4-sj@kernel.org
----
- pkgs/os-specific/linux/mm-tools/default.nix | 16 ++++++++++++++++
- pkgs/os-specific/linux/vm-tools/default.nix | 16 ----------------
- pkgs/top-level/linux-kernels.nix            |  3 ++-
- 3 files changed, 18 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/os-specific/linux/mm-tools/default.nix
- delete mode 100644 pkgs/os-specific/linux/vm-tools/default.nix
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/mm-tools/default.nix b/pkgs/os-specific/linux/mm-tools/default.nix
-new file mode 100644
-index 000000000000..38f16ca4e7d2
---- /dev/null
-+++ b/pkgs/os-specific/linux/mm-tools/default.nix
-@@ -0,0 +1,16 @@
-+{ lib, stdenv, linux }:
-+
-+stdenv.mkDerivation {
-+  pname = "mm-tools";
-+  inherit (linux) version src;
-+
-+  makeFlags = [ "sbindir=${placeholder "out"}/bin" ];
-+
-+  preConfigure = "cd tools/mm";
-+
-+  meta = with lib; {
-+    inherit (linux.meta) license platforms;
-+    description = "Set of virtual memory tools";
-+    maintainers = [ maintainers.evils ];
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/vm-tools/default.nix b/pkgs/os-specific/linux/vm-tools/default.nix
-deleted file mode 100644
-index c5981bfc2713..000000000000
---- a/pkgs/os-specific/linux/vm-tools/default.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ lib, stdenv, linux }:
--
--stdenv.mkDerivation {
--  pname = "vm-tools";
--  inherit (linux) version src;
--
--  makeFlags = [ "sbindir=${placeholder "out"}/bin" ];
--
--  preConfigure = "cd tools/vm";
--
--  meta = with lib; {
--    inherit (linux.meta) license platforms;
--    description = "Set of virtual memory tools";
--    maintainers = [ maintainers.evils ];
--  };
--}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 91a8c2f53926..5094f8637ab5 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -538,7 +538,7 @@ in {
- 
-     virtualboxGuestAdditions = callPackage ../applications/virtualization/virtualbox/guest-additions { };
- 
--    vm-tools = callPackage ../os-specific/linux/vm-tools { };
-+    mm-tools = callPackage ../os-specific/linux/mm-tools { };
- 
-     vmm_clock = callPackage ../os-specific/linux/vmm_clock { };
- 
-@@ -587,6 +587,7 @@ in {
-     hid-nintendo = throw "hid-nintendo was added in mainline kernel version 5.16"; # Added 2023-07-30
-     sch_cake = throw "sch_cake was added in mainline kernel version 4.19"; # Added 2023-06-14
-     rtl8723bs = throw "rtl8723bs was added in mainline kernel version 4.12"; # Added 2023-06-14
-+    vm-tools = self.mm-tools;
-     xmm7360-pci = throw "Support for the XMM7360 WWAN card was added to the iosm kmod in mainline kernel version 5.18";
-   });
- 
+Move `discord-gamesdk` to `pkgs/by-name/di/discord-gamesdk/package.nix`. Also, format with `nixfmt-rfc-style`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310649
+base-commit: 2e31c3a7e9825ec1ef087b5db2b801e1a9fb6f3b

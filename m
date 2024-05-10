@@ -1,17 +1,28 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: patch to fix unlocking encrypted fs at boot with bcachefs-tools-1.7.0
-Date: Fri, 10 May 2024 13:55:34 +0000
-Message-ID: <310504.c2104655911@nixpkgs.nixlore.dev>
-In-Reply-To: <310504@nixpkgs.nixlore.dev>
-References: <310504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.plotnine: 0.13.5 -> 0.13.6
+Date: Fri, 10 May 2024 14:00:34 +0000
+Message-ID: <310533.c2104664488@nixpkgs.nixlore.dev>
+In-Reply-To: <310533@nixpkgs.nixlore.dev>
+References: <310533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310504#issuecomment-2104655911
-X-GitHub-Login: reedriley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310533#issuecomment-2104664488
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PR title should be "Patch to fix boot with _encrypted_ root".
+Result of `nixpkgs-review pr 310533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nit?  It's not restricted to the root fs - seems to be any unlocked at boot.
+  10 packages built:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist

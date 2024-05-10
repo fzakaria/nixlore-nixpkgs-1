@@ -1,38 +1,19 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sbcl: read memory from envvar
-Date: Fri, 10 May 2024 18:54:29 +0000
-Message-ID: <303891.c2105116220@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 19:52:04 +0000
+Message-ID: <303891.c2105186849@nixpkgs.nixlore.dev>
 In-Reply-To: <303891@nixpkgs.nixlore.dev>
 References: <303891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303891#issuecomment-2105116220
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303891#issuecomment-2105186849
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c open questions for you:
+Re: overriding whatever command-line allows to override: very much yes
 
-- should we prefix it with NIX_ ? In the spirit of https://datatracker.ietf.org/doc/html/rfc6648 I'm tempted not to do so because the envvar name is specific enough on its own.
-- Should we override the embedded memory params on an executable core? When dumping an executable core you can explicitly include the memory parameters, and when the core starts it will reuse those instead of the default. I'm tempted to let the envvar override this, because you can already override them using explicit command line arguments, and the code has this comment:
-    ```c
-        /* Our arg parsing isn't (and can't be) integrated with the application's,
-         * but we really want users to be able to override the heap size.
-         * So don't parse most options, but _do_ parse memory size options and/or
-         * core page merging options, wherever they occur, and strip them out.
-         * Any args that remain are passed through to Lisp.
-         *
-         * This does have a small semantic glitch: If your executable accepts
-         * flags such as "--my-opt" "--merge-core-pages" where "--merge-core-pages"
-         * is literally (and perversely) the value the user gives to "--my-opt",
-         * that's just too bad! The somewhat conventional "--" option will stop
-         * parsing SBCL options and pass everything else through including the "--".
-         * The rationale for passing "--" through is that we're trying to be
-         * as uninvasive as possible. Let's hope that nobody needs to put a "--"
-         * to the left of any of the memory size options */
-    ```
+Re: X-: I do not think this applies here, as `NIX_` is used in Nixpkgs to specify the project introducing the variable (X- is not doing any real namespacing, but the RFC explicitly says that creator-namespace is another story). I do sometimes grep `env` output for `NIX_`…
 
-My intuition is to leave both of these as-is but I'm curious what you think.
-
-I also added some unit tests to this PR for the patched behavior.
+Or do you have a strong preference for no `NIX_` anyway?

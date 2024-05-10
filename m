@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: portablemc
-Date: Fri, 10 May 2024 06:44:27 +0000
-Message-ID: <291558.closed.1715323467@nixpkgs.nixlore.dev>
-In-Reply-To: <291558@nixpkgs.nixlore.dev>
-References: <291558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
+Date: Fri, 10 May 2024 09:55:18 +0000
+Message-ID: <291705.c2104313329@nixpkgs.nixlore.dev>
+In-Reply-To: <291705@nixpkgs.nixlore.dev>
+References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291558
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2104313329
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 291705` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built:
+
+- cudaPackages_11.backendStdenv
+- cudaPackages_11.markForCudatoolkitRootHook
+- cudaPackages_11.setupCudaHook
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib-bin
+- python311Packages.jaxlib-bin.dist
+- python312Packages.jax
+- python312Packages.jax.dist
+- python312Packages.jaxlib-bin
+- python312Packages.jaxlib-bin.dist

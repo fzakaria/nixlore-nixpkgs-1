@@ -1,22 +1,31 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.adafruit-platformdetect: 3.62.0 -> 3.63.0
-Date: Fri, 10 May 2024 08:09:12 +0000
-Message-ID: <310524.c2104146459@nixpkgs.nixlore.dev>
-In-Reply-To: <310524@nixpkgs.nixlore.dev>
-References: <310524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tinytuya: init at 0.1.51
+Date: Fri, 10 May 2024 08:13:24 +0000
+Message-ID: <310521.rc1596427003@nixpkgs.nixlore.dev>
+In-Reply-To: <310521.patch.1497926a68bb@nixpkgs.nixlore.dev>
+References: <310521@nixpkgs.nixlore.dev> <310521.patch.1497926a68bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310524#issuecomment-2104146459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310521#discussion_r1596427003
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310524` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/tinytuya/default.nix b/pkgs/development/python-modules/tinytuya/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, requests
+> +, colorama
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "tinytuya";
+> +  version = "1.13.2";
+> +  format = "setuptools";
 
-  4 packages built:
+```suggestion
+  pyproject = true;
+```
 
-- python311Packages.adafruit-platformdetect
-- python311Packages.adafruit-platformdetect.dist
-- python312Packages.adafruit-platformdetect
-- python312Packages.adafruit-platformdetect.dist
+and then `build-system = [ setuptools ];`. See https://nixos.org/manual/nixpkgs/stable/#python

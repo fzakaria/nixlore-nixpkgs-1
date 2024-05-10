@@ -1,37 +1,32 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] gnome.gnome-shell: Fix screencast proxy bus name
-Date: Fri, 10 May 2024 14:25:41 +0000
-Message-ID: <310597.patch.5ceece11fb64@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] gtksourceview5: Mark as broken on x86_64-darwin
+Date: Fri, 10 May 2024 14:25:42 +0000
+Message-ID: <310597.patch.023afbdb2781@nixpkgs.nixlore.dev>
 In-Reply-To: <310597@nixpkgs.nixlore.dev>
 References: <310597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310597/commits/5ceece11fb642597f84010dfd593404296895896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310597/commits/023afbdb27810b7a9fef61507c6ea0c9a10a235f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As said in the upstream MR this is needed for the GLib CVE-2024-34397 fix.
+ref: https://hydra.nixos.org/job/nixpkgs/trunk/gtksourceview5.x86_64-darwin
+ref: https://hydra.nixos.org/job/nixpkgs/trunk/gtksourceview5.aarch64-darwin
 ---
- pkgs/desktops/gnome/core/gnome-shell/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/gtksourceview/5.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-index 9fdffcfd8c92..7b94533f7b60 100644
---- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-@@ -102,6 +102,13 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://src.fedoraproject.org/rpms/gnome-shell/raw/dcd112d9708954187e7490564c2229d82ba5326f/f/0001-gdm-Work-around-failing-fingerprint-auth.patch";
-       hash = "sha256-mgXty5HhiwUO1UV3/eDgWtauQKM0cRFQ0U7uocST25s=";
-     })
-+
-+    # screencast: Correct expected bus name for streams
-+    # https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/3303
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/50a011a19dcc6997ea6173c07bb80b2d9888d363.patch";
-+      hash = "sha256-ccEpdWgDxwnj7ouzFekpoln5Y2PtgRikWetwK+0U9Fg=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
+index 93f5bb519495..4b5f52c22b77 100644
+--- a/pkgs/development/libraries/gtksourceview/5.x.nix
++++ b/pkgs/development/libraries/gtksourceview/5.x.nix
+@@ -115,5 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = platforms.unix;
+     license = licenses.lgpl21Plus;
+     maintainers = teams.gnome.members;
++    # https://hydra.nixos.org/build/258191535/nixlog/1
++    broken = stdenv.isDarwin && stdenv.isx86_64;
+   };
+ })

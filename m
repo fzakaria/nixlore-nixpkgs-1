@@ -1,19 +1,23 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xarcan: bump and add update script
-Date: Fri, 10 May 2024 16:42:29 +0000
-Message-ID: <307792.c2104915679@nixpkgs.nixlore.dev>
-In-Reply-To: <307792@nixpkgs.nixlore.dev>
-References: <307792@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 17:16:14 +0000
+Message-ID: <307792.rc1597014793@nixpkgs.nixlore.dev>
+In-Reply-To: <307792.patch.4c17a9acc7e5@nixpkgs.nixlore.dev>
+References: <307792@nixpkgs.nixlore.dev> <307792.patch.4c17a9acc7e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792#issuecomment-2104915679
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792#discussion_r1597014793
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > realized that the hash didn't update because the rev was hardcoded
-> 
-> This is a bug or a feature?
+> diff --git a/pkgs/by-name/xa/xarcan/package.nix b/pkgs/by-name/xa/xarcan/package.nix
+> @@ -85,6 +85,10 @@ stdenv.mkDerivation (finalPackages: {
+>      xtrans
+>    ];
+>  
+> +  patches = [
+> +    ./0001-fix-segfault.patch
 
-This was an intermediary state. Now it's solved. I think the only blocker for this right now is that patch.
+**Document (using a typical hashtag-until-the-end-of-line comment at the line immediately before this line) why this patch is needed**

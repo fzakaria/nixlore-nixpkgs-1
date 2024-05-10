@@ -1,17 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basalt-monado: init at 0-unstable-2024-06-21
-Date: Thu, 09 May 2024 15:28:11 +0000
-Message-ID: <295107.r2048222982@nixpkgs.nixlore.dev>
-In-Reply-To: <295107@nixpkgs.nixlore.dev>
-References: <295107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glsl_analyzer: init at 1.4.5
+Date: Fri, 10 May 2024 06:13:12 +0000
+Message-ID: <295076.c2103937595@nixpkgs.nixlore.dev>
+In-Reply-To: <295076@nixpkgs.nixlore.dev>
+References: <295076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295107#pullrequestreview-2048222982
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295076#issuecomment-2103937595
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 295076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+  1 package built:
+
+- glsl_analyzer

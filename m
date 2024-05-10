@@ -1,17 +1,25 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangayomi: init at 0.3.55
-Date: Fri, 10 May 2024 06:18:31 +0000
-Message-ID: <286512.r2049327359@nixpkgs.nixlore.dev>
-In-Reply-To: <286512@nixpkgs.nixlore.dev>
-References: <286512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: add `networking.machineId`
+Date: Fri, 10 May 2024 19:13:34 +0000
+Message-ID: <286140.rc1597133959@nixpkgs.nixlore.dev>
+In-Reply-To: <286140.rc1590821207@nixpkgs.nixlore.dev>
+References: <286140@nixpkgs.nixlore.dev> <286140.rc1590821207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286512#pullrequestreview-2049327359
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286140#discussion_r1597133959
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+> @@ -54,6 +54,25 @@ let
+>    subsystemDevice = interface:
+>      "sys-subsystem-net-devices-${escapeSystemdPath interface}.device";
+>  
+> +  # From https://www.freedesktop.org/software/systemd/man/machine-id.html:
+> +  # "[The machine] ID uniquely identifies the host.
+> +  # It should be considered "confidential", and must not be exposed
+> +  # in untrusted environments, in particular on the network.
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+I agree with @eyJhb above. We can add a warning to the option documentation but I don't see it as a reason to not add this NixOS option.

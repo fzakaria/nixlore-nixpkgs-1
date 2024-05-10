@@ -1,15 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mlflow: 2.12.1 -> 2.12.2
-Date: Fri, 10 May 2024 10:22:20 +0000
-Message-ID: <310482.merged.1715336540@nixpkgs.nixlore.dev>
-In-Reply-To: <310482@nixpkgs.nixlore.dev>
-References: <310482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Another batch of release not edits
+Date: Fri, 10 May 2024 10:23:12 +0000
+Message-ID: <310538.rc1596573410@nixpkgs.nixlore.dev>
+In-Reply-To: <310538.patch.37ce98b4a288@nixpkgs.nixlore.dev>
+References: <310538@nixpkgs.nixlore.dev> <310538.patch.37ce98b4a288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310482
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310538#discussion_r1596573410
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96a2cb102fca86118634e8df214ed900d81d3e0c.
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -698,7 +698,7 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - `drbd` out-of-tree Linux kernel driver has been added in version 9.2.7. With it the DRBD 9.x features can be used instead of the 8.x features provided by the 8.4.11 in-tree driver.
+>  
+> -- `oils-for-unix`, the oil shell's c++ version is now available. The python version is still available as `oil`.
+> +- `oils-for-unix` is now the attribute name for the oil shell's c++ version. The python version is still available as `oil`.
+
+Sorry, I think yours is better, you can revert it if you wish...

@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "IlyaNiklyaev" <IlyaNiklyaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tidalapi: fix build error; python3Packages.mpegdash: init at 0.4.0
-Date: Fri, 10 May 2024 10:08:42 +0000
-Message-ID: <310439.merged.1715335722@nixpkgs.nixlore.dev>
-In-Reply-To: <310439@nixpkgs.nixlore.dev>
-References: <310439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: don't use system rm and mktemp
+Date: Fri, 10 May 2024 10:16:59 +0000
+Message-ID: <310195.rc1596567783@nixpkgs.nixlore.dev>
+In-Reply-To: <310195.rc1596153618@nixpkgs.nixlore.dev>
+References: <310195@nixpkgs.nixlore.dev> <310195.rc1596153618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310439
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310195#discussion_r1596567783
+X-GitHub-Login: IlyaNiklyaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3708b2a1e4c452d32b999bd2e5e6e509ef674add.
+> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+> @@ -246,8 +247,8 @@ if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
+>  fi
+>  
+>  if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
+> -    responseFile=$(mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
+> -    trap 'rm -f -- "$responseFile"' EXIT
+> +    responseFile=$(PATH=$path_utils mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
+> +    trap 'PATH=$path_utils rm -f -- "$responseFile"' EXIT
+
+Yep, that's why this PR is needed. PATH restoration on line 240 is done for the hook a couple lines after. We could place PATH restoration after the hook and this response file-related code, but I'm not sure it won't break hooks somewhere.

@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.2 -> 2.3.0
-Date: Fri, 10 May 2024 09:12:40 +0000
-Message-ID: <306749.merged.1715332360@nixpkgs.nixlore.dev>
-In-Reply-To: <306749@nixpkgs.nixlore.dev>
-References: <306749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: fix symlink to guest additions iso
+Date: Fri, 10 May 2024 16:41:21 +0000
+Message-ID: <306592.rc1596976384@nixpkgs.nixlore.dev>
+In-Reply-To: <306592.rc1586779381@nixpkgs.nixlore.dev>
+References: <306592@nixpkgs.nixlore.dev> <306592.rc1586779381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306749
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306592#discussion_r1596976384
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 007f41bff839d05e3533bfcb2705999a4b1ee752.
+> diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+> @@ -251,7 +251,11 @@ in stdenv.mkDerivation {
+>  
+>      mkdir -p "$out/share/virtualbox"
+>      cp -rv src/VBox/Main/UnattendedTemplates "$out/share/virtualbox"
+> -    ln -s "${virtualboxGuestAdditionsIso}/VBoxGuestAdditions_${version}.iso" "$out/share/virtualbox/VBoxGuestAdditions.iso"
+> +    ln -s "${virtualboxGuestAdditionsIso}" "$out/share/virtualbox/VBoxGuestAdditions.iso"
+> +    if ! [[ -f "$out/share/virtualbox/VBoxGuestAdditions.iso" ]]; then
+
+Done.

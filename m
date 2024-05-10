@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.20.0 -> 4.20.1
-Date: Fri, 10 May 2024 22:55:28 +0000
-Message-ID: <310207.r2050961130@nixpkgs.nixlore.dev>
-In-Reply-To: <310207@nixpkgs.nixlore.dev>
-References: <310207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] affine: 0.13.3 -> 0.14.3
+Date: Fri, 10 May 2024 23:53:47 +0000
+Message-ID: <310374.merged.1715385227@nixpkgs.nixlore.dev>
+In-Reply-To: <310374@nixpkgs.nixlore.dev>
+References: <310374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310207#pullrequestreview-2050961130
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310374
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Merged into master as 5f4abadbe1593ebb727e799815255ecfd008cbec.

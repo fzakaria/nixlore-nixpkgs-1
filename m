@@ -1,47 +1,38 @@
-From: "Ali Afsharzadeh" <afsharzadeh8@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/76] docker-compose: 2.29.0 -> 2.29.1
-Date: Fri, 10 May 2024 23:53:30 +0000
-Message-ID: <310701.patch.14195606fed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/76] docker-buildx: 0.16.0 -> 0.16.1
+Date: Fri, 10 May 2024 23:53:31 +0000
+Message-ID: <310701.patch.a932d4a73db2@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/14195606fed1588ab1b0ae4c7010ea0fb276e14f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/a932d4a73db206b8bb33d608159089944c2ebdf2
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/docker/compose.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/virtualization/docker/buildx.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index 7ab5852cd573..2b9d6e49451d 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
+diff --git a/pkgs/applications/virtualization/docker/buildx.nix b/pkgs/applications/virtualization/docker/buildx.nix
+index 896955c6385f..bfd3c84bafcc 100644
+--- a/pkgs/applications/virtualization/docker/buildx.nix
++++ b/pkgs/applications/virtualization/docker/buildx.nix
 @@ -2,13 +2,13 @@
  
  buildGoModule rec {
-   pname = "docker-compose";
--  version = "2.29.0";
-+  version = "2.29.1";
+   pname = "docker-buildx";
+-  version = "0.16.0";
++  version = "0.16.1";
  
    src = fetchFromGitHub {
      owner = "docker";
-     repo = "compose";
+     repo = "buildx";
      rev = "v${version}";
--    hash = "sha256-nyfTVTxdByNccxRn3kyE+75dHWqIGl2PWkIoNo8O6DM=";
-+    hash = "sha256-6GZtKfPBE9Wl6ccwU1OY+9rq+IZr2qpOB4Vlxidhisw=";
+-    hash = "sha256-pEPm4NtuJeoULmESIZfWVW4jzS1eC6hUb5/62Tjsv0I=";
++    hash = "sha256-pD4drDX9jS6X6S2q/GaxODL1zVG++xGerDQiioONHII=";
    };
  
-   postPatch = ''
-@@ -16,7 +16,7 @@ buildGoModule rec {
-     rm -rf e2e/
-   '';
- 
--  vendorHash = "sha256-ACFHejd8EMh2/NfQBLj/DM9ewIgueFtHHFc81Skgkk4=";
-+  vendorHash = "sha256-CkXCAqHOlSc3jHqVUYovT8YDnlCZewpLv3sC0ADgwL0=";
- 
-   ldflags = [ "-X github.com/docker/compose/v2/internal.Version=${version}" "-s" "-w" ];
- 
+   doCheck = false;

@@ -1,33 +1,19 @@
-From: "Istvan Ruzman" <istvan@ruzman.eu>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ssh: don't write addressfamily with default value in config
-Date: Fri, 10 May 2024 15:45:56 +0000
-Message-ID: <310621.patch.92a6247bc23a@nixpkgs.nixlore.dev>
-In-Reply-To: <310621@nixpkgs.nixlore.dev>
-References: <310621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] GNOME updates 2024-05-10
+Date: Fri, 10 May 2024 15:46:24 +0000
+Message-ID: <310597.r2050352654@nixpkgs.nixlore.dev>
+In-Reply-To: <310597@nixpkgs.nixlore.dev>
+References: <310597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310621/commits/92a6247bc23a9242a59b4656e7ea635cb4640197
-X-GitHub-Login: Istvan91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310597#pullrequestreview-2050352654
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/ssh.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-index 0692dd46f7d0..f2ef248d7866 100644
---- a/nixos/modules/programs/ssh.nix
-+++ b/nixos/modules/programs/ssh.nix
-@@ -293,9 +293,9 @@ in
- 
-         # Generated options from other settings
-         Host *
--        AddressFamily ${if config.networking.enableIPv6 then "any" else "inet"}
-         GlobalKnownHostsFile ${builtins.concatStringsSep " " knownHostsFiles}
- 
-+        ${lib.optionalString (!config.networking.enableIPv6) "AddressFamily inet"}
-         ${lib.optionalString cfg.setXAuthLocation "XAuthLocation ${pkgs.xorg.xauth}/bin/xauth"}
-         ${lib.optionalString (cfg.forwardX11 != null) "ForwardX11 ${if cfg.forwardX11 then "yes" else "no"}"}
- 
+Skimmed upstream diffs, changes look okay to me.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

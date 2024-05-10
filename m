@@ -1,17 +1,39 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkd-dispatcher: fix pygobject3
-Date: Fri, 10 May 2024 11:00:16 +0000
-Message-ID: <310291.c2104407288@nixpkgs.nixlore.dev>
-In-Reply-To: <310291@nixpkgs.nixlore.dev>
-References: <310291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-ai-generativelanguage: 0.6.2 -> 0.6.3
+Date: Fri, 10 May 2024 11:02:35 +0000
+Message-ID: <310171.c2104410640@nixpkgs.nixlore.dev>
+In-Reply-To: <310171@nixpkgs.nixlore.dev>
+References: <310171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310291#issuecomment-2104407288
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310171#issuecomment-2104410640
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`wrapPythonPrograms` also read `makeWrapperArgs` and finally calls `wrapProgram`.
+Result of `nixpkgs-review pr 310171` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/interpreters/python/wrap.sh
+  21 packages built:
+
+- home-assistant-component-tests.google_generative_ai_conversation
+- python311Packages.google-ai-generativelanguage
+- python311Packages.google-ai-generativelanguage.dist
+- python311Packages.google-generativeai
+- python311Packages.google-generativeai.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python312Packages.google-ai-generativelanguage
+- python312Packages.google-ai-generativelanguage.dist
+- python312Packages.google-generativeai
+- python312Packages.google-generativeai.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist

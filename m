@@ -1,30 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uucp: fix on Darwin (and with `pkgsLLVM`)
-Date: Fri, 10 May 2024 10:30:53 +0000
-Message-ID: <310531.rc1596580479@nixpkgs.nixlore.dev>
-In-Reply-To: <310531.patch.1e1d654bd9cb@nixpkgs.nixlore.dev>
-References: <310531@nixpkgs.nixlore.dev> <310531.patch.1e1d654bd9cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.llama-index-core: 0.10.35 -> 0.10.36, python312Packages.llama-index-llms-openai: 0.1.17 -> 0.1.18, python312Packages.llama-index-readers-file: 0.1.21 -> 0.1.22
+Date: Fri, 10 May 2024 10:30:58 +0000
+Message-ID: <310526.merged.1715337058@nixpkgs.nixlore.dev>
+In-Reply-To: <310526@nixpkgs.nixlore.dev>
+References: <310526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310531#discussion_r1596580479
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310526
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/uucp/default.nix b/pkgs/tools/misc/uucp/default.nix
-> @@ -1,27 +1,40 @@
-> [...]
->  
-> +  passthru.tests.version = testers.testVersion {
-> +    package = finalAttrs.finalPackage;
-> +  };
-> +
->    meta = {
->      description = "Unix-unix cp over serial line, also includes cu program";
-> +    mainProgram = finalAttrs.pname;
-
-nit: mainProgram doesn't change with pname.
-```suggestion
-    mainProgram = "uucp";
-```
+Merged into master as c9001e60d17a543ab4b45b12555ebba9257100bb.

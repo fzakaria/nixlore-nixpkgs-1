@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "junekept" <junekept@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expr: 1.16.5 -> 1.16.9
-Date: Fri, 10 May 2024 16:28:52 +0000
-Message-ID: <310126.c2104896656@nixpkgs.nixlore.dev>
-In-Reply-To: <310126@nixpkgs.nixlore.dev>
-References: <310126@nixpkgs.nixlore.dev>
+Subject: Re: Vesktop settings missing in vesktop menu
+Date: Fri, 10 May 2024 16:29:14 +0000
+Message-ID: <310227.c2104897240@nixpkgs.nixlore.dev>
+In-Reply-To: <310227@nixpkgs.nixlore.dev>
+References: <310227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310126#issuecomment-2104896656
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310227#issuecomment-2104897240
+X-GitHub-Login: junekept
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the github repo has moved to `expr-lang/expr`.
+> yeah this seems to be a case of [Vencord/Vesktop#516](https://github.com/Vencord/Vesktop/issues/516). could those affected try disabling the system version of vencord by overriding the package? this can be done with `vesktop.override { withSystemVencord = false; }`
+
+I'm trying my best, but I can't seem to figure out how to override a package :/ maybe I'm dumb but I just cannot figure out how to do it in my configuration.nix, sorry

@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] arc-browser: 1.41.0-49440 -> 1.42.0-49714
-Date: Fri, 10 May 2024 14:27:40 +0000
-Message-ID: <310598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arc-browser: 1.41.0-49440 -> 1.42.0-49714
+Date: Fri, 10 May 2024 14:27:41 +0000
+Message-ID: <310598.patch.94d92058a920@nixpkgs.nixlore.dev>
+In-Reply-To: <310598@nixpkgs.nixlore.dev>
+References: <310598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310598/commits/94d92058a920612b9c929138c375e8f78c1d6e00
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #310456.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://resources.arc.net/hc/en-us/articles/20498293324823-Arc-for-macOS-2024-Release-Notes#may92024
+(cherry picked from commit cb9c880672247c4e59b2bf517c66b935bf4ce0d4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/310598
-base-commit: baefb35c627d6bc698fd376774506f5f616bc1f3
+ pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+index 094249825dd6..4f8a22e89bb9 100644
+--- a/pkgs/by-name/ar/arc-browser/package.nix
++++ b/pkgs/by-name/ar/arc-browser/package.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arc-browser";
+-  version = "1.41.0-49440";
++  version = "1.42.0-49714";
+ 
+   src = fetchurl {
+     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
+-    hash = "sha256-+3XK94LX2UBof7cUpVzc4DTyp9xMH2v5n7LQD4gdANA=";
++    hash = "sha256-fPb4g9rGJqeXuO2ytSo/8r0RB/h/EYa763JAFNqIPY8=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];

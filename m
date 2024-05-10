@@ -1,64 +1,45 @@
-From: "twz123" <twz123@users.noreply.github.com>
+From: "Tom Wieczorek" <tom@bibbu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] k0sctl: 0.17.5 -> 0.17.8
-Date: Fri, 10 May 2024 10:13:08 +0000
-Message-ID: <310554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] k0sctl: 0.17.5 -> 0.17.8
+Date: Fri, 10 May 2024 10:13:09 +0000
+Message-ID: <310554.patch.45cc392ca974@nixpkgs.nixlore.dev>
+In-Reply-To: <310554@nixpkgs.nixlore.dev>
+References: <310554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310554/commits/45cc392ca974955eba404414a5cf7200280c7d3c
 X-GitHub-Login: twz123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/k0sproject/k0sctl/compare/v0.17.5...v0.17.8
 
-Also add a version test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-```console
-$ nix-build -A k0sctl
-/nix/store/fgi01qfzvjg9p5cb11w2p8wzmhvw4ljn-k0sctl-0.17.8
-
-$ find /nix/store/fgi01qfzvjg9p5cb11w2p8wzmhvw4ljn-k0sctl-0.17.8 -type f
-/nix/store/fgi01qfzvjg9p5cb11w2p8wzmhvw4ljn-k0sctl-0.17.8/bin/k0sctl
-/nix/store/fgi01qfzvjg9p5cb11w2p8wzmhvw4ljn-k0sctl-0.17.8/share/bash-completion/completions/k0sctl.bash
-/nix/store/fgi01qfzvjg9p5cb11w2p8wzmhvw4ljn-k0sctl-0.17.8/share/zsh/site-functions/_k0sctl
-/nix/store/fgi01qfzvjg9p5cb11w2p8wzmhvw4ljn-k0sctl-0.17.8/share/fish/vendor_completions.d/k0sctl.fish
-
-$ nix-build --attr pkgs.k0sctl.passthru.tests
-/nix/store/f79wjcp1ww833dv44bv72gk5czrnxd1k-k0sctl-0.17.8-test-version
-```
+Signed-off-by: Tom Wieczorek <tom@bibbu.net>
 ---
+ pkgs/applications/networking/cluster/k0sctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310554
-base-commit: 3708b2a1e4c452d32b999bd2e5e6e509ef674add
+diff --git a/pkgs/applications/networking/cluster/k0sctl/default.nix b/pkgs/applications/networking/cluster/k0sctl/default.nix
+index 674adcf585d6..04d03e2e8ea6 100644
+--- a/pkgs/applications/networking/cluster/k0sctl/default.nix
++++ b/pkgs/applications/networking/cluster/k0sctl/default.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "k0sctl";
+-  version = "0.17.5";
++  version = "0.17.8";
+ 
+   src = fetchFromGitHub {
+     owner = "k0sproject";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-NHfS1iJtpt0t2iIqXBETiD4rpA2XzA8eOg5mP4N8El4=";
++    hash = "sha256-QHTVNrPglNDT9CUQWwc6oD7ttwEUBq8WIX49DiAXf8s=";
+   };
+ 
+-  vendorHash = "sha256-MPTdOcNoveBnHMJ2YHqHuvOHHe6IdisZLc05qViA1YQ=";
++  vendorHash = "sha256-6Kj1kHKXbbPMr9thkDTmGYbZvCSW7CvSzASpk6agEpI=";
+ 
+   ldflags = [
+     "-s"

@@ -1,232 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "physics-enthusiast" <physics-enthusiast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.marshmallow-enum: remove
-Date: Fri, 10 May 2024 07:59:27 +0000
-Message-ID: <310496.c2104129734@nixpkgs.nixlore.dev>
-In-Reply-To: <310496@nixpkgs.nixlore.dev>
-References: <310496@nixpkgs.nixlore.dev>
+Subject: Documentation: patchShebangs and executables
+Date: Fri, 10 May 2024 08:02:16 +0000
+Message-ID: <310523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310496#issuecomment-2104129734
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310523
+X-GitHub-Login: physics-enthusiast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Problem
 
-  6 packages marked as broken and skipped:
+Was in the middle of packaging something when I ran into the classic `required file not found`. Only difference is that I had already `patchShebang`ed the whole source directory just to be sure. I traced the issues to some `.sh.in` files and after grepping for that in Nixpkgs, I noticed that those files would often be `chmod`ed `+x` before being patched. Searching for "patchShebangs chmod" finally led me to [this](https://github.com/NixOS/nixpkgs/blob/0838b0dadc62448869061c84971987e979a69cb7/pkgs/tools/graphics/zbar/default.nix#L96).
 
-- apache-airflow
-- apache-airflow.dist
-- khoj
-- khoj.dist
-- python311Packages.flask-appbuilder
-- python311Packages.flask-appbuilder.dist
+## Proposal
 
-  4 packages failed to build:
+Mention somewhere that `patchShebangs` only scans files with executable permissions.
 
-- lektor
-- lektor.dist
-- sublime-music
-- sublime-music.dist
+## Checklist
 
-  198 packages built:
+- [ ] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [ ] checked [open documentation issues] for possible duplicates
+- [ ] checked [open documentation pull requests] for possible solutions
 
-- ggshield
-- ggshield.dist
-- home-assistant-component-tests.renault
-- home-assistant-component-tests.sia
-- json-schema-for-humans (python311Packages.json-schema-for-humans)
-- json-schema-for-humans.dist (python311Packages.json-schema-for-humans.dist)
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.clarifai
-- python311Packages.clarifai.dist
-- python311Packages.dataclasses-json
-- python311Packages.dataclasses-json.dist
-- python311Packages.dataprep-ml
-- python311Packages.dataprep-ml.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-agent-openai
-- python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-core
-- python311Packages.llama-index-core.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-embeddings-ollama
-- python311Packages.llama-index-embeddings-ollama.dist
-- python311Packages.llama-index-embeddings-openai
-- python311Packages.llama-index-embeddings-openai.dist
-- python311Packages.llama-index-graph-stores-nebula
-- python311Packages.llama-index-graph-stores-nebula.dist
-- python311Packages.llama-index-graph-stores-neo4j
-- python311Packages.llama-index-graph-stores-neo4j.dist
-- python311Packages.llama-index-graph-stores-neptune
-- python311Packages.llama-index-graph-stores-neptune.dist
-- python311Packages.llama-index-indices-managed-llama-cloud
-- python311Packages.llama-index-indices-managed-llama-cloud.dist
-- python311Packages.llama-index-legacy
-- python311Packages.llama-index-legacy.dist
-- python311Packages.llama-index-llms-ollama
-- python311Packages.llama-index-llms-ollama.dist
-- python311Packages.llama-index-llms-openai
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.llama-index-llms-openai.dist
-- python311Packages.llama-index-multi-modal-llms-openai
-- python311Packages.llama-index-multi-modal-llms-openai.dist
-- python311Packages.llama-index-program-openai
-- python311Packages.llama-index-program-openai.dist
-- python311Packages.llama-index-question-gen-openai
-- python311Packages.llama-index-question-gen-openai.dist
-- python311Packages.llama-index-readers-database
-- python311Packages.llama-index-readers-database.dist
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-json
-- python311Packages.llama-index-readers-json.dist
-- python311Packages.llama-index-readers-llama-parse
-- python311Packages.llama-index-readers-llama-parse.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python311Packages.llama-index-readers-twitter
-- python311Packages.llama-index-readers-twitter.dist
-- python311Packages.llama-index-readers-txtai
-- python311Packages.llama-index-readers-txtai.dist
-- python311Packages.llama-index-readers-weather
-- python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index-vector-stores-google
-- python311Packages.llama-index-vector-stores-google.dist
-- python311Packages.llama-index-vector-stores-postgres
-- python311Packages.llama-index-vector-stores-postgres.dist
-- python311Packages.llama-index-vector-stores-qdrant
-- python311Packages.llama-index-vector-stores-qdrant.dist
-- python311Packages.llama-index.dist
-- python311Packages.llama-parse
-- python311Packages.llama-parse.dist
-- python311Packages.marshmallow-dataclass
-- python311Packages.marshmallow-dataclass.dist
-- python311Packages.mindsdb-evaluator
-- python311Packages.mindsdb-evaluator.dist
-- python311Packages.pygitguardian
-- python311Packages.pygitguardian.dist
-- python311Packages.pygltflib
-- python311Packages.pygltflib.dist
-- python311Packages.pysiaalarm
-- python311Packages.pysiaalarm.dist
-- python311Packages.python-youtube
-- python311Packages.python-youtube.dist
-- python311Packages.renault-api
-- python311Packages.renault-api.dist
-- python311Packages.spyse-python
-- python311Packages.spyse-python.dist
-- python311Packages.type-infer
-- python311Packages.type-infer.dist
-- python312Packages.clarifai
-- python312Packages.clarifai.dist
-- python312Packages.dataclasses-json
-- python312Packages.dataclasses-json.dist
-- python312Packages.dataprep-ml
-- python312Packages.dataprep-ml.dist
-- python312Packages.json-schema-for-humans
-- python312Packages.json-schema-for-humans.dist
-- python312Packages.langchain
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-agent-openai
-- python312Packages.llama-index-agent-openai.dist
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-graph-stores-nebula
-- python312Packages.llama-index-graph-stores-nebula.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.llama-index-graph-stores-neptune
-- python312Packages.llama-index-graph-stores-neptune.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-program-openai
-- python312Packages.llama-index-program-openai.dist
-- python312Packages.llama-index-question-gen-openai
-- python312Packages.llama-index-question-gen-openai.dist
-- python312Packages.llama-index-readers-database
-- python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-twitter
-- python312Packages.llama-index-readers-twitter.dist
-- python312Packages.llama-index-readers-txtai
-- python312Packages.llama-index-readers-txtai.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
-- python312Packages.marshmallow-dataclass
-- python312Packages.marshmallow-dataclass.dist
-- python312Packages.mindsdb-evaluator
-- python312Packages.mindsdb-evaluator.dist
-- python312Packages.pygitguardian
-- python312Packages.pygitguardian.dist
-- python312Packages.pygltflib
-- python312Packages.pygltflib.dist
-- python312Packages.pysiaalarm
-- python312Packages.pysiaalarm.dist
-- python312Packages.python-youtube
-- python312Packages.python-youtube.dist
-- python312Packages.renault-api
-- python312Packages.renault-api.dist
-- python312Packages.spyse-python
-- python312Packages.spyse-python.dist
-- python312Packages.type-infer
-- python312Packages.type-infer.dist
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310523

@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] element-desktop,electron: fix cross build
-Date: Fri, 10 May 2024 20:07:38 +0000
-Message-ID: <308196.merged.1715371658@nixpkgs.nixlore.dev>
-In-Reply-To: <308196@nixpkgs.nixlore.dev>
-References: <308196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: build from source
+Date: Fri, 10 May 2024 21:14:49 +0000
+Message-ID: <308097.c2105279915@nixpkgs.nixlore.dev>
+In-Reply-To: <308097@nixpkgs.nixlore.dev>
+References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308196
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2105279915
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5f6f3dce0672fd64c2cb0d7cc9e4bf302cc6eec5.
+I do not use Wayland but I can report this to the ALVR Discord server and Github repo, unless you already have/are going to

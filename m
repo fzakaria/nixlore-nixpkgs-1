@@ -1,23 +1,22 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xarcan: bump and add update script
-Date: Fri, 10 May 2024 17:27:57 +0000
-Message-ID: <307792.rc1597026167@nixpkgs.nixlore.dev>
-In-Reply-To: <307792.rc1597014793@nixpkgs.nixlore.dev>
-References: <307792@nixpkgs.nixlore.dev> <307792.rc1597014793@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 17:28:26 +0000
+Message-ID: <307792.rc1597026601@nixpkgs.nixlore.dev>
+In-Reply-To: <307792.rc1597018582@nixpkgs.nixlore.dev>
+References: <307792@nixpkgs.nixlore.dev> <307792.rc1597018582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792#discussion_r1597026167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792#discussion_r1597026601
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xa/xarcan/package.nix b/pkgs/by-name/xa/xarcan/package.nix
-> @@ -85,6 +85,10 @@ stdenv.mkDerivation (finalPackages: {
->      xtrans
->    ];
+> diff --git a/pkgs/by-name/ar/arcan/package.nix b/pkgs/by-name/ar/arcan/package.nix
+> @@ -201,6 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
 >  
-> +  patches = [
-> +    ./0001-fix-segfault.patch
+>    passthru = {
+>      wrapper = callPackage ./wrapper.nix { };
+> +    updateScript = nix-update-script {};
 
-Done
+But it works. Any suggestion?

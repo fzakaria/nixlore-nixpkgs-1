@@ -1,13 +1,13 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cyrus-imapd: init at 3.8.2
-Date: Fri, 10 May 2024 09:10:59 +0000
-Message-ID: <305538.rc1596499748@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 09:14:15 +0000
+Message-ID: <305538.rc1596503020@nixpkgs.nixlore.dev>
 In-Reply-To: <305538.rc1596495669@nixpkgs.nixlore.dev>
 References: <305538@nixpkgs.nixlore.dev> <305538.rc1596495669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#discussion_r1596499748
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#discussion_r1596503020
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.withFeature withSQLite "sqlite")
 > +  ];
 
-Could you please give more details?
+See this: https://github.com/NixOS/nixpkgs/pull/307556#discussion_r1582430505

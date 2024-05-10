@@ -1,47 +1,42 @@
-From: "David Knaack" <davidkna@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/76] starship: 1.19.0 -> 1.20.0
-Date: Fri, 10 May 2024 23:53:17 +0000
-Message-ID: <310701.patch.194d3a9f935e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/76] bottom: 0.9.6 -> 0.9.7
+Date: Fri, 10 May 2024 23:53:18 +0000
+Message-ID: <310701.patch.109e5e8f04ac@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/194d3a9f935e39b596e0154d6064a76e1f15b165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/109e5e8f04ac1618efcd04c941a0e82ed1db5674
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/starship/default.nix | 6 +++---
+ pkgs/tools/system/bottom/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-index 06944a40eb1e..f7abf34490da 100644
---- a/pkgs/tools/misc/starship/default.nix
-+++ b/pkgs/tools/misc/starship/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
+index 160baf72636b..5c04bd8c7473 100644
+--- a/pkgs/tools/system/bottom/default.nix
++++ b/pkgs/tools/system/bottom/default.nix
+@@ -10,16 +10,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "starship";
--  version = "1.19.0";
-+  version = "1.20.0";
+   pname = "bottom";
+-  version = "0.9.6";
++  version = "0.9.7";
  
    src = fetchFromGitHub {
-     owner = "starship";
-     repo = "starship";
-     rev = "v${version}";
--    hash = "sha256-3IO9hHuhzJsCHU/6BA5ylEKQI2ik6ZiRul/iO/vzii4=";
-+    hash = "sha256-TJU/pojUE+uwyZlqzJ4ULt9r+3bZpetwfaXK8kBtEG8=";
+     owner = "ClementTsang";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-czOYEZevZD7GfExmqwB7vhLXl6+etag1PjZFA2G9aGA=";
++    hash = "sha256-WZf6BR0D7VDdRu9mCVd2dwPraQ8IYXQcgblwL5wqHYQ=";
    };
  
-   nativeBuildInputs = [ installShellFiles cmake ];
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
-     cp docs/public/presets/toml/*.toml $presetdir
-   '';
+-  cargoHash = "sha256-RDOGf1jujZikcRXRtL71BUGgmZyt7vQOTk1LkKpXDuo=";
++  cargoHash = "sha256-F0T9jbgfdu6rimIq+3ijYlkFRMkhuuQchy0o4xhCoXE=";
  
--  cargoHash = "sha256-zX04gX40dFYsK+R6gafHNtDevzrWiGufMwrGfhqYVG0=";
-+  cargoHash = "sha256-A4SipsaMjVkG7ImN1aK34ZGJxlPld9NE9IjffI0+eDA=";
- 
-   nativeCheckInputs = [ git ];
+   nativeBuildInputs = [ installShellFiles ];
  

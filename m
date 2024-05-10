@@ -1,56 +1,71 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.CopilotChat-nvim: init at 2024-05-08
-Date: Fri, 10 May 2024 22:51:09 +0000
-Message-ID: <310697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.CopilotChat-nvim: init at 2024-05-08
+Date: Fri, 10 May 2024 22:51:10 +0000
+Message-ID: <310697.patch.5eab2adad024@nixpkgs.nixlore.dev>
+In-Reply-To: <310697@nixpkgs.nixlore.dev>
+References: <310697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310697/commits/5eab2adad0242cb01c6137d49580004c6b2b4b47
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [Copilot Chat](https://github.com/CopilotC-Nvim/CopilotChat.nvim) for nvim.
-
-**EDIT:**
-Result of `nixpkgs-review pr 310697` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vimPlugins.CopilotChat-nvim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310697
-base-commit: c6bff6c9603524df39dcf24ead524e4e7d64bfe6
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 616d46e65190..16c1bda468e0 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -63,6 +63,18 @@ final: prev:
+     meta.homepage = "https://github.com/vim-scripts/Colour-Sampler-Pack/";
+   };
+ 
++  CopilotChat-nvim = buildVimPlugin {
++    pname = "CopilotChat.nvim";
++    version = "2024-05-08";
++    src = fetchFromGitHub {
++      owner = "CopilotC-Nvim";
++      repo = "CopilotChat.nvim";
++      rev = "af18fa2fbc765ddf9bacd22e15c974642f20d19b";
++      sha256 = "16s0sj1qydz56xc1ydgnm9q6qndrj535c86113ji8nsgxs29gk1k";
++    };
++    meta.homepage = "https://github.com/CopilotC-Nvim/CopilotChat.nvim/";
++  };
++
+   Coqtail = buildVimPlugin {
+     pname = "Coqtail";
+     version = "2024-04-19";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index c38f517d7369..5e2b5f63de76 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -442,6 +442,10 @@
+     dependencies = with self; [ completion-nvim nvim-treesitter ];
+   };
+ 
++  CopilotChat-nvim = super.CopilotChat-nvim.overrideAttrs {
++    dependencies = with self; [ copilot-lua plenary-nvim ];
++  };
++
+   copilot-vim = super.copilot-vim.overrideAttrs {
+     postInstall = ''
+       substituteInPlace $out/autoload/copilot/agent.vim \
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 71da655f81ad..b262f1d7c98f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -4,6 +4,7 @@ https://github.com/vim-scripts/BufOnly.vim/,,
+ https://github.com/jackMort/ChatGPT.nvim/,HEAD,
+ https://github.com/chrisbra/CheckAttach/,,
+ https://github.com/vim-scripts/Colour-Sampler-Pack/,,
++https://github.com/CopilotC-Nvim/CopilotChat.nvim/,HEAD,
+ https://github.com/whonore/Coqtail/,,
+ https://github.com/vim-scripts/DoxygenToolkit.vim/,,
+ https://github.com/numToStr/FTerm.nvim/,,

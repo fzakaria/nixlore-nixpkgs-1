@@ -1,17 +1,17 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cotp: 1.6.0 -> 1.6.1
-Date: Fri, 10 May 2024 10:53:11 +0000
-Message-ID: <310438.r2049834129@nixpkgs.nixlore.dev>
-In-Reply-To: <310438@nixpkgs.nixlore.dev>
-References: <310438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkd-dispatcher: fix pygobject3
+Date: Fri, 10 May 2024 11:00:16 +0000
+Message-ID: <310291.c2104407288@nixpkgs.nixlore.dev>
+In-Reply-To: <310291@nixpkgs.nixlore.dev>
+References: <310291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310438#pullrequestreview-2049834129
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310291#issuecomment-2104407288
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`wrapPythonPrograms` also read `makeWrapperArgs` and finally calls `wrapProgram`.
 
-Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/interpreters/python/wrap.sh

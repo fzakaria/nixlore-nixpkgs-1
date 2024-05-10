@@ -1,124 +1,45 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/56] xml-tooling-c: adopt, migrate to by-name, refactor
-Date: Fri, 10 May 2024 14:58:27 +0000
-Message-ID: <310607.patch.f867fae833b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/56] wasmtime: 20.0.1 -> 20.0.2
+Date: Fri, 10 May 2024 14:58:28 +0000
+Message-ID: <310607.patch.d78764a62393@nixpkgs.nixlore.dev>
 In-Reply-To: <310607@nixpkgs.nixlore.dev>
 References: <310607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/f867fae833b56df00f6b3f7ec31e9f12dc1ee70e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/d78764a623931b10f07a5d6919ab9559a65ffbc3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xm/xml-tooling-c/package.nix     | 49 +++++++++++++++++++
- .../libraries/xml-tooling-c/default.nix       | 28 -----------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 49 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/by-name/xm/xml-tooling-c/package.nix
- delete mode 100644 pkgs/development/libraries/xml-tooling-c/default.nix
+ pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/xm/xml-tooling-c/package.nix b/pkgs/by-name/xm/xml-tooling-c/package.nix
-new file mode 100644
-index 000000000000..439f7e64899b
---- /dev/null
-+++ b/pkgs/by-name/xm/xml-tooling-c/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchgit,
-+  autoreconfHook,
-+  pkg-config,
-+  boost,
-+  curl,
-+  openssl,
-+  log4shib,
-+  xercesc,
-+  xml-security-c,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "xml-tooling-c";
-+  version = "3.2.4";
-+
-+  src = fetchgit {
-+    url = "https://git.shibboleth.net/git/cpp-xmltooling.git";
-+    rev = version;
-+    sha256 = "sha256-FQ109ahOSWj3hvaxu1r/0FTpCuWaLgSEKM8NBio+wqU=";
-+  };
-+
-+  buildInputs = [
-+    boost
-+    curl
-+    openssl
-+    log4shib
-+    xercesc
-+    xml-security-c
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.isDarwin) "-std=c++14";
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    description = "A low-level library that provides a high level interface to XML processing for OpenSAML 2";
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.sigmanificient ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/xml-tooling-c/default.nix b/pkgs/development/libraries/xml-tooling-c/default.nix
-deleted file mode 100644
-index f58f50b4a72f..000000000000
---- a/pkgs/development/libraries/xml-tooling-c/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, stdenv, fetchgit, autoreconfHook, pkg-config
--, boost, curl, openssl, log4shib, xercesc, xml-security-c
--}:
--
--stdenv.mkDerivation rec {
--  pname = "xml-tooling-c";
--  version = "3.2.4";
--
--  src = fetchgit {
--    url = "https://git.shibboleth.net/git/cpp-xmltooling.git";
--    rev = version;
--    sha256 = "sha256-FQ109ahOSWj3hvaxu1r/0FTpCuWaLgSEKM8NBio+wqU=";
--  };
--
--  buildInputs = [ boost curl openssl log4shib xercesc xml-security-c ];
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
--
--  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.isDarwin) "-std=c++14";
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    description = "A low-level library that provides a high level interface to XML processing for OpenSAML 2";
--    platforms   = platforms.unix;
--    license     = licenses.asl20;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a38897c6125b..91a14ee840e8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25052,8 +25052,6 @@ with pkgs;
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index 088ef8ba9a90..fafe521fbde1 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -2,19 +2,19 @@
  
-   xml-security-c = callPackage ../development/libraries/xml-security-c { };
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmtime";
+-  version = "20.0.1";
++  version = "20.0.2";
  
--  xml-tooling-c = callPackage ../development/libraries/xml-tooling-c { };
--
-   xlslib = callPackage ../development/libraries/xlslib { };
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-Qgeg/TYjbfzDEXTPqS6GkTOQrLMGc6D3vochuJSqas0=";
++    hash = "sha256-zXBVqSBq/dLY8oEs0dNZxtjs4H1aKTJYeeazysHvh3w=";
+     fetchSubmodules = true;
+   };
  
-   xsimd = callPackage ../development/libraries/xsimd { };
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+-  cargoHash = "sha256-HfTwN53j60sG3mcWPEKeveyf7sEbI2746pTJSn6Zlp0=";
++  cargoHash = "sha256-jFqLUWdW/UfOc843aWO7RNDx1E6sBhUWB5Xw2+A2u90=";
+   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
+ 
+   outputs = [ "out" "dev" ];

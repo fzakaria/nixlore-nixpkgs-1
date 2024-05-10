@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] brainflow: init at 5.12.1
-Date: Fri, 10 May 2024 17:28:48 +0000
-Message-ID: <303718.c2104998677@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 18:04:05 +0000
+Message-ID: <303718.c2105051491@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718#issuecomment-2104998677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718#issuecomment-2105051491
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

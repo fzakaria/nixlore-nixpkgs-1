@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.d3dmetal: init at 1.1
-Date: Fri, 10 May 2024 00:14:17 +0000
-Message-ID: <287618.c2103633612@nixpkgs.nixlore.dev>
-In-Reply-To: <287618@nixpkgs.nixlore.dev>
-References: <287618@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_docker_24.0.5_=E2=86=92_25.0.3?=
+Date: Fri, 10 May 2024 19:51:33 +0000
+Message-ID: <288001.c2105186123@nixpkgs.nixlore.dev>
+In-Reply-To: <288001@nixpkgs.nixlore.dev>
+References: <288001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287618#issuecomment-2103633612
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288001#issuecomment-2105186123
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m going to roll this in with the Wine patches to add D3DMetal support once I get some bandwidth to work on that again.
+Done in #278607

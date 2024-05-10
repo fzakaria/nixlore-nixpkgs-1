@@ -1,15 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfga: init at 1.5.3
-Date: Fri, 10 May 2024 08:54:51 +0000
-Message-ID: <310534.r2049633405@nixpkgs.nixlore.dev>
-In-Reply-To: <310534@nixpkgs.nixlore.dev>
-References: <310534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.plotnine: 0.13.5 -> 0.13.6
+Date: Fri, 10 May 2024 08:55:39 +0000
+Message-ID: <310533.c2104221265@nixpkgs.nixlore.dev>
+In-Reply-To: <310533@nixpkgs.nixlore.dev>
+References: <310533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310534#pullrequestreview-2049633405
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310533#issuecomment-2104221265
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 310533` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist

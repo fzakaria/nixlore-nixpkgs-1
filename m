@@ -1,17 +1,20 @@
-From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
+From: "Lagoja" <Lagoja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.docformatter: fix disable failing tests
-Date: Thu, 09 May 2024 23:59:27 +0000
-Message-ID: <293284.c2103621489@nixpkgs.nixlore.dev>
-In-Reply-To: <293284@nixpkgs.nixlore.dev>
-References: <293284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terramate-bin: init at 0.8.3
+Date: Fri, 10 May 2024 00:35:20 +0000
+Message-ID: <293256.c2103649445@nixpkgs.nixlore.dev>
+In-Reply-To: <293256@nixpkgs.nixlore.dev>
+References: <293256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293284#issuecomment-2103621489
-X-GitHub-Login: funkeleinhorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293256#issuecomment-2103649445
+X-GitHub-Login: Lagoja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a relevant issue opened upstream ? If so, it is recommended to put the link to it in a comment. Otherwise, opening an issue might be a good idea.
+Result of `nix run nixpkgs#nixpkgs-review -- pr 293256` on aarch64 Darwin
 
-I linked the upstream issue. Please have a look again.
+1 package built:
+terramate-bin
+
+Seems to build and run fine on ARM Darwin

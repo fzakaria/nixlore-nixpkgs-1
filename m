@@ -1,50 +1,56 @@
 From: "Fang-Pen Lin" <hello@fangpenlin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] beanhub-extract: init at 0.0.7
-Date: Fri, 10 May 2024 18:45:59 +0000
-Message-ID: <310655.patch.b29fd82b1196@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] beanhub-import: init at 0.1.5
+Date: Fri, 10 May 2024 18:46:00 +0000
+Message-ID: <310655.patch.9ec842fbf440@nixpkgs.nixlore.dev>
 In-Reply-To: <310655@nixpkgs.nixlore.dev>
 References: <310655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310655/commits/b29fd82b11964588948547833bf19d77efb2cdfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310655/commits/9ec842fbf4408216ad47e571cde4febaf618ca73
 X-GitHub-Login: fangpenlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../beanhub-extract/default.nix               | 47 +++++++++++++++++++
+ .../python-modules/beanhub-import/default.nix | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/beanhub-extract/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/beanhub-import/default.nix
 
-diff --git a/pkgs/development/python-modules/beanhub-extract/default.nix b/pkgs/development/python-modules/beanhub-extract/default.nix
+diff --git a/pkgs/development/python-modules/beanhub-import/default.nix b/pkgs/development/python-modules/beanhub-import/default.nix
 new file mode 100644
-index 000000000000..c0c623b88f30
+index 000000000000..7097c45356a1
 --- /dev/null
-+++ b/pkgs/development/python-modules/beanhub-extract/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/beanhub-import/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, fetchFromGitHub
 +, buildPythonPackage
 +, pythonOlder
 +, pytestCheckHook
++, beancount-black
++, beancount-parser
++, beanhub-extract
++, jinja2
 +, poetry-core
++, pydantic
 +, pytz
++, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "beanhub-extract";
-+  version = "0.0.7";
++  pname = "beanhub-import";
++  version = "0.1.5";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
 +    owner = "LaunchPlatform";
-+    repo = "beanhub-extract";
++    repo = "beanhub-import";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-Wt8ZCyCaERNXEd0/Q89QWUW/wGFSHAP2RZLhnv5xkgY=";
++    hash = "sha256-BH+d7cKC83b7T2Z1Xlwpsv3KACo1vDn6v65tElhir/c=";
 +  };
 +
 +  build-system = [
@@ -52,7 +58,13 @@ index 000000000000..c0c623b88f30
 +  ];
 +
 +  dependencies = [
++    beancount-black
++    beancount-parser
++    beanhub-extract
++    jinja2
++    pydantic
 +    pytz
++    pyyaml
 +  ];
 +
 +  nativeCheckInputs = [
@@ -60,26 +72,26 @@ index 000000000000..c0c623b88f30
 +  ];
 +
 +  pythonImportsCheck = [
-+    "beanhub_extract"
++    "beanhub_import"
 +  ];
 +
 +  meta = {
-+    description = "The simple library for extracting all kind of bank account transaction export files, mostly for beanhub-import to ingest and generate transactions";
-+    homepage = "https://github.com/LaunchPlatform/beanhub-extract/";
-+    changelog = "https://github.com/LaunchPlatform/beanhub-extract/releases/tag/${version}";
++    description = "Declarative idempotent rule-based Beancount transaction import engine in Python";
++    homepage = "https://github.com/LaunchPlatform/beanhub-import/";
++    changelog = "https://github.com/LaunchPlatform/beanhub-import/releases/tag/${version}";
 +    license = with lib.licenses; [ mit ];
 +    maintainers = with lib.maintainers; [ fangpen ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d552fd2ffc50..e84832d9829b 100644
+index e84832d9829b..cbffa4d2e602 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1463,6 +1463,8 @@ self: super: with self; {
+@@ -1465,6 +1465,8 @@ self: super: with self; {
  
-   beancount-docverif = callPackage ../development/python-modules/beancount-docverif { };
+   beanhub-extract = callPackage ../development/python-modules/beanhub-extract { };
  
-+  beanhub-extract = callPackage ../development/python-modules/beanhub-extract { };
++  beanhub-import = callPackage ../development/python-modules/beanhub-import { };
 +
    beanstalkc = callPackage ../development/python-modules/beanstalkc { };
  

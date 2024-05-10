@@ -1,21 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.133.7 -> 0.134.4
-Date: Fri, 10 May 2024 09:57:56 +0000
-Message-ID: <310202.rc1596549030@nixpkgs.nixlore.dev>
-In-Reply-To: <310202.rc1596075723@nixpkgs.nixlore.dev>
-References: <310202@nixpkgs.nixlore.dev> <310202.rc1596075723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga-cli: init at 0.4.0
+Date: Fri, 10 May 2024 09:58:21 +0000
+Message-ID: <310184.c2104317908@nixpkgs.nixlore.dev>
+In-Reply-To: <310184@nixpkgs.nixlore.dev>
+References: <310184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310202#discussion_r1596549030
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310184#issuecomment-2104317908
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -139,48 +139,9 @@ rustPlatform.buildRustPackage rec {
->      mv $out/bin/Zed $out/bin/zed
->      install -D ${src}/crates/zed/resources/app-icon@2x.png $out/share/icons/hicolor/1024x1024@2x/apps/Zed.png
->      install -D ${src}/crates/zed/resources/app-icon.png $out/share/icons/hicolor/512x512/apps/Zed.png
+Result of `nixpkgs-review pr 310184` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Good catch ! Done.
+  1 package built:
+
+- openfga-cli

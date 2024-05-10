@@ -1,44 +1,36 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] babeltrace: add update script
-Date: Fri, 10 May 2024 15:23:44 +0000
-Message-ID: <310617.patch.b0a25eca2858@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] babeltrace: 1.5.8 -> 1.5.11
+Date: Fri, 10 May 2024 15:23:45 +0000
+Message-ID: <310617.patch.460afd473b00@nixpkgs.nixlore.dev>
 In-Reply-To: <310617@nixpkgs.nixlore.dev>
 References: <310617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617/commits/b0a25eca28580c6751bc65f94f6f465b1386f468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617/commits/460afd473b001af6bd715f6c5f4609e987ac1489
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/babeltrace/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ba/babeltrace/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ba/babeltrace/package.nix b/pkgs/by-name/ba/babeltrace/package.nix
-index 42f12ed5cf71..6501d9328537 100644
+index 6501d9328537..3f3dbafb679d 100644
 --- a/pkgs/by-name/ba/babeltrace/package.nix
 +++ b/pkgs/by-name/ba/babeltrace/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  gitUpdater,
-   autoreconfHook,
-   pkg-config,
-   glib,
-@@ -42,6 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.enableFeature (stdenv.hostPlatform == stdenv.buildPlatform) "debug-info")
-   ];
+@@ -13,11 +13,11 @@
  
-+  passthru.updateScript = gitUpdater {
-+    url = "https://git.efficios.com/babeltrace.git";
-+    rev-prefix = "v";
-+    # Versions 2.x are packaged independently as babeltrace2
-+    ignoredVersions = "^[^1]";
-+  };
-+
-   meta = {
-     description = "Command-line tool and library to read and convert LTTng tracefiles";
-     homepage = "https://www.efficios.com/babeltrace";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "babeltrace";
+-  version = "1.5.8";
++  version = "1.5.11";
+ 
+   src = fetchurl {
+     url = "https://www.efficios.com/files/babeltrace/${finalAttrs.pname}-${finalAttrs.version}.tar.bz2";
+-    sha256 = "1hkg3phnamxfrhwzmiiirbhdgckzfkqwhajl0lmr1wfps7j47wcz";
++    sha256 = "Z7Q6qu9clR+nrxpVfPcgGhH+iYdrfCK6CgPLwxbbWpw=";
+   };
+ 
+   nativeBuildInputs = [

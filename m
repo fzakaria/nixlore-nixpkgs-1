@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediainfo-gui: 24.03 -> 24.04
-Date: Fri, 10 May 2024 17:44:00 +0000
-Message-ID: <310266.c2105018531@nixpkgs.nixlore.dev>
-In-Reply-To: <310266@nixpkgs.nixlore.dev>
-References: <310266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd_edge: 24.4.5 -> 24.5.1
+Date: Fri, 10 May 2024 18:03:39 +0000
+Message-ID: <310084.r2050595286@nixpkgs.nixlore.dev>
+In-Reply-To: <310084@nixpkgs.nixlore.dev>
+References: <310084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310266#issuecomment-2105018531
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310084#pullrequestreview-2050595286
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+```
+1 package built:
+linkerd_edge
+```
+lgtm
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

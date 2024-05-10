@@ -1,26 +1,53 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "sestegra" <sestegra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undocker: 1.0.4 -> 1.2.2
-Date: Fri, 10 May 2024 15:04:36 +0000
-Message-ID: <310567.c2104771212@nixpkgs.nixlore.dev>
-In-Reply-To: <310567@nixpkgs.nixlore.dev>
-References: <310567@nixpkgs.nixlore.dev>
+Subject: Missing completion for terraform-docs package
+Date: Fri, 10 May 2024 15:04:43 +0000
+Message-ID: <310611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310567#issuecomment-2104771212
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310611
+X-GitHub-Login: sestegra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I remain curious on why it needs `VSN=<...>` and why it can't pick it up from git, just like it does with sha1. But that's for another time.
+### Describe the bug
+After installation terraform-docs@0.17.0, shell completion is not available.
 
-It's due to rev-parse not liking the sparse checkout, which _could_ be fixed with:
-```diff
--    hash = "sha256-oHMm6gz6XZaMzqWs4BaXmQpuHjOS6mHoqoI586uWYjw=";
--    leaveDotGit = true;
-+    hash = "sha256-HLxzh9Vb2LAm26Gv/P+7g4iDUrHToW40n3czcEBjfts=";
-+    deepClone = true;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install terraform-docs@0.17.0
+2. Try completion
+
+### Expected behavior
+Shell completion should be installed.
+
+### Screenshots
+N/A
+
+### Additional context
+N/A
+
+### Notify maintainers
+
+@zimbatm
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-105-generic, Ubuntu, 22.04.4 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/home/sestegra/.nix-defexpr/channels/nixpkgs`
 ```
-...as fetching the entire Git repo here is definitely not an issue.
+---
 
-However, due to some quirk of how `fetchGit` functions, the Git index is empty, and thus it will treat the repo as dirty. My Nix experience ends there: I don't have a good, straightforward approach to making the git checkout clean :( I am sure one exists.
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310611

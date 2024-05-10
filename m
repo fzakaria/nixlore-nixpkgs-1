@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fangpenlin" <fangpenlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: fix a blank space making update script not match nixfmt-rfc-styles
-Date: Fri, 10 May 2024 23:40:27 +0000
-Message-ID: <310700.merged.1715384427@nixpkgs.nixlore.dev>
-In-Reply-To: <310700@nixpkgs.nixlore.dev>
-References: <310700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add beanhub-cli and deps
+Date: Fri, 10 May 2024 23:43:18 +0000
+Message-ID: <310655.c2105386483@nixpkgs.nixlore.dev>
+In-Reply-To: <310655@nixpkgs.nixlore.dev>
+References: <310655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310700
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310655#issuecomment-2105386483
+X-GitHub-Login: fangpenlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae16139a75ced76d0694c8a8184bf6f98a3ddc10.
+@kirillrdy hey, sorry. next time I will open it as DRAFT if it's still working in progress. It was waiting #310502 to merged as this PR depends on it. Now the PR was merged, I just rebased and pushed. This PR is ready for review.

@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coder: 2.9.4 -> 2.10.2
-Date: Fri, 10 May 2024 15:08:37 +0000
-Message-ID: <310354.merged.1715353717@nixpkgs.nixlore.dev>
-In-Reply-To: <310354@nixpkgs.nixlore.dev>
-References: <310354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts.modernx-zydezu: 0.2.9 -> 0.3.4
+Date: Fri, 10 May 2024 15:09:41 +0000
+Message-ID: <310064.c2104779420@nixpkgs.nixlore.dev>
+In-Reply-To: <310064@nixpkgs.nixlore.dev>
+References: <310064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310354
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310064#issuecomment-2104779420
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 175f1691064c68e9a12a6525e3473cd4ff112251.
+I don't have merge permission and the merge bot currently only accepts PRs from r-ryantm

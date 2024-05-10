@@ -1,17 +1,23 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openttd: 13.4 -> 14.1
-Date: Fri, 10 May 2024 05:32:45 +0000
-Message-ID: <303969.r2049281286@nixpkgs.nixlore.dev>
-In-Reply-To: <303969@nixpkgs.nixlore.dev>
-References: <303969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parallel-full: fix missing files
+Date: Fri, 10 May 2024 09:26:20 +0000
+Message-ID: <304018.c2104270026@nixpkgs.nixlore.dev>
+In-Reply-To: <304018@nixpkgs.nixlore.dev>
+References: <304018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303969#pullrequestreview-2049281286
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304018#issuecomment-2104270026
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+One week of radio silence, I'll assume review. I both manually inspected and ran a `diff -r` between the wrapped and unwrapped derivation, only the wrapper and the `sym` symlink are different. LGTM, thanks!
 
-Reviewed-by: jcumming <jcumming@users.noreply.github.com>
+Result of `nixpkgs-review pr 304018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- parallel-full
+- parallel-full.doc
+- parallel-full.man

@@ -1,72 +1,43 @@
-From: "bwkam" <userdev987@gmail.com>
+From: "Fabian Freihube" <fabian@freihube.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/76] zotify: init at 0.6.13
-Date: Fri, 10 May 2024 23:53:02 +0000
-Message-ID: <310701.patch.9982056b38f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/76] xournalpp: fix missing icons that prevent start
+Date: Fri, 10 May 2024 23:53:03 +0000
+Message-ID: <310701.patch.2a32c151ff24@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/9982056b38f17568a3920258037daee3362e37a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/2a32c151ff243966d223ce89d496bfe3e52f8ff0
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zo/zotify/package.nix | 47 ++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/zo/zotify/package.nix
+ pkgs/applications/graphics/xournalpp/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
-new file mode 100644
-index 000000000000..d5250b780a42
---- /dev/null
-+++ b/pkgs/by-name/zo/zotify/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  fetchFromGitHub,
-+  python3Packages,
-+  lib,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "zotify";
-+  version = "0.6.13";
+diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+index 2c61584dae5a..3527f96bf5b9 100644
+--- a/pkgs/applications/graphics/xournalpp/default.nix
++++ b/pkgs/applications/graphics/xournalpp/default.nix
+@@ -6,6 +6,7 @@
+ , wrapGAppsHook3
+ , pkg-config
+ 
++, adwaita-icon-theme
+ , alsa-lib
+ , binutils
+ , glib
+@@ -63,6 +64,12 @@ stdenv.mkDerivation rec {
+ 
+   buildFlags = [ "translations" ];
+ 
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix XDG_DATA_DIRS : "${adwaita-icon-theme}/share"
++    )
++  '';
 +
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "zotify-dev";
-+    repo = "zotify";
-+    # repository has no version tags
-+    # https://github.com/zotify-dev/zotify/issues/124
-+    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
-+    hash = "sha256-KA+Q4sk+riaFTybRQ3aO5lgPg4ECZE6G+By+x2uP/VM=";
-+  };
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  nativeBuildInputs = [ python3Packages.pythonRelaxDepsHook ];
-+
-+  pythonRelaxDeps = [ "protobuf" ];
-+
-+  dependencies = with python3Packages; [
-+    ffmpy
-+    music-tag
-+    pillow
-+    tabulate
-+    tqdm
-+    librespot
-+    pwinput
-+    protobuf
-+  ];
-+
-+  pythonImportsCheck = [ "zotify" ];
-+
-+  meta = {
-+    description = "Fast and customizable music and podcast downloader";
-+    homepage = "https://github.com/zotify-dev/zotify";
-+    license = lib.licenses.zlib;
-+    mainProgram = "zotify";
-+    maintainers = with lib.maintainers; [ bwkam ];
-+  };
-+}
+   meta = with lib; {
+     description = "Xournal++ is a handwriting Notetaking software with PDF annotation support";
+     homepage    = "https://xournalpp.github.io/";

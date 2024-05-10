@@ -1,32 +1,46 @@
-From: "Yang, Bo" <yang-bo@yang-bo.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update @Atry's email
-Date: Fri, 10 May 2024 17:14:40 +0000
-Message-ID: <310644.patch.6cd53ae9d9bd@nixpkgs.nixlore.dev>
-In-Reply-To: <310644@nixpkgs.nixlore.dev>
-References: <310644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.setuptools-gettext: use pyproject, clean up, adopt
+Date: Fri, 10 May 2024 17:41:29 +0000
+Message-ID: <310594.c2105015454@nixpkgs.nixlore.dev>
+In-Reply-To: <310594@nixpkgs.nixlore.dev>
+References: <310594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310644/commits/6cd53ae9d9bddb903460b6e8ca21b98a52fb54c2
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310594#issuecomment-2105015454
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR changes the email address to my personal email, because I am not a Facebook/Meta employee and I don't have the access to atry@fb.com any more.
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 310594` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 824866dd397a..f43f46f7c4df 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1962,7 +1962,7 @@
-   };
-   atry = {
-     name = "Bo Yang";
--    email = "atry@fb.com";
-+    email = "yang-bo@yang-bo.com";
-     github = "Atry";
-     githubId = 601530;
-   };
+  2 packages failed to build:
+
+- devpi-client
+- devpi-client.dist
+
+  23 packages built:
+
+- breezy (python311Packages.breezy)
+- breezy.dist (python311Packages.breezy.dist)
+- cabal2nix
+- dep2nix
+- flatpak-builder
+- flatpak-builder.doc
+- flatpak-builder.installedTests
+- flatpak-builder.man
+- haskellPackages.cabal2nix-unstable
+- hydra_unstable
+- luarocks-packages-updater
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- nix-update-source.dist
+- python311Packages.check-manifest
+- python311Packages.check-manifest.dist
+- python311Packages.setuptools-gettext
+- python311Packages.setuptools-gettext.dist
+- silver-platter
+- silver-platter.dist
+- vcstool
+- vcstool.dist

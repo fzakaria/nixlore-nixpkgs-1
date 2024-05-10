@@ -1,57 +1,31 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/76] python312Packages.botorch: relax gpytorch version requirement
-Date: Fri, 10 May 2024 23:53:55 +0000
-Message-ID: <310701.patch.a30186d31022@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/76] python312Packages.ax: relax botorch version requirement
+Date: Fri, 10 May 2024 23:53:56 +0000
+Message-ID: <310701.patch.5ba80a6ca0aa@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/a30186d310222028d7bca3729da215e766bee388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/5ba80a6ca0aa23ff704ba06390a2a300db653005
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and migrate to PEP517 lingo for dependencies.
-
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- pkgs/development/python-modules/botorch/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ax/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/botorch/default.nix b/pkgs/development/python-modules/botorch/default.nix
-index 129facf57de1..06f0922af4b1 100644
---- a/pkgs/development/python-modules/botorch/default.nix
-+++ b/pkgs/development/python-modules/botorch/default.nix
-@@ -26,13 +26,13 @@ buildPythonPackage rec {
-     hash = "sha256-YX/G46U09y/VZuWZhKY8zU0Y+bf0NKumzSGYUWvrq/0=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-     wheel
+diff --git a/pkgs/development/python-modules/ax/default.nix b/pkgs/development/python-modules/ax/default.nix
+index dddcc6e1ebeb..7b3cc8f2b1c2 100644
+--- a/pkgs/development/python-modules/ax/default.nix
++++ b/pkgs/development/python-modules/ax/default.nix
+@@ -49,6 +49,8 @@ buildPythonPackage rec {
+     pyre-extensions
    ];
  
--  propagatedBuildInputs = [
-+  dependenciess = [
-     gpytorch
-     linear-operator
-     multipledispatch
-@@ -41,9 +41,13 @@ buildPythonPackage rec {
-     torch
-   ];
- 
--  pythonRelaxDeps = [ "linear-operator" ];
-+  pythonRelaxDeps = [
-+    "gpytorch"
-+    "linear-operator"
-+  ];
++  env.ALLOW_BOTORCH_LATEST = "1";
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  checkInputs = [ pytestCheckHook ];
-   pythonImportsCheck = [ "botorch" ];
- 
-   meta = with lib; {
+   checkInputs = [
+     hypothesis
+     mercurial

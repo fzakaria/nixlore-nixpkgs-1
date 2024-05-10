@@ -1,36 +1,33 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] babeltrace: 1.5.8 -> 1.5.11
-Date: Fri, 10 May 2024 15:23:45 +0000
-Message-ID: <310617.patch.460afd473b00@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] babeltrace: add myself as maintainer
+Date: Fri, 10 May 2024 15:23:46 +0000
+Message-ID: <310617.patch.cd8f5fcd2845@nixpkgs.nixlore.dev>
 In-Reply-To: <310617@nixpkgs.nixlore.dev>
 References: <310617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617/commits/460afd473b001af6bd715f6c5f4609e987ac1489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310617/commits/cd8f5fcd284560cf9749678bf99fcfd74e60f16a
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/babeltrace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/babeltrace/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ba/babeltrace/package.nix b/pkgs/by-name/ba/babeltrace/package.nix
-index 6501d9328537..3f3dbafb679d 100644
+index 3f3dbafb679d..1ae395ab66d8 100644
 --- a/pkgs/by-name/ba/babeltrace/package.nix
 +++ b/pkgs/by-name/ba/babeltrace/package.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "babeltrace";
--  version = "1.5.8";
-+  version = "1.5.11";
- 
-   src = fetchurl {
-     url = "https://www.efficios.com/files/babeltrace/${finalAttrs.pname}-${finalAttrs.version}.tar.bz2";
--    sha256 = "1hkg3phnamxfrhwzmiiirbhdgckzfkqwhajl0lmr1wfps7j47wcz";
-+    sha256 = "Z7Q6qu9clR+nrxpVfPcgGhH+iYdrfCK6CgPLwxbbWpw=";
+@@ -55,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.efficios.com/babeltrace";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ bjornfor ];
++    maintainers = with lib.maintainers; [
++      bjornfor
++      wentasah
++    ];
    };
- 
-   nativeBuildInputs = [
+ })

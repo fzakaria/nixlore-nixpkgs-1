@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/56] galene: 0.8.1 -> 0.8.2
-Date: Fri, 10 May 2024 14:58:38 +0000
-Message-ID: <310607.patch.d14678461f9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/56] curl-impersonate: install headers
+Date: Fri, 10 May 2024 14:58:39 +0000
+Message-ID: <310607.patch.6786f11afb32@nixpkgs.nixlore.dev>
 In-Reply-To: <310607@nixpkgs.nixlore.dev>
 References: <310607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/d14678461f9a10586367b4658cdf4b1d94d949de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/6786f11afb32786abab5541b8ce9309f64173c15
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/galene/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/curl-impersonate/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/web-apps/galene/default.nix b/pkgs/servers/web-apps/galene/default.nix
-index 73503242378a..cdbdd675a92d 100644
---- a/pkgs/servers/web-apps/galene/default.nix
-+++ b/pkgs/servers/web-apps/galene/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/networking/curl-impersonate/default.nix b/pkgs/tools/networking/curl-impersonate/default.nix
+index 2ea3ac6a09a2..53db8a622080 100644
+--- a/pkgs/tools/networking/curl-impersonate/default.nix
++++ b/pkgs/tools/networking/curl-impersonate/default.nix
+@@ -31,6 +31,8 @@ let
+     pname = "curl-impersonate-${name}";
+     version = "0.6.1";
  
- buildGoModule rec {
-   pname = "galene";
--  version = "0.8.1";
-+  version = "0.8.2";
++    outputs = [ "out" "dev" ];
++
+     src = fetchFromGitHub {
+       owner = "lwthiker";
+       repo = "curl-impersonate";
+@@ -130,6 +132,9 @@ let
  
-   src = fetchFromGitHub {
-     owner = "jech";
-     repo = "galene";
-     rev = "galene-${version}";
--    hash = "sha256-CeyxeZPvClKxjEU5GYqZzV2SCyHNAktHNQbmN9wUa+4=";
-+    hash = "sha256-536n2ZCKlWDV9MqiNBpWocwnDUFekRcN+N5DuIzq9a4=";
-   };
+       # Install zsh and fish completions
+       installShellCompletion $TMPDIR/curl-impersonate-${name}.{zsh,fish}
++
++      # Install headers
++      make -C curl-*/include install
+     '';
  
--  vendorHash = "sha256-NT6bNVoh26I4z/QUSJWwF5YDuzf3LUc/7OQgtslc4ME=";
-+  vendorHash = "sha256-J0pQm2TqlYwtMNuR/53SnpAwl9L9rq7FpVd3F9M0qso=";
- 
-   ldflags = [ "-s" "-w" ];
-   preCheck = "export TZ=UTC";
+     preFixup = let

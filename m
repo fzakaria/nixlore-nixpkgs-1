@@ -1,46 +1,127 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cli11: pkgs/development -> pkgs/by-name, refactor
-Date: Fri, 10 May 2024 21:02:56 +0000
-Message-ID: <310676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cli11: pkgs/development -> pkgs/by-name, refactor
+Date: Fri, 10 May 2024 21:02:57 +0000
+Message-ID: <310676.patch.9dd5ff0b82e0@nixpkgs.nixlore.dev>
+In-Reply-To: <310676@nixpkgs.nixlore.dev>
+References: <310676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310676/commits/9dd5ff0b82e0db3c1eeaf56649ba1f98b1b8ced2
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 * Fix and enable strictDeps.
 * Apply RFC linter.
 * Move to pkgs by-name.
 * Use finalAttrs.
-
-## Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/310676
-base-commit: 31bfa98ed435bdd80d614bafd319e18ed921013f
+ pkgs/by-name/cl/cli11/package.nix             | 40 +++++++++++++++++++
+ pkgs/development/tools/misc/cli11/default.nix | 36 -----------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 40 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/cl/cli11/package.nix
+ delete mode 100644 pkgs/development/tools/misc/cli11/default.nix
+
+diff --git a/pkgs/by-name/cl/cli11/package.nix b/pkgs/by-name/cl/cli11/package.nix
+new file mode 100644
+index 000000000000..d88470fa4d51
+--- /dev/null
++++ b/pkgs/by-name/cl/cli11/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  boost,
++  catch2,
++  cmake,
++  python3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cli11";
++  version = "2.3.2";
++
++  src = fetchFromGitHub {
++    owner = "CLIUtils";
++    repo = "CLI11";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-x3/kBlf5LdzkTO4NYOKanZBfcU4oK+fJw9L7cf88LsY=";
++  };
++
++  buildInputs = [ catch2 ];
++  nativeBuildInputs = [ cmake ];
++
++  nativeCheckInputs = [
++    boost
++    python3
++  ];
++
++  doCheck = true;
++  strictDeps = true;
++
++  meta = with lib; {
++    description = "Command line parser for C++11";
++    homepage = "https://github.com/CLIUtils/CLI11";
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ ];
++    license = licenses.bsd3;
++  };
++})
+diff --git a/pkgs/development/tools/misc/cli11/default.nix b/pkgs/development/tools/misc/cli11/default.nix
+deleted file mode 100644
+index 8c4c58c052b0..000000000000
+--- a/pkgs/development/tools/misc/cli11/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, boost
+-, catch2
+-, cmake
+-, gtest
+-, python3
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "cli11";
+-  version = "2.3.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "CLIUtils";
+-    repo = "CLI11";
+-    rev = "v${version}";
+-    sha256 = "sha256-x3/kBlf5LdzkTO4NYOKanZBfcU4oK+fJw9L7cf88LsY=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  nativeCheckInputs = [ boost python3 catch2 ];
+-
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    description = "Command line parser for C++11";
+-    homepage = "https://github.com/CLIUtils/CLI11";
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ ];
+-    license = licenses.bsd3;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 31c8d9ad3f1b..4e1953d16bc7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18555,8 +18555,6 @@ with pkgs;
+ 
+   sigrok-firmware-fx2lafw = callPackage ../development/tools/sigrok-firmware-fx2lafw { };
+ 
+-  cli11 = callPackage ../development/tools/misc/cli11 { };
+-
+   datree = callPackage ../development/tools/datree { };
+ 
+   detekt = callPackage ../development/tools/detekt { };

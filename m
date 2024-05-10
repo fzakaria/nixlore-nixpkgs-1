@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bcachefs-tools: patch to fix unlocking encrypted fs at boot with bcachefs-tools-1.7.0
-Date: Fri, 10 May 2024 06:59:13 +0000
-Message-ID: <310504.rc1596345831@nixpkgs.nixlore.dev>
-In-Reply-To: <310504.patch.20362ae38f86@nixpkgs.nixlore.dev>
-References: <310504@nixpkgs.nixlore.dev> <310504.patch.20362ae38f86@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 07:00:53 +0000
+Message-ID: <310504.rc1596347269@nixpkgs.nixlore.dev>
+In-Reply-To: <310504.rc1596345831@nixpkgs.nixlore.dev>
+References: <310504@nixpkgs.nixlore.dev> <310504.rc1596345831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310504#discussion_r1596345831
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310504#discussion_r1596347269
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = [ (fetchpatch {
 
-Please add a comment what the patch does and at which upstream release it will likley be resolved
+Also link the upstream issue.

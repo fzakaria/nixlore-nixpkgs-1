@@ -1,64 +1,43 @@
-From: "Dominique Martinet" <dominique.martinet@atmark-techno.com>
+From: "sentientmonkey" <sentientmonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syft: disable update check by default
-Date: Fri, 10 May 2024 02:22:31 +0000
-Message-ID: <310485.patch.ba9318ecf4e1@nixpkgs.nixlore.dev>
-In-Reply-To: <310485@nixpkgs.nixlore.dev>
-References: <310485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] x3270: add openssl and readline to build inputs
+Date: Fri, 10 May 2024 02:25:57 +0000
+Message-ID: <310486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310485/commits/ba9318ecf4e1eec280fb927e4699ea9e645d933f
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310486
+X-GitHub-Login: sentientmonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixos policy is not to ping home by default, so make the update check
-default to false.
+These are optional dependencies but required if you need ssl integration and readline support
 
-It can still be re-enabled by config or env var if required:
-- `check-for-app-update: true` in a `.syft.yaml`
-- SYFT_CHECK_FOR_APP_UPDATE=true
+## Description of changes
 
-This can be verified by checking for network connections when
-trying to scan a non-existing file (or `toolbox-data.anchore.io` dns
-requests):
-`strace -f -e connect syft scan a 2>&1 | grep AF_INET`
+No change to package itself, but these are optional dependencies that were missing.
+
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/sy/syft/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/sy/syft/package.nix b/pkgs/by-name/sy/syft/package.nix
-index 3c9da505b607..73a3c908d73e 100644
---- a/pkgs/by-name/sy/syft/package.nix
-+++ b/pkgs/by-name/sy/syft/package.nix
-@@ -42,6 +42,12 @@ buildGoModule rec {
-     "-X=main.gitTreeState=clean"
-   ];
- 
-+  postPatch = ''
-+    # Don't check for updates.
-+    substituteInPlace cmd/syft/internal/options/update_check.go \
-+      --replace-fail "CheckForAppUpdate: true" "CheckForAppUpdate: false"
-+  '';
-+
-   preBuild = ''
-     ldflags+=" -X main.gitCommit=$(cat COMMIT)"
-     ldflags+=" -X main.buildDate=$(cat SOURCE_DATE_EPOCH)"
-@@ -51,9 +57,6 @@ buildGoModule rec {
-   doCheck = false;
- 
-   postInstall = ''
--    # avoid update checks when generating completions
--    export SYFT_CHECK_FOR_APP_UPDATE=false
--
-     installShellCompletion --cmd syft \
-       --bash <($out/bin/syft completion bash) \
-       --fish <($out/bin/syft completion fish) \
-@@ -64,7 +67,6 @@ buildGoModule rec {
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
--    export SYFT_CHECK_FOR_APP_UPDATE=false
-     $out/bin/syft --help
-     $out/bin/syft version | grep "${version}"
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/310486
+base-commit: 958bde70240993897ead9c9bc068e9dbde4bac55

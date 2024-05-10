@@ -1,55 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/8]_gnome.aisleriot:_3.22.30_=E2=86=92_3.22.32?=
-Date: Fri, 10 May 2024 14:25:35 +0000
-Message-ID: <310597.patch.58dbfa26eb9a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/8]_gnome.file-roller:_44.1_=E2=86=92_44.2?=
+Date: Fri, 10 May 2024 14:25:36 +0000
+Message-ID: <310597.patch.e78405ac05e9@nixpkgs.nixlore.dev>
 In-Reply-To: <310597@nixpkgs.nixlore.dev>
 References: <310597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310597/commits/58dbfa26eb9af4e3055524edceb4761f7134253f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310597/commits/e78405ac05e922fe3cfda67e87bd74ec62b27b91
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/aisleriot/-/compare/3.22.30...3.22.32
-
-Does not seem to need appstream-glib.
+https://gitlab.gnome.org/GNOME/file-roller/-/compare/44.1...44.2
 ---
- pkgs/desktops/gnome/games/aisleriot/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome/apps/file-roller/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/games/aisleriot/default.nix b/pkgs/desktops/gnome/games/aisleriot/default.nix
-index e0c8ec7fb3ff..dfba82308d1a 100644
---- a/pkgs/desktops/gnome/games/aisleriot/default.nix
-+++ b/pkgs/desktops/gnome/games/aisleriot/default.nix
-@@ -13,27 +13,25 @@
- , guile
- , libcanberra-gtk3
- , ninja
--, appstream-glib
- , yelp-tools
- }:
+diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
+index d32b9bddec8e..27c189af64cb 100644
+--- a/pkgs/desktops/gnome/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
+@@ -26,11 +26,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "aisleriot";
--  version = "3.22.30";
-+  version = "3.22.32";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "file-roller";
+-  version = "44.1";
++  version = "44.2";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "aisleriot";
-     rev = version;
--    sha256 = "sha256-Fj5v2h6xDqf+PPxduxGr3vTy+eZ3aIv0u/ThrheYLGQ=";
-+    sha256 = "sha256-+U/EsKTZjWa05DbILWAxqIpMcZ0DP0l4LIYxM2wCFdM=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/file-roller/${lib.versions.major finalAttrs.version}/file-roller-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-JQz1Uc/LEqZwyorflT4GgfHJt27gnZRYsgIDxiYCxIc=";
++    hash = "sha256-LFcXzn8F+6sTyEe2zjGxsCSIYfp6uPD/Hx4dRdHizfk=";
    };
  
    nativeBuildInputs = [
-     wrapGAppsHook3
-     meson
-     ninja
--    appstream-glib
-     pkg-config
-     itstool
-     libxml2

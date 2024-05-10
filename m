@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nss_latest: 3.99 -> 3.100
-Date: Fri, 10 May 2024 07:06:39 +0000
-Message-ID: <309970.merged.1715324799@nixpkgs.nixlore.dev>
+Date: Fri, 10 May 2024 07:07:17 +0000
+Message-ID: <309970.c2104025738@nixpkgs.nixlore.dev>
 In-Reply-To: <309970@nixpkgs.nixlore.dev>
 References: <309970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309970
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309970#issuecomment-2104025738
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4faba4ed69b1900884534e4fb5af419f9b12c98.
+Successfully created backport PR for `release-23.11`:
+- #310511

@@ -1,47 +1,120 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/56] gitlab-runner: 16.11.0 -> 16.11.1
-Date: Fri, 10 May 2024 14:58:43 +0000
-Message-ID: <310607.patch.e72edcd85085@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/56] gitlab: 16.10.4 -> 16.10.5
+Date: Fri, 10 May 2024 14:58:44 +0000
+Message-ID: <310607.patch.ca8ea04cd4fb@nixpkgs.nixlore.dev>
 In-Reply-To: <310607@nixpkgs.nixlore.dev>
 References: <310607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/e72edcd85085cd788d797ecd21ef8b8449bf7d74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/ca8ea04cd4fb325a349abda7619829f6a5f57fc9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://gitlab.com/gitlab-org/gitlab/-/blob/v16.10.5-ee/CHANGELOG.md
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 999a2ce7719b..a0e41743b8de 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
+Fixes CVE-2023-6195
+Fixes CVE-2023-6682
+Fixes CVE-2023-6688
+Fixes CVE-2024-1211
+Fixes CVE-2024-1539
+Fixes CVE-2024-2454
+Fixes CVE-2024-2651
+Fixes CVE-2024-2878
+Fixes CVE-2024-3976
+Fixes CVE-2024-4539
+Fixes CVE-2024-4597
+---
+ .../applications/version-management/gitlab/data.json | 12 ++++++------
+ .../version-management/gitlab/gitaly/default.nix     |  6 +++---
+ .../gitlab/gitlab-pages/default.nix                  |  4 ++--
+ .../gitlab/gitlab-workhorse/default.nix              |  2 +-
+ 4 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index ff2bbcf877c0..03ad46e65943 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,15 +1,15 @@
+ {
+-  "version": "16.10.4",
+-  "repo_hash": "sha256-ieS2MO5jBNBK0hmuWLfaDjRNhn98927hlTFrDbV0zCQ=",
++  "version": "16.10.5",
++  "repo_hash": "sha256-w2cXFIm588Q/SB1kO9dGCmxO3+Xee7BaCCipuVcnfXg=",
+   "yarn_hash": "0yzywfg4lqxjwm5cqsm4bn97zcrfvpnrs8rjrv9wv3xqvi9h9skd",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v16.10.4-ee",
++  "rev": "v16.10.5-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "16.10.4",
+-    "GITLAB_PAGES_VERSION": "16.10.4",
++    "GITALY_SERVER_VERSION": "16.10.5",
++    "GITLAB_PAGES_VERSION": "16.10.5",
+     "GITLAB_SHELL_VERSION": "14.34.0",
+     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "4.8.0",
+-    "GITLAB_WORKHORSE_VERSION": "16.10.4"
++    "GITLAB_WORKHORSE_VERSION": "16.10.5"
+   }
+ }
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index ac63b4296b7a..981e5cfcc5ac 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -6,7 +6,7 @@
+ }:
  
  let
--  version = "16.11.0";
-+  version = "16.11.1";
- in
+-  version = "16.10.4";
++  version = "16.10.5";
+   package_version = "v${lib.versions.major version}";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
+ 
+@@ -18,10 +18,10 @@ let
+       owner = "gitlab-org";
+       repo = "gitaly";
+       rev = "v${version}";
+-      hash = "sha256-dzHGnZwXomCUrlup9VD/0l084Swp9CVi4nJi6MtOwi8=";
++      hash = "sha256-ctJfw4aU5qsv+I3rR9xZPGssYQpTnbn4MdTVOYapHqQ=";
+     };
+ 
+-    vendorHash = "sha256-mPoz+y1LWpGr+zYqAhxzznMyKIPehsDW+WFxklYSC10=";
++    vendorHash = "sha256-6gZr0/0ZGcFwwAY4IuW2puL/7akMZvaU0ONJGYyyJas=";
+ 
+     ldflags = [ "-X ${gitaly_package}/internal/version.version=${version}" "-X ${gitaly_package}/internal/version.moduleVersion=${version}" ];
+ 
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
+index 5ca4a1e561f1..1520fd383dcb 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
+@@ -2,14 +2,14 @@
+ 
  buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
+   pname = "gitlab-pages";
+-  version = "16.10.4";
++  version = "16.10.5";
  
--  vendorHash = "sha256-98ixme01PHbuyCJatWErbzTeuKYSbXsLbZxNGSd+zjY=";
-+  vendorHash = "sha256-ms93Ea2Un/F9TDmNttSxi/CtZGsOnmptCf/hjtgCMB0=";
- 
+   # nixpkgs-update: no auto update
    src = fetchFromGitLab {
      owner = "gitlab-org";
-     repo = "gitlab-runner";
+     repo = "gitlab-pages";
      rev = "v${version}";
--    sha256 = "sha256-cPY+JAvyRb4+ytx5nwx1BaH/tZ5BW4kgWIEvD6a3aec=";
-+    sha256 = "sha256-ISL11AvKIy/tW/3MhVZ2/XT5RcaYj+x9rHKWAB/9TdU=";
+-    hash = "sha256-Jdg1cxHra4lHvf8+cojaE9OXR40w24OiwMhDYvmUBkI=";
++    hash = "sha256-wuEYcwAKYO7YZs88NvE0AI5+aZ9JeLBAeXITc2jLGVo=";
    };
  
-   patches = [
+   vendorHash = "sha256-WrR4eZRAuYkhr7ZqP7OXqJ6uwvxzn+t+3OdBNcNaq0M=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index 98404f4a4f6d..0d0afde0766f 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -5,7 +5,7 @@ in
+ buildGoModule rec {
+   pname = "gitlab-workhorse";
+ 
+-  version = "16.10.4";
++  version = "16.10.5";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitLab {

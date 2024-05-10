@@ -1,33 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim_lk: 20240210 -> 20240510
-Date: Fri, 10 May 2024 10:40:15 +0000
-Message-ID: <310553.r2049812920@nixpkgs.nixlore.dev>
-In-Reply-To: <310553@nixpkgs.nixlore.dev>
-References: <310553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.langsmith: 0.1.54 -> 0.1.56, python312Packages.langchain-core: 0.1.51 -> 0.1.52, python312Packages.langchain-community: 0.0.37 -> 0.0.38
+Date: Fri, 10 May 2024 10:56:34 +0000
+Message-ID: <310529.merged.1715338594@nixpkgs.nixlore.dev>
+In-Reply-To: <310529@nixpkgs.nixlore.dev>
+References: <310529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310553#pullrequestreview-2049812920
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310529
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change lgtm,
-
-I'm wondering about something tho, when I test nim_lk in nimdow, I see the following
-
-```
-[nix-shell:~/Source/nimdow]$ ~/.cache/nixpkgs-review/pr-310553/results/nim_lk/bin/nim_lk
-Cloning into 'packages'...
-remote: Enumerating objects: 16, done.
-remote: Counting objects: 100% (16/16), done.
-remote: Compressing objects: 100% (14/14), done.
-remote: Total 16 (delta 1), reused 6 (delta 0), pack-reused 0
-Receiving objects: 100% (16/16), 163.17 KiB | 2.97 MiB/s, done.
-Resolving deltas: 100% (1/1), done.
-SIGBUS: Illegal storage access. (Attempt to read from nil?)
-Bus error: 10
-```
-on both x86-linux and aarch64-darwin 
-
-this also happens with nim_lk in master tho.
+Merged into master as b202db84166d8ef58c8401e79fcf4fa82baf130d.

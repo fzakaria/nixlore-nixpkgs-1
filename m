@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx ACME location seems incorrect when `serverName` is different then attribute name
-Date: Fri, 10 May 2024 12:04:25 +0000
-Message-ID: <309748.closed.1715342665@nixpkgs.nixlore.dev>
-In-Reply-To: <309748@nixpkgs.nixlore.dev>
-References: <309748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.9.27 -> 0.9.31
+Date: Fri, 10 May 2024 12:13:19 +0000
+Message-ID: <309876.r2049951365@nixpkgs.nixlore.dev>
+In-Reply-To: <309876@nixpkgs.nixlore.dev>
+References: <309876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309748
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309876#pullrequestreview-2049951365
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>

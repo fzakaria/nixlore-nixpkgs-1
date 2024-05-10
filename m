@@ -1,23 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.marshmallow-enum: remove
-Date: Fri, 10 May 2024 10:19:13 +0000
-Message-ID: <310496.rc1596569817@nixpkgs.nixlore.dev>
-In-Reply-To: <310496.patch.f32def75b844@nixpkgs.nixlore.dev>
-References: <310496@nixpkgs.nixlore.dev> <310496.patch.f32def75b844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fishPlugins.fifc: add required runtime dependencies, 0.1.1 -> 0.1.1-unstable-2024-04-07
+Date: Fri, 10 May 2024 10:21:09 +0000
+Message-ID: <310552.c2104352581@nixpkgs.nixlore.dev>
+In-Reply-To: <310552@nixpkgs.nixlore.dev>
+References: <310552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310496#discussion_r1596569817
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310552#issuecomment-2104352581
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/marshmallow-dataclass/default.nix b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
-> @@ -15,7 +14,7 @@ buildPythonPackage rec {
->    version = "8.6.1";
->    format = "setuptools";
->  
-> -  disabled = pythonOlder "3.6";
-> +  disabled = pythonOlder "3.7";
+Rebase your commits in the following order
 
-Could you please split this change into another commit?
+```
+maintainer: add xxx
+fishPlugins.fifc: xxx
+fishPlugins.fifc: add maintainer
+```
+
+Better if it's a `git move` instead of delete and add

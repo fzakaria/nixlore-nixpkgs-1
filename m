@@ -1,111 +1,49 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] flutter: fixing cross builds
-Date: Fri, 10 May 2024 16:19:52 +0000
-Message-ID: <310630.patch.69f272040dc3@nixpkgs.nixlore.dev>
-In-Reply-To: <310630@nixpkgs.nixlore.dev>
-References: <310630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/libinput: Allow 'custom' acceleration profile
+Date: Fri, 10 May 2024 16:24:13 +0000
+Message-ID: <310631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310630/commits/69f272040dc3832d5129a03ba56c2f42635a10df
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310631
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../flutter/artifacts/fetch-artifacts.nix          |  7 +++----
- pkgs/development/compilers/flutter/default.nix     |  2 +-
- pkgs/development/compilers/flutter/wrapper.nix     | 14 +++++++-------
- 3 files changed, 11 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/flutter/artifacts/fetch-artifacts.nix b/pkgs/development/compilers/flutter/artifacts/fetch-artifacts.nix
-index 1e152355d688..368c81f87dc2 100644
---- a/pkgs/development/compilers/flutter/artifacts/fetch-artifacts.nix
-+++ b/pkgs/development/compilers/flutter/artifacts/fetch-artifacts.nix
-@@ -5,13 +5,12 @@
- # https://github.com/flutter/flutter/issues/60118
- { lib
- , runCommand
--, xorg
- , cacert
--, unzip
-+, flutter
- 
- , flutterPlatform
- , systemPlatform
--, flutter
-+, buildPackages
- , hash
- }:
- 
-@@ -42,7 +41,7 @@ let
- in
- runCommand "flutter-artifacts-${flutterPlatform}-${systemPlatform}"
- {
--  nativeBuildInputs = [ xorg.lndir flutter' unzip ];
-+  nativeBuildInputs = with buildPackages; [ xorg.lndir flutter' unzip git ];
- 
-   NIX_FLUTTER_TOOLS_VM_OPTIONS = "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt";
-   NIX_FLUTTER_OPERATING_SYSTEM = {
-diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
-index fd5dd9220b4f..f00414f6cb00 100644
---- a/pkgs/development/compilers/flutter/default.nix
-+++ b/pkgs/development/compilers/flutter/default.nix
-@@ -65,7 +65,7 @@ let
-         versionDir = ./versions + "/${version}";
-         data = lib.importJSON (versionDir + "/data.json");
-       in
--      lib.nameValuePair "v${version}" (wrapFlutter (mkFlutter ({
-+      lib.nameValuePair "v${version}" (wrapFlutter( mkFlutter ({
-         patches = (getPatches ./patches) ++ (getPatches (versionDir + "/patches"));
-       } // data))))
-     (builtins.readDir ./versions);
-diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-index f5b8b2e2059d..5b3645cd89b3 100644
---- a/pkgs/development/compilers/flutter/wrapper.nix
-+++ b/pkgs/development/compilers/flutter/wrapper.nix
-@@ -1,8 +1,10 @@
- { lib
- , stdenv
--, darwin
- , callPackage
- , flutter
-+, buildPackages
-+, targetPlatform
-+, buildPlatform
- , supportedTargetFlutterPlatforms ? [
-     "universal"
-     "web"
-@@ -17,10 +19,8 @@
- , extraCxxFlags ? [ ]
- , extraCFlags ? [ ]
- , extraLinkerFlags ? [ ]
--, makeWrapper
- , runCommandLocal
- , writeShellScript
--, wrapGAppsHook3
- , git
- , which
- , pkg-config
-@@ -51,7 +51,7 @@ let
-       src = callPackage ./artifacts/fetch-artifacts.nix {
-         inherit flutterPlatform;
-         systemPlatform = stdenv.hostPlatform.system;
--        flutter = callPackage ./wrapper.nix { inherit flutter; };
-+        flutter = callPackage ./wrapper.nix { flutter = if buildPlatform.system == targetPlatform.system then flutter else buildPackages.flutter.unwrapped; };
-         hash = artifactHashes.${flutterPlatform}.${stdenv.hostPlatform.system} or "";
-       };
-     }));
-@@ -121,9 +121,9 @@ in
-   pname = "flutter-wrapped";
-   inherit (flutter) version;
- 
--  nativeBuildInputs = [ makeWrapper ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ]
--    ++ lib.optionals supportsLinuxDesktopTarget [ glib wrapGAppsHook3 ];
-+  nativeBuildInputs = with buildPackages; ([ makeWrapper ]
-+    ++ lib.optionals stdenv.buildPlatform.isDarwin [ darwin.DarwinTools ]
-+    ++ lib.optionals supportsLinuxDesktopTarget [ buildPackages.glib wrapGAppsHook3 ]);
- 
-   passthru = flutter.passthru // {
-     inherit (flutter) version;
+Expand the allowed enum values for the `accelProfile` option of `services/hardware/libinput ` to allow for `"custom"`, which is [another possible value](https://wayland.freedesktop.org/libinput/doc/latest/pointer-acceleration.html#pointer-acceleration-profiles) in the newer versions of the library. I have tested to make sure the option gets applied correctly.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310631
+base-commit: f1290bdf59f1f90dfdf1ca430500da017b395b9d

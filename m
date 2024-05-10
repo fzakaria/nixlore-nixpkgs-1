@@ -1,31 +1,31 @@
-From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eid-mw: replace libbeidpkcs11.so with opensc-pkcs11.so library
-Date: Fri, 10 May 2024 18:53:29 +0000
-Message-ID: <309085.c2105114535@nixpkgs.nixlore.dev>
-In-Reply-To: <309085@nixpkgs.nixlore.dev>
-References: <309085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: enable introspection on cross
+Date: Fri, 10 May 2024 18:56:03 +0000
+Message-ID: <309309.c2105118687@nixpkgs.nixlore.dev>
+In-Reply-To: <309309@nixpkgs.nixlore.dev>
+References: <309309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309085#issuecomment-2105114535
-X-GitHub-Login: MarkRijckenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309309#issuecomment-2105118687
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So now we have a situation where there is still a conflict between eid-mw and steam due to the libbeidpkcs11.so  library if we do not implement/merge this pull request.
+> This seems to have broken cross compilation to big-endian platforms:
+> 
+> ```
+> /nix/store/xxgjhia4jhnx9910vb7iw1cm9l6qwfd4-qemu-8.2.3/bin/qemu-ppc64: error while loading shared libraries: /build/glib-2.80.0/build/glib/libglib-2.0.so.0: ELF file data encoding not little-endian
+> Command '['/nix/store/054wr9piy48ww123yn2pcbkcsnvlx3fg-gobject-introspection-wrapped-1.80.1-dev/bin/g-ir-scanner-qemuwrapper', '/build/glib-2.80.0/build/tmp-introspectiyhf5flt/GLib-2.0', '--introspect-dump=/build/glib-2.80.0/build/tmp-introspectiyhf5flt/functions.txt,/build/glib-2.80.0/build/tmp-introspectiyhf5flt/dump.xml']' returned non-zero exit status 127.
+> ```
+> 
+> I have no idea what's going on. I tested from aarch64-linux to ppc64 and mips64.
 
-At the same time, the eid-mw team state:
+Has there been a similar issue in other gir packages? like `json-glib`?
 
-"Conflict with the OpenSC PKCS#11 module
-The OpenSC module claims it supports the Belgian eID card, but it only
-supports applet 1.7, not 1.8. The result is that users who have OpenSC
-installed may or may not successfully authenticate, depending on whether
-their browser prefers OpenSC over the eID software (or not).
+I saw this which could be related but if not then we can still reuse the conditional
+> # comments in build-aux/meson/gen_location_variants.py suggest that location de/serialization doesn't normalize for endianness
+`, withIntrospection ? stdenv.buildPlatform.isLittleEndian == stdenv.hostPlatform.isLittleEndian`
+in https://github.com/NixOS/nixpkgs/pull/251956
 
-To avoid this situation, we can conflict with OpenSC. Users who need
-OpenSC for other things will hate us for that, but that can't be helped."
-
-See here:
-https://github.com/Fedict/eid-mw/commit/11daff9b62d49db719579c5bb39063bd796dbd89
-
-However, I can tell you that I tested eid-nssdb with opensc-pkcs11.so library on google-chrome-stable browser and the eid card reader worked fine with that combination on NixOS unstable.....
+https://gitlab.gnome.org/GNOME/libgweather/-/blob/main/build-aux/meson/gen_locations_variant.py?ref_type=heads#L208

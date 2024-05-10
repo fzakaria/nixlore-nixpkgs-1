@@ -1,26 +1,19 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Upgrade beancount-black and beancount-parser
-Date: Fri, 10 May 2024 06:52:22 +0000
-Message-ID: <310502.c2103990474@nixpkgs.nixlore.dev>
-In-Reply-To: <310502@nixpkgs.nixlore.dev>
-References: <310502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vengi-tools: 0.0.30 -> 0.0.31
+Date: Fri, 10 May 2024 06:52:44 +0000
+Message-ID: <310498.c2103990943@nixpkgs.nixlore.dev>
+In-Reply-To: <310498@nixpkgs.nixlore.dev>
+References: <310498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310502#issuecomment-2103990474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310498#issuecomment-2103990943
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 310498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+  1 package built:
 
-- beancount-black (python311Packages.beancount-black)
-- beancount-black.dist (python311Packages.beancount-black.dist)
-- python311Packages.beancount-parser
-- python311Packages.beancount-parser.dist
-- python312Packages.beancount-black
-- python312Packages.beancount-black.dist
-- python312Packages.beancount-parser
-- python312Packages.beancount-parser.dist
+- vengi-tools

@@ -1,39 +1,44 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/56] signalbackup-tools: 20240504 -> 20240506
-Date: Fri, 10 May 2024 14:58:22 +0000
-Message-ID: <310607.patch.a245bd249c6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/56] opencomposite: use unstableGitUpdater
+Date: Fri, 10 May 2024 14:58:23 +0000
+Message-ID: <310607.patch.56dbd3cf56e3@nixpkgs.nixlore.dev>
 In-Reply-To: <310607@nixpkgs.nixlore.dev>
 References: <310607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/a245bd249c6ebccb136aca71f356f87f287e0478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/56dbd3cf56e3a7484a505aae238848cc86a006cc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20240504...20240506
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/opencomposite/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index e1e3f83d05d5..08bf8397c938 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
+index dff4e5988cda..cb6e6f8213cf 100644
+--- a/pkgs/by-name/op/opencomposite/package.nix
++++ b/pkgs/by-name/op/opencomposite/package.nix
+@@ -12,7 +12,7 @@
+ , vulkan-loader
+ , xorg
  
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20240504";
-+  version = "20240506";
+-, nix-update-script
++, unstableGitUpdater
+ }:
  
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ojV/taYV5J4nHfDg//lJ78ltJv7nIG1H9iXo95nA/n8=";
-+    hash = "sha256-rPM5Qz1n9bTOF//sqpT+LvEjBSCT2BjyQBIxjV6CkGU=";
+ stdenv.mkDerivation {
+@@ -52,8 +52,9 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version=branch=openxr" ];
++  passthru.updateScript = unstableGitUpdater {
++    hardcodeZeroVersion = true;
++    branch = "openxr";
    };
  
-   postPatch = ''
+   meta = with lib; {

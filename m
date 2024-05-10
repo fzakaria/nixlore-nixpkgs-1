@@ -1,23 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostapd: add "wpa2" to authentication.mode enum
-Date: Fri, 10 May 2024 21:56:16 +0000
-Message-ID: <309028.c2105316985@nixpkgs.nixlore.dev>
-In-Reply-To: <309028@nixpkgs.nixlore.dev>
-References: <309028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: add new implementation
+Date: Fri, 10 May 2024 23:33:52 +0000
+Message-ID: <308801.c2105382000@nixpkgs.nixlore.dev>
+In-Reply-To: <308801@nixpkgs.nixlore.dev>
+References: <308801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309028#issuecomment-2105316985
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308801#issuecomment-2105382000
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 
-> 
-> Sure that'd be good. Just FYI I'm not against adding this I just wasn't sure whether it would be worth the confusion since the the same can be achieved by setting one other option. But I guess it isn't bad for discoverability at least.
-
-Done. The enum value is now "wpa2-sha1", and the doc mentions that this is not recommended.
-
-> There are some other occurrences of wpa2-sha256 in option docstrings which might need to be updated to say "wpa2-sha1" or "wpa2-sha256"
-
-Good spot. Updated. :)
+@alyssais totally agree, though I would assume LLVM would give us great platform support? After fixing the derivation (using dbus interface definitions from `buildPackages.systemd` instead of `systemd`), I was able to cross-compile this implementation using `pkgsCross.mips64el-linux-gnuabi64.switch-to-configuration-ng`, were there other platforms of concern?

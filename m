@@ -1,33 +1,74 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] undocker: 1.0.4 -> 1.2.2
-Date: Fri, 10 May 2024 12:03:51 +0000
-Message-ID: <310567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] undocker: 1.0.4 -> 1.2.2
+Date: Fri, 10 May 2024 12:03:52 +0000
+Message-ID: <310567.patch.93220978d1f7@nixpkgs.nixlore.dev>
+In-Reply-To: <310567@nixpkgs.nixlore.dev>
+References: <310567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310567/commits/93220978d1f72314291ac4f4e7e56560abd0e17c
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* bump v1.0.4 -> v1.2.2
-* change the origin website
-* add myself to the maintainers (I am the upstream author).
+Also change the origin website and add myself to the maintainers (I am
+the upstream author).
 
 Co-Authored-By: John Chadwick <johnwchadwick@gmail.com>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/310567
-base-commit: 25e9a6d07dd142bafd94603208a59c107e8f2905
+ pkgs/tools/misc/undocker/default.nix | 33 ++++++++++++++++++----------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/misc/undocker/default.nix b/pkgs/tools/misc/undocker/default.nix
+index a2ce7dfb7aa1..0b6fb57f710e 100644
+--- a/pkgs/tools/misc/undocker/default.nix
++++ b/pkgs/tools/misc/undocker/default.nix
+@@ -1,25 +1,36 @@
+ { lib
+ , buildGoModule
+-, fetchFromSourcehut
++, fetchFromGitea
++, gnumake
+ }:
+-buildGoModule rec {
+-  pname = "undocker";
+-  version = "1.0.4";
+-
+-  src = fetchFromSourcehut {
+-    owner = "~motiejus";
+-    repo = pname;
++let
++  version = "1.2.2";
++  hash = "sha256-kBqNopcHpldU5oD6zoVjPjP84t12QFcbWBSNNgwImKg=";
++  src = fetchFromGitea {
++    domain = "git.jakstys.lt";
++    owner = "motiejus";
++    repo = "undocker";
+     rev = "v${version}";
+-    hash = "sha256-I+pTbr1lKELyYlyHrx2gB+aeZ3/PmcePQfXu1ckhKAk=";
++    hash = hash;
+   };
++in
++buildGoModule {
++  pname = "undocker";
++  inherit version src;
++
++  nativeBuildInputs = [ gnumake ];
++
++  buildPhase = "make VSN=v${version} VSNHASH=${hash} undocker";
++
++  installPhase = "install -D undocker $out/bin/undocker";
+ 
+   vendorHash = null;
+ 
+   meta = with lib; {
+-    homepage = "https://git.sr.ht/~motiejus/undocker";
++    homepage = "https://git.jakstys.lt/motiejus/undocker";
+     description = "A CLI tool to convert a Docker image to a flattened rootfs tarball";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ jordanisaacs ];
++    maintainers = with maintainers; [ jordanisaacs motiejus ];
+     mainProgram = "undocker";
+   };
+ }

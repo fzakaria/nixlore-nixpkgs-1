@@ -1,17 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] pythonPackages.customtkinter: init at 5.2.2
-Date: Fri, 10 May 2024 11:21:42 +0000
-Message-ID: <310549.r2049875530@nixpkgs.nixlore.dev>
-In-Reply-To: <310549@nixpkgs.nixlore.dev>
-References: <310549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim_lk: 20240210 -> 20240510
+Date: Fri, 10 May 2024 11:23:06 +0000
+Message-ID: <310553.c2104437536@nixpkgs.nixlore.dev>
+In-Reply-To: <310553@nixpkgs.nixlore.dev>
+References: <310553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310549#pullrequestreview-2049875530
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310553#issuecomment-2104437536
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+As Nim developers like to say, "works on my machine". Must be something about your local environment, maybe something your git tools are doing.

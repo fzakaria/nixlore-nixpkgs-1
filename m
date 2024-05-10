@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zh40Le1ZOOB" <Zh40Le1ZOOB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.goodwe: 0.3.4 -> 0.4.1
-Date: Fri, 10 May 2024 11:00:29 +0000
-Message-ID: <310536.merged.1715338829@nixpkgs.nixlore.dev>
-In-Reply-To: <310536@nixpkgs.nixlore.dev>
-References: <310536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fishPlugins.fifc: add required runtime dependencies, 0.1.1 -> 0.1.1-unstable-2024-04-07
+Date: Fri, 10 May 2024 11:11:24 +0000
+Message-ID: <310552.c2104422370@nixpkgs.nixlore.dev>
+In-Reply-To: <310552@nixpkgs.nixlore.dev>
+References: <310552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310536
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310552#issuecomment-2104422370
+X-GitHub-Login: Zh40Le1ZOOB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df13ba1eae0bbb34dda4c04b7a6c3c8ed4164817.
+> Rebase your commits in the following order
+> 
+> ```
+> maintainer: add xxx
+> fishPlugins.fifc: xxx
+> fishPlugins.fifc: add maintainer
+> ```
+> 
+> Better if it's a `git move` instead of delete and add
+
+done

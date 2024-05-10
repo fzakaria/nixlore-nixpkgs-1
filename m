@@ -1,31 +1,45 @@
-From: "Rahul Butani" <rrbutani@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xskat: fix build w/newer clang versions
-Date: Fri, 10 May 2024 09:44:21 +0000
-Message-ID: <310545.patch.eaa0a8e49dfe@nixpkgs.nixlore.dev>
-In-Reply-To: <310545@nixpkgs.nixlore.dev>
-References: <310545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.langsmith: 0.1.54 -> 0.1.56, python312Packages.langchain-core: 0.1.51 -> 0.1.52, python312Packages.langchain-community: 0.0.37 -> 0.0.38
+Date: Fri, 10 May 2024 09:44:52 +0000
+Message-ID: <310529.c2104297923@nixpkgs.nixlore.dev>
+In-Reply-To: <310529@nixpkgs.nixlore.dev>
+References: <310529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310545/commits/eaa0a8e49dfe81420ed59d71b507e48c7b64604f
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310529#issuecomment-2104297923
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/xskat/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 310529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/xskat/default.nix b/pkgs/games/xskat/default.nix
-index 6f28a6846ea7..993070c89c96 100644
---- a/pkgs/games/xskat/default.nix
-+++ b/pkgs/games/xskat/default.nix
-@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
-     sha256 = "8ba52797ccbd131dce69b96288f525b0d55dee5de4008733f7a5a51deb831c10";
-   };
- 
-+  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-int";
-+
-   preInstall = ''
-     sed -i Makefile \
-       -e "s|.* BINDIR .*|   BINDIR = $out/bin|" \
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  22 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist

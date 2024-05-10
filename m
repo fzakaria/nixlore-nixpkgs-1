@@ -1,50 +1,69 @@
-From: "nicoo" <nicoo@debian.org>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/76] nixos/nix-channel: don't set `nix-path` (#327683)
-Date: Fri, 10 May 2024 23:53:34 +0000
-Message-ID: <310701.patch.8147b7dab83b@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/76] python311Packages.openstacksdk: 3.1.0 -> 3.3.0
+Date: Fri, 10 May 2024 23:53:35 +0000
+Message-ID: <310701.patch.fdb8599deb9c@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/8147b7dab83b1cbc389b4c7714503a5512614c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/fdb8599deb9cf63653d2848513a6fd5e598e5c92
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, the empty path in `nix.conf` takes precedence over `NIX_PATH`,
-and by extension the `nix.nixPath` configuration option.
-
-Introduced in 61afc4d1662fe426f02b28e386f2e053f887b6d6.
+https://github.com/openstack/openstacksdk/compare/3.1.0...3.3.0
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 3 +++
- nixos/modules/config/nix-channel.nix              | 2 --
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/openstacksdk/default.nix           | 11 +++++++----
+ .../development/python-modules/openstacksdk/tests.nix |  5 +++++
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 6dd1fb04d3a7..4aaec6406458 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -291,6 +291,9 @@
-   {option}`services.gitlab-runner.services.<name>.authenticationTokenConfigFile` instead of the former
-   {option}`services.gitlab-runner.services.<name>.registrationConfigFile` option.
+diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
+index 47809462a26d..afd98f1f61ed 100644
+--- a/pkgs/development/python-modules/openstacksdk/default.nix
++++ b/pkgs/development/python-modules/openstacksdk/default.nix
+@@ -16,21 +16,24 @@
+   pythonOlder,
+   pyyaml,
+   requestsexceptions,
++  setuptools,
+ }:
  
-+- `nix.channel.enable = false` no longer implies `nix.settings.nix-path = []`.
-+  Since Nix 2.13, a `nix-path` set in `nix.conf` cannot be overriden by the `NIX_PATH` configuration variable.
+ buildPythonPackage rec {
+   pname = "openstacksdk";
+-  version = "3.1.0";
+-  format = "setuptools";
++  version = "3.3.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cH8V1+wHSrJDS5peGYT6yrAPgi0nL0wqXeDSKgnrec0=";
++    hash = "sha256-BghpDKN8pzMnsPo3YdF+ZTlb43/yALhzXY8kJ3tPSYA=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
- ## Detailed migration information {#sec-release-24.11-migration}
- 
- ### `sound` options removal {#sec-release-24.11-migration-sound}
-diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index 6498ce6c469c..3cdd1d1b6366 100644
---- a/nixos/modules/config/nix-channel.nix
-+++ b/nixos/modules/config/nix-channel.nix
-@@ -94,8 +94,6 @@ in
-       NIX_PATH = cfg.nixPath;
-     };
- 
--    nix.settings.nix-path = mkIf (! cfg.channel.enable) (mkDefault "");
--
-     systemd.tmpfiles.rules = lib.mkIf cfg.channel.enable [
-       ''f /root/.nix-channels - - - - ${config.system.defaultChannel} nixos\n''
-     ];
++  dependencies = [
+     platformdirs
+     cryptography
+     dogpile-cache
+diff --git a/pkgs/development/python-modules/openstacksdk/tests.nix b/pkgs/development/python-modules/openstacksdk/tests.nix
+index 0b71fc111b8b..43633f98a038 100644
+--- a/pkgs/development/python-modules/openstacksdk/tests.nix
++++ b/pkgs/development/python-modules/openstacksdk/tests.nix
+@@ -54,6 +54,11 @@ buildPythonPackage {
+       openstack.tests.unit.cloud.test_image.TestImage.test_create_image_task
+       openstack.tests.unit.image.v2.test_proxy.TestImageProxy.test_wait_for_task_error_396
+       openstack.tests.unit.image.v2.test_proxy.TestImageProxy.test_wait_for_task_wait
++      openstack.tests.unit.image.v2.test_proxy.TestTask.test_wait_for_task_error_396
++      openstack.tests.unit.image.v2.test_proxy.TestTask.test_wait_for_task_wait
++      openstack.tests.unit.test_resource.TestWaitForDelete.test_callback_without_progress
++      openstack.tests.unit.test_resource.TestWaitForDelete.test_status
++      openstack.tests.unit.test_resource.TestWaitForDelete.test_success_not_found
+       openstack.tests.unit.test_resource.TestWaitForStatus.test_callback
+       openstack.tests.unit.test_resource.TestWaitForStatus.test_status_fails
+       openstack.tests.unit.test_resource.TestWaitForStatus.test_status_fails_different_attribute

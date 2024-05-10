@@ -1,24 +1,17 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: fix symlink to guest additions iso
-Date: Fri, 10 May 2024 16:41:21 +0000
-Message-ID: <306592.rc1596976384@nixpkgs.nixlore.dev>
-In-Reply-To: <306592.rc1586779381@nixpkgs.nixlore.dev>
-References: <306592@nixpkgs.nixlore.dev> <306592.rc1586779381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Filebrowser service
+Date: Fri, 10 May 2024 20:21:14 +0000
+Message-ID: <306615.c2105223170@nixpkgs.nixlore.dev>
+In-Reply-To: <306615@nixpkgs.nixlore.dev>
+References: <306615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306592#discussion_r1596976384
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306615#issuecomment-2105223170
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-> @@ -251,7 +251,11 @@ in stdenv.mkDerivation {
->  
->      mkdir -p "$out/share/virtualbox"
->      cp -rv src/VBox/Main/UnattendedTemplates "$out/share/virtualbox"
-> -    ln -s "${virtualboxGuestAdditionsIso}/VBoxGuestAdditions_${version}.iso" "$out/share/virtualbox/VBoxGuestAdditions.iso"
-> +    ln -s "${virtualboxGuestAdditionsIso}" "$out/share/virtualbox/VBoxGuestAdditions.iso"
-> +    if ! [[ -f "$out/share/virtualbox/VBoxGuestAdditions.iso" ]]; then
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3911

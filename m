@@ -1,29 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.intbitset: adopt, reformat
-Date: Fri, 10 May 2024 07:41:44 +0000
-Message-ID: <310477.rc1596389625@nixpkgs.nixlore.dev>
-In-Reply-To: <310477.patch.ddd40b4e0881@nixpkgs.nixlore.dev>
-References: <310477@nixpkgs.nixlore.dev> <310477.patch.ddd40b4e0881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.88 -> 3.2.90
+Date: Fri, 10 May 2024 07:41:56 +0000
+Message-ID: <310515.c2104098040@nixpkgs.nixlore.dev>
+In-Reply-To: <310515@nixpkgs.nixlore.dev>
+References: <310515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310477#discussion_r1596389625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310515#issuecomment-2104098040
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/intbitset/default.nix b/pkgs/development/python-modules/intbitset/default.nix
-> @@ -17,19 +18,15 @@ buildPythonPackage rec {
-> [...]
->  
->    meta = with lib; {
->      description = "C-based extension implementing fast integer bit sets";
->      homepage = "https://github.com/inveniosoftware/intbitset";
->      changelog = "https://github.com/inveniosoftware-contrib/intbitset/blob/v${version}/CHANGELOG.rst";
->      license = licenses.lgpl3Plus;
-> -    maintainers = [ ];
-> +    maintainers = with lib.maintainers; [ sigmanificient ];
+Result of `nixpkgs-review pr 310515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    maintainers = with maintainers; [ sigmanificient ];
-```
+  2 packages built:
+
+- checkov
+- checkov.dist

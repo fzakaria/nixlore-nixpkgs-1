@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ssh-mitm:_3.0.2_=E2=86=92_4.1.1?=
-Date: Fri, 10 May 2024 06:46:20 +0000
-Message-ID: <308093.c2103975657@nixpkgs.nixlore.dev>
-In-Reply-To: <308093@nixpkgs.nixlore.dev>
-References: <308093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: init at 1.12.3
+Date: Fri, 10 May 2024 07:50:11 +0000
+Message-ID: <308503.c2104114460@nixpkgs.nixlore.dev>
+In-Reply-To: <308503@nixpkgs.nixlore.dev>
+References: <308503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308093#issuecomment-2103975657
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308503#issuecomment-2104114460
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hash wasn't updated, updating the hash to the correct value seems to make the build fail with a very weird error.
-
-Wait what? By not updating the hash you are not updating the source!
+Thank you both for your approvals!

@@ -1,27 +1,27 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hmcl: 3.5.5 -> 3.5.7
-Date: Fri, 10 May 2024 04:30:51 +0000
-Message-ID: <310403.c2103842596@nixpkgs.nixlore.dev>
-In-Reply-To: <310403@nixpkgs.nixlore.dev>
-References: <310403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coost: 3.0.0 -> 3.0.2, migrate to by-name
+Date: Fri, 10 May 2024 04:49:22 +0000
+Message-ID: <310221.rc1596250588@nixpkgs.nixlore.dev>
+In-Reply-To: <310221.patch.1b448e33fe12@nixpkgs.nixlore.dev>
+References: <310221@nixpkgs.nixlore.dev> <310221.patch.1b448e33fe12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310403#issuecomment-2103842596
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310221#discussion_r1596250588
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some odd reason it keeps failing with this error, I don't know why as of yet though
-```
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > no Makefile or custom buildPhase, doing nothing
-       > Running phase: glibPreInstallPhase
-       > Running phase: glibPreInstallPhase
-       > Running phase: installPhase
-       > install: cannot stat 'hmcl.png': No such file or directory
-       For full logs, run 'nix log /nix/store/frawz1jl6d8zjycpk6740gl9xfrczg5d-hmcl-3.5.7.drv'.
-```
+> diff --git a/pkgs/by-name/co/coost/package.nix b/pkgs/by-name/co/coost/package.nix
+> @@ -10,15 +10,15 @@
+> [...]
+> +  version = "3.0.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "idealvin";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "sha256-qpJh1yl0lYYszNHGo5Jkbzal2hnVzg7UUxiyg/Grva8=";
+> +    repo = finalAttrs.pname;
+
+https://github.com/NixOS/nixpkgs/issues/310373

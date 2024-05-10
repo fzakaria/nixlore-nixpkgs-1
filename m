@@ -1,21 +1,23 @@
-From: "aca" <aca@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: add extraSetFlags to configure daemon
-Date: Fri, 10 May 2024 18:09:25 +0000
-Message-ID: <309551.rc1597065755@nixpkgs.nixlore.dev>
-In-Reply-To: <309551.rc1596363998@nixpkgs.nixlore.dev>
-References: <309551@nixpkgs.nixlore.dev> <309551.rc1596363998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbox_3_7: 3.7.4 -> 3.7.8
+Date: Fri, 10 May 2024 18:33:04 +0000
+Message-ID: <309483.r2050638708@nixpkgs.nixlore.dev>
+In-Reply-To: <309483@nixpkgs.nixlore.dev>
+References: <309483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309551#discussion_r1597065755
-X-GitHub-Login: aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309483#pullrequestreview-2050638708
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-> @@ -115,7 +115,9 @@ in {
->        script = ''
->          status=$(${config.systemd.package}/bin/systemctl show -P StatusText tailscaled.service)
->          if [[ $status != Connected* ]]; then
+Approved.
 
-Created new option `extraSetFlags`.
+Result of `nixpkgs-review pr 309483` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- netbox (netbox_3_7)
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

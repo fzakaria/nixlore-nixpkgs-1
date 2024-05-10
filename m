@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/56] gitu: 0.19.2 -> 0.20.1
-Date: Fri, 10 May 2024 14:58:36 +0000
-Message-ID: <310607.patch.ca5b495b3075@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/56] flyctl: 0.2.46 -> 0.2.51
+Date: Fri, 10 May 2024 14:58:37 +0000
+Message-ID: <310607.patch.f33d36cfc50b@nixpkgs.nixlore.dev>
 In-Reply-To: <310607@nixpkgs.nixlore.dev>
 References: <310607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/ca5b495b3075218380bf7307cf8e6e40a36c29c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/f33d36cfc50b7a6578b2c06a7b98f9b7011f978d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitu/package.nix | 6 +++---
+ pkgs/development/web/flyctl/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitu/package.nix b/pkgs/by-name/gi/gitu/package.nix
-index 98f0bb9830eb..40a729927e6f 100644
---- a/pkgs/by-name/gi/gitu/package.nix
-+++ b/pkgs/by-name/gi/gitu/package.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index 489a38efcf12..1b5e2d6f0770 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "gitu";
--  version = "0.19.2";
-+  version = "0.20.1";
+ buildGo122Module rec {
+   pname = "flyctl";
+-  version = "0.2.46";
++  version = "0.2.51";
  
    src = fetchFromGitHub {
-     owner = "altsem";
-     repo = "gitu";
+     owner = "superfly";
+     repo = "flyctl";
      rev = "v${version}";
--    hash = "sha256-6gjXsuxKGv8OrbBg8NDOj5ITpLI3S33VsjpCbK5SaIk=";
-+    hash = "sha256-H1REl6DkWYwZ1s8FLyHlsFi1DQY0C3Zizz/o9KUO7XQ=";
+-    hash = "sha256-x7ICqPm3c2bpNb18vNxZVlkxtgCL2GqLMv8TxI7cUfg=";
++    hash = "sha256-UAA8aTT4Q3aimXJTz3P7Hirx4I3UZJb5KdXT59hxeXs=";
    };
  
--  cargoHash = "sha256-W73sSZ/OjeRcI2NNTp2gkabtC6krXOnv8nRAbNbXOp4=";
-+  cargoHash = "sha256-/u6VmcaQpVagz7W/eAFql9sKF+9dn/o1VGvFGJAJkaA=";
+-  vendorHash = "sha256-tLlWPKMRPFyMDZGkdjb/hF/7/OPpducGXyGlXExBG64=";
++  vendorHash = "sha256-eTiY65VGFBgGzCOrnp/WbOo9Lbdk4PYwT7CppjsZ4WE=";
  
-   nativeBuildInputs = [
-     pkg-config
+   subPackages = [ "." ];
+ 

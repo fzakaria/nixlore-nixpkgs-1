@@ -1,69 +1,139 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/76] python311Packages.openstacksdk: 3.1.0 -> 3.3.0
-Date: Fri, 10 May 2024 23:53:35 +0000
-Message-ID: <310701.patch.fdb8599deb9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/76] python311Packages.pandas-stubs: 2.2.0.240218 -> 2.2.2.240603, update/fix deps and tests
+Date: Fri, 10 May 2024 23:53:36 +0000
+Message-ID: <310701.patch.30d0d41bab8c@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/fdb8599deb9cf63653d2848513a6fd5e598e5c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/30d0d41bab8c063494f68540dde088fe129957c8
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/openstacksdk/compare/3.1.0...3.3.0
 ---
- .../python-modules/openstacksdk/default.nix           | 11 +++++++----
- .../development/python-modules/openstacksdk/tests.nix |  5 +++++
- 2 files changed, 12 insertions(+), 4 deletions(-)
+ .../python-modules/pandas-stubs/default.nix   | 51 ++++++++++++-------
+ 1 file changed, 34 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
-index 47809462a26d..afd98f1f61ed 100644
---- a/pkgs/development/python-modules/openstacksdk/default.nix
-+++ b/pkgs/development/python-modules/openstacksdk/default.nix
-@@ -16,21 +16,24 @@
-   pythonOlder,
-   pyyaml,
-   requestsexceptions,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
+index 322c3a39744a..843ae520be02 100644
+--- a/pkgs/development/python-modules/pandas-stubs/default.nix
++++ b/pkgs/development/python-modules/pandas-stubs/default.nix
+@@ -1,9 +1,20 @@
+ {
+   lib,
+   stdenv,
+-  beautifulsoup4,
+   buildPythonPackage,
++  pythonOlder,
+   fetchFromGitHub,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
++  numpy,
++  types-pytz,
++
++  # tests
++  pytestCheckHook,
++  beautifulsoup4,
+   html5lib,
+   jinja2,
+   lxml,
+@@ -11,16 +22,12 @@
+   odfpy,
+   openpyxl,
+   pandas,
+-  poetry-core,
+   pyarrow,
+   pyreadstat,
+-  pytestCheckHook,
+-  pythonOlder,
+   scipy,
+   sqlalchemy,
+   tables,
+   tabulate,
+-  types-pytz,
+   typing-extensions,
+   xarray,
+   xlsxwriter,
+@@ -28,7 +35,7 @@
  
  buildPythonPackage rec {
-   pname = "openstacksdk";
--  version = "3.1.0";
--  format = "setuptools";
-+  version = "3.3.0";
-+  pyproject = true;
+   pname = "pandas-stubs";
+-  version = "2.2.0.240218";
++  version = "2.2.2.240603";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cH8V1+wHSrJDS5peGYT6yrAPgi0nL0wqXeDSKgnrec0=";
-+    hash = "sha256-BghpDKN8pzMnsPo3YdF+ZTlb43/yALhzXY8kJ3tPSYA=";
+   disabled = pythonOlder "3.9";
+@@ -37,17 +44,18 @@ buildPythonPackage rec {
+     owner = "pandas-dev";
+     repo = "pandas-stubs";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-416vyaHcSfTfkSNKZ05edozfsMmNKcpOZAoPenCLFzQ=";
++    hash = "sha256-wJ7lN1+BGNqhwgPLmmpb3foX6rIEy3R62rOvu0mr8xs=";
    };
  
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
 -  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
+-    pandas
 +  dependencies = [
-     platformdirs
-     cryptography
-     dogpile-cache
-diff --git a/pkgs/development/python-modules/openstacksdk/tests.nix b/pkgs/development/python-modules/openstacksdk/tests.nix
-index 0b71fc111b8b..43633f98a038 100644
---- a/pkgs/development/python-modules/openstacksdk/tests.nix
-+++ b/pkgs/development/python-modules/openstacksdk/tests.nix
-@@ -54,6 +54,11 @@ buildPythonPackage {
-       openstack.tests.unit.cloud.test_image.TestImage.test_create_image_task
-       openstack.tests.unit.image.v2.test_proxy.TestImageProxy.test_wait_for_task_error_396
-       openstack.tests.unit.image.v2.test_proxy.TestImageProxy.test_wait_for_task_wait
-+      openstack.tests.unit.image.v2.test_proxy.TestTask.test_wait_for_task_error_396
-+      openstack.tests.unit.image.v2.test_proxy.TestTask.test_wait_for_task_wait
-+      openstack.tests.unit.test_resource.TestWaitForDelete.test_callback_without_progress
-+      openstack.tests.unit.test_resource.TestWaitForDelete.test_status
-+      openstack.tests.unit.test_resource.TestWaitForDelete.test_success_not_found
-       openstack.tests.unit.test_resource.TestWaitForStatus.test_callback
-       openstack.tests.unit.test_resource.TestWaitForStatus.test_status_fails
-       openstack.tests.unit.test_resource.TestWaitForStatus.test_status_fails_different_attribute
++    numpy
+     types-pytz
+   ];
+ 
+   nativeCheckInputs = [
++    pytestCheckHook
+     beautifulsoup4
+     html5lib
+     jinja2
+@@ -55,9 +63,9 @@ buildPythonPackage rec {
+     matplotlib
+     odfpy
+     openpyxl
++    pandas
+     pyarrow
+     pyreadstat
+-    pytestCheckHook
+     scipy
+     sqlalchemy
+     tables
+@@ -65,19 +73,28 @@ buildPythonPackage rec {
+     typing-extensions
+     xarray
+     xlsxwriter
++
++    # missing dependencies in nixpkgs
++    # python-calamine
+   ];
+ 
+   disabledTests =
+     [
+-      # AttributeErrors, missing dependencies, error and warning checks
+-      "test_types_groupby"
+-      "test_frame_groupby_resample"
+-      "test_orc"
+-      "test_all_read_without_lxml_dtype_backend"
++      # Missing dependencies, error and warning checks
++      "test_all_read_without_lxml_dtype_backend" # pyarrow.orc
++      "test_orc" # pyarrow.orc
++      "test_read_excel" # python-calamine
++      "test_plotting" # UserWarning: No artists with labels found to put in legend.
++      "test_spss" # FutureWarning: ChainedAssignmentError: behaviour will change in pandas 3.0!
+       "test_show_version"
+     ]
+     ++ lib.optionals stdenv.isDarwin [
+-      "test_plotting" # Fatal Python error: Illegal instruction
++      "test_clipboard" # FileNotFoundError: [Errno 2] No such file or directory: 'pbcopy'
++    ]
++    ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++      # Disable tests for types that are not supported on aarch64 in `numpy` < 2.0
++      "test_astype_float" # `f16` and `float128`
++      "test_astype_complex" # `c32` and `complex256`
+     ];
+ 
+   pythonImportsCheck = [ "pandas" ];

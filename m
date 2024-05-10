@@ -1,51 +1,137 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fontfor: 0.4.1 -> 0.4.3, modernize
-Date: Fri, 10 May 2024 22:05:04 +0000
-Message-ID: <310691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fontfor: 0.4.1 -> 0.4.3, modernize
+Date: Fri, 10 May 2024 22:05:05 +0000
+Message-ID: <310691.patch.d76288b0ddab@nixpkgs.nixlore.dev>
+In-Reply-To: <310691@nixpkgs.nixlore.dev>
+References: <310691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310691/commits/d76288b0ddab1e744c9d37b1582f7bcc4ac87d28
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Switched to the `pkgs/by-name` convention, reformatted using `nixfmt-rfc-style`, and added an update script. Oh and, it actually compiles now. (See 7sDream/fontfor#70)
-
-Part of the [ongoing ZHF campaign for 24.05](https://github.com/NixOS/nixpkgs/issues/309482).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Switched to the `pkgs/by-name` convention, reformatted using
+`nixfmt-rfc-style`, and added an update script.
 ---
+ pkgs/by-name/fo/fontfor/package.nix | 46 +++++++++++++++++++++++++++++
+ pkgs/tools/misc/fontfor/default.nix | 42 --------------------------
+ pkgs/top-level/all-packages.nix     |  2 --
+ 3 files changed, 46 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/fo/fontfor/package.nix
+ delete mode 100644 pkgs/tools/misc/fontfor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310691
-base-commit: 80c9a75f65e633ab3c2b06a29e379c939c7d1211
+diff --git a/pkgs/by-name/fo/fontfor/package.nix b/pkgs/by-name/fo/fontfor/package.nix
+new file mode 100644
+index 000000000000..d2a574780937
+--- /dev/null
++++ b/pkgs/by-name/fo/fontfor/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  expat,
++  fontconfig,
++  freetype,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "fontfor";
++  version = "0.4.3";
++
++  src = fetchFromGitHub {
++    owner = "7sDream";
++    repo = "fontfor";
++    rev = "v${version}";
++    hash = "sha256-gJl9SPL/KeYFzKIjwWPVR1iVy6h/W7OP7xE7krhYaY8=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs = [
++    expat
++    fontconfig
++    freetype
++  ];
++
++  cargoHash = "sha256-9Ac2NuUFfluXN4NOT645gszGApBIsFxQiTZDf8PHbvo=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Find fonts which can show a specified character and preview them in browser";
++    homepage = "https://github.com/7sDream/fontfor";
++    license = with licenses; [ gpl3Plus ];
++    maintainers = with maintainers; [ shamilton ];
++    platforms = platforms.linux;
++    mainProgram = "fontfor";
++  };
++}
+diff --git a/pkgs/tools/misc/fontfor/default.nix b/pkgs/tools/misc/fontfor/default.nix
+deleted file mode 100644
+index b973317b722e..000000000000
+--- a/pkgs/tools/misc/fontfor/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, cmake
+-, pkg-config
+-, expat
+-, fontconfig
+-, freetype
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "fontfor";
+-  version = "0.4.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "7sDream";
+-    repo = "fontfor";
+-    rev = "v${version}";
+-    sha256 = "sha256-/UoZ+5X6Csoyqc+RSP0Hree7NtCDs7BjsqcpALxAazc=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    expat
+-    fontconfig
+-    freetype
+-  ];
+-
+-  cargoHash = "sha256-j1Qf0IKlAUEyiGAUoF7IlEbPIv2pGkn+YMCoFdF9oUE=";
+-
+-  meta = with lib; {
+-    description = "Find fonts which can show a specified character and preview them in browser";
+-    homepage = "https://github.com/7sDream/fontfor";
+-    license = with licenses; [ gpl3Plus ];
+-    maintainers = with maintainers; [ shamilton ];
+-    platforms = platforms.linux;
+-    mainProgram = "fontfor";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 981162944ef7..6d189efe9814 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8099,8 +8099,6 @@ with pkgs;
+ 
+   flowblade = callPackage ../applications/video/flowblade { };
+ 
+-  fontfor = callPackage ../tools/misc/fontfor { };
+-
+   fontforge = lowPrio (callPackage ../tools/misc/fontforge {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+     python = python3;

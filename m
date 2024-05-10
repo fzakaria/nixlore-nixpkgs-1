@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liboqs: 0.8.0 -> 0.10.0, migrate to by name
-Date: Fri, 10 May 2024 15:03:54 +0000
-Message-ID: <310224.c2104770138@nixpkgs.nixlore.dev>
-In-Reply-To: <310224@nixpkgs.nixlore.dev>
-References: <310224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frostwire: fix incorrect hash
+Date: Fri, 10 May 2024 15:03:55 +0000
+Message-ID: <310416.c2104770152@nixpkgs.nixlore.dev>
+In-Reply-To: <310416@nixpkgs.nixlore.dev>
+References: <310416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310224#issuecomment-2104770138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310416#issuecomment-2104770152
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

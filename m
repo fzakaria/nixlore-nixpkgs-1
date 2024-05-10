@@ -1,19 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frostwire: fix incorrect hash
-Date: Fri, 10 May 2024 06:54:15 +0000
-Message-ID: <310416.c2103995775@nixpkgs.nixlore.dev>
-In-Reply-To: <310416@nixpkgs.nixlore.dev>
-References: <310416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.docstr-coverage: 2.3.1 -> 2.3.2
+Date: Fri, 10 May 2024 06:54:16 +0000
+Message-ID: <310433.r2049383735@nixpkgs.nixlore.dev>
+In-Reply-To: <310433@nixpkgs.nixlore.dev>
+References: <310433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310416#issuecomment-2103995775
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310433#pullrequestreview-2049383735
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310416` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- frostwire
+Reviewed-by: augustebaum <augustebaum@users.noreply.github.com>

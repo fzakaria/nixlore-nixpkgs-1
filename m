@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbox_3_7: 3.7.4 -> 3.7.8
-Date: Fri, 10 May 2024 18:35:13 +0000
-Message-ID: <309483.r2050641564@nixpkgs.nixlore.dev>
-In-Reply-To: <309483@nixpkgs.nixlore.dev>
-References: <309483@nixpkgs.nixlore.dev>
+Subject: Re: uboot: 2023.07.02 -> 2024.01 bad instruction when run with qemu
+Date: Fri, 10 May 2024 18:35:43 +0000
+Message-ID: <309137.c2105090235@nixpkgs.nixlore.dev>
+In-Reply-To: <309137@nixpkgs.nixlore.dev>
+References: <309137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309483#pullrequestreview-2050641564
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309137#issuecomment-2105090235
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Since intermediate version 3.7.7 never reached nixpkgs, I think it's best to squash two commits.
+Yes this will need to be fixed upstream in u-boot, but the fact that is NixOS-specific is that 23.11's `ubootQemuAarch64` works with XHCI and master's/presumably 24.05's will not (so finding this issue might wind up helping someone out).

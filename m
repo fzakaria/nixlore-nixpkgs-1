@@ -1,38 +1,124 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/56] syncthing: 1.27.6 -> 1.27.7
-Date: Fri, 10 May 2024 14:58:26 +0000
-Message-ID: <310607.patch.3fb880f33724@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/56] xml-tooling-c: adopt, migrate to by-name, refactor
+Date: Fri, 10 May 2024 14:58:27 +0000
+Message-ID: <310607.patch.f867fae833b5@nixpkgs.nixlore.dev>
 In-Reply-To: <310607@nixpkgs.nixlore.dev>
 References: <310607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/3fb880f337248535fe73eae1564d4d1a634d7b64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/f867fae833b56df00f6b3f7ec31e9f12dc1ee70e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xm/xml-tooling-c/package.nix     | 49 +++++++++++++++++++
+ .../libraries/xml-tooling-c/default.nix       | 28 -----------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 49 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/by-name/xm/xml-tooling-c/package.nix
+ delete mode 100644 pkgs/development/libraries/xml-tooling-c/default.nix
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 99d2f65bf14c..2535675c6497 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -13,13 +13,13 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.27.6";
-+      version = "1.27.7";
+diff --git a/pkgs/by-name/xm/xml-tooling-c/package.nix b/pkgs/by-name/xm/xml-tooling-c/package.nix
+new file mode 100644
+index 000000000000..439f7e64899b
+--- /dev/null
++++ b/pkgs/by-name/xm/xml-tooling-c/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenv,
++  fetchgit,
++  autoreconfHook,
++  pkg-config,
++  boost,
++  curl,
++  openssl,
++  log4shib,
++  xercesc,
++  xml-security-c,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "xml-tooling-c";
++  version = "3.2.4";
++
++  src = fetchgit {
++    url = "https://git.shibboleth.net/git/cpp-xmltooling.git";
++    rev = version;
++    sha256 = "sha256-FQ109ahOSWj3hvaxu1r/0FTpCuWaLgSEKM8NBio+wqU=";
++  };
++
++  buildInputs = [
++    boost
++    curl
++    openssl
++    log4shib
++    xercesc
++    xml-security-c
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.isDarwin) "-std=c++14";
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "A low-level library that provides a high level interface to XML processing for OpenSAML 2";
++    platforms = lib.platforms.unix;
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.sigmanificient ];
++  };
++}
+diff --git a/pkgs/development/libraries/xml-tooling-c/default.nix b/pkgs/development/libraries/xml-tooling-c/default.nix
+deleted file mode 100644
+index f58f50b4a72f..000000000000
+--- a/pkgs/development/libraries/xml-tooling-c/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, stdenv, fetchgit, autoreconfHook, pkg-config
+-, boost, curl, openssl, log4shib, xercesc, xml-security-c
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "xml-tooling-c";
+-  version = "3.2.4";
+-
+-  src = fetchgit {
+-    url = "https://git.shibboleth.net/git/cpp-xmltooling.git";
+-    rev = version;
+-    sha256 = "sha256-FQ109ahOSWj3hvaxu1r/0FTpCuWaLgSEKM8NBio+wqU=";
+-  };
+-
+-  buildInputs = [ boost curl openssl log4shib xercesc xml-security-c ];
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.isDarwin) "-std=c++14";
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    description = "A low-level library that provides a high level interface to XML processing for OpenSAML 2";
+-    platforms   = platforms.unix;
+-    license     = licenses.asl20;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a38897c6125b..91a14ee840e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25052,8 +25052,6 @@ with pkgs;
  
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-BZAje6dA3wmJ6feHWIYPPYTA3sp1WGwl4MjUJS7iZCo=";
-+        hash = "sha256-Y/gwQfb3ShOsXsNLomtqUlmYaw7FQQ6IUN1fHSYOouQ=";
-       };
+   xml-security-c = callPackage ../development/libraries/xml-security-c { };
  
-       vendorHash = "sha256-xVSSFFTqU7jww8YTeXKfa3096c2FmEgkcXvuqFHb12E=";
+-  xml-tooling-c = callPackage ../development/libraries/xml-tooling-c { };
+-
+   xlslib = callPackage ../development/libraries/xlslib { };
+ 
+   xsimd = callPackage ../development/libraries/xsimd { };

@@ -1,51 +1,59 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix `testers.hasPkgConfigModules` version check
-Date: Fri, 10 May 2024 08:53:19 +0000
-Message-ID: <310535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] testers.hasPkgConfigModules: Add missing versionCheck conditional
+Date: Fri, 10 May 2024 08:53:20 +0000
+Message-ID: <310535.patch.62528b554c79@nixpkgs.nixlore.dev>
+In-Reply-To: <310535@nixpkgs.nixlore.dev>
+References: <310535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310535/commits/62528b554c795c33f8b513544dba169dc7bbc129
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix a mistake I reviewed.
-
-- https://github.com/NixOS/nixpkgs/pull/307770#issuecomment-2102586718
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/testers/hasPkgConfigModules/tester.nix | 5 +++--
+ pkgs/build-support/testers/hasPkgConfigModules/tests.nix  | 6 ++++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310535
-base-commit: fa7ae1e51de9c6d26a0c7ddfc07039d7508abdfe
+diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
+index b8ae884ba7b0..b6bce96d5ad1 100644
+--- a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
++++ b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
+@@ -12,7 +12,8 @@
+ runCommand testName {
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ package ];
+-    inherit moduleNames version versionCheck;
++    inherit moduleNames versionCheck;
++    version = if versionCheck then version else null;
+     meta = {
+       description = "Test whether ${package.name} exposes pkg-config modules ${lib.concatStringsSep ", " moduleNames}.";
+     }
+@@ -42,7 +43,7 @@ runCommand testName {
+       r=$?
+       set -e
+       if [[ $r = 0 ]]; then
+-        if [[ "$moduleVersion" == "$version" ]]; then
++        if [[ -z "$versionCheck" || "$moduleVersion" == "$version" ]]; then
+           echo "✅ pkg-config module $moduleName exists and has version $moduleVersion"
+         else
+           echo "❌ pkg-config module $moduleName exists and has version $moduleVersion when $version was expected"
+diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tests.nix b/pkgs/build-support/testers/hasPkgConfigModules/tests.nix
+index bf992d040b4b..216647334029 100644
+--- a/pkgs/build-support/testers/hasPkgConfigModules/tests.nix
++++ b/pkgs/build-support/testers/hasPkgConfigModules/tests.nix
+@@ -15,6 +15,12 @@ lib.recurseIntoAttrs {
+     versionCheck = true;
+   });
+ 
++  miniz-version-check-disabled = testers.hasPkgConfigModules {
++    package = miniz.overrideAttrs (o: { passthru = o.passthru // { version = throw "do not use package.version"; }; });
++    version = throw "do not use version when versionCheck == false";
++    # default: versionCheck = false;
++  };
++
+   zlib-has-zlib = testers.hasPkgConfigModules {
+     package = zlib;
+     moduleNames = [ "zlib" ];

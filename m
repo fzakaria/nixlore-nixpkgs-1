@@ -1,72 +1,75 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/76] python312Packages.pypass: Remove nose dependency
-Date: Fri, 10 May 2024 23:53:04 +0000
-Message-ID: <310701.patch.49a3a1db8300@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/76] python312Packages.pypass: Modernize
+Date: Fri, 10 May 2024 23:53:05 +0000
+Message-ID: <310701.patch.57550c1c6f57@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/49a3a1db83005883bcf9e1b308e9089fb92eec39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/57550c1c6f57374f1fb1ea7bb659e3851a746058
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypass/default.nix         | 28 ++++++++-----------
- 1 file changed, 11 insertions(+), 17 deletions(-)
+ .../python-modules/pypass/default.nix           | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pypass/default.nix b/pkgs/development/python-modules/pypass/default.nix
-index 3a2fc269ceda..911861a65151 100644
+index 911861a65151..784a5e213c3b 100644
 --- a/pkgs/development/python-modules/pypass/default.nix
 +++ b/pkgs/development/python-modules/pypass/default.nix
-@@ -8,11 +8,10 @@
-   git,
-   gnugrep,
-   gnupg,
--  nose,
-   pbr,
+@@ -12,6 +12,7 @@
    pexpect,
    pythonAtLeast,
--  pythonOlder,
-+  pytestCheckHook,
+   pytestCheckHook,
++  setuptools,
    substituteAll,
    tree,
    xclip,
-@@ -55,26 +54,21 @@ buildPythonPackage rec {
-     pexpect
-   ];
+@@ -22,11 +23,11 @@
+ buildPythonPackage rec {
+   pname = "pypass";
+   version = "0.2.1";
+-  format = "setuptools";
++  pyproject = true;
  
--  doCheck = pythonOlder "3.12";
--
--  nativeCheckInputs = [ nose ];
-+  nativeCheckInputs = [ pytestCheckHook ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1nm4mj7pd7gz4ghic6b3wrnd1b59hd1f0axavdabfl79wy511l7r";
++    hash = "sha256-+dAQiufpULdU26or4EKDqazQbOZjGRbhI/+ddo+spNo=";
+   };
  
-   # Configuration so that the tests work
-   preCheck = ''
--    HOME=$TEMP ${git}/bin/git config --global user.email "nix-builder@nixos.org"
--    HOME=$TEMP ${git}/bin/git config --global user.name "Nix Builder"
--    HOME=$TEMP ${git}/bin/git config --global pull.ff only
--    HOME=$TEMP make setup_gpg
-+    export HOME=$(mktemp -d)
-+    export GNUPGHOME=pypass/tests/gnupg
-+    ${git}/bin/git config --global user.email "nix-builder@nixos.org"
-+    ${git}/bin/git config --global user.name "Nix Builder"
-+    ${git}/bin/git config --global pull.ff only
-+    make setup_gpg
+   # Set absolute nix store paths to the executables that pypass uses
+@@ -46,9 +47,11 @@ buildPythonPackage rec {
+     substituteInPlace requirements.txt --replace "enum34" ""
    '';
  
--  # Run tests but exclude the test that uses clipboard as I wasn't able to make
--  # it work - probably the X clipboard just doesn't work in the build
--  # environment..
--  checkPhase = ''
--    runHook preCheck
--    HOME=$TEMP GNUPGHOME=pypass/tests/gnupg nosetests -v --exclude=test_show_clip .
--    runHook postCheck
--  '';
-+  # Presumably this test needs the X clipboard, which we don't have
-+  # as the test environment is non-graphical.
-+  disabledTests = [ "test_show_clip" ];
++  build-system = [ setuptools ];
++
+   nativeBuildInputs = [ pbr ];
  
-   meta = with lib; {
+-  propagatedBuildInputs = [
++  dependencies = [
+     click
+     colorama
+     pexpect
+@@ -70,13 +73,13 @@ buildPythonPackage rec {
+   # as the test environment is non-graphical.
+   disabledTests = [ "test_show_clip" ];
+ 
+-  meta = with lib; {
++  meta = {
      broken = stdenv.isDarwin;
+     description = "Password manager pass in Python";
+     mainProgram = "pypass";
+     homepage = "https://github.com/aviau/python-pass";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ jluttine ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ jluttine ];
+   };
+ }

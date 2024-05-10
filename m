@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim_lk: 20240210 -> 20240510
-Date: Fri, 10 May 2024 11:23:06 +0000
-Message-ID: <310553.c2104437536@nixpkgs.nixlore.dev>
-In-Reply-To: <310553@nixpkgs.nixlore.dev>
-References: <310553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.kornia-rs: unbreak darwin with libiconv
+Date: Fri, 10 May 2024 11:40:48 +0000
+Message-ID: <310555.r2049904230@nixpkgs.nixlore.dev>
+In-Reply-To: <310555@nixpkgs.nixlore.dev>
+References: <310555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310553#issuecomment-2104437536
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310555#pullrequestreview-2049904230
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As Nim developers like to say, "works on my machine". Must be something about your local environment, maybe something your git tools are doing.
+Approved.
+
+Reviewed-by: chpatrick <chpatrick@users.noreply.github.com>

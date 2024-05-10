@@ -1,51 +1,38 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/56] python3Packages.dbus-python: fix cross
-Date: Fri, 10 May 2024 14:59:17 +0000
-Message-ID: <310607.patch.f2450a297af4@nixpkgs.nixlore.dev>
-In-Reply-To: <310607@nixpkgs.nixlore.dev>
-References: <310607@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_pythonPackages.tensorflow_2.14.0_=E2=86=92_2.18?= =?utf-8?q?.0?=
+Date: Fri, 10 May 2024 14:59:32 +0000
+Message-ID: <310608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310607/commits/f2450a297af450efaeed63847749eb52bce39254
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310608
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks for dbus-run-session when tests are enabled, which is only
-provided through nativeCheckInputs (or buildInputs when not cross
-compiling).
----
- pkgs/development/python-modules/dbus-python/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+- Package name: `pythonPackages.tensorflow`
+- Latest released version: 2.16.1
 
-diff --git a/pkgs/development/python-modules/dbus-python/default.nix b/pkgs/development/python-modules/dbus-python/default.nix
-index 4e6f67f0a8ec..9b572c41003a 100644
---- a/pkgs/development/python-modules/dbus-python/default.nix
-+++ b/pkgs/development/python-modules/dbus-python/default.nix
-@@ -15,7 +15,7 @@
- , dbus-glib
- }:
- 
--buildPythonPackage rec {
-+lib.fix (finalPackage: buildPythonPackage rec {
-   pname = "dbus-python";
-   version = "1.3.2";
-   pyproject = true;
-@@ -67,6 +67,10 @@ buildPythonPackage rec {
-     "-Cbuild-dir=_meson-build"
-   ];
- 
-+  mesonFlags = [
-+    (lib.mesonBool "tests" finalPackage.doCheck)
-+  ];
-+
-   # workaround bug in meson-python
-   # https://github.com/mesonbuild/meson-python/issues/240
-   postInstall = ''
-@@ -98,4 +102,4 @@ buildPythonPackage rec {
-     platforms = dbus.meta.platforms;
-     maintainers = with maintainers; [ ];
-   };
--}
-+})
+- Current version on the unstable channel: 2.14.0
+- Current version on the stable/release channel: 2.13.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+  - There is a PR open to update TF to 2.15, which is now an outdated version: https://github.com/NixOS/nixpkgs/pull/270014
+
+**Notify maintainers**
+
+@abbradar
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310608

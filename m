@@ -1,49 +1,139 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <68489118+tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] discord-gamesdk: modernize (move to by-name, format with nixfmt-rfc-style)
-Date: Fri, 10 May 2024 17:49:32 +0000
-Message-ID: <310649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] discord-gamesdk: move to pkgs/by-name
+Date: Fri, 10 May 2024 17:49:33 +0000
+Message-ID: <310649.patch.9e50f5eab70c@nixpkgs.nixlore.dev>
+In-Reply-To: <310649@nixpkgs.nixlore.dev>
+References: <310649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310649/commits/9e50f5eab70ce6b87d1e72287231bb8b19cd12c0
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Move `discord-gamesdk` to `pkgs/by-name/di/discord-gamesdk/package.nix`. Also, format with `nixfmt-rfc-style`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/discord-gamesdk/package.nix   | 46 +++++++++++++++++++
+ .../libraries/discord-gamesdk/default.nix     | 46 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 46 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/di/discord-gamesdk/package.nix
+ delete mode 100644 pkgs/development/libraries/discord-gamesdk/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310649
-base-commit: 2e31c3a7e9825ec1ef087b5db2b801e1a9fb6f3b
+diff --git a/pkgs/by-name/di/discord-gamesdk/package.nix b/pkgs/by-name/di/discord-gamesdk/package.nix
+new file mode 100644
+index 000000000000..86e1a70accde
+--- /dev/null
++++ b/pkgs/by-name/di/discord-gamesdk/package.nix
+@@ -0,0 +1,46 @@
++{ lib
++, stdenv
++, fetchzip
++, autoPatchelfHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "discord-gamesdk";
++  version = "3.2.1";
++
++  src = fetchzip {
++    url = "https://dl-game-sdk.discordapp.net/${version}/discord_game_sdk.zip";
++    sha256 = "sha256-83DgL9y3lHLLJ8vgL3EOVk2Tjcue64N+iuDj/UpSdLc=";
++    stripRoot = false;
++  };
++
++  outputs = [ "out" "dev" ];
++
++  buildInputs = [ (stdenv.cc.cc.libgcc or null) ];
++
++  nativeBuildInputs = [ autoPatchelfHook ];
++
++  installPhase =
++    let
++      processor = stdenv.hostPlatform.uname.processor;
++      sharedLibrary = stdenv.hostPlatform.extensions.sharedLibrary;
++    in
++    ''
++      runHook preInstall
++
++      install -Dm555 lib/${processor}/discord_game_sdk${sharedLibrary} $out/lib/discord_game_sdk${sharedLibrary}
++
++      install -Dm444 c/discord_game_sdk.h $dev/lib/include/discord_game_sdk.h
++
++      runHook postInstall
++    '';
++
++  meta = with lib; {
++    homepage = "https://discord.com/developers/docs/game-sdk/sdk-starter-guide";
++    description = "Library to allow other programs to interact with the Discord desktop application";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ tomodachi94 ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" "x86_64-windows" ];
++  };
++}
+diff --git a/pkgs/development/libraries/discord-gamesdk/default.nix b/pkgs/development/libraries/discord-gamesdk/default.nix
+deleted file mode 100644
+index 86e1a70accde..000000000000
+--- a/pkgs/development/libraries/discord-gamesdk/default.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchzip
+-, autoPatchelfHook
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "discord-gamesdk";
+-  version = "3.2.1";
+-
+-  src = fetchzip {
+-    url = "https://dl-game-sdk.discordapp.net/${version}/discord_game_sdk.zip";
+-    sha256 = "sha256-83DgL9y3lHLLJ8vgL3EOVk2Tjcue64N+iuDj/UpSdLc=";
+-    stripRoot = false;
+-  };
+-
+-  outputs = [ "out" "dev" ];
+-
+-  buildInputs = [ (stdenv.cc.cc.libgcc or null) ];
+-
+-  nativeBuildInputs = [ autoPatchelfHook ];
+-
+-  installPhase =
+-    let
+-      processor = stdenv.hostPlatform.uname.processor;
+-      sharedLibrary = stdenv.hostPlatform.extensions.sharedLibrary;
+-    in
+-    ''
+-      runHook preInstall
+-
+-      install -Dm555 lib/${processor}/discord_game_sdk${sharedLibrary} $out/lib/discord_game_sdk${sharedLibrary}
+-
+-      install -Dm444 c/discord_game_sdk.h $dev/lib/include/discord_game_sdk.h
+-
+-      runHook postInstall
+-    '';
+-
+-  meta = with lib; {
+-    homepage = "https://discord.com/developers/docs/game-sdk/sdk-starter-guide";
+-    description = "Library to allow other programs to interact with the Discord desktop application";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ tomodachi94 ];
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" "x86_64-windows" ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7aa15fb1b27..31c8d9ad3f1b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20566,8 +20566,6 @@ with pkgs;
+ 
+   directfb = callPackage ../development/libraries/directfb { };
+ 
+-  discord-gamesdk = callPackage ../development/libraries/discord-gamesdk { };
+-
+   discord-rpc = callPackage ../development/libraries/discord-rpc {
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+   };

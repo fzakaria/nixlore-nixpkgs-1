@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jdev082" <jdev082@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fishPlugins.fifc: add required runtime dependencies, 0.1.1 -> 0.1.1-unstable-2024-04-07
-Date: Fri, 10 May 2024 23:04:12 +0000
-Message-ID: <310552.r2050068923@nixpkgs.nixlore.dev>
-In-Reply-To: <310552@nixpkgs.nixlore.dev>
-References: <310552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: Fix finding Gio typelib
+Date: Fri, 10 May 2024 23:16:38 +0000
+Message-ID: <310514.c2105372939@nixpkgs.nixlore.dev>
+In-Reply-To: <310514@nixpkgs.nixlore.dev>
+References: <310514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310552#pullrequestreview-2050068923
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310514#issuecomment-2105372939
+X-GitHub-Login: jdev082
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+:heavy_check_mark: With this fix I was able to run a backup successfully!

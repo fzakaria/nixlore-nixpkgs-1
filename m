@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app: init at 0.7.1
-Date: Wed, 08 May 2024 20:33:29 +0000
-Message-ID: <289149.c2101378181@nixpkgs.nixlore.dev>
-In-Reply-To: <289149@nixpkgs.nixlore.dev>
-References: <289149@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.pymc: broken oustide x86_64-linux
+Date: Sat, 11 May 2024 23:55:53 +0000
+Message-ID: <289555.c2106061716@nixpkgs.nixlore.dev>
+In-Reply-To: <289555@nixpkgs.nixlore.dev>
+References: <289555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289149#issuecomment-2101378181
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289555#issuecomment-2106061716
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When rebased onto master, this fails to build because of #307077
-
-thanks for catching this :)
+Pinging maintainers @nidabdella and @ferrine

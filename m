@@ -1,36 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.asyncio-dgram: 2.1.2 -> 2.2.0
-Date: Sat, 11 May 2024 08:21:53 +0000
-Message-ID: <310773.c2105631461@nixpkgs.nixlore.dev>
-In-Reply-To: <310773@nixpkgs.nixlore.dev>
-References: <310773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ome_zarr: fix by disabling failing tests
+Date: Sat, 11 May 2024 08:26:11 +0000
+Message-ID: <310774.c2105632700@nixpkgs.nixlore.dev>
+In-Reply-To: <310774@nixpkgs.nixlore.dev>
+References: <310774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310773#issuecomment-2105631461
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310774#issuecomment-2105632700
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 310774` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  18 packages built:
+  6 packages marked as broken and skipped:
 
-- home-assistant-component-tests.guardian
-- home-assistant-component-tests.minecraft_server
-- mcstatus (python311Packages.mcstatus)
-- mcstatus.dist (python311Packages.mcstatus.dist)
-- python311Packages.aioguardian
-- python311Packages.aioguardian.dist
-- python311Packages.asyncio-dgram
-- python311Packages.asyncio-dgram.dist
-- python311Packages.keba-kecontact
-- python311Packages.keba-kecontact.dist
-- python312Packages.aioguardian
-- python312Packages.aioguardian.dist
-- python312Packages.asyncio-dgram
-- python312Packages.asyncio-dgram.dist
-- python312Packages.keba-kecontact
-- python312Packages.keba-kecontact.dist
-- python312Packages.mcstatus
-- python312Packages.mcstatus.dist
+- ome_zarr
+- ome_zarr.dist
+- python311Packages.ome-zarr
+- python311Packages.ome-zarr.dist
+- python312Packages.ome-zarr
+- python312Packages.ome-zarr.dist

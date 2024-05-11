@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Request to Added temp-throttle package
-Date: Sat, 11 May 2024 12:47:54 +0000
-Message-ID: <307074.r2051196049@nixpkgs.nixlore.dev>
-In-Reply-To: <307074@nixpkgs.nixlore.dev>
-References: <307074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winePackages.{stable,unstable,staging}: cleanups
+Date: Sat, 11 May 2024 15:28:17 +0000
+Message-ID: <307450.merged.1715441297@nixpkgs.nixlore.dev>
+In-Reply-To: <307450@nixpkgs.nixlore.dev>
+References: <307450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074#pullrequestreview-2051196049
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307450
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Good work! I've added some suggestions. Also, you should split your changes into three commits: one for adding yourself to the maintainers list, one for adding the package and one for adding the module. See the [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) on how to write appropriate commit messages.
+Merged into master as 0a64b544fd9d28cc160171599974ecfb93e8146d.

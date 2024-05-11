@@ -1,110 +1,27 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudsmith-cli: Fix compatibility with urllib3 2.0
-Date: Sat, 11 May 2024 17:39:44 +0000
-Message-ID: <310893.patch.bd366372edc1@nixpkgs.nixlore.dev>
-In-Reply-To: <310893@nixpkgs.nixlore.dev>
-References: <310893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undocker: 1.0.4 -> 1.2.2
+Date: Sat, 11 May 2024 17:39:53 +0000
+Message-ID: <310567.rc1597483735@nixpkgs.nixlore.dev>
+In-Reply-To: <310567.rc1597469267@nixpkgs.nixlore.dev>
+References: <310567@nixpkgs.nixlore.dev> <310567.rc1597469267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310893/commits/bd366372edc1e9985689ef70fe18b6d5e9b02bae
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310567#discussion_r1597483735
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This requires a patch but we cannot really apply those to a wheel,
-so I had to switch to fetching the source from GitHub.
-As a side benefit, we can now run tests.
----
- .../tools/cloudsmith-cli/default.nix          | 59 ++++++++++++++++---
- 1 file changed, 51 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/tools/misc/undocker/default.nix b/pkgs/tools/misc/undocker/default.nix
+> @@ -1,25 +1,37 @@
+> [...]
+> +in
+> +buildGoModule {
+> +  pname = "undocker";
+> +  inherit version src;
+> +
+> +  nativeBuildInputs = [ git gnumake ];
+> +
+> +  buildPhase = "make VSN=v${version} undocker";
 
-diff --git a/pkgs/development/tools/cloudsmith-cli/default.nix b/pkgs/development/tools/cloudsmith-cli/default.nix
-index bfdb2416bde5..7de523c937f6 100644
---- a/pkgs/development/tools/cloudsmith-cli/default.nix
-+++ b/pkgs/development/tools/cloudsmith-cli/default.nix
-@@ -1,19 +1,37 @@
- { lib
- , python3
--, fetchPypi
-+, fetchFromGitHub
-+, fetchpatch
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cloudsmith-cli";
-   version = "1.2.3";
--  format = "wheel";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    pname = "cloudsmith_cli";
--    inherit format version;
--    hash = "sha256-MIoRLWk6G8uchQlGOYOsg3XliZ1wMrYSOhAEQrus+fQ=";
-+  src = fetchFromGitHub {
-+    owner = "cloudsmith-io";
-+    repo = "cloudsmith-cli";
-+    rev = "v${version}";
-+    hash = "sha256-a4hLx+INdFq6Ux3XkI5GWgAiGLHCoDA+MP2FNY3E6WA=";
-   };
- 
-+  patches = [
-+    # Fix compatibility with urllib3 2.0
-+    (fetchpatch {
-+      url = "https://github.com/cloudsmith-io/cloudsmith-cli/commit/1a8d2d91c01320537b26778003735d6b694141c2.patch";
-+      revert = true;
-+      includes = [
-+        "cloudsmith_cli/core/rest.py"
-+      ];
-+      hash = "sha256-Rf3MMJuLr8fzkRqSftIJ1eUbgNdfrng2V609jYvpogc=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    pip
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     click
-     click-configfile
-@@ -30,13 +48,38 @@ python3.pkgs.buildPythonApplication rec {
-     setuptools # needs pkg_resources
-   ];
- 
--  # Wheels have no tests
--  doCheck = false;
-+  nativeCheckInputs = with python3.pkgs; [
-+    pytestCheckHook
-+    pytest-cov
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    httpretty
-+  ];
- 
-   pythonImportsCheck = [
-     "cloudsmith_cli"
-   ];
- 
-+  postPatch = ''
-+    # Permit urllib3 2.0
-+    substituteInPlace setup.py \
-+      --replace-fail 'urllib3<2.0' 'urllib3'
-+  '';
-+
-+  preCheck = ''
-+    # E   _pytest.pathlib.ImportPathMismatchError: ('cloudsmith_cli.cli.tests.conftest', '/build/source/build/lib/cloudsmith_cli/cli/tests/conftest.py', PosixPath('/build/source/cloudsmith_cli/cli/tests/conftest.py'))
-+    # ___________ ERROR collecting cloudsmith_cli/core/tests/test_init.py ____________
-+    # import file mismatch:
-+    # imported module 'cloudsmith_cli.core.tests.test_init' has this __file__ attribute:
-+    #   /build/source/build/lib/cloudsmith_cli/core/tests/test_init.py
-+    # which is not the same as the test file we want to collect:
-+    #   /build/source/cloudsmith_cli/core/tests/test_init.py
-+    # HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
-+    # https://github.com/NixOS/nixpkgs/issues/255262
-+    cd "$out"
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://help.cloudsmith.io/docs/cli/";
-     description = "Cloudsmith Command Line Interface";
+Well, it's still used to get the `VSNHASH`, and there's no way around that as far as I can tell, because no attribute of the `src` winds up having the hash.

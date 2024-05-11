@@ -1,23 +1,15 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stim: update substitute pattern; unbreak
-Date: Sat, 11 May 2024 06:24:08 +0000
-Message-ID: <310747.rc1597369121@nixpkgs.nixlore.dev>
-In-Reply-To: <310747.rc1597368521@nixpkgs.nixlore.dev>
-References: <310747@nixpkgs.nixlore.dev> <310747.rc1597368521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 20240502.2306 -> 20240510.1618
+Date: Sat, 11 May 2024 06:25:27 +0000
+Message-ID: <310668.merged.1715408727@nixpkgs.nixlore.dev>
+In-Reply-To: <310668@nixpkgs.nixlore.dev>
+References: <310668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310747#discussion_r1597369121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310668
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stim/default.nix b/pkgs/development/python-modules/stim/default.nix
-> @@ -32,7 +32,7 @@ buildPythonPackage rec {
->    postPatch = ''
->      # asked to relax this in https://github.com/quantumlib/Stim/issues/623
->      substituteInPlace pyproject.toml \
-> -      --replace "pybind11==" "pybind11>="
-> +      --replace "pybind11~=" "pybind11>="
-
- Or use  `--replace-fail`if strict replace is required
+Merged into master as 3137e84262f1be861eb882770712522dc0237463.

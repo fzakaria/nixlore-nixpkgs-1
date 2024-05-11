@@ -1,60 +1,41 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] treewide: add update script to packages maintained by johnrtitor
-Date: Sat, 11 May 2024 14:13:50 +0000
-Message-ID: <310859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ananicy-rules-cachyos: add unstable update script
+Date: Sat, 11 May 2024 14:13:51 +0000
+Message-ID: <310859.patch.f4c64495c45d@nixpkgs.nixlore.dev>
+In-Reply-To: <310859@nixpkgs.nixlore.dev>
+References: <310859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859/commits/f4c64495c45df2df14e2b195e8e737d50a3462a2
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added update script for:
-- `google-chrome`
-- `ananicy-rules-cachyos`
-- `lightningcss`
-- `pyprland`
-
-Use `nix-update-script` for: `bcachefs-tools`
-
-This should ease burden on us maintainers, and will let @r-ryantm automatically bump these.
-
-Also added a comment in `unstableGitUpdater` script for its usage, since it does not seem to be documented anywhere.
-
-Should cause ZERO rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/an/ananicy-rules-cachyos/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310859
-base-commit: 7715ce37e78057e7d61aad2e9dc3dfa291da3391
+diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
+index 7a146013a6d0..89170338ee22 100644
+--- a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
++++ b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  unstableGitUpdater,
+ }:
+ 
+ stdenvNoCC.mkDerivation {
+@@ -26,6 +27,10 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = unstableGitUpdater {
++    hardcodeZeroVersion = true;
++  };
++
+   meta = {
+     homepage = "https://github.com/CachyOS/ananicy-rules";
+     description = "CachyOS' ananicy-rules meant to be used with ananicy-cpp";

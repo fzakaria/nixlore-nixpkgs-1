@@ -1,15 +1,17 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "laaksonel" <laaksonel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exodus: 24.17.5 -> 24.19.3
-Date: Sat, 11 May 2024 09:50:07 +0000
-Message-ID: <310019.merged.1715421007@nixpkgs.nixlore.dev>
-In-Reply-To: <310019@nixpkgs.nixlore.dev>
-References: <310019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-migrate: jailbreak because of too strict upper bound on pqueue
+Date: Sat, 11 May 2024 10:41:09 +0000
+Message-ID: <309920.c2105671507@nixpkgs.nixlore.dev>
+In-Reply-To: <309920@nixpkgs.nixlore.dev>
+References: <309920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310019
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309920#issuecomment-2105671507
+X-GitHub-Login: laaksonel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 233b985f6c410654915811bbf1001ef482a42f90.
+> For future reference: better to prefix the commitmessage with haskellPackages if the package is not a top level attribute.
+
+Noted, thank you.

@@ -1,15 +1,32 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flet-client-flutter: 0.22.0 -> 0.22.1
-Date: Sat, 11 May 2024 16:17:41 +0000
-Message-ID: <310682.c2105944711@nixpkgs.nixlore.dev>
-In-Reply-To: <310682@nixpkgs.nixlore.dev>
-References: <310682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers-list: create a field `inactivityReason`
+Date: Sat, 11 May 2024 16:17:52 +0000
+Message-ID: <310759.c2105944755@nixpkgs.nixlore.dev>
+In-Reply-To: <310759@nixpkgs.nixlore.dev>
+References: <310759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310682#issuecomment-2105944711
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310759#issuecomment-2105944755
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/NixOS/nixpkgs/assets/15693688/69ac572c-eb02-4ee8-a241-c13c87d0f97e)
+> Why?
+
+Routinely I am bumping on code maintained by inactive people. https://github.com/NixOS/nixpkgs/issues/290642
+
+Recently I am refactoring SDL and Guile libraries, and it is not hard to find people that are at least two years away from Nixpkgs.
+
+It would be easier to have some help from Nixpkgs machinery to detect them.
+
+----------
+
+> If they are marked passively, they may not want to be disturbed, but this behavior may lead to more inactivity. 
+
+The idea is to mark cases of long term inactivity. 
+Also they are also free to return, just by updating the field.
+
+> It's good to use this to remind the maintainer or help remove inactive ones, but it also deserves more consideration.
+
+Agreed.

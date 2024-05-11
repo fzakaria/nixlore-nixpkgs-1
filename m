@@ -1,85 +1,40 @@
-From: "rewine" <luhongxu@deepin.org>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/49] deepin.qt6integration: init at 6.0.16
+Subject: [PATCH 4/4] ark-pixel-font: 2024.04.05 -> 2024.05.12
 Date: Sat, 11 May 2024 08:30:38 +0000
-Message-ID: <310778.patch.be6b9d7bd3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <310778@nixpkgs.nixlore.dev>
-References: <310778@nixpkgs.nixlore.dev>
+Message-ID: <310779.patch.b8e3cf06ee81@nixpkgs.nixlore.dev>
+In-Reply-To: <310779@nixpkgs.nixlore.dev>
+References: <310779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310778/commits/be6b9d7bd3c815f34611084c1cf3ab70bc4a77dd
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310779/commits/b8e3cf06ee8181ec63c2f37ea4f51a6b4cb19260
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/default.nix              |  1 +
- .../deepin/library/qt6integration/default.nix | 47 +++++++++++++++++++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/desktops/deepin/library/qt6integration/default.nix
+ pkgs/by-name/ar/ark-pixel-font/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index c41b640b5035..77811b417663 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -29,6 +29,7 @@ let
-     dtk6declarative = callPackage ./library/dtk6declarative { };
-     dtk6systemsettings = callPackage ./library/dtk6systemsettings { };
-     qt6platform-plugins = callPackage ./library/qt6platform-plugins { };
-+    qt6integration = callPackage ./library/qt6integration { };
+diff --git a/pkgs/by-name/ar/ark-pixel-font/package.nix b/pkgs/by-name/ar/ark-pixel-font/package.nix
+index 15d3b4dd43f6..578552a03f13 100644
+--- a/pkgs/by-name/ar/ark-pixel-font/package.nix
++++ b/pkgs/by-name/ar/ark-pixel-font/package.nix
+@@ -6,13 +6,13 @@
  
-     #### CORE
-     deepin-kwin = callPackage ./core/deepin-kwin { };
-diff --git a/pkgs/desktops/deepin/library/qt6integration/default.nix b/pkgs/desktops/deepin/library/qt6integration/default.nix
-new file mode 100644
-index 000000000000..3f6f9dff964b
---- /dev/null
-+++ b/pkgs/desktops/deepin/library/qt6integration/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, dtk6widget
-+, qt6Packages
-+, gtest
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "qt6integration";
-+  version = "6.0.16";
-+
-+  src = fetchFromGitHub {
-+    owner = "linuxdeepin";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-2QNHJZ4Bz21UyuRhD/9gC7Ls9GggHp4QwtFzoxyyAL4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    dtk6widget
-+    qt6Packages.qtbase
-+    gtest
-+  ];
-+
-+  cmakeFlags = [
-+    "-DDTK_VERSION=${version}"
-+    "-DPLUGIN_INSTALL_BASE_DIR=${placeholder "out"}/${qt6Packages.qtbase.qtPluginPrefix}"
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  meta = {
-+    description = "Qt platform theme integration plugins for DDE";
-+    homepage = "https://github.com/linuxdeepin/qt6integration";
-+    license = lib.licenses.lgpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = lib.teams.deepin.members;
-+  };
-+}
+ python312Packages.buildPythonPackage rec {
+   pname = "ark-pixel-font";
+-  version = "2024.04.05";
++  version = "2024.05.12";
+ 
+   src = fetchFromGitHub {
+     owner = "TakWolf";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-G34cu/mSt/p8UPJt+Q1T2qy6d9LGgT1Jslt9syRz5eo=";
++    repo = "ark-pixel-font";
++    rev = "refs/tags/${version}";
++    hash = "sha256-PGhhKWHDpvOqa3vaI40wuIsAEdWGb62cN7QJeHQqiss=";
+   };
+ 
+   format = "other";

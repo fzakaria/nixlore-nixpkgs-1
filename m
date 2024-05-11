@@ -1,53 +1,56 @@
 From: "Kris Budde" <kris@budd.ee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fix: exec shellCompletion only if not crosscompiled #308283
-Date: Sat, 11 May 2024 08:49:51 +0000
-Message-ID: <310785.patch.b83a7a9a7fe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] harden package definition
+Date: Sat, 11 May 2024 08:49:52 +0000
+Message-ID: <310785.patch.0b85c40042d8@nixpkgs.nixlore.dev>
 In-Reply-To: <310785@nixpkgs.nixlore.dev>
 References: <310785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310785/commits/b83a7a9a7fe24b851859fd3f662b93eaee735a69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310785/commits/0b85c40042d88d47ee5af62628c8078cefbb7d4e
 X-GitHub-Login: kbudde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/my/myks/package.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/by-name/my/myks/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-index 267286f3691e..6fd19e6e8c51 100644
+index 6fd19e6e8c51..6de9faf4e9c3 100644
 --- a/pkgs/by-name/my/myks/package.nix
 +++ b/pkgs/by-name/my/myks/package.nix
-@@ -1,4 +1,5 @@
--{ lib, buildGoModule, fetchFromGitHub, testers, installShellFiles, myks, }:
-+{ lib, buildGoModule, fetchFromGitHub, testers, installShellFiles, myks, stdenv
-+}:
+@@ -1,4 +1,10 @@
+-{ lib, buildGoModule, fetchFromGitHub, testers, installShellFiles, myks, stdenv
++{ lib,
++  buildGoModule,
++  fetchFromGitHub,
++  testers,
++  installShellFiles,
++  myks,
++  stdenv,
+ }:
  
  buildGoModule rec {
-   pname = "myks";
-@@ -29,15 +30,16 @@ buildGoModule rec {
+@@ -8,7 +14,7 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "mykso";
+     repo = "myks";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-PaA8j4BWijhPR3DTZ0nnO54v0Uj/DpFdJpofseTA1+A=";
+   };
  
-   passthru.tests.version = testers.testVersion { package = myks; };
+@@ -19,9 +25,9 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.version=${version}"
+-    "-X main.commit=nixpkg-${src.rev}"
+-    "-X main.date=1970-01-01"
++    "-X=main.version=${version}"
++    "-X=main.commit=nixpkg-${version}"
++    "-X=main.date=1970-01-01"
+   ];
  
--  postInstall = ''
--    installShellCompletion --cmd myks \
--      --bash <($out/bin/myks completion bash) \
--      --zsh <($out/bin/myks completion zsh) \
--      --fish <($out/bin/myks completion fish)
--  '';
-+  postInstall =
-+    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd myks \
-+        --bash <($out/bin/myks completion bash) \
-+        --zsh <($out/bin/myks completion zsh) \
-+        --fish <($out/bin/myks completion fish)
-+    '';
- 
-   meta = with lib; {
--    changelog = "https://github.com/mykso/myks/blob/main/CHANGELOG.md";
-+    changelog = "https://github.com/mykso/myks/blob/v${version}/CHANGELOG.md";
-     description = "A configuration framework for Kubernetes applications";
-     license = licenses.mit;
-     homepage = "https://github.com/mykso/myks";
+   nativeBuildInputs = [ installShellFiles ];

@@ -1,17 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte: reduce warning volume
-Date: Sat, 11 May 2024 22:51:44 +0000
-Message-ID: <310928.r2051265711@nixpkgs.nixlore.dev>
-In-Reply-To: <310928@nixpkgs.nixlore.dev>
-References: <310928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinymist: 0.11.6 -> 1.11.8
+Date: Sat, 11 May 2024 22:52:51 +0000
+Message-ID: <310944.c2106050492@nixpkgs.nixlore.dev>
+In-Reply-To: <310944@nixpkgs.nixlore.dev>
+References: <310944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310928#pullrequestreview-2051265711
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310944#issuecomment-2106050492
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 310944` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+  2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist

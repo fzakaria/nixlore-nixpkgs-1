@@ -1,20 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinymist: 0.11.6 -> 1.11.8
-Date: Sat, 11 May 2024 22:52:51 +0000
-Message-ID: <310944.c2106050492@nixpkgs.nixlore.dev>
-In-Reply-To: <310944@nixpkgs.nixlore.dev>
-References: <310944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backgroundremover: fix build, add update script, update to 0.2.8
+Date: Sat, 11 May 2024 22:56:21 +0000
+Message-ID: <310927.c2106050987@nixpkgs.nixlore.dev>
+In-Reply-To: <310927@nixpkgs.nixlore.dev>
+References: <310927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310944#issuecomment-2106050492
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310927#issuecomment-2106050987
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310944` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+looks like pillow needs to be relaxed too:
 
-  2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+       > Checking runtime dependencies for backgroundremover-0.2.8-py3-none-any.whl
+       >   - pillow<10.0.0,>=8.1.1 not satisfied by version 10.3.0

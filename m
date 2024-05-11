@@ -1,57 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.asyncio-dgram: refactor
-Date: Sat, 11 May 2024 08:17:15 +0000
-Message-ID: <310773.patch.d991adc5f0c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.asyncio-dgram: format with nixfmt
+Date: Sat, 11 May 2024 08:17:16 +0000
+Message-ID: <310773.patch.7f62917b4538@nixpkgs.nixlore.dev>
 In-Reply-To: <310773@nixpkgs.nixlore.dev>
 References: <310773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310773/commits/d991adc5f0c5b94158536cfc3491359fa1d1c961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310773/commits/7f62917b4538b0c3fff177fb2dcc0bcc570917b0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asyncio-dgram/default.nix         | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../python-modules/asyncio-dgram/default.nix  | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/python-modules/asyncio-dgram/default.nix b/pkgs/development/python-modules/asyncio-dgram/default.nix
-index cc0629b7463f..381144d96b0a 100644
+index 381144d96b0a..cdd6ac9b9781 100644
 --- a/pkgs/development/python-modules/asyncio-dgram/default.nix
 +++ b/pkgs/development/python-modules/asyncio-dgram/default.nix
-@@ -5,14 +5,15 @@
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, setuptools
+@@ -1,11 +1,12 @@
+-{ lib
+-, stdenv
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pytest-asyncio
+-, pytestCheckHook
+-, pythonOlder
+-, setuptools
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "asyncio-dgram";
-   version = "2.2.0";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "jsbronder";
-@@ -21,12 +22,13 @@ buildPythonPackage rec {
+@@ -22,9 +23,7 @@ buildPythonPackage rec {
      hash = "sha256-Eb/9JtgPT2yOlfnn5Ox8M0kcQhSlRCuX8+Rq6amki8Q=";
    };
  
--  nativeCheckInputs = [
--    pytestCheckHook
-+  build-system = [
-+    setuptools
-   ];
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
  
--  checkInputs = [
-+  nativeCheckInputs = [
+   nativeCheckInputs = [
      pytest-asyncio
-+    pytestCheckHook
+@@ -40,9 +39,7 @@ buildPythonPackage rec {
+     "test_from_socket_bad_socket"
    ];
  
-   # OSError: AF_UNIX path too long
+-  pythonImportsCheck = [
+-    "asyncio_dgram"
+-  ];
++  pythonImportsCheck = [ "asyncio_dgram" ];
+ 
+   meta = with lib; {
+     description = "Python support for higher level Datagram";

@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.aesara: fix build
-Date: Sat, 11 May 2024 20:12:59 +0000
-Message-ID: <304881.c2106008892@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 21:06:03 +0000
+Message-ID: <304881.merged.1715461563@nixpkgs.nixlore.dev>
 In-Reply-To: <304881@nixpkgs.nixlore.dev>
 References: <304881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304881#issuecomment-2106008892
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304881
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python311Packages.aeppl
-- python311Packages.aeppl.dist
-- python311Packages.aesara
-- python311Packages.aesara.dist
-- python311Packages.augmax
-- python311Packages.augmax.dist
+Merged into master as 9ba0818d53a4049fddc8fe47efac76c8b193b059.

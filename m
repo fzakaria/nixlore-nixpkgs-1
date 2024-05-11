@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ananasmoe" <ananasmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: unstable-2024-05-03 -> unstable-2024-05-11
-Date: Sat, 11 May 2024 19:47:21 +0000
-Message-ID: <310909.patch.fc0ad5197a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <310909@nixpkgs.nixlore.dev>
-References: <310909@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mov-cli_1.5.4_=E2=86=92_4.3.14?=
+Date: Sat, 11 May 2024 19:48:07 +0000
+Message-ID: <310910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310909/commits/fc0ad5197a9c55b5da237326d32c69f7664d6d7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310910
+X-GitHub-Login: ananasmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: `mov-cli`
+- Latest released version: `4.3.14`
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index ead0a41cbe3c..02d31a493820 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -307,11 +307,11 @@
-         "src": {
-             "owner": "flyinghead",
-             "repo": "flycast",
--            "rev": "0517a4600c46aa7f3db69eb827a5fcba40a1bda9",
--            "hash": "sha256-1tW6AwnzIZmiyQI8QFKn0ggBifONYR15tXSaRFu7n4k=",
-+            "rev": "f13d7ad2dcf141f59a999090dbc0f78be196e665",
-+            "hash": "sha256-YFLSUaEikwLPglHh3t8sHiKHRn5cchKzzkJlZDdgVsU=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-05-03"
-+        "version": "unstable-2024-05-11"
-     },
-     "fmsx": {
-         "fetcher": "fetchFromGitHub",
+- Current version on the unstable channel: `1.5.7`
+- Current version on the stable/release channel: `1.5.4`
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@Baitinq
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310910

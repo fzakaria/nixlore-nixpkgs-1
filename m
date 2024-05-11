@@ -1,47 +1,114 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "Ilya Epifanov" <mail@ilya.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inav-blackbox-explorer: init at 7.0.1
-Date: Sat, 11 May 2024 10:25:38 +0000
-Message-ID: <310813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inav-blackbox-explorer: init at 7.0.1
+Date: Sat, 11 May 2024 10:25:39 +0000
+Message-ID: <310813.patch.635d845da325@nixpkgs.nixlore.dev>
+In-Reply-To: <310813@nixpkgs.nixlore.dev>
+References: <310813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310813/commits/635d845da3253d9c0b133f5498fac4e0a185fcc6
 X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../in/inav-blackbox-explorer/package.nix     | 89 +++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+ create mode 100644 pkgs/by-name/in/inav-blackbox-explorer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310813
-base-commit: 7b16c1362333191eac7ad5d03ead2eb283f779e3
+diff --git a/pkgs/by-name/in/inav-blackbox-explorer/package.nix b/pkgs/by-name/in/inav-blackbox-explorer/package.nix
+new file mode 100644
+index 000000000000..2c30a4db5ff9
+--- /dev/null
++++ b/pkgs/by-name/in/inav-blackbox-explorer/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  makeDesktopItem,
++  copyDesktopItems,
++  nwjs084,
++  wrapGAppsHook3,
++  gsettings-desktop-schemas,
++  gtk3,
++  nwjs-ffmpeg-prebuilt,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "inav-blackbox-explorer";
++  version = "7.0.1";
++
++  src = fetchurl {
++    url = "https://github.com/iNavFlight/blackbox-log-viewer/releases/download/${version}/INAV-BlackboxExplorer_linux64_${version}.tar.gz";
++    hash = "sha256-HiBXFOPQh/zOAbfF8UXVRiB0bCoHdZsfgD2cvmuiuQs=";
++  };
++
++  postUnpack = ''
++    find -name "lib*.so" -delete
++    find -name "lib*.so.*" -delete
++  '';
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gsettings-desktop-schemas
++    gtk3
++  ];
++
++  installPhase =
++    let
++      icon = fetchurl {
++        url = "https://github.com/iNavFlight/blackbox-log-viewer/blob/${version}/images/inav_icon_128.png?raw=true";
++        hash = "sha256-ZCl1BSIic5eyqrHbwW1XaSqJ3BYi7PObOTAnRzQ913s=";
++      };
++
++      # due to the way we invoke nw, rpaths won't work properly
++      ld_library_path = lib.makeLibraryPath [ nwjs-ffmpeg-prebuilt ];
++    in
++    ''
++      runHook preInstall
++
++      mkdir -p $out/bin \
++              $out/opt/${pname}
++
++      cp -r * $out/opt/${pname}/
++      install -m 444 -D ${icon} $out/share/icons/hicolor/128x128/apps/${pname}.png
++
++      chmod +x $out/opt/${pname}/inav-blackbox-explorer
++      makeWrapper ${nwjs084}/bin/nw $out/bin/${pname} \
++                  --add-flags $out/opt/${pname} \
++                  --suffix LD_LIBRARY_PATH : ${ld_library_path}
++
++      runHook postInstall
++    '';
++
++  desktopItems = makeDesktopItem {
++    name = pname;
++    exec = pname;
++    icon = pname;
++    comment = "INAV blackbox explorer";
++    desktopName = "INAV blackbox explorer";
++    genericName = "INAV blackbox explorer";
++  };
++
++  meta = {
++    description = "INAV blackbox viewer for analyzing flight characteristics";
++    mainProgram = "inav-blackbox-explorer";
++    longDescription = ''
++      This tool allows you to open logs recorded by INAV's Blackbox feature.
++      You can seek through the log to examine graphed values at each timestep.
++      If you have a flight video, you can load that in as well and it'll be played behind the log.
++      You can export the graphs as a WebM video to share with others.
++    '';
++    homepage = "https://github.com/iNavFlight/blackbox-log-viewer";
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ilya-epifanov ];
++    platforms = [ "x86_64-linux" ];
++  };
++}

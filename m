@@ -1,46 +1,33 @@
-From: "nubufi" <nubufi@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ida-free fails to launch
-Date: Sat, 11 May 2024 10:04:42 +0000
-Message-ID: <306602.c2105661091@nixpkgs.nixlore.dev>
-In-Reply-To: <306602@nixpkgs.nixlore.dev>
-References: <306602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealist: 1.11.7 -> 2.0.6
+Date: Sat, 11 May 2024 15:54:55 +0000
+Message-ID: <307031.rc1597469612@nixpkgs.nixlore.dev>
+In-Reply-To: <307031.patch.dcd747d9776b@nixpkgs.nixlore.dev>
+References: <307031@nixpkgs.nixlore.dev> <307031.patch.dcd747d9776b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306602#issuecomment-2105661091
-X-GitHub-Login: nubufi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307031#discussion_r1597469612
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same error when I ran ida-free. Then I installed it with nix-shell using the following shell.nix file. It solved that error but raised another one such as `ida64: symbol lookup error: ida64: undefined symbol: _ZTIN2QT7QObjectE, version Qt_5`
-```nix
-{ pkgs ? import <nixpkgs> {} }:
+> diff --git a/pkgs/by-name/su/surrealist/package.nix b/pkgs/by-name/su/surrealist/package.nix
+> @@ -35,123 +34,91 @@ let
+> [...]
+> +      runHook preInstall
+> +
+>        export HOME=$(mktemp -d)
+>        pnpm config set store-dir $out
+> -      # use --ignore-script and --no-optional to avoid downloading binaries
+> -      # use --frozen-lockfile to avoid checking git deps
+> -      pnpm install --frozen-lockfile --no-optional --ignore-script
+> +      pnpm install --frozen-lockfile --ignore-script
 
-let
-  qtPackages = pkgs.libsForQt5.qt5; 
-in
-pkgs.mkShell {
-  buildInputs = [
-    pkgs.ida-free
-    pkgs.gcc
-    pkgs.binutils # provides ld
-    pkgs.nasm
-    qtPackages.qtbase
-    qtPackages.qtwayland
-    qtPackages.qtsvg # Adding more Qt components
-    qtPackages.qtdeclarative
-    qtPackages.qtx11extras
-  ];
-
-  shellHook = ''
-    export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath [
-      qtPackages.qtbase
-      qtPackages.qtwayland
-      qtPackages.qtsvg
-      qtPackages.qtdeclarative
-          qtPackages.qtx11extras
-    ]}:$LD_LIBRARY_PATH;
-    export QT_QPA_PLATFORM=offscreen;
- '';
-}
+```suggestion
+      # Some packages produce platform dependent outputs. We do not want to cache those in the global store
+      pnpm config set side-effects-cache false
+      # --force allows us to fetch all dependencies including ones that aren't meant for our host platform
+      pnpm install --frozen-lockfile --ignore-script --force
 ```
+this should remove the need for architecture specific outputHashes. see #290715

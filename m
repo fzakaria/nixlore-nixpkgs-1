@@ -1,50 +1,50 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S." <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] irpf: 2024-1.0 -> 2024-1.1
-Date: Sat, 11 May 2024 23:33:02 +0000
-Message-ID: <310952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] irpf: 2024-1.0 -> 2024-1.1
+Date: Sat, 11 May 2024 23:33:03 +0000
+Message-ID: <310952.patch.ffb210bab223@nixpkgs.nixlore.dev>
+In-Reply-To: <310952@nixpkgs.nixlore.dev>
+References: <310952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310952/commits/ffb210bab223c381ee519b3e02c4d27b49385428
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- bump package
-- add myself as maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+also add myself as maintainer
 ---
+ pkgs/applications/finance/irpf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310952
-base-commit: 0d3377a696f110f746142176c4c5d79b2c1f7028
+diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
+index b693aee613f7..9bf9c1f2d0cc 100644
+--- a/pkgs/applications/finance/irpf/default.nix
++++ b/pkgs/applications/finance/irpf/default.nix
+@@ -11,7 +11,7 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "irpf";
+-  version = "2024-1.0";
++  version = "2024-1.1";
+ 
+   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
+   # Para outros sistemas operacionais -> Multi
+@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation rec {
+     year = lib.head (lib.splitVersion version);
+   in fetchzip {
+     url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${version}.zip";
+-    hash = "sha256-x47Ud/aSfPuZYMZSGhJLnNFtNE62I+WjaFFatJPMPYg=";
++    hash = "sha256-7Eh5XhZKs2DAQC33ICUG+mgjEU7H3jdYZSeiHNJ6I6Q=";
+   };
+ 
+   nativeBuildInputs = [ unzip makeWrapper copyDesktopItems ];
+@@ -71,7 +71,7 @@ stdenvNoCC.mkDerivation rec {
+     license = licenses.unfree;
+     platforms = platforms.all;
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    maintainers = with maintainers; [ atila ];
++    maintainers = with maintainers; [ atila bryanasdev000 ];
+     mainProgram = "irpf";
+   };
+ }

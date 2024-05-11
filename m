@@ -1,36 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: rad-web, radicle-httpd
-Date: Sat, 11 May 2024 06:39:12 +0000
-Message-ID: <310762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: 3.5.14 -> 3.5.15
+Date: Sat, 11 May 2024 06:42:04 +0000
+Message-ID: <310748.merged.1715409724@nixpkgs.nixlore.dev>
+In-Reply-To: <310748@nixpkgs.nixlore.dev>
+References: <310748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310762
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310748
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-- Daemon of radicle's frontend(radicle-httpd)
-- Program that login to radicle's frontend(rad-web)
-
-**Metadata**
-
-* homepage URL: https://radicle.xyz
-* source URL: https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5
-* license: mit, apache 2.0
-* platforms: linux, darwin(unix-based operating system supported)
-
----
-
-https://github.com/NixOS/nixpkgs/pull/309050 added radicle-node, but it doesnt have rad-web, radicle-httpd.
-note: [pull request author's comment about it](https://github.com/NixOS/nixpkgs/pull/309050#issuecomment-2094888831)
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/310762
+Merged into master as 0db564075d8209f89b98d52e6715cf6e01683028.

@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.opera: unstable-2024-04-24 -> unstable-2024-05-06
+Subject: [PATCH 1/1] libretro.mame2000: unstable-2023-10-31 -> unstable-2024-05-07
 Date: Sat, 11 May 2024 12:54:15 +0000
-Message-ID: <310834.patch.bd4c5345db50@nixpkgs.nixlore.dev>
-In-Reply-To: <310834@nixpkgs.nixlore.dev>
-References: <310834@nixpkgs.nixlore.dev>
+Message-ID: <310835.patch.76cdf716e13f@nixpkgs.nixlore.dev>
+In-Reply-To: <310835@nixpkgs.nixlore.dev>
+References: <310835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310834/commits/bd4c5345db50dc674dcbb09726f42ec8f2eede72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310835/commits/76cdf716e13f8b74ce27027aa5a29ebf740bd2e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4115c489b2e4..170edb4efe40 100644
+index 4115c489b2e4..0d4757b8508b 100644
 --- a/pkgs/applications/emulators/retroarch/hashes.json
 +++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -601,10 +601,10 @@
+@@ -419,10 +419,10 @@
          "src": {
              "owner": "libretro",
-             "repo": "opera-libretro",
--            "rev": "cacba231c3bd71833f06943e230fe03d8ebec0ab",
--            "hash": "sha256-pWLcolQw5ctWrL7YQUaUK04QPS4ReUeJhdig3O5T8BM="
-+            "rev": "5121aa6d36eff884bd56ccbadb6c112f1e951fee",
-+            "hash": "sha256-mD/BEUwbWmRtB9llsqhz+/DhrzH9HiuXyJkX0pBks5M="
+             "repo": "mame2000-libretro",
+-            "rev": "1472da3a39ab14fff8325b1f51a1dfdb8eabb5c8",
+-            "hash": "sha256-Nd5OqkoMJZ8TzEZGqDT0YX6lHK/H3I5EqJ841PteLi8="
++            "rev": "905808fbcc3adf8c610c1c60f0e41ce4b35db1c5",
++            "hash": "sha256-2J3QGlSb4YhDZND4T0wmt9zzDjOuNiscsMxn9zA1TtI="
          },
--        "version": "unstable-2024-04-24"
-+        "version": "unstable-2024-05-06"
+-        "version": "unstable-2023-10-31"
++        "version": "unstable-2024-05-07"
      },
-     "parallel-n64": {
+     "mame2003": {
          "fetcher": "fetchFromGitHub",

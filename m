@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pydeck: 0.8.0 -> 0.9.0
-Date: Sat, 11 May 2024 12:33:48 +0000
-Message-ID: <308629.merged.1715430828@nixpkgs.nixlore.dev>
-In-Reply-To: <308629@nixpkgs.nixlore.dev>
-References: <308629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: mark packages using librusty_v8 as binaryNativeCode
+Date: Sat, 11 May 2024 13:29:20 +0000
+Message-ID: <308949.rc1597449175@nixpkgs.nixlore.dev>
+In-Reply-To: <308949.rc1589867610@nixpkgs.nixlore.dev>
+References: <308949@nixpkgs.nixlore.dev> <308949.rc1589867610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308629
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308949#discussion_r1597449175
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e6084b91d63ab35e8a99a66a1ad265299d347b8.
+> diff --git a/pkgs/by-name/wi/windmill/package.nix b/pkgs/by-name/wi/windmill/package.nix
+> @@ -158,6 +158,10 @@ rustPlatform.buildRustPackage {
+>      description = "Open-source developer platform to turn scripts into workflows and UIs";
+>      homepage = "https://windmill.dev";
+>      license = lib.licenses.agpl3Only;
+> +    sourceProvenance = with lib.sourceTypes; [
+> +      binaryNativeCode
+
+Updated.

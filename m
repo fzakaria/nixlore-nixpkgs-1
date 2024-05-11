@@ -1,15 +1,26 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: 1.12.2 -> 1.14.0
-Date: Sat, 11 May 2024 19:51:30 +0000
-Message-ID: <309343.merged.1715457090@nixpkgs.nixlore.dev>
-In-Reply-To: <309343@nixpkgs.nixlore.dev>
-References: <309343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.pyrainbird: 4.0.2 -> 5.0.0
+Date: Sat, 11 May 2024 21:11:11 +0000
+Message-ID: <309217.c2106032217@nixpkgs.nixlore.dev>
+In-Reply-To: <309217@nixpkgs.nixlore.dev>
+References: <309217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309343
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309217#issuecomment-2106032217
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2d8db8cb7ff0d29be09cdb12a064c8bf73862a9.
+Result of `nixpkgs-review pr 309217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.rainbird
+
+  4 packages built:
+
+- python311Packages.pyrainbird
+- python311Packages.pyrainbird.dist
+- python312Packages.pyrainbird
+- python312Packages.pyrainbird.dist

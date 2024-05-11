@@ -1,32 +1,32 @@
-From: "Gerg-L" <GregLeyda@proton.me>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xserver: remove duplicate display-manager.script declaration
-Date: Sat, 11 May 2024 20:41:10 +0000
-Message-ID: <310926.patch.6e22a417e6d5@nixpkgs.nixlore.dev>
-In-Reply-To: <310926@nixpkgs.nixlore.dev>
-References: <310926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: init at 0.89.0
+Date: Sat, 11 May 2024 20:41:41 +0000
+Message-ID: <310810.rc1597504940@nixpkgs.nixlore.dev>
+In-Reply-To: <310810@nixpkgs.nixlore.dev>
+References: <310810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310926/commits/6e22a417e6d547fa5375849e2d6d86300d674b5d
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310810#discussion_r1597504940
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/xserver.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/pkgs/development/tools/nwjs-ffmpeg-prebuilt/default.nix b/pkgs/development/tools/nwjs-ffmpeg-prebuilt/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "An app runtime based on Chromium and node.js";
+> +    homepage = "https://nwjs.io/";
+> +    platforms = [ "i686-linux" "x86_64-linux" ];
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    maintainers = [ maintainers.mikaelfangel ];
+> +    mainProgram = "nw";
+> +    license = licenses.bsd3;
 
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index e13c27374670..5a86d055c271 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -728,9 +728,6 @@ in
-             rm -f /tmp/.X0-lock
-           '';
- 
--        # TODO: move declaring the systemd service to its own mkIf
--        script = mkIf (config.systemd.services.display-manager.enable == true) "${config.services.displayManager.execCmd}";
--
-         # Stop restarting if the display manager stops (crashes) 2 times
-         # in one minute. Starting X typically takes 3-4s.
-         startLimitIntervalSec = 30;
+The license used is not bsd3, but gpl2Plus.
+```suggestion
+    license = licenses.gpl2Plus;
+```
+
+See: https://github.com/nwjs-ffmpeg-prebuilt/nwjs-ffmpeg-prebuilt/blob/baeff9167e776112b2401e2ea5bce9e9622c099d/LICENSE#L296

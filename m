@@ -1,15 +1,17 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxychains-ng: 4.16 -> 4.17
-Date: Sat, 11 May 2024 05:44:51 +0000
-Message-ID: <309506.c2105575870@nixpkgs.nixlore.dev>
-In-Reply-To: <309506@nixpkgs.nixlore.dev>
-References: <309506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation-script: do less when usrbinenv is null
+Date: Sat, 11 May 2024 08:08:04 +0000
+Message-ID: <309336.c2105627169@nixpkgs.nixlore.dev>
+In-Reply-To: <309336@nixpkgs.nixlore.dev>
+References: <309336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309506#issuecomment-2105575870
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309336#issuecomment-2105627169
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI passed
+> IMO the actual fix would be modeling this after `environment.etc`.
+
+Yeah I agree. Closing for now!

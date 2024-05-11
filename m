@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Hjdskes" <Hjdskes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Release_Schedule?=
-Date: Sat, 11 May 2024 04:45:42 +0000
-Message-ID: <303285.c2105546992@nixpkgs.nixlore.dev>
-In-Reply-To: <303285@nixpkgs.nixlore.dev>
-References: <303285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Package Bitwarden desktop for macOS
+Date: Sat, 11 May 2024 17:38:59 +0000
+Message-ID: <303417.c2105965367@nixpkgs.nixlore.dev>
+In-Reply-To: <303417@nixpkgs.nixlore.dev>
+References: <303417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303285#issuecomment-2105546992
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303417#issuecomment-2105965367
+X-GitHub-Login: Hjdskes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/51
+@amarshall when you have the time, please 🙂 I'll resolve the merge conflict when I amend any new changes.

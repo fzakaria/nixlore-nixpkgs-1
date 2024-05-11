@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.arcam-fmj: 1.4.0 -> 1.5.2
-Date: Sat, 11 May 2024 23:08:42 +0000
-Message-ID: <310949.patch.dc5c85f7d4c9@nixpkgs.nixlore.dev>
-In-Reply-To: <310949@nixpkgs.nixlore.dev>
-References: <310949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin: fix build on darwin, add mainProgram
+Date: Sat, 11 May 2024 23:09:32 +0000
+Message-ID: <310923.r2051266692@nixpkgs.nixlore.dev>
+In-Reply-To: <310923@nixpkgs.nixlore.dev>
+References: <310923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310949/commits/dc5c85f7d4c905e51bc295f2e66070885a69f808
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310923#pullrequestreview-2051266692
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arcam-fmj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+the diff below fixes the clang build. (tested on x64 darwin). can probably also test using `pkgsLLVM.pidgin` on linux, but that needs to build a bunch of stuff so i didn't try.
 
-diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
-index b78a7bfac161..2b148a0bfc8e 100644
---- a/pkgs/development/python-modules/arcam-fmj/default.nix
-+++ b/pkgs/development/python-modules/arcam-fmj/default.nix
-@@ -13,7 +13,7 @@
+ignore clang error.diff
+```diff
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+index 211c5b49bf9a..4274935caf5f 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+@@ -107,7 +107,8 @@ let
+     ]
+     ++ lib.optionals withCyrus_sasl [ "--enable-cyrus-sasl=yes" ]
+     ++ lib.optionals withGnutls [ "--enable-gnutls=yes" "--enable-nss=no" ]
+-    ++ lib.optionals stdenv.isDarwin [ "--disable-gtkspell" "--disable-vv" ];
++    ++ lib.optionals stdenv.isDarwin [ "--disable-gtkspell" "--disable-vv" ]
++    ++ lib.optionals stdenv.cc.isClang [ "CFLAGS=-Wno-error=int-conversion" ];
  
- buildPythonPackage rec {
-   pname = "arcam-fmj";
--  version = "1.4.0";
-+  version = "1.5.2";
-   format = "setuptools";
+     enableParallelBuilding = true;
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "elupus";
-     repo = "arcam_fmj";
-     rev = "refs/tags/${version}";
--    hash = "sha256-/A3Fs0JyzW05L80CtI07Y/kTTrIC6yqubJfYO0kAEf0=";
-+    hash = "sha256-hBoUxY+xtW04UPUG2P8A8QQbHxGk0bjcrtXis6nlaGg=";
-   };
- 
-   propagatedBuildInputs = [
+```

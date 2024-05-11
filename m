@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nile: 1.0.2-unstable-2024-03-09 -> 1.0.3-unstable-2024-05-10
-Date: Sat, 11 May 2024 14:20:13 +0000
-Message-ID: <310703.merged.1715437213@nixpkgs.nixlore.dev>
-In-Reply-To: <310703@nixpkgs.nixlore.dev>
-References: <310703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.woob: add `setuptools` to propagatedBuildInputs
+Date: Sat, 11 May 2024 14:20:43 +0000
+Message-ID: <310826.r2051213698@nixpkgs.nixlore.dev>
+In-Reply-To: <310826@nixpkgs.nixlore.dev>
+References: <310826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310703
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310826#pullrequestreview-2051213698
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2775889dde775f18d67ef062ed3b8c90d9793ee9.
+https://gitlab.com/woob/woob/-/commit/3283c4c1a935cc71acea98b2d8c88bc4bf28f643
+
+Could you please apply this patch instead?
+As the commit message says, `pkg_resources` is deprecated.

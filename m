@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arti: 1.2.1 -> 1.2.2
-Date: Sat, 11 May 2024 17:27:33 +0000
-Message-ID: <308424.merged.1715448453@nixpkgs.nixlore.dev>
-In-Reply-To: <308424@nixpkgs.nixlore.dev>
-References: <308424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud-notify_push: 0.6.11 -> 0.6.12
+Date: Sat, 11 May 2024 17:56:45 +0000
+Message-ID: <308147.r2051240446@nixpkgs.nixlore.dev>
+In-Reply-To: <308147@nixpkgs.nixlore.dev>
+References: <308147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308424
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308147#pullrequestreview-2051240446
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4be913b9eaa560abaeea1798c03ff1b5d4c8c256.
+runs fine on my machine, tho i am not sure if that should just be merged in combination with a app push, as the co app on nextcloud is still on 0.6.10 (i have installed apps non declarative on my nextcloud).

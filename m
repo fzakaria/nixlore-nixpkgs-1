@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cano: 0-unstable-2024-31-3 -> 0.1.0-alpha
-Date: Fri, 10 May 2024 15:03:52 +0000
-Message-ID: <301955.c2104770067@nixpkgs.nixlore.dev>
-In-Reply-To: <301955@nixpkgs.nixlore.dev>
-References: <301955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tart: 2.7.2 -> 2.10.0
+Date: Sat, 11 May 2024 14:16:06 +0000
+Message-ID: <302028.merged.1715436966@nixpkgs.nixlore.dev>
+In-Reply-To: <302028@nixpkgs.nixlore.dev>
+References: <302028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301955#issuecomment-2104770067
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302028
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1629
+Merged into master as f0016d87e68dc23d4b6971b73789fcea386b98d7.

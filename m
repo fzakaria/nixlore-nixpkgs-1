@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.meilisearch: 0.31.0 -> 0.31.1
-Date: Sat, 11 May 2024 04:03:24 +0000
-Message-ID: <310745.patch.e18a701d9d84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.meilisearch: refactor
+Date: Sat, 11 May 2024 04:03:25 +0000
+Message-ID: <310745.patch.9539bc8d7f49@nixpkgs.nixlore.dev>
 In-Reply-To: <310745@nixpkgs.nixlore.dev>
 References: <310745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310745/commits/e18a701d9d8430d729f74a8111f7e1fcea3bdcfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310745/commits/9539bc8d7f4916ee1bd83fe3106340da31e03e9d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/meilisearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/meilisearch/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/meilisearch/default.nix b/pkgs/development/python-modules/meilisearch/default.nix
-index e5e47b934fd3..d5b846a45411 100644
+index d5b846a45411..499d7f64e086 100644
 --- a/pkgs/development/python-modules/meilisearch/default.nix
 +++ b/pkgs/development/python-modules/meilisearch/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "meilisearch";
--  version = "0.31.0";
-+  version = "0.31.1";
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+   version = "0.31.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "meilisearch";
-     repo = "meilisearch-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mgslzRd2hvDI0SbQR3eY2vzvaaOVI6mUihdNPKe4jcg=";
-+    hash = "sha256-rD9f0J8Ez+WrpEyDZa3GVuBxj6Kv7McBzIuk9RtsjHk=";
+@@ -21,11 +21,11 @@ buildPythonPackage rec {
+     hash = "sha256-rD9f0J8Ez+WrpEyDZa3GVuBxj6Kv7McBzIuk9RtsjHk=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     camel-converter
+     requests
+   ] ++ camel-converter.optional-dependencies.pydantic;

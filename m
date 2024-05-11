@@ -1,20 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinymist: 0.11.6 -> 1.11.8
-Date: Sat, 11 May 2024 22:49:22 +0000
-Message-ID: <310944.c2106049990@nixpkgs.nixlore.dev>
-In-Reply-To: <310944@nixpkgs.nixlore.dev>
-References: <310944@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Zelda64Recomp
+Date: Sat, 11 May 2024 22:51:18 +0000
+Message-ID: <310947.c2106050262@nixpkgs.nixlore.dev>
+In-Reply-To: <310947@nixpkgs.nixlore.dev>
+References: <310947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310944#issuecomment-2106049990
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310947#issuecomment-2106050262
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310944` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Upstream provides a binary but as of v1.0.0 it doesn't compile as some files from the rsp folder are not there. From README
 
-  2 packages built:
+`
+Instructions on how to build this project are being worked on and will be available in the near future.
+`
 
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+Likely requires N64Recomp itself first to populate this folder

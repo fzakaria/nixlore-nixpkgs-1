@@ -1,71 +1,85 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.pixel-font-builder: 0.0.19 -> 0.0.24
-Date: Sat, 11 May 2024 08:30:37 +0000
-Message-ID: <310779.patch.36e2fde93032@nixpkgs.nixlore.dev>
-In-Reply-To: <310779@nixpkgs.nixlore.dev>
-References: <310779@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/49] deepin.qt6integration: init at 6.0.16
+Date: Sat, 11 May 2024 08:30:38 +0000
+Message-ID: <310778.patch.be6b9d7bd3c8@nixpkgs.nixlore.dev>
+In-Reply-To: <310778@nixpkgs.nixlore.dev>
+References: <310778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310779/commits/36e2fde93032c42f891f9d909d8a5ec4037b79b2
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310778/commits/be6b9d7bd3c815f34611084c1cf3ab70bc4a77dd
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pixel-font-builder/default.nix             | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ pkgs/desktops/deepin/default.nix              |  1 +
+ .../deepin/library/qt6integration/default.nix | 47 +++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/library/qt6integration/default.nix
 
-diff --git a/pkgs/development/python-modules/pixel-font-builder/default.nix b/pkgs/development/python-modules/pixel-font-builder/default.nix
-index 0ef77bd5521c..d8908fe265ef 100644
---- a/pkgs/development/python-modules/pixel-font-builder/default.nix
-+++ b/pkgs/development/python-modules/pixel-font-builder/default.nix
-@@ -10,23 +10,32 @@
- , brotli
- , fonttools
- , pypng
-+, pcffont
-+, pythonRelaxDepsHook
- }:
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index c41b640b5035..77811b417663 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -29,6 +29,7 @@ let
+     dtk6declarative = callPackage ./library/dtk6declarative { };
+     dtk6systemsettings = callPackage ./library/dtk6systemsettings { };
+     qt6platform-plugins = callPackage ./library/qt6platform-plugins { };
++    qt6integration = callPackage ./library/qt6integration { };
  
- buildPythonPackage rec {
-   pname = "pixel-font-builder";
--  version = "0.0.19";
-+  version = "0.0.24";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     pname = "pixel_font_builder";
-     inherit version;
--    hash = "sha256-f38DyM5hojHfv8k/W6kcHxbOjz43hHW6i4Scm6NbHiQ=";
-+    hash = "sha256-hBlTTIPx4TRgeXapVnSaKPUwseR3uYT0gcgKLGmmSZI=";
-   };
- 
--  format = "pyproject";
-+  pythonRelaxDeps = [
-+    "fonttools"
-+  ];
- 
-   nativeBuildInputs = [
-+    pythonRelaxDepsHook
+     #### CORE
+     deepin-kwin = callPackage ./core/deepin-kwin { };
+diff --git a/pkgs/desktops/deepin/library/qt6integration/default.nix b/pkgs/desktops/deepin/library/qt6integration/default.nix
+new file mode 100644
+index 000000000000..3f6f9dff964b
+--- /dev/null
++++ b/pkgs/desktops/deepin/library/qt6integration/default.nix
+@@ -0,0 +1,47 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, pkg-config
++, dtk6widget
++, qt6Packages
++, gtest
++}:
++
++stdenv.mkDerivation rec {
++  pname = "qt6integration";
++  version = "6.0.16";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    hash = "sha256-2QNHJZ4Bz21UyuRhD/9gC7Ls9GggHp4QwtFzoxyyAL4=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
 +  ];
 +
-+  build-system = [
-     hatch-vcs
-     hatchling
-   ];
-@@ -36,10 +45,11 @@ buildPythonPackage rec {
-     pypng
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     bdffont
-     brotli
-     fonttools
-+    pcffont
-   ];
- 
-   passthru.updateScript = nix-update-script { };
++  buildInputs = [
++    dtk6widget
++    qt6Packages.qtbase
++    gtest
++  ];
++
++  cmakeFlags = [
++    "-DDTK_VERSION=${version}"
++    "-DPLUGIN_INSTALL_BASE_DIR=${placeholder "out"}/${qt6Packages.qtbase.qtPluginPrefix}"
++  ];
++
++  dontWrapQtApps = true;
++
++  meta = {
++    description = "Qt platform theme integration plugins for DDE";
++    homepage = "https://github.com/linuxdeepin/qt6integration";
++    license = lib.licenses.lgpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = lib.teams.deepin.members;
++  };
++}

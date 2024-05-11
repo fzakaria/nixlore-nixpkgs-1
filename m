@@ -1,27 +1,17 @@
-From: "timechess" <timechess@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: plasTex
-Date: Sat, 11 May 2024 14:44:25 +0000
-Message-ID: <310867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrr: 0.9.0 -> 0.9.1
+Date: Sat, 11 May 2024 14:51:39 +0000
+Message-ID: <310865.r2051217732@nixpkgs.nixlore.dev>
+In-Reply-To: <310865@nixpkgs.nixlore.dev>
+References: <310865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310867
-X-GitHub-Login: timechess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310865#pullrequestreview-2051217732
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-plasTeX is a LaTeX compiler written in Python
-
-**Metadata**
-
-* homepage URL: http://plastex.github.io/plastex/
-* source URL: https://github.com/plastex/plastex?tab=readme-ov-file
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/310867
+Reviewed-by: ryanccn <ryanccn@users.noreply.github.com>

@@ -1,45 +1,42 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] stalwart-mail: 0.8.0 -> 0.8.1
-Date: Sat, 11 May 2024 19:52:24 +0000
-Message-ID: <310914.patch.aa9ea1664e4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] surrealdb: 1.5.0 -> 1.5.1
+Date: Sat, 11 May 2024 19:52:25 +0000
+Message-ID: <310914.patch.e7c9853c58a5@nixpkgs.nixlore.dev>
 In-Reply-To: <310914@nixpkgs.nixlore.dev>
 References: <310914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310914/commits/aa9ea1664e4eb26a1f38753acd5d50816ce03511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310914/commits/e7c9853c58a5cac7f899b0f94ace0e5ac2e67425
 X-GitHub-Login: cig0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stalwart-mail/package.nix | 6 +++---
+ pkgs/by-name/su/surrealdb/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index 8fb02098f0b5..d021afe01f64 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -22,7 +22,7 @@ let
-   # See upstream issue for rocksdb 9.X support
-   # https://github.com/stalwartlabs/mail-server/issues/407
-   rocksdb = rocksdb_8_11;
--  version = "0.8.0";
-+  version = "0.8.1";
+diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
+index 0e881eeb7dac..0e598094c57c 100644
+--- a/pkgs/by-name/su/surrealdb/package.nix
++++ b/pkgs/by-name/su/surrealdb/package.nix
+@@ -16,16 +16,16 @@ let
  in
- rustPlatform.buildRustPackage {
-   pname = "stalwart-mail";
-@@ -32,11 +32,11 @@ rustPlatform.buildRustPackage {
-     owner = "stalwartlabs";
-     repo = "mail-server";
+ rustPlatform.buildRustPackage rec {
+   pname = "surrealdb";
+-  version = "1.5.0";
++  version = "1.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "surrealdb";
+     repo = "surrealdb";
      rev = "v${version}";
--    hash = "sha256-V6Gl59938AplFW7pbrbGWB42+zRQBEaTUSW0+TMBo8I=";
-+    hash = "sha256-al2+/+HPbjJ30rju2ih/yFZgmTdO2bQ6jDv+dtoIqsc=";
-     fetchSubmodules = true;
+-    hash = "sha256-MX7XE+1YCP6zSc207GAaFgr0QJLMX0dbFqGjLMf/KOI=";
++    hash = "sha256-piLanhc59jfsXHoaY217nqPahuyV2xtvlT4aqFNjaxM=";
    };
  
--  cargoHash = "sha256-LWA08GNCrDlSwcSAlAi58OkoLs41fL6J5DPCsacozsM=";
-+  cargoHash = "sha256-ek9vPo/M4peDcDkfzjXoKlJ+gFZUiREwNflOKEJNaWQ=";
+-  cargoHash = "sha256-skPCmQVH76qdmBVd4IVCnKn1uHP7mEgJ8YXprycpQ5I=";
++  cargoHash = "sha256-dqbq7irajpDWsxCt1B8W6G+ulPJowpu2ykXMqQoT1Sw=";
  
-   nativeBuildInputs = [
-     pkg-config
+   # error: linker `aarch64-linux-gnu-gcc` not found
+   postPatch = ''

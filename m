@@ -1,16 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: 12.18 -> 12.19, 13.14 -> 13.15, 14.11 -> 14.12, 15.6 -> 15.7, 16.2 -> 16.3, fix CVE-2024-4317 for 14+
-Date: Sat, 11 May 2024 20:39:18 +0000
-Message-ID: <310580.c2106025898@nixpkgs.nixlore.dev>
-In-Reply-To: <310580@nixpkgs.nixlore.dev>
-References: <310580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.weaviate-client: 4.5.7 -> 4.6.0
+Date: Sat, 11 May 2024 20:41:02 +0000
+Message-ID: <310925.c2106026355@nixpkgs.nixlore.dev>
+In-Reply-To: <310925@nixpkgs.nixlore.dev>
+References: <310925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310580#issuecomment-2106025898
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310925#issuecomment-2106026355
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I did, apologies!
-Was in a hurry this afternoon.
+Result of `nixpkgs-review pr 310925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  4 packages built:
+
+- python311Packages.weaviate-client
+- python311Packages.weaviate-client.dist
+- python312Packages.weaviate-client
+- python312Packages.weaviate-client.dist

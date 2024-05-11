@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperrogue: 13.0d -> 13.0i
-Date: Sat, 11 May 2024 01:21:13 +0000
-Message-ID: <310717.patch.e1ce1caec0f3@nixpkgs.nixlore.dev>
-In-Reply-To: <310717@nixpkgs.nixlore.dev>
-References: <310717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_30: init 1.30.0+k3s1
+Date: Sat, 11 May 2024 01:24:48 +0000
+Message-ID: <310692.c2105432611@nixpkgs.nixlore.dev>
+In-Reply-To: <310692@nixpkgs.nixlore.dev>
+References: <310692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310717/commits/e1ce1caec0f3d089b6073ceea720bf1b67dcadd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310692#issuecomment-2105432611
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/hyperrogue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/hyperrogue/default.nix b/pkgs/games/hyperrogue/default.nix
-index 21316d967c5a..627b2349c8a5 100644
---- a/pkgs/games/hyperrogue/default.nix
-+++ b/pkgs/games/hyperrogue/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hyperrogue";
--  version = "13.0d";
-+  version = "13.0i";
- 
-   src = fetchFromGitHub {
-     owner = "zenorogue";
-     repo = "hyperrogue";
-     rev = "v${version}";
--    sha256 = "sha256-K7KKOumotBx9twgCBF4UkpsgMWb8vAclzbYZK83T66I=";
-+    sha256 = "sha256-jXiZ/+XvDluXvNFmSp4suAFVsQvbHEx6fa4iztu+n6c=";
-   };
- 
-   CXXFLAGS = [
+`etcd` and `single-node` test suites run fine, but getting an error on the `multi-node` test suite:
+```
+ last 10 log lines:
+       >     driver.run_tests()
+       >   File "/nix/store/8xh4acg60sjkaj4mfdd2fncawd9grjw2-nixos-test-driver-1.1/lib/python3.11/site-packages/test_driver/driver.py", line 163, in run_tests
+       >     self.test_script()
+       >   File "/nix/store/8xh4acg60sjkaj4mfdd2fncawd9grjw2-nixos-test-driver-1.1/lib/python3.11/site-packages/test_driver/driver.py", line 155, in test_script
+       >     exec(self.tests, symbols, None)
+       >   File "<string>", line 15, in <module>
+       >   File "/nix/store/8xh4acg60sjkaj4mfdd2fncawd9grjw2-nixos-test-driver-1.1/lib/python3.11/site-packages/test_driver/machine.py", line 609, in succeed
+       >     raise Exception(f"command `{command}` failed (exit code {status})")
+       > Exception: command `/nix/store/z5y5j0p5hfm38svsh1rgwkj48wfm54ck-stream-pause | k3s ctr image import -` failed (exit code 1)
+       > kill vlan (pid 7)
+       For full logs, run 'nix log /nix/store/8z6856n748yhb5z5zmy66d0s2nmla75v-vm-test-run-k3s-1.30.0+k3s1-multi-node.drv'.
+```
+Packages otherwise build fine on x86_64 and aarch64.

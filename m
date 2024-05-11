@@ -1,52 +1,49 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/radvd: add debugLevel option
-Date: Sat, 11 May 2024 15:06:17 +0000
-Message-ID: <310873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/radvd: add debugLevel option
+Date: Sat, 11 May 2024 15:06:18 +0000
+Message-ID: <310873.patch.0482e54050be@nixpkgs.nixlore.dev>
+In-Reply-To: <310873@nixpkgs.nixlore.dev>
+References: <310873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310873/commits/0482e54050be286fd4401538ec1e5d1df0faee55
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds an option to control radvd's [debuglevel](https://github.com/radvd-project/radvd/blob/f2de4764559e102fe8492520be328858af0f964d/radvd.8.man#L64C12-L70), which I believe can only be set through a command-line argument (and not the config file).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc maintainer @fpletz
-cc contributor @jiphex
-
 ---
+ nixos/modules/services/networking/radvd.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310873
-base-commit: d23d14c858eb8d6d7d98a9185f9f56dc57c38ac7
+diff --git a/nixos/modules/services/networking/radvd.nix b/nixos/modules/services/networking/radvd.nix
+index 4e3e501d2f59..0143324a7815 100644
+--- a/nixos/modules/services/networking/radvd.nix
++++ b/nixos/modules/services/networking/radvd.nix
+@@ -33,6 +33,17 @@ in
+ 
+     package = mkPackageOption pkgs "radvd" { };
+ 
++    debugLevel = mkOption {
++      type = types.int;
++      default = 0;
++      example = 5;
++      description = ''
++          The debugging level is an integer in the range from 1 to 5,
++          from quiet to very verbose. A debugging level of 0 completely
++          turns off debugging.
++        '';
++    };
++
+     config = mkOption {
+       type = types.lines;
+       example =
+@@ -67,7 +78,7 @@ in
+         wantedBy = [ "multi-user.target" ];
+         after = [ "network.target" ];
+         serviceConfig =
+-          { ExecStart = "@${cfg.package}/bin/radvd radvd -n -u radvd -C ${confFile}";
++          { ExecStart = "@${cfg.package}/bin/radvd radvd -n -u radvd -d ${toString cfg.debugLevel} -C ${confFile}";
+             Restart = "always";
+           };
+       };

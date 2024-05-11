@@ -1,47 +1,51 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clementine: unstable-2022-04-11 -> 1.4.rc2-unstable-2024-05-12
-Date: Sat, 11 May 2024 10:42:36 +0000
-Message-ID: <310821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clementine: unstable-2022-04-11 -> 1.4.rc2-unstable-2024-05-12
+Date: Sat, 11 May 2024 10:42:37 +0000
+Message-ID: <310821.patch.5ca93445d815@nixpkgs.nixlore.dev>
+In-Reply-To: <310821@nixpkgs.nixlore.dev>
+References: <310821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310821/commits/5ca93445d8153526df75096966f8f7ed9719ef0b
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/clementine/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310821
-base-commit: d6a32d41045faabc2fdc287c020ca00439831d6b
+diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+index e3558127a61d..7dda93b3b286 100644
+--- a/pkgs/applications/audio/clementine/default.nix
++++ b/pkgs/applications/audio/clementine/default.nix
+@@ -48,15 +48,16 @@ let
+   withMTP = config.clementine.mtp or true;
+   withCD = config.clementine.cd or true;
+   withCloud = config.clementine.cloud or true;
+-in mkDerivation {
++in
++mkDerivation {
+   pname = "clementine";
+-  version = "unstable-2022-04-11";
++  version = "1.4.rc2-unstable-2024-05-12";
+ 
+   src = fetchFromGitHub {
+     owner = "clementine-player";
+     repo = "Clementine";
+-    rev = "250024e117fbe5fae7c62b9c8e655d66412a6ed7";
+-    sha256 = "06fcbs3wig3mh711iypyj49qm5246f7qhvgvv8brqfrd8cqyh6qf";
++    rev = "7607ddcb96e79d373c4b60d9de21f3315719c7d8";
++    sha256 = "sha256-yOG/Je6N8YEsu5AOtxOFgDl3iqb97assYMZYMSwQqqk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -118,6 +119,7 @@ in mkDerivation {
+   '';
+ 
+   cmakeFlags = [
++    "-DFORCE_GIT_REVISION=1.3.1"
+     "-DUSE_SYSTEM_PROJECTM=ON"
+     "-DSPOTIFY_BLOB=OFF"
+   ];

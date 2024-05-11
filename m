@@ -1,48 +1,59 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flet-client-flutter: update to 0.22.1, fix update script to be fully automatic
-Date: Sat, 11 May 2024 17:13:46 +0000
-Message-ID: <310889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flet-client-flutter: final form for the update script
+Date: Sat, 11 May 2024 17:13:47 +0000
+Message-ID: <310889.patch.c1be0ca3bace@nixpkgs.nixlore.dev>
+In-Reply-To: <310889@nixpkgs.nixlore.dev>
+References: <310889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310889/commits/c1be0ca3bacea8880e5e275b11b906ae234f3f85
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Bumps for this package already "work" but always have a manual step. Now  the update script updates the lockfile too.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ .../fl/flet-client-flutter/package.nix        | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310889
-base-commit: 46cf5b10aed5fd48b637cf0bf717fef50ae0531b
+diff --git a/pkgs/by-name/fl/flet-client-flutter/package.nix b/pkgs/by-name/fl/flet-client-flutter/package.nix
+index 8404c0ff24f5..2e00e9802bfc 100644
+--- a/pkgs/by-name/fl/flet-client-flutter/package.nix
++++ b/pkgs/by-name/fl/flet-client-flutter/package.nix
+@@ -7,9 +7,13 @@
+ , makeWrapper
+ , mimalloc
+ , orc
+-, nix-update-script
++, yq
++, runCommand
++, gitUpdater
+ , mpv-unwrapped
+ , libplacebo
++, _experimental-update-script-combinators
++, flet-client-flutter
+ }:
+ 
+ flutter.buildFlutterApplication rec {
+@@ -51,7 +55,19 @@ flutter.buildFlutterApplication rec {
+     ++ libplacebo.buildInputs
+   ;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    pubspecSource = runCommand "pubspec.lock.json" {
++        buildInputs = [ yq ];
++        inherit (flet-client-flutter) src;
++      } ''
++      cat $src/client/pubspec.lock | yq > $out
++    '';
++
++    updateScript = _experimental-update-script-combinators.sequence [
++      (gitUpdater { rev-prefix = "v"; })
++      (_experimental-update-script-combinators.copyAttrOutputToFile "flet-client-flutter.pubspecSource" ./pubspec.lock.json)
++    ];
++  };
+ 
+   meta = {
+     description = "A framework that enables you to easily build realtime web, mobile, and desktop apps in Python. The frontend part";

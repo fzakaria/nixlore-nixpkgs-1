@@ -1,39 +1,48 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pyprland: add update script
-Date: Sat, 11 May 2024 14:13:54 +0000
-Message-ID: <310859.patch.0d2a613af759@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] bcachefs-tools: switch to nix-update-script
+Date: Sat, 11 May 2024 14:13:55 +0000
+Message-ID: <310859.patch.d49f993b39da@nixpkgs.nixlore.dev>
 In-Reply-To: <310859@nixpkgs.nixlore.dev>
 References: <310859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859/commits/0d2a613af759a8a2487de8d72c64791b2369b201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859/commits/d49f993b39da2e745f0b0371c2c80367af76df3a
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyprland/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/filesystems/bcachefs-tools/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
-index b9821190cec2..2692b2c51b3a 100644
---- a/pkgs/by-name/py/pyprland/package.nix
-+++ b/pkgs/by-name/py/pyprland/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   python3Packages,
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index ec268aac3118..c49d1a856198 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -20,7 +20,7 @@
+   rustc,
+   rustPlatform,
+   makeWrapper,
+-  writeScript,
 +  nix-update-script,
+   python3,
+   fuseSupport ? false,
  }:
+@@ -104,15 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
+     };
  
- python3Packages.buildPythonApplication rec {
-@@ -57,6 +58,8 @@ python3Packages.buildPythonApplication rec {
-     "pyprland.plugins.workspaces_follow_focus"
-   ];
+-    updateScript = writeScript "update-bcachefs-tools-and-cargo-lock.sh" ''
+-      #!/usr/bin/env nix-shell
+-      #!nix-shell -i bash -p curl jq common-updater-scripts
+-      res="$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+-        -sL "https://api.github.com/repos/${finalAttrs.src.owner}/${finalAttrs.src.repo}/tags?per_page=1")"
+-
+-      version="$(echo $res | jq '.[0].name | split("v") | .[1]' --raw-output)"
+-      update-source-version ${finalAttrs.pname} "$version" --ignore-same-hash
+-    '';
++    updateScript = nix-update-script {};
+   };
  
-+  passthru.updateScript = nix-update-script {};
-+
-   meta = {
-     mainProgram = "pypr";
-     description = "An hyperland plugin system";
+   enableParallelBuilding = true;

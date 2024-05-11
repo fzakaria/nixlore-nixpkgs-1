@@ -1,22 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyslurm: remove patch; unbreak
-Date: Sat, 11 May 2024 02:55:25 +0000
-Message-ID: <310729.c2105500179@nixpkgs.nixlore.dev>
-In-Reply-To: <310729@nixpkgs.nixlore.dev>
-References: <310729@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.ncurses6
+Date: Sat, 11 May 2024 02:57:28 +0000
+Message-ID: <310727.c2105500606@nixpkgs.nixlore.dev>
+In-Reply-To: <310727@nixpkgs.nixlore.dev>
+References: <310727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310729#issuecomment-2105500179
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310727#issuecomment-2105500606
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.pyslurm
-- python311Packages.pyslurm.dist
-- python312Packages.pyslurm
-- python312Packages.pyslurm.dist
+I believe this is fixed in https://github.com/NixOS/nixpkgs/pull/309887

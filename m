@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.streamz: fix by adding missing test dependencies
-Date: Sat, 11 May 2024 08:46:25 +0000
-Message-ID: <310780.c2105637748@nixpkgs.nixlore.dev>
-In-Reply-To: <310780@nixpkgs.nixlore.dev>
-References: <310780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Package.duckduckgo-search: fix build failure
+Date: Sat, 11 May 2024 08:46:32 +0000
+Message-ID: <310576.merged.1715417192@nixpkgs.nixlore.dev>
+In-Reply-To: <310576@nixpkgs.nixlore.dev>
+References: <310576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310780#issuecomment-2105637748
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310576
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310780` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.streamz
-- python311Packages.streamz.dist
-- python312Packages.streamz
-- python312Packages.streamz.dist
+Merged into master as dc0cdbd213a49ee9dcf27deaf957bee5f2028f1d.

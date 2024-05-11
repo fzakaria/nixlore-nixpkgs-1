@@ -1,32 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers-list: create a field `inactivityReason`
-Date: Sat, 11 May 2024 16:17:52 +0000
-Message-ID: <310759.c2105944755@nixpkgs.nixlore.dev>
-In-Reply-To: <310759@nixpkgs.nixlore.dev>
-References: <310759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planify: 4.7 -> 4.7.2
+Date: Sat, 11 May 2024 16:20:35 +0000
+Message-ID: <310879.merged.1715444435@nixpkgs.nixlore.dev>
+In-Reply-To: <310879@nixpkgs.nixlore.dev>
+References: <310879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310759#issuecomment-2105944755
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310879
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why?
-
-Routinely I am bumping on code maintained by inactive people. https://github.com/NixOS/nixpkgs/issues/290642
-
-Recently I am refactoring SDL and Guile libraries, and it is not hard to find people that are at least two years away from Nixpkgs.
-
-It would be easier to have some help from Nixpkgs machinery to detect them.
-
-----------
-
-> If they are marked passively, they may not want to be disturbed, but this behavior may lead to more inactivity. 
-
-The idea is to mark cases of long term inactivity. 
-Also they are also free to return, just by updating the field.
-
-> It's good to use this to remind the maintainer or help remove inactive ones, but it also deserves more consideration.
-
-Agreed.
+Merged into master as 3671a682e950de9ed475d17c435ad164342c8c9d.

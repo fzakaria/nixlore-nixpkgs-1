@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] libpkgconf: 2.1.1 -> 2.2.0
-Date: Sat, 11 May 2024 19:52:23 +0000
-Message-ID: <310914.patch.d61be05c4158@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] stalwart-mail: 0.8.0 -> 0.8.1
+Date: Sat, 11 May 2024 19:52:24 +0000
+Message-ID: <310914.patch.aa9ea1664e4e@nixpkgs.nixlore.dev>
 In-Reply-To: <310914@nixpkgs.nixlore.dev>
 References: <310914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310914/commits/d61be05c415861adcbb9389b216080eec0224f80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310914/commits/aa9ea1664e4eb26a1f38753acd5d50816ce03511
 X-GitHub-Login: cig0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libpkgconf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/stalwart-mail/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libpkgconf/package.nix b/pkgs/by-name/li/libpkgconf/package.nix
-index bfa79f3c2532..ffeb136862df 100644
---- a/pkgs/by-name/li/libpkgconf/package.nix
-+++ b/pkgs/by-name/li/libpkgconf/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pkgconf";
--  version = "2.1.1";
-+  version = "2.2.0";
- 
-   src = fetchurl {
-     url = "https://distfiles.dereferenced.org/pkgconf/pkgconf-${finalAttrs.version}.tar.xz";
--    hash = "sha256-OiJPKszwkbd6V4Exbie57juoLAg8wuU54IlAtopE/sU=";
-+    hash = "sha256-sG/2OoNTaqjC9kIvqArUXkgz9ZAmb+sU6t3+HUyFPGk=";
+diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+index 8fb02098f0b5..d021afe01f64 100644
+--- a/pkgs/by-name/st/stalwart-mail/package.nix
++++ b/pkgs/by-name/st/stalwart-mail/package.nix
+@@ -22,7 +22,7 @@ let
+   # See upstream issue for rocksdb 9.X support
+   # https://github.com/stalwartlabs/mail-server/issues/407
+   rocksdb = rocksdb_8_11;
+-  version = "0.8.0";
++  version = "0.8.1";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "stalwart-mail";
+@@ -32,11 +32,11 @@ rustPlatform.buildRustPackage {
+     owner = "stalwartlabs";
+     repo = "mail-server";
+     rev = "v${version}";
+-    hash = "sha256-V6Gl59938AplFW7pbrbGWB42+zRQBEaTUSW0+TMBo8I=";
++    hash = "sha256-al2+/+HPbjJ30rju2ih/yFZgmTdO2bQ6jDv+dtoIqsc=";
+     fetchSubmodules = true;
    };
  
-   outputs = [ "out" "lib" "dev" "man" "doc" ];
+-  cargoHash = "sha256-LWA08GNCrDlSwcSAlAi58OkoLs41fL6J5DPCsacozsM=";
++  cargoHash = "sha256-ek9vPo/M4peDcDkfzjXoKlJ+gFZUiREwNflOKEJNaWQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config

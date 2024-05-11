@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 2781 -> 2843
-Date: Sat, 11 May 2024 03:44:56 +0000
-Message-ID: <310743.patch.e94a2d47cd36@nixpkgs.nixlore.dev>
-In-Reply-To: <310743@nixpkgs.nixlore.dev>
-References: <310743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dosbox-staging: 0.80.1 -> 0.81.1
+Date: Sat, 11 May 2024 03:47:27 +0000
+Message-ID: <310664.rc1597347218@nixpkgs.nixlore.dev>
+In-Reply-To: <310664.rc1597198069@nixpkgs.nixlore.dev>
+References: <310664@nixpkgs.nixlore.dev> <310664.rc1597198069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310743/commits/e94a2d47cd363499696679f297eaddca9d13366f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#discussion_r1597347218
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+> @@ -32,67 +32,15 @@
+> [...]
+> -    hash = "sha256-I90poBeLSq1c8PXyjrx7/UcbfqFNnnNiXfJdWhLPGMc=";
+> +    hash = "sha256-NP/p/eHbRjfdMwQBC9OAL01pmlHDiYq2OO2KgFWHero=";
+>    };
+>  
+> -  patches = [
+> -    # Pull missind SDL2_net dependency:
+> -    #   https://github.com/dosbox-staging/dosbox-staging/pull/2358
+> -    (fetchpatch {
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index b88f06f9ab4d..8b888d2bce38 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -72,13 +72,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "2781";
-+  version = "2843";
- 
-   src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-a+Ji8h0Yh52pGnDsrJSgfG5kdMDAmhEQ6YKdtZRc7S8=";
-+    hash = "sha256-wT/E4osmhZUSSW73DoNTs5BMTa1yU4E2mDpwiS0pEQc=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+Done. Thanks.

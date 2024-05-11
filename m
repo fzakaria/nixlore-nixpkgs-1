@@ -1,18 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "feathecutie" <feathecutie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: fix build, add update script, update to 0.2.8
-Date: Sat, 11 May 2024 22:56:21 +0000
-Message-ID: <310927.c2106050987@nixpkgs.nixlore.dev>
-In-Reply-To: <310927@nixpkgs.nixlore.dev>
-References: <310927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby: 0.10.0 -> 0.11.0
+Date: Sat, 11 May 2024 22:58:16 +0000
+Message-ID: <310765.c2106051263@nixpkgs.nixlore.dev>
+In-Reply-To: <310765@nixpkgs.nixlore.dev>
+References: <310765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310927#issuecomment-2106050987
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310765#issuecomment-2106051263
+X-GitHub-Login: feathecutie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like pillow needs to be relaxed too:
-
-       > Checking runtime dependencies for backgroundremover-0.2.8-py3-none-any.whl
-       >   - pillow<10.0.0,>=8.1.1 not satisfied by version 10.3.0
+This segfaults by itself because of tabby's strict version requirements of `llama-cpp`, but seems to work absolutely perfectly in combination with https://github.com/NixOS/nixpkgs/pull/310743.

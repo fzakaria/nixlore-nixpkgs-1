@@ -1,204 +1,55 @@
-From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
+From: "trishtzy" <trishtzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.miasm: init at 0.1.5-unstable-2024-04-28
-Date: Sat, 11 May 2024 09:11:46 +0000
-Message-ID: <310791.patch.8453b72834b6@nixpkgs.nixlore.dev>
-In-Reply-To: <310791@nixpkgs.nixlore.dev>
-References: <310791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goose: 3.19.2 -> 3.20.0
+Date: Sat, 11 May 2024 09:12:09 +0000
+Message-ID: <310792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310791/commits/8453b72834b6f90d84915957409763ecb373008d
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310792
+X-GitHub-Login: trishtzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-setup.py-use-valid-semver.patch      | 26 ++++++++
- ...002-core-remove-IDAPython-dependency.patch | 65 +++++++++++++++++++
- .../python-modules/miasm/default.nix          | 58 +++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 151 insertions(+)
- create mode 100644 pkgs/development/python-modules/miasm/0001-setup.py-use-valid-semver.patch
- create mode 100644 pkgs/development/python-modules/miasm/0002-core-remove-IDAPython-dependency.patch
- create mode 100644 pkgs/development/python-modules/miasm/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/miasm/0001-setup.py-use-valid-semver.patch b/pkgs/development/python-modules/miasm/0001-setup.py-use-valid-semver.patch
-new file mode 100644
-index 000000000000..ac98a5fc4d30
---- /dev/null
-+++ b/pkgs/development/python-modules/miasm/0001-setup.py-use-valid-semver.patch
-@@ -0,0 +1,26 @@
-+From c85780ce97798f332d627bd44cbbfa19c9ea565e Mon Sep 17 00:00:00 2001
-+From: Moritz Sanft <58110325+msanft@users.noreply.github.com>
-+Date: Sat, 11 May 2024 11:03:34 +0200
-+Subject: [PATCH] setup.py: use valid semver
-+
-+Signed-off-by: Moritz Sanft <58110325+msanft@users.noreply.github.com>
-+---
-+ setup.py | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/setup.py b/setup.py
-+index e1e54434..98e29fee 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -314,7 +314,7 @@ def build_all():
-+         try:
-+             s = setup(
-+                 name = "miasm",
-+-                version = __import__("miasm").VERSION,
-++                version = "v0.0.0",
-+                 packages = packages,
-+                 data_files=[("", ["README.md"])],
-+                 package_data = {
-+-- 
-+2.44.0
-+
-diff --git a/pkgs/development/python-modules/miasm/0002-core-remove-IDAPython-dependency.patch b/pkgs/development/python-modules/miasm/0002-core-remove-IDAPython-dependency.patch
-new file mode 100644
-index 000000000000..20262d8102b1
---- /dev/null
-+++ b/pkgs/development/python-modules/miasm/0002-core-remove-IDAPython-dependency.patch
-@@ -0,0 +1,65 @@
-+From fd2a6b2899c8b836a086b43ec9ebccf726f71ec4 Mon Sep 17 00:00:00 2001
-+From: Moritz Sanft <58110325+msanft@users.noreply.github.com>
-+Date: Sat, 11 May 2024 11:04:19 +0200
-+Subject: [PATCH] core: remove IDAPython dependency
-+
-+Signed-off-by: Moritz Sanft <58110325+msanft@users.noreply.github.com>
-+---
-+ miasm/core/bin_stream_ida.py | 45 ------------------------------------
-+ 1 file changed, 45 deletions(-)
-+ delete mode 100644 miasm/core/bin_stream_ida.py
-+
-+diff --git a/miasm/core/bin_stream_ida.py b/miasm/core/bin_stream_ida.py
-+deleted file mode 100644
-+index 15bd9d8b..00000000
-+--- a/miasm/core/bin_stream_ida.py
-++++ /dev/null
-+@@ -1,45 +0,0 @@
-+-from builtins import range
-+-from idc import get_wide_byte, get_segm_end
-+-from idautils import Segments
-+-from idaapi import is_mapped
-+-
-+-from miasm.core.utils import int_to_byte
-+-from miasm.core.bin_stream import bin_stream_str
-+-
-+-
-+-class bin_stream_ida(bin_stream_str):
-+-    """
-+-    bin_stream implementation for IDA
-+-
-+-    Don't generate xrange using address computation:
-+-    It can raise error on overflow 7FFFFFFF with 32 bit python
-+-    """
-+-    def _getbytes(self, start, l=1):
-+-        out = []
-+-        for ad in range(l):
-+-            offset = ad + start + self.base_address
-+-            if not is_mapped(offset):
-+-                raise IOError(f"not enough bytes @ offset {offset:x}")
-+-            out.append(int_to_byte(get_wide_byte(offset)))
-+-        return b''.join(out)
-+-
-+-    def readbs(self, l=1):
-+-        if self.offset + l > self.l:
-+-            raise IOError("not enough bytes")
-+-        content = self.getbytes(self.offset)
-+-        self.offset += l
-+-        return content
-+-
-+-    def __str__(self):
-+-        raise NotImplementedError('Not fully functional')
-+-
-+-    def setoffset(self, val):
-+-        self.offset = val
-+-
-+-    def getlen(self):
-+-        # Lazy version
-+-        if hasattr(self, "_getlen"):
-+-            return self._getlen
-+-        max_addr = get_segm_end(list(Segments())[-1]  - (self.offset - self.base_address))
-+-        self._getlen = max_addr
-+-        return max_addr
-+-- 
-+2.44.0
-+
-diff --git a/pkgs/development/python-modules/miasm/default.nix b/pkgs/development/python-modules/miasm/default.nix
-new file mode 100644
-index 000000000000..4d220bf97662
---- /dev/null
-+++ b/pkgs/development/python-modules/miasm/default.nix
-@@ -0,0 +1,58 @@
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, lib
-+, future
-+, gcc
-+, llvmlite
-+, parameterized
-+, pycparser
-+, pyparsing
-+, z3-solver
-+, setuptools
-+}:
-+let
-+  commit = "90dc1671b59077ee27c3d44d9d536d6659eb3bbe";
-+in
-+buildPythonPackage rec {
-+  pname = "miasm";
-+  version = "0.1.5-unstable-2024-04-28";
-+
-+  pyproject = true;
-+  build-system = [ setuptools ];
-+
-+  src = fetchFromGitHub {
-+    owner = "cea-sec";
-+    repo = "miasm";
-+    rev = commit;
-+    hash = "sha256-nkRcirJLmTwSL7lwd+Yk6mteU3YPnm5ekJ4eFF5FmYo=";
-+  };
-+
-+  patches = [
-+    #  Use a valid semver as now required by setuptools
-+    ./0001-setup.py-use-valid-semver.patch
-+
-+    # Removes the (unfree) IDAPython dependency
-+    ./0002-core-remove-IDAPython-dependency.patch
-+  ];
-+
-+  dependencies = [
-+    future
-+    llvmlite
-+    parameterized
-+    pycparser
-+    pyparsing
-+    z3-solver
-+  ];
-+
-+  buildInputs = [ gcc ];
-+
-+  pythonImportsCheck = [ "miasm" ];
-+
-+  meta = {
-+    description = "Reverse engineering framework in Python";
-+    homepage = "https://github.com/cea-sec/miasm";
-+    changelog = "https://github.com/cea-sec/miasm/blob/${commit}/CHANGELOG.md";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ msanft ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7f54378c13b7..7f5f3f342ffb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7389,6 +7389,8 @@ self: super: with self; {
- 
-   mhcgnomes = callPackage ../development/python-modules/mhcgnomes { };
- 
-+  miasm = callPackage ../development/python-modules/miasm { };
-+
-   miauth = callPackage ../development/python-modules/miauth { };
- 
-   micawber = callPackage ../development/python-modules/micawber { };
+https://github.com/pressly/goose/compare/v3.19.2...v3.20.0
+
+I updated the version to 3.20.0 and I fixed the version tag to correctly pass the version to goose.
+
+Upstream has changed how they handle integration tests, which means we do not need to disable them in `postPatch`.
+
+We do not need to run integration tests as it requires docker.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310792
+base-commit: 0d67b5508d11f4c5314df646cb92a5a7863f8fbd

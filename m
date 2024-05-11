@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: diagram explaining what it means for a dependency to be propagated
-Date: Sun, 28 Apr 2024 22:32:13 +0000
-Message-ID: <271797.c2081681330@nixpkgs.nixlore.dev>
-In-Reply-To: <271797@nixpkgs.nixlore.dev>
-References: <271797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-mtg: 1.6.57 -> 1.6.58
+Date: Sat, 11 May 2024 16:27:30 +0000
+Message-ID: <271791.c2105946944@nixpkgs.nixlore.dev>
+In-Reply-To: <271791@nixpkgs.nixlore.dev>
+References: <271791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797#issuecomment-2081681330
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271791#issuecomment-2105946944
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At line 264, the reference to `strictDeps`  was removed. Is this intentional?
+Result of `nixpkgs-review pr 271791` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- forge-mtg

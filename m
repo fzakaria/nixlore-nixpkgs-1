@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] python313: 3.13.0a6 -> 3.13.0b1
-Date: Sat, 11 May 2024 00:37:00 +0000
-Message-ID: <310353.merged.1715387820@nixpkgs.nixlore.dev>
-In-Reply-To: <310353@nixpkgs.nixlore.dev>
-References: <310353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.20.0 -> 4.20.1
+Date: Sat, 11 May 2024 00:42:15 +0000
+Message-ID: <310207.c2105412111@nixpkgs.nixlore.dev>
+In-Reply-To: <310207@nixpkgs.nixlore.dev>
+References: <310207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310353
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310207#issuecomment-2105412111
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as b8980909418a3a3dae9465b2f338a63271c76d07.
+`samba.passthru.tests.pkg-config` is failing, but that also happens on master
+
+@ofborg build samba samba.passthru.tests.version

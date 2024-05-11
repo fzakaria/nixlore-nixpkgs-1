@@ -1,19 +1,35 @@
-From: "cig0" <cig0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lmstudio: 0.2.22 -> 0.2.23
-Date: Sat, 11 May 2024 20:00:28 +0000
-Message-ID: <310914.c2106005773@nixpkgs.nixlore.dev>
-In-Reply-To: <310914@nixpkgs.nixlore.dev>
-References: <310914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.mechanize: 0.4.9 -> 0.4.10
+Date: Sat, 11 May 2024 20:04:30 +0000
+Message-ID: <310916.c2106006804@nixpkgs.nixlore.dev>
+In-Reply-To: <310916@nixpkgs.nixlore.dev>
+References: <310916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310914#issuecomment-2106005773
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310916#issuecomment-2106006804
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi everyone,
-This is my first attempt to contribute to `Nixpkgs`.
-While I thoroughly read the contribution guidelines, this PR will undoubtedly be lacking in many ways - I beg you all for patience.
-I'm looking forward to learning from your observations!
-Thanks.
+Result of `nixpkgs-review pr 310916` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  17 packages built:
+
+- calibre
+- home-assistant-component-tests.abode
+- python311Packages.jaraco-abode
+- python311Packages.jaraco-abode.dist
+- python311Packages.jaraco-net
+- python311Packages.jaraco-net.dist
+- python311Packages.mechanize
+- python311Packages.mechanize.dist
+- python311Packages.weboob
+- python311Packages.weboob.dist
+- python312Packages.jaraco-abode
+- python312Packages.jaraco-abode.dist
+- python312Packages.jaraco-net
+- python312Packages.jaraco-net.dist
+- python312Packages.mechanize
+- python312Packages.mechanize.dist
+- unbook

@@ -1,23 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: add enableSystemd option
-Date: Sat, 11 May 2024 14:11:10 +0000
-Message-ID: <310830.rc1597454991@nixpkgs.nixlore.dev>
-In-Reply-To: <310830.rc1597450060@nixpkgs.nixlore.dev>
-References: <310830@nixpkgs.nixlore.dev> <310830.rc1597450060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform: --frozen -> --offline
+Date: Sat, 11 May 2024 14:11:43 +0000
+Message-ID: <310632.c2105829136@nixpkgs.nixlore.dev>
+In-Reply-To: <310632@nixpkgs.nixlore.dev>
+References: <310632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310830#discussion_r1597454991
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310632#issuecomment-2105829136
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-> @@ -95,6 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
->      ]))
->    ] ++ lib.optionals enableGeoLocation [
->      geoclue2
-> +  ] ++ lib.optionals enableSystemd [
-> +    systemdMinimal # libsystemd
+This would alleviate the need for many instances of workarounds:
 
-Generally in Nixpkgs people (not so much me) have been moving away from `lib.optional`, because it's apparently confusing to newcomers and easy to make mistakes with. (If you accidentally do `lib.optional cond [` in `buildInputs` you end up with a nested array which is omitted from `buildInputs`.)
+```
+pkgs/by-name/bu/bunbun/package.nix:    cargo update --offline
+pkgs/by-name/es/esbuild-config/package.nix:    cargo metadata --offline
+pkgs/by-name/ru/rustdesk-flutter/package.nix:    # Upstream lock file after running `cargo generate-lockfile --offline` and
+pkgs/tools/text/teip/default.nix:    cargo update --offline
+pkgs/servers/matrix-conduit/default.nix:    cargo update --offline -p rusqlite
+pkgs/tools/misc/bartib/default.nix:    cargo metadata --offline
+pkgs/tools/graphics/gifski/default.nix:    cargo metadata --offline
+pkgs/applications/display-managers/lemurs/default.nix:  preConfigure = "cargo update --offline";
+pkgs/tools/misc/kalker/default.nix:    cargo metadata --offline
+pkgs/tools/misc/pouf/default.nix:    cargo update --offline
+pkgs/applications/misc/slippy/default.nix:    cargo metadata --offline
+pkgs/applications/networking/irc/tiny/default.nix:    cargo metadata --offline
+pkgs/applications/networking/sync/celeste/default.nix:    cargo update --offline
+pkgs/development/compilers/rust/cargo-auditable.nix:      cargo update --offline
+pkgs/development/tools/rust/cargo-local-registry/default.nix:    cargo metadata --offline
+pkgs/development/tools/rust/sqlx-cli/default.nix:    cargo metadata --offline > /dev/null
+pkgs/development/python-modules/tokenizers/default.nix:    cargo update --offline
+pkgs/development/python-modules/quil/default.nix:    cargo metadata --offline
+```

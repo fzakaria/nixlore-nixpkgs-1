@@ -1,33 +1,48 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pkgsStatic.xorg.libpciaccess: mark unsupported
-Date: Sat, 11 May 2024 09:39:29 +0000
-Message-ID: <310802.patch.4fc3b0b3a4c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pkgsStatic.libdrm: fix build
+Date: Sat, 11 May 2024 09:39:30 +0000
+Message-ID: <310802.patch.ef0e3af8ef37@nixpkgs.nixlore.dev>
 In-Reply-To: <310802@nixpkgs.nixlore.dev>
 References: <310802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310802/commits/4fc3b0b3a4c75f91d87a811b9bd07ee7eee1b1bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310802/commits/ef0e3af8ef3710f623f3ef18e41aa7e7cc1c35a0
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not having Intel support is certainly not ideal, but it's better than
+nothing.
 ---
- pkgs/servers/x11/xorg/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/libdrm/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 246709dd1c1c..a6d7d7e6a7f0 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -422,6 +422,10 @@ self: super:
-       # https://gitlab.freedesktop.org/xorg/lib/libpciaccess/-/blob/master/configure.ac#L108-114
-       platforms = lib.fold (os: ps: ps ++ lib.platforms.${os}) []
-         [ "cygwin" "freebsd" "linux" "netbsd" "openbsd" "illumos" ];
-+      badPlatforms = [
-+        # mandatory shared library
-+        lib.systems.inspect.platformPatterns.isStatic
-+      ];
-     };
-   });
+diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
+index 8d8a932f4994..879120388146 100644
+--- a/pkgs/development/libraries/libdrm/default.nix
++++ b/pkgs/development/libraries/libdrm/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, lib, fetchurl, pkg-config, meson, ninja, docutils
+-, libpthreadstubs, libpciaccess
++, libpthreadstubs
++, withIntel ? lib.meta.availableOn stdenv.hostPlatform libpciaccess, libpciaccess
+ , withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind-light, valgrind-light
+ , gitUpdater
+ }:
+@@ -16,12 +17,14 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "bin" ];
  
+   nativeBuildInputs = [ pkg-config meson ninja docutils ];
+-  buildInputs = [ libpthreadstubs libpciaccess ]
++  buildInputs = [ libpthreadstubs ]
++    ++ lib.optional withIntel libpciaccess
+     ++ lib.optional withValgrind valgrind-light;
+ 
+   mesonFlags = [
+     "-Dinstall-test-programs=true"
+     "-Dcairo-tests=disabled"
++    (lib.mesonEnable "intel" withIntel)
+     (lib.mesonEnable "omap" stdenv.hostPlatform.isLinux)
+     (lib.mesonEnable "valgrind" withValgrind)
+   ] ++ lib.optionals stdenv.hostPlatform.isAarch [

@@ -1,49 +1,142 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "Ilya Epifanov" <mail@ilya.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inav-configurator: 5.1.0 -> 7.1.1, 6.1.0, versioned packaging
-Date: Sat, 11 May 2024 10:27:40 +0000
-Message-ID: <310815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inav-configurator: 5.1.0 -> 7.1.1, 6.1.0, added versioning
+Date: Sat, 11 May 2024 10:27:41 +0000
+Message-ID: <310815.patch.28f0c36ae716@nixpkgs.nixlore.dev>
+In-Reply-To: <310815@nixpkgs.nixlore.dev>
+References: <310815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310815/commits/28f0c36ae716a120de663006bdebdd7308f2ad8a
 X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also added 6.x branch for INAV 6 support
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../robotics/inav-configurator/default.nix    | 60 +++++++++++--------
+ pkgs/top-level/all-packages.nix               | 14 ++++-
+ 2 files changed, 48 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310815
-base-commit: 4749bf9498598eea7a03864513a4fa48dcc1f009
+diff --git a/pkgs/applications/science/robotics/inav-configurator/default.nix b/pkgs/applications/science/robotics/inav-configurator/default.nix
+index 364f5185d00a..23d91c3f719d 100644
+--- a/pkgs/applications/science/robotics/inav-configurator/default.nix
++++ b/pkgs/applications/science/robotics/inav-configurator/default.nix
+@@ -1,34 +1,44 @@
+-{ lib, stdenv, fetchurl, makeDesktopItem, copyDesktopItems, nwjs, wrapGAppsHook3, gsettings-desktop-schemas, gtk3 }:
++{ lib, stdenv, fetchurl, makeDesktopItem, copyDesktopItems, nwjs, wrapGAppsHook3, gsettings-desktop-schemas, version, hash, packed ? false }:
+ 
++let
++  shortVersion = lib.versions.major version;
++  bin_name = "inav-configurator";
++in
+ stdenv.mkDerivation rec {
+-  pname = "inav-configurator";
+-  version = "5.1.0";
++  pname = "${bin_name}-" + shortVersion;
++  inherit version;
+ 
+   src = fetchurl {
+     url = "https://github.com/iNavFlight/inav-configurator/releases/download/${version}/INAV-Configurator_linux64_${version}.tar.gz";
+-    sha256 = "sha256-ZvZxQICa5fnJBTx0aW/hqQCuhQW9MkcVa2sOjPYaPXM=";
++    inherit hash;
+   };
+ 
+-  icon = fetchurl {
+-    url = "https://raw.githubusercontent.com/iNavFlight/inav-configurator/bf3fc89e6df51ecb83a386cd000eebf16859879e/images/inav_icon_128.png";
+-    sha256 = "1i844dzzc5s5cr4vfpi6k2kdn8jiqq2n6c0fjqvsp4wdidwjahzw";
+-  };
++  postUnpack = ''
++    find -name "lib*.so" -delete
++    find -name "lib*.so.*" -delete
++  '';
+ 
+   nativeBuildInputs = [ copyDesktopItems wrapGAppsHook3 ];
+ 
+-  buildInputs = [ gsettings-desktop-schemas gtk3 ];
++  buildInputs = [ gsettings-desktop-schemas ];
+ 
+-  installPhase = ''
++  installPhase = let
++    icon = fetchurl {
++      url = "https://raw.githubusercontent.com/iNavFlight/inav-configurator/bf3fc89e6df51ecb83a386cd000eebf16859879e/images/inav_icon_128.png";
++      hash = "sha256-/EMleYuNk6s3lg4wYwXGUSLbppgmXrdJZkUX9n8jBMU=";
++    };
++  in ''
+     runHook preInstall
+ 
+     mkdir -p $out/bin \
+              $out/opt/${pname}
+ 
+-    cp -r inav-configurator $out/opt/inav-configurator/
+-    install -m 444 -D $icon $out/share/icons/hicolor/128x128/apps/${pname}.png
++    cp -r * $out/opt/${pname}/
++    install -m 444 -D ${icon} $out/share/icons/hicolor/128x128/apps/${pname}.png
+ 
+-    chmod +x $out/opt/inav-configurator/inav-configurator
+-    makeWrapper ${nwjs}/bin/nw $out/bin/${pname} --add-flags $out/opt/inav-configurator/inav-configurator
++    chmod +x $out/opt/${pname}/inav-configurator
++    makeWrapper ${nwjs}/bin/nw $out/bin/${pname} \
++                --add-flags $out/opt/${pname}${if packed then "/${bin_name}" else ""}
+ 
+     runHook postInstall
+   '';
+@@ -37,23 +47,23 @@ stdenv.mkDerivation rec {
+     name = pname;
+     exec = pname;
+     icon = pname;
+-    comment = "iNavFlight configuration tool";
+-    desktopName = "iNav Configurator";
++    comment = "INAV configuration tool " + version;
++    desktopName = "INAV Configurator " + version;
+     genericName = "Flight controller configuration tool";
+   };
+ 
+-  meta = with lib; {
+-    description = "INav flight control system configuration tool";
+-    mainProgram = "inav-configurator";
++  meta = {
++    description = "The INAV flight control system configuration tool";
++    mainProgram = pname;
+     longDescription = ''
+-      A crossplatform configuration tool for the iNav flight control system.
+-      Various types of aircraft are supported by the tool and by iNav, e.g.
++      A crossplatform configuration tool for the INAV flight control system.
++      Various types of aircraft are supported by the tool and by INAV, e.g.
+       quadcopters, hexacopters, octocopters and fixed-wing aircraft.
+     '';
+     homepage = "https://github.com/iNavFlight/inav/wiki";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ tilcreator wucke13 ];
+-    platforms = platforms.linux;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ tilcreator wucke13 ilya-epifanov ];
++    platforms = lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c505e186ee67..0a2c71d48fa6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38983,7 +38983,19 @@ with pkgs;
+ 
+   emuflight-configurator = callPackage ../applications/science/robotics/emuflight-configurator { };
+ 
+-  inav-configurator = callPackage ../applications/science/robotics/inav-configurator { };
++  inav-configurator7 = callPackage ../applications/science/robotics/inav-configurator {
++    version = "7.1.1";
++    hash = "sha256-lKQ/qkePKlAIrqQ4CNvTb4ccNh36p3tZr118W23ueLo=";
++  };
++  inav-configurator6 = callPackage ../applications/science/robotics/inav-configurator {
++    version = "6.1.0";
++    hash = "sha256-HIicfkPM824+T+zNWK9l6VDZd9Yt/1fVTQjYqfqoUSs=";
++  };
++  inav-configurator5 = callPackage ../applications/science/robotics/inav-configurator {
++    version = "5.1.0";
++    hash = "sha256-ZvZxQICa5fnJBTx0aW/hqQCuhQW9MkcVa2sOjPYaPXM=";
++    packed = true;
++  };
+ 
+   mission-planner = callPackage ../applications/science/robotics/mission-planner { };
+ 

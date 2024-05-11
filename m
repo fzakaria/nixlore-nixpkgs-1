@@ -1,83 +1,96 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.pcffont: init at 0.0.11
-Date: Sat, 11 May 2024 08:30:36 +0000
-Message-ID: <310779.patch.bdfc362110ac@nixpkgs.nixlore.dev>
-In-Reply-To: <310779@nixpkgs.nixlore.dev>
-References: <310779@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/49] deepin.qt6platform-plugins: init at 6.0.16
+Date: Sat, 11 May 2024 08:30:37 +0000
+Message-ID: <310778.patch.702ee1d7403e@nixpkgs.nixlore.dev>
+In-Reply-To: <310778@nixpkgs.nixlore.dev>
+References: <310778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310779/commits/bdfc362110acc5e57b2caaf79c96b93acf877cfb
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310778/commits/702ee1d7403ef564dcbe3aca980cc435e129b372
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pcffont/default.nix        | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pcffont/default.nix
+ pkgs/desktops/deepin/default.nix              |  1 +
+ .../library/qt6platform-plugins/default.nix   | 58 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/library/qt6platform-plugins/default.nix
 
-diff --git a/pkgs/development/python-modules/pcffont/default.nix b/pkgs/development/python-modules/pcffont/default.nix
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index a478e3608c5e..c41b640b5035 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -28,6 +28,7 @@ let
+     dtk6widget = callPackage ./library/dtk6widget { };
+     dtk6declarative = callPackage ./library/dtk6declarative { };
+     dtk6systemsettings = callPackage ./library/dtk6systemsettings { };
++    qt6platform-plugins = callPackage ./library/qt6platform-plugins { };
+ 
+     #### CORE
+     deepin-kwin = callPackage ./core/deepin-kwin { };
+diff --git a/pkgs/desktops/deepin/library/qt6platform-plugins/default.nix b/pkgs/desktops/deepin/library/qt6platform-plugins/default.nix
 new file mode 100644
-index 000000000000..7c4c0ca54dd3
+index 000000000000..c5c7d7f6e98e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pcffont/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
++++ b/pkgs/desktops/deepin/library/qt6platform-plugins/default.nix
+@@ -0,0 +1,58 @@
++{ stdenv
++, lib
 +, fetchFromGitHub
-+, hatchling
-+, bdffont
-+, pytestCheckHook
-+, nix-update-script
++, fetchpatch
++, cmake
++, pkg-config
++, mtdev
++, cairo
++, xorg
++, qt6Packages
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pcffont";
-+  version = "0.0.11";
-+  pyproject = true;
++stdenv.mkDerivation rec {
++  pname = "qt6platform-plugins";
++  version = "6.0.16";
 +
 +  src = fetchFromGitHub {
-+    owner = "TakWolf";
-+    repo = "pcffont";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-gu9niWxYTw3rcA++z8B+MdKp5XaqAGjmvd+PdSDosfg=";
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    hash = "sha256-0/hwsdB0UNzlekxfdKeItW2lXTMTzEtBR2hS153woLo=";
 +  };
 +
-+  build-system = [
-+    hatchling
++  patches = [
++    (fetchpatch {
++      name = "support-to-qt_6_7_1.patch";
++      url = "https://github.com/linuxdeepin/qt6platform-plugins/commit/88ba963d11355391d62501cd5a6da9e3d5e9ddce.patch";
++      hash = "sha256-9NiKIdY9PXBYgKQGRf5pFV+tNrHe7BjbVrnwII9lLFI=";
++    })
 +  ];
 +
-+  dependencies = [
-+    bdffont
++  nativeBuildInputs = [
++    cmake
++    pkg-config
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  buildInputs = [
++    mtdev
++    cairo
++    xorg.libSM
++    qt6Packages.qtbase
 +  ];
 +
-+  pythonImportsCheck = [ "pcffont" ];
++  cmakeFlags = [
++    "-DDTK_VERSION=${version}"
++    "-DINSTALL_PATH=${placeholder "out"}/${qt6Packages.qtbase.qtPluginPrefix}/platforms"
++  ];
 +
-+  passthru.updateScript = nix-update-script { };
++  dontWrapQtApps = true;
 +
 +  meta = {
-+    description = "Library for manipulating Portable Compiled Format (PCF) fonts";
-+    homepage = "https://github.com/TakWolf/pcffont";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
++    description = "Qt platform plugins for DDE";
++    homepage = "https://github.com/linuxdeepin/qt6platform-plugins";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = lib.teams.deepin.members;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c379980ba17..de81617d310b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1338,6 +1338,8 @@ self: super: with self; {
- 
-   paddlepaddle = callPackage ../development/python-modules/paddlepaddle { };
- 
-+  pcffont = callPackage ../development/python-modules/pcffont { };
-+
-   pueblo = callPackage ../development/python-modules/pueblo { };
- 
-   pulumi = callPackage ../development/python-modules/pulumi { inherit (pkgs) pulumi; };

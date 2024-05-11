@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Mjb141" <Mjb141@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dash: use new python naming scheme, clean up
-Date: Sat, 11 May 2024 15:32:01 +0000
-Message-ID: <308889.c2105933996@nixpkgs.nixlore.dev>
-In-Reply-To: <308889@nixpkgs.nixlore.dev>
-References: <308889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] warp-terminal: 0.2024.04.16.08.02.stable_00 -> 0.2024.05.07.08.02.stable_02
+Date: Sat, 11 May 2024 16:15:57 +0000
+Message-ID: <308877.c2105944257@nixpkgs.nixlore.dev>
+In-Reply-To: <308877@nixpkgs.nixlore.dev>
+References: <308877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308889#issuecomment-2105933996
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308877#issuecomment-2105944257
+X-GitHub-Login: Mjb141
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.dash python311Packages.dash
+Can this one receive some love and attention, the current version is weeks old. Need new maintainers perhaps?

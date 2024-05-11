@@ -1,33 +1,23 @@
-From: "Kartik Gokte" <ksgokte@gmail.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/76] grafanaPlugins.grafana-oncall-app: 1.7.1 -> 1.8.5
-Date: Fri, 10 May 2024 23:54:15 +0000
-Message-ID: <310701.patch.8c7405f0a4b3@nixpkgs.nixlore.dev>
-In-Reply-To: <310701@nixpkgs.nixlore.dev>
-References: <310701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pprof: unstable-2024-02-27 -> 0-unstable-2024-05-09
+Date: Sat, 11 May 2024 00:03:35 +0000
+Message-ID: <310619.rc1597307945@nixpkgs.nixlore.dev>
+In-Reply-To: <310619.rc1597289391@nixpkgs.nixlore.dev>
+References: <310619@nixpkgs.nixlore.dev> <310619.rc1597289391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701/commits/8c7405f0a4b334cccb25f62824fe38225269e3d1
-X-GitHub-Login: bwkam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310619#discussion_r1597307945
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/grafana/plugins/grafana-oncall-app/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/profiling/pprof/default.nix b/pkgs/development/tools/profiling/pprof/default.nix
+> @@ -5,20 +5,19 @@
+>  
+>  buildGoModule rec {
+>    pname = "pprof";
+> -  version = "unstable-2024-02-27";
+> +  version = "unstable-2024-05-09";
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
-index 893a46e87f78..a1d67c5283a5 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
-@@ -3,8 +3,8 @@
- grafanaPlugin {
-   pname = "grafana-oncall-app";
-   versionPrefix = "v";
--  version = "1.7.1";
--  zipHash = "sha256-G3QZq26fzv6sJ5j7QKdPPXhEj95iounZO+Ak8cXZDLc=";
-+  version = "1.8.5";
-+  zipHash = "sha256-HuZYHPTWm0EPKQbmapALK2j+PzM+J7gcWM9w8vU2yI0=";
-   meta = with lib; {
-     description = "Developer-friendly incident response for Grafana";
-     license = licenses.agpl3Only;
+Fixed. Added the missing `0-` prefix.

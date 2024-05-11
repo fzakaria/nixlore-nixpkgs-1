@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.2.6 -> 3.2.7
-Date: Sat, 11 May 2024 08:05:36 +0000
-Message-ID: <310720.merged.1715414736@nixpkgs.nixlore.dev>
-In-Reply-To: <310720@nixpkgs.nixlore.dev>
-References: <310720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] gnome.gnome-shell: Fix screencast proxy bus name
+Date: Sat, 11 May 2024 08:05:41 +0000
+Message-ID: <310768.c2105626259@nixpkgs.nixlore.dev>
+In-Reply-To: <310768@nixpkgs.nixlore.dev>
+References: <310768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310720
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310768#issuecomment-2105626259
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 120196d4985cbf604b0043e330cf047c5556374a.
+@ofborg test gnome

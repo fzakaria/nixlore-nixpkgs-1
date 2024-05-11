@@ -1,23 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pykdtree: relax build-system numpy; unbreak
-Date: Sat, 11 May 2024 07:42:43 +0000
-Message-ID: <310753.rc1597388005@nixpkgs.nixlore.dev>
-In-Reply-To: <310753.rc1597376795@nixpkgs.nixlore.dev>
-References: <310753@nixpkgs.nixlore.dev> <310753.rc1597376795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.setuptools-gettext: use pyproject, clean up, adopt
+Date: Sat, 11 May 2024 07:43:00 +0000
+Message-ID: <310594.c2105619357@nixpkgs.nixlore.dev>
+In-Reply-To: <310594@nixpkgs.nixlore.dev>
+References: <310594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310753#discussion_r1597388005
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310594#issuecomment-2105619357
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pykdtree/default.nix b/pkgs/development/python-modules/pykdtree/default.nix
-> @@ -24,6 +24,10 @@ buildPythonPackage rec {
->      hash = "sha256-zCCypnxkBWSFoxTSwrbbo1SvfuHI+42uG+byk2o3Q0E=";
->    };
-> 
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml --replace "numpy>=2.0.0rc1,<3" "numpy"
+Result of `nixpkgs-review pr 310594` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`pythonRelaxDepsHook` doesn't apply to build-system modules, i believe.
+  25 packages built:
+
+- breezy (python311Packages.breezy)
+- breezy.dist (python311Packages.breezy.dist)
+- cabal2nix
+- dep2nix
+- devpi-client
+- devpi-client.dist
+- flatpak-builder
+- flatpak-builder.doc
+- flatpak-builder.installedTests
+- flatpak-builder.man
+- haskellPackages.cabal2nix-unstable
+- hydra_unstable
+- luarocks-packages-updater
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- nix-update-source.dist
+- python311Packages.check-manifest
+- python311Packages.check-manifest.dist
+- python311Packages.setuptools-gettext
+- python311Packages.setuptools-gettext.dist
+- silver-platter
+- silver-platter.dist
+- vcstool
+- vcstool.dist

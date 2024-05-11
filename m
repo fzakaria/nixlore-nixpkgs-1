@@ -1,43 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.setuptools-gettext: use pyproject, clean up, adopt
-Date: Sat, 11 May 2024 07:43:00 +0000
-Message-ID: <310594.c2105619357@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 07:45:06 +0000
+Message-ID: <310594.r2051128859@nixpkgs.nixlore.dev>
 In-Reply-To: <310594@nixpkgs.nixlore.dev>
 References: <310594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310594#issuecomment-2105619357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310594#pullrequestreview-2051128859
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310594` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  25 packages built:
+Change looks good to me.
 
-- breezy (python311Packages.breezy)
-- breezy.dist (python311Packages.breezy.dist)
-- cabal2nix
-- dep2nix
-- devpi-client
-- devpi-client.dist
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- haskellPackages.cabal2nix-unstable
-- hydra_unstable
-- luarocks-packages-updater
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- nix-update-source.dist
-- python311Packages.check-manifest
-- python311Packages.check-manifest.dist
-- python311Packages.setuptools-gettext
-- python311Packages.setuptools-gettext.dist
-- silver-platter
-- silver-platter.dist
-- vcstool
-- vcstool.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

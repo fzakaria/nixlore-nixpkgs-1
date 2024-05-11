@@ -1,15 +1,15 @@
 From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyradio: 0.9.3.4 -> 0.9.3.6
-Date: Sat, 11 May 2024 06:52:41 +0000
-Message-ID: <310610.merged.1715410361@nixpkgs.nixlore.dev>
-In-Reply-To: <310610@nixpkgs.nixlore.dev>
-References: <310610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] matrix-sliding-sync: 0.99.16 -> 0.99.17
+Date: Sat, 11 May 2024 06:53:12 +0000
+Message-ID: <310699.merged.1715410392@nixpkgs.nixlore.dev>
+In-Reply-To: <310699@nixpkgs.nixlore.dev>
+References: <310699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310699
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7201c99b502438062ad3a182b70f1fff8363ee8e.
+Merged into release-23.11 as 9f8bf7503bd85d5208575f4bd81c8b1fc999a468.

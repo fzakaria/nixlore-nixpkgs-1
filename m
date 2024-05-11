@@ -1,19 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: fix cross to executable host
-Date: Sat, 11 May 2024 17:47:42 +0000
-Message-ID: <310814.r2051239513@nixpkgs.nixlore.dev>
-In-Reply-To: <310814@nixpkgs.nixlore.dev>
-References: <310814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.play: unstable-2024-05-01 -> unstable-2024-05-05
+Date: Sat, 11 May 2024 17:49:58 +0000
+Message-ID: <310836.r2051239739@nixpkgs.nixlore.dev>
+In-Reply-To: <310836@nixpkgs.nixlore.dev>
+References: <310836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310814#pullrequestreview-2051239513
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310836#pullrequestreview-2051239739
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-TIL lib.systems.equals
-
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

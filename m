@@ -1,13 +1,13 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] wivrn: init at 0.15
-Date: Sat, 11 May 2024 15:15:27 +0000
-Message-ID: <299830.rc1597463350@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 15:16:15 +0000
+Message-ID: <299830.rc1597463501@nixpkgs.nixlore.dev>
 In-Reply-To: <299830.rc1597461840@nixpkgs.nixlore.dev>
 References: <299830@nixpkgs.nixlore.dev> <299830.rc1597461840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#discussion_r1597463350
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#discussion_r1597463501
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-+RTHS9ShicuzhiAVAXf38V6k4SVr+Bc2xUjpRWZoB0c=";
 > +  };
 
-WiVRn vendors a monado source and builds it in its build system, we override `FETCHCONTENT_SOURCE_DIR_MONADO`. WiVRn is allowed to be picky, and we want to match how it's built elsewhere. It's basically separate from the usual Monado build for now.
+That makes sense. Thanks for clarifying!

@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] update lua package set + several small fixes
-Date: Fri, 10 May 2024 23:27:12 +0000
-Message-ID: <305799.c2105378774@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 04:31:55 +0000
+Message-ID: <305799.c2105539933@nixpkgs.nixlore.dev>
 In-Reply-To: <305799@nixpkgs.nixlore.dev>
 References: <305799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305799#issuecomment-2105378774
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305799#issuecomment-2105539933
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It escaped me. I dont think it matters that much ? it's a leaf package. I wanted to get the deep changes into staging first.
-Then I can fix openresty and this one on master directly.
+Yes, it's probably worse that merging `master` into `staging-next` now gives a conflict in `pkgs/development/lua-modules/generated-packages.nix`, and I couldn't immediately see how to resolve it.

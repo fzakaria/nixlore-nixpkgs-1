@@ -1,50 +1,64 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pyslurm: remove patch; unbreak
-Date: Sat, 11 May 2024 02:42:54 +0000
-Message-ID: <310729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pyslurm: remove patch; unbreak
+Date: Sat, 11 May 2024 02:42:55 +0000
+Message-ID: <310729.patch.bb1ae84684d1@nixpkgs.nixlore.dev>
+In-Reply-To: <310729@nixpkgs.nixlore.dev>
+References: <310729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310729/commits/bb1ae84684d14f24f440559253196ec9e25722fd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-https://hydra.nixos.org/build/258102747/nixlog/1/tail
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyslurm/default.nix          | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310729
-base-commit: 8c810f6f55ed3175b54378707e283a0cb4ccd745
+diff --git a/pkgs/development/python-modules/pyslurm/default.nix b/pkgs/development/python-modules/pyslurm/default.nix
+index b910da5b69e2..f65aae69cded 100644
+--- a/pkgs/development/python-modules/pyslurm/default.nix
++++ b/pkgs/development/python-modules/pyslurm/default.nix
+@@ -1,8 +1,8 @@
+ { lib
+ , pythonOlder
+ , fetchFromGitHub
+-, fetchpatch
+ , buildPythonPackage
++, setuptools
+ , cython
+ , slurm
+ }:
+@@ -10,7 +10,7 @@
+ buildPythonPackage rec {
+   pname = "pyslurm";
+   version = "23.11.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -21,15 +21,16 @@ buildPythonPackage rec {
+     hash = "sha256-Qi0XftneKj7hdDiLY2hoRONRrPv49mfQlvlNkudH54Y=";
+   };
+ 
+-  patches = [ (fetchpatch {
+-    name = "remove-undeclared-KILL_JOB_ARRAY";
+-    url = "https://github.com/PySlurm/pyslurm/commit/f7a7d8beb8ceb4e4c1b248bab2ebb995dcae77e2.patch";
+-    hash = "sha256-kQLGiGzAhqP8Z6pObz9vdTRdITd12w7KuUDXsfyLIU8=";
+-  })];
++  nativeBuildInputs = [
++    setuptools
++  ];
+ 
+   buildInputs = [ cython slurm ];
+ 
+-  setupPyBuildFlags = [ "--slurm-lib=${lib.getLib slurm}/lib" "--slurm-inc=${lib.getDev slurm}/include" ];
++  env = {
++    SLURM_LIB_DIR = "${lib.getLib slurm}/lib";
++    SLURM_INCLUDE_DIR = "${lib.getDev slurm}/include";
++  };
+ 
+   # Test cases need /etc/slurm/slurm.conf and require a working slurm installation
+   doCheck = false;

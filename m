@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: 0.13.3 -> 0.14.3
-Date: Fri, 10 May 2024 23:53:47 +0000
-Message-ID: <310374.merged.1715385227@nixpkgs.nixlore.dev>
-In-Reply-To: <310374@nixpkgs.nixlore.dev>
-References: <310374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] python313: 3.13.0a6 -> 3.13.0b1
+Date: Sat, 11 May 2024 00:36:50 +0000
+Message-ID: <310353.r2051001098@nixpkgs.nixlore.dev>
+In-Reply-To: <310353@nixpkgs.nixlore.dev>
+References: <310353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310374
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310353#pullrequestreview-2051001098
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f4abadbe1593ebb727e799815255ecfd008cbec.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

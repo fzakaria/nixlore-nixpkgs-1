@@ -1,22 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.4.7 -> 6.4.8
-Date: Sat, 11 May 2024 08:14:08 +0000
-Message-ID: <310769.c2105629235@nixpkgs.nixlore.dev>
-In-Reply-To: <310769@nixpkgs.nixlore.dev>
-References: <310769@nixpkgs.nixlore.dev>
+Subject: hyperscan: replace with `vectorscan`
+Date: Sat, 11 May 2024 08:14:44 +0000
+Message-ID: <310772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310769#issuecomment-2105629235
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310772
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310769` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Issue description
 
-  4 packages built:
+Apparently, the great minds at Intel felt the need to turn a regex library proprietary: https://www.phoronix.com/news/Intel-Hyperscan-Now-Proprietary
 
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
+Shall we replace it with `vectorscan` (already packaged) like Fedora intends to? It claims to be API-compatible, is committed to FOSS and has cross-platform support (ARM for instance).
+
+Leveraging this could also make some packages compatible cross-platform and/or enable hyperscan configuration for more platforms.
+
+cc @avnik @fpletz @globin @nlewo @tnias @vlaci @0x4A6F @fabaff @magenbluten (maintainers of hyperscan/vectorscan and dependant packages)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310772

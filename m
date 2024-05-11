@@ -1,48 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.adext: refactor
-Date: Sat, 11 May 2024 22:41:05 +0000
-Message-ID: <310946.patch.47612dcc4046@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.adext: format with nixfmt
+Date: Sat, 11 May 2024 22:41:06 +0000
+Message-ID: <310946.patch.22312bf8f0fc@nixpkgs.nixlore.dev>
 In-Reply-To: <310946@nixpkgs.nixlore.dev>
 References: <310946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310946/commits/47612dcc404685ca9cb1dd15cb8401dadb456a1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310946/commits/22312bf8f0fc004cd9968c93a428f7c9c51926bb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/adext/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/adext/default.nix          | 25 ++++++++-----------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/adext/default.nix b/pkgs/development/python-modules/adext/default.nix
-index b30b47c3ef6d..016b7ef1c538 100644
+index 016b7ef1c538..01662f6d07fb 100644
 --- a/pkgs/development/python-modules/adext/default.nix
 +++ b/pkgs/development/python-modules/adext/default.nix
-@@ -9,20 +9,20 @@
- buildPythonPackage rec {
-   pname = "adext";
-   version = "0.4.3";
--  format = "setuptools";
-+  pyproject = true;
+@@ -1,9 +1,10 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, setuptools-scm
+-, alarmdecoder
+-, pytestCheckHook
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools-scm,
++  alarmdecoder,
++  pytestCheckHook,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "ajschmidt8";
--    repo = pname;
-+    repo = "adext";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-y8BvcSc3vD0FEWiyzW2Oh6PBS2Itjs2sz+9Dzh5yqSg=";
-+    hash = "sha256-y8BvcSc3vD0FEWiyzW2Oh6PBS2Itjs2sz+9Dzh5yqSg=";
+ buildPythonPackage rec {
+@@ -18,17 +19,11 @@ buildPythonPackage rec {
+     hash = "sha256-y8BvcSc3vD0FEWiyzW2Oh6PBS2Itjs2sz+9Dzh5yqSg=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools-scm
-   ];
+-  build-system = [
+-    setuptools-scm
+-  ];
++  build-system = [ setuptools-scm ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     alarmdecoder
-   ];
+-  dependencies = [
+-    alarmdecoder
+-  ];
++  dependencies = [ alarmdecoder ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "adext" ];
  

@@ -1,46 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ffmpeg, ffmpeg_5: add patches for CVE-2024-31578
-Date: Sat, 11 May 2024 21:03:35 +0000
-Message-ID: <310934.patch.c23f9d58ffa7@nixpkgs.nixlore.dev>
-In-Reply-To: <310934@nixpkgs.nixlore.dev>
-References: <310934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.accelerate: fix/skip failing darwin tests
+Date: Sat, 11 May 2024 21:05:37 +0000
+Message-ID: <310829.merged.1715461537@nixpkgs.nixlore.dev>
+In-Reply-To: <310829@nixpkgs.nixlore.dev>
+References: <310829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310934/commits/c23f9d58ffa775eb60c2b4cc69a732ec805a22a3
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310829
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 4209c05ce922..55f6709c1361 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -437,6 +437,11 @@ stdenv.mkDerivation (finalAttrs: {
-         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/99debe5f823f45a482e1dc08de35879aa9c74bd2";
-         hash = "sha256-+CQ9FXR6Vr/AmsbXFiCUXZcxKj1s8nInEdke/Oc/kUA=";
-       }
-+      {
-+        name = "CVE-2024-31578.patch";
-+        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/3bb00c0a420c3ce83c6fafee30270d69622ccad7";
-+        hash = "sha256-oZMZysBA+/gwaGEM1yvI+8wCadXWE7qLRL6Emap3b8Q=";
-+      }
-     ])
-     ++ (lib.optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
-       { # this can be removed post 6.1
-@@ -454,6 +459,11 @@ stdenv.mkDerivation (finalAttrs: {
-         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/99debe5f823f45a482e1dc08de35879aa9c74bd2";
-         hash = "sha256-+CQ9FXR6Vr/AmsbXFiCUXZcxKj1s8nInEdke/Oc/kUA=";
-       }
-+      {
-+        name = "CVE-2024-31578.patch";
-+        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/3bb00c0a420c3ce83c6fafee30270d69622ccad7";
-+        hash = "sha256-oZMZysBA+/gwaGEM1yvI+8wCadXWE7qLRL6Emap3b8Q=";
-+      }
-     ])
-     ++ (lib.optionals (lib.versionAtLeast version "7.0") [
-       {
+Merged into master as 010103c926a0a9f2475f0d1ea30ba35893ca3203.

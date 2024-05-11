@@ -1,21 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.16.6 -> 0.16.7
-Date: Sat, 11 May 2024 23:33:58 +0000
-Message-ID: <310828.r2051268135@nixpkgs.nixlore.dev>
-In-Reply-To: <310828@nixpkgs.nixlore.dev>
-References: <310828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.setuptools-gettext: 0.1.11 -> 0.1.14, enable with python312
+Date: Sat, 11 May 2024 23:34:13 +0000
+Message-ID: <310942.r2051268153@nixpkgs.nixlore.dev>
+In-Reply-To: <310942@nixpkgs.nixlore.dev>
+References: <310942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310828#pullrequestreview-2051268135
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310942#pullrequestreview-2051268153
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff and ofborg LGTM.
+LGTM, thanks.
 
-Thanks bot!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

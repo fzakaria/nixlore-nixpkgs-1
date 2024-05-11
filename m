@@ -1,22 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.streamz: fix by adding missing test dependencies
-Date: Sat, 11 May 2024 08:43:14 +0000
-Message-ID: <310780.c2105636858@nixpkgs.nixlore.dev>
-In-Reply-To: <310780@nixpkgs.nixlore.dev>
-References: <310780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.ollama: 0.1.9 -> 0.2.0, oterm: 0.2.7 -> 0.2.8
+Date: Sat, 11 May 2024 08:43:36 +0000
+Message-ID: <310777.c2105636940@nixpkgs.nixlore.dev>
+In-Reply-To: <310777@nixpkgs.nixlore.dev>
+References: <310777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310780#issuecomment-2105636858
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310777#issuecomment-2105636940
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310780` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 310777` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  6 packages built:
 
-- python311Packages.streamz
-- python311Packages.streamz.dist
-- python312Packages.streamz
-- python312Packages.streamz.dist
+- oterm
+- oterm.dist
+- python311Packages.ollama
+- python311Packages.ollama.dist
+- python312Packages.ollama
+- python312Packages.ollama.dist

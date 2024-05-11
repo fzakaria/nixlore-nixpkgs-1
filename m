@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.zigpy: disable problematic test on x86_64-linux
-Date: Sat, 11 May 2024 08:34:07 +0000
-Message-ID: <310738.merged.1715416447@nixpkgs.nixlore.dev>
-In-Reply-To: <310738@nixpkgs.nixlore.dev>
-References: <310738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ome_zarr: fix by disabling failing tests
+Date: Sat, 11 May 2024 08:34:16 +0000
+Message-ID: <310774.c2105634795@nixpkgs.nixlore.dev>
+In-Reply-To: <310774@nixpkgs.nixlore.dev>
+References: <310774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310738
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310774#issuecomment-2105634795
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5273fe2ee6cd0e2236150bd2dbd92caae7ccad6.
+Result of `nixpkgs-review pr 310774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- ome_zarr (python311Packages.ome-zarr)
+- ome_zarr.dist (python311Packages.ome-zarr.dist)
+- python312Packages.ome-zarr
+- python312Packages.ome-zarr.dist

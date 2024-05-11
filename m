@@ -1,49 +1,53 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] backgroundremover: 0.2.6 -> 0.2.8
-Date: Sat, 11 May 2024 20:43:30 +0000
-Message-ID: <310927.patch.c6fe69b3c10c@nixpkgs.nixlore.dev>
-In-Reply-To: <310927@nixpkgs.nixlore.dev>
-References: <310927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vte: reduce warning volume
+Date: Sat, 11 May 2024 20:44:27 +0000
+Message-ID: <310928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310927/commits/c6fe69b3c10cfeff52edb517741668abbeee8faf
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310928
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/by-name/ba/backgroundremover/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ba/backgroundremover/package.nix b/pkgs/by-name/ba/backgroundremover/package.nix
-index 3564193ce9a6..67c2f2eaa6a8 100644
---- a/pkgs/by-name/ba/backgroundremover/package.nix
-+++ b/pkgs/by-name/ba/backgroundremover/package.nix
-@@ -10,14 +10,14 @@ let
-   p = python3.pkgs;
-   self = p.buildPythonApplication rec {
-     pname = "backgroundremover";
--    version = "0.2.6";
-+    version = "0.2.8";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "nadermx";
-       repo = "backgroundremover";
-       rev = "v${version}";
--      hash = "sha256-dDOo7NPwvdfV+ae2oMUytCGC+2HF6xUI7dyKk2we23w=";
-+      hash = "sha256-LjVT4j0OzfbVSQgU0z/gzRTLm7N0RQRrfxtTugWwOxs=";
-     };
- 
-     models = runCommand "background-remover-models" {} ''
-@@ -34,7 +34,7 @@ let
- 
-     nativeBuildInputs = [ p.setuptools p.wheel p.pythonRelaxDepsHook ];
- 
--    pythonRelaxDeps = [ "torchvision" ];
-+    pythonRelaxDeps = [ "pillow" "torchvision" ];
- 
-     propagatedBuildInputs = [
-       p.certifi
+As noted [here in Hydra](https://hydra.nixos.org/build/258589502), `vte` is failing simply for producing too many log lines for Darwin builds. The  vast majority of lines resulted from the `cast-function-type-strict` warning.
+
+Regardless of the warning, I was able to build and use `cherrytree` (depends on `vte`) on `x86_64-darwin`, so it seems safe to turn that warning off for now and save Hydra the hassle. This should fix Hydra builds for both `vte` and at least one known downstream dependent of `vte` (`cherrytree`).
+
+ZHF https://github.com/NixOS/nixpkgs/issues/309482.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310928
+base-commit: 0d3377a696f110f746142176c4c5d79b2c1f7028

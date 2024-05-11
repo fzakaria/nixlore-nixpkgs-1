@@ -1,17 +1,19 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_thanos:_0.34.1_=E2=86=92_0.35.1?=
-Date: Sat, 11 May 2024 15:17:14 +0000
-Message-ID: <308840.r2051220654@nixpkgs.nixlore.dev>
-In-Reply-To: <308840@nixpkgs.nixlore.dev>
-References: <308840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codeberg-cli: 0.3.5 -> 0.4.0
+Date: Sat, 11 May 2024 15:18:16 +0000
+Message-ID: <308721.c2105930124@nixpkgs.nixlore.dev>
+In-Reply-To: <308721@nixpkgs.nixlore.dev>
+References: <308721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308840#pullrequestreview-2051220654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308721#issuecomment-2105930124
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308721` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  1 package built:
+
+- codeberg-cli

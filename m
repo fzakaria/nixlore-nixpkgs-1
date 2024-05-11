@@ -1,15 +1,17 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: log hooks as they run (take II)
-Date: Sat, 11 May 2024 18:09:22 +0000
-Message-ID: <310387.c2105979039@nixpkgs.nixlore.dev>
-In-Reply-To: <310387@nixpkgs.nixlore.dev>
-References: <310387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wafHook: don't add cross compilation flags
+Date: Sat, 11 May 2024 18:13:52 +0000
+Message-ID: <310377.r2051242255@nixpkgs.nixlore.dev>
+In-Reply-To: <310377@nixpkgs.nixlore.dev>
+References: <310377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310387#issuecomment-2105979039
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310377#pullrequestreview-2051242255
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on latest staging
+Approved.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>

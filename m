@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] KDE Frameworks 6.2 + cleanups
-Date: Sat, 11 May 2024 05:05:29 +0000
-Message-ID: <310589.merged.1715403929@nixpkgs.nixlore.dev>
-In-Reply-To: <310589@nixpkgs.nixlore.dev>
-References: <310589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdrPlugins.softhddevice: 2.2.0 -> 2.3.0
+Date: Sat, 11 May 2024 05:08:27 +0000
+Message-ID: <310736.merged.1715404107@nixpkgs.nixlore.dev>
+In-Reply-To: <310736@nixpkgs.nixlore.dev>
+References: <310736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310589
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310736
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02c0a3b525904fdac530ca5a87b7d908f52d2865.
+Merged into master as beb0da2d9e4fffc247b0829233dd884771caf45b.

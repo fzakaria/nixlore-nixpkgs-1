@@ -1,39 +1,39 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] lightningcss: add update-script
-Date: Sat, 11 May 2024 14:13:53 +0000
-Message-ID: <310859.patch.5e8ff032e876@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pyprland: add update script
+Date: Sat, 11 May 2024 14:13:54 +0000
+Message-ID: <310859.patch.0d2a613af759@nixpkgs.nixlore.dev>
 In-Reply-To: <310859@nixpkgs.nixlore.dev>
 References: <310859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859/commits/5e8ff032e876d8d8e00f0bc016bc0ea58f4d0aa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859/commits/0d2a613af759a8a2487de8d72c64791b2369b201
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lightningcss/package.nix | 3 +++
+ pkgs/by-name/py/pyprland/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/li/lightningcss/package.nix b/pkgs/by-name/li/lightningcss/package.nix
-index 598a6033c37f..7b9c58e087f3 100644
---- a/pkgs/by-name/li/lightningcss/package.nix
-+++ b/pkgs/by-name/li/lightningcss/package.nix
+diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
+index b9821190cec2..2692b2c51b3a 100644
+--- a/pkgs/by-name/py/pyprland/package.nix
++++ b/pkgs/by-name/py/pyprland/package.nix
 @@ -2,6 +2,7 @@
- , stdenv
- , rustPlatform
- , fetchFromGitHub
-+, nix-update-script
+   lib,
+   fetchFromGitHub,
+   python3Packages,
++  nix-update-script,
  }:
  
- rustPlatform.buildRustPackage rec {
-@@ -37,6 +38,8 @@ rustPlatform.buildRustPackage rec {
-     "--lib"
+ python3Packages.buildPythonApplication rec {
+@@ -57,6 +58,8 @@ python3Packages.buildPythonApplication rec {
+     "pyprland.plugins.workspaces_follow_focus"
    ];
  
 +  passthru.updateScript = nix-update-script {};
 +
-   meta = with lib; {
-     description = "Extremely fast CSS parser, transformer, and minifier written in Rust";
-     homepage = "https://lightningcss.dev/";
+   meta = {
+     mainProgram = "pypr";
+     description = "An hyperland plugin system";

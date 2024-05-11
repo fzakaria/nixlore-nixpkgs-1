@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] malcontent: 0.11.1 -> 0.12.0
-Date: Sat, 11 May 2024 17:04:49 +0000
-Message-ID: <308245.merged.1715447089@nixpkgs.nixlore.dev>
-In-Reply-To: <308245@nixpkgs.nixlore.dev>
-References: <308245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsolv: 0.7.28 -> 0.7.29
+Date: Sat, 11 May 2024 17:05:57 +0000
+Message-ID: <308162.merged.1715447157@nixpkgs.nixlore.dev>
+In-Reply-To: <308162@nixpkgs.nixlore.dev>
+References: <308162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308162
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96d9ee3136ab4613bb57e6edb8ca06b83a26d639.
+Merged into master as 6171bf8003f61fe45d6bdbb62eb272844fd14859.

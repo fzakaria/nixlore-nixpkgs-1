@@ -1,61 +1,61 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.pytest-{fixture-config,shutil,server-fixtures,virtualenv}: * -> 1.7.1-unstable-2022-10-03
-Date: Sat, 11 May 2024 19:34:47 +0000
-Message-ID: <310905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.pytest-fixture-config: 1.7.0 -> 1.7.1-unstable-2022-10-03
+Date: Sat, 11 May 2024 19:34:48 +0000
+Message-ID: <310905.patch.0875b948333a@nixpkgs.nixlore.dev>
+In-Reply-To: <310905@nixpkgs.nixlore.dev>
+References: <310905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310905/commits/0875b948333a0ef76e4e606258606489d7e6e30d
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-Some packages were failing, because they tried to import `common_setup` from a directory that doesn't exist. I could solve this by fetching from the GitHub repo instead.
-I used the latest commit, because that has the most fixes applied to it.
-To not repeat myself, I only used fetchFromGitHub in `pytest-fixture-config` and in all other packages I just inherited the version and src values.
-
-Changes done to all packages:
-- use `pyproject = true`
-- move dependencies around
-
-Changes done to `pytest-shutil`
-- remove unused check-time dep
-- add patch fixing the build on newer python versions
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pytest-fixture-config/default.nix         | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310905
-base-commit: e466c02ac35e722cbc134c359764ce05d69a853a
+diff --git a/pkgs/development/python-modules/pytest-fixture-config/default.nix b/pkgs/development/python-modules/pytest-fixture-config/default.nix
+index 31ab985dbff2..5be97cd7471c 100644
+--- a/pkgs/development/python-modules/pytest-fixture-config/default.nix
++++ b/pkgs/development/python-modules/pytest-fixture-config/default.nix
+@@ -1,17 +1,30 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, setuptools-git, pytest }:
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-git,
++  pytest,
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-fixture-config";
+-  version = "1.7.0";
+-  format = "setuptools";
++  version = "1.7.1-unstable-2022-10-03";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "13i1qpz22w3x4dmw8vih5jdnbqfqvl7jiqs0dg764s0zf8bp98a1";
++  src = fetchFromGitHub {
++    owner = "man-group";
++    repo = "pytest-plugins";
++    rev = "5f9b88a65a8c1e506885352bbd9b2a47900f5014";
++    hash = "sha256-huN3RzwtfVf4iMJ96VRP/ldOxTUlUMF1wJIdbcGXHn4=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-git ];
++  sourceRoot = "${src.name}/pytest-fixture-config";
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-git
++  ];
+ 
+   buildInputs = [ pytest ];
+ 

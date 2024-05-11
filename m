@@ -1,17 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-eval-jobs: 2.21.0 -> 2.22.0
-Date: Sat, 11 May 2024 07:35:15 +0000
-Message-ID: <310301.r2051122782@nixpkgs.nixlore.dev>
-In-Reply-To: <310301@nixpkgs.nixlore.dev>
-References: <310301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkd-dispatcher: fix pygobject3
+Date: Sat, 11 May 2024 07:47:09 +0000
+Message-ID: <310291.c2105621514@nixpkgs.nixlore.dev>
+In-Reply-To: <310291@nixpkgs.nixlore.dev>
+References: <310291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310301#pullrequestreview-2051122782
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310291#issuecomment-2105621514
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 310291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  1 package built:
+
+- networkd-dispatcher

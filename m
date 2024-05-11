@@ -1,48 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.ptyprocess: fix tests
-Date: Sat, 11 May 2024 13:00:34 +0000
-Message-ID: <310837.patch.c0333f0eee3c@nixpkgs.nixlore.dev>
-In-Reply-To: <310837@nixpkgs.nixlore.dev>
-References: <310837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwjs, nwjs084: added versioning for the nwjs package
+Date: Sat, 11 May 2024 13:08:33 +0000
+Message-ID: <310809.rc1597446391@nixpkgs.nixlore.dev>
+In-Reply-To: <310809.patch.fbde99178ef1@nixpkgs.nixlore.dev>
+References: <310809@nixpkgs.nixlore.dev> <310809.patch.fbde99178ef1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310837/commits/c0333f0eee3cdc3971e7781ea344afa91b525797
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809#discussion_r1597446391
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes deprecated and removed unittest module functions.
----
- pkgs/development/python-modules/numpy/2.nix            | 2 +-
- pkgs/development/python-modules/ptyprocess/default.nix | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19221,7 +19221,25 @@ with pkgs;
+>  
+>    norminette = callPackage ../development/tools/norminette { };
+>  
+> -  nwjs = callPackage ../development/tools/nwjs { };
+> +  nwjs = callPackage ../development/tools/nwjs {
+> +    version = "0.85.0";
 
-diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
-index be6b1b456f8c..6b52b7acec73 100644
---- a/pkgs/development/python-modules/numpy/2.nix
-+++ b/pkgs/development/python-modules/numpy/2.nix
-@@ -139,7 +139,7 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests =
--    lib.optionals pythonAtLeast "3.13" [
-+    lib.optionals (pythonAtLeast "3.13") [
-       # https://github.com/numpy/numpy/issues/26713
-       "test_iter_refcount"
-     ]
-diff --git a/pkgs/development/python-modules/ptyprocess/default.nix b/pkgs/development/python-modules/ptyprocess/default.nix
-index 7cdc7aebeba3..76487a9224fe 100644
---- a/pkgs/development/python-modules/ptyprocess/default.nix
-+++ b/pkgs/development/python-modules/ptyprocess/default.nix
-@@ -26,6 +26,10 @@ buildPythonPackage rec {
-       url = "https://github.com/pexpect/ptyprocess/commit/40c1ccf3432a6787be1801ced721540e34c6cd87.patch";
-       hash = "sha256-IemngBqBq3QRCmVscWtsuXHiFgvTOJIIB9SyAvsqHd0=";
-     })
-+    (fetchpatch {
-+      url = "https://github.com/pexpect/ptyprocess/commit/a44312974bd9084aa568d2e18ce5b2a7e0e45983.patch";
-+      hash = "sha256-DEO4FbzKNAXADYocSQhhwjQTGGu9V5pqd38u1sWhpOI=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ flit-core ];
+Is there a reason nwjs is reverted to 0.85.0? Only betaflight-configurator has issues prompting the need for 0.84.0 correct?

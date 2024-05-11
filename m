@@ -1,15 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] {flutter,dart}: enable riscv64-linux
-Date: Sat, 11 May 2024 02:03:48 +0000
-Message-ID: <310630.c2105453489@nixpkgs.nixlore.dev>
-In-Reply-To: <310630@nixpkgs.nixlore.dev>
-References: <310630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] google-chrome: 124.0.6367.118 -> 124.0.6367.201
+Date: Sat, 11 May 2024 02:07:13 +0000
+Message-ID: <310693.c2105454602@nixpkgs.nixlore.dev>
+In-Reply-To: <310693@nixpkgs.nixlore.dev>
+References: <310693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310630#issuecomment-2105453489
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310693#issuecomment-2105454602
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've gotten as far as I can until either #212328 is merged or https://github.com/flutter/flutter/issues/99963 is resolved. If the Flutter issue isn't fixed soon then I'll rewrite the engine PR.
+This broke eval on `release-23.11`.
+
+Please wait for ofborg next time.
+Ofborg is there to prevent issues like that.
+
+Needs partial revert or #302641.
+
+I lean towards #302641.
+
+PS: Please also don't forget to delete the backport branches

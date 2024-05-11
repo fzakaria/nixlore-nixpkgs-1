@@ -1,29 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onagre: 1.0.0-alpha.0 -> 1.1.0
-Date: Sat, 11 May 2024 15:50:30 +0000
-Message-ID: <296846.rc1597468848@nixpkgs.nixlore.dev>
-In-Reply-To: <296846.patch.7321c7cb6f86@nixpkgs.nixlore.dev>
-References: <296846@nixpkgs.nixlore.dev> <296846.patch.7321c7cb6f86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-sddm: init at 1.0.0
+Date: Sat, 11 May 2024 18:19:50 +0000
+Message-ID: <296682.c2105981461@nixpkgs.nixlore.dev>
+In-Reply-To: <296682@nixpkgs.nixlore.dev>
+References: <296682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296846#discussion_r1597468848
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296682#issuecomment-2105981461
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/onagre/default.nix b/pkgs/applications/misc/onagre/default.nix
-> @@ -1,38 +1,53 @@
-> [...]
->    pname = "onagre";
-> -  version = "1.0.0-alpha.0";
-> +  version = "1.0.0";
->  
->    src = fetchFromGitHub {
-> -    owner = "oknozor";
-> +    owner = "onagre-launcher";
->      repo = pname;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    repo = "onagre";
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3917

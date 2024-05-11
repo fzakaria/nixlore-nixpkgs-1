@@ -1,53 +1,106 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
-Date: Sat, 11 May 2024 20:54:50 +0000
-Message-ID: <310932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jellyfin-web: 10.8.13 -> 10.9.1
+Date: Sat, 11 May 2024 20:54:51 +0000
+Message-ID: <310932.patch.a010f5e9c501@nixpkgs.nixlore.dev>
+In-Reply-To: <310932@nixpkgs.nixlore.dev>
+References: <310932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932/commits/a010f5e9c5018c90c53fd0b948f8115a47d3dc22
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- GitHub changelog: https://github.com/jellyfin/jellyfin/releases/tag/v10.9.0
-- Blog post: https://jellyfin.org/posts/jellyfin-release-10.9.0/
-
-This release fixes some security vulnerabilities (see GitHub changelog).
-
-Tested using the NixOS test, and a bit inside a clean VM, everything seems to work fine.
-
-They have removed the DLNA feature from the core jellyfin, in favor of a DLNA plugin. Not sure if we should consider this a breaking change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @nyanloutre @purcell @jojosch
-
 ---
+ pkgs/servers/jellyfin/web.nix | 57 +++++++++++++++++++++++++++--------
+ 1 file changed, 45 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310932
-base-commit: 8b6fc06e9830bcfa0e20d5bfb99007cd5039ea7e
+diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
+index b2a40c069083..a2437af14ee4 100644
+--- a/pkgs/servers/jellyfin/web.nix
++++ b/pkgs/servers/jellyfin/web.nix
+@@ -1,25 +1,53 @@
+-{ lib
+-, fetchFromGitHub
+-, stdenv
+-, buildNpmPackage
+-, nix-update-script
++{
++  lib,
++  stdenv,
++  overrideSDK,
++  fetchFromGitHub,
++  buildNpmPackage,
++  nix-update-script,
++  pkg-config,
++  xcbuild,
++  pango,
++  giflib,
++  darwin,
+ }:
+-
+-buildNpmPackage rec {
++let
++  # node-canvas builds code that requires aligned_alloc,
++  # which on Darwin requires at least the 10.15 SDK
++  stdenv' =
++    if stdenv.isDarwin then
++      overrideSDK stdenv {
++        darwinMinVersion = "10.15";
++        darwinSdkVersion = "11.0";
++      }
++    else
++      stdenv;
++  buildNpmPackage' = buildNpmPackage.override { stdenv = stdenv'; };
++in
++buildNpmPackage' rec {
+   pname = "jellyfin-web";
+-  version = "10.8.13";
++  version = "10.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-web";
+     rev = "v${version}";
+-    hash = "sha256-2W9s8TQV9BtxNYIrCbGRh5EUw0brwxSHohnb7269pQE=";
++    hash = "sha256-KkPZ8OvGN/0gdoSVh9q0qEilae3tccgHRQQvrTsvycA=";
+   };
+ 
+-  npmDepsHash = "sha256-i077UAxY2K12VXkHYbGYZRV1uhgdGUnoDbokSk2ZDIA=";
++  npmDepsHash = "sha256-LmbygyCYSp0gtjU2pNCV17WEyEoaIzPs7H9UoMFV+PU=";
+ 
+   npmBuildScript = [ "build:production" ];
+ 
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [ xcbuild ];
++
++  buildInputs =
++    [ pango ]
++    ++ lib.optionals stdenv.isDarwin [
++      giflib
++      darwin.apple_sdk.frameworks.CoreText
++    ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -29,12 +57,17 @@ buildNpmPackage rec {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = nix-update-script {};
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {
+     description = "Web Client for Jellyfin";
+     homepage = "https://jellyfin.org/";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ nyanloutre minijackson purcell jojosch ];
++    maintainers = with maintainers; [
++      nyanloutre
++      minijackson
++      purcell
++      jojosch
++    ];
+   };
+ }

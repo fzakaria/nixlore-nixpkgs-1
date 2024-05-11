@@ -1,27 +1,27 @@
 From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Ghidra extensions
-Date: Sat, 11 May 2024 13:47:30 +0000
-Message-ID: <310343.rc1597451524@nixpkgs.nixlore.dev>
-In-Reply-To: <310343.patch.204a20a512c2@nixpkgs.nixlore.dev>
-References: <310343@nixpkgs.nixlore.dev> <310343.patch.204a20a512c2@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 13:59:35 +0000
+Message-ID: <310343.rc1597453216@nixpkgs.nixlore.dev>
+In-Reply-To: <310343.patch.4e3898b79a5d@nixpkgs.nixlore.dev>
+References: <310343@nixpkgs.nixlore.dev> <310343.patch.4e3898b79a5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#discussion_r1597451524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#discussion_r1597453216
 X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/0002-Load-nix-extensions.patch b/pkgs/tools/security/ghidra/0002-Load-nix-extensions.patch
-> @@ -0,0 +1,16 @@
+> diff --git a/pkgs/tools/security/ghidra/extensions/ghidraninja-ghidra-scripts/default.nix b/pkgs/tools/security/ghidra/extensions/ghidraninja-ghidra-scripts/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +index ea12a661f..2bf198ff3 100644
-> +--- a/Ghidra/Framework/Utility/src/main/java/utility/application/ApplicationUtilities.java
-> ++++ b/Ghidra/Framework/Utility/src/main/java/utility/application/ApplicationUtilities.java
-> +@@ -55,6 +55,11 @@ public class ApplicationUtilities {
-> + 	 * @return The primary application root directory, or null if it could not be found.
-> + 	 */
-> + 	private static ResourceFile findPrimaryApplicationRootDir() {
-> ++		String nixGhidraHome = System.getenv("NIX_GHIDRAHOME");
+> +    # Replace subprocesses with store versions
+> +    substituteInPlace binwalk.py --replace-fail 'subprocess.call(["binwalk"' 'subprocess.call(["${binwalk}/bin/binwalk"'
+> +    substituteInPlace swift_demangler.py --replace-fail '"swift"' '"${swift}/bin/swift"'
+> +    substituteInPlace yara.py --replace-fail 'subprocess.check_output(["yara"' 'subprocess.check_output(["${yara}/bin/yara"'
+> +    substituteInPlace YaraSearch.py --replace-fail '"yara "' '"${yara}/bin/yara "'
+> +  '';
+> +
+> +  meta = with lib; {
 
-I think it'd make more sense to patch `findDefaultApplicationRootDirs`, to avoid overriding the primary root dir.
+Should those have a maintainer added? I'm personally not very interested in maintaining all the plugins - I don't follow their development nor use them.

@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}.llvm: disable tests on 32bit arm
-Date: Sat, 11 May 2024 17:36:25 +0000
-Message-ID: <309881.merged.1715448985@nixpkgs.nixlore.dev>
-In-Reply-To: <309881@nixpkgs.nixlore.dev>
-References: <309881@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvmPackages_14.llvm [armv7l-linux]
+Date: Sat, 11 May 2024 17:36:26 +0000
+Message-ID: <309878.closed.1715448986@nixpkgs.nixlore.dev>
+In-Reply-To: <309878@nixpkgs.nixlore.dev>
+References: <309878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309878
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66659fbae08b166fb8ca886dc3ae0468e93757ed.
+Closed.

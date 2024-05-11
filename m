@@ -1,34 +1,27 @@
 From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Filebrowser service
-Date: Sat, 11 May 2024 21:01:40 +0000
-Message-ID: <306615.r2051257260@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 21:14:17 +0000
+Message-ID: <306615.c2106032733@nixpkgs.nixlore.dev>
 In-Reply-To: <306615@nixpkgs.nixlore.dev>
 References: <306615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306615#pullrequestreview-2051257260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306615#issuecomment-2106032733
 X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+After the above changes i can access the the webpage, but not login.
+Presumably the non-standard install doesn't add the bootstrap admin account.
+No Problem, i can just confirm this with the `users ls` command
 
-Please add the following to the filebrowser package
-
-At the top:
-```diff
--{ buildGoModule, buildNpmPackage, fetchFromGitHub, lib }:
-+{ buildGoModule, buildNpmPackage, fetchFromGitHub, lib, nixosTests }:
 ```
-And in the lower `buildGoModule`
-```diff
-   passthru = {
-     inherit frontend;
-+    tests = {
-+      filebrowser = nixosTests.filebrowser;
-+    };
-   };
+$ sudo filebrowser-service-tool.sh users ls
+2024/05/11 23:12:29 timeout
 ```
 
-This would have let the CI catch the other mistakes.
+:-(
+
+Edit:
+I needed to run `sudo systemctl stop filebrowser.service` to perform the action, which confirmed that no users where created. After creating a admin user, everything seems to work correctly.

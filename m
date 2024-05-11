@@ -1,17 +1,25 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "kamchatskiy" <kamchatskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
-Date: Sat, 11 May 2024 21:44:28 +0000
-Message-ID: <310932.r2051261234@nixpkgs.nixlore.dev>
-In-Reply-To: <310932@nixpkgs.nixlore.dev>
-References: <310932@nixpkgs.nixlore.dev>
+Subject: Package request: tabby
+Date: Sat, 11 May 2024 21:49:11 +0000
+Message-ID: <310937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932#pullrequestreview-2051261234
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310937
+X-GitHub-Login: kamchatskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
 
-Title should be `jellyfin: 10.8.13 -> 10.9.0`?
+ A terminal for a more modern age 
+
+**Metadata**
+
+* homepage URL: https://github.com/Eugeny/tabby
+* source URL: https://github.com/Eugeny/tabby
+* license: mit
+* platforms: unix, linux, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310937

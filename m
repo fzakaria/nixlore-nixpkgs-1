@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.101 -> 1.34.103
-Date: Sat, 11 May 2024 17:42:53 +0000
-Message-ID: <310763.merged.1715449373@nixpkgs.nixlore.dev>
-In-Reply-To: <310763@nixpkgs.nixlore.dev>
-References: <310763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undocker: 1.0.4 -> 1.2.2
+Date: Sat, 11 May 2024 17:44:31 +0000
+Message-ID: <310567.rc1597484324@nixpkgs.nixlore.dev>
+In-Reply-To: <310567.rc1597469267@nixpkgs.nixlore.dev>
+References: <310567@nixpkgs.nixlore.dev> <310567.rc1597469267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310763
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310567#discussion_r1597484324
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6462b34af203da04da4f63799554db87d11f75b.
+> diff --git a/pkgs/tools/misc/undocker/default.nix b/pkgs/tools/misc/undocker/default.nix
+> @@ -1,25 +1,37 @@
+> [...]
+> +in
+> +buildGoModule {
+> +  pname = "undocker";
+> +  inherit version src;
+> +
+> +  nativeBuildInputs = [ git gnumake ];
+> +
+> +  buildPhase = "make VSN=v${version} undocker";
+
+Is it that important? Can we just provide a fake hash? `leaveDotGit` frequently has reproducibility issues.

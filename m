@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.80.0 -> 2.80.2
-Date: Fri, 10 May 2024 23:44:38 +0000
-Message-ID: <309952.merged.1715384678@nixpkgs.nixlore.dev>
-In-Reply-To: <309952@nixpkgs.nixlore.dev>
-References: <309952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxcrypt: fix linking with `lld` 17+
+Date: Sat, 11 May 2024 02:30:23 +0000
+Message-ID: <309884.c2105462083@nixpkgs.nixlore.dev>
+In-Reply-To: <309884@nixpkgs.nixlore.dev>
+References: <309884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309952
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309884#issuecomment-2105462083
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e37ca967f79a4ec9fd1068795978ff117233ee38.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3913

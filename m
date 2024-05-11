@@ -1,27 +1,19 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Ghidra extensions
-Date: Sat, 11 May 2024 15:20:57 +0000
-Message-ID: <310343.rc1597464598@nixpkgs.nixlore.dev>
-In-Reply-To: <310343.rc1597453216@nixpkgs.nixlore.dev>
-References: <310343@nixpkgs.nixlore.dev> <310343.rc1597453216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-5_2: 5.2.4 -> 5.2.7
+Date: Sat, 11 May 2024 15:21:29 +0000
+Message-ID: <310349.c2105931437@nixpkgs.nixlore.dev>
+In-Reply-To: <310349@nixpkgs.nixlore.dev>
+References: <310349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#discussion_r1597464598
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310349#issuecomment-2105931437
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/extensions/ghidraninja-ghidra-scripts/default.nix b/pkgs/tools/security/ghidra/extensions/ghidraninja-ghidra-scripts/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    # Replace subprocesses with store versions
-> +    substituteInPlace binwalk.py --replace-fail 'subprocess.call(["binwalk"' 'subprocess.call(["${binwalk}/bin/binwalk"'
-> +    substituteInPlace swift_demangler.py --replace-fail '"swift"' '"${swift}/bin/swift"'
-> +    substituteInPlace yara.py --replace-fail 'subprocess.check_output(["yara"' 'subprocess.check_output(["${yara}/bin/yara"'
-> +    substituteInPlace YaraSearch.py --replace-fail '"yara "' '"${yara}/bin/yara "'
-> +  '';
-> +
-> +  meta = with lib; {
+Result of `nixpkgs-review pr 310349` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nvm, this line makes me + whoever registers in an individual plugin a maintainer.
+  1 package built:
+
+- graylog-5_2

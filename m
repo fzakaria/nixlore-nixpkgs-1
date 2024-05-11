@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpv: 0.37.0 -> 0.38.0
-Date: Sat, 11 May 2024 03:38:20 +0000
-Message-ID: <304349.c2105517891@nixpkgs.nixlore.dev>
-In-Reply-To: <304349@nixpkgs.nixlore.dev>
-References: <304349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-passbolt-cli: init at 0.3.1
+Date: Sat, 11 May 2024 12:26:24 +0000
+Message-ID: <304480.r2051196448@nixpkgs.nixlore.dev>
+In-Reply-To: <304480@nixpkgs.nixlore.dev>
+References: <304480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#issuecomment-2105517891
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#pullrequestreview-2051196448
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is happening that this expression is not building?
+Approved.
 
-If I had to guess it could be related to wrapping mpv? You could try moving it to `pkgs/by-name`. So there is no import issue.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

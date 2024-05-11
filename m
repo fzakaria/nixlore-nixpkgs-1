@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadowsocks-rust: 1.18.3 -> 1.18.4
-Date: Sat, 11 May 2024 15:12:27 +0000
-Message-ID: <310875.patch.edeb5c8828b5@nixpkgs.nixlore.dev>
-In-Reply-To: <310875@nixpkgs.nixlore.dev>
-References: <310875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix installing gdb scripts
+Date: Sat, 11 May 2024 15:12:55 +0000
+Message-ID: <310856.rc1597463121@nixpkgs.nixlore.dev>
+In-Reply-To: <310856.patch.6ccd956fd4e8@nixpkgs.nixlore.dev>
+References: <310856@nixpkgs.nixlore.dev> <310856.patch.6ccd956fd4e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310875/commits/edeb5c8828b569fa406f47075018ce57ad8ed615
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310856#discussion_r1597463121
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/shadowsocks-rust/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/glib/gdb_script.patch b/pkgs/development/libraries/glib/gdb_script.patch
+> @@ -0,0 +1,46 @@
+> [...]
+> + gdb_conf = configuration_data()
+> + gdb_conf.set('datadir', glib_datadir)
+> +@@ -185,7 +184,7 @@ configure_file(
+> +   input: 'libgobject-gdb.py.in',
+> +   output: 'libgobject-2.0.so.@0@-gdb.py'.format(library_version),
+> +   configuration: gdb_conf,
+> +-  install_dir: gdb_install_dir,
+> ++  install_dir: glib_libdir,
 
-diff --git a/pkgs/tools/networking/shadowsocks-rust/default.nix b/pkgs/tools/networking/shadowsocks-rust/default.nix
-index 3cf9c598b4ac..360639fa9ad4 100644
---- a/pkgs/tools/networking/shadowsocks-rust/default.nix
-+++ b/pkgs/tools/networking/shadowsocks-rust/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "shadowsocks-rust";
--  version = "1.18.3";
-+  version = "1.18.4";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "shadowsocks";
-     repo = pname;
--    hash = "sha256-eqN6Qwq+ofQ9Ed7Viz+DoJQkVTvUTo1U5rVqO1YDp2w=";
-+    hash = "sha256-1gZP0PVvYWEfWmTVql+8uyNhcjawBMJKvqy/4sZ0/6Y=";
-   };
- 
--  cargoHash = "sha256-yJ2Ql6Fo2KaZRmvRB0C14fEcVwbBbsUlcqT3vFKHn58=";
-+  cargoHash = "sha256-GZuRz4VtAm+aQO0Hq5v3HVfqjoMPsEw5G6VADsAvdEQ=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
- 
+Is not the current one (`/nix/store/3xsbahrqqc4fc3gknmjj9j9687n4hiz0-glib-2.80.0/share/gdb/auto-load/nix/store/3xsbahrqqc4fc3gknmjj9j9687n4hiz0-glib-2.80.0/lib/libglib-2.0.so.0.8000.0-gdb.py`) the correct location? For example, Arch also uses [`/usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.8000.2-gdb.py`](https://archlinux.org/packages/core/x86_64/glib2/files/).
+
+It sounds more like the issue is that the auto-load files refer to `$out` output, while the scripts are in `$dev`.

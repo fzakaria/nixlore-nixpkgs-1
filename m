@@ -1,48 +1,51 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "trishtzy" <trishtzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pkgsStatic.libdrm: fix build
-Date: Sat, 11 May 2024 09:39:30 +0000
-Message-ID: <310802.patch.ef0e3af8ef37@nixpkgs.nixlore.dev>
-In-Reply-To: <310802@nixpkgs.nixlore.dev>
-References: <310802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flyctl: 0.2.51 -> 0.2.52
+Date: Sat, 11 May 2024 09:40:40 +0000
+Message-ID: <310803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310802/commits/ef0e3af8ef3710f623f3ef18e41aa7e7cc1c35a0
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310803
+X-GitHub-Login: trishtzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not having Intel support is certainly not ideal, but it's better than
-nothing.
----
- pkgs/development/libraries/libdrm/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 8d8a932f4994..879120388146 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, lib, fetchurl, pkg-config, meson, ninja, docutils
--, libpthreadstubs, libpciaccess
-+, libpthreadstubs
-+, withIntel ? lib.meta.availableOn stdenv.hostPlatform libpciaccess, libpciaccess
- , withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind-light, valgrind-light
- , gitUpdater
- }:
-@@ -16,12 +17,14 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" "bin" ];
- 
-   nativeBuildInputs = [ pkg-config meson ninja docutils ];
--  buildInputs = [ libpthreadstubs libpciaccess ]
-+  buildInputs = [ libpthreadstubs ]
-+    ++ lib.optional withIntel libpciaccess
-     ++ lib.optional withValgrind valgrind-light;
- 
-   mesonFlags = [
-     "-Dinstall-test-programs=true"
-     "-Dcairo-tests=disabled"
-+    (lib.mesonEnable "intel" withIntel)
-     (lib.mesonEnable "omap" stdenv.hostPlatform.isLinux)
-     (lib.mesonEnable "valgrind" withValgrind)
-   ] ++ lib.optionals stdenv.hostPlatform.isAarch [
+https://github.com/superfly/flyctl/compare/v0.2.51...v0.2.52
+
+This is a version bump to 0.2.52.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310803
+base-commit: 6441036f84e97fd3243ee30f2300948399e41685

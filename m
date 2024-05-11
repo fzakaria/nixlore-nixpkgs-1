@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torch: mark as broken for x86_64-darwin
-Date: Sat, 11 May 2024 08:55:17 +0000
-Message-ID: <310698.closed.1715417717@nixpkgs.nixlore.dev>
-In-Reply-To: <310698@nixpkgs.nixlore.dev>
-References: <310698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-bloat: 0.12.0 -> 0.12.1
+Date: Sat, 11 May 2024 08:56:12 +0000
+Message-ID: <310603.c2105643198@nixpkgs.nixlore.dev>
+In-Reply-To: <310603@nixpkgs.nixlore.dev>
+References: <310603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310698
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310603#issuecomment-2105643198
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@matthiasbeyer Thank you!

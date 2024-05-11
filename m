@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.azure-servicebus: 7.12.1 -> 7.12.2
-Date: Sat, 11 May 2024 09:21:55 +0000
-Message-ID: <310796.patch.6e51504c791f@nixpkgs.nixlore.dev>
-In-Reply-To: <310796@nixpkgs.nixlore.dev>
-References: <310796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose: 3.19.2 -> 3.20.0
+Date: Sat, 11 May 2024 09:22:34 +0000
+Message-ID: <310792.c2105650776@nixpkgs.nixlore.dev>
+In-Reply-To: <310792@nixpkgs.nixlore.dev>
+References: <310792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310796/commits/6e51504c791f11895e8e05a8204e127851c6a5b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310792#issuecomment-2105650776
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-servicebus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 310792` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/azure-servicebus/default.nix b/pkgs/development/python-modules/azure-servicebus/default.nix
-index e84a9cb5fd21..1ca6270c601f 100644
---- a/pkgs/development/python-modules/azure-servicebus/default.nix
-+++ b/pkgs/development/python-modules/azure-servicebus/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "azure-servicebus";
--  version = "7.12.1";
-+  version = "7.12.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-sRv1aer3fDDYp2+IuTwIcT/TYYjZzG2r9x6tsQ63Qvk=";
-+    hash = "sha256-pqPF957VvvEB2ePjyYahA7IA4mxJU8R6UvVSx1fkXso=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- goose

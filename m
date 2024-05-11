@@ -1,27 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix installing gdb scripts
-Date: Sat, 11 May 2024 15:06:19 +0000
-Message-ID: <310856.rc1597462193@nixpkgs.nixlore.dev>
-In-Reply-To: <310856.patch.6ccd956fd4e8@nixpkgs.nixlore.dev>
-References: <310856@nixpkgs.nixlore.dev> <310856.patch.6ccd956fd4e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agrep: fix build failure
+Date: Sat, 11 May 2024 15:08:51 +0000
+Message-ID: <310847.rc1597462488@nixpkgs.nixlore.dev>
+In-Reply-To: <310847.patch.6cb3a29b13e2@nixpkgs.nixlore.dev>
+References: <310847@nixpkgs.nixlore.dev> <310847.patch.6cb3a29b13e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310856#discussion_r1597462193
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310847#discussion_r1597462488
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/gdb_script.patch b/pkgs/development/libraries/glib/gdb_script.patch
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/tools/text/agrep/default.nix b/pkgs/tools/text/agrep/default.nix
+> @@ -1,33 +1,41 @@
 > [...]
-> ++++ b/gobject/meson.build
-> +@@ -176,8 +176,7 @@ gobject_query = executable('gobject-query', 'gobject-query.c',
-> +   dependencies : [libglib_dep, libgobject_dep])
-> + 
-> + install_data('gobject_gdb.py',
-> +-  install_dir : glib_pkgdatadir / 'gdb',
-> +-  install_tag : 'devel',
-> ++  install_dir : get_option('datadir') / 'glib-2.0' / 'gdb',
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Approximate grep for fast fuzzy string searching";
+>      mainProgram = "agrep";
+>      homepage = "https://www.tgries.de/agrep/";
+> -    license = licenses.isc;
+> -    platforms = with platforms; linux ++ darwin;
+> +    maintainer = with lib.maintainers; [ momeemt ];
 
-I already have `result-dev/share/glib-2.0/gdb/gobject_gdb.py` without this?
+```suggestion
+    maintainers = with lib.maintainers; [ momeemt ];
+```

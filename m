@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quisk: 4.2.32 -> 4.2.33
-Date: Sat, 11 May 2024 05:05:17 +0000
-Message-ID: <310695.r2051077205@nixpkgs.nixlore.dev>
-In-Reply-To: <310695@nixpkgs.nixlore.dev>
-References: <310695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] KDE Frameworks 6.2 + cleanups
+Date: Sat, 11 May 2024 05:05:29 +0000
+Message-ID: <310589.merged.1715403929@nixpkgs.nixlore.dev>
+In-Reply-To: <310589@nixpkgs.nixlore.dev>
+References: <310589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310695#pullrequestreview-2051077205
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310589
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Merged into master as 02c0a3b525904fdac530ca5a87b7d908f52d2865.

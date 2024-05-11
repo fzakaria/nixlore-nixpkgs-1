@@ -1,72 +1,54 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/49] deepin.go-dbus-factory: remove
+Subject: [PATCH 0/4] ark-pixel-font: fix build
 Date: Sat, 11 May 2024 08:30:34 +0000
-Message-ID: <310778.patch.2cf6e466a729@nixpkgs.nixlore.dev>
-In-Reply-To: <310778@nixpkgs.nixlore.dev>
-References: <310778@nixpkgs.nixlore.dev>
+Message-ID: <310779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310778/commits/2cf6e466a72921fd6bcaa6347316a16f59a2649d
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310779
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/default.nix              |  2 +-
- .../go-package/go-dbus-factory/default.nix    | 26 -------------------
- 2 files changed, 1 insertion(+), 27 deletions(-)
- delete mode 100644 pkgs/desktops/deepin/go-package/go-dbus-factory/default.nix
+## Description of changes
 
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 9bf8bf849c62..a478e3608c5e 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -72,7 +72,6 @@ let
-     deepin-screensaver = callPackage ./apps/deepin-screensaver { };
- 
-     #### Go Packages
--    go-dbus-factory = callPackage ./go-package/go-dbus-factory { };
-     dde-api = callPackage ./go-package/dde-api { };
-     dde-daemon = callPackage ./go-package/dde-daemon { };
-     deepin-pw-check = callPackage ./go-package/deepin-pw-check { };
-@@ -99,6 +98,7 @@ let
-     dde-launcher = throw "The 'deepin.dde-launcher' is no longer maintained. Please use 'deepin.dde-launchpad' instead."; # added 2023-11-23
-     go-lib = throw "Then 'deepin.go-lib' package was removed, use 'go mod' to manage it"; # added 2024-05-31
-     go-gir-generator = throw "Then 'deepin.go-gir-generator' package was removed, use 'go mod' to manage it"; # added 2024-05-31
-+    go-dbus-factory = throw "Then 'deepin.go-dbus-factory' package was removed, use 'go mod' to manage it"; # added 2024-05-31
-   };
- in
- lib.makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/deepin/go-package/go-dbus-factory/default.nix b/pkgs/desktops/deepin/go-package/go-dbus-factory/default.nix
-deleted file mode 100644
-index eed8208367b0..000000000000
---- a/pkgs/desktops/deepin/go-package/go-dbus-factory/default.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--}:
--
--stdenv.mkDerivation rec {
--  pname = "go-dbus-factory";
--  version = "2.0.8";
--
--  src = fetchFromGitHub {
--    owner = "linuxdeepin";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-yzmr61wrBfZi+CuXFhtvOk7EaFtE8y3QyVwwgEDqwKY=";
--  };
--
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
--
--  meta = with lib; {
--    description = "Generate go binding of D-Bus interfaces";
--    homepage = "https://github.com/linuxdeepin/go-dbus-factory";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = teams.deepin.members;
--  };
--}
+- **python311Packages.bdffont: 0.0.20 -> 0.0.24**
+- **python311Packages.pcffont: init at 0.0.11**
+- **python311Packages.pixel-font-builder: 0.0.19 -> 0.0.24**
+- **ark-pixel-font: 2024.04.05 -> 2024.05.12**
+
+fixes #310751
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310779
+base-commit: 7257e9980e34dfa5c64c784d449cf2fe5ccb0629

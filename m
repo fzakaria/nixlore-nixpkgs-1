@@ -1,17 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte: reduce warning volume
-Date: Sat, 11 May 2024 21:38:20 +0000
-Message-ID: <310928.c2106037346@nixpkgs.nixlore.dev>
-In-Reply-To: <310928@nixpkgs.nixlore.dev>
-References: <310928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
+Date: Sat, 11 May 2024 21:44:28 +0000
+Message-ID: <310932.r2051261234@nixpkgs.nixlore.dev>
+In-Reply-To: <310932@nixpkgs.nixlore.dev>
+References: <310932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310928#issuecomment-2106037346
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932#pullrequestreview-2051261234
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proof of not changing the derivation for non-darwin builds (empty nixpkgs-review output):
+Changes requested.
 
-Result of `nixpkgs-review pr 310928` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Title should be `jellyfin: 10.8.13 -> 10.9.0`?

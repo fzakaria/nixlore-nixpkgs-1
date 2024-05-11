@@ -1,54 +1,44 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.python3-gnutls: unbreak and update 3.1.9 -> 3.1.10
-Date: Sat, 11 May 2024 02:22:59 +0000
-Message-ID: <310725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.python3-gnutls: switch to pyproject, unbreak
+Date: Sat, 11 May 2024 02:23:00 +0000
+Message-ID: <310725.patch.101ffd27a08e@nixpkgs.nixlore.dev>
+In-Reply-To: <310725@nixpkgs.nixlore.dev>
+References: <310725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310725/commits/101ffd27a08e50f9cb056d93691d7b34074797de
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://hydra.nixos.org/build/257450433/nixlog/2/tail
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-switch to pyproject to fix build.
-update to 3.1.10
-https://github.com/AGProjects/python3-gnutls/releases/tag/release-3.1.10
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/python3-gnutls/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310725
-base-commit: 8c810f6f55ed3175b54378707e283a0cb4ccd745
+diff --git a/pkgs/development/python-modules/python3-gnutls/default.nix b/pkgs/development/python-modules/python3-gnutls/default.nix
+index 72f695326d75..abd08b9f55b1 100644
+--- a/pkgs/development/python-modules/python3-gnutls/default.nix
++++ b/pkgs/development/python-modules/python3-gnutls/default.nix
+@@ -1,10 +1,10 @@
+ { lib, fetchFromGitHub, substituteAll, buildPythonPackage, isPy3k, gnutls
+-, twisted, pyopenssl, service-identity }:
++, twisted, pyopenssl, service-identity, setuptools }:
+ 
+ buildPythonPackage rec {
+   pname = "python3-gnutls";
+   version = "3.1.9";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = !isPy3k;
+ 
+@@ -15,6 +15,8 @@ buildPythonPackage rec {
+     hash = "sha256-18T8bAHlNERHobsspUFvSC6ulN55nrFFb5aqNwU8T00=";
+   };
+ 
++  nativeBuildInputs = [ setuptools ];
++
+   propagatedBuildInputs = [ twisted pyopenssl service-identity ];
+ 
+   patches = [

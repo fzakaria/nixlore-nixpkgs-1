@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.ollama: 0.1.9 -> 0.2.0, oterm: 0.2.7 -> 0.2.8
-Date: Sat, 11 May 2024 08:43:36 +0000
-Message-ID: <310777.c2105636940@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 08:43:59 +0000
+Message-ID: <310777.c2105637042@nixpkgs.nixlore.dev>
 In-Reply-To: <310777@nixpkgs.nixlore.dev>
 References: <310777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310777#issuecomment-2105636940
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310777#issuecomment-2105637042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

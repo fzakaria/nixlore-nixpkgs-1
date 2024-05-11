@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.setuptools-gettext: use pyproject, clean up, adopt
-Date: Sat, 11 May 2024 07:45:12 +0000
-Message-ID: <310594.merged.1715413512@nixpkgs.nixlore.dev>
-In-Reply-To: <310594@nixpkgs.nixlore.dev>
-References: <310594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 265 -> 266
+Date: Sat, 11 May 2024 07:45:48 +0000
+Message-ID: <310675.r2051129401@nixpkgs.nixlore.dev>
+In-Reply-To: <310675@nixpkgs.nixlore.dev>
+References: <310675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310594
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310675#pullrequestreview-2051129401
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ebf08aaba573f9b71b3d695dd9944a33fa819a4.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

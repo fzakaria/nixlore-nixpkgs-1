@@ -1,15 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/meson: explicitly use ambiant CMake during cross compilation
-Date: Sat, 11 May 2024 11:10:53 +0000
-Message-ID: <310453.c2105680215@nixpkgs.nixlore.dev>
-In-Reply-To: <310453@nixpkgs.nixlore.dev>
-References: <310453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Ghidra extensions
+Date: Sat, 11 May 2024 11:18:07 +0000
+Message-ID: <310343.c2105681947@nixpkgs.nixlore.dev>
+In-Reply-To: <310343@nixpkgs.nixlore.dev>
+References: <310343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310453#issuecomment-2105680215
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#issuecomment-2105681947
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have an example of a package this fixes? It's good to note one in the commit message if possible for broad fixes like this, because it makes it easier to understand years down the line what was fixed.
+I tried to address all feedback from @emilytrau (I replaced all uses of `--replace` with `--replace-fail` and tried to always use an explicit repo name instead of pname).
+In the OpenAI connector, I saw that @josephsurin was still set as the maintainer: could you please lmk if you'd still like to maintain this package. Otherwise I'd drop it.
+
+I want to land a fully disjunct set of plugins in a follow-up PR, but it felt inappropriate to just throw out the prior work.

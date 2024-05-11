@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.bloodyad: 1.1.1 -> 2.0.3
-Date: Sat, 11 May 2024 18:54:30 +0000
-Message-ID: <310899.c2105992033@nixpkgs.nixlore.dev>
-In-Reply-To: <310899@nixpkgs.nixlore.dev>
-References: <310899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: 12.18 -> 12.19, 13.14 -> 13.15, 14.11 -> 14.12, 15.6 -> 15.7, 16.2 -> 16.3, fix CVE-2024-4317 for 14+
+Date: Sat, 11 May 2024 18:59:16 +0000
+Message-ID: <310580.c2105992971@nixpkgs.nixlore.dev>
+In-Reply-To: <310580@nixpkgs.nixlore.dev>
+References: <310580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310899#issuecomment-2105992033
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310580#issuecomment-2105992971
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Pushed a fix
 
-  6 packages built:
-
-- autobloody
-- autobloody.dist
-- python311Packages.bloodyad
-- python311Packages.bloodyad.dist
-- python312Packages.bloodyad
-- python312Packages.bloodyad.dist
+@Ma27 Did you actually push? I can't see the changes in the PR.

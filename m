@@ -1,52 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.accelerate: fix/skip failing darwin tests
-Date: Sat, 11 May 2024 17:17:36 +0000
-Message-ID: <310829.c2105959449@nixpkgs.nixlore.dev>
-In-Reply-To: <310829@nixpkgs.nixlore.dev>
-References: <310829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flet-client-flutter: update to 0.22.1, fix update script to be fully automatic
+Date: Sat, 11 May 2024 17:20:41 +0000
+Message-ID: <310889.c2105960127@nixpkgs.nixlore.dev>
+In-Reply-To: <310889@nixpkgs.nixlore.dev>
+References: <310889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310829#issuecomment-2105959449
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310889#issuecomment-2105960127
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310829` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 310889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  34 packages built:
+  15 packages built:
 
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python311Packages.gradio.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python312Packages.accelerate
-- python312Packages.accelerate.dist
-- python312Packages.diffusers
-- python312Packages.diffusers.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.peft
-- python312Packages.peft.dist
-- python312Packages.stanza
-- python312Packages.stanza.dist
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- python311Packages.flet
+- python311Packages.flet-core
+- python311Packages.flet-core.dist
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python311Packages.flet.dist
+- python312Packages.flet
+- python312Packages.flet-core
+- python312Packages.flet-core.dist
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist
+- python312Packages.flet.dist

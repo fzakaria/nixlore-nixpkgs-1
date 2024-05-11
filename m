@@ -1,45 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/anki-sync-server: do not use unqualified 'cat' in execStart script
-Date: Fri, 10 May 2024 23:32:16 +0000
-Message-ID: <280720.c2105381235@nixpkgs.nixlore.dev>
-In-Reply-To: <280720@nixpkgs.nixlore.dev>
-References: <280720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aemu: restrict to supported platforms
+Date: Sat, 11 May 2024 08:44:50 +0000
+Message-ID: <280627.c2105637254@nixpkgs.nixlore.dev>
+In-Reply-To: <280627@nixpkgs.nixlore.dev>
+References: <280627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280720#issuecomment-2105381235
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280627#issuecomment-2105637254
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ultimately I'm passing an EnvironmentFile directly (overriding ExecStart to avoid using the wrapper)
-```
-{ config, lib, pkgs, ... }:
+> For some reason `rutabaga_gfx` is not properly producing binaries of the correct platform when cross compiling.
 
-{
-  services.anki-sync-server = {
-   enable = true;
-   users = [
-     # need a user to not trigger assertion
-     { username = "dummy";
-       password = "unused";
-     }
-   ];
-  };
-
-  systemd.services.anki-sync-server = {
-    serviceConfig = {
-      EnvironmentFile = /etc/nixos/secrets/anki_users;
-      User = "ankisyncd";
-      ExecStart = lib.mkForce (lib.getExe pkgs.anki-sync-server);
-    };
-    confinement = {
-      enable = true;
-      binSh = null;
-      mode = "chroot-only";
-    };
-  };
-}
-```
-
-systemd reads the secrets file directly so it doesn't touch the store, but it requires formatting this properly (SYNC_USERx=user:pass) so it's not really user friendly (I guess?)
+Fix: https://github.com/NixOS/nixpkgs/pull/310783

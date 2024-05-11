@@ -1,47 +1,120 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "Ilya Epifanov" <mail@ilya.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] betaflight-configurator: fixed app initialization and added multiple version support, added 10.9.0
-Date: Sat, 11 May 2024 10:23:38 +0000
-Message-ID: <310811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] betaflight-configurator: fixed app initialization, added versioning
+Date: Sat, 11 May 2024 10:23:39 +0000
+Message-ID: <310811.patch.08e02394e409@nixpkgs.nixlore.dev>
+In-Reply-To: <310811@nixpkgs.nixlore.dev>
+References: <310811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310811/commits/08e02394e40960940043aed0032431f5d8431e2d
 X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../be/betaflight-configurator/package.nix    | 48 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  5 ++
+ 2 files changed, 30 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310811
-base-commit: 2daf4d1bcd9693f481c146400a09a107141da28f
+diff --git a/pkgs/by-name/be/betaflight-configurator/package.nix b/pkgs/by-name/be/betaflight-configurator/package.nix
+index a6cfb99d492b..4ffff735d63a 100644
+--- a/pkgs/by-name/be/betaflight-configurator/package.nix
++++ b/pkgs/by-name/be/betaflight-configurator/package.nix
+@@ -1,30 +1,25 @@
+-{lib, stdenv, fetchurl, unzip, makeDesktopItem, nwjs, wrapGAppsHook3, gsettings-desktop-schemas, gtk3 }:
++{lib, stdenv, fetchurl, unzip, makeDesktopItem, copyDesktopItems, nwjs084, wrapGAppsHook3, gsettings-desktop-schemas, gtk3, version, sha256 }:
+ 
+ let
+-  pname = "betaflight-configurator";
+-  desktopItem = makeDesktopItem {
+-    name = pname;
+-    exec = pname;
+-    icon = pname;
+-    comment = "Betaflight configuration tool";
+-    desktopName = "Betaflight Configurator";
+-    genericName = "Flight controller configuration tool";
+-  };
++  shortVersion = lib.versions.majorMinor version;
++  pname = "betaflight-configurator-" + shortVersion;
+ in
+ stdenv.mkDerivation rec {
+   inherit pname;
+-  version = "10.10.0";
++  inherit version;
++
+   src = fetchurl {
+-    url = "https://github.com/betaflight/${pname}/releases/download/${version}/${pname}_${version}_linux64-portable.zip";
+-    sha256 = "sha256-UB5Vr5wyCUZbOaQNckJQ1tAXwh8VSLNI1IgTiJzxV08=";
++    url = "https://github.com/betaflight/betaflight-configurator/releases/download/${version}/betaflight-configurator_${version}_linux64-portable.zip";
++    inherit sha256;
+   };
+ 
+   # remove large unneeded files
+   postUnpack = ''
+     find -name "lib*.so" -delete
++    find -name "lib*.so.*" -delete
+   '';
+ 
+-  nativeBuildInputs = [ wrapGAppsHook3 unzip ];
++  nativeBuildInputs = [ copyDesktopItems wrapGAppsHook3 unzip ];
+ 
+   buildInputs = [ gsettings-desktop-schemas gtk3 ];
+ 
+@@ -35,24 +30,31 @@ stdenv.mkDerivation rec {
+ 
+     cp -r . $out/opt/${pname}/
+     install -m 444 -D icon/bf_icon_128.png $out/share/icons/hicolor/128x128/apps/${pname}.png
+-    cp -r ${desktopItem}/share/applications $out/share/
+ 
+-    makeWrapper ${nwjs}/bin/nw $out/bin/${pname} --add-flags $out/opt/${pname}
++    makeWrapper ${nwjs084}/bin/nw $out/bin/${pname} --add-flags $out/opt/${pname}
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
+-    description = "Betaflight flight control system configuration tool";
+-    mainProgram = "betaflight-configurator";
++  desktopItems = makeDesktopItem {
++    name = pname;
++    exec = pname;
++    icon = pname;
++    comment = "Betaflight configuration tool " + version;
++    desktopName = "Betaflight Configurator " + version;
++    genericName = "Flight controller configuration tool";
++  };
++  meta = {
++    description = "The Betaflight flight control system configuration tool";
++    mainProgram = pname;
+     longDescription = ''
+       A crossplatform configuration tool for the Betaflight flight control system.
+       Various types of aircraft are supported by the tool and by Betaflight, e.g.
+       quadcopters, hexacopters, octocopters and fixed-wing aircraft.
+     '';
+     homepage    = "https://github.com/betaflight/betaflight/wiki";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license     = licenses.gpl3;
+-    maintainers = with maintainers; [ wucke13 ];
+-    platforms   = platforms.linux;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license     = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ wucke13 ilya-epifanov ];
++    platforms   = lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5f45b720e1db..0e672dcce179 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18299,6 +18299,11 @@ with pkgs;
+ 
+   apmplanner2 = libsForQt5.callPackage ../applications/science/robotics/apmplanner2 { };
+ 
++  betaflight-configurator = callPackage ../by-name/be/betaflight-configurator/package.nix {
++    version = "10.10.0";
++    sha256 = "sha256-UB5Vr5wyCUZbOaQNckJQ1tAXwh8VSLNI1IgTiJzxV08";
++  };
++
+   ### MISC
+ 
+   android-file-transfer = libsForQt5.callPackage ../tools/filesystems/android-file-transfer { };

@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: 12.18 -> 12.19, 13.14 -> 13.15, 14.11 -> 14.12, 15.6 -> 15.7, 16.2 -> 16.3, fix CVE-2024-4317 for 14+
-Date: Sat, 11 May 2024 16:17:12 +0000
-Message-ID: <310580.c2105944607@nixpkgs.nixlore.dev>
-In-Reply-To: <310580@nixpkgs.nixlore.dev>
-References: <310580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flet-client-flutter: 0.22.0 -> 0.22.1
+Date: Sat, 11 May 2024 16:17:41 +0000
+Message-ID: <310682.c2105944711@nixpkgs.nixlore.dev>
+In-Reply-To: <310682@nixpkgs.nixlore.dev>
+References: <310682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310580#issuecomment-2105944607
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310682#issuecomment-2105944711
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated, v12 is part of the PR now.
+![image](https://github.com/NixOS/nixpkgs/assets/15693688/69ac572c-eb02-4ee8-a241-c13c87d0f97e)

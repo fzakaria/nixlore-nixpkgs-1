@@ -1,53 +1,95 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "Ilya Epifanov" <mail@ilya.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nwjs, nwjs084: added versioning for the nwjs package
-Date: Sat, 11 May 2024 10:19:52 +0000
-Message-ID: <310809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nwjs: added versioning support
+Date: Sat, 11 May 2024 10:19:53 +0000
+Message-ID: <310809.patch.25e501b90aad@nixpkgs.nixlore.dev>
+In-Reply-To: <310809@nixpkgs.nixlore.dev>
+References: <310809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809/commits/25e501b90aad83325ca10f9866f8c03691d080c7
 X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added nwjs084 package, as later versions break some software, including:
-```
-betaflight-configurator
-blheli-configurator
-inav-blackbox-explorer
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/nwjs/default.nix | 13 +++----------
+ pkgs/top-level/all-packages.nix         | 17 ++++++++++++++++-
+ 2 files changed, 19 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310809
-base-commit: dcc4da22e1bf5ed04220e7c5ddaa80abc0dee646
+diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
+index 99a560c34ae0..357436fa5735 100644
+--- a/pkgs/development/tools/nwjs/default.nix
++++ b/pkgs/development/tools/nwjs/default.nix
+@@ -16,6 +16,7 @@
+   gdk-pixbuf,
+   glib,
+   gtk3,
++  hashes,
+   lib,
+   libcap,
+   libdrm,
+@@ -34,6 +35,7 @@
+   stdenv,
+   systemd,
+   udev,
++  version,
+   xorg,
+ }:
+ 
+@@ -90,8 +92,6 @@ let
+       "out"
+     ];
+   };
+-
+-  version = "0.100.1";
+ in
+ stdenv.mkDerivation {
+   pname = "nwjs";
+@@ -103,14 +103,7 @@ stdenv.mkDerivation {
+     in
+     fetchurl {
+       url = "https://dl.nwjs.io/v${version}/nwjs-${flavor}v${version}-linux-${bits}.tar.gz";
+-      hash =
+-        {
+-          "sdk-ia32" = "sha256-8T3lyQi5tvXhThapng/l+wEbmXdUQBqPT7HHDBpEk5Y=";
+-          "sdk-x64" = "sha256-nD1MYEm+4sq4MHkiOI46IgM6oDWpcyVWl3Yis0beEIg=";
+-          "ia32" = "sha256-TfAw7+z/I3eYRn20DN0sR9moqD23UG7nvQbeXQDNDcg=";
+-          "x64" = "sha256-EqLESL4zVdBzFvhPgXfcIwSVNNBVIMy1SdCu6eNU96Q=";
+-        }
+-        ."${flavor + bits}";
++      hash = hashes."${flavor + bits}";
+     };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fce71102369d..0b802fd57672 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7414,10 +7414,25 @@ with pkgs;
+     _7zz = _7zz-rar;
+   };
+ 
+-  nwjs = callPackage ../development/tools/nwjs { };
++  nwjs = callPackage ../development/tools/nwjs {
++    version = "0.100.1";
++    hashes = {
++      "sdk-ia32" = "sha256-8T3lyQi5tvXhThapng/l+wEbmXdUQBqPT7HHDBpEk5Y=";
++      "sdk-x64" = "sha256-nD1MYEm+4sq4MHkiOI46IgM6oDWpcyVWl3Yis0beEIg=";
++      "ia32" = "sha256-TfAw7+z/I3eYRn20DN0sR9moqD23UG7nvQbeXQDNDcg=";
++      "x64" = "sha256-EqLESL4zVdBzFvhPgXfcIwSVNNBVIMy1SdCu6eNU96Q=";
++    };
++  };
+ 
+   nwjs-sdk = callPackage ../development/tools/nwjs {
+     sdk = true;
++    version = "0.100.1";
++    hashes = {
++      "sdk-ia32" = "sha256-8T3lyQi5tvXhThapng/l+wEbmXdUQBqPT7HHDBpEk5Y=";
++      "sdk-x64" = "sha256-nD1MYEm+4sq4MHkiOI46IgM6oDWpcyVWl3Yis0beEIg=";
++      "ia32" = "sha256-TfAw7+z/I3eYRn20DN0sR9moqD23UG7nvQbeXQDNDcg=";
++      "x64" = "sha256-EqLESL4zVdBzFvhPgXfcIwSVNNBVIMy1SdCu6eNU96Q=";
++    };
+   };
+ 
+   obelisk = callPackage ../development/tools/ocaml/obelisk { menhir = ocamlPackages.menhir; };

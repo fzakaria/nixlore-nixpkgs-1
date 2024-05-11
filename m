@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libation: remove outdated practices and format
-Date: Sat, 11 May 2024 17:17:52 +0000
-Message-ID: <308860.merged.1715447872@nixpkgs.nixlore.dev>
-In-Reply-To: <308860@nixpkgs.nixlore.dev>
-References: <308860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renpy: 8.1.3 -> 8.2.1
+Date: Sat, 11 May 2024 17:49:03 +0000
+Message-ID: <308576.closed.1715449743@nixpkgs.nixlore.dev>
+In-Reply-To: <308576@nixpkgs.nixlore.dev>
+References: <308576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308860
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308576
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 031571e42e77ceae9dd833c50872a6cd5d803047.
+Closed without merging.

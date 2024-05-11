@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] myks: Init at 3.4.4
-Date: Sat, 11 May 2024 12:29:16 +0000
-Message-ID: <310785.rc1597440630@nixpkgs.nixlore.dev>
-In-Reply-To: <310785.patch.0b85c40042d8@nixpkgs.nixlore.dev>
-References: <310785@nixpkgs.nixlore.dev> <310785.patch.0b85c40042d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php82: 8.2.18 -> 8.2.19, php83: 8.3.6 -> 8.3.7
+Date: Sat, 11 May 2024 12:30:34 +0000
+Message-ID: <310667.merged.1715430634@nixpkgs.nixlore.dev>
+In-Reply-To: <310667@nixpkgs.nixlore.dev>
+References: <310667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310785#discussion_r1597440630
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310667
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    installShellCompletion --cmd myks \
-> +      --bash <($out/bin/myks completion bash) \
-> +      --zsh <($out/bin/myks completion zsh) \
-> +      --fish <($out/bin/myks completion fish)
-> +  '';
-> +
-> +  meta = with lib; {
-> +    changelog = "https://github.com/mykso/myks/blob/main/CHANGELOG.md";
-
-```suggestion
-    changelog = "https://github.com/mykso/myks/blob/v${version}/CHANGELOG.md";
-```
+Merged into master as 389882049d35d47c3411f544542d699a92beedd7.

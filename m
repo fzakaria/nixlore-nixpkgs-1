@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.accelerate: fix/skip failing darwin tests
-Date: Sat, 11 May 2024 21:05:37 +0000
-Message-ID: <310829.merged.1715461537@nixpkgs.nixlore.dev>
-In-Reply-To: <310829@nixpkgs.nixlore.dev>
-References: <310829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.mechanize: 0.4.9 -> 0.4.10
+Date: Sat, 11 May 2024 21:12:11 +0000
+Message-ID: <310916.merged.1715461931@nixpkgs.nixlore.dev>
+In-Reply-To: <310916@nixpkgs.nixlore.dev>
+References: <310916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310829
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310916
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 010103c926a0a9f2475f0d1ea30ba35893ca3203.
+Merged into master as 41427f3d93da811d1162b3782c7f039712b7e417.

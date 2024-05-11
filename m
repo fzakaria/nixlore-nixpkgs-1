@@ -1,24 +1,24 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwjs, nwjs084: added versioning for the nwjs package
-Date: Sat, 11 May 2024 13:08:33 +0000
-Message-ID: <310809.rc1597446391@nixpkgs.nixlore.dev>
-In-Reply-To: <310809.patch.fbde99178ef1@nixpkgs.nixlore.dev>
-References: <310809@nixpkgs.nixlore.dev> <310809.patch.fbde99178ef1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.libva: mark unsupported
+Date: Sat, 11 May 2024 13:11:23 +0000
+Message-ID: <310804.rc1597446854@nixpkgs.nixlore.dev>
+In-Reply-To: <310804.rc1597444952@nixpkgs.nixlore.dev>
+References: <310804@nixpkgs.nixlore.dev> <310804.rc1597444952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809#discussion_r1597446391
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310804#discussion_r1597446854
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19221,7 +19221,25 @@ with pkgs;
->  
->    norminette = callPackage ../development/tools/norminette { };
->  
-> -  nwjs = callPackage ../development/tools/nwjs { };
-> +  nwjs = callPackage ../development/tools/nwjs {
-> +    version = "0.85.0";
+> diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
+> @@ -61,5 +61,9 @@ stdenv.mkDerivation (finalAttrs: {
+>        "libva-glx" "libva-wayland" "libva-x11"
+>      ];
+>      platforms = platforms.unix;
+> +    badPlatforms = [
+> +      # Mandatory libva shared library.
+> +      lib.systems.inspect.platformPatterns.isStatic
 
-Is there a reason nwjs is reverted to 0.85.0? Only betaflight-configurator has issues prompting the need for 0.84.0 correct?
+Yes, that's a boolean based on the host system, so it would be suitable for `meta.broken`, but meta.platforms (and by extension badPlatforms) is supposed to be static metadata, so this is a pattern that always evaluates to the same thing, and is then checked by comparison to the current platform by the platform check.

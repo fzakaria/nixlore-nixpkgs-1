@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astyle: 3.4.14 -> 3.4.15
-Date: Sat, 11 May 2024 13:57:49 +0000
-Message-ID: <310488.merged.1715435869@nixpkgs.nixlore.dev>
-In-Reply-To: <310488@nixpkgs.nixlore.dev>
-References: <310488@nixpkgs.nixlore.dev>
+Subject: Re: nixos: Provide overrideStrategy option for systemd-networkd units
+Date: Sat, 11 May 2024 15:49:50 +0000
+Message-ID: <310493.c2105938124@nixpkgs.nixlore.dev>
+In-Reply-To: <310493@nixpkgs.nixlore.dev>
+References: <310493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310488
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310493#issuecomment-2105938124
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c04724abb3577a9d61bfa9b245a917dbe978ccd.
+> This is relevant to configuring systemd-networkd inside NixOS containers, because the container network interface name does not match upstream systemd.
+
+You can define a fresh unit that is higher up in the directory listing (i.e. has `0-foo.network`).
+Also IIRC you can't override networkd units. Did you check whether this actually works for systemd?

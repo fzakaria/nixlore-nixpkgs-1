@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineWow64Packages.unstable: 9.7 -> 9.8
-Date: Sat, 11 May 2024 08:33:41 +0000
-Message-ID: <310016.r2051151991@nixpkgs.nixlore.dev>
-In-Reply-To: <310016@nixpkgs.nixlore.dev>
-References: <310016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cornice: fix build and enable tests
+Date: Sat, 11 May 2024 09:02:33 +0000
+Message-ID: <309941.c2105645075@nixpkgs.nixlore.dev>
+In-Reply-To: <309941@nixpkgs.nixlore.dev>
+References: <309941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310016#pullrequestreview-2051151991
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309941#issuecomment-2105645075
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+@ofborg build python3Packages.cornice python3Packages.cornice.passthru.tests

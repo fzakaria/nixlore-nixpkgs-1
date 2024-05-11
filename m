@@ -1,29 +1,15 @@
 From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Ghidra extensions
-Date: Sat, 11 May 2024 06:12:08 +0000
-Message-ID: <310343.rc1597365692@nixpkgs.nixlore.dev>
-In-Reply-To: <310343.patch.204a20a512c2@nixpkgs.nixlore.dev>
-References: <310343@nixpkgs.nixlore.dev> <310343.patch.204a20a512c2@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 06:14:55 +0000
+Message-ID: <310343.r2051088196@nixpkgs.nixlore.dev>
+In-Reply-To: <310343@nixpkgs.nixlore.dev>
+References: <310343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#discussion_r1597365692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#pullrequestreview-2051088196
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/with-extensions.nix b/pkgs/tools/security/ghidra/with-extensions.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +         ghostrings
-> +       ]);
-> +       => /nix/store/3yn0rbnz5mbrxf0x70jbjq73wgkszr5c-ghidra-with-extensions-10.2.2
-> +  */
-> +  withExtensions = f: (symlinkJoin {
-> +    name = "ghidra-with-extensions-${lib.getVersion ghidra}";
-> +    paths = [ ghidra ] ++ (f allExtensions);
-> +    nativeBuildInputs = [ makeWrapper ];
-
-```suggestion
-    nativeBuildInputs = [ makeBinaryWrapper ];
-```
+Thanks so much for your interest in picking up on this, I really appreciate it! This code has gotten a little crusty in the last couple years so here are a few suggestions I would do differently nowadays from a quick glance 💖

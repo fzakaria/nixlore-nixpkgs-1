@@ -1,22 +1,21 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agrep: fix build failure
-Date: Sat, 11 May 2024 14:15:17 +0000
-Message-ID: <310847.c2105837367@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 14:18:29 +0000
+Message-ID: <310847.c2105844589@nixpkgs.nixlore.dev>
 In-Reply-To: <310847@nixpkgs.nixlore.dev>
 References: <310847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310847#issuecomment-2105837367
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310847#issuecomment-2105844589
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 310847` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+*Just to link it to `ZHF`:*
 
-nixpkgs-review seems to think this PR removes the agrep package for some reason:
+- ZHF: https://github.com/NixOS/nixpkgs/issues/309482
 
-```
-1 package removed:
-agrep (†3.41.5)
-```
+Fix the following builds:
+- https://hydra.nixos.org/build/258370626
+- https://hydra.nixos.org/build/258221963

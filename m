@@ -1,15 +1,22 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] matrix-sliding-sync: 0.99.16 -> 0.99.17
-Date: Sat, 11 May 2024 02:52:35 +0000
-Message-ID: <310699.c2105498552@nixpkgs.nixlore.dev>
-In-Reply-To: <310699@nixpkgs.nixlore.dev>
-References: <310699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyslurm: remove patch; unbreak
+Date: Sat, 11 May 2024 02:55:25 +0000
+Message-ID: <310729.c2105500179@nixpkgs.nixlore.dev>
+In-Reply-To: <310729@nixpkgs.nixlore.dev>
+References: <310729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310699#issuecomment-2105498552
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310729#issuecomment-2105500179
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.pyslurm
+- python311Packages.pyslurm.dist
+- python312Packages.pyslurm
+- python312Packages.pyslurm.dist

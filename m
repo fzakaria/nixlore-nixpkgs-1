@@ -1,18 +1,31 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.accelerate: fix/skip failing darwin tests
-Date: Sat, 11 May 2024 13:37:53 +0000
-Message-ID: <310829.c2105750215@nixpkgs.nixlore.dev>
+Date: Sat, 11 May 2024 13:38:19 +0000
+Message-ID: <310829.c2105750961@nixpkgs.nixlore.dev>
 In-Reply-To: <310829@nixpkgs.nixlore.dev>
 References: <310829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310829#issuecomment-2105750215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310829#issuecomment-2105750961
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310829` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 310829` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages marked as broken and skipped:
+
+- libretranslate
+- libretranslate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
 
   34 packages built:
 

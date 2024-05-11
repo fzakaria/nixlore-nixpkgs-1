@@ -1,47 +1,85 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "Ilya Epifanov" <mail@ilya.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blheli-cohfigurator: init at 1.2.0
-Date: Sat, 11 May 2024 10:35:51 +0000
-Message-ID: <310820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blheli-cohfigurator: init at 1.2.0
+Date: Sat, 11 May 2024 10:35:52 +0000
+Message-ID: <310820.patch.11f6bc1128c3@nixpkgs.nixlore.dev>
+In-Reply-To: <310820@nixpkgs.nixlore.dev>
+References: <310820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310820/commits/11f6bc1128c30e1cab9c0afd1d27d7e07cda54f3
 X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../bl/blheli-configurator/package.nix        | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/bl/blheli-configurator/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310820
-base-commit: f05ecf16e6c1714d2b9aed8f7569cc0d8096dc9f
+diff --git a/pkgs/by-name/bl/blheli-configurator/package.nix b/pkgs/by-name/bl/blheli-configurator/package.nix
+new file mode 100644
+index 000000000000..a88f8b827fec
+--- /dev/null
++++ b/pkgs/by-name/bl/blheli-configurator/package.nix
+@@ -0,0 +1,60 @@
++{ lib, stdenv, fetchurl, unzip, makeDesktopItem, copyDesktopItems, nwjs084, wrapGAppsHook3, gsettings-desktop-schemas, gtk3 }:
++
++stdenv.mkDerivation rec {
++  pname = "blheli-configurator";
++  version = "1.2.0";
++  src = fetchurl {
++    url = "https://github.com/blheli-configurator/blheli-configurator/releases/download/${version}/BLHeli-Configurator_linux64_${version}.zip";
++    hash = "sha256-apsBkROv2JATEOfpT7Pjr2N+idK2EJpKRQFRLJzs3tM=";
++  };
++
++  # remove large unneeded files
++  postUnpack = ''
++    find -name "lib*.so" -delete
++    find -name "lib*.so.*" -delete
++  '';
++
++  nativeBuildInputs = [ copyDesktopItems wrapGAppsHook3 unzip ];
++
++  buildInputs = [ gsettings-desktop-schemas gtk3 ];
++
++  installPhase = let
++    icon = fetchurl {
++      url = "https://raw.githubusercontent.com/blheli-configurator/blheli-configurator/1.2.0/images/icon_128.png";
++      hash = "sha256-D4BgVAU89Nu2IE7dZFf4aKU+iHEEf1sMxZ5+gUmUsYI=";
++    };
++  in ''
++    runHook preInstall
++    mkdir -p $out/bin \
++             $out/opt/${pname}
++
++    cp -r . $out/opt/${pname}/
++    install -m 444 -D ${icon} $out/share/icons/hicolor/128x128/apps/${pname}.png
++
++    makeWrapper ${nwjs084}/bin/nw $out/bin/${pname} \
++                --add-flags $out/opt/${pname}/${pname}
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = pname;
++      icon = pname;
++      comment = "BLHeli configuration tool";
++      desktopName = "BLHeli Configurator";
++      genericName = "BLHeli ESC configuration tool";
++    })
++  ];
++
++  meta = with lib; {
++    description = "An application for flashing and configuration of BLHeli firmware";
++    mainProgram = "blheli-configurator";
++    homepage = "https://github.com/blheli-configurator/blheli-configurator";
++    sourceProvenance = [ sourceTypes.binaryNativeCode ];
++    license = licenses.gpl3;
++    maintainers = [ maintainers.ilya-epifanov ];
++    platforms = [ "x86_64-linux" ];
++  };
++}

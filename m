@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.types-pyopenssl: 24.0.0.20240417 -> 24.1.0.20240425
-Date: Sat, 11 May 2024 01:57:19 +0000
-Message-ID: <310722.patch.1a653a69a63d@nixpkgs.nixlore.dev>
-In-Reply-To: <310722@nixpkgs.nixlore.dev>
-References: <310722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.diffusers: mark as broken on python 3.12
+Date: Sat, 11 May 2024 01:58:38 +0000
+Message-ID: <310570.rc1597329739@nixpkgs.nixlore.dev>
+In-Reply-To: <310570.patch.8945221d700e@nixpkgs.nixlore.dev>
+References: <310570@nixpkgs.nixlore.dev> <310570.patch.8945221d700e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310722/commits/1a653a69a63d0e86da4b1b5eec9336faa31b96f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310570#discussion_r1597329739
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-pyopenssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
+> @@ -152,5 +153,8 @@ buildPythonPackage rec {
+>      changelog = "https://github.com/huggingface/diffusers/releases/tag/${src.rev}";
+>      license = licenses.asl20;
+>      maintainers = with maintainers; [ natsukium ];
+> +    # No python 3.12 support. This should be fixed in the next release.
+> +    # See https://github.com/huggingface/diffusers/issues/7809
+> +    broken = pythonAtLeast "3.12";
 
-diff --git a/pkgs/development/python-modules/types-pyopenssl/default.nix b/pkgs/development/python-modules/types-pyopenssl/default.nix
-index a00f14c89395..586e5138aaac 100644
---- a/pkgs/development/python-modules/types-pyopenssl/default.nix
-+++ b/pkgs/development/python-modules/types-pyopenssl/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-pyopenssl";
--  version = "24.0.0.20240417";
-+  version = "24.1.0.20240425";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "types-pyOpenSSL";
-     inherit version;
--    hash = "sha256-OOdfuCjScXvhc3cLuujCKBH97GjivD9YM5VBE+uEI30=";
-+    hash = "sha256-Cn6CYmwZg9yNxZKSvyBlSlHDw4gby7mzN8HabjLwIE4=";
-   };
- 
-   propagatedBuildInputs = [
+I'd like to update `disabled` instead of `meta.broken`. Thanks.
+`disabled = pythonOlder "3.8" || pythonAtLeast "3.12";`

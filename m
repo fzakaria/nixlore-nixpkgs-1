@@ -1,19 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plasma6: mark dolphin + spectacle as optional packages & reorganize dependencies
-Date: Sat, 11 May 2024 18:13:02 +0000
-Message-ID: <309127.r2051242164@nixpkgs.nixlore.dev>
-In-Reply-To: <309127@nixpkgs.nixlore.dev>
-References: <309127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.mdtraj: fix runtime error and support python3.12
+Date: Sat, 11 May 2024 19:09:31 +0000
+Message-ID: <309076.r2051247384@nixpkgs.nixlore.dev>
+In-Reply-To: <309076@nixpkgs.nixlore.dev>
+References: <309076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309127#pullrequestreview-2051242164
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309076#pullrequestreview-2051247384
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looks reasonable now to me.
+Thanks for opening the upstream PR!
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>

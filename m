@@ -1,25 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.accelerate: fix/skip failing darwin tests
-Date: Sat, 11 May 2024 14:02:39 +0000
-Message-ID: <310829.rc1597453668@nixpkgs.nixlore.dev>
-In-Reply-To: <310829.patch.654f69d29f0d@nixpkgs.nixlore.dev>
-References: <310829@nixpkgs.nixlore.dev> <310829.patch.654f69d29f0d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agrep: fix build failure
+Date: Sat, 11 May 2024 14:02:42 +0000
+Message-ID: <310847.rc1597453673@nixpkgs.nixlore.dev>
+In-Reply-To: <310847.patch.6cb3a29b13e2@nixpkgs.nixlore.dev>
+References: <310847@nixpkgs.nixlore.dev> <310847.patch.6cb3a29b13e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310829#discussion_r1597453668
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310847#discussion_r1597453673
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-> @@ -89,6 +89,10 @@ buildPythonPackage rec {
->    ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
->      # RuntimeError: torch_shm_manager: execl failed: Permission denied
->      "CheckpointTest"
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    # CppCompileError: C++ compile error
-> +    # OpenMP support not found.
-> +    "test_convert_to_fp32"
+> diff --git a/pkgs/tools/text/agrep/default.nix b/pkgs/tools/text/agrep/default.nix
+> @@ -1,33 +1,41 @@
+> [...]
+> 
+> -  # Related: https://github.com/Wikinaut/agrep/pull/11
+> -  prePatch = lib.optionalString (stdenv.hostPlatform.isMusl || stdenv.isDarwin) ''
+> -    sed -i '1i#include <sys/stat.h>' checkfil.c newmgrep.c recursiv.c
+> -  '';
+> +  nativeBuildInputs = [ gcc ];
+> +
+> +  patches = [ ./Makefile.patch ];
 
-How about adding `llvmPackages.openmp` to `buildInputs`?
+A short `# comment` explaining why this patch is needed.

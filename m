@@ -1,15 +1,27 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: nixVersions.unstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest.
-Date: Sat, 11 May 2024 11:57:18 +0000
-Message-ID: <310615.closed.1715428638@nixpkgs.nixlore.dev>
-In-Reply-To: <310615@nixpkgs.nixlore.dev>
-References: <310615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: unstable-2022-04-11 -> 1.4.rc2-unstable-2024-05-12
+Date: Sat, 11 May 2024 11:58:18 +0000
+Message-ID: <310821.rc1597436357@nixpkgs.nixlore.dev>
+In-Reply-To: <310821.rc1597427992@nixpkgs.nixlore.dev>
+References: <310821@nixpkgs.nixlore.dev> <310821.rc1597427992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310615
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310821#discussion_r1597436357
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+> @@ -50,12 +50,12 @@ let
+> [...]
+> +  version = "1.3.1-unstable-2023-10-02";
+>  
+>    src = fetchFromGitHub {
+>      owner = "clementine-player";
+>      repo = "Clementine";
+> -    rev = "250024e117fbe5fae7c62b9c8e655d66412a6ed7";
+> +    rev = "7b678f26e07faeeea7c3fc61d147c9693e29aa32";
+>      sha256 = "06fcbs3wig3mh711iypyj49qm5246f7qhvgvv8brqfrd8cqyh6qf";
+
+Sorry, not sure how I missed that :see_no_evil:

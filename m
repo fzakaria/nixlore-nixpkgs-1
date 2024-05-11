@@ -1,15 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-migrate: jailbreak because of too strict upper bound on pqueue
-Date: Sat, 11 May 2024 08:26:59 +0000
-Message-ID: <309920.merged.1715416019@nixpkgs.nixlore.dev>
-In-Reply-To: <309920@nixpkgs.nixlore.dev>
-References: <309920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineWow64Packages.unstable: 9.7 -> 9.8
+Date: Sat, 11 May 2024 08:33:41 +0000
+Message-ID: <310016.r2051151991@nixpkgs.nixlore.dev>
+In-Reply-To: <310016@nixpkgs.nixlore.dev>
+References: <310016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309920
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310016#pullrequestreview-2051151991
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as cc1aa4ce7942b529386528848ff5edb49bc5e0c4.
+Approved.
+
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

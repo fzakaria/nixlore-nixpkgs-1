@@ -1,43 +1,49 @@
-From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.python3-gnutls: 3.1.9 -> 3.1.10
-Date: Sat, 11 May 2024 02:23:01 +0000
-Message-ID: <310725.patch.fe8fac541d2b@nixpkgs.nixlore.dev>
-In-Reply-To: <310725@nixpkgs.nixlore.dev>
-References: <310725@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsLLVM.xorg.libpciaccess
+Date: Sat, 11 May 2024 02:28:01 +0000
+Message-ID: <310726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310725/commits/fe8fac541d2be5e86b79bc186b2de5e19a74dc81
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310726
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AGProjects/python3-gnutls/releases/tag/release-3.1.10
----
- pkgs/development/python-modules/python3-gnutls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/python3-gnutls/default.nix b/pkgs/development/python-modules/python3-gnutls/default.nix
-index abd08b9f55b1..6adaf3c03393 100644
---- a/pkgs/development/python-modules/python3-gnutls/default.nix
-+++ b/pkgs/development/python-modules/python3-gnutls/default.nix
-@@ -3,7 +3,7 @@
- 
- buildPythonPackage rec {
-   pname = "python3-gnutls";
--  version = "3.1.9";
-+  version = "3.1.10";
-   pyproject = true;
- 
-   disabled = !isPy3k;
-@@ -11,8 +11,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "AGProjects";
-     repo = "python3-gnutls";
--    rev = "324b78f7cd3d9fe58c89c7f0b2bf94199bd6a6e5"; # version not tagged
--    hash = "sha256-18T8bAHlNERHobsspUFvSC6ulN55nrFFb5aqNwU8T00=";
-+    rev = "refs/tags/release-${version}";
-+    hash = "sha256-AdFRF3ZlkkAoSm5rvf/09FSYIo7SsZ38sD2joOLyukA=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Steps to reproduce the behavior:
+1. build `pkgsLLVM.xorg.libpciaccess`
+
+### Build log
+
+https://gist.github.com/RossComputerGuy/80ac10b0a8adeeaba0ffe75bc0fbcdda
+
+### Additional context
+
+Found while compiling mesa with `pkgsLLVM`.
+
+### Notify maintainers
+
+@sdht0
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.15.156, NixOS, 24.05 (Uakari), 24.05.20240418.bc279bb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/run/current-system/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310726

@@ -1,19 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.mdtraj: fix runtime error and support python3.12
-Date: Sat, 11 May 2024 19:09:31 +0000
-Message-ID: <309076.r2051247384@nixpkgs.nixlore.dev>
-In-Reply-To: <309076@nixpkgs.nixlore.dev>
-References: <309076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.12.2 -> 1.14.0
+Date: Sat, 11 May 2024 19:51:30 +0000
+Message-ID: <309343.merged.1715457090@nixpkgs.nixlore.dev>
+In-Reply-To: <309343@nixpkgs.nixlore.dev>
+References: <309343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309076#pullrequestreview-2051247384
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309343
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for opening the upstream PR!
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Merged into master as d2d8db8cb7ff0d29be09cdb12a064c8bf73862a9.

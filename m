@@ -1,17 +1,19 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codeberg-cli: 0.3.5 -> 0.4.0
-Date: Sat, 11 May 2024 15:18:19 +0000
-Message-ID: <308721.r2051220765@nixpkgs.nixlore.dev>
-In-Reply-To: <308721@nixpkgs.nixlore.dev>
-References: <308721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endlessh-go: 20230625-3 -> 2024.0119.1
+Date: Sat, 11 May 2024 15:29:51 +0000
+Message-ID: <309018.c2105933415@nixpkgs.nixlore.dev>
+In-Reply-To: <309018@nixpkgs.nixlore.dev>
+References: <309018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308721#pullrequestreview-2051220765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309018#issuecomment-2105933415
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 309018` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  1 package built:
+
+- endlessh-go

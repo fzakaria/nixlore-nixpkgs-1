@@ -1,28 +1,15 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Ghidra extensions
-Date: Sat, 11 May 2024 09:55:53 +0000
-Message-ID: <310343.rc1597412850@nixpkgs.nixlore.dev>
-In-Reply-To: <310343.rc1597364580@nixpkgs.nixlore.dev>
-References: <310343@nixpkgs.nixlore.dev> <310343.rc1597364580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] argocd: 2.9.9 -> 2.9.12
+Date: Sat, 11 May 2024 09:57:12 +0000
+Message-ID: <310214.merged.1715421432@nixpkgs.nixlore.dev>
+In-Reply-To: <310214@nixpkgs.nixlore.dev>
+References: <310214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#discussion_r1597412850
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310214
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/build-extension.nix b/pkgs/tools/security/ghidra/build-extension.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +, gradle
-> +, ghidra
-> +}:
-> +
-> +let
-> +  metaCommon = oldMeta:
-> +    oldMeta // (with lib; {
-> +      maintainers = (oldMeta.maintainers or []) ++ (with maintainers; [ emilytrau ]);
-
-I'm likely only going to be using Ghidra for ~4 months as I'm writing my thesis, but given the responsibilities described in maintainers/README.md I'm comfortable with maintaining it for a while after that.
-Thanks for offering to help with this!
+Merged into release-23.11 as 6c4014bc64d7e0c989ff93eeaf9d2c853e372e3f.

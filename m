@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mendeley: 2.111.0 -> 2.114.0
-Date: Sat, 11 May 2024 17:08:45 +0000
-Message-ID: <308268.merged.1715447325@nixpkgs.nixlore.dev>
-In-Reply-To: <308268@nixpkgs.nixlore.dev>
-References: <308268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.49.2 -> 0.49.9
+Date: Sat, 11 May 2024 17:09:43 +0000
+Message-ID: <308351.merged.1715447383@nixpkgs.nixlore.dev>
+In-Reply-To: <308351@nixpkgs.nixlore.dev>
+References: <308351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308351
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e29d63f31060b50172d8847a674b1ab716dc7db.
+Merged into master as 7da6d9e80e38066ff7b2cc19f38a6d7b0cc01aea.

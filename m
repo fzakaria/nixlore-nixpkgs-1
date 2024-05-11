@@ -1,54 +1,78 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.{hawkauthlib,pybrowserid}: fix tests, refactor; python312Packages.pyfxa: use pyproject = true
-Date: Sat, 11 May 2024 18:36:43 +0000
-Message-ID: <310898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.hawkauthlib: fix tests, refactor
+Date: Sat, 11 May 2024 18:36:44 +0000
+Message-ID: <310898.patch.b5948e16fcf2@nixpkgs.nixlore.dev>
+In-Reply-To: <310898@nixpkgs.nixlore.dev>
+References: <310898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310898/commits/b5948e16fcf2fd48f00e267187d9d21ce2482d41
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-2 dependencies of `pyfxa` were failing, this PR fixes that.
-Interestingly, both packages had the same issue with the tests: `assertEquals` no longer exists, so they fail because of it.
-
-Other than fixing the tests, I replaced `sha256` with `hash`, added the missed `pythonImportsCheck` values where it was missing, and set `pyproject = true` adding the corresponding `build-system` with it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/hawkauthlib/default.nix    | 37 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310898
-base-commit: 72249e2e9d87db5d6ca36bb32ef47ff911aa48ce
+diff --git a/pkgs/development/python-modules/hawkauthlib/default.nix b/pkgs/development/python-modules/hawkauthlib/default.nix
+index 9df850b78829..b7c6c73820a2 100644
+--- a/pkgs/development/python-modules/hawkauthlib/default.nix
++++ b/pkgs/development/python-modules/hawkauthlib/default.nix
+@@ -1,28 +1,45 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, requests
+-, webob
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  requests,
++  webob,
++  unittestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hawkauthlib";
+   version = "0.1.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla-services";
+-    repo = pname;
++    repo = "hawkauthlib";
+     rev = "refs/tags/v${version}";
+-    sha256 = "0mr1mpx4j9q7sch9arwfvpysnpf2p7ijy7072wilxm8pnj0bwvsi";
++    hash = "sha256-UW++gLQX1U4jFwccL+O5wl2r/d2OZ5Ug0wcnSfqtIVc=";
+   };
+ 
+-  propagatedBuildInputs = [ requests webob ];
++  postPatch = ''
++    substituteInPlace hawkauthlib/tests/* \
++        --replace-warn 'assertEquals' 'assertEqual'
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    requests
++    webob
++  ];
++
++  pythonImportsCheck = [ "hawkauthlib" ];
++
++  nativeCheckInputs = [ unittestCheckHook ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/mozilla-services/hawkauthlib";
+     description = "Hawk Access Authentication protocol";
+     license = licenses.mpl20;
++    maintainers = with maintainers; [ ];
+   };
+-
+ }

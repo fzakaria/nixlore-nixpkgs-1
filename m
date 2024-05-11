@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Mart=C3=ADn_Cigorraga?= <cig0.github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] surrealdb: 1.5.0 -> 1.5.1
-Date: Sat, 11 May 2024 19:52:25 +0000
-Message-ID: <310914.patch.e7c9853c58a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] maintainers: add cig0
+Date: Sat, 11 May 2024 19:52:26 +0000
+Message-ID: <310914.patch.f8c7960cf2fa@nixpkgs.nixlore.dev>
 In-Reply-To: <310914@nixpkgs.nixlore.dev>
 References: <310914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310914/commits/e7c9853c58a5cac7f899b0f94ace0e5ac2e67425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310914/commits/f8c7960cf2fadb08749ec90f4bf30baaa188f7c1
 X-GitHub-Login: cig0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/surrealdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lm/lmstudio/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
-index 0e881eeb7dac..0e598094c57c 100644
---- a/pkgs/by-name/su/surrealdb/package.nix
-+++ b/pkgs/by-name/su/surrealdb/package.nix
-@@ -16,16 +16,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "surrealdb";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "surrealdb";
-     repo = "surrealdb";
-     rev = "v${version}";
--    hash = "sha256-MX7XE+1YCP6zSc207GAaFgr0QJLMX0dbFqGjLMf/KOI=";
-+    hash = "sha256-piLanhc59jfsXHoaY217nqPahuyV2xtvlT4aqFNjaxM=";
+diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
+index d18c76acefd7..121bac05d3c1 100644
+--- a/pkgs/by-name/lm/lmstudio/package.nix
++++ b/pkgs/by-name/lm/lmstudio/package.nix
+@@ -11,7 +11,7 @@ let
+     homepage = "https://lmstudio.ai/";
+     license = lib.licenses.unfree;
+     mainProgram = "lmstudio";
+-    maintainers = with lib.maintainers; [ drupol eeedean ];
++    maintainers = with lib.maintainers; [ cig0 drupol eeedean ];
+     platforms = lib.platforms.linux ++ [ "aarch64-darwin" ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
    };
- 
--  cargoHash = "sha256-skPCmQVH76qdmBVd4IVCnKn1uHP7mEgJ8YXprycpQ5I=";
-+  cargoHash = "sha256-dqbq7irajpDWsxCt1B8W6G+ulPJowpu2ykXMqQoT1Sw=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''

@@ -1,39 +1,52 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.pyqtgraph: mark as broken if python newer than 3.12
-Date: Sat, 11 May 2024 13:36:09 +0000
-Message-ID: <310845.patch.433327733ca5@nixpkgs.nixlore.dev>
-In-Reply-To: <310845@nixpkgs.nixlore.dev>
-References: <310845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.accelerate: fix/skip failing darwin tests
+Date: Sat, 11 May 2024 13:37:53 +0000
+Message-ID: <310829.c2105750215@nixpkgs.nixlore.dev>
+In-Reply-To: <310829@nixpkgs.nixlore.dev>
+References: <310829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310845/commits/433327733ca5ae742d67cba8471e76d378faae68
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310829#issuecomment-2105750215
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/development/python-modules/pyqtgraph/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 310829` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
-index 2599fb1d813c..f09ed4fa0cb7 100644
---- a/pkgs/development/python-modules/pyqtgraph/default.nix
-+++ b/pkgs/development/python-modules/pyqtgraph/default.nix
-@@ -11,6 +11,7 @@
- , freefont_ttf
- , makeFontsConf
- , setuptools
-+, python
- }:
- 
- let
-@@ -70,6 +71,7 @@ buildPythonPackage rec {
-     homepage = "https://www.pyqtgraph.org/";
-     changelog = "https://github.com/pyqtgraph/pyqtgraph/blob/master/CHANGELOG";
-     license = licenses.mit;
-+    broken = lib.versionAtLeast python.version "3.12";
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ koral ];
-   };
+  34 packages built:
+
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist

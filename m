@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/rust: rewrite workspace dependency inheritance
-Date: Sat, 11 May 2024 11:11:11 +0000
-Message-ID: <310579.merged.1715425871@nixpkgs.nixlore.dev>
-In-Reply-To: <310579@nixpkgs.nixlore.dev>
-References: <310579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.2.51 -> 0.2.52
+Date: Sat, 11 May 2024 11:15:01 +0000
+Message-ID: <310803.r2051183883@nixpkgs.nixlore.dev>
+In-Reply-To: <310803@nixpkgs.nixlore.dev>
+References: <310803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310579
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310803#pullrequestreview-2051183883
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f52a41d0700be036531dcae53c4bd5cd4fd1a567.
+Approved.
+
+Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>

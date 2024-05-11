@@ -1,35 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.myriad-dreamin.tinymist: 0.11.7 -> 0.11.8
-Date: Sat, 11 May 2024 22:30:28 +0000
-Message-ID: <310944.patch.272cbd358faf@nixpkgs.nixlore.dev>
-In-Reply-To: <310944@nixpkgs.nixlore.dev>
-References: <310944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makejinja: init at 2.6.0
+Date: Sat, 11 May 2024 22:34:11 +0000
+Message-ID: <310945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310944/commits/272cbd358faf61bb01360919a6361dd9c135e6da
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310945
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/Myriad-Dreamin/tinymist/blob/v0.11.8/CHANGELOG.md
----
- .../vscode/extensions/myriad-dreamin.tinymist/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-index b3f9d1916835..b8281e83c564 100644
---- a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-@@ -12,8 +12,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     publisher = "myriad-dreamin";
-     # Please update the corresponding binary (tinymist) when updating
-     # this extension.
--    version = "0.11.7";
--    hash = "sha256-pL61pu8xTsjOOn4vYBwrWc6JKhrzRyNjQmJmrezUcyk=";
-+    version = "0.11.8";
-+    hash = "sha256-ELqk94xhPJwHlxQ0ie9DMBNOiqszpi3mYF+wHxoY2xw=";
-   };
- 
-   nativeBuildInputs = [
+Closes https://github.com/NixOS/nixpkgs/issues/310653
+
+This PR adds 1 new package: `makejinja`
+
+@mirkolenz as the upstream maintainer, would you like to also be listed as a maintainer inside nixpkgs?
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310945
+base-commit: 62e7060bbafc991135466e85eb39ffd9b8cb2990

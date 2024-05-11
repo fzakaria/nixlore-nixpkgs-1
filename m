@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apko: 0.13.2 -> 0.14.0
-Date: Sat, 11 May 2024 17:25:37 +0000
-Message-ID: <308546.merged.1715448337@nixpkgs.nixlore.dev>
-In-Reply-To: <308546@nixpkgs.nixlore.dev>
-References: <308546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.17.07 -> 0.17.08
+Date: Sat, 11 May 2024 17:26:04 +0000
+Message-ID: <308541.merged.1715448364@nixpkgs.nixlore.dev>
+In-Reply-To: <308541@nixpkgs.nixlore.dev>
+References: <308541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308541
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bf4f5cb2c8e64daba7795adadadfb93abb0c044.
+Merged into master as c7df1271f5e53ac19f6a91c7569a02dadf154419.

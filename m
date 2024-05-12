@@ -1,13 +1,13 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cyrus-imapd: init at 3.8.2
-Date: Sun, 12 May 2024 15:00:37 +0000
-Message-ID: <305538.rc1597654204@nixpkgs.nixlore.dev>
-In-Reply-To: <305538.rc1597566070@nixpkgs.nixlore.dev>
-References: <305538@nixpkgs.nixlore.dev> <305538.rc1597566070@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 20:41:49 +0000
+Message-ID: <305538.rc1597710688@nixpkgs.nixlore.dev>
+In-Reply-To: <305538.rc1597566556@nixpkgs.nixlore.dev>
+References: <305538@nixpkgs.nixlore.dev> <305538.rc1597566556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#discussion_r1597654204
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#discussion_r1597710688
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/mail/cyrus-imap.nix b/nixos/modules/services/mail/cyrus-imap.nix
 > @@ -0,0 +1,366 @@
 > [...]
-> +    bool
-> +    ints
-> +    enum
-> +    nullOr
-> +    path
-> +    ;
-> +
-> +  mkCyrusConfig =
+> +      mapAttrsToList (n: v: v) (
+> +        builtins.mapAttrs (
+> +          name: value:
+> +          concatStringsSep " " (
+> +            [ "${name}" ]
+> +            ++ (mapAttrsToList (
+> +              n: v:
+> +              if (v != null) then
 
-I split them in several functions. It may be easier to read now.
+Uhh... could you clarify?

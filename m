@@ -1,17 +1,17 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glance: init at 0.3.0
-Date: Sun, 12 May 2024 15:48:07 +0000
-Message-ID: <310955.c2106296487@nixpkgs.nixlore.dev>
-In-Reply-To: <310955@nixpkgs.nixlore.dev>
-References: <310955@nixpkgs.nixlore.dev>
+Subject: Re: tailscale - combining binaries breaks `tailscale ssh`
+Date: Sun, 12 May 2024 15:50:04 +0000
+Message-ID: <310950.c2106297007@nixpkgs.nixlore.dev>
+In-Reply-To: <310950@nixpkgs.nixlore.dev>
+References: <310950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310955#issuecomment-2106296487
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310950#issuecomment-2106297007
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `build-and-ship` probably doesn't need to be included in the package?
+The bug is here https://github.com/tailscale/tailscale/blob/main/cmd/tailscale/cli/ssh.go#L119
 
-Okay fixed here https://github.com/NixOS/nixpkgs/pull/310955/commits/bdde1ad2928561e85e94ff4c467824403fa8796b
+I am going to create a PR and apply a patch to fix this.

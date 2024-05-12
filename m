@@ -1,15 +1,15 @@
-From: "O8888" <O8888@users.noreply.github.com>
+From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] figma-linux: add NIXOS_OZONE_WL workaround
-Date: Sun, 12 May 2024 11:35:05 +0000
-Message-ID: <309406.c2106216169@nixpkgs.nixlore.dev>
-In-Reply-To: <309406@nixpkgs.nixlore.dev>
-References: <309406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama 0.1.31 -> 0.1.33
+Date: Sun, 12 May 2024 12:18:21 +0000
+Message-ID: <309330.c2106227946@nixpkgs.nixlore.dev>
+In-Reply-To: <309330@nixpkgs.nixlore.dev>
+References: <309330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309406#issuecomment-2106216169
-X-GitHub-Login: O8888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309330#issuecomment-2106227946
+X-GitHub-Login: ejiektpobehuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please make this change in one commit？
+[ollama 0.1.37](https://github.com/ollama/ollama/releases/tag/v0.1.37) has been released

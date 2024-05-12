@@ -1,29 +1,32 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plex: Harden plex service
-Date: Sun, 12 May 2024 15:31:48 +0000
-Message-ID: <293118.rc1597663498@nixpkgs.nixlore.dev>
-In-Reply-To: <293118.patch.201a5ff61faa@nixpkgs.nixlore.dev>
-References: <293118@nixpkgs.nixlore.dev> <293118.patch.201a5ff61faa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ldc: 1.36.0 -> 1.38.0, clean up
+Date: Sun, 12 May 2024 19:50:13 +0000
+Message-ID: <293417.rc1597703577@nixpkgs.nixlore.dev>
+In-Reply-To: <293417.r2051445336@nixpkgs.nixlore.dev>
+References: <293417@nixpkgs.nixlore.dev> <293417.r2051445336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293118#discussion_r1597663498
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293417#discussion_r1597703577
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/plex.nix b/nixos/modules/services/misc/plex.nix
-> @@ -133,6 +144,24 @@ in
+> diff --git a/pkgs/by-name/ld/ldc/generic.nix b/pkgs/by-name/ld/ldc/generic.nix
+> @@ -14,52 +30,46 @@ let
 > [...]
->          PIDFile = "${cfg.dataDir}/Plex Media Server/plexmediaserver.pid";
->          Restart = "on-failure";
-> +
-> +        # Hardening
-> +        NoNewPrivileges = true;
-> +        PrivateTmp = true;
-> +        PrivateDevices = cfg.accelerationDevices == [];
-> +        DeviceAllow = mkIf cfg.accelerationDevices != [] cfg.accelerationDevices;
+> -      substituteInPlace runtime/phobos/std/socket.d --replace "assert(ih.addrList[0] == 0x7F_00_00_01);" ""
+> -  ''
+> -  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> -      substituteInPlace runtime/phobos/std/socket.d --replace "foreach (name; names)" "names = []; foreach (name; names)"
+> +  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    substituteInPlace runtime/phobos/std/socket.d --replace "assert(ih.addrList[0] == 0x7F_00_00_01);" ""
+> +  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    substituteInPlace runtime/phobos/std/socket.d --replace "foreach (name; names)" "names = []; foreach (name; names)"
 
 ```suggestion
-        DeviceAllow = mkIf (cfg.accelerationDevices != [] && !lib.elem "*" cfg.accelerationDevices) cfg.accelerationDevices;
+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+    substituteInPlace runtime/phobos/std/socket.d --replace-fail "assert(ih.addrList[0] == 0x7F_00_00_01);" ""
+  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace runtime/phobos/std/socket.d --replace-fail "foreach (name; names)" "names = []; foreach (name; names)"
 ```

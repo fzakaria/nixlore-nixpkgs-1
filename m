@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pycrdt-websocket: 0.13.3 -> 0.13.4
-Date: Sun, 12 May 2024 11:24:31 +0000
-Message-ID: <311033.patch.45b1cdc87b30@nixpkgs.nixlore.dev>
-In-Reply-To: <311033@nixpkgs.nixlore.dev>
-References: <311033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glance: init at 0.3.0
+Date: Sun, 12 May 2024 11:26:16 +0000
+Message-ID: <310955.rc1597617076@nixpkgs.nixlore.dev>
+In-Reply-To: <310955.rc1597551109@nixpkgs.nixlore.dev>
+References: <310955@nixpkgs.nixlore.dev> <310955.rc1597551109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311033/commits/45b1cdc87b30f102ed1db340754ad707e4ec2871
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310955#discussion_r1597617076
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycrdt-websocket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gl/glance/package.nix b/pkgs/by-name/gl/glance/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/glanceapp/glance";
+> +    changelog = "https://github.com/glanceapp/glance/releases/tag/v${version}";
+> +    description = "A self-hosted dashboard that puts all your feeds in one place";
+> +    mainProgram = "glance";
+> +    license = licenses.agpl3Only;
+> +    maintainers = [ ];
 
-diff --git a/pkgs/development/python-modules/pycrdt-websocket/default.nix b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-index a0e060b1bf2a..f713b194f79a 100644
---- a/pkgs/development/python-modules/pycrdt-websocket/default.nix
-+++ b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pycrdt-websocket";
--  version = "0.13.3";
-+  version = "0.13.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "jupyter-server";
-     repo = "pycrdt-websocket";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4kxPRPb8XfbQHYmQqnSNfqywUZxQy5b0qWIryLDtP8w=";
-+    hash = "sha256-nkm1ZQ6bYBRDDoREovhEthDZoHApYxzAnwVgDgpWW/s=";
-   };
- 
-   build-system = [
+i've added [a commit](https://github.com/NixOS/nixpkgs/pull/310955/commits/3598249b13ddfc2b3be6e5d36c1c464a035e481b) to put me in the maintainers list, and set myself as maintainer for this package.

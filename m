@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snd: 24.2 -> 24.3
-Date: Sun, 12 May 2024 17:19:21 +0000
-Message-ID: <308179.merged.1715534361@nixpkgs.nixlore.dev>
-In-Reply-To: <308179@nixpkgs.nixlore.dev>
-References: <308179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 83.0 -> 84.0
+Date: Sun, 12 May 2024 18:10:56 +0000
+Message-ID: <308170.c2106333370@nixpkgs.nixlore.dev>
+In-Reply-To: <308170@nixpkgs.nixlore.dev>
+References: <308170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308179
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308170#issuecomment-2106333370
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98d17fe5beb1acd1a5e68a0c63ac32943332232d.
+Thanks @Kernald & @rnhmjoj, currently fixing this  :heart:

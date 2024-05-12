@@ -1,13 +1,13 @@
-From: "O8888" <O8888@users.noreply.github.com>
+From: "mrnossiom" <mrnossiom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] figma-linux: add NIXOS_OZONE_WL workaround
-Date: Sun, 12 May 2024 11:25:02 +0000
-Message-ID: <309406.rc1597616860@nixpkgs.nixlore.dev>
-In-Reply-To: <309406.patch.fb609d558bdc@nixpkgs.nixlore.dev>
-References: <309406@nixpkgs.nixlore.dev> <309406.patch.fb609d558bdc@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 11:26:07 +0000
+Message-ID: <309406.rc1597617041@nixpkgs.nixlore.dev>
+In-Reply-To: <309406.rc1597616860@nixpkgs.nixlore.dev>
+References: <309406@nixpkgs.nixlore.dev> <309406.rc1597616860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309406#discussion_r1597616860
-X-GitHub-Login: O8888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309406#discussion_r1597617041
+X-GitHub-Login: mrnossiom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    dpkg
 > +    makeWrapper
 
-declare `makeWrapper` package first
+You mean above the others ? I sorted alphabetically

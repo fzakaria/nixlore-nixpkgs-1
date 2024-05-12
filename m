@@ -1,67 +1,49 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.psycopg: 3.1.17 -> 3.1.19
-Date: Sun, 12 May 2024 07:19:55 +0000
-Message-ID: <311009.patch.e50462092efc@nixpkgs.nixlore.dev>
-In-Reply-To: <311009@nixpkgs.nixlore.dev>
-References: <311009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.pyinsteon: 1.5.3 -> 1.6.1
+Date: Sun, 12 May 2024 07:24:32 +0000
+Message-ID: <311010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311009/commits/e50462092efc27e3f77bcf431ae2f365bb971dee
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311010
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/psycopg/psycopg/releases/tag/3.1.18
-https://github.com/psycopg/psycopg/releases/tag/3.1.19
+Changelog: https://github.com/pyinsteon/pyinsteon/releases/tag/1.6.1
 
-This turned out not to solve the regression in tests
-https://hydra.nixos.org/build/258896597/nixlog/2/tail
-but perhaps the updated patch can be reused in future.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/psycopg/ctypes.patch | 8 +++++---
- pkgs/development/python-modules/psycopg/default.nix  | 4 ++--
- 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psycopg/ctypes.patch b/pkgs/development/python-modules/psycopg/ctypes.patch
-index d2b0842b44b4..78eb12c879bb 100644
---- a/pkgs/development/python-modules/psycopg/ctypes.patch
-+++ b/pkgs/development/python-modules/psycopg/ctypes.patch
-@@ -18,12 +18,14 @@ index 9ca1d129..02929ab6 100644
-  
-  
-  class FILE(Structure):
--@@ -28,9 +24,7 @@ class FILE(Structure):
-- FILE_ptr = POINTER(FILE)
-+@@ -29,11 +25,6 @@ class FILE(Structure):
-  
-  if sys.platform == "linux":
- -    libcname = ctypes.util.find_library("c")
---    assert libcname
-+-    if not libcname:
-+-        # Likely this is a system using musl libc, see the following bug:
-+-        # https://github.com/python/cpython/issues/65821
-+-        libcname = "libc.so"
- -    libc = ctypes.cdll.LoadLibrary(libcname)
- +    libc = ctypes.cdll.LoadLibrary("@libc@")
-  
-diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
-index 65d9e3523620..05d2b89de6c5 100644
---- a/pkgs/development/python-modules/psycopg/default.nix
-+++ b/pkgs/development/python-modules/psycopg/default.nix
-@@ -34,13 +34,13 @@
- 
- let
-   pname = "psycopg";
--  version = "3.1.17";
-+  version = "3.1.19";
- 
-   src = fetchFromGitHub {
-     owner = "psycopg";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Paq4Wkvv6d6+fNcvRO/yfj7OWCMygqccKIdfsohHUMM=";
-+    hash = "sha256-Fvg67sGWSNwChZTO5QdLSOKrbGfxzQZJqCjI5Jidcqo=";
-   };
- 
-   patches = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311010
+base-commit: 17838a4fc851b7beec69fd02643da2737c5414b7

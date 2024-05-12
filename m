@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinocchio: 2.7.0 -> 2.7.1
-Date: Sun, 12 May 2024 19:35:54 +0000
-Message-ID: <306943.r2051435071@nixpkgs.nixlore.dev>
-In-Reply-To: <306943@nixpkgs.nixlore.dev>
-References: <306943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-network: run DHCP in the background to increase its resiliency
+Date: Sun, 12 May 2024 22:47:23 +0000
+Message-ID: <307035.rc1597728953@nixpkgs.nixlore.dev>
+In-Reply-To: <307035.patch.fc54f3f7dc3d@nixpkgs.nixlore.dev>
+References: <307035@nixpkgs.nixlore.dev> <307035.patch.fc54f3f7dc3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306943#pullrequestreview-2051435071
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307035#discussion_r1597728953
+X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
+> @@ -144,13 +144,15 @@ in
+> [...]
+> +          udhcpc --quit -i $iface -O staticroutes --script ${udhcpcScript} ${udhcpcArgs} &
+>          done
+>        ''
+>  
+>        + cfg.postCommands));
+>  
+>      boot.initrd.postMountCommands = mkIf (cfg.flushBeforeStage2 && !config.boot.initrd.systemd.enable) ''
+> +      pkill udhcpc
 
-CI is broken
+Thanks for the comment! I think pkill will only match "udhcpc" exactly here (it needs the -f option to match substrings) but let me look into possibly collecting the PIDs and storing them in a variable. It would be more elegant.

@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/tests/knot: wait for successful zone transfers
-Date: Sun, 12 May 2024 19:34:36 +0000
-Message-ID: <311149.merged.1715542476@nixpkgs.nixlore.dev>
-In-Reply-To: <311149@nixpkgs.nixlore.dev>
-References: <311149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openethereum: remove
+Date: Sun, 12 May 2024 19:36:16 +0000
+Message-ID: <311147.r2051435106@nixpkgs.nixlore.dev>
+In-Reply-To: <311147@nixpkgs.nixlore.dev>
+References: <311147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311149
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311147#pullrequestreview-2051435106
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 44072e24566c5bcc0b7aa9178a0104f4cfffab19.
+Approved.
+
+Reviewed-by: Naxdy <Naxdy@users.noreply.github.com>

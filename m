@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] migrate: 3.7.2 -> 5.0.6
-Date: Sun, 12 May 2024 01:59:02 +0000
-Message-ID: <308490.merged.1715479142@nixpkgs.nixlore.dev>
-In-Reply-To: <308490@nixpkgs.nixlore.dev>
-References: <308490@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ssh-mitm:_3.0.2_=E2=86=92_4.1.1?=
+Date: Sun, 12 May 2024 05:06:15 +0000
+Message-ID: <308093.c2106120478@nixpkgs.nixlore.dev>
+In-Reply-To: <308093@nixpkgs.nixlore.dev>
+References: <308093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308490
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308093#issuecomment-2106120478
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1fce3f66f22935585607eedcc26f9eb8d8ab166.
+> > Hash wasn't updated, updating the hash to the correct value seems to make the build fail with a very weird error.
+> 
+> Wait what? By not updating the hash you are not updating the source!
+
+Yes but updating the hash breaks the build, and I have no clue why. Also this build should fail since the version was updated but the hash is mismatching.

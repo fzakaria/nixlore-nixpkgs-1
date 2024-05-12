@@ -1,17 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] persepolis: 3.2.0 -> 4.0.1
-Date: Wed, 08 May 2024 11:25:06 +0000
-Message-ID: <292837.c2100356926@nixpkgs.nixlore.dev>
-In-Reply-To: <292837@nixpkgs.nixlore.dev>
-References: <292837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ondsel: init at 2024.1.0
+Date: Sun, 12 May 2024 04:35:02 +0000
+Message-ID: <292995.c2106115551@nixpkgs.nixlore.dev>
+In-Reply-To: <292995@nixpkgs.nixlore.dev>
+References: <292995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292837#issuecomment-2100356926
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292995#issuecomment-2106115551
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any problem for this to get merged?
-
-btw, version 4.1.0 is released too.
+Do you need any help with moving this forward? I think that the only diff required is to move it to by-name

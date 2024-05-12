@@ -1,15 +1,19 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-`*`: fix `nixos.tests.misc` which was split into multiple tests
-Date: Sun, 12 May 2024 15:44:01 +0000
-Message-ID: <311089.c2106295235@nixpkgs.nixlore.dev>
-In-Reply-To: <311089@nixpkgs.nixlore.dev>
-References: <311089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/knot: wait for successful zone transfers
+Date: Sun, 12 May 2024 15:46:36 +0000
+Message-ID: <311085.r2051408997@nixpkgs.nixlore.dev>
+In-Reply-To: <311085@nixpkgs.nixlore.dev>
+References: <311085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311089#issuecomment-2106295235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311085#pullrequestreview-2051408997
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(still broken, discussing in `#staging` chat, as this issue coincided with a `staging-next` merge)
+Approved.
+
+OK at a glance, builds for me.  I don't know how to simulate the busy state well, but I think it's OK to just merge and see in time.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>

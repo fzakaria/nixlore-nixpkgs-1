@@ -1,15 +1,17 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsStatic.libdrm: fix build
-Date: Sun, 12 May 2024 15:03:19 +0000
-Message-ID: <310802.merged.1715526199@nixpkgs.nixlore.dev>
-In-Reply-To: <310802@nixpkgs.nixlore.dev>
-References: <310802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pynmeagps: 1.0.35 -> 1.0.36
+Date: Sun, 12 May 2024 15:03:53 +0000
+Message-ID: <310996.r2051394085@nixpkgs.nixlore.dev>
+In-Reply-To: <310996@nixpkgs.nixlore.dev>
+References: <310996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310802
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310996#pullrequestreview-2051394085
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ce5e22c4c7857ea4324a31dd78b935255a0d882b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

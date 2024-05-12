@@ -1,49 +1,59 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "~noodlez1232" <contact@nathanielbarragan.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vbam: Fix gsettings problems.
-Date: Sun, 12 May 2024 00:39:06 +0000
-Message-ID: <310963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vbam: Fix gsettings problems.
+Date: Sun, 12 May 2024 00:39:07 +0000
+Message-ID: <310963.patch.41a56694251e@nixpkgs.nixlore.dev>
+In-Reply-To: <310963@nixpkgs.nixlore.dev>
+References: <310963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310963/commits/41a56694251e3e08d5ed5239e14b0495f2fdce8e
 X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Solution inspired by #305611. If VBAm was used on a system without any gsettings schemas (common on non-GNOME installs), trying to do any sort of opening of directories or other things that require those schemas would cause a hang-then-crash situation.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Solution inspired by #305611. If VBAm was used on a system without any
+gsettings schemas (common on non-GNOME installs), trying to do any sort
+of opening of directories or other things that require those schemas
+would cause a hang-then-crash situation.
 ---
+ pkgs/applications/emulators/vbam/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310963
-base-commit: 26335efe9ce6fefebedcc6787ceb579dbb2f1636
+diff --git a/pkgs/applications/emulators/vbam/default.nix b/pkgs/applications/emulators/vbam/default.nix
+index 80fd7636aacb..3e7a7e2f47cd 100644
+--- a/pkgs/applications/emulators/vbam/default.nix
++++ b/pkgs/applications/emulators/vbam/default.nix
+@@ -14,6 +14,8 @@
+ , sfml
+ , zip
+ , zlib
++, wrapGAppsHook3
++, gsettings-desktop-schemas
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,7 +28,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-t5/CM5KXDG0OCByu7mUyuC5NkYmB3BFmEHHgnMY05nE=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook3 ];
+ 
+   buildInputs = [
+     cairo
+@@ -41,6 +43,7 @@ stdenv.mkDerivation rec {
+     zlib
+     wxGTK32
+     gtk3
++    gsettings-desktop-schemas
+   ];
+ 
+   cmakeFlags = [
+@@ -56,5 +59,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ lassulus netali ];
+     homepage = "https://vba-m.com/";
+     platforms = lib.platforms.linux;
++    mainProgram = "visualboyadvance-m";
+   };
+ }

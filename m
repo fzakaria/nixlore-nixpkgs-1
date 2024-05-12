@@ -1,15 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endlessh-go: 20230625-3 -> 2024.0119.1
-Date: Sun, 12 May 2024 17:09:09 +0000
-Message-ID: <309018.merged.1715533749@nixpkgs.nixlore.dev>
-In-Reply-To: <309018@nixpkgs.nixlore.dev>
-References: <309018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound: 0.28.0 -> 0.30.0
+Date: Sun, 12 May 2024 17:13:57 +0000
+Message-ID: <308964.c2106318105@nixpkgs.nixlore.dev>
+In-Reply-To: <308964@nixpkgs.nixlore.dev>
+References: <308964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309018
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308964#issuecomment-2106318105
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0e9b901ca94a270de63684020c077bf34a26dc1.
+Result of `nixpkgs-review pr 308964` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- upbound

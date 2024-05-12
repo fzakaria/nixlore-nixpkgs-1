@@ -1,39 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.apprise: 1.7.6 -> 1.8.0
-Date: Sun, 12 May 2024 00:55:00 +0000
-Message-ID: <310967.patch.89aa97861278@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.apprise: format with nixfmt
+Date: Sun, 12 May 2024 00:55:01 +0000
+Message-ID: <310967.patch.f051260ea085@nixpkgs.nixlore.dev>
 In-Reply-To: <310967@nixpkgs.nixlore.dev>
 References: <310967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310967/commits/89aa9786127886d217367bafd62dd364b6ff1a70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310967/commits/f051260ea0853c18c339dd61e8fe742bdfcf4a40
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/apprise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/apprise/default.nix        | 45 +++++++++----------
+ 1 file changed, 21 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-index 8b7dcea1f352..c04cb2ffe142 100644
+index c04cb2ffe142..b29ddeedad7f 100644
 --- a/pkgs/development/python-modules/apprise/default.nix
 +++ b/pkgs/development/python-modules/apprise/default.nix
-@@ -20,14 +20,14 @@
+@@ -1,21 +1,22 @@
+-{ lib
+-, babel
+-, buildPythonPackage
+-, click
+-, cryptography
+-, fetchPypi
+-, gntp
+-, installShellFiles
+-, markdown
+-, paho-mqtt
+-, pytest-mock
+-, pytest-xdist
+-, pytestCheckHook
+-, pythonOlder
+-, pyyaml
+-, requests
+-, requests-oauthlib
+-, setuptools
++{
++  lib,
++  babel,
++  buildPythonPackage,
++  click,
++  cryptography,
++  fetchPypi,
++  gntp,
++  installShellFiles,
++  markdown,
++  paho-mqtt,
++  pytest-mock,
++  pytest-xdist,
++  pytestCheckHook,
++  pythonOlder,
++  pyyaml,
++  requests,
++  requests-oauthlib,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "apprise";
--  version = "1.7.6";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-B38JMJzIpskGPb1hSzQ4B9Un1UZpO3/o/FpEM1Av6mw=";
-+    hash = "sha256-6PWM6/6ho09WnLTGiAmjF1voDsBvCi7Ec1IrkgIyEsU=";
+@@ -30,9 +31,7 @@ buildPythonPackage rec {
+     hash = "sha256-6PWM6/6ho09WnLTGiAmjF1voDsBvCi7Ec1IrkgIyEsU=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   build-system = [
+     babel
+@@ -70,9 +69,7 @@ buildPythonPackage rec {
+     installManPage packaging/man/apprise.1
+   '';
+ 
+-  pythonImportsCheck = [
+-    "apprise"
+-  ];
++  pythonImportsCheck = [ "apprise" ];
+ 
+   meta = with lib; {
+     description = "Push Notifications that work with just about every platform";

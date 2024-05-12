@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "soulsoiledit" <soulsoiledit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.pyrainbird: 4.0.2 -> 5.0.0
-Date: Sat, 11 May 2024 21:11:11 +0000
-Message-ID: <309217.c2106032217@nixpkgs.nixlore.dev>
-In-Reply-To: <309217@nixpkgs.nixlore.dev>
-References: <309217@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_asusctl_5.0.10_=E2=86=92_6.0.0?=
+Date: Sun, 12 May 2024 00:39:08 +0000
+Message-ID: <309474.c2106072784@nixpkgs.nixlore.dev>
+In-Reply-To: <309474@nixpkgs.nixlore.dev>
+References: <309474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309217#issuecomment-2106032217
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309474#issuecomment-2106072784
+X-GitHub-Login: soulsoiledit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant-component-tests.rainbird
-
-  4 packages built:
-
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
-- python312Packages.pyrainbird
-- python312Packages.pyrainbird.dist
+It's working good on my G14 2022.

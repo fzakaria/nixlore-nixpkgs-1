@@ -1,15 +1,15 @@
 From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bsddb3 : Patch specific test causing build failure for Athena-Nyx cybersecurity roles
-Date: Sun, 12 May 2024 00:30:25 +0000
-Message-ID: <308157.c2106071371@nixpkgs.nixlore.dev>
-In-Reply-To: <308157@nixpkgs.nixlore.dev>
-References: <308157@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312packages.bsddb3
+Date: Sun, 12 May 2024 00:31:10 +0000
+Message-ID: <308232.c2106071552@nixpkgs.nixlore.dev>
+In-Reply-To: <308232@nixpkgs.nixlore.dev>
+References: <308232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308157#issuecomment-2106071371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308232#issuecomment-2106071552
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@D3vil0p3r I believe this PR is better as we fixed the test and did not disable it.
+@mweinelt distutils is used in the test of bsddb3 to get the platform data, we patched this behavior in the following PR #308157

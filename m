@@ -1,23 +1,22 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/libinput: Allow 'custom' acceleration profile
-Date: Sun, 12 May 2024 12:00:30 +0000
-Message-ID: <310631.c2106222425@nixpkgs.nixlore.dev>
-In-Reply-To: <310631@nixpkgs.nixlore.dev>
-References: <310631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.nanotime: refactor
+Date: Sun, 12 May 2024 12:02:06 +0000
+Message-ID: <311042.c2106222942@nixpkgs.nixlore.dev>
+In-Reply-To: <311042@nixpkgs.nixlore.dev>
+References: <311042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310631#issuecomment-2106222425
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311042#issuecomment-2106222942
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Looks good, but is there any way for the user to define what the acceleration function _actually_ is in Nix?
-> 
-> 
-> 
-> This can be done with `services.xserver.libinput.(mouse/touchpad).additionalOptions` by using the relevan libinput options like `Option "AccelStepMotion"` and `Option "AccelPointsMotion"`. The problem was that the `AccelProfile` enum is forced to *always* have a value, which couldn't be overridden via `additionalOptions`. So you could define an acceleration function, but couldn't set libinput to use the `custom` profile.
+Result of `nixpkgs-review pr 311042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hm, I see! I would then suggest to add those options (step motion and points motion) to the module too if feasible, and mention those options in the custom profile's description. It should also be possible then to set the profile to custom by default, if those options were set. 
+  4 packages built:
 
-Worst case, just mention those raw options and tell people to add them to their `additionalOptions` if they want the custom profile to do anything.
+- python311Packages.nanotime
+- python311Packages.nanotime.dist
+- python312Packages.nanotime
+- python312Packages.nanotime.dist

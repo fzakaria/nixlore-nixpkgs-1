@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: 12.18 -> 12.19, 13.14 -> 13.15, 14.11 -> 14.12, 15.6 -> 15.7, 16.2 -> 16.3, fix CVE-2024-4317 for 14+
-Date: Sun, 12 May 2024 12:00:05 +0000
-Message-ID: <310580.merged.1715515205@nixpkgs.nixlore.dev>
-In-Reply-To: <310580@nixpkgs.nixlore.dev>
-References: <310580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/libinput: Allow 'custom' acceleration profile
+Date: Sun, 12 May 2024 12:00:30 +0000
+Message-ID: <310631.c2106222425@nixpkgs.nixlore.dev>
+In-Reply-To: <310631@nixpkgs.nixlore.dev>
+References: <310631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310580
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310631#issuecomment-2106222425
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 35f77cc28bf1628cc0590e81bece819170fb2603.
+> > Looks good, but is there any way for the user to define what the acceleration function _actually_ is in Nix?
+> 
+> 
+> 
+> This can be done with `services.xserver.libinput.(mouse/touchpad).additionalOptions` by using the relevan libinput options like `Option "AccelStepMotion"` and `Option "AccelPointsMotion"`. The problem was that the `AccelProfile` enum is forced to *always* have a value, which couldn't be overridden via `additionalOptions`. So you could define an acceleration function, but couldn't set libinput to use the `custom` profile.
+
+Hm, I see! I would then suggest to add those options (step motion and points motion) to the module too if feasible, and mention those options in the custom profile's description. It should also be possible then to set the profile to custom by default, if those options were set. 
+
+Worst case, just mention those raw options and tell people to add them to their `additionalOptions` if they want the custom profile to do anything.

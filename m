@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kora-icon-theme: 1.6.0 -> 1.6.1
-Date: Sun, 12 May 2024 03:49:38 +0000
-Message-ID: <310988.patch.e93b4b50be35@nixpkgs.nixlore.dev>
-In-Reply-To: <310988@nixpkgs.nixlore.dev>
-References: <310988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: use full path in EDITOR environment variable
+Date: Sun, 12 May 2024 03:49:40 +0000
+Message-ID: <310982.c2106108004@nixpkgs.nixlore.dev>
+In-Reply-To: <310982@nixpkgs.nixlore.dev>
+References: <310982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310988/commits/e93b4b50be35cf6944cb564f85bb3d2f5d11d1bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310982#issuecomment-2106108004
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/kora-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`/run/current-system/sw/bin/nvim` could be used instead, still a full path, and would avoid the issue that you pointed out.
+However I am not sure if `current-system` is always available in `/run/current-system`, or the path can be changed.
 
-diff --git a/pkgs/data/icons/kora-icon-theme/default.nix b/pkgs/data/icons/kora-icon-theme/default.nix
-index a490d1c7289a..6ff07f749e54 100644
---- a/pkgs/data/icons/kora-icon-theme/default.nix
-+++ b/pkgs/data/icons/kora-icon-theme/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenvNoCC.mkDerivation rec  {
-   pname = "kora-icon-theme";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub  {
-     owner = "bikass";
-     repo = "kora";
-     rev = "v${version}";
--    sha256 = "sha256-YKdqV41HlQMvkyWoWbOCMUASshnEDnXtxzdmJdTEQGw=";
-+    sha256 = "sha256-cWfQiJeyH/bkvASoe2nl4efHQdMpYFh587d5yycs31k=";
-   };
- 
-   nativeBuildInputs = [
+> setting environmental variables to store paths is almost never a good idea because you have to re-login in order to change them

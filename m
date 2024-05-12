@@ -1,17 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.latest: 2.22.0 -> 2.22.1
-Date: Sun, 12 May 2024 21:04:56 +0000
-Message-ID: <311146.r2051453149@nixpkgs.nixlore.dev>
-In-Reply-To: <311146@nixpkgs.nixlore.dev>
-References: <311146@nixpkgs.nixlore.dev>
+Subject: Package request: catppuccin-sddm
+Date: Sun, 12 May 2024 21:09:08 +0000
+Message-ID: <311174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311146#pullrequestreview-2051453149
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311174
+X-GitHub-Login: deviantsemicolon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+🔒 Soothing pastel theme for SDDM
+
+**Metadata**
+
+* homepage URL: www.github.com/catppuccin/sddm
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311174

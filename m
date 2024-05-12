@@ -1,15 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] czkawka: try to fix build on darwin
-Date: Sun, 12 May 2024 08:01:39 +0000
-Message-ID: <310618.c2106157514@nixpkgs.nixlore.dev>
-In-Reply-To: <310618@nixpkgs.nixlore.dev>
-References: <310618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg: 3.0.2 -> 3.0.3
+Date: Sun, 12 May 2024 08:03:07 +0000
+Message-ID: <310931.r2051313554@nixpkgs.nixlore.dev>
+In-Reply-To: <310931@nixpkgs.nixlore.dev>
+References: <310931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310618#issuecomment-2106157514
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310931#pullrequestreview-2051313554
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build czkawka
+Approved.
+
+Looks good.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>

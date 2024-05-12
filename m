@@ -1,26 +1,27 @@
-From: "FlyingWombat" <FlyingWombat@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xonsh: refactor
-Date: Sat, 11 May 2024 21:58:36 +0000
-Message-ID: <305316.c2106040646@nixpkgs.nixlore.dev>
-In-Reply-To: <305316@nixpkgs.nixlore.dev>
-References: <305316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cyrus-imapd: init at 3.8.2
+Date: Sun, 12 May 2024 00:37:48 +0000
+Message-ID: <305538.rc1597527370@nixpkgs.nixlore.dev>
+In-Reply-To: <305538.patch.8d90446d39db@nixpkgs.nixlore.dev>
+References: <305538@nixpkgs.nixlore.dev> <305538.patch.8d90446d39db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305316#issuecomment-2106040646
-X-GitHub-Login: FlyingWombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#discussion_r1597527370
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new changes are working for me. And I'm able to use the same override pattern that @LordGrimmauld mentioned to override xonsh `src` and wrapper `extraPackages`. I'm haven't used xonsh as a python library; while I've run some basic examples importing xonsh with python, I haven't tested that thoroughly.
+> diff --git a/nixos/tests/cyrus-imap.nix b/nixos/tests/cyrus-imap.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    };
+> +
+> +    nodes.machine =
+> +      { pkgs, ... }:
+> +      {
+> +        environment.systemPackages = with pkgs; [
+> +          curl
+> +          cyrus-imapd
 
-```nix
-package = let xonsh = pkgs.xonsh.overridePythonAttrs (old: {
-  src = pkgs.fetchgit { ... };
-}); in xonsh.wrapper.override {
-  inherit xonsh;
-  extraPackages = ps: [ 
-    ... 
-  ];
-};
-```
+Do you really need this with `services.cyrus-imap.enable` enabled?

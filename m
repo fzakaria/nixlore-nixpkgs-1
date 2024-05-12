@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.desktop-notifier: 3.5.6 -> 4.0.0
-Date: Sun, 12 May 2024 02:54:22 +0000
-Message-ID: <310071.merged.1715482462@nixpkgs.nixlore.dev>
-In-Reply-To: <310071@nixpkgs.nixlore.dev>
-References: <310071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dropbox: refactor
+Date: Sun, 12 May 2024 04:54:31 +0000
+Message-ID: <310087.r2051290584@nixpkgs.nixlore.dev>
+In-Reply-To: <310087@nixpkgs.nixlore.dev>
+References: <310087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310087#pullrequestreview-2051290584
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40d28acd1b657bca296db09ca9fdff7abec560f2.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

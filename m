@@ -1,15 +1,19 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/public-inbox: enable and test confinement
-Date: Sun, 12 May 2024 23:24:50 +0000
-Message-ID: <311181.c2106408247@nixpkgs.nixlore.dev>
-In-Reply-To: <311181@nixpkgs.nixlore.dev>
-References: <311181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 13.5 -> 13.6
+Date: Sun, 12 May 2024 23:28:45 +0000
+Message-ID: <311184.r2051484066@nixpkgs.nixlore.dev>
+In-Reply-To: <311184@nixpkgs.nixlore.dev>
+References: <311184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311181#issuecomment-2106408247
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311184#pullrequestreview-2051484066
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Rebase after the merge of https://github.com/NixOS/nixpkgs/pull/289593
+Approved.
+
+builds and runs on x86_64-linux
+
+Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>

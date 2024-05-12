@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acesyde" <acesyde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpipe: 9.1 -> 9.2
-Date: Sun, 12 May 2024 12:52:00 +0000
-Message-ID: <311055.patch.ba71fea49c0d@nixpkgs.nixlore.dev>
-In-Reply-To: <311055@nixpkgs.nixlore.dev>
-References: <311055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitversion: add darwin and windows platforms
+Date: Sun, 12 May 2024 12:53:57 +0000
+Message-ID: <311020.c2106237845@nixpkgs.nixlore.dev>
+In-Reply-To: <311020@nixpkgs.nixlore.dev>
+References: <311020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311055/commits/ba71fea49c0d835ba180715688d7eeb919fbb604
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311020#issuecomment-2106237845
+X-GitHub-Login: acesyde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/xpipe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Was there a solution for [#289799 (comment)](https://github.com/NixOS/nixpkgs/pull/289799#issuecomment-1986943493) ?
 
-diff --git a/pkgs/applications/networking/xpipe/default.nix b/pkgs/applications/networking/xpipe/default.nix
-index c2c53faaf03a..00329886b299 100644
---- a/pkgs/applications/networking/xpipe/default.nix
-+++ b/pkgs/applications/networking/xpipe/default.nix
-@@ -33,14 +33,14 @@ let
-   }.${system} or throwSystem;
- 
-   hash = {
--    x86_64-linux = "sha256-s6TZzgcmlQz4IYKWd+jrXtyTyQsW1w6MuM9ZkYJHtpE=";
-+    x86_64-linux = "sha256-yz8D40ckr6oydlY6+kjQqXtWQ6Q+ZmGQccNVBFbW3/k=";
-   }.${system} or throwSystem;
- 
-   displayname = "XPipe";
- 
- in stdenvNoCC.mkDerivation rec {
-   pname = "xpipe";
--  version = "9.1";
-+  version = "9.2";
- 
-   src = fetchzip {
-     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";
+About this ? 
+
+`kernel: (AppleSystemPolicy) ASP: Security policy would not allow process: 26376, /nix/store/y25a08bdkd43qfwi4rgczz2r8iv2dkgg-dotnet-gitversion-5.12.0/lib/dotnet-gitversion/dotnet-gitversion`

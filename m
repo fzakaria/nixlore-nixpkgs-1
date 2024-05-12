@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint: 0.50.3 -> 0.51.0
-Date: Sun, 12 May 2024 18:15:35 +0000
-Message-ID: <308665.merged.1715537735@nixpkgs.nixlore.dev>
-In-Reply-To: <308665@nixpkgs.nixlore.dev>
-References: <308665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monica: 4.0.0 -> 4.1.2
+Date: Sun, 12 May 2024 18:16:12 +0000
+Message-ID: <308668.merged.1715537772@nixpkgs.nixlore.dev>
+In-Reply-To: <308668@nixpkgs.nixlore.dev>
+References: <308668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308668
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e9d0addf5536184bccd6522c53b9f4a0ac49e9.
+Merged into master as 43615751e2d003d9d876b751748c8f936b49c144.

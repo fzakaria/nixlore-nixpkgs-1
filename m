@@ -1,40 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.peaqevcore: 19.9.4 -> 19.10.8
-Date: Sun, 12 May 2024 18:16:50 +0000
-Message-ID: <311132.patch.267bd5bf7ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <311132@nixpkgs.nixlore.dev>
-References: <311132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkvtoolnix: patch to build on Darwin & FreeBSD
+Date: Sun, 12 May 2024 18:18:36 +0000
+Message-ID: <311133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311132/commits/267bd5bf7ce57135b672acedb4e3634bc9ef27c5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311133
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elden1337/peaqev-core/releases/tag/19.10.8
----
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index 0efeaffddd69..ff4baf1aa2be 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "19.9.4";
-+  version = "19.10.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4v+I1NXfVseKid8A5gBIvAIQfwdMMLWUNts9Ga29tWs=";
-+    hash = "sha256-H9AJErjJC/zo5Fy1sZFLw6GCMm4YirMzwWbAhzXM7mg=";
-   };
- 
-   postPatch = ''
+Applied [upstream commit] which fixes a C++20 compatibility issue.
+This should fix the [Hydra failure] on Darwin.
+
+[upstream commit]: https://gitlab.com/mbunkus/mkvtoolnix/-/commit/7e1bea9527616ab6ab38425e7290579f05dd9bb1
+[Hydra failure]: https://hydra.nixos.org/build/258096907
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311133
+base-commit: 7164d61722c41b4f965cb99005285fdb6a6c5330

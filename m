@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{gmpy,gmpy2,phe}: bump version, refactor, adopt
-Date: Sun, 12 May 2024 23:13:05 +0000
-Message-ID: <311196.r2051472358@nixpkgs.nixlore.dev>
-In-Reply-To: <311196@nixpkgs.nixlore.dev>
-References: <311196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: Fix more lib references
+Date: Sun, 12 May 2024 23:14:04 +0000
+Message-ID: <311197.c2106405138@nixpkgs.nixlore.dev>
+In-Reply-To: <311197@nixpkgs.nixlore.dev>
+References: <311197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311196#pullrequestreview-2051472358
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311197#issuecomment-2106405138
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+@ofborg test fish

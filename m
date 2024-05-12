@@ -1,15 +1,17 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gguf: init at 0.6.0
-Date: Sun, 12 May 2024 21:54:48 +0000
-Message-ID: <311060.c2106385966@nixpkgs.nixlore.dev>
-In-Reply-To: <311060@nixpkgs.nixlore.dev>
-References: <311060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsce: 2.26.0 -> 2.26.1
+Date: Sun, 12 May 2024 21:59:38 +0000
+Message-ID: <311071.r2051462661@nixpkgs.nixlore.dev>
+In-Reply-To: <311071@nixpkgs.nixlore.dev>
+References: <311071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311060#issuecomment-2106385966
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311071#pullrequestreview-2051462661
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @drupol, comments have been addressed :pray:
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

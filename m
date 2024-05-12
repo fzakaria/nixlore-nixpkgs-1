@@ -1,35 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lilypond-unstable: 2.25.15 -> 2.25.16
-Date: Sun, 12 May 2024 16:27:04 +0000
-Message-ID: <311106.patch.c1bd6828edae@nixpkgs.nixlore.dev>
-In-Reply-To: <311106@nixpkgs.nixlore.dev>
-References: <311106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: unstable-2023-10-06 -> unstable-2024-05-12
+Date: Sun, 12 May 2024 16:31:24 +0000
+Message-ID: <311087.c2106307888@nixpkgs.nixlore.dev>
+In-Reply-To: <311087@nixpkgs.nixlore.dev>
+References: <311087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311106/commits/c1bd6828edae4ef6ad1455d611d9bd2bc1444f4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311087#issuecomment-2106307888
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/lilypond/unstable.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> like this? (also I'm not sure it works, so I would advice double checking it)
 
-diff --git a/pkgs/misc/lilypond/unstable.nix b/pkgs/misc/lilypond/unstable.nix
-index fd5067b0faea..26a25f517304 100644
---- a/pkgs/misc/lilypond/unstable.nix
-+++ b/pkgs/misc/lilypond/unstable.nix
-@@ -1,10 +1,10 @@
- { lib, fetchurl, lilypond }:
- 
- lilypond.overrideAttrs (oldAttrs: rec {
--  version = "2.25.15";
-+  version = "2.25.16";
-   src = fetchurl {
-     url = "https://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
--    hash = "sha256-K2CV4sWhUndiglBze44xbfrPe19nU+9qn+WOWLMA0R8=";
-+    hash = "sha256-AY8NfcZsD+JD45Ua1c9UHeQXqWSOqxqAQPWqqrRDLhY=";
-   };
- 
-   passthru.updateScript = {
+Yes I checked this branch out and tested. To test this yourself, you can set `version`, `rev`, and `hash` to garbage value. And run 
+```bash
+nix-shell maintainers/scripts/update.nix --argstr package sherlock
+```
+
+It would not change anything from your changes though. Since you are already on a latest commit.
+The version will be prepended with `0-`, that is fine, according to the convention (https://github.com/NixOS/nixpkgs/pull/234201). Commit that.

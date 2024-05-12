@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nim lockfile generation fails: `SIGBUS: Illegal storage access`
-Date: Sun, 12 May 2024 08:21:20 +0000
-Message-ID: <308593.c2106163687@nixpkgs.nixlore.dev>
-In-Reply-To: <308593@nixpkgs.nixlore.dev>
-References: <308593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbirdPackages.thunderbird-102: convert to a `throw`
+Date: Sun, 12 May 2024 10:14:08 +0000
+Message-ID: <308820.merged.1715508848@nixpkgs.nixlore.dev>
+In-Reply-To: <308820@nixpkgs.nixlore.dev>
+References: <308820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308593#issuecomment-2106163687
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308820
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this error still happen if you remove your `~/.nimble` directory?
+Merged into master as 45946fbf0fa452d874f92095552a1a7888fd6d73.

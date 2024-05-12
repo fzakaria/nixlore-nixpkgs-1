@@ -1,77 +1,232 @@
-From: "ivan770" <ivan770@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Overlay-based `/etc` build is failing when the system timezone is set
-Date: Sun, 12 May 2024 17:47:27 +0000
-Message-ID: <311125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-05-12
+Date: Sun, 12 May 2024 17:56:01 +0000
+Message-ID: <311121.c2106329498@nixpkgs.nixlore.dev>
+In-Reply-To: <311121@nixpkgs.nixlore.dev>
+References: <311121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311125
-X-GitHub-Login: ivan770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311121#issuecomment-2106329498
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 311121` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-error: builder for '/nix/store/lkvz4rg9p91r1hl6c5vfhc82wc0572rs-etc-lowerdir.drv' failed with exit code 1;
-       last 1 log lines:
-       > cp: cannot stat '/etc/zoneinfo/Utc': No such file or directory
-       For full logs, run 'nix log /nix/store/lkvz4rg9p91r1hl6c5vfhc82wc0572rs-etc-lowerdir.drv'.
-```
+  214 packages built:
 
-Locale module is the only place in nixpkgs that mentions `direct-symlink` etc entry type: https://github.com/NixOS/nixpkgs/blob/6e42ddf7ba389e9774e307dfd3e3f6f7c14b27bc/nixos/modules/config/locale.nix#L89
-
-`/etc` overlay generation code acknowledges the existence only of the `symlink` type (https://github.com/NixOS/nixpkgs/blob/062ca2a9370a27a35c524dc82d540e6e9824b652/nixos/modules/system/etc/etc.nix#L65).
-
-### Steps To Reproduce
-
-```nix
-nixpkgs.lib.nixosSystem {
-  system = "x86_64-linux";
-  modules = [
-    {
-      fileSystems."/" = {
-        device = "none";
-        fsType = "tmpfs";
-      };
-      boot.loader.grub.enable = false;
-      boot.initrd.systemd.enable = true;
-      system.etc.overlay = {
-        enable = true;
-        mutable = true;
-      };
-      time.timeZone = "Utc";
-    }
-  ];
-}
-```
-
-### Expected behavior
-
-The provided system configuration builds.
-
-### Notify maintainers
-
-Mentioning @nikstur since they committed the `/etc` overlay code.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.7, NixOS, 23.11 (Tapir), 23.11.20240424.dd37924`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/311125
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.Coqtail
+- vimPlugins.LazyVim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.actions-preview-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.alpha-nvim
+- vimPlugins.arrow-nvim
+- vimPlugins.astrotheme
+- vimPlugins.barbecue-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chadtree
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-dictionary
+- vimPlugins.cmp-digraphs
+- vimPlugins.cmp-fish
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-git
+- vimPlugins.cmp-greek
+- vimPlugins.cmp-look
+- vimPlugins.cmp-neosnippet
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-nvim-lsp-signature-help
+- vimPlugins.cmp-nvim-tags
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-rg
+- vimPlugins.cmp-snippy
+- vimPlugins.cmp-spell
+- vimPlugins.cmp-tabby
+- vimPlugins.cmp-tmux
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.cmp-vimwiki-tags
+- vimPlugins.cmp-zsh
+- vimPlugins.codeium-nvim
+- vimPlugins.colorbuddy-nvim
+- vimPlugins.competitest-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-vim
+- vimPlugins.crates-nvim
+- vimPlugins.cyberdream-nvim
+- vimPlugins.debugprint-nvim
+- vimPlugins.denops-vim
+- vimPlugins.dhall-vim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.everforest
+- vimPlugins.executor-nvim
+- vimPlugins.fern-vim
+- vimPlugins.firenvim
+- vimPlugins.flit-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-vim
+- vimPlugins.git-blame-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.go-nvim
+- vimPlugins.gruvbox-material-nvim
+- vimPlugins.gruvbox-nvim
+- vimPlugins.guard-collection
+- vimPlugins.guard-nvim
+- vimPlugins.hardhat-nvim
+- vimPlugins.hare-vim
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.heirline-nvim
+- vimPlugins.highlight-undo-nvim
+- vimPlugins.hmts-nvim
+- vimPlugins.idris2-nvim
+- vimPlugins.image-nvim
+- vimPlugins.iron-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.legendary-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.modus-themes-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-go
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-java
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.no-neck-pain-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-bacon
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.angular
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.comment
+- vimPlugins.nvim-treesitter-parsers.css
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.dockerfile
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.embedded_template
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.glsl
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jsdoc
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.kotlin
+- vimPlugins.nvim-treesitter-parsers.lalrpop
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.odin
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.phpdoc
+- vimPlugins.nvim-treesitter-parsers.ql
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.regex
+- vimPlugins.nvim-treesitter-parsers.ron
+- vimPlugins.nvim-treesitter-parsers.ruby
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.smali
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.nvim-treesitter-parsers.sourcepawn
+- vimPlugins.nvim-treesitter-parsers.squirrel
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.tablegen
+- vimPlugins.nvim-treesitter-parsers.tact
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tlaplus
+- vimPlugins.nvim-treesitter-parsers.tsx
+- vimPlugins.nvim-treesitter-parsers.typescript
+- vimPlugins.nvim-treesitter-parsers.typst
+- vimPlugins.nvim-treesitter-parsers.uxntal
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-treesitter-parsers.yaml
+- vimPlugins.nvim-treesitter-parsers.yuck
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-context-commentstring
+- vimPlugins.nvim-web-devicons
+- vimPlugins.obsidian-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.onenord-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.persisted-nvim
+- vimPlugins.plantuml-syntax
+- vimPlugins.playground
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.roslyn-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.scnvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.ssr
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-zf-native-nvim
+- vimPlugins.triptych-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.unison
+- vimPlugins.vim-CtrlXA
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-ledger
+- vimPlugins.vim-localvimrc
+- vimPlugins.vim-markbar
+- vimPlugins.vim-pluto
+- vimPlugins.vim-slime
+- vimPlugins.vim-spirv
+- vimPlugins.vim-terraform
+- vimPlugins.vim-zettel
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.vscode-nvim
+- vimPlugins.wiki-ft-vim
+- vimPlugins.wiki-vim
+- vimPlugins.wtf-nvim

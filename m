@@ -1,19 +1,22 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sherlock: unstable-2023-10-06 -> unstable-2024-05-12
-Date: Sun, 12 May 2024 14:57:21 +0000
-Message-ID: <311087.r2051393117@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 15:01:30 +0000
+Message-ID: <311087.r2051393725@nixpkgs.nixlore.dev>
 In-Reply-To: <311087@nixpkgs.nixlore.dev>
 References: <311087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311087#pullrequestreview-2051393117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311087#pullrequestreview-2051393725
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs and thanks for your contribution.
+Changes requested.
 
-Could you also add `unstableGitUpdater` update script, like https://github.com/NixOS/nixpkgs/pull/310859/commits/1ca55c244030546dc1e2ce4df762a58f5164aefd?
-
-This will let bots like @r-ryantm automatically bump these.
+General conventions for update commit names like this:
+```
+package-name: prev-version -> new-version
+```
+Please update the commit message, using `git commit --amend`
+Then force push the changes using `git push --force-with-lease`

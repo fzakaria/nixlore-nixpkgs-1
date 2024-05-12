@@ -1,19 +1,21 @@
-From: "acesyde" <acesyde@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitversion: add darwin and windows platforms
-Date: Sun, 12 May 2024 12:53:57 +0000
-Message-ID: <311020.c2106237845@nixpkgs.nixlore.dev>
-In-Reply-To: <311020@nixpkgs.nixlore.dev>
-References: <311020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backgroundremover: fix build, add update script, update to 0.2.8
+Date: Sun, 12 May 2024 12:59:10 +0000
+Message-ID: <310927.c2106239235@nixpkgs.nixlore.dev>
+In-Reply-To: <310927@nixpkgs.nixlore.dev>
+References: <310927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311020#issuecomment-2106237845
-X-GitHub-Login: acesyde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310927#issuecomment-2106239235
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was there a solution for [#289799 (comment)](https://github.com/NixOS/nixpkgs/pull/289799#issuecomment-1986943493) ?
-
-About this ? 
-
-`kernel: (AppleSystemPolicy) ASP: Security policy would not allow process: 26376, /nix/store/y25a08bdkd43qfwi4rgczz2r8iv2dkgg-dotnet-gitversion-5.12.0/lib/dotnet-gitversion/dotnet-gitversion`
+> looks like pillow needs to be relaxed too:
+>
+> ```
+>    > Checking runtime dependencies for backgroundremover-0.2.8-py3-none-any.whl
+>    >   - pillow<10.0.0,>=8.1.1 not satisfied by version 10.3.0
+> ```
+Done

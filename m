@@ -1,59 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.language-data: refactor
-Date: Sun, 12 May 2024 14:12:13 +0000
-Message-ID: <311075.patch.8b567c668900@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.language-data: format with nixfmt
+Date: Sun, 12 May 2024 14:12:14 +0000
+Message-ID: <311075.patch.0313582186c6@nixpkgs.nixlore.dev>
 In-Reply-To: <311075@nixpkgs.nixlore.dev>
 References: <311075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311075/commits/8b567c6689001f2a68ad5617d9b76742d1a9ea2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311075/commits/0313582186c63dd525743d1dd75c1bf3f4eec99b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/language-data/default.nix          | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../python-modules/language-data/default.nix  | 23 ++++++++-----------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/python-modules/language-data/default.nix b/pkgs/development/python-modules/language-data/default.nix
-index ff04b036dc05..674ddbca331c 100644
+index 674ddbca331c..3a051afba1d8 100644
 --- a/pkgs/development/python-modules/language-data/default.nix
 +++ b/pkgs/development/python-modules/language-data/default.nix
-@@ -10,23 +10,23 @@
+@@ -1,10 +1,11 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, marisa-trie
+-, poetry-core
+-, pythonOlder
+-, setuptools
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  marisa-trie,
++  poetry-core,
++  pythonOlder,
++  setuptools,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "language-data";
-   version = "1.0.1";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "rspeer";
-     repo = "language_data";
--    rev = "v${version}";
--    sha256 = "51TUVHXPHG6ofbnxI6+o5lrtr+QCIpGKu+OjDK3l7Mc=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-51TUVHXPHG6ofbnxI6+o5lrtr+QCIpGKu+OjDK3l7Mc=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
+@@ -26,16 +27,12 @@ buildPythonPackage rec {
      setuptools
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     marisa-trie
-   ];
+-  dependencies = [
+-    marisa-trie
+-  ];
++  dependencies = [ marisa-trie ];
  
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
+   # Module has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "language_data"
+-  ];
++  pythonImportsCheck = [ "language_data" ];
+ 
    meta = with lib; {
      description = "Supplement module for langcodes";
-     homepage = "https://github.com/rspeer/language_data";
-+    changelog = "https://github.com/rspeer/language_data/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };

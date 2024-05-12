@@ -1,15 +1,15 @@
-From: "atimofeev" <atimofeev@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xone-dongle driver is not loading
-Date: Sun, 12 May 2024 01:17:15 +0000
-Message-ID: <308028.closed.1715476635@nixpkgs.nixlore.dev>
-In-Reply-To: <308028@nixpkgs.nixlore.dev>
-References: <308028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textadept: 12.1 -> 12.3
+Date: Sun, 12 May 2024 13:56:18 +0000
+Message-ID: <307620.closed.1715522178@nixpkgs.nixlore.dev>
+In-Reply-To: <307620@nixpkgs.nixlore.dev>
+References: <307620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308028
-X-GitHub-Login: atimofeev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307620
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

@@ -1,20 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ssh: disable `authorizedKeysInHomedir` by default
-Date: Sun, 12 May 2024 13:22:31 +0000
-Message-ID: <309025.c2106245265@nixpkgs.nixlore.dev>
-In-Reply-To: <309025@nixpkgs.nixlore.dev>
-References: <309025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] warp-terminal: 0.2024.04.16.08.02.stable_00 -> 0.2024.05.07.08.02.stable_02
+Date: Sun, 12 May 2024 14:48:23 +0000
+Message-ID: <308877.c2106271214@nixpkgs.nixlore.dev>
+In-Reply-To: <308877@nixpkgs.nixlore.dev>
+References: <308877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309025#issuecomment-2106245265
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308877#issuecomment-2106271214
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i assume including #309368 is a mistake
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Oops, it was indeed unintended!  
-
-~~I'm not even sure how I manageds that one, probably branched out after testing that PR, and forgot to specify I was branching from `master`.~~
-PS: Figured it out, I simply forgot I needed to branch off `staging` instead  :sweat_smile:
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1633

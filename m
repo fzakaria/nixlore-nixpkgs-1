@@ -1,54 +1,84 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ffmpegthumbnailer: unstable-2022-02-18 -> unstable-2024-01-04
-Date: Sun, 12 May 2024 21:14:51 +0000
-Message-ID: <311175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ffmpegthumbnailer: refactor code with nixfmt
+Date: Sun, 12 May 2024 21:14:52 +0000
+Message-ID: <311175.patch.50dbda375ae5@nixpkgs.nixlore.dev>
+In-Reply-To: <311175@nixpkgs.nixlore.dev>
+References: <311175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311175/commits/50dbda375ae5c49d110648f154c1f5d1514640c2
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- ffmpegthumbnailer: refactored code with nixfmt
-- ffmpegthumbnailer: unstable-2022-02-18 -> unstable-2024-01-04  = [date of most recent commit](https://github.com/dirkvdb/ffmpegthumbnailer/commits/master/)
-
-Result of `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
-```
-11 packages built:
-ctpv deepin.dde-file-manager deepin.dde-gsettings-schemas deepin.deepin-movie-reborn deepin.deepin-movie-reborn.dev ffmpegthumbnailer geeqie spaceFM xfce.tumbler xfce.tumbler.dev yazi
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/ffmpegthumbnailer/default.nix   | 36 +++++++++++++------
+ 1 file changed, 26 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311175
-base-commit: 7257e9980e34dfa5c64c784d449cf2fe5ccb0629
+diff --git a/pkgs/development/libraries/ffmpegthumbnailer/default.nix b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
+index 47e3c3ed42c7..8a4d155057c8 100644
+--- a/pkgs/development/libraries/ffmpegthumbnailer/default.nix
++++ b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
+@@ -1,4 +1,12 @@
+-{ fetchFromGitHub, lib, stdenv, ffmpeg-headless, cmake, libpng, pkg-config, libjpeg
++{
++  fetchFromGitHub,
++  lib,
++  stdenv,
++  ffmpeg-headless,
++  cmake,
++  libpng,
++  pkg-config,
++  libjpeg,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -12,8 +20,17 @@ stdenv.mkDerivation rec {
+     sha256 = "0606pbg391l4s8mpyyalm9zrcnm75fwqdlrxy2gif9n21i2fm3rc";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ ffmpeg-headless libpng libjpeg ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    ffmpeg-headless
++    libpng
++    libjpeg
++  ];
++
+   cmakeFlags = [ "-DENABLE_THUMBNAILER=ON" ];
+ 
+   # https://github.com/dirkvdb/ffmpegthumbnailer/issues/215
+@@ -22,21 +39,20 @@ stdenv.mkDerivation rec {
+       --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
+   '';
+ 
+-  meta = with lib;  {
+-    homepage = "https://github.com/dirkvdb/ffmpegthumbnailer";
++  meta = with lib; {
+     description = "A lightweight video thumbnailer";
+-    mainProgram = "ffmpegthumbnailer";
+     longDescription = "FFmpegthumbnailer is a lightweight video
+         thumbnailer that can be used by file managers to create thumbnails
+-        for your video files. The thumbnailer uses ffmpeg o decode frames
++        for your video files. The thumbnailer uses ffmpeg to decode frames
+         from the video files, so supported videoformats depend on the
+         configuration flags of ffmpeg.
+         This thumbnailer was designed to be as fast and lightweight as possible.
+-        The only dependencies are ffmpeg and libpng.
++        The only dependencies are ffmpeg and libpng/libjpeg.
+     ";
+-    platforms = platforms.unix;
++    homepage = "https://github.com/dirkvdb/ffmpegthumbnailer";
+     license = licenses.gpl2Plus;
+     maintainers = [ maintainers.jagajaga ];
++    platforms = platforms.unix;
++    mainProgram = "ffmpegthumbnailer";
+   };
+-
+ }

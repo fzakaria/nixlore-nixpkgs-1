@@ -1,85 +1,70 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.cgroup-utils: nose -> tests disabled
-Date: Sun, 12 May 2024 19:45:26 +0000
-Message-ID: <311156.patch.0e17d6807174@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.blessings: nose -> disabled tests
+Date: Sun, 12 May 2024 19:45:27 +0000
+Message-ID: <311156.patch.2275343ee11f@nixpkgs.nixlore.dev>
 In-Reply-To: <311156@nixpkgs.nixlore.dev>
 References: <311156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311156/commits/0e17d680717485e666d2697565a2296c8a24f6bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311156/commits/2275343ee11f7b6f94ab41712e0c635896556545
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They require privilaged filesystem access(/proc), so they do not run in
-Nix's sandbox.
+See upstream PR #165 for details
 ---
- .../python-modules/cgroup-utils/default.nix   | 41 ++++++++++---------
- 1 file changed, 22 insertions(+), 19 deletions(-)
+ .../python-modules/blessings/default.nix      | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cgroup-utils/default.nix b/pkgs/development/python-modules/cgroup-utils/default.nix
-index 89b05b5f3408..46958d7f9bbc 100644
---- a/pkgs/development/python-modules/cgroup-utils/default.nix
-+++ b/pkgs/development/python-modules/cgroup-utils/default.nix
-@@ -2,38 +2,41 @@
-   lib,
+diff --git a/pkgs/development/python-modules/blessings/default.nix b/pkgs/development/python-modules/blessings/default.nix
+index d4d4e887ce11..0a4aaeb80335 100644
+--- a/pkgs/development/python-modules/blessings/default.nix
++++ b/pkgs/development/python-modules/blessings/default.nix
+@@ -3,33 +3,33 @@
    buildPythonPackage,
-   fetchFromGitHub,
--  pep8,
+   fetchPypi,
+   six,
 -  nose,
 +  setuptools,
  }:
  
  buildPythonPackage rec {
-   version = "0.8";
+   pname = "blessings";
+   version = "1.7";
 -  format = "setuptools";
-   pname = "cgroup-utils";
--
--  buildInputs = [
--    pep8
--    nose
--  ];
--  # Pep8 tests fail...
--  doCheck = false;
--
--  postPatch = ''
--    sed -i -e "/argparse/d" setup.py
--  '';
 +  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "peo3";
-     repo = "cgroup-utils";
-     rev = "v${version}";
--    sha256 = "0qnbn8cnq8m14s8s1hcv25xjd55dyb6yy54l5vc7sby5xzzp11fq";
-+    hash = "sha256-2IVw/+/FL33YLpQU783yrZQmexGbwaCRJqEibBmyy2I=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "98e5854d805f50a5b58ac2333411b0482516a8210f23f43308baeb58d77c157d";
++    hash = "sha256-mOWFTYBfUKW1isIzNBGwSCUWqCEPI/QzCLrrWNd8FX0=";
    };
  
--  meta = with lib; {
-+  postPatch = ''
-+    sed -i -e "/argparse/d" setup.py
-+    substituteInPlace test_pep8.py --replace-fail \
-+    'print message' 'print(message)'
-+    rm test_pep8.py
-+  '';
-+
+-  # 4 failing tests, 2to3
+-  doCheck = false;
 +  build-system = [ setuptools ];
 +
-+  # Importing causes it to check the /sys directory, which isn't allowed, and so
-+  # tests fail. Therefore, tests can't be run.
++  dependencies = [ six ];
+ 
+-  propagatedBuildInputs = [ six ];
+-  nativeCheckInputs = [ nose ];
++  # Running tests produces a failure that's not able to be patched easily.
++  # See PR #165 in the repo for the package for more information.
 +  doCheck = false;
-+
-+  pythonImportsCheck = [ "cgutils" ];
-+
+ 
+-  checkPhase = ''
+-    nosetests
+-  '';
++  pythonImportsCheck = [ "blessings" ];
+ 
+-  meta = with lib; {
 +  meta = {
-     description = "Utility tools for control groups of Linux";
-     mainProgram = "cgutil";
--    maintainers = with maintainers; [ layus ];
--    platforms = platforms.linux;
--    license = licenses.gpl2;
-+    maintainers = with lib.maintainers; [ layus ];
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl2Plus;
+     homepage = "https://github.com/erikrose/blessings";
+     description = "Thin, practical wrapper around terminal coloring, styling, and positioning";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ domenkozar ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ domenkozar ];
    };
  }

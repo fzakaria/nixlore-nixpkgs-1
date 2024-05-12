@@ -1,47 +1,19 @@
-From: "arcnmx" <git@git.arcn.mx>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: fix optional dependencies
-Date: Sun, 12 May 2024 19:58:54 +0000
-Message-ID: <311160.patch.a96557c29a94@nixpkgs.nixlore.dev>
-In-Reply-To: <311160@nixpkgs.nixlore.dev>
-References: <311160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove historical maintainership of modules by eelco
+Date: Sun, 12 May 2024 19:59:36 +0000
+Message-ID: <311158.c2106358764@nixpkgs.nixlore.dev>
+In-Reply-To: <311158@nixpkgs.nixlore.dev>
+References: <311158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311160/commits/a96557c29a94104ff960a00f4d84398634533e6c
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311158#issuecomment-2106358764
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid runtime version mismatch errors such as:
+> Did actual @edolstra comment on this, himself? If so this PR could use a link to that. Someone who has been active within the last 12 months doesn't strike me as AWOL, so unless this is about specific context to Eelco and/or recent events, I would vote against this PR without explicit buy-in from the person in question. And if it is about specific context, it would be nice to mention that here.
 
-> Please update your pillow installation to 10.2.0.
-> (pip install "pillow==10.2.0").
----
- pkgs/tools/misc/esphome/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+We never do that for people who were AWOL for less amount of time, I do not see why we need to do this special case here. Eelco is free to add re-add themselves to package they want to maintain.
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 063dfca667fc..2593ef5b7bb8 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -41,6 +41,12 @@ python.pkgs.buildPythonApplication rec {
-   postPatch = ''
-     # drop coverage testing
-     sed -i '/--cov/d' pytest.ini
-+
-+    # ensure component dependencies are available
-+    cat requirements_optional.txt >> requirements.txt
-+    # relax strict runtime version check
-+    substituteInPlace esphome/components/font/__init__.py \
-+      --replace-fail "10.2.0" "${python.pkgs.pillow.version}"
-   '';
- 
-   # Remove esptool and platformio from requirements
-@@ -55,6 +61,7 @@ python.pkgs.buildPythonApplication rec {
-   propagatedBuildInputs = with python.pkgs; [
-     aioesphomeapi
-     argcomplete
-+    cairosvg
-     click
-     colorama
-     cryptography
+The metadata has been wrong for too long though.

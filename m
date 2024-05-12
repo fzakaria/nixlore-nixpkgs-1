@@ -1,15 +1,17 @@
-From: "mayersj1" <mayersj1@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fprintd (tests timeout)
-Date: Wed, 08 May 2024 14:26:43 +0000
-Message-ID: <299111.c2100715961@nixpkgs.nixlore.dev>
-In-Reply-To: <299111@nixpkgs.nixlore.dev>
-References: <299111@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zig_0_11
+Date: Sun, 12 May 2024 20:30:56 +0000
+Message-ID: <299091.c2106366424@nixpkgs.nixlore.dev>
+In-Reply-To: <299091@nixpkgs.nixlore.dev>
+References: <299091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299111#issuecomment-2100715961
-X-GitHub-Login: mayersj1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299091#issuecomment-2106366424
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of today (Wednesday, May 8, 2024), I'm seeing this failure now for the past few days as well. Tracking unstable. Have tried the garbage collection tips that have been suggested in other iterations of this same type of error without any success.
+> I'm not sure if this should be closed, since the issue still persists for Zig 0.11...
+
+Probably not, then!  Sorry, I didn't catch that the commit would close the issue.

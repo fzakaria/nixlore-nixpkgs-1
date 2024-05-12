@@ -1,27 +1,27 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: init at 0.89.0
-Date: Sun, 12 May 2024 12:22:38 +0000
-Message-ID: <310810.rc1597626870@nixpkgs.nixlore.dev>
-In-Reply-To: <310810.rc1597425649@nixpkgs.nixlore.dev>
-References: <310810@nixpkgs.nixlore.dev> <310810.rc1597425649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glance: init at 0.3.0
+Date: Sun, 12 May 2024 12:22:48 +0000
+Message-ID: <310955.rc1597626902@nixpkgs.nixlore.dev>
+In-Reply-To: <310955.rc1597623467@nixpkgs.nixlore.dev>
+References: <310955@nixpkgs.nixlore.dev> <310955.rc1597623467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310810#discussion_r1597626870
-X-GitHub-Login: ilya-epifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310955#discussion_r1597626902
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/nwjs-ffmpeg-prebuilt/default.nix b/pkgs/development/tools/nwjs-ffmpeg-prebuilt/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/gl/glance/package.nix b/pkgs/by-name/gl/glance/package.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +      url = "https://github.com/nwjs-ffmpeg-prebuilt/nwjs-ffmpeg-prebuilt/releases/download/${version}/${version}-linux-${bits}.zip";
-> +      sha256 = hashes."${bits}";
-> +    };
-> +  sourceRoot = ".";
 > +
-> +  nativeBuildInputs = [
-> +    tree unzip
-> +  ];
+> +  meta = with lib; {
+> +    homepage = "https://github.com/glanceapp/glance";
+> +    changelog = "https://github.com/glanceapp/glance/releases/tag/v${version}";
+> +    description = "A self-hosted dashboard that puts all your feeds in one place";
+> +    mainProgram = "glance";
+> +    license = licenses.agpl3Only;
+> +    maintainers = [dvn];
 
-`unzip` is actually required to unpack the sources
+https://github.com/NixOS/nixpkgs/pull/310955/commits/e3bb88a2c7fe6303b3351ec9f531d0a135be4dc8

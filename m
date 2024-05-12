@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/caddy: don't set ExecReload if enableReload is disabled
-Date: Sun, 12 May 2024 15:16:28 +0000
-Message-ID: <307076.rc1597656695@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 15:19:35 +0000
+Message-ID: <307076.rc1597657234@nixpkgs.nixlore.dev>
 In-Reply-To: <307076.rc1586799177@nixpkgs.nixlore.dev>
 References: <307076@nixpkgs.nixlore.dev> <307076.rc1586799177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307076#discussion_r1597656695
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307076#discussion_r1597657234
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,10 @@ Content-Transfer-Encoding: 8bit
 > -        ExecReload = [ "" ''${cfg.package}/bin/caddy reload ${runOptions} --force'' ];
 > +        ExecReload = [ "" ] ++ lib.optional cfg.enableReload ''${cfg.package}/bin/caddy reload ${runOptions} --force'';
 
-Still don't think we should use `lib.optionals` if it's just a single string (but `lib.optional`), but happy to do the `lib.getExe` suggestion.
+Technically both solutions are valid and this is mostly an opinionated change.
+
+I see that many people are making mistakes in `nixpkgs`, mixing the use of `lib.optional` and `lib.optionals`. For all these reasons, I think using `lib.optionals` when dealing with an attributes which is a list makes more sense.
+
+Also, using `lib.optionals` reduce the cognitive load for newcomers since the brackets needs to be explicitly added.
+
+In any case, this won't prevent me from sleeping if you don't do the change, it's just based on my thin experience in the Nix world.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ssh-mitm:_3.0.2_=E2=86=92_4.1.1?=
-Date: Sun, 12 May 2024 22:12:37 +0000
-Message-ID: <308093.c2106390843@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 22:13:20 +0000
+Message-ID: <308093.c2106391018@nixpkgs.nixlore.dev>
 In-Reply-To: <308093@nixpkgs.nixlore.dev>
 References: <308093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308093#issuecomment-2106390843
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308093#issuecomment-2106391018
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3922
+@D3vil0p3r any inputs on backporting this PR to stable release ?

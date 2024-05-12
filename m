@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin: fix build on darwin, add mainProgram
-Date: Sun, 12 May 2024 17:14:55 +0000
-Message-ID: <310923.merged.1715534095@nixpkgs.nixlore.dev>
-In-Reply-To: <310923@nixpkgs.nixlore.dev>
-References: <310923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/smokeping: use nginx instead of thttpd
+Date: Sun, 12 May 2024 17:17:28 +0000
+Message-ID: <311039.r2051419902@nixpkgs.nixlore.dev>
+In-Reply-To: <311039@nixpkgs.nixlore.dev>
+References: <311039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310923
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311039#pullrequestreview-2051419902
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d76bddb80735e7920ddc8cd156b365caec557d0f.
+Approved.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>

@@ -1,17 +1,16 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openttd: 13.4 -> 14.1
-Date: Sat, 11 May 2024 21:28:51 +0000
-Message-ID: <303969.r2051260005@nixpkgs.nixlore.dev>
-In-Reply-To: <303969@nixpkgs.nixlore.dev>
-References: <303969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ydotool: refactor ; nixos/ydotool: init module & nixosTest
+Date: Sun, 12 May 2024 00:41:49 +0000
+Message-ID: <303745.c2106073192@nixpkgs.nixlore.dev>
+In-Reply-To: <303745@nixpkgs.nixlore.dev>
+References: <303745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303969#pullrequestreview-2051260005
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303745#issuecomment-2106073192
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jcumming <jcumming@users.noreply.github.com>
+I mean, if you want to understand the options, you could read the relevant parts of the [systemd.exec(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)  and [systemd.resource-contro(5)](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html) man pages. 
+`systemd-analyze security ydotoold.service` also gives a short explanation for every option that is taken into consideration for the security score.

@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glance: init at 0.3.0
-Date: Sun, 12 May 2024 11:39:24 +0000
-Message-ID: <310955.rc1597619339@nixpkgs.nixlore.dev>
-In-Reply-To: <310955.rc1597550929@nixpkgs.nixlore.dev>
-References: <310955@nixpkgs.nixlore.dev> <310955.rc1597550929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.contexttimer: mark as unsopported on python 3.12
+Date: Sun, 12 May 2024 11:40:18 +0000
+Message-ID: <311035.c2106217366@nixpkgs.nixlore.dev>
+In-Reply-To: <311035@nixpkgs.nixlore.dev>
+References: <311035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310955#discussion_r1597619339
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311035#issuecomment-2106217366
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glance/package.nix b/pkgs/by-name/gl/glance/package.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "glance";
-> +  version = "0.3.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "glanceapp";
-> +    repo = pname;
-
-I don't think its an anti-pattern, but `buildXPackage (rec {` is. `buildGoPackage` doesn't support the new function passing style but if it did this would be more of an issue.
+Result of `nixpkgs-review pr 311035` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

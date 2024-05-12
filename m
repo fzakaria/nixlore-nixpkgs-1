@@ -1,27 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add beanhub-cli and deps
-Date: Sun, 12 May 2024 17:35:24 +0000
-Message-ID: <310655.rc1597680884@nixpkgs.nixlore.dev>
-In-Reply-To: <310655.patch.34225aa06941@nixpkgs.nixlore.dev>
-References: <310655@nixpkgs.nixlore.dev> <310655.patch.34225aa06941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undocker: 1.0.4 -> 1.2.2
+Date: Sun, 12 May 2024 17:36:49 +0000
+Message-ID: <310567.c2106322901@nixpkgs.nixlore.dev>
+In-Reply-To: <310567@nixpkgs.nixlore.dev>
+References: <310567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310655#discussion_r1597680884
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310567#issuecomment-2106322901
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beanhub-cli/default.nix b/pkgs/development/python-modules/beanhub-cli/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +, starlette-wtf
-> +, beancount-parser
-> +, beancount-black
-> +, beanhub-import
-> +, beanhub-forms
-> +, poetry-core
-> +, httpx
-> +, pytestCheckHook
-
-I'd order the python modules ASCII-betically, and keep `pytestCheckHook` with the other packaging stuff.
+You're more likely to have problems by stuffing a value in there that clearly doesn't belong there. We already have a VSN, so let’s put a hash there that is obviously wrong, for example, all 0s.

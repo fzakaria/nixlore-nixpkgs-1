@@ -1,53 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlmc: init at 1.0.0
-Date: Sun, 12 May 2024 15:23:20 +0000
-Message-ID: <311088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlmc: init at 1.0.0
+Date: Sun, 12 May 2024 15:23:21 +0000
+Message-ID: <311088.patch.b2af5ee152b4@nixpkgs.nixlore.dev>
+In-Reply-To: <311088@nixpkgs.nixlore.dev>
+References: <311088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311088/commits/b2af5ee152b41b496b355c8c9c65ebb1e56769e4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Tool to check URLs of a domain for SQL injections
 
 https://github.com/malvads/sqlmc
-
-Related to #81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sq/sqlmc/package.nix | 45 +++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/sq/sqlmc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311088
-base-commit: fbc8eb34d0083d35a227f32fbfcf7e49b60e533c
+diff --git a/pkgs/by-name/sq/sqlmc/package.nix b/pkgs/by-name/sq/sqlmc/package.nix
+new file mode 100644
+index 000000000000..995ab820543b
+--- /dev/null
++++ b/pkgs/by-name/sq/sqlmc/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "sqlmc";
++  version = "1.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "malvads";
++    repo = "sqlmc";
++    rev = "refs/tags/${version}";
++    hash = "sha256-VJSOOCFqDPTh7PoumAQqt+tdR05uGe/xTwxcJAAe//k=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [ setuptools ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    aiohttp
++    aiosignal
++    attrs
++    beautifulsoup4
++    frozenlist
++    idna
++    multidict
++    pyfiglet
++    soupsieve
++    tabulate
++    yarl
++  ];
++
++  pythonImportsCheck = [ "sqlmc" ];
++
++  meta = with lib; {
++    description = "Tool to check URLs of a domain for SQL injections";
++    homepage = "https://github.com/malvads/sqlmc";
++    changelog = "https://github.com/malvads/sqlmc/releases/tag/${version}";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "sqlmc";
++  };
++}

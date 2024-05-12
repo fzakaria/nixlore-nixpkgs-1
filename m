@@ -1,89 +1,154 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.pxml: remove
-Date: Sun, 12 May 2024 23:43:30 +0000
-Message-ID: <311201.patch.5188726544f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.cadquery: remove
+Date: Sun, 12 May 2024 23:43:31 +0000
+Message-ID: <311201.patch.20eff53a0a23@nixpkgs.nixlore.dev>
 In-Reply-To: <311201@nixpkgs.nixlore.dev>
 References: <311201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311201/commits/5188726544f15302a59f575816c5408b102991a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311201/commits/20eff53a0a23c8e3e8d54ec2253abc218d735ab2
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pxml/default.nix           | 37 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pxml/default.nix
+ .../python-modules/cadquery/default.nix       | 100 ------------------
+ pkgs/top-level/python-aliases.nix             |   1 +
+ pkgs/top-level/python-packages.nix            |   4 -
+ 3 files changed, 1 insertion(+), 104 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/cadquery/default.nix
 
-diff --git a/pkgs/development/python-modules/pxml/default.nix b/pkgs/development/python-modules/pxml/default.nix
+diff --git a/pkgs/development/python-modules/cadquery/default.nix b/pkgs/development/python-modules/cadquery/default.nix
 deleted file mode 100644
-index 360a761d8897..000000000000
---- a/pkgs/development/python-modules/pxml/default.nix
+index 5db0b6ae2c99..000000000000
+--- a/pkgs/development/python-modules/cadquery/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,100 +0,0 @@
 -{ lib
--, pythonAtLeast
 -, buildPythonPackage
--, fetchPypi
--, blessings
+-, toPythonModule
+-, pythonOlder
+-, pythonAtLeast
+-, fetchFromGitHub
+-, pyparsing
+-, opencascade-occt
+-, stdenv
+-, python
+-, cmake
+-, swig
+-, freetype
+-, libGL
+-, libGLU
+-, libX11
 -, six
--, nose
--, coverage
+-, pytest
+-, makeFontsConf
+-, freefont_ttf
+-, Cocoa
 -}:
 -
--buildPythonPackage rec {
--  pname = "pxml";
--  version = "0.2.13";
--  format = "setuptools";
--  disabled = pythonAtLeast "3.8";
+-let
+-  pythonocc-core-cadquery = toPythonModule (stdenv.mkDerivation {
+-    pname = "pythonocc-core-cadquery";
+-    version = "0.18.2";
+-    format = "setuptools";
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0c9zzfv6ciyf9qm7556wil45xxgykg1cj8isp1b88gimwcb2hxg4";
--  };
+-    src = fetchFromGitHub {
+-      owner = "CadQuery";
+-      repo = "pythonocc-core";
+-      # no proper release to to use, this commit copied from the Anaconda receipe
+-      rev = "701e924ae40701cbe6f9992bcbdc2ef22aa9b5ab";
+-      sha256 = "07zmiiw74dyj4v0ar5vqkvk30wzcpjjzbi04nsdk5mnlzslmyi6c";
+-    };
 -
--  propagatedBuildInputs = [ blessings six ];
--  nativeCheckInputs = [ nose coverage ];
+-    nativeBuildInputs = [
+-      cmake
+-      swig
+-    ];
 -
--  # test_prefixedWhitespace fails due to a python3 StringIO issue requiring
--  # bytes rather than str
--  checkPhase = ''
--    nosetests -e 'test_prefixedWhitespace'
--  '';
+-    buildInputs = [
+-      python
+-      opencascade-occt
+-      freetype
+-      libGL
+-      libGLU
+-      libX11
+-    ] ++ lib.optionals stdenv.isDarwin [ Cocoa ];
 -
--  meta = with lib; {
--    homepage = "https://github.com/metagriffin/pxml";
--    description = ''A python library and command-line tool to "prettify" and colorize XML.'';
--    maintainers = with maintainers; [ glittershark ];
--    license = licenses.gpl3;
--  };
--}
+-    propagatedBuildInputs = [
+-      six
+-    ];
+-
+-    cmakeFlags = [
+-      "-Wno-dev"
+-      "-DPYTHONOCC_INSTALL_DIRECTORY=${placeholder "out"}/${python.sitePackages}/OCC"
+-    ];
+-  });
+-
+-in
+-  buildPythonPackage rec {
+-    pname = "cadquery";
+-    version = "2.0";
+-
+-    src = fetchFromGitHub {
+-      owner = "CadQuery";
+-      repo = pname;
+-      rev = version;
+-      sha256 = "1n63b6cjjrdwdfmwq0zx1xabjnhndk9mgfkm4w7z9ardcfpvg84l";
+-    };
+-
+-    buildInputs = [
+-      opencascade-occt
+-    ];
+-
+-    propagatedBuildInputs = [
+-      pyparsing
+-      pythonocc-core-cadquery
+-    ];
+-
+-    FONTCONFIG_FILE = makeFontsConf {
+-      fontDirectories = [ freefont_ttf ];
+-    };
+-
+-    nativeCheckInputs = [
+-      pytest
+-    ];
+-
+-    disabled = pythonOlder "3.6" || pythonAtLeast "3.8";
+-
+-    meta = with lib; {
+-      description = "Parametric scripting language for creating and traversing CAD models";
+-      homepage = "https://github.com/CadQuery/cadquery";
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ marcus7070 ];
+-      broken = true;
+-    };
+-  }
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 71dafa9a9c43..e5b132715f20 100644
+index e5b132715f20..46514126d4a4 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -327,6 +327,7 @@ mapAliases ({
-   pur = throw "pur has been renamed to pkgs.pur"; # added 2021-11-08
-   pushbullet = pushbullet-py;  # Added 2022-10-15
-   Pweave = pweave; # added 2023-02-19
-+  pxml = throw "pxml was removed, because it was disabled on all python version since 3.8 and last updated in 2020."; # added 2024-05-13
-   py-radix = throw "py-radix has been removed, since it abandoned"; # added 2023-07-07
-   py_stringmatching = py-stringmatching; # added 2023-11-12
-   pyalmond = throw "pyalmond has been removed, since its API endpoints have been shutdown"; # added 2023-02-02
+@@ -80,6 +80,7 @@ mapAliases ({
+   bt_proximity = bt-proximity; # added 2021-07-02
+   BTrees = btrees; # added 2023-02-19
+   cacheyou = throw "cacheyou has been removed, as it was no longer used for the only consumer pdm"; # added 2023-12-21
++  cadquery = throw "cadquery was removed, because it was disabled on all python version since 3.8 and marked as broken"; # added 2024-05-13
+   carrot = throw "carrot has been removed, as its development was discontinued in 2012"; # added 2022-01-18
+   cchardet = faust-cchardet; # added 2023-03-02
+   cepa = throw "cepa has been removed, as onionshare switched back to stem"; # added 2024-05-07
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c411e20fd90..887de34ee3a6 100644
+index 887de34ee3a6..71e58f64cccd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10535,8 +10535,6 @@ self: super: with self; {
-     debugger = pkgs.gdb;
-   };
+@@ -1858,10 +1858,6 @@ self: super: with self; {
  
--  pxml = callPackage ../development/python-modules/pxml { };
+   cachy = callPackage ../development/python-modules/cachy { };
+ 
+-  cadquery = callPackage ../development/python-modules/cadquery {
+-    inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
+-  };
 -
-   py-air-control = callPackage ../development/python-modules/py-air-control { };
- 
-   py-air-control-exporter = callPackage ../development/python-modules/py-air-control-exporter { };
+   caffe = toPythonModule (pkgs.caffe.override {
+     pythonSupport = true;
+     inherit (self) python numpy boost;

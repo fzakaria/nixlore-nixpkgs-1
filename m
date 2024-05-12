@@ -1,32 +1,23 @@
-From: "Wroclaw" <wroclaw223@outlook.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vim: use full path in EDITOR environment variable
-Date: Sun, 12 May 2024 17:05:18 +0000
-Message-ID: <311114.patch.dd35cbba6021@nixpkgs.nixlore.dev>
-In-Reply-To: <311114@nixpkgs.nixlore.dev>
-References: <311114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: unstable-2023-10-06 -> unstable-2024-05-12
+Date: Sun, 12 May 2024 17:05:27 +0000
+Message-ID: <311087.r2051418448@nixpkgs.nixlore.dev>
+In-Reply-To: <311087@nixpkgs.nixlore.dev>
+References: <311087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311114/commits/dd35cbba6021f761fffb478d82ac0a1bce119a73
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311087#pullrequestreview-2051418448
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/vim.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
-index 8232340ddebb..e9fdaf1ca6d2 100644
---- a/nixos/modules/programs/vim.nix
-+++ b/nixos/modules/programs/vim.nix
-@@ -20,6 +20,8 @@ in {
- 
-   config = lib.mkIf cfg.defaultEditor {
-     environment.systemPackages = [ cfg.package ];
--    environment.variables = { EDITOR = lib.mkOverride 900 "vim"; };
-+    environment.variables = {
-+      EDITOR = lib.mkOverride 900 "/run/current-system/sw/bin/vim";
-+    };
-   };
- }
+Builds and runs successfully.
+
+I hope this will be merged soon.
+
+Thanks @AwesomeQubic for being so patient and responsive in your first PR to Nixpkgs. Wish you a well journey ahead.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

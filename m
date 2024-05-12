@@ -1,28 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cornice: fix build and enable tests
-Date: Sun, 12 May 2024 05:27:26 +0000
-Message-ID: <309941.rc1597554578@nixpkgs.nixlore.dev>
-In-Reply-To: <309941.patch.8e5843e7cfdc@nixpkgs.nixlore.dev>
-References: <309941@nixpkgs.nixlore.dev> <309941.patch.8e5843e7cfdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.btrfs: 13 -> 14.1
+Date: Sun, 12 May 2024 05:46:14 +0000
+Message-ID: <309821.merged.1715492774@nixpkgs.nixlore.dev>
+In-Reply-To: <309821@nixpkgs.nixlore.dev>
+References: <309821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309941#discussion_r1597554578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309821
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cornice/default.nix b/pkgs/development/python-modules/cornice/default.nix
-> @@ -1,26 +1,47 @@
-> [...]
-> +
->    propagatedBuildInputs = [ pyramid simplejson six venusian ];
->  
-> -  # tests not packaged with pypi release
-> -  doCheck = false;
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest
-
-```suggestion
-```
+Merged into master as 9a65c1518c2d8eb1bddcf00107893b505fb18380.

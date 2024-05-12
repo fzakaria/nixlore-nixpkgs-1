@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-05-12
-Date: Sun, 12 May 2024 17:56:03 +0000
-Message-ID: <311121.c2106329504@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 17:57:20 +0000
+Message-ID: <311121.c2106329771@nixpkgs.nixlore.dev>
 In-Reply-To: <311121@nixpkgs.nixlore.dev>
 References: <311121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311121#issuecomment-2106329504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311121#issuecomment-2106329771
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311121` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 311121` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  214 packages built:
+  215 packages built:
 
 - vimPlugins.ChatGPT-nvim
 - vimPlugins.Coqtail
@@ -128,6 +128,7 @@ Result of `nixpkgs-review pr 311121` run on x86_64-darwin [1](https://github.com
 - vimPlugins.nvim-dap
 - vimPlugins.nvim-dap-python
 - vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dbee
 - vimPlugins.nvim-lint
 - vimPlugins.nvim-lspconfig
 - vimPlugins.nvim-navbuddy

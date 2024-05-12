@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsync: 1.26.0 -> 1.27.0
-Date: Sun, 12 May 2024 15:54:44 +0000
-Message-ID: <309542.merged.1715529284@nixpkgs.nixlore.dev>
-In-Reply-To: <309542@nixpkgs.nixlore.dev>
-References: <309542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: 0.39.1 -> 0.40.0; hyprwayland-scanner: init at 0.3.4
+Date: Sun, 12 May 2024 16:22:01 +0000
+Message-ID: <309075.c2106305581@nixpkgs.nixlore.dev>
+In-Reply-To: <309075@nixpkgs.nixlore.dev>
+References: <309075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309542
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309075#issuecomment-2106305581
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaf76c3cadf871ad4bf178586e82daf3b74f4464.
+@fufexan It landed.
+![image](https://github.com/NixOS/nixpkgs/assets/78746991/ab2bcf4e-95d6-4366-ace8-2ad61dcff3ad)

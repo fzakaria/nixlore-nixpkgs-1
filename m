@@ -1,17 +1,29 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: patch to build on Darwin & FreeBSD
-Date: Sun, 12 May 2024 20:27:20 +0000
-Message-ID: <311133.c2106365610@nixpkgs.nixlore.dev>
-In-Reply-To: <311133@nixpkgs.nixlore.dev>
-References: <311133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: fix+pin optional dependencies
+Date: Sun, 12 May 2024 20:27:49 +0000
+Message-ID: <311160.rc1597708772@nixpkgs.nixlore.dev>
+In-Reply-To: <311160.rc1597706453@nixpkgs.nixlore.dev>
+References: <311160@nixpkgs.nixlore.dev> <311160.rc1597706453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311133#issuecomment-2106365610
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311160#discussion_r1597708772
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ofBorg should be building it for us anyway. It usually takes a bit longer than other builders, though.
+> diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+> @@ -36,11 +46,20 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+> -  pythonRelaxDeps = true;
+> +  pythonRelaxDeps = [
+> +    "aioesphomeapi"
+> +    "cryptography"
+> +    "kconfiglib"
+> +    "tornado"
+> +    "zeroconf"
+> +  ];
 
-Sure, it's the testing that would be more difficult... though I guess “it builds” would already be an improvement.
+[Since the source code explicitly enforces that the pinned version matches exactly at runtime](https://github.com/esphome/esphome/blob/47a1710b1ed9da2304d0f17454f0b578d8d1554c/esphome/components/font/__init__.py#L115), either the dependency must be pinned to match the requirement, or the linked line in the source must be patched to relax its check alongside `pythonRelaxDeps` also relaxing the build-time pip requirement.
+
+(Note: I'm happy to take either approach so long as it works with pillow 10.3.0, I just chose to provide the less invasive change first because it requires less patching of the esphome source)

@@ -1,27 +1,29 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] parinfer-rust-emacs: init at 0.4.6
-Date: Sun, 12 May 2024 11:29:43 +0000
-Message-ID: <310468.rc1597617665@nixpkgs.nixlore.dev>
-In-Reply-To: <310468.r2051356827@nixpkgs.nixlore.dev>
-References: <310468@nixpkgs.nixlore.dev> <310468.r2051356827@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 12:38:46 +0000
+Message-ID: <310468.rc1597629515@nixpkgs.nixlore.dev>
+In-Reply-To: <310468.patch.97d44a22029a@nixpkgs.nixlore.dev>
+References: <310468@nixpkgs.nixlore.dev> <310468.patch.97d44a22029a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310468#discussion_r1597617665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310468#discussion_r1597629515
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19297,6 +19297,8 @@ with pkgs;
->  
->    parinfer-rust = callPackage ../development/tools/parinfer-rust { };
->  
-> +  parinfer-rust-emacs = callPackage ./../by-name/pa/parinfer-rust-emacs/package.nix { };
+> diff --git a/pkgs/by-name/pa/parinfer-rust-emacs/package.nix b/pkgs/by-name/pa/parinfer-rust-emacs/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  };
 > +
+> +  cargoHash = "sha256-LmfcY9iR7BGh3dF/raSZTIwburtaQRI3I3XvOZG343M=";
+> +
+> +  nativeBuildInputs = [
+> +    llvmPackages.clang
+> +    rustPlatform.bindgenHook
+> +  ];
 
-Delete this.
+Not needed now.
 
-https://github.com/NixOS/nixpkgs/actions/runs/9025977267/job/24802558828?pr=310468
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md
+https://github.com/ubolonton/emacs-module-rs/commit/cad972872c61ad2b402a309d2c787b5195e0d503

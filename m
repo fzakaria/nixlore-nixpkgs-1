@@ -1,58 +1,49 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "tsheinen" <tsheinen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icomoon-feather: init at 0-unstable-2024-05-12
-Date: Sun, 12 May 2024 20:55:45 +0000
-Message-ID: <311170.patch.1e2db6c5d8ea@nixpkgs.nixlore.dev>
-In-Reply-To: <311170@nixpkgs.nixlore.dev>
-References: <311170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cvc5: add python package
+Date: Sun, 12 May 2024 20:55:57 +0000
+Message-ID: <311171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311170/commits/1e2db6c5d8ea44b3ff8925418d24aaa404c8107e
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311171
+X-GitHub-Login: tsheinen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/icomoon-feather/package.nix | 33 +++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ic/icomoon-feather/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ic/icomoon-feather/package.nix b/pkgs/by-name/ic/icomoon-feather/package.nix
-new file mode 100644
-index 000000000000..916b40eb3b0d
---- /dev/null
-+++ b/pkgs/by-name/ic/icomoon-feather/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+stdenvNoCC.mkDerivation {
-+  pname = "icomoon-feather";
-+  version = "0-unstable-2024-05-11";
-+
-+  src = fetchFromGitHub {
-+    owner = "adi1090x";
-+    repo = "polybar-themes";
-+    rev = "adb6a4546a8351a469fa779df173e46b69aa1ac3";
-+    sparseCheckout = [ "fonts/panels/icomoon_feather.ttf" ];
-+    sha256 = "sha256-QL7/pfIqOd2JOm6rkH+P4rMg0AhGllfkReQ03YeGW+8=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 fonts/panels/icomoon_feather.ttf -t $out/share/fonts/truetype/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/adi1090x/polybar-themes/tree/master/fonts/panels";
-+    description = "Icomoon feather font";
-+    license = licenses.agpl3Plus;
-+    maintainers = with maintainers; [ luftmensch-luftmensch ];
-+    platforms = platforms.all;
-+  };
-+}
+cvc5 has python bindings which aren't built by default. This PR allows for cvc5 to be built with python bindings and a python package which takes advantage of those bindings.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311171
+base-commit: 54bbc58c29bb1957acddf5c7b07beeb4234a51b0

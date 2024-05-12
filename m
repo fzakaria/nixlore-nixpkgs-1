@@ -1,16 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ssh: disable `authorizedKeysInHomedir` by default
-Date: Sun, 12 May 2024 17:43:49 +0000
-Message-ID: <309025.c2106324345@nixpkgs.nixlore.dev>
-In-Reply-To: <309025@nixpkgs.nixlore.dev>
-References: <309025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: 0.50.3 -> 0.51.0
+Date: Sun, 12 May 2024 18:15:35 +0000
+Message-ID: <308665.merged.1715537735@nixpkgs.nixlore.dev>
+In-Reply-To: <308665@nixpkgs.nixlore.dev>
+References: <308665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309025#issuecomment-2106324345
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308665
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mkg20001 I don't think this is mergeable yet, staging won't diverge from the current release until the 15th
-PS: The change documentation would also need to be moved into 24.11's release notes
+Merged into master as e9e9d0addf5536184bccd6522c53b9f4a0ac49e9.

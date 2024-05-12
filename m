@@ -1,49 +1,83 @@
-From: "tsheinen" <tsheinen@users.noreply.github.com>
+From: "Thea Heinen" <theinen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cvc5: add python package
-Date: Sun, 12 May 2024 20:55:57 +0000
-Message-ID: <311171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cvc5: add option to build with python bindings, add python module using those bindings
+Date: Sun, 12 May 2024 20:55:58 +0000
+Message-ID: <311171.patch.1e1a338f81c7@nixpkgs.nixlore.dev>
+In-Reply-To: <311171@nixpkgs.nixlore.dev>
+References: <311171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311171/commits/1e1a338f81c7a579280420b694483b71e20366ab
 X-GitHub-Login: tsheinen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-cvc5 has python bindings which aren't built by default. This PR allows for cvc5 to be built with python bindings and a python package which takes advantage of those bindings.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/logic/cvc5/default.nix            | 22 ++++++++++++++++---
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311171
-base-commit: 54bbc58c29bb1957acddf5c7b07beeb4234a51b0
+diff --git a/pkgs/applications/science/logic/cvc5/default.nix b/pkgs/applications/science/logic/cvc5/default.nix
+index 6fc2b1b7c972..78a133fe7637 100644
+--- a/pkgs/applications/science/logic/cvc5/default.nix
++++ b/pkgs/applications/science/logic/cvc5/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, flex, cadical, symfpu, gmp, python3, gtest, libantlr3c, antlr3_4, boost, jdk }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, flex, cadical, symfpu, gmp, python3, gtest, libantlr3c, antlr3_4, boost, jdk, pythonBindings ? false }:
++
++with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "cvc5";
+@@ -11,22 +13,36 @@ stdenv.mkDerivation rec {
+     hash  = "sha256-d5F4KwPQ1nwYJbEidQsvqyaGwEugo291SpsJE2rr558=";
+   };
+ 
++  pythonic = fetchFromGitHub {
++    owner  = "cvc5";
++    repo   = "cvc5_pythonic_api";
++    rev    = "0bb7f092113e3b933dcd61b0959f3e9be9638109";
++    hash  = "sha256-FfZa18v1iPN9HvKtzadbJ9N7BIDPvHDSeWevCJIVNWI=";
++  };
++
+   nativeBuildInputs = [ pkg-config cmake flex ];
+   buildInputs = [
+     cadical.dev symfpu gmp gtest libantlr3c antlr3_4 boost jdk
+-    (python3.withPackages (ps: with ps; [ pyparsing tomli ]))
++    (python3.withPackages (ps: with ps; [ pyparsing tomli ] ++ optionals pythonBindings [ scikit-build cython ]))
+   ];
+ 
+   preConfigure = ''
+     patchShebangs ./src/
+   '';
+ 
++  postInstall = optionalString pythonBindings ''
++    mkdir -p $python/lib
++    mv $out/lib/python3.11/ $python/lib/.
++  '';
++
++  outputs = [ "out" "lib" "dev" ]  ++ optional pythonBindings "python";
+   cmakeBuildType = "Production";
+ 
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=1"
++    "-DCMAKE_SKIP_BUILD_RPATH=ON"
+     "-DANTLR3_JAR=${antlr3_4}/lib/antlr/antlr-3.4-complete.jar"
+-  ];
++  ] ++ optionals pythonBindings [ "-DBUILD_BINDINGS_PYTHON=1" "-DPYTHONIC_PATH=${pythonic}" ];
+ 
+   doCheck = true;
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 80f3bf74988b..c85427d13b97 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2772,6 +2772,8 @@ self: super: with self; {
+ 
+   curvefitgui = callPackage ../development/python-modules/curvefitgui { };
+ 
++  cvc5 = (toPythonModule (pkgs.cvc5.override { pythonBindings = true; })).python;
++
+   cvelib = callPackage ../development/python-modules/cvelib { };
+ 
+   cvss = callPackage ../development/python-modules/cvss { };

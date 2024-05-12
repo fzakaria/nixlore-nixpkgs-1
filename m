@@ -1,10 +1,12 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/smokeping: use nginx instead of thttpd
-Date: Sun, 12 May 2024 11:39:18 +0000
-Message-ID: <311039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/smokeping: use nginx instead of thttpd
+Date: Sun, 12 May 2024 11:39:19 +0000
+Message-ID: <311039.patch.0b6c48484828@nixpkgs.nixlore.dev>
+In-Reply-To: <311039@nixpkgs.nixlore.dev>
+References: <311039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311039/commits/0b6c48484828fe48476759e8f8781ff9c876ebaa
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,41 +18,161 @@ fixes #265953
 Changes:
 - deprecate `services.smokeping.port` in favor of the niginx native option
 - mention in release notes
-
-## Description of changes
-
-cc @nh2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2405.section.md   |  4 ++
+ .../modules/services/networking/smokeping.nix | 63 +++++++++----------
+ nixos/tests/smokeping.nix                     | 14 +++--
+ 3 files changed, 44 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311039
-base-commit: 894929122170b815a0b091a646db07693c92144d
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index be087d2e8872..5d108ee156c5 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -399,6 +399,10 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - `halloy` package was updated past 2024.5 which introduced a breaking change by switching the config format from YAML to TOML. See https://github.com/squidowl/halloy/releases/tag/2024.5 for details.
+ 
++- If `services.smokeping.webService` was enabled, smokeping is now served via nginx instead of thttpd. This change brings the following consequences:
++  - The default port for smokeping is now the nginx default port 80 instead of 8081.
++  - The option `services.smokeping.port` has been removed. To customize the port, use `services.nginx.virtualHosts.smokeping.listen.*.port`.
++
+ - The `wpaperd` package has a breaking change moving to 1.0.1, previous version 0.3.0 had 2 different configuration files, one for wpaperd and one for the wallpapers. Remove the former and move the latter (`wallpaper.toml`) to `config.toml`.
+ 
+ - Ada packages (libraries and tools) have been moved into the `gnatPackages` scope. `gnatPackages` uses the default GNAT compiler, `gnat12Packages` and `gnat13Packages` use the respective matching compiler version.
+diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+index 38d6e4452c97..3fb3eac45cc8 100644
+--- a/nixos/modules/services/networking/smokeping.nix
++++ b/nixos/modules/services/networking/smokeping.nix
+@@ -47,6 +47,13 @@ let
+ in
+ 
+ {
++  imports = [
++    (mkRemovedOptionModule [ "services" "smokeping" "port" ] ''
++      The smokeping web service is now served by nginx.
++      In order to change the port, you need to change the nginx configuration under `services.nginx.virtualHosts.smokeping.listen.*.port`.
++    '')
++  ];
++
+   options = {
+     services.smokeping = {
+       enable = mkEnableOption "smokeping service";
+@@ -71,8 +78,8 @@ in
+       };
+       cgiUrl = mkOption {
+         type = types.str;
+-        default = "http://${cfg.hostName}:${toString cfg.port}/smokeping.cgi";
+-        defaultText = literalExpression ''"http://''${hostName}:''${toString port}/smokeping.cgi"'';
++        default = "http://${cfg.hostName}/smokeping.cgi";
++        defaultText = literalExpression ''"http://''${hostName}/smokeping.cgi"'';
+         example = "https://somewhere.example.com/smokeping.cgi";
+         description = "URL to the smokeping cgi.";
+       };
+@@ -177,11 +184,6 @@ in
+           which makes it bind to all interfaces.
+         '';
+       };
+-      port = mkOption {
+-        type = types.port;
+-        default = 8081;
+-        description = "TCP port to use for the web server.";
+-      };
+       presentationConfig = mkOption {
+         type = types.lines;
+         default = ''
+@@ -312,17 +314,8 @@ in
+       description = "smokeping daemon user";
+       home = smokepingHome;
+       createHome = true;
+-      # When `cfg.webService` is enabled, `thttpd` makes SmokePing available
+-      # under `${cfg.host}:${cfg.port}/smokeping.fcgi` as per the `ln -s` below.
+-      # We also want that going to `${cfg.host}:${cfg.port}` without `smokeping.fcgi`
+-      # makes it easy for the user to find SmokePing.
+-      # However `thttpd` does not seem to support easy redirections from `/` to `smokeping.fcgi`
+-      # and only allows directory listings or `/` -> `index.html` resolution if the directory
+-      # has `chmod 755` (see https://acme.com/software/thttpd/thttpd_man.html#PERMISSIONS,
+-      # " directories should be 755 if you want to allow indexing").
+-      # Otherwise it shows `403 Forbidden` on `/`.
+-      # Thus, we need to make `smokepingHome` (which is given to `thttpd -d` below) `755`.
+-      homeMode = "755";
++      # When `cfg.webService` is enabled, `nginx` requires read permissions on the home directory.
++      homeMode = "711";
+     };
+     users.groups.${cfg.user} = { };
+     systemd.services.smokeping = {
+@@ -342,21 +335,25 @@ in
+         ${cfg.package}/bin/smokeping --static --config=${configPath}
+       '';
+     };
+-    systemd.services.thttpd = mkIf cfg.webService {
+-      requiredBy = [ "multi-user.target" ];
+-      requires = [ "smokeping.service" ];
+-      path = with pkgs; [ bash rrdtool smokeping thttpd ];
+-      serviceConfig = {
+-        Restart = "always";
+-        ExecStart = lib.concatStringsSep " " (lib.concatLists [
+-          [ "${pkgs.thttpd}/bin/thttpd" ]
+-          [ "-u ${cfg.user}" ]
+-          [ ''-c "**.fcgi"'' ]
+-          [ "-d ${smokepingHome}" ]
+-          (lib.optional (cfg.host != null) "-h ${cfg.host}")
+-          [ "-p ${builtins.toString cfg.port}" ]
+-          [ "-D -nos" ]
+-        ]);
++
++    # use nginx to serve the smokeping web service
++    services.fcgiwrap.enable = mkIf cfg.webService true;
++    services.nginx = mkIf cfg.webService {
++      enable = true;
++      virtualHosts."smokeping" = {
++        serverName = mkDefault cfg.host;
++        locations."/" = {
++          root = smokepingHome;
++          index = "smokeping.fcgi";
++        };
++        locations."/smokeping.fcgi" = {
++          extraConfig = ''
++            include ${config.services.nginx.package}/conf/fastcgi_params;
++            fastcgi_pass unix:${config.services.fcgiwrap.socketAddress};
++            fastcgi_param SCRIPT_FILENAME ${smokepingHome}/smokeping.fcgi;
++            fastcgi_param DOCUMENT_ROOT ${smokepingHome};
++          '';
++        };
+       };
+     };
+   };
+diff --git a/nixos/tests/smokeping.nix b/nixos/tests/smokeping.nix
+index 04f813964291..fe1ecad9969b 100644
+--- a/nixos/tests/smokeping.nix
++++ b/nixos/tests/smokeping.nix
+@@ -11,7 +11,6 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+         networking.domain = "example.com"; # FQDN: sm.example.com
+         services.smokeping = {
+           enable = true;
+-          port = 8081;
+           mailHost = "127.0.0.2";
+           probeConfig = ''
+             + FPing
+@@ -25,12 +24,19 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+   testScript = ''
+     start_all()
+     sm.wait_for_unit("smokeping")
+-    sm.wait_for_unit("thttpd")
++    sm.wait_for_unit("nginx")
+     sm.wait_for_file("/var/lib/smokeping/data/Local/LocalMachine.rrd")
+-    sm.succeed("curl -s -f localhost:8081/smokeping.fcgi?target=Local")
++    sm.succeed("curl -s -f localhost/smokeping.fcgi?target=Local")
+     # Check that there's a helpful page without explicit path as well.
+-    sm.succeed("curl -s -f localhost:8081")
++    sm.succeed("curl -s -f localhost")
+     sm.succeed("ls /var/lib/smokeping/cache/Local/LocalMachine_mini.png")
+     sm.succeed("ls /var/lib/smokeping/cache/index.html")
++
++    # stop and start the service like nixos-rebuild would do
++    # see https://github.com/NixOS/nixpkgs/issues/265953)
++    sm.succeed("systemctl stop smokeping")
++    sm.succeed("systemctl start smokeping")
++    # ensure all services restarted properly
++    sm.succeed("systemctl --failed | grep -q '0 loaded units listed'")
+   '';
+ })

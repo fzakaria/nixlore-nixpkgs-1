@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sacn: 1.9.0 -> 1.9.1
-Date: Sun, 12 May 2024 14:58:16 +0000
-Message-ID: <310958.merged.1715525896@nixpkgs.nixlore.dev>
-In-Reply-To: <310958@nixpkgs.nixlore.dev>
-References: <310958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-snmp-exporter: 0.25.0 -> 0.26.0
+Date: Sun, 12 May 2024 14:58:36 +0000
+Message-ID: <310851.r2051393309@nixpkgs.nixlore.dev>
+In-Reply-To: <310851@nixpkgs.nixlore.dev>
+References: <310851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310958
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310851#pullrequestreview-2051393309
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de165788be1431190d3ec81b68884749821e982c.
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>

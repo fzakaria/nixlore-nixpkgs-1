@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.dbus-fast: 2.21.1 -> 2.21.2
-Date: Sun, 12 May 2024 17:59:17 +0000
-Message-ID: <310371.c2106330168@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 18:02:20 +0000
+Message-ID: <310371.c2106330933@nixpkgs.nixlore.dev>
 In-Reply-To: <310371@nixpkgs.nixlore.dev>
 References: <310371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310371#issuecomment-2106330168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310371#issuecomment-2106330933
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,11 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 310371` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  1 package failed to build:
 
 - home-assistant-component-tests.homematicip_cloud
-- home-assistant-component-tests.stream
 
-  1053 packages built:
+  1054 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -681,6 +680,7 @@ Result of `nixpkgs-review pr 310371` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.steam_online
 - home-assistant-component-tests.steamist
 - home-assistant-component-tests.stookalert
+- home-assistant-component-tests.stream
 - home-assistant-component-tests.streamlabswater
 - home-assistant-component-tests.stt
 - home-assistant-component-tests.subaru

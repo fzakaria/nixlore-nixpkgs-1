@@ -1,47 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.coordinates: refactor
-Date: Sun, 12 May 2024 10:28:55 +0000
-Message-ID: <311027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.coordinates: refactor
+Date: Sun, 12 May 2024 10:28:56 +0000
+Message-ID: <311027.patch.bc3024d45426@nixpkgs.nixlore.dev>
+In-Reply-To: <311027@nixpkgs.nixlore.dev>
+References: <311027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311027/commits/bc3024d45426ec12db1a61ce0ed3a7fbf55edbcb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- add pythonImportsCheck
+- switch to pytestCheckHook
 ---
+ .../python-modules/coordinates/default.nix    | 35 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311027
-base-commit: 45946fbf0fa452d874f92095552a1a7888fd6d73
+diff --git a/pkgs/development/python-modules/coordinates/default.nix b/pkgs/development/python-modules/coordinates/default.nix
+index e699e1b9a015..f18f903493c1 100644
+--- a/pkgs/development/python-modules/coordinates/default.nix
++++ b/pkgs/development/python-modules/coordinates/default.nix
+@@ -1,33 +1,42 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+-, pytest
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "coordinates";
+   version = "0.4.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "clbarnes";
+     repo = "coordinates";
+-    rev = "v${version}";
+-    sha256 = "1zha594rshjg3qjq9mrai2hfldya282ihasp2i3km7b2j4gjdw2b";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-S/AmH5FinTpHFFcrGAUSyjfqoIgq14QlHk9CnUkqCv4=";
+   };
+ 
+-  nativeCheckInputs = [ pytest ];
++  build-system = [
++    setuptools
++  ];
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-    pytest tests/
+-    runHook postCheck
+-  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "coordinates"
++  ];
+ 
+   meta = with lib; {
+     description = "Convenience class for doing maths with explicit coordinates";
+     homepage = "https://github.com/clbarnes/coordinates";
++    changelog = "https://github.com/clbarnes/coordinates/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ ];
+   };
+ }

@@ -1,52 +1,77 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/public-inbox: enable and test confinement
-Date: Sun, 12 May 2024 21:31:52 +0000
-Message-ID: <311181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/public-inbox: enable confinement
+Date: Sun, 12 May 2024 21:31:53 +0000
+Message-ID: <311181.patch.30f06a8d6d14@nixpkgs.nixlore.dev>
+In-Reply-To: <311181@nixpkgs.nixlore.dev>
+References: <311181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311181/commits/30f06a8d6d14aa89c641f4397a8f5562dfe8ce6c
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- [X] ~Fix typo `BindPathsReadOnly` => `BindReadOnlyPaths`~ (was fixed in 14c57ce7f7c207072ed895c2fad06ef2b2ca1ca3) and actually test the binding with `gitolite` repositories.
-- [X] Enable `ProtectSystem = "strict"`.
-- [X] Enable `confinement`.
-- [X] Test `confinement`.
-- [X] Test `systemd-analyze security` thresholds.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/public-inbox.nix | 32 ++------------------
+ 1 file changed, 3 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311181
-base-commit: 2dc232a12896133805673574f4d1fd172713de67
+diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
+index d709b0aac9de..385de9d95985 100644
+--- a/nixos/modules/services/mail/public-inbox.nix
++++ b/nixos/modules/services/mail/public-inbox.nix
+@@ -84,14 +84,7 @@ let
+           ++ filter (x: x != null) [
+             cfg.${proto}.cert or null
+             cfg.${proto}.key or null
+-          ]
+-          ++
+-            # Without confinement the whole Nix store
+-            # is made available to the service
+-            optionals (!config.systemd.services."public-inbox-${srv}".confinement.enable) [
+-              "${pkgs.dash}/bin/dash:/bin/sh"
+-              builtins.storeDir
+-            ];
++          ];
+         # The following options are only for optimizing:
+         # systemd-analyze security public-inbox-'*'
+         AmbientCapabilities = "";
+@@ -108,7 +101,7 @@ let
+         ProtectHostname = true;
+         ProtectKernelLogs = true;
+         ProtectProc = "invisible";
+-        #ProtectSystem = "strict";
++        ProtectSystem = "strict";
+         RemoveIPC = true;
+         RestrictAddressFamilies =
+           [ "AF_UNIX" ]
+@@ -130,28 +123,9 @@ let
+           # Not removing @timer because git upload-pack needs it.
+         ];
+         SystemCallArchitectures = "native";
+-
+-        # The following options are redundant when confinement is enabled
+-        RootDirectory = "/var/empty";
+-        TemporaryFileSystem = "/";
+-        PrivateMounts = true;
+-        MountAPIVFS = true;
+-        PrivateDevices = true;
+-        PrivateTmp = true;
+-        PrivateUsers = true;
+-        ProtectControlGroups = true;
+-        ProtectKernelModules = true;
+-        ProtectKernelTunables = true;
+       };
+       confinement = {
+-        # Until we agree upon doing it directly here in NixOS
+-        # https://github.com/NixOS/nixpkgs/pull/104457#issuecomment-1115768447
+-        # let the user choose to enable the confinement with:
+-        # systemd.services.public-inbox-httpd.confinement.enable = true;
+-        # systemd.services.public-inbox-imapd.confinement.enable = true;
+-        # systemd.services.public-inbox-init.confinement.enable = true;
+-        # systemd.services.public-inbox-nntpd.confinement.enable = true;
+-        #enable = true;
++        enable = true;
+         mode = "full-apivfs";
+         # Inline::C needs a /bin/sh, and dash is enough
+         binSh = "${pkgs.dash}/bin/dash";

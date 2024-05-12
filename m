@@ -1,24 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python312Packages.pymilter: fix test failure deprecation for pytest assertEqual(s) function
+Subject: Re: [PATCH 0/1] sherlock: unstable-2023-10-06 -> unstable-2024-05-12
 Date: Sun, 12 May 2024 15:32:36 +0000
-Message-ID: <311086.c2106291979@nixpkgs.nixlore.dev>
-In-Reply-To: <311086@nixpkgs.nixlore.dev>
-References: <311086@nixpkgs.nixlore.dev>
+Message-ID: <311087.r2051406877@nixpkgs.nixlore.dev>
+In-Reply-To: <311087@nixpkgs.nixlore.dev>
+References: <311087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311086#issuecomment-2106291979
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311087#pullrequestreview-2051406877
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311086` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+Result of `nixpkgs-review pr 311087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python311Packages.pymilter
-- python311Packages.pymilter.dist
-- python312Packages.pymilter
-- python312Packages.pymilter.dist
-- spf-engine
-- spf-engine.dist
+  1 package built:
+
+- sherlock
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docfd: 5.1.0 -> 6.0.0
-Date: Sun, 12 May 2024 17:48:09 +0000
-Message-ID: <311043.r2051423182@nixpkgs.nixlore.dev>
-In-Reply-To: <311043@nixpkgs.nixlore.dev>
-References: <311043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add beanhub-cli and deps
+Date: Sun, 12 May 2024 17:49:33 +0000
+Message-ID: <310655.r2051421789@nixpkgs.nixlore.dev>
+In-Reply-To: <310655@nixpkgs.nixlore.dev>
+References: <310655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311043#pullrequestreview-2051423182
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310655#pullrequestreview-2051421789
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Thanks for adding the packages, a few nits mostly regarding evolutions `buildPythonPackage`'s API and general formatting.

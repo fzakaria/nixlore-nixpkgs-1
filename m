@@ -1,66 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.command-runner: format with nixfmt
-Date: Sun, 12 May 2024 10:19:14 +0000
-Message-ID: <311023.patch.926ca7b9ccd3@nixpkgs.nixlore.dev>
-In-Reply-To: <311023@nixpkgs.nixlore.dev>
-References: <311023@nixpkgs.nixlore.dev>
+Subject: Haskell tests suites cannot be run with ghc 9.10
+Date: Sun, 12 May 2024 10:20:02 +0000
+Message-ID: <311024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311023/commits/926ca7b9ccd38b8cf24833da69fd50c954857af6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311024
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/command-runner/default.nix | 27 ++++++++-----------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/command-runner/default.nix b/pkgs/development/python-modules/command-runner/default.nix
-index e5f8f0fcc8a7..f50e32abd5f3 100644
---- a/pkgs/development/python-modules/command-runner/default.nix
-+++ b/pkgs/development/python-modules/command-runner/default.nix
-@@ -1,10 +1,11 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, psutil
--, pytestCheckHook
--, pythonOlder
--, setuptools
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  psutil,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -21,21 +22,15 @@ buildPythonPackage rec {
-     hash = "sha256-QzqkcF2/YExK/dz+b0Uk0Af/rAXRMuRIeEynyFgDql8=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  dependencies = [
--    psutil
--  ];
-+  dependencies = [ psutil ];
- 
-   # Tests are execute ping
-   # ping: socket: Operation not permitted
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "command_runner"
--  ];
-+  pythonImportsCheck = [ "command_runner" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/netinvent/command_runner";
+Building with ghc 9.10 shows me:
+
+```
+       > Running phase: checkPhase
+       > Error: [Cabal-8123]
+       > Use of GHC's environment variable GHC_PACKAGE_PATH is incompatible with Cabal. Use the flag --package-db to specify a package database (it can be used multiple times).
+```
+
+We need this for the checkPhase as well:
+https://github.com/NixOS/nixpkgs/blob/45946fbf0fa452d874f92095552a1a7888fd6d73/pkgs/development/haskell-modules/generic-builder.nix#L531
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311024

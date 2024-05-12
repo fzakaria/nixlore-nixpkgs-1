@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e1s: init at 1.0.34
-Date: Sun, 12 May 2024 22:59:56 +0000
-Message-ID: <310602.r2051470309@nixpkgs.nixlore.dev>
-In-Reply-To: <310602@nixpkgs.nixlore.dev>
-References: <310602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: use full path in EDITOR environment variable
+Date: Sun, 12 May 2024 23:03:36 +0000
+Message-ID: <310982.r2051470877@nixpkgs.nixlore.dev>
+In-Reply-To: <310982@nixpkgs.nixlore.dev>
+References: <310982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310602#pullrequestreview-2051470309
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310982#pullrequestreview-2051470877
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>

@@ -1,25 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ssh-mitm:_3.0.2_=E2=86=92_4.1.1?=
-Date: Sun, 12 May 2024 05:40:01 +0000
-Message-ID: <308093.c2106127166@nixpkgs.nixlore.dev>
-In-Reply-To: <308093@nixpkgs.nixlore.dev>
-References: <308093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bsddb3 : Patch specific test causing build failure for Athena-Nyx cybersecurity roles
+Date: Sun, 12 May 2024 07:54:35 +0000
+Message-ID: <308157.c2106155959@nixpkgs.nixlore.dev>
+In-Reply-To: <308157@nixpkgs.nixlore.dev>
+References: <308157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308093#issuecomment-2106127166
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308157#issuecomment-2106155959
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still ran into this error :
-```python
-Traceback (most recent call last):
-  File "/nix/store/m936y5z7zfkmyj2y65v2bbh1fjhrmgf0-ssh-mitm-4.1.1/bin/.ssh-mitm-wrapped", line 6, in <module>
-    from sshmitm.cli import main
-  File "/nix/store/m936y5z7zfkmyj2y65v2bbh1fjhrmgf0-ssh-mitm-4.1.1/lib/python3.11/site-packages/sshmitm/cli.py", line 46, in <module>
-    from sshmitm.moduleparser import ModuleParser
-  File "/nix/store/m936y5z7zfkmyj2y65v2bbh1fjhrmgf0-ssh-mitm-4.1.1/lib/python3.11/site-packages/sshmitm/moduleparser.py", line 39, in <module>
-    import pkg_resources
-ModuleNotFoundError: No module named 'pkg_resources'
-```
+> @D3vil0p3r I believe this PR is better as we fixed the test and did not disable it.
+
+Can you please apply the suggestions of @fabaff ?

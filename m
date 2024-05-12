@@ -1,51 +1,104 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.shouldbe: drop; python312Packages.gssapi: fix build
-Date: Sun, 12 May 2024 13:57:08 +0000
-Message-ID: <311072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.shouldbe: drop
+Date: Sun, 12 May 2024 13:57:09 +0000
+Message-ID: <311072.patch.7587ff8d1a5a@nixpkgs.nixlore.dev>
+In-Reply-To: <311072@nixpkgs.nixlore.dev>
+References: <311072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311072/commits/7587ff8d1a5ad6ea85a00e8c550216ecd328c3be
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Run tests with pytest and use pep517 builder.
-
-Fixes support on Python 3.12.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Unavailable on all python version and unmaintained.
 ---
+ .../python-modules/gssapi/default.nix         |  2 --
+ .../python-modules/shouldbe/default.nix       | 30 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 4 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/shouldbe/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311072
-base-commit: f7e5eea7f11cdcf023907bb4a889b7962f0fb57f
+diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
+index 8ca5f8ebc6f7..4b08e8b46658 100644
+--- a/pkgs/development/python-modules/gssapi/default.nix
++++ b/pkgs/development/python-modules/gssapi/default.nix
+@@ -9,7 +9,6 @@
+ , krb5
+ , GSS
+ , parameterized
+-, shouldbe
+ , cython
+ , python
+ , k5test
+@@ -56,7 +55,6 @@ buildPythonPackage rec {
+     k5test
+     nose
+     parameterized
+-    shouldbe
+     six
+   ];
+ 
+diff --git a/pkgs/development/python-modules/shouldbe/default.nix b/pkgs/development/python-modules/shouldbe/default.nix
+deleted file mode 100644
+index 0c03d6d58d42..000000000000
+--- a/pkgs/development/python-modules/shouldbe/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, pythonAtLeast
+-, fetchPypi
+-, nose
+-, forbiddenfruit
+-}:
+-
+-buildPythonPackage rec {
+-  version = "0.1.2";
+-  format = "setuptools";
+-  pname = "shouldbe";
+-  # incompatible, https://github.com/DirectXMan12/should_be/issues/4
+-  disabled = pythonAtLeast "3.8";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "16zbvjxf71dl4yfbgcr6idyim3mdrfvix1dv8b95p0s9z07372pj";
+-  };
+-
+-  nativeCheckInputs = [ nose ];
+-  propagatedBuildInputs = [ forbiddenfruit ];
+-
+-  meta = with lib; {
+-    description = "Python Assertion Helpers inspired by Shouldly";
+-    homepage =  "https://pypi.python.org/pypi/shouldbe/";
+-    license = licenses.mit;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 6e544c12d213..9a99ced1ea02 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -472,6 +472,7 @@ mapAliases ({
+   setuptools_scm = setuptools-scm; # added 2021-06-03
+   setuptoolsTrial = setuptools-trial; # added 2023-11-11
+   sharkiqpy = sharkiq; # added 2022-05-21
++  shouldbe = throw "shouldbe was removed, because it was disabled on all python version since 3.8 and last updated in 2019."; # added 2024-05-12
+   sip_4 = sip4; # added 2024-01-07
+   ssh-mitm = throw "ssh-mitm was removed in favor of the top-level ssh-mitm"; # added 2023-05-09
+   smart_open = smart-open; # added 2021-03-14
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0c71baad6a6c..58369488b7b4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13864,8 +13864,6 @@ self: super: with self; {
+ 
+   shortuuid = callPackage ../development/python-modules/shortuuid { };
+ 
+-  shouldbe = callPackage ../development/python-modules/shouldbe { };
+-
+   should-dsl = callPackage ../development/python-modules/should-dsl { };
+ 
+   show-in-file-manager = callPackage ../development/python-modules/show-in-file-manager { };

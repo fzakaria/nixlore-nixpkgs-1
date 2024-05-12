@@ -1,12 +1,12 @@
 From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/initrd-network: run DHCP in the background to increase its resiliency
-Date: Sun, 12 May 2024 22:47:23 +0000
-Message-ID: <307035.rc1597728953@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 22:55:51 +0000
+Message-ID: <307035.rc1597730108@nixpkgs.nixlore.dev>
 In-Reply-To: <307035.patch.fc54f3f7dc3d@nixpkgs.nixlore.dev>
 References: <307035@nixpkgs.nixlore.dev> <307035.patch.fc54f3f7dc3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307035#discussion_r1597728953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307035#discussion_r1597730108
 X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      boot.initrd.postMountCommands = mkIf (cfg.flushBeforeStage2 && !config.boot.initrd.systemd.enable) ''
 > +      pkill udhcpc
 
-Thanks for the comment! I think pkill will only match "udhcpc" exactly here (it needs the -f option to match substrings) but let me look into possibly collecting the PIDs and storing them in a variable. It would be more elegant.
+I was wrong: pkill needs --exact and then it will require an exact match on the process name. I'll still look at collecting the PIDs though.

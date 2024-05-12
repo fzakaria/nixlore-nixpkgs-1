@@ -1,26 +1,30 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: init at 0.89.0
-Date: Sun, 12 May 2024 20:29:20 +0000
-Message-ID: <310810.c2106366054@nixpkgs.nixlore.dev>
-In-Reply-To: <310810@nixpkgs.nixlore.dev>
-References: <310810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/libinput: Allow 'custom' acceleration profile
+Date: Sun, 12 May 2024 20:32:30 +0000
+Message-ID: <310631.rc1597709380@nixpkgs.nixlore.dev>
+In-Reply-To: <310631.patch.fb6630c0338f@nixpkgs.nixlore.dev>
+References: <310631@nixpkgs.nixlore.dev> <310631.patch.fb6630c0338f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310810#issuecomment-2106366054
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310631#discussion_r1597709380
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You also need to change some things in this PR before it is ready to merge.
- - You need to change the pr title to: nwjs-ffmpeg-prebuilt: init at 0.87.0
- - The commit adding you as a maintainer to Nixpkgs needs be removed
- - Then the commit adding the package needs to have the commit message: nwjs-ffmpeg-prebuilt: init at 0.87.0
- - And you need to rebase this branch with master so the commit adding you as a maintainer is present.
+> diff --git a/nixos/modules/services/hardware/libinput.nix b/nixos/modules/services/hardware/libinput.nix
+> @@ -18,26 +18,96 @@ let cfg = config.services.libinput;
+> [...]
+> +        description = ''
+> +            Cursor acceleration (how fast speed increases from minSpeed to maxSpeed).
+> +            This only applies to the flat or adaptive profile.
+> +          '';
+> +      };
+> +
+> +      accelPointsFallback = mkOption {
+> +        type = types.nullOr types.str;
 
-And thank you for your contribution to Nixpkgs. (:
-
-Please refer to the guidelines if in doubt: 
- - https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
- - https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests
- - https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#pull-request-template
+```suggestion
+        type = types.nullOr (types.listOf types.number)
+```
+Ditto for below

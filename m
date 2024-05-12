@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg, ffmpeg_5: add patches for CVE-2024-31585, CVE-2024-31582 & CVE-2024-31578
-Date: Sun, 12 May 2024 14:46:19 +0000
-Message-ID: <310934.merged.1715525179@nixpkgs.nixlore.dev>
-In-Reply-To: <310934@nixpkgs.nixlore.dev>
-References: <310934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dosbox-staging: 0.80.1 -> 0.81.1
+Date: Sun, 12 May 2024 14:48:06 +0000
+Message-ID: <310664.rc1597652125@nixpkgs.nixlore.dev>
+In-Reply-To: <310664.rc1597434849@nixpkgs.nixlore.dev>
+References: <310664@nixpkgs.nixlore.dev> <310664.rc1597434849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310934
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#discussion_r1597652125
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0d5f7349fbd31a801d92c3174c0d33acb783d501.
+> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+> @@ -136,7 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        genericName = "DOS emulator";
+> -      categories = [ "Emulator" "Game" ];
+> +      categories = [
+> +        "Emulator"
+> +        "Game"
+> +      ];
+>      })
+>    ];
+
+Fixed. Thanks.

@@ -1,27 +1,22 @@
-From: "fangpenlin" <fangpenlin@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add beanhub-cli and deps
-Date: Sun, 12 May 2024 19:13:35 +0000
-Message-ID: <310655.rc1597694489@nixpkgs.nixlore.dev>
-In-Reply-To: <310655.rc1597681388@nixpkgs.nixlore.dev>
-References: <310655@nixpkgs.nixlore.dev> <310655.rc1597681388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
+Date: Sun, 12 May 2024 19:21:37 +0000
+Message-ID: <310932.c2106349779@nixpkgs.nixlore.dev>
+In-Reply-To: <310932@nixpkgs.nixlore.dev>
+References: <310932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310655#discussion_r1597694489
-X-GitHub-Login: fangpenlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932#issuecomment-2106349779
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beanhub-cli/default.nix b/pkgs/development/python-modules/beanhub-cli/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Command line tools for BeanHub or Beancount users";
-> +    homepage = "https://github.com/LaunchPlatform/beanhub-cli/";
-> +    changelog = "https://github.com/LaunchPlatform/beanhub-cli/releases/tag/${version}";
-> +    license = with licenses; [ mit ];
-> +    maintainers = with maintainers; [ ambroisie ];
+`aligned_alloc` requires at least the 10.15 SDK. Since that’s not (yet) available in nixpkgs, you need to use the 11.0 SDK. The following `stdenv` override for Darwin should let it build on x86_64-darwin.
 
-ah, sorry, didn't meant to throw these packages at your, forgot to add myself as an author 😅
+```nix
+overrideSDK stdenv {
+  darwinMinVersion = "10.15";
+  darwinSdkVersion = "11.0";
+}
+```

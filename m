@@ -1,38 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superfile: init at 1.1.2
-Date: Sun, 12 May 2024 06:34:10 +0000
-Message-ID: <310718.rc1597562753@nixpkgs.nixlore.dev>
-In-Reply-To: <310718.patch.2dd215d5c37f@nixpkgs.nixlore.dev>
-References: <310718@nixpkgs.nixlore.dev> <310718.patch.2dd215d5c37f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: 1.1.12 -> 1.1.13
+Date: Sun, 12 May 2024 06:34:17 +0000
+Message-ID: <310984.r2051299559@nixpkgs.nixlore.dev>
+In-Reply-To: <310984@nixpkgs.nixlore.dev>
+References: <310984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310718#discussion_r1597562753
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310984#pullrequestreview-2051299559
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/superfile/package.nix b/pkgs/by-name/su/superfile/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  src =
-> +    fetchFromGitHub {
-> +      owner = "MHNightCat";
-> +      repo = "superfile";
-> +      rev = "v${version}";
-> +      hash = "sha256-Cn03oPGT+vCZQcC62p7COx8N8BGgra+qQaZyF+osVsA=";
-> +    }
-> +    + "/src";
+Approved.
 
-```suggestion
-  src =  fetchFromGitHub {
-    owner = "MHNightCat";
-    repo = "superfile";
-    rev = "v${version}";
-    hash = "sha256-Cn03oPGT+vCZQcC62p7COx8N8BGgra+qQaZyF+osVsA=";
-  };
+GUI and settings work.
 
-  sourceRoot = "${src.name}/src";
-```
-Please use `sourceRoot` next time.
-https://nixos.org/manual/nixpkgs/unstable/#ssec-unpack-phase
+---
+
+Result of `nixpkgs-review pr 310984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- solaar.udev (logitech-udev-rules)
+- solaar
+- solaar.dist
+
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>

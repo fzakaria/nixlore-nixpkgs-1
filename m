@@ -1,27 +1,31 @@
 From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blheli-cohfigurator: init at 1.2.0
-Date: Sun, 12 May 2024 20:56:25 +0000
-Message-ID: <310820.rc1597712751@nixpkgs.nixlore.dev>
-In-Reply-To: <310820.patch.11f6bc1128c3@nixpkgs.nixlore.dev>
-References: <310820@nixpkgs.nixlore.dev> <310820.patch.11f6bc1128c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] walksnail-osd-tool: init at 0.3.0
+Date: Sun, 12 May 2024 21:00:41 +0000
+Message-ID: <310812.rc1597713228@nixpkgs.nixlore.dev>
+In-Reply-To: <310812.patch.e484b5b5d4a7@nixpkgs.nixlore.dev>
+References: <310812@nixpkgs.nixlore.dev> <310812.patch.e484b5b5d4a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310820#discussion_r1597712751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310812#discussion_r1597713228
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blheli-configurator/package.nix b/pkgs/by-name/bl/blheli-configurator/package.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/by-name/wa/walksnail-osd-tool/package.nix b/pkgs/by-name/wa/walksnail-osd-tool/package.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin \
-> +             $out/opt/${pname}
-> +
-> +    cp -r . $out/opt/${pname}/
-> +    install -m 444 -D $icon $out/share/icons/hicolor/128x128/apps/${pname}.png
-> +    cp -r ${desktopItem}/share/applications $out/share/
+> +    pkg-config
+> +    rustPlatform.cargoSetupHook
+> +    wrapGAppsHook3
+> +  ];
+> +  buildInputs = [
+> +    openssl
+> +  ];
+> +  OPENSSL_NO_VENDOR = 1;
 
-Use `desktopItems =` instead of copying it explicitly in `installPhase`.
+```suggestion
+  env = {
+    OPENSSL_NO_VENDOR = 1;
+  };
+```

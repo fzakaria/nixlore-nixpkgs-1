@@ -1,22 +1,27 @@
-From: "importantblimp" <importantblimp@users.noreply.github.com>
+From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/input-method: deprecate .enabled option; add .type and .enable options
-Date: Sun, 12 May 2024 09:01:15 +0000
-Message-ID: <310708.rc1597586635@nixpkgs.nixlore.dev>
-In-Reply-To: <310708.rc1597586095@nixpkgs.nixlore.dev>
-References: <310708@nixpkgs.nixlore.dev> <310708.rc1597586095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: init at 0.89.0
+Date: Sun, 12 May 2024 09:25:09 +0000
+Message-ID: <310810.rc1597597153@nixpkgs.nixlore.dev>
+In-Reply-To: <310810.rc1597505404@nixpkgs.nixlore.dev>
+References: <310810@nixpkgs.nixlore.dev> <310810.rc1597505404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310708#discussion_r1597586635
-X-GitHub-Login: importantblimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310810#discussion_r1597597153
+X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/packages/ibus.section.md b/doc/packages/ibus.section.md
-> @@ -11,7 +11,8 @@ On NixOS, you need to explicitly enable `ibus` with given engines before customi
->  ```nix
->  { pkgs, ... }: {
->    i18n.inputMethod = {
-> -    enabled = "ibus";
+> diff --git a/pkgs/development/tools/nwjs-ffmpeg-prebuilt/default.nix b/pkgs/development/tools/nwjs-ffmpeg-prebuilt/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    '';
+> +
+> +  meta = with lib; {
+> +    description = "An app runtime based on Chromium and node.js";
+> +    homepage = "https://nwjs.io/";
+> +    platforms = [ "i686-linux" "x86_64-linux" ];
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    maintainers = [ maintainers.mikaelfangel ];
 
-Whoops, this is the docs file. I meant to add this to nixos/tests/installed-tests/ibus.nix
+I didn't mean to :) I just used the nwjs package as a template. But now that I think of it, I'm not sure if I can be a reliable maintainer. Can I leave you as a maintainer?

@@ -1,31 +1,43 @@
 From: "Luis-Licea" <Luis-Licea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/doc/rl-2411: Document programs.localsend
-Date: Sun, 12 May 2024 22:17:58 +0000
-Message-ID: <311189.patch.3e8b6a47fb6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] {nixos}localsend: Add pandapip1 as maintainer
+Date: Sun, 12 May 2024 22:17:59 +0000
+Message-ID: <311189.patch.e69e59cbced2@nixpkgs.nixlore.dev>
 In-Reply-To: <311189@nixpkgs.nixlore.dev>
 References: <311189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189/commits/3e8b6a47fb6b0a4a69b1d65130eebcfdcbb6162e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189/commits/e69e59cbced22afdeebcd884ba41b1d2bce61e13
 X-GitHub-Login: Luis-Licea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/programs/localsend.nix               | 2 ++
+ pkgs/applications/networking/localsend/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index dd8bf4b4695d..c3d48c1c2ef3 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -30,6 +30,8 @@
- 
- - [Envision](https://gitlab.com/gabmus/envision), a UI for building, configuring and running Monado, the open source OpenXR runtime. Available as [programs.envision](#opt-programs.envision.enable).
- 
-+- [Localsend](https://localsend.org/), an open source cross-platform alternative to AirDrop. Available as [programs.localsend](#opt-programs.localsend.enable).
+diff --git a/nixos/modules/programs/localsend.nix b/nixos/modules/programs/localsend.nix
+index 5ad61a429479..47f54246a40f 100644
+--- a/nixos/modules/programs/localsend.nix
++++ b/nixos/modules/programs/localsend.nix
+@@ -21,4 +21,6 @@ in
+     environment.systemPackages = [ pkgs.localsend ];
+     networking.firewall.allowedTCPPorts = lib.optionals cfg.openFirewall [ firewallPort ];
+   };
 +
- - [realm](https://github.com/zhboner/realm), a simple, high performance relay server written in rust. Available as [services.realm.enable](#opt-services.realm.enable).
- 
- - [Playerctld](https://github.com/altdesktop/playerctl), a daemon to track media player activity. Available as [services.playerctld](option.html#opt-services.playerctld).
++  meta.maintainers = with lib.maintainers; [ pandapip1 ];
+ }
+diff --git a/pkgs/applications/networking/localsend/default.nix b/pkgs/applications/networking/localsend/default.nix
+index be540d58da81..0a36cfa0c258 100644
+--- a/pkgs/applications/networking/localsend/default.nix
++++ b/pkgs/applications/networking/localsend/default.nix
+@@ -98,7 +98,7 @@ let
+     homepage = "https://localsend.org/";
+     license = licenses.mit;
+     mainProgram = "localsend";
+-    maintainers = with maintainers; [ sikmir linsui ];
++    maintainers = with maintainers; [ sikmir linsui pandapip1 ];
+   };
+ in
+ if stdenv.isDarwin

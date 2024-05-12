@@ -1,24 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: 1.5.06 -> 1.6.00
-Date: Sun, 12 May 2024 14:55:56 +0000
-Message-ID: <308442.c2106273587@nixpkgs.nixlore.dev>
-In-Reply-To: <308442@nixpkgs.nixlore.dev>
-References: <308442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bsddb3 : Patch specific test causing build failure for Athena-Nyx cybersecurity roles
+Date: Sun, 12 May 2024 14:58:05 +0000
+Message-ID: <308157.c2106274119@nixpkgs.nixlore.dev>
+In-Reply-To: <308157@nixpkgs.nixlore.dev>
+References: <308157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308442#issuecomment-2106273587
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308157#issuecomment-2106274119
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note, I can _only_ get it to run when unsetting the `QT_PLUGIN_PATH` environment variable.
-
-Previously I described it here:
-https://github.com/NixOS/nixpkgs/pull/301570#issuecomment-2094865591
-
-`QT_PLUGIN_PATH= LightBurn`
-
-My desktop is the KDE environment, maybe there are already qt plugins set at that point, and they clash with the vendored plugins of LightBurn ? I am wondering why it worked for @mibmo , but maybe you're not using KDE by default ?
-
-Anyway, I think maybe some sort of wrapper is needed to make sure it runs on all systems.
+I opened another PR to fix pymilter's failing test here #311086

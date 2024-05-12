@@ -1,30 +1,20 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boosteroid: init at 1.8.4
-Date: Sun, 12 May 2024 12:38:14 +0000
-Message-ID: <300361.rc1597629413@nixpkgs.nixlore.dev>
-In-Reply-To: <300361.rc1597583689@nixpkgs.nixlore.dev>
-References: <300361@nixpkgs.nixlore.dev> <300361.rc1597583689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zombietrackergps: 1.10 -> 1.15
+Date: Sun, 12 May 2024 18:23:44 +0000
+Message-ID: <300289.c2106336470@nixpkgs.nixlore.dev>
+In-Reply-To: <300289@nixpkgs.nixlore.dev>
+References: <300289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300361#discussion_r1597629413
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300289#issuecomment-2106336470
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/boosteroid/package.nix b/pkgs/by-name/bo/boosteroid/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://boosteroid.com/downloads/";
-> +    description = "Boosteroid cloud gaming client";
-> +    maintainers = with maintainers; [cab404];
-> +    license = licenses.unfree;
-> +    platforms = ["x86_64-linux"];
+Result of `nixpkgs-review pr 300289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    mainProgram = "Boosteroid";
-    platforms = ["x86_64-linux"];
-```
+  2 packages built:
+
+- libsForQt5.ldutils (plasma5Packages.ldutils)
+- zombietrackergps

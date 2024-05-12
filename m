@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] btrfs-auto-snapshot: init at 2.0.4
-Date: Sun, 12 May 2024 18:37:36 +0000
-Message-ID: <310501.merged.1715539056@nixpkgs.nixlore.dev>
-In-Reply-To: <310501@nixpkgs.nixlore.dev>
-References: <310501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x3270: add openssl and readline to build inputs
+Date: Sun, 12 May 2024 18:38:03 +0000
+Message-ID: <310486.merged.1715539083@nixpkgs.nixlore.dev>
+In-Reply-To: <310486@nixpkgs.nixlore.dev>
+References: <310486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310486
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 1ec269e9c36289a5aca9201597e856209cc78959.
+Merged into master as a249f47da9e31e7b0520547c66c79228e507047a.

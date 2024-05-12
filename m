@@ -1,20 +1,15 @@
-From: "TakWolf" <TakWolf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ark-pixel-font: fix build
-Date: Sun, 12 May 2024 15:16:25 +0000
-Message-ID: <310779.c2106287288@nixpkgs.nixlore.dev>
-In-Reply-To: <310779@nixpkgs.nixlore.dev>
-References: <310779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior-tui: 0.25.4 -> 0.26.0
+Date: Sun, 12 May 2024 15:21:17 +0000
+Message-ID: <311051.merged.1715527277@nixpkgs.nixlore.dev>
+In-Reply-To: <311051@nixpkgs.nixlore.dev>
+References: <311051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310779#issuecomment-2106287288
-X-GitHub-Login: TakWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311051
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version of `bdffont` and `pcffont` should be able to rollback to Python 10.
-I don't know much about Nix, but it seems that they are currently marked as python11
-
-
-
-`ark-pixel-font` just released a stable version.
+Merged into master as 7aeba0f06b169944b2b756b0f98d9da86e5e9e8f.

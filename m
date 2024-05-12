@@ -1,17 +1,15 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-minimock: 3.3.7 -> 3.3.8
-Date: Sun, 12 May 2024 15:44:15 +0000
-Message-ID: <310971.r2051408680@nixpkgs.nixlore.dev>
-In-Reply-To: <310971@nixpkgs.nixlore.dev>
-References: <310971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.nanotime: refactor
+Date: Sun, 12 May 2024 15:44:16 +0000
+Message-ID: <311042.merged.1715528656@nixpkgs.nixlore.dev>
+In-Reply-To: <311042@nixpkgs.nixlore.dev>
+References: <311042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310971#pullrequestreview-2051408680
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: svrana <svrana@users.noreply.github.com>
+Merged into master as 8ee54174fb368e449f0e6b581f584c58ee7adf83.

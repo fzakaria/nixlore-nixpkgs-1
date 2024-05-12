@@ -1,30 +1,28 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/libinput: Allow 'custom' acceleration profile
-Date: Sun, 12 May 2024 20:33:16 +0000
-Message-ID: <310631.rc1597709495@nixpkgs.nixlore.dev>
-In-Reply-To: <310631.patch.fb6630c0338f@nixpkgs.nixlore.dev>
-References: <310631@nixpkgs.nixlore.dev> <310631.patch.fb6630c0338f@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 20:36:44 +0000
+Message-ID: <310631.r2051449733@nixpkgs.nixlore.dev>
+In-Reply-To: <310631@nixpkgs.nixlore.dev>
+References: <310631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310631#discussion_r1597709495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310631#pullrequestreview-2051449733
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/libinput.nix b/nixos/modules/services/hardware/libinput.nix
-> @@ -18,26 +18,96 @@ let cfg = config.services.libinput;
-> [...]
-> +        description = ''
-> +            Sets the points of the scroll acceleration function. The string must be a space-separated
-> +            list of floating point non-negative numbers. This only applies to the custom profile.
-> +          '';
-> +      };
-> +
-> +      accelStepFallback = mkOption {
-> +        type = types.nullOr types.str;
+Changes requested.
 
-```suggestion
-        type = types.nullOr types.number;
+Mmmmmm... I personally tend to model this with a `types.attrTag` that allows options to be specified that are only relevant for the specific enum type, like this:
+```nix
+{
+  custom.stepMotion = [ ... ];
+}
+# or
+{
+  adaptive.pointsMotion = [ ... ];
+}
 ```
-Ditto for below
+
+However I perfectly understand if this couldn't be done due to backwards compatibility reasons, or it's simply too complicated.

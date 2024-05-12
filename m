@@ -1,26 +1,15 @@
-From: "bwkam" <bwkam@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Sun, 12 May 2024 22:11:29 +0000
-Message-ID: <310701.rc1597724367@nixpkgs.nixlore.dev>
-In-Reply-To: <310701.rc1597720989@nixpkgs.nixlore.dev>
-References: <310701@nixpkgs.nixlore.dev> <310701.rc1597720989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.1281 -> 1.1.1298
+Date: Sun, 12 May 2024 22:12:16 +0000
+Message-ID: <311034.c2106390756@nixpkgs.nixlore.dev>
+In-Reply-To: <311034@nixpkgs.nixlore.dev>
+References: <311034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1597724367
-X-GitHub-Login: bwkam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311034#issuecomment-2106390756
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7738,6 +7738,10 @@ with pkgs;
->  
->    zoxide = callPackage ../tools/misc/zoxide { };
->  
-> +  zotify = callPackage ../by-name/zo/zotify/package.nix {
-> +    inherit fetchFromGitHub python3Packages protobuf_21 lib;
-> +  };
-> +
-
-Ah, so do I add the attributes back?
-Edit: sorry I misread, yeah since there are no extra attrs, removing it builds fine.
+@NixOS/nixpkgs-merge-bot merge

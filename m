@@ -1,15 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbound: 0.28.0 -> 0.30.0
-Date: Sun, 12 May 2024 17:14:08 +0000
-Message-ID: <308964.merged.1715534048@nixpkgs.nixlore.dev>
-In-Reply-To: <308964@nixpkgs.nixlore.dev>
-References: <308964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofimoji: 6.2.0 -> 6.3.1
+Date: Sun, 12 May 2024 17:31:44 +0000
+Message-ID: <308990.r2051421386@nixpkgs.nixlore.dev>
+In-Reply-To: <308990@nixpkgs.nixlore.dev>
+References: <308990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308964
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308990#pullrequestreview-2051421386
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9590d21d1bb3dd0ddd4737426b6f9575b5a85f19.
+Approved.
+
+Looks good to me and works on my machine.
+
+Reviewed-by: justinlovinger <justinlovinger@users.noreply.github.com>

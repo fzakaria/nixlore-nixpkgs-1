@@ -1,18 +1,23 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {rmfakecloud, libbpf, pahole, bcc, bpftrace}: migrate to by-name
-Date: Sun, 12 May 2024 10:04:51 +0000
-Message-ID: <310571.c2106192793@nixpkgs.nixlore.dev>
-In-Reply-To: <310571@nixpkgs.nixlore.dev>
-References: <310571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix woob
+Date: Sun, 12 May 2024 10:18:50 +0000
+Message-ID: <311014.c2106196806@nixpkgs.nixlore.dev>
+In-Reply-To: <311014@nixpkgs.nixlore.dev>
+References: <311014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310571#issuecomment-2106192793
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311014#issuecomment-2106196806
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not, I guess. But some conflict did appear.
+Result of `nixpkgs-review pr 311014` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-So I guess the git command does more behind the scenes magic than whatever github uses, both git merge and git rebase work fine locally :/
-In that case I'll remove libbpf from this PR (because of the 1.4.2 update in staging that will also have a similar conflict); I'll re-open a PR just for libbpf later.
+  5 packages built:
+
+- kmymoney
+- python311Packages.woob
+- python311Packages.woob.dist
+- python312Packages.woob
+- python312Packages.woob.dist

@@ -1,27 +1,29 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.http-parser: fix build
-Date: Sun, 12 May 2024 19:42:58 +0000
-Message-ID: <311123.rc1597702647@nixpkgs.nixlore.dev>
-In-Reply-To: <311123.rc1597682533@nixpkgs.nixlore.dev>
-References: <311123@nixpkgs.nixlore.dev> <311123.rc1597682533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] testers.hasPkgConfigModules: fix bug in `versionCheck` handling
+Date: Sun, 12 May 2024 19:45:08 +0000
+Message-ID: <311069.c2106355589@nixpkgs.nixlore.dev>
+In-Reply-To: <311069@nixpkgs.nixlore.dev>
+References: <311069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311123#discussion_r1597702647
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311069#issuecomment-2106355589
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/http-parser/default.nix b/pkgs/development/python-modules/http-parser/default.nix
-> @@ -28,18 +29,19 @@ buildPythonPackage rec {
-> [...]
->  
-> -  nativeCheckInputs = [
-> -    pytestCheckHook
-> -  ];
-> +  # The imp module is deprecated since version 3.4, and was removed in 3.12
-> +  # https://docs.python.org/3.11/library/imp.html
-> +  # Fix from: https://github.com/benoitc/http-parser/pull/101/
-> +  patches = [ ./imp-importlib.diff ];
+> Or did you mean in the tester's log output
 
-Oh! did not knew that. Thanks
+That's what I meant, yeah.
+
+
+> callers won't normally see the version-mismatch messages because they are only part of the tester's build log,
+
+Users of the package won't, but maintainers and contributors to the package will, and they won't easily understand what's going on.
+
+
+
+
+> I had some thoughs how to gently push callers towards using `versionCheck`, but that seems out-of-scope for this bugfix PR... and for the 24.05 release cycle TBH
+
+Interesting. I agree that we should first fix the error behavior, but I don't think we should trade it for a release that causes warning fatigue. Maybe remove the message altogether when the version check is disabled? Then we can merge that and add a helpful message without hurry.

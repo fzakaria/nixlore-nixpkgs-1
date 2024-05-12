@@ -1,27 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.asdf: 2.13.0 -> 3.2.0, unbreak
-Date: Sun, 12 May 2024 07:56:30 +0000
-Message-ID: <309793.rc1597575833@nixpkgs.nixlore.dev>
-In-Reply-To: <309793.rc1597541027@nixpkgs.nixlore.dev>
-References: <309793@nixpkgs.nixlore.dev> <309793.rc1597541027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neothesia: init at 0.2.1
+Date: Sun, 12 May 2024 08:45:58 +0000
+Message-ID: <309891.c2106169873@nixpkgs.nixlore.dev>
+In-Reply-To: <309891@nixpkgs.nixlore.dev>
+References: <309891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309793#discussion_r1597575833
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309891#issuecomment-2106169873
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
-> @@ -1,98 +1,73 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "asdf";
-> -  version = "2.13.0";
-> -  format = "pyproject";
-> +  version = "3.2.0";
-> +  pyproject = true;
->  
->    disabled = pythonOlder "3.8";
+Result of `nixpkgs-review pr 309891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, I'll try to not forget about this next time
+  1 package built:
+
+- neothesia

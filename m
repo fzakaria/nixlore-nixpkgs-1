@@ -1,43 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phpfpm: quote string config values
-Date: Sun, 12 May 2024 14:37:33 +0000
-Message-ID: <310616.rc1597650159@nixpkgs.nixlore.dev>
-In-Reply-To: <310616.rc1597578124@nixpkgs.nixlore.dev>
-References: <310616@nixpkgs.nixlore.dev> <310616.rc1597578124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e1s: init at 1.0.34
+Date: Sun, 12 May 2024 14:43:30 +0000
+Message-ID: <310602.c2106269780@nixpkgs.nixlore.dev>
+In-Reply-To: <310602@nixpkgs.nixlore.dev>
+References: <310602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310616#discussion_r1597650159
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310602#issuecomment-2106269780
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
-> @@ -10,6 +10,8 @@ let
->    toStr = value:
->      if true == value then "yes"
->      else if false == value then "no"
-> +    # escape according to https://www.php.net/manual/en/function.parse-ini-file.php
-> +    else if isString value then ''"${escape [ "\"" "\\" "$" ] value}"''
-
-Curiously, the variable will not get interpolated when there is any prefix:
-
-```nix
-phpEnv = {
-  test1 = "$2y$10$test1";
-  test2 = "a$2y$10$test2";
-  test3 = " $2y$10$test3";
-  test4 = "$2y$10$test4 ";
-  test5 = "$2y$10$test5 a";
-};
-```
-
-
-```
-test1=
-test2=a$2y$10$test2
-test3= $2y$10$test3
-test4=
-test5=
-test6=$2y$10$test6
-```
+Please squash 891c1767a1a02b7e8dcc9532a3b4e7a08424e036 and either remove the commit message or include only the co-authors. Also, make a separate commit adding yourself as maintainer (`maintainers: add zelkourban`) and make sure that it is the first commit.

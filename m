@@ -1,24 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] testers.hasPkgConfigModules: fix bug in `versionCheck` handling
-Date: Sun, 12 May 2024 19:52:32 +0000
-Message-ID: <311069.rc1597703829@nixpkgs.nixlore.dev>
-In-Reply-To: <311069.rc1597703655@nixpkgs.nixlore.dev>
-References: <311069@nixpkgs.nixlore.dev> <311069.rc1597703655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove historical maintainership of modules by eelco
+Date: Sun, 12 May 2024 19:52:42 +0000
+Message-ID: <311158.c2106357282@nixpkgs.nixlore.dev>
+In-Reply-To: <311158@nixpkgs.nixlore.dev>
+References: <311158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311069#discussion_r1597703829
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311158#issuecomment-2106357282
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
-> @@ -45,7 +45,7 @@ runCommand testName {
->          if [[ "$moduleVersion" == "$version" ]]; then
->            echo "✅ pkg-config module $moduleName exists and has version $moduleVersion"
->          else
-> -          echo "❌ pkg-config module $moduleName exists and has version $moduleVersion when $version was expected"
-> +          echo "${if versionCheck then "❌" else "⚠"} pkg-config module $moduleName exists and has version $moduleVersion when $version was expected"
->            ((versionMismatch+=1))
-
-It's tempting to add more info to the message, but that will just serve to distract whoever reads it, if we don't explain it, which is out of scope for this PR.
+Did actual @edolstra comment on this, himself? If so this PR could use a link to that. Someone who has been active within the last 12 months doesn't strike me as AWOL, so unless this is about specific context to Eelco and/or recent events, I would vote against this PR without explicit buy-in from the person in question. And if it is about specific context, it would be nice to mention that here.

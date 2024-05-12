@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add `networking.machineId`
-Date: Sun, 12 May 2024 16:22:21 +0000
-Message-ID: <286140.rc1597670742@nixpkgs.nixlore.dev>
-In-Reply-To: <286140.rc1590821207@nixpkgs.nixlore.dev>
-References: <286140@nixpkgs.nixlore.dev> <286140.rc1590821207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: init darwin at 7.5.1
+Date: Sun, 12 May 2024 19:12:44 +0000
+Message-ID: <286188.rc1597694393@nixpkgs.nixlore.dev>
+In-Reply-To: <286188.rc1582646340@nixpkgs.nixlore.dev>
+References: <286188@nixpkgs.nixlore.dev> <286188.rc1582646340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286140#discussion_r1597670742
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286188#discussion_r1597694393
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -54,6 +54,25 @@ let
->    subsystemDevice = interface:
->      "sys-subsystem-net-devices-${escapeSystemdPath interface}.device";
->  
-> +  # From https://www.freedesktop.org/software/systemd/man/machine-id.html:
-> +  # "[The machine] ID uniquely identifies the host.
-> +  # It should be considered "confidential", and must not be exposed
-> +  # in untrusted environments, in particular on the network.
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+> @@ -1,6 +1,4 @@
+> -{ hostPlatform, callPackage }: {
+> -  signal-desktop = if hostPlatform.system == "aarch64-linux"
+> -    then callPackage ./signal-desktop-aarch64.nix { }
+> -    else callPackage ./signal-desktop.nix { };
+> -  signal-desktop-beta = callPackage ./signal-desktop-beta.nix{ };
+> +{ targetPlatform, callPackage }: {
+> +  signal-desktop = callPackage ./signal-desktop-${targetPlatform.system}.nix { };
 
-Hmmh, if this is added, there should definitely be a lot more context for the specific usecase for this. Also, `networking.` seems to be the wrong namespace.
+> and run the final executable on the target platform.
 
-Also, is `environment.etc` not sufficient to describe this?
+If `hostPlatform` were used and you were to cross compile architectures, wouldn't you end up with a binary that's incompatible?

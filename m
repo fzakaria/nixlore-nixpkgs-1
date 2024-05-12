@@ -1,17 +1,19 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_feishin_0.6.1_=E2=86=92_0.7.1?=
-Date: Sun, 12 May 2024 02:52:55 +0000
-Message-ID: <310972.c2106098268@nixpkgs.nixlore.dev>
-In-Reply-To: <310972@nixpkgs.nixlore.dev>
-References: <310972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docplex: fix build
+Date: Sun, 12 May 2024 03:04:33 +0000
+Message-ID: <310672.r2051282739@nixpkgs.nixlore.dev>
+In-Reply-To: <310672@nixpkgs.nixlore.dev>
+References: <310672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310972#issuecomment-2106098268
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310672#pullrequestreview-2051282739
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luk45135 thanks for reporting this, just noticed I hadn't subscribed to `feishin` release notifications. Shouldn't miss any from now on :)
+Approved.
 
-Fixed by #310985 (awaiting review).
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gdown: 5.1.0 -> 5.2.0
-Date: Sun, 12 May 2024 21:04:12 +0000
-Message-ID: <311053.merged.1715547852@nixpkgs.nixlore.dev>
-In-Reply-To: <311053@nixpkgs.nixlore.dev>
-References: <311053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extremetuxracer: 0.8.3 -> 0.8.4
+Date: Sun, 12 May 2024 21:04:31 +0000
+Message-ID: <311050.merged.1715547871@nixpkgs.nixlore.dev>
+In-Reply-To: <311050@nixpkgs.nixlore.dev>
+References: <311050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311050
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdf2a8e3bc00fa8caa110c2a024b0a48b2e7e3e4.
+Merged into master as 7257e9980e34dfa5c64c784d449cf2fe5ccb0629.

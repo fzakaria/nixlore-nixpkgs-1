@@ -1,15 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitversion: add darwin and windows platforms
-Date: Sun, 12 May 2024 13:28:14 +0000
-Message-ID: <311020.c2106247139@nixpkgs.nixlore.dev>
-In-Reply-To: <311020@nixpkgs.nixlore.dev>
-References: <311020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .git-blame-ignore-revs: fix commit id
+Date: Sun, 12 May 2024 13:28:22 +0000
+Message-ID: <310871.r2051378640@nixpkgs.nixlore.dev>
+In-Reply-To: <310871@nixpkgs.nixlore.dev>
+References: <310871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311020#issuecomment-2106247139
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310871#pullrequestreview-2051378640
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I understood that this was an issue when running on Darwin, I can not verify as I only have Linux systems, tho remembered that there was something raised
+Approved.
+
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

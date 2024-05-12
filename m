@@ -1,49 +1,52 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rHttp: init at unstable-2024-04-28
-Date: Sun, 12 May 2024 17:06:31 +0000
-Message-ID: <311116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rHttp: init at unstable-2024-04-28
+Date: Sun, 12 May 2024 17:06:32 +0000
+Message-ID: <311116.patch.1fbfdb661771@nixpkgs.nixlore.dev>
+In-Reply-To: <311116@nixpkgs.nixlore.dev>
+References: <311116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311116/commits/1fbfdb6617712586446fa8f3c628d2af6d13b6ed
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[rhttp](https://github.com/1buran/rHttp) is a repl for HTTP written in Go.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rh/rHttp/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/rh/rHttp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311116
-base-commit: 98c6ea3b99e11e173f182d720d0b72f0b18a2e01
+diff --git a/pkgs/by-name/rh/rHttp/package.nix b/pkgs/by-name/rh/rHttp/package.nix
+new file mode 100644
+index 000000000000..bd28007dc361
+--- /dev/null
++++ b/pkgs/by-name/rh/rHttp/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  ...
++}:
++buildGoModule {
++  pname = "rHttp";
++  version = "unstable-2024-04-28";
++
++  src = fetchFromGitHub {
++    owner = "1buran";
++    repo = "rHttp";
++    rev = "9b7da3a0f7c2e35c9d326e7920ded15f806f8113";
++    sha256 = "1nz3f6zgpbxlwn6c5rqxa8897ygi5r7h7f6624i27rq9kr729cra";
++  };
++
++  vendorHash = "sha256-NR1q44IUSME+x1EOcnXXRoIXw8Av0uH7iXhD+cdd99I=";
++
++  meta = with lib; {
++    description = "Go REPL for HTTP";
++    homepage = "https://github.com/1buran/rHttp";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ luftmensch-luftmensch ];
++    mainProgram = "rhttp";
++  };
++}

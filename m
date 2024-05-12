@@ -1,22 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dask-yarn: mark as unsupported on python 3.12
-Date: Sun, 12 May 2024 09:40:58 +0000
-Message-ID: <310935.c2106186369@nixpkgs.nixlore.dev>
-In-Reply-To: <310935@nixpkgs.nixlore.dev>
-References: <310935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwjs, nwjs084: added versioning for the nwjs package
+Date: Sun, 12 May 2024 09:42:28 +0000
+Message-ID: <310809.rc1597600044@nixpkgs.nixlore.dev>
+In-Reply-To: <310809.rc1597446391@nixpkgs.nixlore.dev>
+References: <310809@nixpkgs.nixlore.dev> <310809.rc1597446391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310935#issuecomment-2106186369
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809#discussion_r1597600044
+X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310935` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19221,7 +19221,25 @@ with pkgs;
+>  
+>    norminette = callPackage ../development/tools/norminette { };
+>  
+> -  nwjs = callPackage ../development/tools/nwjs { };
+> +  nwjs = callPackage ../development/tools/nwjs {
+> +    version = "0.85.0";
 
-  4 packages built:
-
-- python311Packages.dask-yarn
-- python311Packages.dask-yarn.dist
-- python312Packages.dask-yarn
-- python312Packages.dask-yarn.dist
+rolling back to 0.85 was just a mistake, I've fixed it now

@@ -1,29 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
-Date: Sun, 12 May 2024 06:12:15 +0000
-Message-ID: <309886.rc1597559822@nixpkgs.nixlore.dev>
-In-Reply-To: <309886.patch.022ab91f56c9@nixpkgs.nixlore.dev>
-References: <309886@nixpkgs.nixlore.dev> <309886.patch.022ab91f56c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asdf: 2.13.0 -> 3.2.0, unbreak
+Date: Sun, 12 May 2024 07:56:30 +0000
+Message-ID: <309793.rc1597575833@nixpkgs.nixlore.dev>
+In-Reply-To: <309793.rc1597541027@nixpkgs.nixlore.dev>
+References: <309793@nixpkgs.nixlore.dev> <309793.rc1597541027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#discussion_r1597559822
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309793#discussion_r1597575833
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
+> @@ -1,98 +1,73 @@
 > [...]
-> +    cp -r ${finalAttrs.desktopItem}/share/applications $out/usr/share
-> +    install -Dm755 ${finalAttrs.bombsquadIcon} $out/usr/share/icons/hicolor/32x32/apps/bombsquad.png
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "BombSquad is a free, multiplayer, arcade-style game for up to eight players that combines elements of fighting games and first-person shooters (FPS)";
+>  buildPythonPackage rec {
+>    pname = "asdf";
+> -  version = "2.13.0";
+> -  format = "pyproject";
+> +  version = "3.2.0";
+> +  pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
 
-```suggestion
-    description = "A free, multiplayer, arcade-style game for up to eight players that combines elements of fighting games and first-person shooters (FPS)";
-```
+Thanks, I'll try to not forget about this next time

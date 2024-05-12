@@ -1,31 +1,30 @@
-From: "seth" <getchoo@tuta.io>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.apprise: adopt
-Date: Sun, 12 May 2024 23:50:25 +0000
-Message-ID: <311203.patch.ef91aa449e07@nixpkgs.nixlore.dev>
-In-Reply-To: <311203@nixpkgs.nixlore.dev>
-References: <311203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] httpie-desktop: init at 2024.1.2
+Date: Sun, 12 May 2024 23:51:17 +0000
+Message-ID: <311163.rc1597743788@nixpkgs.nixlore.dev>
+In-Reply-To: <311163.patch.c22931f8a383@nixpkgs.nixlore.dev>
+References: <311163@nixpkgs.nixlore.dev> <311163.patch.c22931f8a383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311203/commits/ef91aa449e076b802dc18740e72f04c0c7ee1f84
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311163#discussion_r1597743788
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apprise/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ht/httpie-desktop/package.nix b/pkgs/by-name/ht/httpie-desktop/package.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    sha256 = "sha256-OOP1l7J2BgO3nOPSipxfwfN/lOUsl80UzYMBosyBHrM=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Cross-platform API testing client for humans. Painlessly test REST, GraphQL, and HTTP APIs.";
+> +    homepage = "https://github.com/httpie/desktop";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ luftmensch-luftmensch ];
 
-diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-index 86184cff84dc..e079703d17a0 100644
---- a/pkgs/development/python-modules/apprise/default.nix
-+++ b/pkgs/development/python-modules/apprise/default.nix
-@@ -80,7 +80,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/caronc/apprise";
-     changelog = "https://github.com/caronc/apprise/releases/tag/v${version}";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ getchoo ];
-     mainProgram = "apprise";
-   };
- }
+```suggestion
+    maintainers = with maintainers; [ luftmensch-luftmensch ];
+    mainProgram = "httpie-desktop";
+```

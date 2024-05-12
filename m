@@ -1,23 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyinsteon: 1.5.3 -> 1.6.1
-Date: Sun, 12 May 2024 07:38:07 +0000
-Message-ID: <311010.c2106152252@nixpkgs.nixlore.dev>
-In-Reply-To: <311010@nixpkgs.nixlore.dev>
-References: <311010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/gnome-keyring: add SSH support by exporting SSH_AUTH_SOCK
+Date: Sun, 12 May 2024 07:38:30 +0000
+Message-ID: <310978.rc1597572568@nixpkgs.nixlore.dev>
+In-Reply-To: <310978.patch.f27533c6c216@nixpkgs.nixlore.dev>
+References: <310978@nixpkgs.nixlore.dev> <310978.patch.f27533c6c216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311010#issuecomment-2106152252
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310978#discussion_r1597572568
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/desktops/gnome/gnome-keyring.nix b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
+> @@ -48,6 +59,12 @@
+>        source = "${pkgs.gnome.gnome-keyring}/bin/gnome-keyring-daemon";
+>      };
+>  
+> +    environment.extraInit = lib.mkIf cfg.enableSSHSupport ''
 
-  5 packages built:
-
-- home-assistant-component-tests.insteon
-- python311Packages.pyinsteon
-- python311Packages.pyinsteon.dist
-- python312Packages.pyinsteon
-- python312Packages.pyinsteon.dist
+Hmm. Is there no easy way to express this with `environment.sessionVariables` or `environment.variables`?

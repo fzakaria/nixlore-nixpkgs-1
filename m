@@ -1,43 +1,48 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.pyscss: drop python 3.4 support
-Date: Sun, 12 May 2024 23:43:35 +0000
-Message-ID: <311201.patch.1f8267e2b429@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.slicedimage: drop python 2.7 support
+Date: Sun, 12 May 2024 23:43:36 +0000
+Message-ID: <311201.patch.c578b44ad2b2@nixpkgs.nixlore.dev>
 In-Reply-To: <311201@nixpkgs.nixlore.dev>
 References: <311201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311201/commits/1f8267e2b42975fe79cf429fc911e60c7e440aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311201/commits/c578b44ad2b28657fd90ef3aa9185ece16e3ebee
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyscss fix
+slicedimage: fix
 ---
- pkgs/development/python-modules/pyscss/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/python-modules/slicedimage/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyscss/default.nix b/pkgs/development/python-modules/pyscss/default.nix
-index 912b4acc14e9..624217eba534 100644
---- a/pkgs/development/python-modules/pyscss/default.nix
-+++ b/pkgs/development/python-modules/pyscss/default.nix
-@@ -3,9 +3,6 @@
+diff --git a/pkgs/development/python-modules/slicedimage/default.nix b/pkgs/development/python-modules/slicedimage/default.nix
+index 680bb0f6a5be..5287d25fb349 100644
+--- a/pkgs/development/python-modules/slicedimage/default.nix
++++ b/pkgs/development/python-modules/slicedimage/default.nix
+@@ -3,15 +3,12 @@
  , fetchFromGitHub
- , pytestCheckHook
- , six
+ , boto3
+ , diskcache
 -, enum34
+ , packaging
 -, pathlib
--, pythonOlder
+ , numpy
+ , requests
+ , scikit-image
+ , six
+ , pytestCheckHook
+-, isPy27
+ , tifffile
  }:
  
- buildPythonPackage rec {
-@@ -21,8 +18,7 @@ buildPythonPackage rec {
+@@ -36,7 +33,7 @@ buildPythonPackage rec {
+     scikit-image
+     six
+     tifffile
+-  ] ++ lib.optionals isPy27 [ pathlib enum34 ];
++  ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  propagatedBuildInputs = [ six ]
--    ++ lib.optionals (pythonOlder "3.4") [ enum34 pathlib ];
-+  propagatedBuildInputs = [ six ];
- 
-   # Test suite is broken.
-   # See https://github.com/Kronuz/pyScss/issues/415
+   nativeCheckInputs = [
+     pytestCheckHook

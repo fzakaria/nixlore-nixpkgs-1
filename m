@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add johnrtitor
-Date: Sat, 11 May 2024 02:08:50 +0000
-Message-ID: <302641.c2105454997@nixpkgs.nixlore.dev>
-In-Reply-To: <302641@nixpkgs.nixlore.dev>
-References: <302641@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: slack
+Date: Sun, 12 May 2024 21:32:39 +0000
+Message-ID: <302610.c2106380463@nixpkgs.nixlore.dev>
+In-Reply-To: <302610@nixpkgs.nixlore.dev>
+References: <302610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302641#issuecomment-2105454997
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302610#issuecomment-2106380463
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-302641-to-release-23.11 origin/release-23.11
-cd .worktree/backport-302641-to-release-23.11
-git switch --create backport-302641-to-release-23.11
-git cherry-pick -x c5dc9a0758fee085743e775c84cc912b86c3e6ad
-```
+Closing. If Slack ever provides ARM builds for its desktop app, feel free to reopen.

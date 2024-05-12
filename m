@@ -1,8 +1,8 @@
 From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/neovim: use full path in EDITOR environment variable
-Date: Sun, 12 May 2024 04:53:07 +0000
-Message-ID: <310982.closed.1715489587@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 04:53:51 +0000
+Message-ID: <310982.reopened.1715489631@nixpkgs.nixlore.dev>
 In-Reply-To: <310982@nixpkgs.nixlore.dev>
 References: <310982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,26 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.hjson: refactor
-Date: Sun, 12 May 2024 10:58:06 +0000
-Message-ID: <311028.c2106206729@nixpkgs.nixlore.dev>
-In-Reply-To: <311028@nixpkgs.nixlore.dev>
-References: <311028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] npins: 0.2.2 -> 0.2.4
+Date: Sun, 12 May 2024 10:58:12 +0000
+Message-ID: <311030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311028#issuecomment-2106206729
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311030
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  8 packages built:
+Updates `npins` to version `0.2.4`.
 
-- hjson (python311Packages.hjson)
-- hjson.dist (python311Packages.hjson.dist)
-- jinja2-cli
-- jinja2-cli.dist
-- python312Packages.hjson
-- python312Packages.hjson.dist
-- qmk
-- qmk.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311030
+base-commit: 894929122170b815a0b091a646db07693c92144d

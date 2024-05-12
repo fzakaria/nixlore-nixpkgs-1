@@ -1,21 +1,27 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove historical maintainership of modules by eelco
-Date: Sun, 12 May 2024 20:10:58 +0000
-Message-ID: <311158.c2106362014@nixpkgs.nixlore.dev>
-In-Reply-To: <311158@nixpkgs.nixlore.dev>
-References: <311158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: fix+pin optional dependencies
+Date: Sun, 12 May 2024 20:11:13 +0000
+Message-ID: <311160.rc1597706453@nixpkgs.nixlore.dev>
+In-Reply-To: <311160.patch.a96557c29a94@nixpkgs.nixlore.dev>
+References: <311160@nixpkgs.nixlore.dev> <311160.patch.a96557c29a94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311158#issuecomment-2106362014
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311160#discussion_r1597706453
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @hraban Eelco said himself on his company blog:
-> 
-> > ... I have had very little involvement in Nixpkgs and NixOS in recent years, having ceded their stewardship to other community members some time ago, and have no more influence over their direction than any other dedicated contributor...
-> 
-> https://determinate.systems/posts/on-community-in-nix/
+> diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+> @@ -36,11 +46,20 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+> -  pythonRelaxDeps = true;
+> +  pythonRelaxDeps = [
+> +    "aioesphomeapi"
+> +    "cryptography"
+> +    "kconfiglib"
+> +    "tornado"
+> +    "zeroconf"
+> +  ];
 
-Thanks @Janik-Haag this seems at least like it's more forthcoming about the reasoning behind the PR
+Why move from unpinning everything to only unpinning specific things?

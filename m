@@ -1,15 +1,27 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
-Date: Sun, 12 May 2024 19:34:58 +0000
-Message-ID: <310932.c2106352908@nixpkgs.nixlore.dev>
-In-Reply-To: <310932@nixpkgs.nixlore.dev>
-References: <310932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dronecan-gui-tool: init at 1.2.28-unstable-2025-06-17
+Date: Sun, 12 May 2024 19:50:13 +0000
+Message-ID: <310975.rc1597703573@nixpkgs.nixlore.dev>
+In-Reply-To: <310975.patch.450bd294f993@nixpkgs.nixlore.dev>
+References: <310975@nixpkgs.nixlore.dev> <310975.patch.450bd294f993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932#issuecomment-2106352908
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310975#discussion_r1597703573
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @reckenrode! I've attempted to use your suggestion. Let's see if I understood it correctly, and if it works.
+> diff --git a/pkgs/by-name/dr/dronecan-gui-tool/package.nix b/pkgs/by-name/dr/dronecan-gui-tool/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  };
+> +
+> +  build-system = with python3Packages; [
+> +    install-freedesktop
+> +    setuptools-git
+> +    wheel
+> +    libsForQt5.wrapQtAppsHook
+> +    imagemagick
+
+Please don't mix `with python3Packages;` and regular packages. Put these in `nativeBuildInputs`.

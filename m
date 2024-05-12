@@ -1,17 +1,27 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 19.24.3 -> 19.27.0
-Date: Sun, 12 May 2024 00:07:44 +0000
-Message-ID: <309715.r2051270149@nixpkgs.nixlore.dev>
-In-Reply-To: <309715@nixpkgs.nixlore.dev>
-References: <309715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.filedate: init at 3.0
+Date: Sun, 12 May 2024 01:28:23 +0000
+Message-ID: <309885.rc1597532233@nixpkgs.nixlore.dev>
+In-Reply-To: <309885.rc1595668816@nixpkgs.nixlore.dev>
+References: <309885@nixpkgs.nixlore.dev> <309885.rc1595668816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309715#pullrequestreview-2051270149
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309885#discussion_r1597532233
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/filedate/default.nix b/pkgs/development/python-modules/filedate/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +      --replace-fail 'desc = open("../ReadMe.md", encoding = "UTF-8").read().rstrip()' 'desc = open("ReadMe.md", encoding = "UTF-8").read().rstrip()'
+> +
+> +    # Disable renaming "filedate" dir back to "src"
+> +    substituteInPlace setup.py \
+> +      --replace-fail "if os.path.exists(__title__):" ""
+> +    substituteInPlace setup.py \
+> +      --replace-fail "	os.rename(__title__, directory)" ""
+> +  '';
 
-Reviewed-by: lucperkins <lucperkins@users.noreply.github.com>
+I don't think we need README.md in our package.

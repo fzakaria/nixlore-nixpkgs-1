@@ -1,79 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pyinsteon: format with nixfmt
-Date: Sun, 12 May 2024 07:24:34 +0000
-Message-ID: <311010.patch.3b87eaf7bf43@nixpkgs.nixlore.dev>
-In-Reply-To: <311010@nixpkgs.nixlore.dev>
-References: <311010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-roborock: 2.2.0 -> 2.2.1
+Date: Sun, 12 May 2024 07:28:00 +0000
+Message-ID: <310921.merged.1715498880@nixpkgs.nixlore.dev>
+In-Reply-To: <310921@nixpkgs.nixlore.dev>
+References: <310921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311010/commits/3b87eaf7bf436f0161c3f2e9cae7b2e27aea77ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310921
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyinsteon/default.nix      | 39 +++++++++----------
- 1 file changed, 18 insertions(+), 21 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyinsteon/default.nix b/pkgs/development/python-modules/pyinsteon/default.nix
-index 5ef297cab695..0f52f3dbf45c 100644
---- a/pkgs/development/python-modules/pyinsteon/default.nix
-+++ b/pkgs/development/python-modules/pyinsteon/default.nix
-@@ -1,18 +1,19 @@
--{ lib
--, aiofiles
--, aiohttp
--, async-timeout
--, async-generator
--, buildPythonPackage
--, fetchFromGitHub
--, pypubsub
--, pyserial
--, pyserial-asyncio
--, pytestCheckHook
--, pythonAtLeast
--, pythonOlder
--, setuptools
--, voluptuous
-+{
-+  lib,
-+  aiofiles,
-+  aiohttp,
-+  async-timeout,
-+  async-generator,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pypubsub,
-+  pyserial,
-+  pyserial-asyncio,
-+  pytestCheckHook,
-+  pythonAtLeast,
-+  pythonOlder,
-+  setuptools,
-+  voluptuous,
- }:
- 
- buildPythonPackage rec {
-@@ -29,9 +30,7 @@ buildPythonPackage rec {
-     hash = "sha256-s8YRDu+UpU1sisdscd87CpcLl3csOUDdIuKqx48GZsw=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     aiofiles
-@@ -58,9 +57,7 @@ buildPythonPackage rec {
-     "tests/test_handlers/"
-   ];
- 
--  pythonImportsCheck = [
--    "pyinsteon"
--  ];
-+  pythonImportsCheck = [ "pyinsteon" ];
- 
-   meta = with lib; {
-     description = "Python library to support Insteon home automation projects";
+Merged into master as 56f823679a4ba3efc6864e64c589c081a7c86e56.

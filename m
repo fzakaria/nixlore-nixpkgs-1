@@ -1,15 +1,17 @@
-From: "theEndBeta" <theEndBeta@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailscale - combining binaries breaks `tailscale ssh`
-Date: Sun, 12 May 2024 22:41:06 +0000
-Message-ID: <310950.c2106397429@nixpkgs.nixlore.dev>
-In-Reply-To: <310950@nixpkgs.nixlore.dev>
-References: <310950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e1s: init at 1.0.34
+Date: Sun, 12 May 2024 22:59:56 +0000
+Message-ID: <310602.r2051470309@nixpkgs.nixlore.dev>
+In-Reply-To: <310602@nixpkgs.nixlore.dev>
+References: <310602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310950#issuecomment-2106397429
-X-GitHub-Login: theEndBeta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310602#pullrequestreview-2051470309
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch seems to work - thank you @SuperSandro2000!
+Approved.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

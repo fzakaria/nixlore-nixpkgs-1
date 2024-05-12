@@ -1,51 +1,107 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlivePackages: use proper multioutput derivations
-Date: Sun, 12 May 2024 18:20:50 +0000
-Message-ID: <311134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlivePackages: use proper multioutput derivations
+Date: Sun, 12 May 2024 18:20:51 +0000
+Message-ID: <311134.patch.637c1c82bfb0@nixpkgs.nixlore.dev>
+In-Reply-To: <311134@nixpkgs.nixlore.dev>
+References: <311134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311134/commits/637c1c82bfb005a48d2a0e9defe2c93b95d8f71d
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-TeX Live packages under `texlivePackages` are now left as simple multioutput derivations (without changes done in `passthru`). This should ensure that all outputs are copied in the binary caches.
-
-Hopefully this will fix the issues described in https://github.com/NixOS/nixpkgs/pull/289854#issuecomment-2094919609 and following comments – the derivations under `texlivePackages` are really just normal derivations. The downside is that calling `texlive.withPackages (_: [ texlivePackages.random_package ])` will differ from `texlive.withPackages (ps: [ ps.random_package ])`. I have updated `meta.description` to remind people how `.withPackages` is meant to be used.
-
-PS: this is late in the release cycle, but it should be backported to 24.05 right away if it all works out
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+TeX Live packages under `texlivePackages` are now left as simple
+multioutput derivations (without changes done in `passthru`). This
+should ensure that all outputs are copied in the binary caches.
 ---
+ .../tex/texlive/build-texlive-package.nix     | 49 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 30 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311134
-base-commit: 7537b4081330a0b26db23c1b17a14b41bdd360fe
+diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+index c5a55cf0f9c9..e289f9171c15 100644
+--- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
++++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+@@ -62,7 +62,7 @@ let
+     # TeX Live packages should not be installed directly into the user profile
+     outputsToInstall = [ ];
+     longDescription = ''
+-      This package cannot be installed directly. Please use `texlive.withPackages`.
++      This package cannot be installed or used directly. Please use `texlive.withPackages (ps: [ ps.${lib.strings.escapeNixIdentifier pname} ])`.
+     '';
+     # discourage nix-env from matching this package
+     priority = 10;
+@@ -152,7 +152,7 @@ let
+ 
+   # fake derivation for resolving dependencies in the absence of a "tex" containers
+   fakeTeX = passthru
+-    // { inherit meta; tlOutputName = "tex"; }
++    // { inherit meta; tlOutputName = "tex"; inherit build; }
+     // outputDrvs;
+ 
+   containers = rec {
+@@ -214,22 +214,31 @@ let
+           ln -s {"$texdoc"/doc,"$out"/share}/info
+         '') [ "out" ] // outputDrvs;
+   };
+-in
+-if outputs == [ ] then removeAttrs fakeTeX [ "outputSpecified" ] else
+-runCommand name
+-  {
+-    __structuredAttrs = true;
+-    inherit meta outputDrvs outputs;
+-    passthru = removeAttrs passthru [ "outputSpecified" ];
+-
+-    # force output name in case "out" is missing
+-    nativeBuildInputs = lib.optional (! hasBinfiles)
+-      (writeShellScript "force-output.sh" ''
++
++  # multioutput derivation to be exported under texlivePackages
++  # to make Hydra build all containers
++  build = runCommand name
++    {
++      __structuredAttrs = true;
++      inherit meta outputDrvs;
++      outputs = if outputs != [ ] then outputs else [ "out" ];
++      passthru = removeAttrs passthru [ "outputSpecified" ] // { inherit build; };
++
++      # force output name in case "out" is missing
++      preHook = lib.optionalString (!hasBinfiles && outputs != [ ]) ''
+         export out="''${${builtins.head outputs}-}"
+-      '');
+-  }
+-  ''
+-    for outputName in ''${!outputs[@]} ; do
+-      ln -s "''${outputDrvs[$outputName]}" "''${outputs[$outputName]}"
+-    done
+-  '' // outputDrvs
++      '';
++    }
++    # each output is just a symlink to the corresponding container
++    # if the container is missing (that is, outputs == [ ]), create a file, to prevent passing the package to .withPackages
++    ''
++      for outputName in ''${!outputs[@]} ; do
++        if [[ -z ''${outputDrvs[$outputName]} ]] ; then
++          ln -s "''${outputDrvs[$outputName]}" "''${outputs[$outputName]}"
++        else
++          touch "''${outputs[$outputName]}"
++        fi
++      done
++    '';
++in
++if outputs == [ ] then removeAttrs fakeTeX [ "outputSpecified" ] else build // outputDrvs
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17d0a42d7245..0e6e1b5fa47e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5313,7 +5313,7 @@ with pkgs;
+   # TeX Live; see https://nixos.org/nixpkgs/manual/#sec-language-texlive
+   texlive = callPackage ../tools/typesetting/tex/texlive { };
+   inherit (texlive.schemes) texliveBasic texliveBookPub texliveConTeXt texliveFull texliveGUST texliveInfraOnly texliveMedium texliveMinimal texliveSmall texliveTeTeX;
+-  texlivePackages = recurseIntoAttrs (lib.filterAttrs (_: lib.isDerivation) texlive.pkgs);
++  texlivePackages = recurseIntoAttrs (lib.mapAttrs (_: v: v.build) texlive.pkgs);
+ 
+   fop = callPackage ../tools/typesetting/fop { };
+ 

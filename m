@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] catppuccin-sddm: init at 1.0.0
-Date: Sat, 11 May 2024 18:19:50 +0000
-Message-ID: <296682.c2105981461@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 06:08:48 +0000
+Message-ID: <296682.merged.1715494128@nixpkgs.nixlore.dev>
 In-Reply-To: <296682@nixpkgs.nixlore.dev>
 References: <296682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296682#issuecomment-2105981461
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296682
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3917
+Merged into master as 48695bbe422de7512105945a93d789401656b8f7.

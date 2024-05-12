@@ -1,40 +1,29 @@
 From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cyrus-imapd: init at 3.8.2
-Date: Sun, 12 May 2024 00:54:02 +0000
-Message-ID: <305538.rc1597528754@nixpkgs.nixlore.dev>
-In-Reply-To: <305538.r2051272158@nixpkgs.nixlore.dev>
-References: <305538@nixpkgs.nixlore.dev> <305538.r2051272158@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 00:55:19 +0000
+Message-ID: <305538.rc1597528907@nixpkgs.nixlore.dev>
+In-Reply-To: <305538.patch.7a020d9dc330@nixpkgs.nixlore.dev>
+References: <305538@nixpkgs.nixlore.dev> <305538.patch.7a020d9dc330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#discussion_r1597528754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305538#discussion_r1597528907
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cy/cyrus-imapd/cyrus-cli b/pkgs/by-name/cy/cyrus-imapd/cyrus-cli
-> @@ -0,0 +1,80 @@
+> diff --git a/pkgs/by-name/cy/cyrus-imapd/package.nix b/pkgs/by-name/cy/cyrus-imapd/package.nix
+> @@ -0,0 +1,203 @@
 > [...]
-> +    elif [ "${COMMAND}" = "check" ]; then
-> +	COMMAND="chk_cyrus"
-> +    else
-> +	echo "ERROR: ${COMMAND}: Unknown command or command not installed"
-> +	echo
-> +	usage
-> +    fi
-> +fi
+> +  enableParallelBuilding = true;
+> +
+> +  patches = [
+> +    # Shutdown and close sockets cleanly
+> +    # PR at https://github.com/cyrusimap/cyrus-imapd/pull/3278
+> +    (fetchpatch {
+> +      url = "https://github.com/cyrusimap/cyrus-imapd/commit/bcfa4363e29e2a38e72da83e0fd99aa7d0e99837.patch";
+> +      sha256 = "sha256-WpQ5ucXNEE4+qtnmnWAp4e9gRDstUzMbOnmnHMZ9J30=";
 
 ```suggestion
-if [ ! -f "${CYRUS_BINPATH}/${COMMAND}" ]; then
-    if [ -f "${CYRUS_BINPATH}/cyr_${COMMAND}" ]; then
-        COMMAND="cyr_${COMMAND}"
-    elif [ -f "${CYRUS_BINPATH}/ctl_${COMMAND}" ]; then
-        COMMAND="ctl_${COMMAND}"
-    elif [ "${COMMAND}" = "check" ]; then
-        COMMAND="chk_cyrus"
-    else
-        echo "${RUNNAME}: ${COMMAND}: unknown command"
-        usage
-    fi
-fi
+      hash = "sha256-WpQ5ucXNEE4+qtnmnWAp4e9gRDstUzMbOnmnHMZ9J30=";
 ```

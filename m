@@ -1,62 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.hikvision: format with nixfmt
-Date: Sun, 12 May 2024 11:10:45 +0000
-Message-ID: <311031.patch.2a2f741d6143@nixpkgs.nixlore.dev>
-In-Reply-To: <311031@nixpkgs.nixlore.dev>
-References: <311031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terramate: 0.4.2 -> 0.8.4
+Date: Sun, 12 May 2024 11:13:01 +0000
+Message-ID: <310559.c2106210469@nixpkgs.nixlore.dev>
+In-Reply-To: <310559@nixpkgs.nixlore.dev>
+References: <310559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311031/commits/2a2f741d614328a78942440ef3ade904842e375d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310559#issuecomment-2106210469
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hikvision/default.nix      | 27 ++++++++-----------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+> 0.8.4 is out, can you update the PR? :)
 
-diff --git a/pkgs/development/python-modules/hikvision/default.nix b/pkgs/development/python-modules/hikvision/default.nix
-index f9162a01be85..354edc5d7798 100644
---- a/pkgs/development/python-modules/hikvision/default.nix
-+++ b/pkgs/development/python-modules/hikvision/default.nix
-@@ -1,10 +1,11 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pytestCheckHook
--, pythonOlder
--, requests
--, setuptools
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  requests,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -21,17 +22,11 @@ buildPythonPackage rec {
-     hash = "sha256-tiJUqr5WtRvnKll1OymJ9Uva1tUT5so4Zzc4SHLcH9A=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  dependencies = [
--    requests
--  ];
-+  dependencies = [ requests ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "hikvision.api" ];
- 
+Updated my PR to 0.8.4

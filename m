@@ -1,17 +1,15 @@
-From: "johannwagner" <johannwagner@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.command-runner: refactor
-Date: Sun, 12 May 2024 14:24:28 +0000
-Message-ID: <311023.r2051387965@nixpkgs.nixlore.dev>
-In-Reply-To: <311023@nixpkgs.nixlore.dev>
-References: <311023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dosbox-staging: 0.80.1 -> 0.81.1
+Date: Sun, 12 May 2024 14:27:40 +0000
+Message-ID: <310664.c2106265442@nixpkgs.nixlore.dev>
+In-Reply-To: <310664@nixpkgs.nixlore.dev>
+References: <310664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311023#pullrequestreview-2051387965
-X-GitHub-Login: johannwagner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#issuecomment-2106265442
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: johannwagner <johannwagner@users.noreply.github.com>
+0.81.1 is now out: https://github.com/dosbox-staging/dosbox-staging/releases/tag/v0.81.1

@@ -1,87 +1,49 @@
-From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hikari-lightbulb: init at 2.3.5
-Date: Sun, 12 May 2024 02:39:49 +0000
-Message-ID: <310981.patch.f01605e9d58c@nixpkgs.nixlore.dev>
-In-Reply-To: <310981@nixpkgs.nixlore.dev>
-References: <310981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/neovim: use full path in EDITOR environment variable
+Date: Sun, 12 May 2024 02:41:00 +0000
+Message-ID: <310982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310981/commits/f01605e9d58c334ca9c6cdc2388ee6acb41cd744
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310982
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hikari-lightbulb/default.nix              | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/hikari-lightbulb/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/hikari-lightbulb/default.nix b/pkgs/development/python-modules/hikari-lightbulb/default.nix
-new file mode 100644
-index 000000000000..3295dd637d8c
---- /dev/null
-+++ b/pkgs/development/python-modules/hikari-lightbulb/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  wheel,
-+  hikari,
-+  croniter,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hikari-lightbulb";
-+  version = "2.3.5";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tandemdude";
-+    repo = "hikari-lightbulb";
-+    rev = version;
-+    hash = "sha256-gqbbex2xj48LZqW4bVSPDW1UZEFVeOHbNQVM6nhpl1Y=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = [ hikari ];
-+
-+  passthru.optional-dependencies = {
-+    crontrigger = [ croniter ];
-+  };
-+
-+  pythonImportsCheck = [ "lightbulb" ];
-+
-+  meta = with lib; {
-+    description = "A command handler for Hikari, the Python Discord API wrapper library";
-+    longDescription = ''
-+      Lightbulb is designed to be an easy to use command handler library that integrates with the Discord API wrapper library for Python, Hikari.
-+
-+      This library aims to make it simple for you to make your own Discord bots and provide all the utilities and functions you need to help make this job easier.
-+    '';
-+    homepage = "https://hikari-lightbulb.readthedocs.io/en/latest/";
-+    # https://github.com/tandemdude/hikari-lightbulb/blob/d87df463488d1c1d947144ac0bafa4304e12ddfd/setup.py#L68
-+    license = licenses.lgpl3Only;
-+    maintainers = with maintainers; [ tomodachi94 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 180c167c1f82..460dff2e7aad 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5380,6 +5380,8 @@ self: super: with self; {
- 
-   hikari = callPackage ../development/python-modules/hikari { };
- 
-+  hikari-lightbulb = callPackage ../development/python-modules/hikari-lightbulb { };
-+
-   hikvision = callPackage ../development/python-modules/hikvision { };
- 
-   hiredis = callPackage ../development/python-modules/hiredis { };
+use `/run/current-system/sw/bin/nvim` in EDITOR environment variable when user set `programs.neovim.defaultEditor` to `true`. This will result in a full path to the nvim executable. It is not possible to set that environment variable if nvim is not enabled. Previously it was relied of `nvim` binary being in PATH, which is not always the case, for example using `nix-shell --pure --keep EDITOR`
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310982
+base-commit: ece972dcfd584018aa939cddf28f5ed61c4559e7

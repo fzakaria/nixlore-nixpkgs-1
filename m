@@ -1,19 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: rename bin
-Date: Sun, 12 May 2024 17:10:08 +0000
-Message-ID: <309570.r2051418998@nixpkgs.nixlore.dev>
-In-Reply-To: <309570@nixpkgs.nixlore.dev>
-References: <309570@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lix
+Date: Sun, 12 May 2024 17:40:43 +0000
+Message-ID: <309915.c2106323695@nixpkgs.nixlore.dev>
+In-Reply-To: <309915@nixpkgs.nixlore.dev>
+References: <309915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309570#pullrequestreview-2051418998
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309915#issuecomment-2106323695
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+Closed by #310194.

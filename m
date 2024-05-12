@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: Fix more lib references
-Date: Sun, 12 May 2024 23:22:34 +0000
-Message-ID: <311197.merged.1715556154@nixpkgs.nixlore.dev>
-In-Reply-To: <311197@nixpkgs.nixlore.dev>
-References: <311197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/public-inbox: enable and test confinement
+Date: Sun, 12 May 2024 23:24:50 +0000
+Message-ID: <311181.c2106408247@nixpkgs.nixlore.dev>
+In-Reply-To: <311181@nixpkgs.nixlore.dev>
+References: <311181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311197
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311181#issuecomment-2106408247
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a9b28e88bc7e523b5eee262183b1d5faef8604a.
+- [X] Rebase after the merge of https://github.com/NixOS/nixpkgs/pull/289593

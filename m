@@ -1,41 +1,41 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] testers.hasPkgConfigModules: fix bug in `versionCheck` handling
-Date: Sun, 12 May 2024 13:52:53 +0000
-Message-ID: <311069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tests.testers.hasPkgConfigModules: test the `versionCheck` parameter
+Date: Sun, 12 May 2024 13:52:54 +0000
+Message-ID: <311069.patch.1d4d9facbcb0@nixpkgs.nixlore.dev>
+In-Reply-To: <311069@nixpkgs.nixlore.dev>
+References: <311069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311069/commits/1d4d9facbcb00d2bce2fe15d9c8fdaa2137833eb
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- add testcase for the bug reported in https://github.com/NixOS/nixpkgs/pull/307770#issuecomment-2102586718
-- fix bug
-
-Alternative to #310535
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Shell script is currently buggy and effectively ignores the value, always enforcing version match:
+  https://github.com/NixOS/nixpkgs/pull/307770#issuecomment-2102586718
 ---
+ pkgs/build-support/testers/hasPkgConfigModules/tests.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311069
-base-commit: ffc7d2aade7441f365a1ae5edde8400ee307fa0e
+diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tests.nix b/pkgs/build-support/testers/hasPkgConfigModules/tests.nix
+index bf992d040b4b..adad93507984 100644
+--- a/pkgs/build-support/testers/hasPkgConfigModules/tests.nix
++++ b/pkgs/build-support/testers/hasPkgConfigModules/tests.nix
+@@ -11,10 +11,15 @@ lib.recurseIntoAttrs {
+ 
+   miniz-versions-mismatch = testers.testBuildFailure (testers.hasPkgConfigModules {
+     package = miniz;
+-    version = "1.2.3";
++    version = "1.2.3";  # Deliberately-incorrect version number
+     versionCheck = true;
+   });
+ 
++  miniz-no-versionCheck = testers.hasPkgConfigModules {
++    package = miniz;
++    version = "1.2.3";  # Deliberately-incorrect version number
++  };
++
+   zlib-has-zlib = testers.hasPkgConfigModules {
+     package = zlib;
+     moduleNames = [ "zlib" ];

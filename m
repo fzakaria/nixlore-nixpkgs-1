@@ -1,33 +1,31 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] walksnail-osd-tool: init at 0.3.0
-Date: Sun, 12 May 2024 21:09:06 +0000
-Message-ID: <310812.rc1597714254@nixpkgs.nixlore.dev>
-In-Reply-To: <310812.patch.e484b5b5d4a7@nixpkgs.nixlore.dev>
-References: <310812@nixpkgs.nixlore.dev> <310812.patch.e484b5b5d4a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/libinput: Allow 'custom' acceleration profile
+Date: Sun, 12 May 2024 21:11:55 +0000
+Message-ID: <310631.c2106375835@nixpkgs.nixlore.dev>
+In-Reply-To: <310631@nixpkgs.nixlore.dev>
+References: <310631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310812#discussion_r1597714254
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310631#issuecomment-2106375835
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/walksnail-osd-tool/package.nix b/pkgs/by-name/wa/walksnail-osd-tool/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +
-> +  postFixup =
-> +    let
-> +      rpath = lib.makeLibraryPath [ libGL ];
-> +    in
-> +    ''
-> +      patchelf --add-rpath ${rpath} $out/bin/.${pname}-wrapped
-> +    '';
+> Mmmmmm... I personally tend to model this with a `types.attrTag` that allows options to be specified that are only relevant for the specific enum type, like this:
+> 
+> ```nix
+> {
+>   custom.stepMotion = [ ... ];
+> }
+> # or
+> {
+>   adaptive.pointsMotion = [ ... ];
+> }
+> ```
+> 
+> However I perfectly understand if this couldn't be done due to backwards compatibility reasons, or it's simply too complicated.
 
-Could be simplified.
-```suggestion
-  postFixup = ''
-    patchelf $out/bin/.${pname}-wrapped \
-      --add-rpath ${lib.makeLibraryPath [ libGL ]} 
-  '';
-```
+I think I understand the basic point you're making, but I have no idea how to implement it in the Nix language, and my Googling is coming up short :/
+
+If this is something that's important (and you're able to help a newbie through it) I won't object, but otherwise I'd be inclined to leave it.

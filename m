@@ -1,27 +1,26 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undocker: 1.0.4 -> 1.2.2
-Date: Sun, 12 May 2024 04:37:31 +0000
-Message-ID: <310567.rc1597549322@nixpkgs.nixlore.dev>
-In-Reply-To: <310567.rc1597469267@nixpkgs.nixlore.dev>
-References: <310567@nixpkgs.nixlore.dev> <310567.rc1597469267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: use full path in EDITOR environment variable
+Date: Sun, 12 May 2024 04:41:12 +0000
+Message-ID: <310982.rc1597549868@nixpkgs.nixlore.dev>
+In-Reply-To: <310982.patch.e12bc56dd692@nixpkgs.nixlore.dev>
+References: <310982@nixpkgs.nixlore.dev> <310982.patch.e12bc56dd692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310567#discussion_r1597549322
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310982#discussion_r1597549868
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/undocker/default.nix b/pkgs/tools/misc/undocker/default.nix
-> @@ -1,25 +1,37 @@
-> [...]
-> +in
-> +buildGoModule {
-> +  pname = "undocker";
-> +  inherit version src;
-> +
-> +  nativeBuildInputs = [ git gnumake ];
-> +
-> +  buildPhase = "make VSN=v${version} undocker";
+> diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+> @@ -151,7 +151,7 @@ in
+>      environment.systemPackages = [
+>        cfg.finalPackage
+>      ];
+> -    environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "nvim");
+> +    environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "${cfg.finalPackage}/bin/nvim");
 
-Updated.
+```diff
+-"${cfg.finalPackage}/bin/nvim"
++(lib.getExe cfg.finalPackage)
+```

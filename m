@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asusctl: 5.0.10 -> 6.0.6
-Date: Sun, 12 May 2024 01:34:53 +0000
-Message-ID: <310287.merged.1715477693@nixpkgs.nixlore.dev>
-In-Reply-To: <310287@nixpkgs.nixlore.dev>
-References: <310287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli: sync with botocore
+Date: Sun, 12 May 2024 02:28:39 +0000
+Message-ID: <310068.merged.1715480919@nixpkgs.nixlore.dev>
+In-Reply-To: <310068@nixpkgs.nixlore.dev>
+References: <310068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310287
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310068
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3605f6941cb3ab6f049f8e0be5be7e8cd17ee51.
+Merged into master as 1732b6e24049223ef1328fedca1dbf233d529de1.

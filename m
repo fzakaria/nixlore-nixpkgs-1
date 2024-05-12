@@ -1,39 +1,17 @@
-From: "fangpenlin" <fangpenlin@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add beanhub-cli and deps
-Date: Sun, 12 May 2024 18:08:50 +0000
-Message-ID: <310655.rc1597685480@nixpkgs.nixlore.dev>
-In-Reply-To: <310655.rc1597680884@nixpkgs.nixlore.dev>
-References: <310655@nixpkgs.nixlore.dev> <310655.rc1597680884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwjs, nwjs084: added versioning for the nwjs package
+Date: Sun, 12 May 2024 18:11:32 +0000
+Message-ID: <310809.c2106333556@nixpkgs.nixlore.dev>
+In-Reply-To: <310809@nixpkgs.nixlore.dev>
+References: <310809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310655#discussion_r1597685480
-X-GitHub-Login: fangpenlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809#issuecomment-2106333556
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beanhub-cli/default.nix b/pkgs/development/python-modules/beanhub-cli/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +, starlette-wtf
-> +, beancount-parser
-> +, beancount-black
-> +, beanhub-import
-> +, beanhub-forms
-> +, poetry-core
-> +, httpx
-> +, pytestCheckHook
+nwjs doesn't appear to backport chromium fixes like electron, so we'd be on our own trying to maintain something as big as that. nwjs from source would be nice, but just looking at the build instructions these are big projects and who knows if hydra may be able to handle it.
 
-@ambroisie hey, thanks! sorry I am pretty new to contributing to nixpkgs. I usually run
-
-```
-nix fmt .
-```
-
-for my own nix projects. I just tried to run it but it says
-
-```
-error: flake 'git+file:///home/fangpen/workspace/playground/nixpkgs' does not provide attribute 'formatter.x86_64-linux'
-```
-
-ideally I think there should be a tool for this. but if not it's okay, thanks for calling it out anyway 🙇‍♀️
+Ideally upstream for these packages should be notified new versions of nwjs don't work anymore. It's probably safer to just mark these as broken or let users override an older version with an overlay at their own risk.

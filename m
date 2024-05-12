@@ -1,42 +1,16 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
-Date: Sun, 12 May 2024 23:35:36 +0000
-Message-ID: <311198.c2106411105@nixpkgs.nixlore.dev>
-In-Reply-To: <311198@nixpkgs.nixlore.dev>
-References: <311198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vim: use full path in EDITOR environment variable
+Date: Sun, 12 May 2024 23:42:10 +0000
+Message-ID: <311114.c2106412906@nixpkgs.nixlore.dev>
+In-Reply-To: <311114@nixpkgs.nixlore.dev>
+References: <311114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#issuecomment-2106411105
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311114#issuecomment-2106412906
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages failed to build:
-
-- python311Packages.pymilter
-- python311Packages.pymilter.dist
-- python312Packages.bsddb3
-- python312Packages.bsddb3.dist
-- python312Packages.pymilter
-- python312Packages.pymilter.dist
-- spf-engine
-- spf-engine.dist
-
-  13 packages built:
-
-- exaile
-- gramps
-- gramps.dist
-- python311Packages.berkeleydb
-- python311Packages.berkeleydb.dist
-- python311Packages.bsddb3
-- python311Packages.bsddb3.dist
-- python311Packages.scrapy-deltafetch
-- python311Packages.scrapy-deltafetch.dist
-- python312Packages.berkeleydb
-- python312Packages.berkeleydb.dist
-- python312Packages.scrapy-deltafetch
-- python312Packages.scrapy-deltafetch.dist
+We should not use store paths in environment variables, because environment variables usually are not being updated after `nixos-rebuild switch` or `nixos-rebuild test` and require session relog or system reboot to be applied.
+> we couldn't use `${cfg.package}/bin/vim`?

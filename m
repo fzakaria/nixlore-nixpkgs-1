@@ -1,48 +1,51 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.binwalk: 2.3.4 -> 2.4.1
-Date: Sun, 12 May 2024 19:45:28 +0000
-Message-ID: <311156.patch.7a4e6733ac27@nixpkgs.nixlore.dev>
-In-Reply-To: <311156@nixpkgs.nixlore.dev>
-References: <311156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/emacs: use full path in EDITOR environment variable
+Date: Sun, 12 May 2024 19:48:22 +0000
+Message-ID: <311157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311156/commits/7a4e6733ac27ca47dc23db326b97634fd985d422
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311157
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates to the community supported fork of binwalk, and modernizes the
-code to modern Nix Python packaging standards.
----
- pkgs/development/python-modules/binwalk/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
-index 844765011ca6..9dd70114ed9b 100644
---- a/pkgs/development/python-modules/binwalk/default.nix
-+++ b/pkgs/development/python-modules/binwalk/default.nix
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  propagatedBuildInputs =
-+  dependencies =
-     [
-       zlib
-       xz
-@@ -75,11 +75,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "binwalk" ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/OSPG/binwalk";
-     description = "Tool for searching a given binary image for embedded files";
-     mainProgram = "binwalk";
--    maintainers = [ maintainers.koral ];
--    license = licenses.mit;
-+    maintainers = with lib.maintainers; [ koral ];
-+    license = lib.licenses.mit;
-   };
- }
+use `/run/current-system/sw/bin/emacseditor` in EDITOR environment variable when user set `services.emacs.defaultEditor` to `true`. This will result in a full path to the emacseditor executable. It is not possible to set that environment variable if emacs service is not enabled. Previously it was relied of `emacseditor` binary being in PATH, which is not always the case, for example using `nix-shell --pure --keep EDITOR`
+
+related PRs: https://github.com/NixOS/nixpkgs/pull/310982 https://github.com/NixOS/nixpkgs/pull/311114
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311157
+base-commit: 097c4a686643d6c35a7b273b95d133774d65f171

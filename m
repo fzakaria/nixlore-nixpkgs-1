@@ -1,49 +1,31 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "Danielle Lancashire" <dani@builds.terrible.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fish: fix reference to mapAttrsFlatten
-Date: Sun, 12 May 2024 22:59:28 +0000
-Message-ID: <311194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fish: fix reference to mapAttrsFlatten
+Date: Sun, 12 May 2024 22:59:29 +0000
+Message-ID: <311194.patch.f26c2aa2fcb0@nixpkgs.nixlore.dev>
+In-Reply-To: <311194@nixpkgs.nixlore.dev>
+References: <311194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311194/commits/f26c2aa2fcb024dbe736689dcf5ac4672cdd5943
 X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the fish module after it was broken by https://github.com/NixOS/nixpkgs/pull/304773
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/fish.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311194
-base-commit: 6a956b0d04324cc8ae5c35ac7c952c362857b291
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index 3a927300dc4c..b5a2d7d21c23 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -12,7 +12,7 @@ let
+   );
+ 
+   fishAliases = builtins.concatStringsSep "\n" (
+-    builtins.mapAttrsFlatten (k: v: "alias ${k} ${builtins.escapeShellArg v}")
++    lib.mapAttrsFlatten (k: v: "alias ${k} ${builtins.escapeShellArg v}")
+       (builtins.filterAttrs (k: v: v != null) cfg.shellAliases)
+   );
+ 

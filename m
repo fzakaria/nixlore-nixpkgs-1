@@ -1,13 +1,13 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "ChocolateLoverRaj" <ChocolateLoverRaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tabby-terminal: init at 1.0.207
-Date: Sun, 12 May 2024 19:56:00 +0000
-Message-ID: <303924.rc1597704385@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 22:39:03 +0000
+Message-ID: <303924.rc1597727829@nixpkgs.nixlore.dev>
 In-Reply-To: <303924.rc1597560216@nixpkgs.nixlore.dev>
 References: <303924@nixpkgs.nixlore.dev> <303924.rc1597560216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1597704385
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1597727829
+X-GitHub-Login: ChocolateLoverRaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  ChlorideCull = {
 
-my guess is its just rebase weirdness & coincidence that he's right next to ChlorideCull who removed themselves: https://github.com/NixOS/nixpkgs/pull/307526
+Something happened when I merged master branch. I will rebase instead to fix up any strangeness.

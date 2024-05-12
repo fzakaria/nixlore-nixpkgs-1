@@ -1,32 +1,22 @@
-From: "multivac61" <multivac61@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: hiasr/vim-zellij-navigator
-Date: Sun, 12 May 2024 20:22:27 +0000
-Message-ID: <311164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.chai: fix python 3.12 build
+Date: Sun, 12 May 2024 20:24:30 +0000
+Message-ID: <311162.c2106364994@nixpkgs.nixlore.dev>
+In-Reply-To: <311162@nixpkgs.nixlore.dev>
+References: <311162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311164
-X-GitHub-Login: multivac61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311162#issuecomment-2106364994
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 311162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This plugin is designed to give the same functionality as [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) in Zellij.
+  4 packages built:
 
-**Metadata**
-
-* homepage URL: https://github.com/hiasr/vim-zellij-navigator
-* source URL: https://github.com/hiasr/vim-zellij-navigator
-* license: not specified
-* platforms: vim plugin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/311164
+- python311Packages.chai
+- python311Packages.chai.dist
+- python312Packages.chai
+- python312Packages.chai.dist

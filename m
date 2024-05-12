@@ -1,15 +1,17 @@
-From: "DaniD3v" <DaniD3v@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sddm-sugar-dark: init at 1.2
-Date: Thu, 09 May 2024 22:32:50 +0000
-Message-ID: <298921.reopened.1715293970@nixpkgs.nixlore.dev>
-In-Reply-To: <298921@nixpkgs.nixlore.dev>
-References: <298921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Playwright: browser improvements, update
+Date: Sun, 12 May 2024 08:09:33 +0000
+Message-ID: <298944.c2106159807@nixpkgs.nixlore.dev>
+In-Reply-To: <298944@nixpkgs.nixlore.dev>
+References: <298944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298921
-X-GitHub-Login: DaniD3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#issuecomment-2106159807
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1632

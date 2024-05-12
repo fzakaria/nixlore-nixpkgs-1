@@ -1,49 +1,55 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liblxi: fix darwin build, use finalAttrs
-Date: Sun, 12 May 2024 18:13:32 +0000
-Message-ID: <311131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblxi: fix darwin build, use finalAttrs
+Date: Sun, 12 May 2024 18:13:33 +0000
+Message-ID: <311131.patch.78da6b378b84@nixpkgs.nixlore.dev>
+In-Reply-To: <311131@nixpkgs.nixlore.dev>
+References: <311131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311131/commits/78da6b378b84f3217890f2b1db98f8a838ed8375
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: #309482
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/liblxi/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311131
-base-commit: fee5df6ac0307b13a6764a5595231fbdf979238f
+diff --git a/pkgs/development/libraries/liblxi/default.nix b/pkgs/development/libraries/liblxi/default.nix
+index 8531c8ea7c4c..24c454d4ee7e 100644
+--- a/pkgs/development/libraries/liblxi/default.nix
++++ b/pkgs/development/libraries/liblxi/default.nix
+@@ -3,17 +3,24 @@
+ , libtirpc, rpcsvc-proto, avahi, libxml2
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "liblxi";
+   version = "1.20";
+ 
+   src = fetchFromGitHub {
+     owner = "lxi-tools";
+     repo = "liblxi";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-jS0huNkbyKrsJ3NkenrYtjkzLakOsTJpwlgSo98ribE=";
+   };
+ 
++  postPatch = ''
++    # needed by darwin
++    sed -e 1i'#include <string.h>' \
++        -e 1i'#include <stdlib.h>' \
++        -i src/bonjour.c
++  '';
++
+   nativeBuildInputs = [ meson ninja cmake pkg-config rpcsvc-proto ];
+ 
+   buildInputs = lib.optionals (!stdenv.isDarwin) [
+@@ -36,4 +43,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     maintainers = [ maintainers.vq ];
+   };
+-}
++})

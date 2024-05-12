@@ -1,15 +1,55 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.http-parser: fix build
-Date: Sun, 12 May 2024 22:37:30 +0000
-Message-ID: <311123.merged.1715553450@nixpkgs.nixlore.dev>
-In-Reply-To: <311123@nixpkgs.nixlore.dev>
-References: <311123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.language-data: 1.0.1 -> 1.2.0
+Date: Sun, 12 May 2024 22:40:45 +0000
+Message-ID: <311075.c2106397362@nixpkgs.nixlore.dev>
+In-Reply-To: <311075@nixpkgs.nixlore.dev>
+References: <311075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311123
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311075#issuecomment-2106397362
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d793f31de97aeb54a75e4b798f1e8c1fa3138ae.
+Result of `nixpkgs-review pr 311075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  37 packages built:
+
+- ark-pixel-font
+- python311Packages.courlan
+- python311Packages.courlan.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.langcodes
+- python311Packages.langcodes.dist
+- python311Packages.language-data
+- python311Packages.language-data.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.trafilatura
+- python311Packages.trafilatura.dist
+- python311Packages.unidata-blocks
+- python311Packages.unidata-blocks.dist
+- python311Packages.wordfreq
+- python311Packages.wordfreq.dist
+- python312Packages.courlan
+- python312Packages.courlan.dist
+- python312Packages.langcodes
+- python312Packages.langcodes.dist
+- python312Packages.language-data
+- python312Packages.language-data.dist
+- python312Packages.trafilatura
+- python312Packages.trafilatura.dist
+- python312Packages.unidata-blocks
+- python312Packages.unidata-blocks.dist
+- python312Packages.wordfreq
+- python312Packages.wordfreq.dist

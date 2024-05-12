@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whois: 5.5.22 -> 5.5.23
-Date: Sun, 12 May 2024 20:43:08 +0000
-Message-ID: <311144.c2106369180@nixpkgs.nixlore.dev>
-In-Reply-To: <311144@nixpkgs.nixlore.dev>
-References: <311144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: fix+pin optional dependencies
+Date: Sun, 12 May 2024 20:44:50 +0000
+Message-ID: <311160.rc1597711053@nixpkgs.nixlore.dev>
+In-Reply-To: <311160.rc1597706453@nixpkgs.nixlore.dev>
+References: <311160@nixpkgs.nixlore.dev> <311160.rc1597706453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311144#issuecomment-2106369180
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311160#discussion_r1597711053
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, good catch! [Last update](https://github.com/NixOS/nixpkgs/pull/300879) was certainly not that impactful. Switched this one to `staging`.
+> diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+> @@ -36,11 +46,20 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+> -  pythonRelaxDeps = true;
+> +  pythonRelaxDeps = [
+> +    "aioesphomeapi"
+> +    "cryptography"
+> +    "kconfiglib"
+> +    "tornado"
+> +    "zeroconf"
+> +  ];
+
+Works for me, done.

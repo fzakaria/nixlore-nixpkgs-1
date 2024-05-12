@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellcheck-sarif: init at 0.4.2
-Date: Thu, 09 May 2024 21:26:53 +0000
-Message-ID: <266575.r2048868933@nixpkgs.nixlore.dev>
-In-Reply-To: <266575@nixpkgs.nixlore.dev>
-References: <266575@nixpkgs.nixlore.dev>
+Subject: Re: systemd-stage-1/plymouth: Password prompt takes a long time to appear
+Date: Sun, 12 May 2024 07:11:43 +0000
+Message-ID: <266804.c2106146364@nixpkgs.nixlore.dev>
+In-Reply-To: <266804@nixpkgs.nixlore.dev>
+References: <266804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266575#pullrequestreview-2048868933
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266804#issuecomment-2106146364
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+https://discourse.nixos.org/t/get-plymouth-to-show-password-prompt-for-encrypted-root/24916/9

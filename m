@@ -1,117 +1,104 @@
 From: "xyven1" <git@xyven.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.qtwidgets: init at 1.2
-Date: Sun, 12 May 2024 01:23:47 +0000
-Message-ID: <310975.patch.4f463ac163fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] dronecan-gui-tool: init at 1.2.28-unstable-2025-06-17
+Date: Sun, 12 May 2024 01:23:48 +0000
+Message-ID: <310975.patch.450bd294f993@nixpkgs.nixlore.dev>
 In-Reply-To: <310975@nixpkgs.nixlore.dev>
 References: <310975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310975/commits/4f463ac163fc5c659a662b8ccbeaff91b37acbd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310975/commits/450bd294f993d2a70f29713699ffcfd61b01bffc
 X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qtwidgets/default.nix      | 37 +++++++++++++++++++
- .../qtwidgets/fix-qtgui-import.patch          | 10 +++++
- .../fix-setup-add-svgs-remove-markdown.patch  | 15 ++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/qtwidgets/default.nix
- create mode 100644 pkgs/development/python-modules/qtwidgets/fix-qtgui-import.patch
- create mode 100644 pkgs/development/python-modules/qtwidgets/fix-setup-add-svgs-remove-markdown.patch
+ pkgs/by-name/dr/dronecan-gui-tool/package.nix | 79 +++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/dr/dronecan-gui-tool/package.nix
 
-diff --git a/pkgs/development/python-modules/qtwidgets/default.nix b/pkgs/development/python-modules/qtwidgets/default.nix
+diff --git a/pkgs/by-name/dr/dronecan-gui-tool/package.nix b/pkgs/by-name/dr/dronecan-gui-tool/package.nix
 new file mode 100644
-index 000000000000..6a2969a1989c
+index 000000000000..4c9699a2aa1a
 --- /dev/null
-+++ b/pkgs/development/python-modules/qtwidgets/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/by-name/dr/dronecan-gui-tool/package.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  pyqt5,
-+  setuptools-scm,
++  libsForQt5,
++  imagemagick,
++  iproute2,
 +}:
-+buildPythonPackage {
-+  pname = "qtwidgets";
-+  version = "1.2-unstable-2024-02-15";
++python3Packages.buildPythonApplication rec {
++  pname = "dronecan-gui-tool";
++  version = "1.2.28-unstable-2025-06-17";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pythonguis";
-+    repo = "python-qtwidgets";
-+    rev = "89bd9dc53990f04a82bb27cb056f0c513e40e8b0";
-+    sha256 = "sha256-IoxNkuDR0jBh4EsTAzOBPAr5b4wEH5rLw2FAPSZj8Zo=";
++    owner = "dronecan";
++    repo = "gui_tool";
++    rev = "7186245ab6678c13841e57795309d414fa1e35b8";
++    sha256 = "sha256-H/rDCIde3cS/NcJ1Z5404t0tePxCO1tMRb2ke0NDfXo=";
 +  };
 +
-+  patches = [
-+    ./fix-qtgui-import.patch
-+    ./fix-setup-add-svgs-remove-markdown.patch
++  nativeBuildInputs = [
++    libsForQt5.wrapQtAppsHook
++    imagemagick
 +  ];
 +
-+  build-system = [ setuptools-scm ];
++  build-system = with python3Packages; [
++    install-freedesktop
++    setuptools-git
++    wheel
++  ];
 +
-+  dependencies = [ pyqt5 ];
++  dependencies =
++    (with python3Packages; [
++      dronecan
++      easywebdav
++      intelhex
++      ipykernel
++      jupyter-client
++      numpy
++      pygments
++      pymavlink
++      pymonocypher
++      pyqt5
++      pyqtgraph
++      pyserial
++      pyyaml
++      qtawesome
++      qtconsole
++      qtpy
++      qtwidgets
++      setuptools
++      traitlets
++    ])
++    ++ [
++      iproute2
++    ];
 +
-+  doCheck = false; # no tests
++  dontWrapQtApps = true;
++
++  postInstall = ''
++    convert icons/logo.ico icons/dronecan_gui_tool.png
++    mv $out/share/applications/DroneCAN\ GUI\ Tool.desktop $out/share/applications/dronecan_gui_tool.desktop
++    substituteInPlace $out/share/applications/dronecan_gui_tool.desktop \
++      --replace "Exec=/dronecan_gui_tool-${version}.data/scripts/dronecan_gui_tool" "Exec=dronecan_gui_tool"
++    install -Dm644 icons/dronecan_gui_tool-0.png $out/share/icons/hicolor/256x256/apps/dronecan_gui_tool.png
++  '';
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
 +
 +  meta = {
-+    description = "Custom widget library for PyQt5 and PySide2";
-+    homepage = "https://github.com/pythonguis/python-qtwidgets";
-+    license = with lib.licenses; [ mit ];
++    description = "Graphical application for DroneCAN bus management and diagnostics";
++    mainProgram = "dronecan_gui_tool";
++    homepage = "https://github.com/dronecan/gui_tool";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ xyven1 ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/qtwidgets/fix-qtgui-import.patch b/pkgs/development/python-modules/qtwidgets/fix-qtgui-import.patch
-new file mode 100644
-index 000000000000..2f321d7b1832
---- /dev/null
-+++ b/pkgs/development/python-modules/qtwidgets/fix-qtgui-import.patch
-@@ -0,0 +1,10 @@
-+diff --git a/qtwidgets/rangeslider/rangeslider.py b/qtwidgets/rangeslider/rangeslider.py
-+index 54baf2b..d01dbcf 100644
-+--- a/qtwidgets/rangeslider/rangeslider.py
-++++ b/qtwidgets/rangeslider/rangeslider.py
-+@@ -3,3 +3,3 @@ import sys
-+ if "PyQt5" in sys.modules:
-+-    from PyQt5 import QtCore, QtWidgets
-++    from PyQt5 import QtCore, QtWidgets, QtGui
-+     from PyQt5.QtCore import Qt, pyqtSignal as Signal
-+
-diff --git a/pkgs/development/python-modules/qtwidgets/fix-setup-add-svgs-remove-markdown.patch b/pkgs/development/python-modules/qtwidgets/fix-setup-add-svgs-remove-markdown.patch
-new file mode 100644
-index 000000000000..112412e8da2a
---- /dev/null
-+++ b/pkgs/development/python-modules/qtwidgets/fix-setup-add-svgs-remove-markdown.patch
-@@ -0,0 +1,15 @@
-+diff --git a/setup.py b/setup.py
-+index 8d0cf6d..9cda286 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -16,9 +16,7 @@ setup(
-+     url='http://github.com/learnpyqt/python-qtwidgets',
-+     license='MIT',
-+     packages=find_packages(),
-+-    install_requires=[
-+-        'markdown',
-+-    ],
-++    package_data={'': ['**/*.svg']},
-+     include_package_data=True,
-+     classifiers=[
-+         'Development Status :: 2 - Pre-Alpha',
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e93d2c3c892b..d49f32036926 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15005,6 +15005,8 @@ self: super: with self; {
- 
-   qtpy = callPackage ../development/python-modules/qtpy { };
- 
-+  qtwidgets = callPackage ../development/python-modules/qtwidgets { };
-+
-   quadprog = callPackage ../development/python-modules/quadprog { };
- 
-   qualysclient = callPackage ../development/python-modules/qualysclient { };

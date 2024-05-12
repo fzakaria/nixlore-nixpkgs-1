@@ -1,22 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabby-terminal: init at 1.0.207
-Date: Sun, 12 May 2024 06:15:44 +0000
-Message-ID: <303924.rc1597560216@nixpkgs.nixlore.dev>
-In-Reply-To: <303924.patch.ac249b87aec0@nixpkgs.nixlore.dev>
-References: <303924@nixpkgs.nixlore.dev> <303924.patch.ac249b87aec0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ydotool: refactor ; nixos/ydotool: init module & nixosTest
+Date: Sun, 12 May 2024 12:42:15 +0000
+Message-ID: <303745.c2106234361@nixpkgs.nixlore.dev>
+In-Reply-To: <303745@nixpkgs.nixlore.dev>
+References: <303745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1597560216
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303745#issuecomment-2106234361
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3576,6 +3576,18 @@
->      githubId = 1118859;
->      name = "Scott Worley";
->    };
-> +  ChlorideCull = {
-
-Wait so you didn't add this person to the maintainers of the package, why are you adding this entry here?
+(Merge conflict on release notes again)

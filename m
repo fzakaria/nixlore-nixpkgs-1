@@ -1,41 +1,21 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: 0.9.5 -> 0.10.0
-Date: Sun, 12 May 2024 12:17:11 +0000
-Message-ID: <311047.patch.752d81e43957@nixpkgs.nixlore.dev>
-In-Reply-To: <311047@nixpkgs.nixlore.dev>
-References: <311047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
+Date: Sun, 12 May 2024 12:17:33 +0000
+Message-ID: <310932.c2106227727@nixpkgs.nixlore.dev>
+In-Reply-To: <310932@nixpkgs.nixlore.dev>
+References: <310932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311047/commits/752d81e439573637074c069df35fda58d4ff73c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932#issuecomment-2106227727
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://neovim.io/doc/user/news-0.10.html
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 310932` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index 0dd8ca8a0877..b7b66d8544ff 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs:
- 
- in {
-     pname = "neovim-unwrapped";
--    version = "0.9.5";
-+    version = "0.10.0";
- 
-     __structuredAttrs = true;
- 
-@@ -74,7 +74,7 @@ in {
-       owner = "neovim";
-       repo = "neovim";
-       rev = "v${finalAttrs.version}";
--      hash = "sha256-CcaBqA0yFCffNPmXOJTo8c9v1jrEBiqAl8CG5Dj5YxE=";
-+      hash = "sha256-FCOipXHkAbkuFw9JjEpOIJ8BkyMkjkI0Dp+SzZ4yZlw=";
-     };
- 
-     patches = [
+  3 packages built:
+
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web

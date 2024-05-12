@@ -1,13 +1,13 @@
-From: "mrnossiom" <mrnossiom@users.noreply.github.com>
+From: "O8888" <O8888@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] figma-linux: add NIXOS_OZONE_WL workaround
-Date: Sun, 12 May 2024 11:26:07 +0000
-Message-ID: <309406.rc1597617041@nixpkgs.nixlore.dev>
+Date: Sun, 12 May 2024 11:27:37 +0000
+Message-ID: <309406.rc1597617382@nixpkgs.nixlore.dev>
 In-Reply-To: <309406.rc1597616860@nixpkgs.nixlore.dev>
 References: <309406@nixpkgs.nixlore.dev> <309406.rc1597616860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309406#discussion_r1597617041
-X-GitHub-Login: mrnossiom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309406#discussion_r1597617382
+X-GitHub-Login: O8888
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,17 @@ Content-Transfer-Encoding: 8bit
 > +    dpkg
 > +    makeWrapper
 
-You mean above the others ? I sorted alphabetically
+```
+{ pkgs
+, lib
+, stdenv
+, fetchurl
+, autoPatchelfHook
+, dpkg
+, wrapGAppsHook3
+, makeWrapper
+, ...
+}: {
+  ...
+}
+```

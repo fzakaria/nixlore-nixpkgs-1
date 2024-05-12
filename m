@@ -1,17 +1,42 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefilesync: 13.5 -> 13.6
-Date: Sun, 12 May 2024 23:35:33 +0000
-Message-ID: <311184.r2051485406@nixpkgs.nixlore.dev>
-In-Reply-To: <311184@nixpkgs.nixlore.dev>
-References: <311184@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
+Date: Sun, 12 May 2024 23:35:36 +0000
+Message-ID: <311198.c2106411105@nixpkgs.nixlore.dev>
+In-Reply-To: <311198@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311184#pullrequestreview-2051485406
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#issuecomment-2106411105
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 311198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>
+  8 packages failed to build:
+
+- python311Packages.pymilter
+- python311Packages.pymilter.dist
+- python312Packages.bsddb3
+- python312Packages.bsddb3.dist
+- python312Packages.pymilter
+- python312Packages.pymilter.dist
+- spf-engine
+- spf-engine.dist
+
+  13 packages built:
+
+- exaile
+- gramps
+- gramps.dist
+- python311Packages.berkeleydb
+- python311Packages.berkeleydb.dist
+- python311Packages.bsddb3
+- python311Packages.bsddb3.dist
+- python311Packages.scrapy-deltafetch
+- python311Packages.scrapy-deltafetch.dist
+- python312Packages.berkeleydb
+- python312Packages.berkeleydb.dist
+- python312Packages.scrapy-deltafetch
+- python312Packages.scrapy-deltafetch.dist

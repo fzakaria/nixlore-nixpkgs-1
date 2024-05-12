@@ -1,27 +1,15 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: fix+pin optional dependencies
-Date: Sun, 12 May 2024 20:44:50 +0000
-Message-ID: <311160.rc1597711053@nixpkgs.nixlore.dev>
-In-Reply-To: <311160.rc1597706453@nixpkgs.nixlore.dev>
-References: <311160@nixpkgs.nixlore.dev> <311160.rc1597706453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.latest: 2.22.0 -> 2.22.1
+Date: Sun, 12 May 2024 20:46:08 +0000
+Message-ID: <311146.c2106369989@nixpkgs.nixlore.dev>
+In-Reply-To: <311146@nixpkgs.nixlore.dev>
+References: <311146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311160#discussion_r1597711053
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311146#issuecomment-2106369989
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-> @@ -36,11 +46,20 @@ python.pkgs.buildPythonApplication rec {
-> [...]
-> -  pythonRelaxDeps = true;
-> +  pythonRelaxDeps = [
-> +    "aioesphomeapi"
-> +    "cryptography"
-> +    "kconfiglib"
-> +    "tornado"
-> +    "zeroconf"
-> +  ];
-
-Works for me, done.
+The commit message is wrong, and should reference `nixVersions.nix_2_22` or `nixVersions.latest`. We removed `nixVersions.unstable`.

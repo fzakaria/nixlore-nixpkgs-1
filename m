@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolt: 1.35.11 -> 1.37.0
-Date: Sun, 12 May 2024 18:22:17 +0000
-Message-ID: <308885.merged.1715538137@nixpkgs.nixlore.dev>
-In-Reply-To: <308885@nixpkgs.nixlore.dev>
-References: <308885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdxgen: 10.4.3 -> 10.5.1
+Date: Sun, 12 May 2024 18:23:35 +0000
+Message-ID: <308886.merged.1715538215@nixpkgs.nixlore.dev>
+In-Reply-To: <308886@nixpkgs.nixlore.dev>
+References: <308886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308886
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce05dc8d16c7815072738f2c2639567a45e8a71e.
+Merged into master as 2a071a7f85f5d562e9578f8fd0eb6438e8b3f77b.

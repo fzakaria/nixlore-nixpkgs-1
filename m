@@ -1,28 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/libinput: Allow 'custom' acceleration profile
-Date: Sun, 12 May 2024 20:36:44 +0000
-Message-ID: <310631.r2051449733@nixpkgs.nixlore.dev>
-In-Reply-To: <310631@nixpkgs.nixlore.dev>
-References: <310631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.werkzeug: 3.0.2 -> 3.0.3
+Date: Sun, 12 May 2024 20:41:52 +0000
+Message-ID: <311018.merged.1715546512@nixpkgs.nixlore.dev>
+In-Reply-To: <311018@nixpkgs.nixlore.dev>
+References: <311018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310631#pullrequestreview-2051449733
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311018
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Mmmmmm... I personally tend to model this with a `types.attrTag` that allows options to be specified that are only relevant for the specific enum type, like this:
-```nix
-{
-  custom.stepMotion = [ ... ];
-}
-# or
-{
-  adaptive.pointsMotion = [ ... ];
-}
-```
-
-However I perfectly understand if this couldn't be done due to backwards compatibility reasons, or it's simply too complicated.
+Merged into staging as 3265664b7ab20911de38f9858d8f3efc4af8f975.

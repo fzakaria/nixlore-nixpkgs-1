@@ -1,15 +1,15 @@
-From: "katrinafyi" <katrinafyi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch2pr: 0.22.0 -> 0.24.0
-Date: Sun, 12 May 2024 15:14:46 +0000
-Message-ID: <311011.r2051395562@nixpkgs.nixlore.dev>
-In-Reply-To: <311011@nixpkgs.nixlore.dev>
-References: <311011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-explore: 0.8.3 -> 0.9.3
+Date: Sun, 12 May 2024 15:15:20 +0000
+Message-ID: <311007.merged.1715526920@nixpkgs.nixlore.dev>
+In-Reply-To: <311007@nixpkgs.nixlore.dev>
+References: <311007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311011#pullrequestreview-2051395562
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311007
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the merge!
+Merged into master as 66d5c1f03d158e80b982f23d77c3ab73e2d62038.

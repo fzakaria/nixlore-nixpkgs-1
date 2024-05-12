@@ -1,15 +1,20 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add ilya-epifanov
-Date: Sun, 12 May 2024 12:15:00 +0000
-Message-ID: <310808.c2106227031@nixpkgs.nixlore.dev>
-In-Reply-To: <310808@nixpkgs.nixlore.dev>
-References: <310808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
+Date: Sun, 12 May 2024 12:16:41 +0000
+Message-ID: <310932.c2106227471@nixpkgs.nixlore.dev>
+In-Reply-To: <310932@nixpkgs.nixlore.dev>
+References: <310932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310808#issuecomment-2106227031
-X-GitHub-Login: ilya-epifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932#issuecomment-2106227471
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant done!
+Result of `nixpkgs-review pr 310932` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- jellyfin
+- jellyfin-web

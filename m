@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provided tayga service doesn't support SIIT-DC operation (with explicit mappings)
-Date: Sun, 12 May 2024 19:16:27 +0000
-Message-ID: <302381.closed.1715541387@nixpkgs.nixlore.dev>
-In-Reply-To: <302381@nixpkgs.nixlore.dev>
-References: <302381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan2: 2.19.3 -> 2.19.4
+Date: Sun, 12 May 2024 19:40:11 +0000
+Message-ID: <302530.merged.1715542811@nixpkgs.nixlore.dev>
+In-Reply-To: <302530@nixpkgs.nixlore.dev>
+References: <302530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302381
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302530
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6fcccab638a02fe45e289707ccab13e11f91c48e.

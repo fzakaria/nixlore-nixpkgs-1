@@ -1,15 +1,17 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dronecan-gui-tool: init at 1.2.28-unstable-2025-06-17
-Date: Sun, 12 May 2024 20:20:11 +0000
-Message-ID: <310975.r2051445335@nixpkgs.nixlore.dev>
-In-Reply-To: <310975@nixpkgs.nixlore.dev>
-References: <310975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
+Date: Sun, 12 May 2024 20:20:36 +0000
+Message-ID: <310932.r2051448517@nixpkgs.nixlore.dev>
+In-Reply-To: <310932@nixpkgs.nixlore.dev>
+References: <310932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310975#pullrequestreview-2051445335
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932#pullrequestreview-2051448517
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

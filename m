@@ -1,37 +1,17 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.pytest-{fixture-config,shutil,server-fixtures,virtualenv}: * -> 1.7.1-unstable-2022-10-03
-Date: Sun, 12 May 2024 08:21:53 +0000
-Message-ID: <310905.c2106163853@nixpkgs.nixlore.dev>
-In-Reply-To: <310905@nixpkgs.nixlore.dev>
-References: <310905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tkdiff: 5.6 -> 5.7
+Date: Sun, 12 May 2024 08:27:36 +0000
+Message-ID: <310997.r2051317824@nixpkgs.nixlore.dev>
+In-Reply-To: <310997@nixpkgs.nixlore.dev>
+References: <310997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310905#issuecomment-2106163853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310997#pullrequestreview-2051317824
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  12 packages failed to build:
-
-- python311Packages.pytest-server-fixtures
-- python311Packages.pytest-server-fixtures.dist
-- python311Packages.pytest-virtualenv
-- python311Packages.pytest-virtualenv.dist
-- python311Packages.ramlfications
-- python311Packages.ramlfications.dist
-- python312Packages.pytest-server-fixtures
-- python312Packages.pytest-server-fixtures.dist
-- python312Packages.pytest-virtualenv
-- python312Packages.pytest-virtualenv.dist
-- python312Packages.ramlfications
-- python312Packages.ramlfications.dist
-
-  4 packages built:
-
-- python311Packages.pytest-shutil
-- python311Packages.pytest-shutil.dist
-- python312Packages.pytest-shutil
-- python312Packages.pytest-shutil.dist
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>

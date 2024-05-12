@@ -1,47 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.hjson: refactor
-Date: Sun, 12 May 2024 10:38:47 +0000
-Message-ID: <311028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.hjson: refactor
+Date: Sun, 12 May 2024 10:38:48 +0000
+Message-ID: <311028.patch.20589a7b9935@nixpkgs.nixlore.dev>
+In-Reply-To: <311028@nixpkgs.nixlore.dev>
+References: <311028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311028/commits/20589a7b9935567a4341c620a26fcd41e9f2e50d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/hjson/default.nix          | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311028
-base-commit: 5fa5abbcdcf0debd3b76c09487bb33111287426d
+diff --git a/pkgs/development/python-modules/hjson/default.nix b/pkgs/development/python-modules/hjson/default.nix
+index 44aa789f0d04..dc5fbbeddd58 100644
+--- a/pkgs/development/python-modules/hjson/default.nix
++++ b/pkgs/development/python-modules/hjson/default.nix
+@@ -1,25 +1,33 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, python
+ , makeWrapper
++, pytestCheckHook
++, python
++, pythonOlder
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hjson";
+   version = "3.0.2";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.5";
+ 
+-  # N.B. pypi src tarball does not have tests
+   src = fetchFromGitHub {
+     owner = "hjson";
+     repo = "hjson-py";
+-    rev = "v${version}";
+-    sha256 = "1jc7j790rcqnhbrfj4lhnz3f6768dc55aij840wmx16jylfqpc2n";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-VrCLHfXShF45IEhGVQpryBzjxreQEunyghazDNKRh8k=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  nativeCheckInputs = [ pytestCheckHook ];
++
+   pythonImportsCheck = [ "hjson" ];
+ 
+   postInstall = ''
+@@ -29,11 +37,17 @@ buildPythonPackage rec {
+       --prefix PATH : ${lib.makeBinPath [ python ]}
+   '';
+ 
++  disabledTestPaths = [
++    # AttributeError:  b'/build/source/hjson/tool.py:14: Deprecati[151 chars]ools' != b''
++    "hjson/tests/test_tool.py"
++  ];
++
+   meta = with lib; {
+     description = "A user interface for JSON";
+-    mainProgram = "hjson";
+     homepage = "https://github.com/hjson/hjson-py";
++    changelog = "https://github.com/hjson/hjson-py/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ bhipple ];
++    mainProgram = "hjson";
+   };
+ }

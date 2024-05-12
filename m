@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] python311Packages.aiohttp: add patch for CVE-2024-27306
-Date: Sun, 12 May 2024 23:34:59 +0000
-Message-ID: <311186.c2106410921@nixpkgs.nixlore.dev>
-In-Reply-To: <311186@nixpkgs.nixlore.dev>
-References: <311186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 13.5 -> 13.6
+Date: Sun, 12 May 2024 23:35:33 +0000
+Message-ID: <311184.r2051485406@nixpkgs.nixlore.dev>
+In-Reply-To: <311184@nixpkgs.nixlore.dev>
+References: <311184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311186#issuecomment-2106410921
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311184#pullrequestreview-2051485406
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>

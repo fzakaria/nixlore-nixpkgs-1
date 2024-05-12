@@ -1,61 +1,15 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.proto3-wire: unbreak
-Date: Sun, 12 May 2024 14:19:57 +0000
-Message-ID: <311079.patch.7cc7df9f8fb6@nixpkgs.nixlore.dev>
-In-Reply-To: <311079@nixpkgs.nixlore.dev>
-References: <311079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteo: Add missing glib-networking
+Date: Sun, 12 May 2024 14:25:10 +0000
+Message-ID: <311070.merged.1715523910@nixpkgs.nixlore.dev>
+In-Reply-To: <311070@nixpkgs.nixlore.dev>
+References: <311070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311079/commits/7cc7df9f8fb67b6a3ae71b56761951814c223b04
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311070
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml  | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix      | 2 --
- 3 files changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0717d029cd06..ef57db246097 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3071,4 +3071,11 @@ self: super: {
- 
-   # Too strict bounds on text. Can be removed after https://github.com/alx741/currencies/pull/3 is merged
-   currencies = doJailbreak super.currencies;
-+
-+  # https://github.com/awakesecurity/proto3-wire/pull/104
-+  proto3-wire = appendPatch (pkgs.fetchpatch {
-+    url = "https://github.com/awakesecurity/proto3-wire/commit/c1cadeb5fca2e82c5b28e2811c01f5b37eb21ed8.patch";
-+    hash = "sha256-tFOWpjGmZANC7H82QapZ36raaNWuZ6F3BgjxnfTXpMs=";
-+  }) super.proto3-wire;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 9884e9dd26d4..7b252e8f1fbf 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4759,7 +4759,6 @@ broken-packages:
-   - pro-source # failure in job https://hydra.nixos.org/build/233226793 at 2023-09-02
-   - prosper # failure in job https://hydra.nixos.org/build/233244079 at 2023-09-02
-   - proteaaudio # failure in job https://hydra.nixos.org/build/233225498 at 2023-09-02
--  - proto3-wire # failure in job https://hydra.nixos.org/build/233208217 at 2023-09-02
-   - protocol-buffers # failure in job https://hydra.nixos.org/build/233220653 at 2023-09-02
-   - protocol-buffers-fork # failure in job https://hydra.nixos.org/build/233228361 at 2023-09-02
-   - protocol # failure in job https://hydra.nixos.org/build/233224436 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f315337dd9d8..d2bdbe96db81 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -245498,8 +245498,6 @@ self: {
-        benchmarkHaskellDepends = [ base bytestring criterion random ];
-        description = "A low-level implementation of the Protocol Buffers (version 3) wire format";
-        license = lib.licenses.asl20;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "protobuf" = callPackage
+Merged into master as 3545243f10c0c3f4194a03bc2795a04401d3343a.

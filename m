@@ -1,17 +1,31 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwjs, nwjs084: added versioning for the nwjs package
-Date: Sun, 12 May 2024 18:11:32 +0000
-Message-ID: <310809.c2106333556@nixpkgs.nixlore.dev>
-In-Reply-To: <310809@nixpkgs.nixlore.dev>
-References: <310809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-activewindow: 1.0.2 -> 1.0.3
+Date: Sun, 12 May 2024 18:15:38 +0000
+Message-ID: <310874.rc1597686597@nixpkgs.nixlore.dev>
+In-Reply-To: <310874.patch.a351fd486ae2@nixpkgs.nixlore.dev>
+References: <310874@nixpkgs.nixlore.dev> <310874.patch.a351fd486ae2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809#issuecomment-2106333556
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310874#discussion_r1597686597
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nwjs doesn't appear to backport chromium fixes like electron, so we'd be on our own trying to maintain something as big as that. nwjs from source would be nice, but just looking at the build instructions these are big projects and who knows if hydra may be able to handle it.
+> diff --git a/pkgs/by-name/hy/hyprland-activewindow/package.nix b/pkgs/by-name/hy/hyprland-activewindow/package.nix
+> @@ -2,16 +2,18 @@
+> [...]
+>      repo = "hyprland-activewindow";
+>      rev = "v${version}";
+> -    hash = "sha256-kF2dNb9hiC6RcL2XG8k18da5he94Jpv3v+HdfHbeW3E=";
+> +    hash = "sha256-HJrzAkv2vwS5q58gMmQylKrPNUTfcsvZ6JdAgZNqGxU=";
+>    };
+>  
+> -  cargoHash = "sha256-YCzAfVLKDECGG/1fs3vyVB0oglxLFSE+2cnmLc7RoEo=";
+> +  cargoPatches = [ ./fix-out-of-date-cargo-lock.patch ];
 
-Ideally upstream for these packages should be notified new versions of nwjs don't work anymore. It's probably safer to just mark these as broken or let users override an older version with an overlay at their own risk.
+```suggestion
+```
+Looks like a new tag was made upstream so the patch shouldn't be needed anymore.
+
+Should be able to update the hashes with `lib.fakeHash`.

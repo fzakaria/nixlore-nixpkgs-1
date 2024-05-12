@@ -1,15 +1,22 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
-Date: Sun, 12 May 2024 12:08:57 +0000
-Message-ID: <310932.c2106225120@nixpkgs.nixlore.dev>
-In-Reply-To: <310932@nixpkgs.nixlore.dev>
-References: <310932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.nanomsg-python: refactor
+Date: Sun, 12 May 2024 12:09:30 +0000
+Message-ID: <311046.c2106225289@nixpkgs.nixlore.dev>
+In-Reply-To: <311046@nixpkgs.nixlore.dev>
+References: <311046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932#issuecomment-2106225120
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311046#issuecomment-2106225289
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I've added the CoreText dependencies, and some others, inspired by the paperless-ngx package, which also depends on node-canvas. Note sure if every dependencies are needed, but I'll need a Darwin user to tell me that.
+Result of `nixpkgs-review pr 311046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.nanomsg-python
+- python311Packages.nanomsg-python.dist
+- python312Packages.nanomsg-python
+- python312Packages.nanomsg-python.dist

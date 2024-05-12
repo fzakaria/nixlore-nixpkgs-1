@@ -1,15 +1,21 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redisinsight: 2.32 -> 2.48.0
-Date: Sun, 12 May 2024 23:20:09 +0000
-Message-ID: <308894.merged.1715556009@nixpkgs.nixlore.dev>
-In-Reply-To: <308894@nixpkgs.nixlore.dev>
-References: <308894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eternal-terminal: 6.2.4 -> 6.2.8
+Date: Sun, 12 May 2024 23:22:04 +0000
+Message-ID: <308918.c2106407549@nixpkgs.nixlore.dev>
+In-Reply-To: <308918@nixpkgs.nixlore.dev>
+References: <308918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308918#issuecomment-2106407549
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5108122c90bc3b77a45f1e6ba1393a32c33cff9.
+Result of `nixpkgs-review pr 308918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- eternal-terminal
+
+please reword the maintainer commit to `maintainers: add jshort`

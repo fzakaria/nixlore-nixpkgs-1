@@ -1,21 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalene: 1.5.39 -> 1.5.41
-Date: Sun, 12 May 2024 19:00:15 +0000
-Message-ID: <311093.r2051431258@nixpkgs.nixlore.dev>
-In-Reply-To: <311093@nixpkgs.nixlore.dev>
-References: <311093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/knot: wait for successful zone transfers
+Date: Sun, 12 May 2024 19:01:40 +0000
+Message-ID: <311085.merged.1715540500@nixpkgs.nixlore.dev>
+In-Reply-To: <311085@nixpkgs.nixlore.dev>
+References: <311085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311093#pullrequestreview-2051431258
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311085
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Confirmed build, unit tests, and correct behavior on x86-linux. 
-
-LGTM.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into master as 6ce8bb794d54ad3d2b7ad095292ce401afcb897f.

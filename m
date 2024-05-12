@@ -1,41 +1,33 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tests.testers.hasPkgConfigModules: test the `versionCheck` parameter
-Date: Sun, 12 May 2024 13:52:54 +0000
-Message-ID: <311069.patch.1d4d9facbcb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] testers.hasPkgConfigModules: fix `versionCheck` conditional
+Date: Sun, 12 May 2024 13:52:55 +0000
+Message-ID: <311069.patch.4af3b807fccf@nixpkgs.nixlore.dev>
 In-Reply-To: <311069@nixpkgs.nixlore.dev>
 References: <311069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311069/commits/1d4d9facbcb00d2bce2fe15d9c8fdaa2137833eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311069/commits/4af3b807fccfddfceb4aad422018a5f9e8cdb8a0
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shell script is currently buggy and effectively ignores the value, always enforcing version match:
+Broke tests, as the version check was effectively always enabled:
   https://github.com/NixOS/nixpkgs/pull/307770#issuecomment-2102586718
 ---
- pkgs/build-support/testers/hasPkgConfigModules/tests.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/build-support/testers/hasPkgConfigModules/tester.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tests.nix b/pkgs/build-support/testers/hasPkgConfigModules/tests.nix
-index bf992d040b4b..adad93507984 100644
---- a/pkgs/build-support/testers/hasPkgConfigModules/tests.nix
-+++ b/pkgs/build-support/testers/hasPkgConfigModules/tests.nix
-@@ -11,10 +11,15 @@ lib.recurseIntoAttrs {
+diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
+index b8ae884ba7b0..6a09255bde6c 100644
+--- a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
++++ b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
+@@ -55,7 +55,7 @@ runCommand testName {
+       fi
+     done
  
-   miniz-versions-mismatch = testers.testBuildFailure (testers.hasPkgConfigModules {
-     package = miniz;
--    version = "1.2.3";
-+    version = "1.2.3";  # Deliberately-incorrect version number
-     versionCheck = true;
-   });
- 
-+  miniz-no-versionCheck = testers.hasPkgConfigModules {
-+    package = miniz;
-+    version = "1.2.3";  # Deliberately-incorrect version number
-+  };
-+
-   zlib-has-zlib = testers.hasPkgConfigModules {
-     package = zlib;
-     moduleNames = [ "zlib" ];
+-    if [[ $notFound -eq 0 ]] && ([[ $versionMismatch -eq 0 ]] || [[ "$versionCheck" == false ]]); then
++    if [[ $notFound -eq 0 ]] && ([[ $versionMismatch -eq 0 ]] || [[ -z "$versionCheck" ]]); then
+       exit 0
+     fi
+     if [[ $notFound -ne 0 ]]; then

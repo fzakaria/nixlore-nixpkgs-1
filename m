@@ -1,23 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherlock: unstable-2023-10-06 -> unstable-2024-05-12
-Date: Sun, 12 May 2024 15:32:36 +0000
-Message-ID: <311087.r2051406877@nixpkgs.nixlore.dev>
-In-Reply-To: <311087@nixpkgs.nixlore.dev>
-References: <311087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] element-desktop: 1.11.65 -> 1.11.66
+Date: Sun, 12 May 2024 15:42:24 +0000
+Message-ID: <311094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311087#pullrequestreview-2051406877
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311094
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #309963.
 
-Result of `nixpkgs-review pr 311087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-  1 package built:
-
-- sherlock
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311094
+base-commit: 6fd3af7b0eb0b115f7d3bac08006335778ed5415

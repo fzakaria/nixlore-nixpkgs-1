@@ -1,72 +1,87 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.gmpy: use pyproject=true, clean up
-Date: Sun, 12 May 2024 23:00:01 +0000
-Message-ID: <311196.patch.88e15c49bda3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.phe: enable tests, refactor, adopt
+Date: Sun, 12 May 2024 23:00:02 +0000
+Message-ID: <311196.patch.cac738c3dd70@nixpkgs.nixlore.dev>
 In-Reply-To: <311196@nixpkgs.nixlore.dev>
 References: <311196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311196/commits/88e15c49bda325d7baf9cf4377a987383b0fea49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311196/commits/cac738c3dd706199e8f4437cc680fc0758d5be0c
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gmpy/default.nix           | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ .../python-modules/phe/default.nix            | 49 +++++++++++++------
+ 1 file changed, 33 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gmpy/default.nix b/pkgs/development/python-modules/gmpy/default.nix
-index 072ef985dc01..d68f038ec3b9 100644
---- a/pkgs/development/python-modules/gmpy/default.nix
-+++ b/pkgs/development/python-modules/gmpy/default.nix
-@@ -1,28 +1,39 @@
--{ buildPythonPackage, fetchurl, isPyPy, gmp, pythonAtLeast } :
+diff --git a/pkgs/development/python-modules/phe/default.nix b/pkgs/development/python-modules/phe/default.nix
+index 0dc423883c4b..98f6a02f2f19 100644
+--- a/pkgs/development/python-modules/phe/default.nix
++++ b/pkgs/development/python-modules/phe/default.nix
+@@ -1,31 +1,48 @@
+-{ lib, buildPythonPackage, fetchPypi, isPyPy, isPy3k, click, gmpy2, numpy } :
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  isPyPy,
-+  pythonAtLeast,
++  isPy3k,
 +  setuptools,
-+  gmp,
++  click,
++  gmpy2,
++  pytestCheckHook,
++  numpy,
 +}:
  
 -let
 +buildPythonPackage rec {
-   pname = "gmpy";
-   version = "1.17";
+   pname = "phe";
+   version = "1.5.0";
 -  format = "setuptools";
 -in
--
--buildPythonPackage {
--  inherit pname version;
 +  pyproject = true;
  
-   # Python 3.11 has finally made changes to its C API for which gmpy 1.17,
-   # published in 2013, would require patching. It seems unlikely that any
-   # patches will be forthcoming.
-   disabled = isPyPy || pythonAtLeast "3.11";
+-buildPythonPackage {
+-  inherit pname version;
++  # https://github.com/data61/python-paillier/issues/51
++  disabled = isPyPy || !isPy3k;
  
--  src = fetchurl {
--    url = "mirror://pypi/g/gmpy/${pname}-${version}.zip";
--    sha256 = "1a79118a5332b40aba6aa24b051ead3a31b9b3b9642288934da754515da8fa14";
+-  # https://github.com/n1analytics/python-paillier/issues/51
+-  disabled = isPyPy || ! isPy3k;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-mS+3CR0kJ/DZczlG+PNQrN1NHQEgV/Kq02S6eflwM5w=";
 +  src = fetchFromGitHub {
-+    owner = "aleaxit";
-+    repo = "gmpy";
-+    rev = "refs/tags/gmpy_${lib.replaceStrings [ "." ] [ "_" ] version}";
-+    hash = "sha256-kMidOjhKJlDRu2qaiq9c+XcwD1tNAoPhRTvvGcOJe8I=";
++    owner = "data61";
++    repo = "python-paillier";
++    rev = "refs/tags/${version}";
++    hash = "sha256-fsZ8x/K+8V4zyVgkci6XNAm89zQFWEbmRVp4jazFfVY=";
    };
  
+-  buildInputs = [ click gmpy2 numpy ];
 +  build-system = [ setuptools ];
 +
-   buildInputs = [ gmp ];
++  dependencies = [
++    click
++    gmpy2 # optional, but major speed improvement
++  ];
  
-+  pythonImportsCheck = [ "gmpy" ];
-+
-   meta = {
-     description = "GMP or MPIR interface to Python 2.4+ and 3.x";
-     homepage = "https://github.com/aleaxit/gmpy/";
-+    license = lib.licenses.lgpl21Plus;
+-  # 29/233 tests fail
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++    numpy
++  ];
+ 
+   meta = with lib; {
+     description = "A library for Partially Homomorphic Encryption in Python";
+     mainProgram = "pheutil";
+-    homepage = "https://github.com/n1analytics/python-paillier";
++    homepage = "https://github.com/data61/python-paillier";
+     license = licenses.gpl3;
++    maintainers = with maintainers; [ tomasajt ];
    };
  }

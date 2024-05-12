@@ -1,23 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: don't set ExecReload if enableReload is disabled
-Date: Sun, 12 May 2024 15:30:52 +0000
-Message-ID: <307076.rc1597663330@nixpkgs.nixlore.dev>
-In-Reply-To: <307076.rc1586799177@nixpkgs.nixlore.dev>
-References: <307076@nixpkgs.nixlore.dev> <307076.rc1586799177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodeinfo: init at 0.3.2
+Date: Sun, 12 May 2024 17:11:45 +0000
+Message-ID: <307090.rc1597677660@nixpkgs.nixlore.dev>
+In-Reply-To: <307090.patch.f0e4ac034a63@nixpkgs.nixlore.dev>
+References: <307090@nixpkgs.nixlore.dev> <307090.patch.f0e4ac034a63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307076#discussion_r1597663330
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307090#discussion_r1597677660
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -364,7 +364,7 @@ in
->          # If the empty string is assigned to this option, the list of commands to start is reset, prior assignments of this option will have no effect.
->          ExecStart = [ "" ''${cfg.package}/bin/caddy run ${runOptions} ${optionalString cfg.resume "--resume"}'' ];
->          # Validating the configuration before applying it ensures we’ll get a proper error that will be reported when switching to the configuration
-> -        ExecReload = [ "" ''${cfg.package}/bin/caddy reload ${runOptions} --force'' ];
-> +        ExecReload = [ "" ] ++ lib.optional cfg.enableReload ''${cfg.package}/bin/caddy reload ${runOptions} --force'';
+> diff --git a/pkgs/by-name/no/nodeinfo/package.nix b/pkgs/by-name/no/nodeinfo/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  lib,
+> +  fetchFromGitea,
+> +  buildGoModule,
+> +}:
+> +buildGoModule rec {
+> +  pname = "nodeinfo";
+> +  version = "0.3.2";
+> +  hash = "sha256-NNrMv4AS7ybuJfTgs+p61btSIxo+iMvzH7Y5ct46Dag=";
 
-Updated.
+You don't need `hash` here, keep it in `fetchFromGitea` only.

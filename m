@@ -1,25 +1,27 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add `networking.machineId`
-Date: Fri, 10 May 2024 19:13:34 +0000
-Message-ID: <286140.rc1597133959@nixpkgs.nixlore.dev>
-In-Reply-To: <286140.rc1590821207@nixpkgs.nixlore.dev>
-References: <286140@nixpkgs.nixlore.dev> <286140.rc1590821207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlauncher: refactor
+Date: Sun, 12 May 2024 09:28:11 +0000
+Message-ID: <286380.rc1597597724@nixpkgs.nixlore.dev>
+In-Reply-To: <286380.rc1523471110@nixpkgs.nixlore.dev>
+References: <286380@nixpkgs.nixlore.dev> <286380.rc1523471110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286140#discussion_r1597133959
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1597597724
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -54,6 +54,25 @@ let
->    subsystemDevice = interface:
->      "sys-subsystem-net-devices-${escapeSystemdPath interface}.device";
+> diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
+> @@ -1,52 +1,66 @@
+> [...]
+>    installPhase = ''
+>      runHook preInstall
 >  
-> +  # From https://www.freedesktop.org/software/systemd/man/machine-id.html:
-> +  # "[The machine] ID uniquely identifies the host.
-> +  # It should be considered "confidential", and must not be exposed
-> +  # in untrusted environments, in particular on the network.
+> -    mkdir -p $out/bin $out/share/java
+> -    cp $src $out/share/java/ATLauncher.jar
+> +    install -D -m 444 $src $out/share/java/ATLauncher.jar
+>  
+>      makeWrapper ${jre}/bin/java $out/bin/atlauncher \
 
-I agree with @eyJhb above. We can add a warning to the option documentation but I don't see it as a reason to not add this NixOS option.
+So, is there an alternative for this?

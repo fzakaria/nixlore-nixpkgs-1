@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/knot: wait for successful zone transfers
-Date: Sun, 12 May 2024 15:31:06 +0000
-Message-ID: <311085.c2106291586@nixpkgs.nixlore.dev>
-In-Reply-To: <311085@nixpkgs.nixlore.dev>
-References: <311085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python312Packages.pymilter: fix test failure deprecation for pytest assertEqual(s) function
+Date: Sun, 12 May 2024 15:32:36 +0000
+Message-ID: <311086.c2106291979@nixpkgs.nixlore.dev>
+In-Reply-To: <311086@nixpkgs.nixlore.dev>
+References: <311086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311085#issuecomment-2106291586
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311086#issuecomment-2106291979
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, zone transfer it is.  I had wondered... as waiting for unit to start up should eliminate the start-up SERVFAILs.
+Result of `nixpkgs-review pr 311086` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python311Packages.pymilter
+- python311Packages.pymilter.dist
+- python312Packages.pymilter
+- python312Packages.pymilter.dist
+- spf-engine
+- spf-engine.dist

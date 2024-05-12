@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tootik: 0.10.4 -> 0.11.2
-Date: Sun, 12 May 2024 12:14:45 +0000
-Message-ID: <311013.merged.1715516085@nixpkgs.nixlore.dev>
-In-Reply-To: <311013@nixpkgs.nixlore.dev>
-References: <311013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add ilya-epifanov
+Date: Sun, 12 May 2024 12:15:00 +0000
+Message-ID: <310808.c2106227031@nixpkgs.nixlore.dev>
+In-Reply-To: <310808@nixpkgs.nixlore.dev>
+References: <310808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311013
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310808#issuecomment-2106227031
+X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29f0314ded0b3463bdd21ef7f09af215357c49c2.
+@eclairevoyant done!

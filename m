@@ -1,27 +1,21 @@
 From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprland-activewindow: 1.0.2 -> 1.0.3
-Date: Mon, 13 May 2024 07:49:03 +0000
-Message-ID: <310874.rc1598023682@nixpkgs.nixlore.dev>
-In-Reply-To: <310874.rc1597686597@nixpkgs.nixlore.dev>
-References: <310874@nixpkgs.nixlore.dev> <310874.rc1597686597@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 07:52:18 +0000
+Message-ID: <310874.c2106886599@nixpkgs.nixlore.dev>
+In-Reply-To: <310874@nixpkgs.nixlore.dev>
+References: <310874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310874#discussion_r1598023682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310874#issuecomment-2106886599
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprland-activewindow/package.nix b/pkgs/by-name/hy/hyprland-activewindow/package.nix
-> @@ -2,16 +2,18 @@
-> [...]
->      repo = "hyprland-activewindow";
->      rev = "v${version}";
-> -    hash = "sha256-kF2dNb9hiC6RcL2XG8k18da5he94Jpv3v+HdfHbeW3E=";
-> +    hash = "sha256-HJrzAkv2vwS5q58gMmQylKrPNUTfcsvZ6JdAgZNqGxU=";
->    };
->  
-> -  cargoHash = "sha256-YCzAfVLKDECGG/1fs3vyVB0oglxLFSE+2cnmLc7RoEo=";
-> +  cargoPatches = [ ./fix-out-of-date-cargo-lock.patch ];
-
-Yes indeed! The PR was merged yesterday, but I was out of town. I'm committing the update as we speak.
+- Dropped the patch that was redundant due to upstream refreshing the 1.0.3 tag.
+- Updated via plain `nix-update`, resulting binary working fine in Hyprland 0.39:
+```
+ /nix/store/f96gddlg31g74nrqcc62y31gsyw1ylji-hyprland-activewindow-1.0.3/bin/hyprland-activewindow _
+[{"initial_title":"Alacritty","name":"HDMI-A-1","title":"Alacritty"}]
+[{"initial_title":"Alacritty","name":"HDMI-A-1","title":"Alacritty"}]
+```

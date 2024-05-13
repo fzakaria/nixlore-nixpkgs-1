@@ -1,49 +1,132 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/mediamtx: make more robust, reformat
-Date: Mon, 13 May 2024 21:50:20 +0000
-Message-ID: <311479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/mediamtx: make more robust, reformat
+Date: Mon, 13 May 2024 21:50:21 +0000
+Message-ID: <311479.patch.8e7ebfe4f568@nixpkgs.nixlore.dev>
+In-Reply-To: <311479@nixpkgs.nixlore.dev>
+References: <311479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311479/commits/8e7ebfe4f5683998642d2a934ecb9d074278125d
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-We're sleeping now until the timeout of the receive service is reached to check for its state since it might fail until the stream is available.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We're sleeping now until the timeout of the receive service is reached
+to check for its state since it might fail until the stream is
+available.
 ---
+ nixos/tests/mediamtx.nix | 95 +++++++++++++++++++++-------------------
+ 1 file changed, 49 insertions(+), 46 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311479
-base-commit: dcdbcb67ae1b69f700c22b98b85583a68f773587
+diff --git a/nixos/tests/mediamtx.nix b/nixos/tests/mediamtx.nix
+index 8cacd02631d9..f40c4a8cb583 100644
+--- a/nixos/tests/mediamtx.nix
++++ b/nixos/tests/mediamtx.nix
+@@ -1,57 +1,60 @@
+-import ./make-test-python.nix ({ pkgs, lib, ...} :
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
+ 
+-{
+-  name = "mediamtx";
+-  meta.maintainers = with lib.maintainers; [ fpletz ];
++  {
++    name = "mediamtx";
++    meta.maintainers = with lib.maintainers; [ fpletz ];
+ 
+-  nodes = {
+-    machine = { config, ... }: {
+-      services.mediamtx = {
+-        enable = true;
+-        settings = {
+-          metrics = true;
+-          paths.all.source = "publisher";
++    nodes = {
++      machine = {
++        services.mediamtx = {
++          enable = true;
++          settings = {
++            metrics = true;
++            paths.all.source = "publisher";
++          };
+         };
+-      };
+ 
+-      systemd.services.rtmp-publish = {
+-        description = "Publish an RTMP stream to mediamtx";
+-        after = [ "mediamtx.service" ];
+-        bindsTo = [ "mediamtx.service" ];
+-        wantedBy = [ "multi-user.target" ];
+-        serviceConfig = {
+-          DynamicUser = true;
+-          Restart = "on-failure";
+-          RestartSec = "1s";
+-          TimeoutStartSec = "10s";
+-          ExecStart = "${lib.getBin pkgs.ffmpeg-headless}/bin/ffmpeg -re -f lavfi -i smptebars=size=800x600:rate=10 -c libx264 -f flv rtmp://localhost:1935/test";
++        systemd.services.rtmp-publish = {
++          description = "Publish an RTMP stream to mediamtx";
++          after = [ "mediamtx.service" ];
++          bindsTo = [ "mediamtx.service" ];
++          wantedBy = [ "multi-user.target" ];
++          serviceConfig = {
++            DynamicUser = true;
++            Restart = "on-failure";
++            RestartSec = "1s";
++            TimeoutStartSec = "10s";
++            ExecStart = "${lib.getBin pkgs.ffmpeg-headless}/bin/ffmpeg -re -f lavfi -i smptebars=size=800x600:rate=10 -c libx264 -f flv rtmp://localhost:1935/test";
++          };
+         };
+-      };
+ 
+-      systemd.services.rtmp-receive = {
+-        description = "Receive an RTMP stream from mediamtx";
+-        after = [ "rtmp-publish.service" ];
+-        bindsTo = [ "rtmp-publish.service" ];
+-        wantedBy = [ "multi-user.target" ];
+-        serviceConfig = {
+-          DynamicUser = true;
+-          Restart = "on-failure";
+-          RestartSec = "1s";
+-          TimeoutStartSec = "10s";
+-          ExecStart = "${lib.getBin pkgs.ffmpeg-headless}/bin/ffmpeg -y -re -i rtmp://localhost:1935/test -f flv /dev/null";
++        systemd.services.rtmp-receive = {
++          description = "Receive an RTMP stream from mediamtx";
++          after = [ "rtmp-publish.service" ];
++          bindsTo = [ "rtmp-publish.service" ];
++          wantedBy = [ "multi-user.target" ];
++          serviceConfig = {
++            DynamicUser = true;
++            Restart = "on-failure";
++            RestartSec = "1s";
++            TimeoutStartSec = "10s";
++            ExecStart = "${lib.getBin pkgs.ffmpeg-headless}/bin/ffmpeg -y -re -i rtmp://localhost:1935/test -f flv /dev/null";
++          };
+         };
+       };
+     };
+-  };
+ 
+-  testScript = ''
+-    start_all()
++    testScript = ''
++      start_all()
+ 
+-    machine.wait_for_unit("mediamtx.service")
+-    machine.wait_for_unit("rtmp-publish.service")
+-    machine.wait_for_unit("rtmp-receive.service")
+-    machine.wait_for_open_port(9998)
+-    machine.succeed("curl http://localhost:9998/metrics | grep '^rtmp_conns.*state=\"publish\".*1$'")
+-    machine.succeed("curl http://localhost:9998/metrics | grep '^rtmp_conns.*state=\"read\".*1$'")
+-  '';
+-})
++      machine.wait_for_unit("mediamtx.service")
++      machine.wait_for_unit("rtmp-publish.service")
++      machine.sleep(10)
++      machine.wait_for_unit("rtmp-receive.service")
++      machine.wait_for_open_port(9998)
++      machine.succeed("curl http://localhost:9998/metrics | grep '^rtmp_conns.*state=\"publish\".*1$'")
++      machine.succeed("curl http://localhost:9998/metrics | grep '^rtmp_conns.*state=\"read\".*1$'")
++    '';
++  }
++)

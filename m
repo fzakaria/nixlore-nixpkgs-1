@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nghttp2: 1.61.0 -> 1.62.1
-Date: Mon, 13 May 2024 18:46:23 +0000
-Message-ID: <311441.patch.7b40ca9eb22f@nixpkgs.nixlore.dev>
-In-Reply-To: <311441@nixpkgs.nixlore.dev>
-References: <311441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocm{5,6}: use elfutils instead of abandoned libelf
+Date: Mon, 13 May 2024 18:53:18 +0000
+Message-ID: <311442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311441/commits/7b40ca9eb22f07d0696fdca0aa80884134af01f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311442
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nghttp2/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
-index 5566b0c8f67d..f69bd5a4451b 100644
---- a/pkgs/development/libraries/nghttp2/default.nix
-+++ b/pkgs/development/libraries/nghttp2/default.nix
-@@ -32,11 +32,11 @@ assert enableJemalloc -> enableApp;
- 
- stdenv.mkDerivation rec {
-   pname = "nghttp2";
--  version = "1.61.0";
-+  version = "1.62.1";
- 
-   src = fetchurl {
-     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-Toz37DLUxaQwlmJC1yA10lXNlHCodm1h7tegGQ3VRP0=";
-+    sha256 = "sha256-OWbsgv2n/DgFBtNyomDY2bbpRr5N6u8f7MGnS0gJrj0=";
-   };
- 
-   outputs = [ "out" "dev" "lib" "doc" "man" ];
-@@ -60,6 +60,10 @@ stdenv.mkDerivation rec {
-     (lib.enableFeature enableHttp3 "http3")
-   ];
- 
-+  env.NIX_CFLAGS_COMPILE = toString (lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
-+    "-faligned-allocation"
-+  ]);
-+
-   # Unit tests require CUnit and setting TZDIR environment variable
-   doCheck = enableTests;
-   nativeCheckInputs = lib.optionals (enableTests) [ cunit tzdata ];
+Switch from using unmaintained libelf to elfutils for the `rocmPackages_5.rocm-runtime` and `rocmPackages_6.rocm-runtime` packages.
+
+- https://github.com/NixOS/nixpkgs/issues/271473
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311442
+base-commit: cfda13b1632c0ca09f8f6021e5d6f1802c83bc44

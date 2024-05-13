@@ -1,15 +1,15 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.miasm: init at 0.1.5-unstable-2024-04-28
-Date: Mon, 13 May 2024 00:13:35 +0000
-Message-ID: <310791.merged.1715559215@nixpkgs.nixlore.dev>
-In-Reply-To: <310791@nixpkgs.nixlore.dev>
-References: <310791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goofcord: init at 1.4.2
+Date: Mon, 13 May 2024 00:16:23 +0000
+Message-ID: <310646.c2106426445@nixpkgs.nixlore.dev>
+In-Reply-To: <310646@nixpkgs.nixlore.dev>
+References: <310646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310646#issuecomment-2106426445
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a407b02ec1e782e3ce36ccfb6a95951d07324d36.
+Slightly-silly question: could we not build the application from source, rather than pull in upstream's `deb` packages?

@@ -1,21 +1,81 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] The Great JDK Exorcism
-Date: Mon, 13 May 2024 17:09:53 +0000
-Message-ID: <310466.c2108273445@nixpkgs.nixlore.dev>
-In-Reply-To: <310466@nixpkgs.nixlore.dev>
-References: <310466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.distributed: 2024.4.2 -> 2024.5.0
+Date: Mon, 13 May 2024 20:07:37 +0000
+Message-ID: <310551.c2108704576@nixpkgs.nixlore.dev>
+In-Reply-To: <310551@nixpkgs.nixlore.dev>
+References: <310551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#issuecomment-2108273445
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310551#issuecomment-2108704576
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool -- i like the direction as a prior Java Nix user.
-Let me know if there's a section you want specific review or feedback.
+Result of `nixpkgs-review pr 310551` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Given that I found that the JDK is by default not hermetic (it includes default search paths for JNI libraries) -- having so many variants is just a paper cut waiting to happen.
+  18 packages marked as broken and skipped:
 
-My vote (I know this is very anti-FOSS crowd) would be just to standardize on a single JDK within the nixpkgs (OpenJDK my preference) and offer all the other random variants through some overlay in nix-community.
-(headless, AOT, full & minimal could be offered within for the sole OpenJDK)
+- ome_zarr
+- ome_zarr.dist
+- python311Packages.dask-jobqueue
+- python311Packages.dask-jobqueue.dist
+- python311Packages.dask-yarn
+- python311Packages.dask-yarn.dist
+- python311Packages.ome-zarr
+- python311Packages.ome-zarr.dist
+- python311Packages.streamz
+- python311Packages.streamz.dist
+- python311Packages.tsfresh
+- python311Packages.tsfresh.dist
+- python312Packages.dask-yarn
+- python312Packages.dask-yarn.dist
+- python312Packages.ome-zarr
+- python312Packages.ome-zarr.dist
+- python312Packages.streamz
+- python312Packages.streamz.dist
+
+  42 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.dask-expr
+- python311Packages.dask-expr.dist
+- python311Packages.dask-gateway
+- python311Packages.dask-gateway.dist
+- python311Packages.dask-glm
+- python311Packages.dask-glm.dist
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python311Packages.dask-mpi
+- python311Packages.dask-mpi.dist
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.devito
+- python311Packages.devito.dist
+- python311Packages.distributed
+- python311Packages.distributed.dist
+- python311Packages.stumpy
+- python311Packages.stumpy.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-expr
+- python312Packages.dask-expr.dist
+- python312Packages.dask-gateway
+- python312Packages.dask-gateway.dist
+- python312Packages.dask-glm
+- python312Packages.dask-glm.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.devito
+- python312Packages.devito.dist
+- python312Packages.distributed
+- python312Packages.distributed.dist
+- python312Packages.stumpy
+- python312Packages.stumpy.dist

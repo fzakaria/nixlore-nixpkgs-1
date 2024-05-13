@@ -1,52 +1,123 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bevelbar: 22.06 -> 23.08
-Date: Mon, 13 May 2024 00:14:44 +0000
-Message-ID: <311206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bevelbar: move to by-name
+Date: Mon, 13 May 2024 00:14:45 +0000
+Message-ID: <311206.patch.2d8cfea95d51@nixpkgs.nixlore.dev>
+In-Reply-To: <311206@nixpkgs.nixlore.dev>
+References: <311206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311206/commits/2d8cfea95d5122d7776f0663c20bb4920e3ebe50
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- New release. No significant changes since last release. Changelog: https://www.uninformativ.de/git/bevelbar/log.html.
-- Add `updateScript` (see also #307275 and #311209).
-- Move to by-name.
-- Reformat with nixfmt-rfc-style and remove `with lib;`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/be/bevelbar/package.nix | 38 ++++++++++++++++++++++++++++
+ pkgs/tools/X11/bevelbar/default.nix  | 38 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 --
+ 3 files changed, 38 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/be/bevelbar/package.nix
+ delete mode 100644 pkgs/tools/X11/bevelbar/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311206
-base-commit: a407b02ec1e782e3ce36ccfb6a95951d07324d36
+diff --git a/pkgs/by-name/be/bevelbar/package.nix b/pkgs/by-name/be/bevelbar/package.nix
+new file mode 100644
+index 000000000000..7eab7a65e80a
+--- /dev/null
++++ b/pkgs/by-name/be/bevelbar/package.nix
+@@ -0,0 +1,38 @@
++{ lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  libX11,
++  libXft,
++  libXrandr,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bevelbar";
++  version = "22.06";
++
++  src = fetchurl {
++    url = "https://www.uninformativ.de/git/bevelbar/archives/bevelbar-v${finalAttrs.version}.tar.gz";
++    hash = "sha256-8ceFwQFHhJ1qEXJtzoDXU0XRgudaAfsoWq7LYgGEqsM=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libX11
++    libXft
++    libXrandr
++  ];
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  meta = with lib; {
++    homepage = "https://www.uninformativ.de/git/bevelbar/file/README.html";
++    description = "X11 status bar with beveled borders";
++    license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres neeasade ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/tools/X11/bevelbar/default.nix b/pkgs/tools/X11/bevelbar/default.nix
+deleted file mode 100644
+index 7eab7a65e80a..000000000000
+--- a/pkgs/tools/X11/bevelbar/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib,
+-  stdenv,
+-  fetchurl,
+-  pkg-config,
+-  libX11,
+-  libXft,
+-  libXrandr,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "bevelbar";
+-  version = "22.06";
+-
+-  src = fetchurl {
+-    url = "https://www.uninformativ.de/git/bevelbar/archives/bevelbar-v${finalAttrs.version}.tar.gz";
+-    hash = "sha256-8ceFwQFHhJ1qEXJtzoDXU0XRgudaAfsoWq7LYgGEqsM=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    libX11
+-    libXft
+-    libXrandr
+-  ];
+-
+-  makeFlags = [ "prefix=$(out)" ];
+-
+-  meta = with lib; {
+-    homepage = "https://www.uninformativ.de/git/bevelbar/file/README.html";
+-    description = "X11 status bar with beveled borders";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ AndersonTorres neeasade ];
+-    platforms = platforms.linux;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f133b168a9f..21455eba68db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6477,8 +6477,6 @@ with pkgs;
+ 
+   bfs = callPackage ../tools/system/bfs { };
+ 
+-  bevelbar = callPackage ../tools/X11/bevelbar { };
+-
+   bgs = callPackage ../tools/X11/bgs { };
+ 
+   bibclean = callPackage ../tools/typesetting/bibclean { };

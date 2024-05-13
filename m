@@ -1,118 +1,217 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.toml: unbreak
-Date: Mon, 13 May 2024 18:21:00 +0000
-Message-ID: <311431.patch.900dacfb7887@nixpkgs.nixlore.dev>
-In-Reply-To: <311431@nixpkgs.nixlore.dev>
-References: <311431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 1.28.0 -> 1.30.3
+Date: Mon, 13 May 2024 18:21:36 +0000
+Message-ID: <311423.c2108519063@nixpkgs.nixlore.dev>
+In-Reply-To: <311423@nixpkgs.nixlore.dev>
+References: <311423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311431/commits/900dacfb7887cac71264ea0df44cbd51870e6b8e
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311423#issuecomment-2108519063
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regression introduced by commit 199efdb1dead77efa41fbed267cdb1285f907000
----
- pkgs/development/lua-modules/overrides.nix |  8 +++--
- pkgs/development/lua-modules/toml.patch    | 37 ++++++++++++++--------
- 2 files changed, 28 insertions(+), 17 deletions(-)
+Result of `nixpkgs-review pr 311423` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index ddda6aeb63ab..7eea1ba9930c 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -709,9 +709,11 @@ in
-     propagatedBuildInputs = oa.propagatedBuildInputs ++ [ sol2 ];
- 
-     postPatch = ''
--      substituteInPlace CMakeLists.txt --replace-fail \
--        "TOML_PLUS_PLUS_SRC" \
--        "${tomlplusplus.src}"
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail "TOML_PLUS_PLUS_SRC" "${tomlplusplus.src}/include/toml++" \
-+        --replace-fail "MAGIC_ENUM_SRC" "${magic-enum.src}/include/magic_enum"
-+
-+      cat CMakeLists.txt
-     '';
-   });
- 
-diff --git a/pkgs/development/lua-modules/toml.patch b/pkgs/development/lua-modules/toml.patch
-index db09dd66db5e..e04fc5d630f9 100644
---- a/pkgs/development/lua-modules/toml.patch
-+++ b/pkgs/development/lua-modules/toml.patch
-@@ -1,16 +1,16 @@
- diff --git a/CMakeLists.txt b/CMakeLists.txt
--index faae37a..6990d4a 100644
-+index ab3884c..c0fd356 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
--@@ -38,26 +38,17 @@ include(FetchContent)
-+@@ -38,32 +38,23 @@ include(FetchContent)
-  
-  FetchContent_Declare(
-  	${TOML++}
- -	GIT_REPOSITORY "https://github.com/marzer/tomlplusplus.git"
- -	GIT_SHALLOW ON
- -    GIT_SUBMODULES ""
---	GIT_TAG "v3.4.0"
--+      DOWNLOAD_COMMAND true
-+-	GIT_TAG "v3.3.0"
-++  DOWNLOAD_COMMAND true
-  )
-  
-  FetchContent_Declare(
-@@ -19,7 +19,7 @@ index faae37a..6990d4a 100644
- -	GIT_SHALLOW ON
- -    GIT_SUBMODULES ""
- -	GIT_TAG "v3.3.0"
--+      DOWNLOAD_COMMAND true
-++  DOWNLOAD_COMMAND true
-  )
-  
-  FetchContent_Declare(
-@@ -27,26 +27,35 @@ index faae37a..6990d4a 100644
- -	GIT_REPOSITORY "https://github.com/Neargye/magic_enum.git"
- -	GIT_SHALLOW ON
- -    GIT_SUBMODULES ""
---	GIT_TAG "v0.9.5"
--+      DOWNLOAD_COMMAND true
-+-	GIT_TAG "v0.8.2"
-++  DOWNLOAD_COMMAND true
-  )
-  
-  FetchContent_GetProperties(${TOML++})
--@@ -112,7 +103,7 @@ if(NOT LUA_INCLUDE_DIR OR (WIN32 AND NOT LUA_LIBRARIES))
-+ if(NOT ${TOML++}_POPULATED)
-+     message(STATUS "Cloning ${TOML++}")
-+-	FetchContent_Populate(${TOML++}) 
-++	FetchContent_Populate(${TOML++})
-+     FetchContent_MakeAvailable(${TOML++})
-+ endif()
-+ 
-+@@ -113,7 +104,7 @@ if(NOT LUA_INCLUDE_DIR OR (WIN32 AND NOT LUA_LIBRARIES))
-      find_package(Lua)
-  endif()
-  
- -include_directories(${LUA_INCLUDE_DIR} src src/include ${${TOML++}_SOURCE_DIR} ${${SOL2}_SOURCE_DIR}/include ${${MAGIC_ENUM}_SOURCE_DIR}/include)
--+include_directories(${LUA_INCLUDE_DIR} src src/include TOML_PLUS_PLUS_SRC ${${SOL2}_SOURCE_DIR}/include MAGIC_ENUM_SRC/include)
-++include_directories(${LUA_INCLUDE_DIR} src src/include TOML_PLUS_PLUS_SRC ${${SOL2}_SOURCE_DIR}/include MAGIC_ENUM_SRC)
-  
-  set(SOURCES
-      src/toml.cpp
--@@ -129,7 +120,7 @@ source_group(src FILES ${SOURCES})
-- if(WIN32 AND "${CMAKE_CXX_COMPILER_ID}" MATCHES "Clang" OR MSVC)
-+@@ -129,8 +120,8 @@ source_group(src FILES ${SOURCES})
-+ 
-+ if(WIN32 AND "${CMAKE_CXX_COMPILER_ID}" MATCHES "Clang")
-  	target_link_options(toml.lua PUBLIC ${PROJECT_SOURCE_DIR}\\libs\\lua51.lib)
-- else() 
---    target_link_libraries(toml.lua ${LUA_LIBRARIES} tomlplusplus::tomlplusplus)    
--+    target_link_libraries(toml.lua ${LUA_LIBRARIES} tomlplusplus)
-+-else() 
-+-    target_link_libraries(toml.lua ${LUA_LIBRARIES})    
-++else()
-++    target_link_libraries(toml.lua ${LUA_LIBRARIES})
-  endif()
-  
-  if (LINK_FLAGS)
+  6 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+
+  6 packages failed to build:
+
+- private-gpt
+- private-gpt.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+  181 packages built:
+
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- imaginer
+- llm (python311Packages.llm)
+- llm.dist (python311Packages.llm.dist)
+- open-interpreter (python311Packages.open-interpreter)
+- open-interpreter.dist (python311Packages.open-interpreter.dist)
+- openai (python311Packages.openai)
+- openai.dist (python311Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+- python312Packages.openai
+- python312Packages.openai.dist
+- shell-genie
+- shell-genie.dist
+- shell-gpt
+- shell-gpt.dist

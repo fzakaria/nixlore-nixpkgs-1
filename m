@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svelte-language-server: Use buildNpmPackage
-Date: Mon, 13 May 2024 13:21:50 +0000
-Message-ID: <311260.rc1598469272@nixpkgs.nixlore.dev>
-In-Reply-To: <311260.patch.a46ce7c77d9d@nixpkgs.nixlore.dev>
-References: <311260@nixpkgs.nixlore.dev> <311260.patch.a46ce7c77d9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.androidtvremote2: 0.0.15 -> 0.1.1
+Date: Mon, 13 May 2024 13:22:01 +0000
+Message-ID: <311323.r2052690636@nixpkgs.nixlore.dev>
+In-Reply-To: <311323@nixpkgs.nixlore.dev>
+References: <311323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311260#discussion_r1598469272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311323#pullrequestreview-2052690636
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sv/svelte-language-server/package.nix b/pkgs/by-name/sv/svelte-language-server/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  '';
-> +
-> +  dontNpmBuild = true;
-> +
-> +  passthru.updateScript = ./update.sh;
-> +
-> +  meta = {
-> +    description = "A language server (implementing the language server protocol) for Svelte.";
+Approved.
 
-```suggestion
-    description = "Language server (implementing the language server protocol) for Svelte";
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

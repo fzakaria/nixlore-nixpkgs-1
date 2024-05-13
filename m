@@ -1,207 +1,132 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] doc: make ./doc-support/lib-function-docs.nix callPackage style
-Date: Mon, 13 May 2024 20:23:08 +0000
-Message-ID: <311459.patch.87b8931d74d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] doc: extract epub manual stub into its own package
+Date: Mon, 13 May 2024 20:23:09 +0000
+Message-ID: <311459.patch.ee6a243ea401@nixpkgs.nixlore.dev>
 In-Reply-To: <311459@nixpkgs.nixlore.dev>
 References: <311459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311459/commits/87b8931d74d9e744a16a00503003a46584f03b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311459/commits/ee6a243ea4014753ee3606781c190c5836414d32
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move `libsets` over to it, since it's the only user.
-
-Format with `nixfmt` since we're changing it so dramatically.
 ---
- doc/default.nix                       |  27 +-----
- doc/doc-support/lib-function-docs.nix | 115 +++++++++++++++++++++++---
- 2 files changed, 108 insertions(+), 34 deletions(-)
+ doc/default.nix          | 42 +------------------------------
+ doc/doc-support/epub.nix | 53 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 54 insertions(+), 41 deletions(-)
+ create mode 100644 doc/doc-support/epub.nix
 
 diff --git a/doc/default.nix b/doc/default.nix
-index 6492d78601c8..fe6fd477348b 100644
+index fe6fd477348b..7aa5760b02f7 100644
 --- a/doc/default.nix
 +++ b/doc/default.nix
-@@ -1,34 +1,13 @@
- { pkgs ? (import ./.. { }), nixpkgs ? { }}:
- let
--  inherit (pkgs) lib;
-+  inherit (pkgs) lib callPackage;
-   inherit (lib) hasPrefix removePrefix;
-   fs = lib.fileset;
- 
-   common = import ./common.nix;
- 
--  lib-docs = import ./doc-support/lib-function-docs.nix {
--    inherit pkgs nixpkgs;
--    libsets = [
--      { name = "asserts"; description = "assertion functions"; }
--      { name = "attrsets"; description = "attribute set functions"; }
--      { name = "strings"; description = "string manipulation functions"; }
--      { name = "versions"; description = "version string functions"; }
--      { name = "trivial"; description = "miscellaneous functions"; }
--      { name = "fixedPoints"; baseName = "fixed-points"; description = "explicit recursion functions"; }
--      { name = "lists"; description = "list manipulation functions"; }
--      { name = "debug"; description = "debugging functions"; }
--      { name = "options"; description = "NixOS / nixpkgs option handling"; }
--      { name = "path"; description = "path functions"; }
--      { name = "filesystem"; description = "filesystem functions"; }
--      { name = "fileset"; description = "file set functions"; }
--      { name = "sources"; description = "source filtering functions"; }
--      { name = "cli"; description = "command-line serialization functions"; }
--      { name = "generators"; description = "functions that create file formats from nix data structures"; }
--      { name = "gvariant"; description = "GVariant formatted string serialization functions"; }
--      { name = "customisation"; description = "Functions to customise (derivation-related) functions, derivatons, or attribute sets"; }
--      { name = "meta"; description = "functions for derivation metadata"; }
--      { name = "derivations"; description = "miscellaneous derivation-specific functions"; }
--    ];
-+  lib-docs = callPackage ./doc-support/lib-function-docs.nix {
-+    inherit nixpkgs;
+@@ -10,47 +10,7 @@ let
+     inherit nixpkgs;
    };
  
-   epub = pkgs.runCommand "manual.epub" {
-diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
-index 9e1fdedd2cb9..b1c197ae1627 100644
---- a/doc/doc-support/lib-function-docs.nix
-+++ b/doc/doc-support/lib-function-docs.nix
-@@ -1,23 +1,111 @@
- # Generates the documentation for library functions via nixdoc.
- 
--{ pkgs, nixpkgs, libsets }:
+-  epub = pkgs.runCommand "manual.epub" {
+-    nativeBuildInputs = with pkgs; [ libxslt zip ];
 -
--with pkgs;
+-    epub = ''
+-      <book xmlns="http://docbook.org/ns/docbook"
+-            xmlns:xlink="http://www.w3.org/1999/xlink"
+-            version="5.0"
+-            xml:id="nixpkgs-manual">
+-        <info>
+-          <title>Nixpkgs Manual</title>
+-          <subtitle>Version ${pkgs.lib.version}</subtitle>
+-        </info>
+-        <chapter>
+-          <title>Temporarily unavailable</title>
+-          <para>
+-            The Nixpkgs manual is currently not available in EPUB format,
+-            please use the <link xlink:href="https://nixos.org/nixpkgs/manual">HTML manual</link>
+-            instead.
+-          </para>
+-          <para>
+-            If you've used the EPUB manual in the past and it has been useful to you, please
+-            <link xlink:href="https://github.com/NixOS/nixpkgs/issues/237234">let us know</link>.
+-          </para>
+-        </chapter>
+-      </book>
+-    '';
+-
+-    passAsFile = [ "epub" ];
+-  } ''
+-    mkdir scratch
+-    xsltproc \
+-      --param chapter.autolabel 0 \
+-      --nonet \
+-      --output scratch/ \
+-      ${pkgs.docbook_xsl_ns}/xml/xsl/docbook/epub/docbook.xsl \
+-      $epubPath
+-
+-    echo "application/epub+zip" > mimetype
+-    zip -0Xq -b "$TMPDIR" "$out" mimetype
+-    cd scratch && zip -Xr9D -b "$TMPDIR" "$out" *
+-  '';
++  epub = callPackage ./doc-support/epub.nix { };
+ 
+   # NB: This file describes the Nixpkgs manual, which happens to use module
+   #     docs infra originally developed for NixOS.
+diff --git a/doc/doc-support/epub.nix b/doc/doc-support/epub.nix
+new file mode 100644
+index 000000000000..b916d3579880
+--- /dev/null
++++ b/doc/doc-support/epub.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
-+  stdenvNoCC,
-+  nixdoc,
-+  nix,
-+  nixpkgs ? { },
-+  libsets ? [
-+    {
-+      name = "asserts";
-+      description = "assertion functions";
-+    }
-+    {
-+      name = "attrsets";
-+      description = "attribute set functions";
-+    }
-+    {
-+      name = "strings";
-+      description = "string manipulation functions";
-+    }
-+    {
-+      name = "versions";
-+      description = "version string functions";
-+    }
-+    {
-+      name = "trivial";
-+      description = "miscellaneous functions";
-+    }
-+    {
-+      name = "fixedPoints";
-+      baseName = "fixed-points";
-+      description = "explicit recursion functions";
-+    }
-+    {
-+      name = "lists";
-+      description = "list manipulation functions";
-+    }
-+    {
-+      name = "debug";
-+      description = "debugging functions";
-+    }
-+    {
-+      name = "options";
-+      description = "NixOS / nixpkgs option handling";
-+    }
-+    {
-+      name = "path";
-+      description = "path functions";
-+    }
-+    {
-+      name = "filesystem";
-+      description = "filesystem functions";
-+    }
-+    {
-+      name = "fileset";
-+      description = "file set functions";
-+    }
-+    {
-+      name = "sources";
-+      description = "source filtering functions";
-+    }
-+    {
-+      name = "cli";
-+      description = "command-line serialization functions";
-+    }
-+    {
-+      name = "generators";
-+      description = "functions that create file formats from nix data structures";
-+    }
-+    {
-+      name = "gvariant";
-+      description = "GVariant formatted string serialization functions";
-+    }
-+    {
-+      name = "customisation";
-+      description = "Functions to customise (derivation-related) functions, derivatons, or attribute sets";
-+    }
-+    {
-+      name = "meta";
-+      description = "functions for derivation metadata";
-+    }
-+    {
-+      name = "derivations";
-+      description = "miscellaneous derivation-specific functions";
-+    }
-+  ],
++  runCommand,
++  docbook_xsl_ns,
++  libxslt,
++  zip,
 +}:
- 
--stdenv.mkDerivation {
-+stdenvNoCC.mkDerivation {
-   name = "nixpkgs-lib-docs";
--  src = pkgs.lib.fileset.toSource {
++runCommand "manual.epub"
++  {
++    nativeBuildInputs = [
++      libxslt
++      zip
++    ];
 +
-+  src = lib.fileset.toSource {
-     root = ../..;
-     fileset = ../../lib;
-   };
- 
--  buildInputs = [ nixdoc nix ];
-+  buildInputs = [
-+    nixdoc
-+    nix
-+  ];
++    epub = ''
++      <book xmlns="http://docbook.org/ns/docbook"
++            xmlns:xlink="http://www.w3.org/1999/xlink"
++            version="5.0"
++            xml:id="nixpkgs-manual">
++        <info>
++          <title>Nixpkgs Manual</title>
++          <subtitle>Version ${lib.version}</subtitle>
++        </info>
++        <chapter>
++          <title>Temporarily unavailable</title>
++          <para>
++            The Nixpkgs manual is currently not available in EPUB format,
++            please use the <link xlink:href="https://nixos.org/nixpkgs/manual">HTML manual</link>
++            instead.
++          </para>
++          <para>
++            If you've used the EPUB manual in the past and it has been useful to you, please
++            <link xlink:href="https://github.com/NixOS/nixpkgs/issues/237234">let us know</link>.
++          </para>
++        </chapter>
++      </book>
++    '';
 +
-   installPhase = ''
-     export NIX_STATE_DIR=$(mktemp -d)
-     nix-instantiate --eval --strict --json ${./lib-function-locations.nix} \
-       --arg nixpkgsPath "./." \
-       --argstr revision ${nixpkgs.rev or "master"} \
--      --argstr libsetsJSON ${pkgs.lib.escapeShellArg (builtins.toJSON libsets)} \
-+      --argstr libsetsJSON ${lib.escapeShellArg (builtins.toJSON libsets)} \
-       > locations.json
- 
-     function docgen {
-@@ -39,9 +127,16 @@ stdenv.mkDerivation {
-     ```{=include=} sections auto-id-prefix=auto-generated
-     EOF
- 
--    ${lib.concatMapStrings ({ name, baseName ? name, description }: ''
--      docgen ${name} ${baseName} ${lib.escapeShellArg description}
--    '') libsets}
-+    ${lib.concatMapStrings (
-+      {
-+        name,
-+        baseName ? name,
-+        description,
-+      }:
-+      ''
-+        docgen ${name} ${baseName} ${lib.escapeShellArg description}
-+      ''
-+    ) libsets}
- 
-     echo '```' >> "$out/index.md"
-   '';
++    passAsFile = [ "epub" ];
++  }
++  ''
++    mkdir scratch
++    xsltproc \
++      --param chapter.autolabel 0 \
++      --nonet \
++      --output scratch/ \
++      ${docbook_xsl_ns}/xml/xsl/docbook/epub/docbook.xsl \
++      $epubPath
++
++    echo "application/epub+zip" > mimetype
++    zip -0Xq -b "$TMPDIR" "$out" mimetype
++    cd scratch && zip -Xr9D -b "$TMPDIR" "$out" *
++  ''

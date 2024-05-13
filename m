@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyplot: 1.6.2 -> 1.6.4
-Date: Mon, 13 May 2024 15:06:01 +0000
-Message-ID: <311248.merged.1715612761@nixpkgs.nixlore.dev>
-In-Reply-To: <311248@nixpkgs.nixlore.dev>
-References: <311248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2024-05-03 -> 0.4.0-unstable-2024-05-10
+Date: Mon, 13 May 2024 15:07:44 +0000
+Message-ID: <311234.r2052984697@nixpkgs.nixlore.dev>
+In-Reply-To: <311234@nixpkgs.nixlore.dev>
+References: <311234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311234#pullrequestreview-2052984697
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14bd186deaeabc47a351b9088c9c542ce8dda2f7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

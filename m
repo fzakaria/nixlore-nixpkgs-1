@@ -1,84 +1,97 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pyfaidx: refactor
-Date: Mon, 13 May 2024 18:39:04 +0000
-Message-ID: <311440.patch.b1ada7d9ccc1@nixpkgs.nixlore.dev>
-In-Reply-To: <311440@nixpkgs.nixlore.dev>
-References: <311440@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pygame-sdl2: reformat with nixfmt-rfc-style, modernize
+Date: Mon, 13 May 2024 18:39:05 +0000
+Message-ID: <311439.patch.3ac42f62c70e@nixpkgs.nixlore.dev>
+In-Reply-To: <311439@nixpkgs.nixlore.dev>
+References: <311439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311440/commits/b1ada7d9ccc106355441f8f5c4114b89c3362fd2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311439/commits/3ac42f62c70eb9613f49458c5f3ab0ecdea8a9d8
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyfaidx/default.nix        | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ .../python-modules/pygame-sdl2/default.nix    | 53 ++++++++++++-------
+ 1 file changed, 34 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfaidx/default.nix b/pkgs/development/python-modules/pyfaidx/default.nix
-index 4999b1dcddf9..c0a5dbd5589b 100644
---- a/pkgs/development/python-modules/pyfaidx/default.nix
-+++ b/pkgs/development/python-modules/pyfaidx/default.nix
-@@ -1,39 +1,38 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, glibcLocales
- , importlib-metadata
--, nose
- , numpy
-+, pytestCheckHook
-+, pythonOlder
- , setuptools
- , setuptools-scm
--, six
--, glibcLocales
--, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "pyfaidx";
-   version = "0.8.1.1";
--  format = "pyproject";
-+  pyproject = true;
+diff --git a/pkgs/development/python-modules/pygame-sdl2/default.nix b/pkgs/development/python-modules/pygame-sdl2/default.nix
+index 825b3db76812..8d8c5dee83a6 100644
+--- a/pkgs/development/python-modules/pygame-sdl2/default.nix
++++ b/pkgs/development/python-modules/pygame-sdl2/default.nix
+@@ -1,12 +1,28 @@
+-{ lib, buildPythonPackage, fetchurl, isPy27, renpy
+-, cython_0, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer, libjpeg, libpng, setuptools }:
+-
+-buildPythonPackage rec {
++{
++  lib,
++  buildPythonPackage,
++  fetchurl,
++  isPy27,
++  renpy,
++  cython_0,
++  SDL2,
++  SDL2_image,
++  SDL2_ttf,
++  SDL2_mixer,
++  libjpeg,
++  libpng,
++  setuptools,
++}:
++let
+   pname = "pygame-sdl2";
+   version = "2.1.0";
+-  pyproject = true;
+   renpy_version = renpy.base_version;
++in
 +
-+  disabled = pythonOlder "3.7";
++buildPythonPackage {
++  inherit pname version;
+   name = "${pname}-${version}-${renpy_version}";
++  pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-bwSCNSYZ8sxWADyiIyG9sNB2S2VnlbweQGKx+psIaGs=";
-   };
+   src = fetchurl {
+     url = "https://www.renpy.org/dl/${renpy_version}/pygame_sdl2-${version}+renpy${renpy_version}.tar.gz";
+@@ -24,27 +40,26 @@ buildPythonPackage rec {
+   '';
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
+   nativeBuildInputs = [
+-    SDL2.dev cython_0 setuptools
++    SDL2.dev
++    cython_0
++    setuptools
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     importlib-metadata
--    six
+   buildInputs = [
+-    SDL2 SDL2_image SDL2_ttf SDL2_mixer
+-    libjpeg libpng
++    SDL2
++    SDL2_image
++    SDL2_ttf
++    SDL2_mixer
++    libjpeg
++    libpng
    ];
  
-   nativeCheckInputs = [
-     glibcLocales
--    nose
-     numpy
-     pytestCheckHook
-   ];
-@@ -48,10 +47,11 @@ buildPythonPackage rec {
-   ];
+-
+   doCheck = isPy27; # python3 tests are non-functional
  
-   meta = with lib; {
--    homepage = "https://github.com/mdshw5/pyfaidx";
-     description = "Python classes for indexing, retrieval, and in-place modification of FASTA files using a samtools compatible index";
--    mainProgram = "faidx";
-+    homepage = "https://github.com/mdshw5/pyfaidx";
-+    changelog = "https://github.com/mdshw5/pyfaidx/releases/tag/v${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ jbedo ];
-+    mainProgram = "faidx";
+-  postInstall = ''
+-    ( cd "$out"/include/python*/ ;
+-      ln -s pygame-sdl2 pygame_sdl2 || true ; )
+-  '';
+-
+-  meta = with lib; {
++  meta = {
+     description = "A reimplementation of parts of pygame API using SDL2";
+-    homepage    = "https://github.com/renpy/pygame_sdl2";
+-    # Some parts are also available under Zlib License
+-    license     = licenses.lgpl2;
+-    maintainers = with maintainers; [ raskin ];
++    homepage = "https://github.com/renpy/pygame_sdl2";
++    license = with lib.licenses; [ lgpl2 zlib ];
++    maintainers = with lib.maintainers; [ raskin ];
    };
  }

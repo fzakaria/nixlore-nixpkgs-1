@@ -1,50 +1,98 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbgate: init at 5.2.8
-Date: Mon, 13 May 2024 16:13:11 +0000
-Message-ID: <311405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbgate: init at 5.2.8
+Date: Mon, 13 May 2024 16:13:12 +0000
+Message-ID: <311405.patch.481f0b1409e5@nixpkgs.nixlore.dev>
+In-Reply-To: <311405@nixpkgs.nixlore.dev>
+References: <311405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311405/commits/481f0b1409e555a0e79bcd2e74696de1aa6c2f93
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #306756
-
-[Release notes](https://github.com/dbgate/dbgate/releases/tag/v5.2.8)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/db/dbgate/package.nix | 73 ++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/db/dbgate/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311405
-base-commit: 8b9c6a3bb48bfac8895e114da81e5d6216efa027
+diff --git a/pkgs/by-name/db/dbgate/package.nix b/pkgs/by-name/db/dbgate/package.nix
+new file mode 100644
+index 000000000000..55d443019a05
+--- /dev/null
++++ b/pkgs/by-name/db/dbgate/package.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  undmg,
++  appimageTools,
++}:
++let
++  pname = "dbgate";
++  version = "5.2.8";
++  src =
++    fetchurl
++      {
++        aarch64-linux = {
++          url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-linux_arm64.AppImage";
++          hash = "sha256-gxojSSk7prhnd9fy56B9H+Cj6COBLc7xPfV8dTvSO0c=";
++        };
++        x86_64-linux = {
++          url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-linux_x86_64.AppImage";
++          hash = "sha256-/Vfd0R+Mzx1CJKkC7dj99pbuuyh8PJtbYlH3wtwVxSM=";
++        };
++        x86_64-darwin = {
++          url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-mac_x64.dmg";
++          hash = "sha256-1kC5CNgD3KGR3nd14cBHhYKCThualLKR3CE4KGKh/Hs=";
++        };
++      }
++      .${stdenv.system} or (throw "dbgate: ${stdenv.system} is unsupported.");
++
++  meta = with lib; {
++    description = "Database manager for MySQL, PostgreSQL, SQL Server, MongoDB, SQLite and others.";
++    homepage = "https://github.com/dbgate/dbgate";
++    license = licenses.mit;
++    maintainers = with maintainers; [ luftmensch-luftmensch ];
++    changelog = "https://github.com/dbgate/dbgate/blob/master/CHANGELOG.md";
++    mainProgram = "dbgate";
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++      "aarch64-linux"
++    ];
++
++    sourceProvenance = [ sourceTypes.binaryNativeCode ];
++  };
++in
++if stdenv.isDarwin then
++  stdenv.mkDerivation {
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
++
++    sourceRoot = ".";
++
++    nativeBuildInputs = [ undmg ];
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/Applications
++      cp -r *.app $out/Applications
++      runHook postInstall
++    '';
++  }
++else
++  appimageTools.wrapType2 {
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
++  }

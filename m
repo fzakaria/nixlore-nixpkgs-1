@@ -1,31 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: add build date
-Date: Mon, 13 May 2024 13:40:54 +0000
-Message-ID: <311345.rc1598499035@nixpkgs.nixlore.dev>
-In-Reply-To: <311345.patch.aecc8aa7b827@nixpkgs.nixlore.dev>
-References: <311345@nixpkgs.nixlore.dev> <311345.patch.aecc8aa7b827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytrydan: 0.6.0 -> 0.6.1
+Date: Mon, 13 May 2024 13:40:55 +0000
+Message-ID: <311099.merged.1715607655@nixpkgs.nixlore.dev>
+In-Reply-To: <311099@nixpkgs.nixlore.dev>
+References: <311099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311345#discussion_r1598499035
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311099
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
-> @@ -17,7 +17,13 @@ buildGoModule rec {
-> [...]
->      rev = "v${version}";
-> -    hash = "sha256-IanaxFhD0nAabr9w6ARCVie+sYW9bvgHoahsuHQYeqE=";
-> +    hash = "sha256-UmGyIZk5s5A8ModafWMZqeJHdZ4fa+hAHi62pdlfJ8I=";
-> +    leaveDotGit = true;
-> +    postFetch = ''
-> +      cd "$out"
-> +      git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE
-> +      find "$out" -name .git -print0 | xargs -0 rm -rf
-
-```suggestion
-      rm -rf $out/.git
-```
-
-Wouldn't this do the same?
+Merged into master as 3fa576b734ccf09989bbc46af65d2db6b3087529.

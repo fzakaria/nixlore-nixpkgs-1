@@ -1,30 +1,15 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.hashing: jailbreak on 9.8
-Date: Mon, 13 May 2024 16:07:46 +0000
-Message-ID: <311403.patch.551e05be6a7e@nixpkgs.nixlore.dev>
-In-Reply-To: <311403@nixpkgs.nixlore.dev>
-References: <311403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bb: fix bulid by setting C std to c89
+Date: Mon, 13 May 2024 16:08:20 +0000
+Message-ID: <311302.c2108113443@nixpkgs.nixlore.dev>
+In-Reply-To: <311302@nixpkgs.nixlore.dev>
+References: <311302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311403/commits/551e05be6a7eef97847ef04cad95c82f4a2c6df1
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311302#issuecomment-2108113443
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 9a26c60a967e..48543d27f2db 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -94,6 +94,7 @@ self: super: {
-   diagrams-svg = doJailbreak super.diagrams-svg;  # base <4.19, text <2.1
-   generics-sop = doJailbreak super.generics-sop_0_5_1_4; # th-abstraction >=0.6 && <0.7
-   ghc-trace-events = doJailbreak super.ghc-trace-events; # text < 2.1, bytestring < 0.12, base < 4.19
-+  hashing = doJailbreak super.hashing; # bytestring <0.12
-   json-sop = doJailbreak super.json-sop; # aeson <2.2, base <4.19, text <2.1
-   primitive-unlifted = doJailbreak super.primitive-unlifted; # bytestring < 0.12
-   statestack = doJailbreak super.statestack; # base < 4.19
+This breaks the build on Linux, though.

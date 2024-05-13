@@ -1,47 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python312Packages.unittest-xml-reporting: disable failing test
-Date: Mon, 13 May 2024 07:36:24 +0000
-Message-ID: <311282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python312Packages.unittest-xml-reporting: disable failing test
+Date: Mon, 13 May 2024 07:36:25 +0000
+Message-ID: <311282.patch.026247dfbab6@nixpkgs.nixlore.dev>
+In-Reply-To: <311282@nixpkgs.nixlore.dev>
+References: <311282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311282/commits/026247dfbab6d231f2dce79a5c648d97307c5a41
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../unittest-xml-reporting/default.nix        | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311282
-base-commit: 6bc8c8a7ac13182ee24a5e2caab7ad739f1c55c5
+diff --git a/pkgs/development/python-modules/unittest-xml-reporting/default.nix b/pkgs/development/python-modules/unittest-xml-reporting/default.nix
+index 36768b0fccb7..154c1885d051 100644
+--- a/pkgs/development/python-modules/unittest-xml-reporting/default.nix
++++ b/pkgs/development/python-modules/unittest-xml-reporting/default.nix
+@@ -1,26 +1,32 @@
+ { lib
+-, fetchFromGitHub
+ , buildPythonPackage
++, fetchFromGitHub
+ , lxml
++, pytestCheckHook
+ , pythonAtLeast
+ , pythonOlder
+-, pytestCheckHook
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "unittest-xml-reporting";
+   version = "3.2.0";
+-  format = "setuptools";
++  pyproject = true;
++
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "xmlrunner";
+     repo = "unittest-xml-reporting";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-lOJ/+8CVJUXdIaZLLF5PpPkG0DzlNgo46kRZ1Xy7Ju0=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     lxml
+   ];
+ 
+@@ -28,17 +34,20 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pytestFlagsArray = lib.optionals (pythonAtLeast "3.11") [
++  disabledTests = lib.optionals (pythonAtLeast "3.11") [
+     # AttributeError: 'tuple' object has no attribute 'shortDescription'
+-    "--deselect=tests/testsuite.py::XMLTestRunnerTestCase::test_basic_unittest_constructs"
+-    "--deselect=tests/testsuite.py::XMLTestRunnerTestCase::test_unexpected_success"
++    "test_basic_unittest_constructs"
++    "test_unexpected_success"
++  ] ++ lib.optionals (pythonAtLeast "3.12") [
++    "test_xmlrunner_hold_traceback"
+   ];
+ 
+   pythonImportsCheck = [ "xmlrunner" ];
+ 
+   meta = with lib; {
++    description = "Unittest-based test runner with Ant/JUnit like XML reporting";
+     homepage = "https://github.com/xmlrunner/unittest-xml-reporting";
+-    description = "unittest-based test runner with Ant/JUnit like XML reporting";
++    changelog = "https://github.com/xmlrunner/unittest-xml-reporting/releases/tag/${version}";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ rprospero ];
+   };

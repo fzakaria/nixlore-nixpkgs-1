@@ -1,12 +1,12 @@
 From: "ChocolateLoverRaj" <ChocolateLoverRaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tabby-terminal: init at 1.0.207
-Date: Sun, 12 May 2024 22:39:03 +0000
-Message-ID: <303924.rc1597727829@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 01:02:48 +0000
+Message-ID: <303924.rc1597769742@nixpkgs.nixlore.dev>
 In-Reply-To: <303924.rc1597560216@nixpkgs.nixlore.dev>
 References: <303924@nixpkgs.nixlore.dev> <303924.rc1597560216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1597727829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1597769742
 X-GitHub-Login: ChocolateLoverRaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  ChlorideCull = {
 
-Something happened when I merged master branch. I will rebase instead to fix up any strangeness.
+maintainers list is fixed and branch is up-to-date

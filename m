@@ -1,37 +1,17 @@
-From: "lebensterben" <lebensterben@users.noreply.github.com>
+From: "whitespire" <whitespire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_`gnomeExtensions.pip-on-top`_7_=E2=86=92_8?=
-Date: Mon, 13 May 2024 19:46:55 +0000
-Message-ID: <311452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 10.23.5 -> 11.1.0
+Date: Mon, 13 May 2024 19:47:20 +0000
+Message-ID: <311445.c2108673185@nixpkgs.nixlore.dev>
+In-Reply-To: <311445@nixpkgs.nixlore.dev>
+References: <311445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311452
-X-GitHub-Login: lebensterben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311445#issuecomment-2108673185
+X-GitHub-Login: whitespire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `gnomeExtensions.pip-on-top`
-- Latest released version: 8
+> The commit message not the PR title. You should be able to change it with the command `git commit --amend --allow-empty -m "postman: 10.23.5 -> 11.1.0"`.
 
-- Current version on the unstable channel: 7
-- Current version on the stable/release channel: 7
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@SebTM @amaxine
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/311452
+Whoops, my bad

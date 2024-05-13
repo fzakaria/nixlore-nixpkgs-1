@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_24: 24.0.5 -> 24.0.9
-Date: Mon, 13 May 2024 21:25:11 +0000
-Message-ID: <311392.r2053853469@nixpkgs.nixlore.dev>
-In-Reply-To: <311392@nixpkgs.nixlore.dev>
-References: <311392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.toml: unbreak
+Date: Mon, 13 May 2024 21:27:53 +0000
+Message-ID: <311431.merged.1715635673@nixpkgs.nixlore.dev>
+In-Reply-To: <311431@nixpkgs.nixlore.dev>
+References: <311431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311392#pullrequestreview-2053853469
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311431
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Merged into master as 947605680689e16c3d99eed79fa72da26c91a00a.

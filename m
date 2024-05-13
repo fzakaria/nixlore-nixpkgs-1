@@ -1,19 +1,16 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
-Date: Mon, 13 May 2024 09:44:39 +0000
-Message-ID: <309595.r2052206007@nixpkgs.nixlore.dev>
-In-Reply-To: <309595@nixpkgs.nixlore.dev>
-References: <309595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: 1.21.9 -> 1.21.10
+Date: Mon, 13 May 2024 10:17:19 +0000
+Message-ID: <310009.c2107187803@nixpkgs.nixlore.dev>
+In-Reply-To: <310009@nixpkgs.nixlore.dev>
+References: <310009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#pullrequestreview-2052206007
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310009#issuecomment-2107187803
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Some failures in my nixpkgs-review seem to be false negatives, e.g. hugin and darktable build just fine. Overall looks good.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Successfully created backport PR for `staging-23.11`:
+- #311312

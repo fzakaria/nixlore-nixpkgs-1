@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix for #311024
-Date: Mon, 13 May 2024 15:11:23 +0000
-Message-ID: <311025.c2107935060@nixpkgs.nixlore.dev>
-In-Reply-To: <311025@nixpkgs.nixlore.dev>
-References: <311025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 2781 -> 2843
+Date: Mon, 13 May 2024 15:25:02 +0000
+Message-ID: <310743.r2053028015@nixpkgs.nixlore.dev>
+In-Reply-To: <310743@nixpkgs.nixlore.dev>
+References: <310743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311025#issuecomment-2107935060
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310743#pullrequestreview-2053028015
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make sure your commit message conforms to the contributing guidelines.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

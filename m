@@ -1,50 +1,72 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] katriawm: add updateScript
-Date: Mon, 13 May 2024 00:20:04 +0000
-Message-ID: <311209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] katriawm: format with nixfmt
+Date: Mon, 13 May 2024 00:20:05 +0000
+Message-ID: <311209.patch.868cc3f77f62@nixpkgs.nixlore.dev>
+In-Reply-To: <311209@nixpkgs.nixlore.dev>
+References: <311209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311209/commits/868cc3f77f62f8dfc2e074f620fe2bb0a1882fdf
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Add `updateScript` (see also #307275 and #311206).
-- Reformat with nixfmt-rfc-style.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/katriawm/package.nix | 29 ++++++++++++++++------------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311209
-base-commit: a7cdcbc9510061404543da63f05e631db07f1eb3
+diff --git a/pkgs/by-name/ka/katriawm/package.nix b/pkgs/by-name/ka/katriawm/package.nix
+index 85116255e24f..2a8df0bcf4ce 100644
+--- a/pkgs/by-name/ka/katriawm/package.nix
++++ b/pkgs/by-name/ka/katriawm/package.nix
+@@ -1,10 +1,11 @@
+-{ lib
+-, stdenv
+-, fetchzip
+-, libX11
+-, libXft
+-, libXrandr
+-, pkg-config
++{
++  lib,
++  stdenv,
++  fetchzip,
++  libX11,
++  libXft,
++  libXrandr,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -16,9 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-IWviLboZz421/Amz/QG4o8jYaG8Y/l5PvmvXfK5nzJE=";
+   };
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
+     libX11
+@@ -26,11 +25,17 @@ stdenv.mkDerivation (finalAttrs: {
+     libXrandr
+   ];
+ 
+-  outputs = [ "out" "man" ];
++  outputs = [
++    "out"
++    "man"
++  ];
+ 
+   strictDeps = true;
+ 
+-  makeFlags = [ "-C" "src" ];
++  makeFlags = [
++    "-C"
++    "src"
++  ];
+ 
+   installFlags = [ "prefix=$(out)" ];
+ 

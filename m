@@ -1,17 +1,16 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesen: init at 2.0.0-unstable-2024-12-25
-Date: Mon, 13 May 2024 03:04:49 +0000
-Message-ID: <301666.r2051602923@nixpkgs.nixlore.dev>
-In-Reply-To: <301666@nixpkgs.nixlore.dev>
-References: <301666@nixpkgs.nixlore.dev>
+Subject: Re: Cannot sign in to Slack
+Date: Mon, 13 May 2024 20:50:48 +0000
+Message-ID: <301893.c2108777691@nixpkgs.nixlore.dev>
+In-Reply-To: <301893@nixpkgs.nixlore.dev>
+References: <301893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301666#pullrequestreview-2051602923
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301893#issuecomment-2108777691
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+Having the same issue on Sway. The "Copy sign-in key" doesn't seem to do anything for me.
+#215472 seems related.

@@ -1,36 +1,56 @@
-From: "coastalwhite" <coastalwhite@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python packages for Apache ADBC
-Date: Mon, 13 May 2024 16:17:03 +0000
-Message-ID: <311407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprland: fix cross compilation
+Date: Mon, 13 May 2024 16:17:10 +0000
+Message-ID: <311408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311407
-X-GitHub-Login: coastalwhite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311408
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-ADBC aims to provide a minimal database client API standard, based on Arrow, for C, Go, and Java (with bindings for other languages). Applications code to this API standard (in much the same way as they would with JDBC or ODBC), but fetch result sets in Arrow format (e.g. via the [C Data Interface](https://arrow.apache.org/docs/format/CDataInterface.html)). They then link to an implementation of the standard: either directly to a vendor-supplied driver for a particular database, or to a driver manager that abstracts across multiple drivers. Drivers implement the standard using a database-specific API, such as Flight SQL.
+fixes `pkgsCross.aarch64-multiplatform.hyprland`, which recently began failing with
+```
+       > wlroots-hyprland| Build-time dependency hwdata found: NO (tried pkgconfig and cmake)
+       > wlroots-hyprland| Message: Required for the DRM backend.
+       >
+       > subprojects/wlroots-hyprland/backend/drm/meson.build:1:9: ERROR: Dependency "hwdata" not found, tried pkgconfig and cmake
+```
+stock `wlroots` [places `hwdata` in `nativeBuildInputs`](https://github.com/NixOS/nixpkgs/blob/7ed944be63682d0c5bc37e66f3c997390d0bbd8e/pkgs/development/libraries/wlroots/default.nix#L130): that's what we should do for hyprland too.
 
-Especially the python packages:
-- [`adbc-driver-sqlite`](https://pypi.org/project/adbc-driver-sqlite)
-- [`adbc-driver-manager`](https://pypi.org/project/adbc-driver-sqlite)
+## Things done
 
-**Metadata**
-
-* homepage URL: <https://arrow.apache.org/docs/format/ADBC.html>
-* source URL: <https://github.com/apache/arrow-adbc>
-* license: Apache-2.0
-* platforms: unix, linux, darwin
+- Built on platform(s)
+  - [x] x86_64-linux  (`.#hyprland` and `.#pkgsCross.aarch64-multiplatform.hyprland`)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/311407
+GitHub: https://github.com/NixOS/nixpkgs/pull/311408
+base-commit: 7ed944be63682d0c5bc37e66f3c997390d0bbd8e

@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-shell: 8.0.36 -> 8.0.37
-Date: Mon, 13 May 2024 16:30:47 +0000
-Message-ID: <311230.c2108156517@nixpkgs.nixlore.dev>
-In-Reply-To: <311230@nixpkgs.nixlore.dev>
-References: <311230@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: feishu
+Date: Mon, 13 May 2024 16:31:00 +0000
+Message-ID: <311368.c2108156916@nixpkgs.nixlore.dev>
+In-Reply-To: <311368@nixpkgs.nixlore.dev>
+References: <311368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311230#issuecomment-2108156517
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311368#issuecomment-2108156916
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mysql-shell
+If upstream's CDN decides that people can only have a temporary link to their resources, there's nothing we can really do. Maybe tell people to download the .deb themselves and add that to the Nix store, à la [`requireFile`](https://nixos.org/manual/nixpkgs/unstable/#requirefile).

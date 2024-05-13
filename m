@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_30: init 1.30.0+k3s1
-Date: Mon, 13 May 2024 19:26:07 +0000
-Message-ID: <310692.c2108640422@nixpkgs.nixlore.dev>
-In-Reply-To: <310692@nixpkgs.nixlore.dev>
-References: <310692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: add update script to packages maintained by johnrtitor
+Date: Mon, 13 May 2024 19:41:57 +0000
+Message-ID: <310859.rc1599000493@nixpkgs.nixlore.dev>
+In-Reply-To: <310859.patch.d95e9bf3a613@nixpkgs.nixlore.dev>
+References: <310859@nixpkgs.nixlore.dev> <310859.patch.d95e9bf3a613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310692#issuecomment-2108640422
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859#discussion_r1599000493
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build k3s_1_30.passthru.tests.etcd k3s_1_30.passthru.tests.single-node k3s_1_30.passthru.tests.multi-node
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -142,6 +142,17 @@ in stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    '';
+>  
+> +  passthru = {
+> +    updateScript = writeScript "update-google-chrome.sh" ''
+> +      #!/usr/bin/env nix-shell
+> +      #!nix-shell -i bash -p curl jq common-updater-scripts
+> +      url="https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions/all/releases"
+> +      response=$(curl --silent $url)
+
+Nit: probably good to quote these variables

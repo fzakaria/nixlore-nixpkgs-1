@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak.plugins.keycloak-metrics-spi: fix aarch64-linux build
-Date: Mon, 13 May 2024 00:02:29 +0000
-Message-ID: <311187.merged.1715558549@nixpkgs.nixlore.dev>
-In-Reply-To: <311187@nixpkgs.nixlore.dev>
-References: <311187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlmc: init at 1.0.0
+Date: Mon, 13 May 2024 00:05:02 +0000
+Message-ID: <311088.rc1597746431@nixpkgs.nixlore.dev>
+In-Reply-To: <311088.patch.b2af5ee152b4@nixpkgs.nixlore.dev>
+References: <311088@nixpkgs.nixlore.dev> <311088.patch.b2af5ee152b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311187
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311088#discussion_r1597746431
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bd52d8fd1d1699bd615f8990fd5c5b0b9e8fc4d.
+> diff --git a/pkgs/by-name/sq/sqlmc/package.nix b/pkgs/by-name/sq/sqlmc/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    multidict
+> +    pyfiglet
+> +    soupsieve
+> +    tabulate
+> +    yarl
+> +  ];
+> +
+> +  pythonImportsCheck = [ "sqlmc" ];
+
+If this is useable as a Python lib, it should probably be built for all Python versions

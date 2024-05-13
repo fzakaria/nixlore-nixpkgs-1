@@ -1,71 +1,49 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smart-copy-paste-2: init at 0-unstable-2023-11-25
-Date: Mon, 13 May 2024 14:44:07 +0000
-Message-ID: <311388.patch.9405feaad98e@nixpkgs.nixlore.dev>
-In-Reply-To: <311388@nixpkgs.nixlore.dev>
-References: <311388@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocaml-ng.ocamlPackages=5F5=5F2.ocaml:_5.2.0-=CE=B22?= =?utf-8?q?_=E2=86=92_5.2.0?=
+Date: Mon, 13 May 2024 14:44:47 +0000
+Message-ID: <311389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311388/commits/9405feaad98edf238ecfe49ba41314b4c6f63024
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311389
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/mpv/scripts/default.nix             |  1 +
- .../video/mpv/scripts/smart-copy-paste-2.nix  | 33 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/video/mpv/scripts/smart-copy-paste-2.nix
+## Description of changes
 
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index 4947bf7a4dd1..a1d91034953f 100644
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -123,6 +123,7 @@ let
-       quality-menu = callPackage ./quality-menu.nix { };
-       reload = callPackage ./reload.nix { };
-       simple-mpv-webui = callPackage ./simple-mpv-webui.nix { };
-+      smart-copy-paste-2 = callPackage ./smart-copy-paste-2.nix { };
-       smartskip = callPackage ./smartskip.nix { };
-       sponsorblock = callPackage ./sponsorblock.nix { };
-       sponsorblock-minimal = callPackage ./sponsorblock-minimal.nix { };
-diff --git a/pkgs/applications/video/mpv/scripts/smart-copy-paste-2.nix b/pkgs/applications/video/mpv/scripts/smart-copy-paste-2.nix
-new file mode 100644
-index 000000000000..dab4a7ddfcd9
---- /dev/null
-+++ b/pkgs/applications/video/mpv/scripts/smart-copy-paste-2.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildLua,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+  xclip,
-+}:
-+buildLua (finalAttrs: {
-+  pname = "smart-copy-paste-2";
-+  version = "0-unstable-2023-11-25";
-+
-+  scriptPath = "scripts/SmartCopyPaste_II.lua";
-+  src = fetchFromGitHub {
-+    owner = "Eisa01";
-+    repo = "mpv-scripts";
-+    rev = "48d68283cea47ff8e904decc9003b3abc3e2123e";
-+    hash = "sha256-95CAKjBRELX2f7oWSHFWJnI0mikAoxhfUphe9k51Qf4=";
-+  };
-+
-+  prePatch = ''
-+    substituteInPlace scripts/SmartCopyPaste_II.lua \
-+      --replace-fail 'xclip' "${lib.getExe xclip}"
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = with lib; {
-+    description = "Smart copy paste with logging and clipboard support";
-+    homepage = "https://github.com/Eisa01/mpv-scripts";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ luftmensch-luftmensch ];
-+  };
-+})
+https://discuss.ocaml.org/t/ocaml-5-2-0-released/14638
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311389
+base-commit: a7a5e424b76241f86657838bb6d5549f5fcd56f1

@@ -1,56 +1,31 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.openai-whisper: fix Darwin build
-Date: Mon, 13 May 2024 23:52:45 +0000
-Message-ID: <311503.patch.b39a6cb3dede@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.openai-triton: fix `meta.platform`
+Date: Mon, 13 May 2024 23:52:46 +0000
+Message-ID: <311503.patch.69b9b662a33c@nixpkgs.nixlore.dev>
 In-Reply-To: <311503@nixpkgs.nixlore.dev>
 References: <311503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311503/commits/b39a6cb3dedeb9ca177c04f4b3b930a71c0271e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311503/commits/69b9b662a33c569e4e5020bd8a6dae40efe4714c
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/openai-whisper/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/openai-triton/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/openai-whisper/default.nix b/pkgs/development/python-modules/openai-whisper/default.nix
-index 0038098e586a..88f0ffab5dc7 100644
---- a/pkgs/development/python-modules/openai-whisper/default.nix
-+++ b/pkgs/development/python-modules/openai-whisper/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , buildPythonPackage
- , substituteAll
-@@ -44,17 +45,17 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     setuptools
--    scipy
-   ];
- 
-   propagatedBuildInputs = [
-     more-itertools
-     numba
-     numpy
--    openai-triton
-     tiktoken
-     torch
-     tqdm
-+  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform openai-triton) [
-+    openai-triton
-   ];
- 
-   preCheck = ''
-@@ -63,6 +64,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    scipy
-   ];
- 
-   disabledTests = [
+diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+index 2bdb8d918af3..e4679a7bbdee 100644
+--- a/pkgs/development/python-modules/openai-triton/default.nix
++++ b/pkgs/development/python-modules/openai-triton/default.nix
+@@ -189,7 +189,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Language and compiler for writing highly efficient custom Deep-Learning primitives";
+     homepage = "https://github.com/openai/triton";
+-    platforms = lib.platforms.unix;
++    platforms = platforms.linux;
+     license = licenses.mit;
+     maintainers = with maintainers; [ SomeoneSerge Madouura ];
+   };

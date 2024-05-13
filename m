@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libeatmydata: patch out LFS64 usage
-Date: Mon, 13 May 2024 08:01:21 +0000
-Message-ID: <292654.c2106903046@nixpkgs.nixlore.dev>
-In-Reply-To: <292654@nixpkgs.nixlore.dev>
-References: <292654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ondsel: init at 2024.1.0
+Date: Mon, 13 May 2024 08:31:07 +0000
+Message-ID: <292995.c2106963566@nixpkgs.nixlore.dev>
+In-Reply-To: <292995@nixpkgs.nixlore.dev>
+References: <292995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292654#issuecomment-2106903046
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292995#issuecomment-2106963566
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report — it looks like the Alpine patch doesn't do the right thing on Glibc.  (Which makes sense, because they don't care about that.)  I've sent https://github.com/stewartsmith/libeatmydata/pull/36, which I think is a more correct fix, upstream.  In the meantime, we can revert this, since the musl upgrade [still isn't done](https://github.com/NixOS/nixpkgs/pull/229439).
+> Do you need any help with moving this forward? I think that the only diff required is to move it to by-name
+
+I'm not installing any additional addons yet. Could you test/verify if anything is missing? I'll move it then when it's considered ready

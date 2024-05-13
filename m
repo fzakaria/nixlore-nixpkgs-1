@@ -1,51 +1,71 @@
 From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] eduke32: 0-unstable-2024-02-17 -> 0-unstable-2024-07-26
-Date: Mon, 13 May 2024 22:45:09 +0000
-Message-ID: <311494.patch.28519824242b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] eduke32: add ion fury and fix wrappers
+Date: Mon, 13 May 2024 22:45:10 +0000
+Message-ID: <311494.patch.daf926d0e340@nixpkgs.nixlore.dev>
 In-Reply-To: <311494@nixpkgs.nixlore.dev>
 References: <311494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494/commits/28519824242bfed738ffb7cd35b4eb180f1f7018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494/commits/daf926d0e34044f4cad7cb193dd7c83593937cca
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Add ion fury wrapper and desktop icon
+- Set GRP file per wrapper so when it traverses looking for games it
+will force to load the correct one
 ---
- pkgs/by-name/ed/eduke32/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/ed/eduke32/package.nix | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ed/eduke32/package.nix b/pkgs/by-name/ed/eduke32/package.nix
-index 0d40d52a49c5..204f4777abcc 100644
+index 204f4777abcc..afe062d3210f 100644
 --- a/pkgs/by-name/ed/eduke32/package.nix
 +++ b/pkgs/by-name/ed/eduke32/package.nix
-@@ -32,14 +32,14 @@ let
+@@ -28,6 +28,7 @@ let
+     ;
+   wrapper = "eduke32-wrapper";
+   swWrapper = "voidsw-wrapper";
++  furyWrapper = "fury-wrapper";
+ 
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "eduke32";
--  version = "0-unstable-2024-02-17";
-+  version = "0-unstable-2024-07-26";
- 
-   src = fetchFromGitLab {
-     domain = "voidpoint.io";
-     owner = "terminx";
-     repo = "eduke32";
--    rev = "8afa42e388e0434b38979fdddc763363717a2727";
--    hash = "sha256-dyZ4JtDBxsTDe9uQDWxJe7M74X7m+5wpEHm+i+s9hwo=";
-+    rev = "19c21b9ab10b0c17147c9ad951cc15279ed33f77";
-+    hash = "sha256-lwnx2tVjbHouB0vaT7Dh1Ozea8+7Az6e4Wn6HmxDxCo=";
-   };
- 
-   patches = [
-@@ -95,6 +95,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   makeFlags = [
-     "SDLCONFIG=${SDL2}/bin/sdl2-config"
-+    # git rev-list --count HEAD
-+    "VC_REV=10593"
-+    "VC_HASH=${lib.substring 0 9 finalAttrs.src.rev}"
-+    "VC_BRANCH=master"
+@@ -125,6 +126,15 @@ stdenv.mkDerivation (finalAttrs: {
+       genericName = "Shadow Warrior source port";
+       categories = [ "Game" ];
+     })
++    (makeDesktopItem {
++      name = "fury";
++      icon = "fury";
++      exec = "${furyWrapper}";
++      comment = "Ion Fury eduke32 source port";
++      desktopName = "Ion Fury";
++      genericName = "Ion Fury source port";
++      categories = [ "Game" ];
++    })
    ];
  
-   buildFlags = [
+   enableParallelBuilding = true;
+@@ -138,13 +148,19 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString stdenv.hostPlatform.isLinux ''
+       makeWrapper $out/bin/eduke32 $out/bin/${wrapper} \
+         --set-default EDUKE32_DATA_DIR /var/lib/games/eduke32 \
+-        --add-flags '-g "$EDUKE32_DATA_DIR/DUKE3D.GRP"'
++        --add-flags '-j"$EDUKE32_DATA_DIR"' \
++        --add-flags '-gamegrp DUKE3D.GRP'
+       makeWrapper $out/bin/voidsw $out/bin/${swWrapper} \
+         --set-default EDUKE32_DATA_DIR /var/lib/games/eduke32 \
+-        --add-flags '-g"$EDUKE32_DATA_DIR/SW.GRP"'
++        --add-flags '-j"$EDUKE32_DATA_DIR"'
++      makeWrapper $out/bin/eduke32 $out/bin/${furyWrapper} \
++        --set-default EDUKE32_DATA_DIR /var/lib/games/eduke32 \
++        --add-flags '-j"$EDUKE32_DATA_DIR"' \
++        --add-flags '-gamegrp FURY.GRP'
+       mkdir -p $out/share/icons/hicolor/scalable/apps
+       gm convert "./source/duke3d/rsrc/game_icon.ico[10]" $out/share/icons/hicolor/scalable/apps/eduke32.png
+       install -Dm644 ./source/sw/rsrc/game_icon.svg $out/share/icons/hicolor/scalable/apps/voidsw.svg
++      gm convert "./source/duke3d/rsrc/fury/game_icon.ico[4]" $out/share/icons/hicolor/scalable/apps/fury.png
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       mkdir -p $out/Applications/EDuke32.app/Contents/MacOS

@@ -1,19 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "willswats" <willswats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bombsquad: init at 1.7.33
-Date: Mon, 13 May 2024 12:18:15 +0000
-Message-ID: <292694.c2107425319@nixpkgs.nixlore.dev>
-In-Reply-To: <292694@nixpkgs.nixlore.dev>
-References: <292694@nixpkgs.nixlore.dev>
+Subject: Re: Using SDDM with custom themes
+Date: Mon, 13 May 2024 22:45:55 +0000
+Message-ID: <292761.c2108929413@nixpkgs.nixlore.dev>
+In-Reply-To: <292761@nixpkgs.nixlore.dev>
+References: <292761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292694#issuecomment-2107425319
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292761#issuecomment-2108929413
+X-GitHub-Login: willswats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Argh sorry about the delay.
 
-In the meantime: https://github.com/NixOS/nixpkgs/pull/309886
+I'm experiencing this issue with the `catppuccin-sddm` package in nixpkgs on Hyprland, however, using [this](https://github.com/NixOS/nixpkgs/blob/6518ca2f6e57ee27876fef6f1e72b40cad0fbd04/pkgs/data/themes/catppuccin-sddm/default.nix) `catppuccin-sddm` package from an old PR works fine for me.
 
-Are you OK if we close this PR in favour of that one?
+```
+May 13 22:50:27 will-desktop sddm[1770]: The theme at "/run/current-system/sw/share/sddm/themes/catppuccin-mocha" requires missing "/nix/store/3a8ilym4yp223ppv4pijmnmi2paxr5hq-sddm-wrapped/bin/sddm-greeter-qt6" . Using fallback theme.
+```

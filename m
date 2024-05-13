@@ -1,33 +1,22 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gdal: 3.8.5 -> 3.9.0
-Date: Mon, 13 May 2024 10:36:24 +0000
-Message-ID: <311310.c2107227619@nixpkgs.nixlore.dev>
-In-Reply-To: <311310@nixpkgs.nixlore.dev>
-References: <311310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Python package fixes
+Date: Mon, 13 May 2024 10:39:03 +0000
+Message-ID: <311156.r2052326146@nixpkgs.nixlore.dev>
+In-Reply-To: <311156@nixpkgs.nixlore.dev>
+References: <311156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311310#issuecomment-2107227619
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311156#pullrequestreview-2052326146
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`test_bag_write_values_at_nodata` test is failing
+Approved.
 
-```
-_____________ ERROR at teardown of test_bag_write_values_at_nodata _____________
+Looks okay to me. I do not understand why you have taken on you to change the `with lib;` from meta, but I am not one to bikeshed on these things.
 
-    @pytest.fixture(autouse=True, scope="module")
-    def check_no_file_leaks():
-        num_files = len(gdaltest.get_opened_files())
+Thanks for the work.
+I will wait a bit to let others review it too. Do not hesitate to ping me if it is not merged withing the next few days.
 
-        yield
-
-        diff = len(gdaltest.get_opened_files()) - num_files
-        if diff != 0 and "CI" in os.environ:
-            print("Leak of file handles: %d leaked. Flaky on CI, so ignored" % diff)
-        else:
->           assert diff == 0, "Leak of file handles: %d leaked" % diff
-E           AssertionError: Leak of file handles: -1 leaked
-E           assert -1 == 0
-```
+Reviewed-by: layus <layus@users.noreply.github.com>

@@ -1,54 +1,48 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mstflint: 4.26.0-1 -> 4.28.0-1
-Date: Mon, 13 May 2024 13:55:05 +0000
-Message-ID: <311374.patch.971e723a18b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mstflint_access: 4.26.0-1 -> 4.28.0-1
+Date: Mon, 13 May 2024 13:55:06 +0000
+Message-ID: <311374.patch.d45657d3ee0e@nixpkgs.nixlore.dev>
 In-Reply-To: <311374@nixpkgs.nixlore.dev>
 References: <311374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311374/commits/971e723a18b1ad75fc056a88a2cda57ce8f1844e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311374/commits/d45657d3ee0ed5b8a0395c26a940f17fbd430951
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes: https://github.com/Mellanox/mstflint/files/15226152/MSTFLINT.Package.-Firmware.Burning.and.Diagnostics.Tools.Documentation.v4.28.pdf
+Release Notes: see mstflint bump
 
-Notables Fixes:
-* Fix reboot on DPU
-* Fixes for multi-ASIC systems
+Notable Fixes:
+* fix compilation with Linux 6.4 upwards
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- pkgs/tools/misc/mstflint/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/mstflint_access/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/mstflint/default.nix b/pkgs/tools/misc/mstflint/default.nix
-index 425271b6ff36..16b46002a301 100644
---- a/pkgs/tools/misc/mstflint/default.nix
-+++ b/pkgs/tools/misc/mstflint/default.nix
-@@ -26,22 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mstflint";
--  version = "4.26.0-1";
-+  version = "4.28.0-1";
+diff --git a/pkgs/os-specific/linux/mstflint_access/default.nix b/pkgs/os-specific/linux/mstflint_access/default.nix
+index 6e29e27ccbf2..95168249122f 100644
+--- a/pkgs/os-specific/linux/mstflint_access/default.nix
++++ b/pkgs/os-specific/linux/mstflint_access/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "https://github.com/Mellanox/mstflint/releases/download/v${version}/mstflint-${version}.tar.gz";
--    hash = "sha256-P8XACcz6d8UTOhFFeTijfFOthBqnUghGlDj9K145sZ8=";
-+    hash = "sha256-zvCDc/9wAqT3XBI9A5kOprnnm52Ek8oGe2Je3dKHti0=";
+     url = "https://github.com/Mellanox/mstflint/releases/download/v${version}/kernel-mstflint-${version}.tar.gz";
+-    hash = "sha256-rfZts0m8x6clVazpbAa2xK+dYgRU9Us5rbcWa0uHJ1M=";
++    hash = "sha256-bWYglHJUNCPT13N7aBdjbLPMZIk7vjvF+o9W3abDNr0=";
    };
  
--  patches = [
--    # needed to introduce this with GCC 13. Remove, when https://github.com/Mellanox/mstflint/pull/916 is upstream.
--    (fetchpatch {
--      name = "elf.patch";
--      url = "https://patch-diff.githubusercontent.com/raw/Mellanox/mstflint/pull/916.patch";
--      hash = "sha256-quBdmiuzwThu4MkAaT74eJDlZwIcUZMrLZa8OIcO96w=";
--    })
--  ];
+   nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
+@@ -18,10 +18,6 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  preConfigure = lib.optionals (lib.versionAtLeast kernel.version "6.4") ''
+-    sed -i "s/class_create(THIS_MODULE, dev->name)/class_create(dev->name)/g" mst_main.c
+-  '';
 -
-   nativeBuildInputs = [
-     autoconf
-     automake
+   installPhase = ''
+     runHook preInstall
+ 

@@ -1,98 +1,107 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] metaphlan-db: init at Jun23_CHOCOPhlAnSGB_202307
-Date: Mon, 13 May 2024 20:33:50 +0000
-Message-ID: <311463.patch.45dec256b807@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.metaphlan: init at 4.1.0
+Date: Mon, 13 May 2024 20:33:51 +0000
+Message-ID: <311463.patch.765375b49dc3@nixpkgs.nixlore.dev>
 In-Reply-To: <311463@nixpkgs.nixlore.dev>
 References: <311463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463/commits/45dec256b8079efff621623cfabc4b3838a6d6b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463/commits/765375b49dc3e584e0a575315bb4e3f89d29965d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 ---
- pkgs/by-name/me/metaphlan-db/package.nix | 73 ++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/me/metaphlan-db/package.nix
+ .../python-modules/metaphlan/default.nix      | 67 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/metaphlan/default.nix
 
-diff --git a/pkgs/by-name/me/metaphlan-db/package.nix b/pkgs/by-name/me/metaphlan-db/package.nix
+diff --git a/pkgs/development/python-modules/metaphlan/default.nix b/pkgs/development/python-modules/metaphlan/default.nix
 new file mode 100644
-index 000000000000..729761b85de5
+index 000000000000..3e0702cf2e0b
 --- /dev/null
-+++ b/pkgs/by-name/me/metaphlan-db/package.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/python-modules/metaphlan/default.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
-+  runCommand,
++  buildPythonPackage,
++  fetchFromGitHub,
 +  fetchurl,
++  biom-format,
++  biopython,
++  dendropy,
++  h5py,
++  hclust2,
++  metaphlan-db,
++  nix-update-script,
++  numpy,
++  pandas,
++  phylophlan,
++  pysam,
++  python,
++  requests,
++  scipy,
++  setuptools,
 +}:
 +
-+let
-+  version = "Jun23_CHOCOPhlAnSGB_202307";
++buildPythonPackage rec {
++  pname = "metaphlan";
++  version = "4.1.0";
 +
-+  # The server only supports HTTP for some reason. Otherwise, obviously I'd use HTTPS.
-+  # This isn't vulnerable to MitM attacks, though, because the hash is checked.
-+  mpa_database = fetchurl {
-+    name = "mpa_v${version}.tar";
-+    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_v${version}.tar";
-+    hash = "sha256-MPQuPGg2yeWr/X8OfWM1euVJg2zQEP70V6aKVKoqMJc=";
-+  };
-+  mpa_checksum = fetchurl {
-+    name = "mpa_v${version}.md5";
-+    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_v${version}.md5";
-+    hash = "sha256-IDAFLTF/Vgqdk8oqgQuQbqFWs8vVT8SJpXl5io5FT/8=";
-+  };
-+  mpa_marker_info = fetchurl {
-+    name = "mpa_v${version}_marker_info.txt.bz2";
-+    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_v${version}_marker_info.txt.bz2";
-+    hash = "sha256-DiYRKR7lCSN5WmzeCKizSle9jERAgQpwINfHvApsw2M=";
-+  };
-+  mpa_species = fetchurl {
-+    name = "mpa_v${version}_species.txt.bz2";
-+    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_v${version}_species.txt.bz2";
-+    hash = "sha256-gL5a/jqgjtS6a1JNa1Y5u+idlnSz3UFoaYVjyQLJhW4=";
-+  };
-+  mpa_bowtie_db = fetchurl {
-+    name = "mpa_v${version}_bt2.tar";
-+    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/bowtie2_indexes/mpa_v${version}_bt2.tar";
-+    hash = "sha256-xSmxvH9WD653SK6DN+8eOpIbf70IhwNaG+A7IYD51DA=";
-+  };
-+  mpa_bowtie_checksum = fetchurl {
-+    name = "mpa_v${version}_bt2.md5";
-+    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/bowtie2_indexes/mpa_v${version}_bt2.md5";
-+    hash = "sha256-w/w03ahaQ8YSrU0O/L9LcyXzrXGYpn4B6vfZ+1e08uU=";
-+  };
-+in
-+runCommand "metaphlan-db"
-+  {
-+    version = "0-${version}";
++  pyproject = true;
++  build-system = [ setuptools ];
 +
-+    meta = {
-+      description = "Database files for MetaPhlAn";
-+      homepage = "https://github.com/biobakery/MetaPhlAn";
-+      license = lib.licenses.free; # These are raw data files not covered under copyright law
-+      maintainers = with lib.maintainers; [ pandapip1 ];
-+      platforms = lib.platforms.all;
-+      hydraPlatforms = [ ]; # Exceeds Hydra's maximum build size
-+    };
-+  }
-+  ''
-+    mkdir -p $out
++  src = fetchFromGitHub {
++    owner = "biobakery";
++    repo = "MetaPhlAn";
++    rev = "refs/tags/${version}";
++    hash = "sha256-+7K5gVLRUYSulMDLszlUsKbNLNg57le63wLPtl26D8c=";
++  };
 +
-+    echo "mpa_v${version}" > $out/mpa_latest
++  dependencies = [
++    numpy
++    h5py
++    biom-format
++    biopython
++    hclust2
++    pandas
++    phylophlan
++    scipy
++    requests
++    dendropy
++    pysam
++  ];
 +
-+    ln -s ${mpa_database} $out/mpa_v${version}.tar
-+    ln -s ${mpa_checksum} $out/mpa_v${version}.md5
-+    ln -s ${mpa_marker_info} $out/mpa_v${version}_marker_info.txt.bz2
-+    ln -s ${mpa_species} $out/mpa_v${version}_species.txt.bz2
-+    ln -s ${mpa_bowtie_db} $out/mpa_v${version}_bt2.tar
-+    ln -s ${mpa_bowtie_checksum} $out/mpa_v${version}_bt2.md5
++  postInstall = lib.optionalString (metaphlan-db != null) ''
++    rm -rf $out/${python.sitePackages}/metaphlan/metaphlan_databases
++    ln -s ${metaphlan-db} $out/${python.sitePackages}/metaphlan/metaphlan_databases
++  '';
 +
-+    tar -xf ${mpa_database} -C $out
-+    tar -xf ${mpa_bowtie_db} -C $out
++  passthru.updateScript = nix-update-script { };
 +
-+    bunzip2 -c ${mpa_marker_info} > $out/mpa_v${version}_marker_info.txt
-+    bunzip2 -c ${mpa_species} > $out/mpa_v${version}_species.txt
-+  ''
++  meta = {
++    changelog = "https://github.com/biobakery/MetaPhlAn/releases";
++    description = "MetaPhlAn is a computational tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data";
++    downloadPage = "https://pypi.org/project/MetaPhlAn/#files";
++    homepage = "https://github.com/biobakery/MetaPhlAn";
++    license = lib.licenses.mit;
++    mainProgram = "metaphlan";
++    maintainers = with lib.maintainers; [ pandapip1 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eeb86c01df48..d56b774625e9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7777,6 +7777,8 @@ self: super: with self; {
+ 
+   metakernel = callPackage ../development/python-modules/metakernel { };
+ 
++  metaphlan = callPackage ../development/python-modules/metaphlan { };
++
+   metar = callPackage ../development/python-modules/metar { };
+ 
+   metawear = callPackage ../development/python-modules/metawear { };

@@ -1,17 +1,19 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ondsel: init at 2024.1.0
-Date: Mon, 13 May 2024 08:31:07 +0000
-Message-ID: <292995.c2106963566@nixpkgs.nixlore.dev>
-In-Reply-To: <292995@nixpkgs.nixlore.dev>
-References: <292995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bombsquad: init at 1.7.33
+Date: Mon, 13 May 2024 12:18:15 +0000
+Message-ID: <292694.c2107425319@nixpkgs.nixlore.dev>
+In-Reply-To: <292694@nixpkgs.nixlore.dev>
+References: <292694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292995#issuecomment-2106963566
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292694#issuecomment-2107425319
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you need any help with moving this forward? I think that the only diff required is to move it to by-name
+Argh sorry about the delay.
 
-I'm not installing any additional addons yet. Could you test/verify if anything is missing? I'll move it then when it's considered ready
+In the meantime: https://github.com/NixOS/nixpkgs/pull/309886
+
+Are you OK if we close this PR in favour of that one?

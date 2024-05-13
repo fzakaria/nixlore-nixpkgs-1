@@ -1,15 +1,27 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: makejinja
-Date: Mon, 13 May 2024 05:10:18 +0000
-Message-ID: <310653.c2106667276@nixpkgs.nixlore.dev>
-In-Reply-To: <310653@nixpkgs.nixlore.dev>
-References: <310653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dosbox-staging: 0.80.1 -> 0.81.1
+Date: Mon, 13 May 2024 06:21:18 +0000
+Message-ID: <310664.rc1597930619@nixpkgs.nixlore.dev>
+In-Reply-To: <310664.rc1597791686@nixpkgs.nixlore.dev>
+References: <310664@nixpkgs.nixlore.dev> <310664.rc1597791686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310653#issuecomment-2106667276
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#discussion_r1597930619
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks guys :)
+> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+> @@ -81,20 +78,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -        "Emulator"
+> -        "Game"
+> -      ];
+> -    })
+> -  ];
+> +  postInstall = ''
+> +    mkdir -p $out/share/applications
+> +    cp ${finalAttrs.src}/contrib/linux/dosbox-staging.desktop $out/share/applications/dosbox-staging.desktop
+
+Will do!

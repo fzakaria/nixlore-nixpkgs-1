@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dualsensectl: migrate to pkgs/by-name and other enhancements
-Date: Mon, 13 May 2024 08:55:22 +0000
-Message-ID: <311254.merged.1715590522@nixpkgs.nixlore.dev>
-In-Reply-To: <311254@nixpkgs.nixlore.dev>
-References: <311254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retrospy: fix icon resolution
+Date: Mon, 13 May 2024 08:55:34 +0000
+Message-ID: <311127.r2052092454@nixpkgs.nixlore.dev>
+In-Reply-To: <311127@nixpkgs.nixlore.dev>
+References: <311127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311254
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311127#pullrequestreview-2052092454
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f46f95fb3eecbe0bbc16eeb1db71762827f08c77.
+Approved.
+
+Looks good, provided everything still builds (waiting on `nixpkgs-review`)
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

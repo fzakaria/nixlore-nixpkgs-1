@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: 20240410 -> 20240513
-Date: Mon, 13 May 2024 11:50:08 +0000
-Message-ID: <311336.merged.1715601008@nixpkgs.nixlore.dev>
-In-Reply-To: <311336@nixpkgs.nixlore.dev>
-References: <311336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] linux-firmware: 20240410 -> 20240513
+Date: Mon, 13 May 2024 11:50:43 +0000
+Message-ID: <311337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311336
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311337
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c9bf4849f2b6e94ee1f5e300ba042c85bda93b.
+Bot-based backport to `release-23.11`, triggered by a label in #311336.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311337
+base-commit: fdb226bcbeb6f578cec6f608e41cc79ad440b3c8

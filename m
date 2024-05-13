@@ -1,88 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.dj-rest-auth: format with nixfmt
-Date: Mon, 13 May 2024 07:36:28 +0000
-Message-ID: <311282.patch.5c1d3a46c851@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.drf-spectacular: refactor
+Date: Mon, 13 May 2024 07:36:29 +0000
+Message-ID: <311282.patch.b74bbe882117@nixpkgs.nixlore.dev>
 In-Reply-To: <311282@nixpkgs.nixlore.dev>
 References: <311282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311282/commits/5c1d3a46c851fe567111b6c1eff3a4b95884be89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311282/commits/b74bbe882117ec3e5cec8adaa3a8d0403bc3f94c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dj-rest-auth/default.nix   | 45 ++++++++-----------
- 1 file changed, 18 insertions(+), 27 deletions(-)
+ .../drf-spectacular/default.nix               | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dj-rest-auth/default.nix b/pkgs/development/python-modules/dj-rest-auth/default.nix
-index 63575b278b6b..49e0c49e75bb 100644
---- a/pkgs/development/python-modules/dj-rest-auth/default.nix
-+++ b/pkgs/development/python-modules/dj-rest-auth/default.nix
-@@ -1,15 +1,16 @@
--{ lib
--, buildPythonPackage
--, django
--, django-allauth
--, djangorestframework
--, djangorestframework-simplejwt
+diff --git a/pkgs/development/python-modules/drf-spectacular/default.nix b/pkgs/development/python-modules/drf-spectacular/default.nix
+index f38a2fbf86bc..bc54ba30b98d 100644
+--- a/pkgs/development/python-modules/drf-spectacular/default.nix
++++ b/pkgs/development/python-modules/drf-spectacular/default.nix
+@@ -1,7 +1,5 @@
+ { lib
+ , buildPythonPackage
 -, fetchFromGitHub
--, python
--, pythonOlder
--, responses
--, setuptools
--, unittest-xml-reporting
-+{
-+  lib,
-+  buildPythonPackage,
-+  django,
-+  django-allauth,
-+  djangorestframework,
-+  djangorestframework-simplejwt,
-+  fetchFromGitHub,
-+  python,
-+  pythonOlder,
-+  responses,
-+  setuptools,
-+  unittest-xml-reporting,
+-, fetchpatch
+ , dj-rest-auth
+ , django
+ , django-allauth
+@@ -18,19 +16,25 @@
+ , drf-jwt
+ , drf-nested-routers
+ , drf-spectacular-sidecar
++, fetchFromGitHub
++, fetchpatch
+ , inflection
+ , jsonschema
+ , psycopg2
+ , pytest-django
+ , pytestCheckHook
++, pythonOlder
+ , pyyaml
++, setuptools
+ , uritemplate
  }:
  
  buildPythonPackage rec {
-@@ -33,21 +34,13 @@ buildPythonPackage rec {
-       --replace-fail "assertEquals" "assertEqual"
-   '';
+   pname = "drf-spectacular";
+   version = "0.27.1";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
+   src = fetchFromGitHub {
+     owner = "tfranzel";
+@@ -47,7 +51,11 @@ buildPythonPackage rec {
+     })
+   ];
  
--  buildInputs = [
--    django
--  ];
-+  buildInputs = [ django ];
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     django
+     djangorestframework
+     inflection
+@@ -77,9 +85,9 @@ buildPythonPackage rec {
+   ];
  
--  dependencies = [
--    djangorestframework
--  ];
-+  dependencies = [ djangorestframework ];
+   disabledTests = [
+-    # requires django with gdal
++    # Test requires django with gdal
+     "test_rest_framework_gis"
+-    # outdated test artifact
++    # Outdated test artifact
+     "test_pydantic_decoration"
+   ];
  
--  passthru.optional-dependencies.with_social = [
--    django-allauth
--  ];
-+  passthru.optional-dependencies.with_social = [ django-allauth ];
- 
-   nativeCheckInputs = [
-     djangorestframework-simplejwt
-@@ -67,9 +60,7 @@ buildPythonPackage rec {
-     runHook postCheck
-   '';
- 
--  pythonImportsCheck = [
--    "dj_rest_auth"
--  ];
-+  pythonImportsCheck = [ "dj_rest_auth" ];
- 
-   meta = with lib; {
-     description = "Authentication for Django Rest Framework";

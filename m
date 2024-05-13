@@ -1,47 +1,48 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "Redyf" <mateusalvespereira7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.tokyo-night-tmux: init at 1.5.3
-Date: Mon, 13 May 2024 21:28:23 +0000
-Message-ID: <311474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.tokyo-night-tmux: init at 1.5.3
+Date: Mon, 13 May 2024 21:28:24 +0000
+Message-ID: <311474.patch.dda5e2f67513@nixpkgs.nixlore.dev>
+In-Reply-To: <311474@nixpkgs.nixlore.dev>
+References: <311474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311474/commits/dda5e2f67513f1a7ffdf2595694c36458eddd1df
 X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/tmux-plugins/default.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311474
-base-commit: 09c0d5a97a86ef01d9984fc7196df2fd8852f408
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index dbdf6a24951b..0e30cca2eb2b 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -669,6 +669,25 @@ in rec {
+     };
+   };
+ 
++  tokyo-night-tmux = mkTmuxPlugin {
++    pluginName = "tokyo-night-tmux";
++    rtpFilePath = "tokyo-night.tmux";
++    version = "1.5.3";
++    src = pkgs.fetchFromGitHub {
++      owner = "janoamaral";
++      repo = "tokyo-night-tmux";
++      rev = "d34f1487b4a644b13d8b2e9a2ee854ae62cc8d0e";
++      hash = "sha256-3rMYYzzSS2jaAMLjcQoKreE0oo4VWF9dZgDtABCUOtY=";
++    };
++    meta = with lib; {
++      homepage = "https://github.com/janoamaral/tokyo-night-tmux";
++      description = "A clean, dark Tmux theme that celebrates the lights of Downtown Tokyo at night.";
++      license = licenses.mit;
++      platforms = platforms.unix;
++      maintainers = with maintainers; [ redyf ];
++    };
++  };
++
+   tmux-colors-solarized = mkTmuxPlugin {
+     pluginName = "tmuxcolors";
+     version = "unstable-2019-07-14";

@@ -1,17 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ryzen-monitor-ng: excise (obsolete) binaries from upstream source
-Date: Mon, 13 May 2024 05:50:04 +0000
-Message-ID: <310507.r2051746560@nixpkgs.nixlore.dev>
-In-Reply-To: <310507@nixpkgs.nixlore.dev>
-References: <310507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: patch to fix unlocking encrypted fs at boot with bcachefs-tools-1.7.0
+Date: Mon, 13 May 2024 07:41:51 +0000
+Message-ID: <310504.c2106868752@nixpkgs.nixlore.dev>
+In-Reply-To: <310504@nixpkgs.nixlore.dev>
+References: <310504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310507#pullrequestreview-2051746560
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310504#issuecomment-2106868752
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+Thank you. Tested this out today and it fixes the issue for me.

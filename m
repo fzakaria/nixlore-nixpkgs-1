@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] linux_6_9: init at 6.9
-Date: Mon, 13 May 2024 08:10:56 +0000
-Message-ID: <311288.merged.1715587856@nixpkgs.nixlore.dev>
-In-Reply-To: <311288@nixpkgs.nixlore.dev>
-References: <311288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] httpie-desktop: init at 2024.1.2
+Date: Mon, 13 May 2024 08:11:28 +0000
+Message-ID: <311163.r2051992528@nixpkgs.nixlore.dev>
+In-Reply-To: <311163@nixpkgs.nixlore.dev>
+References: <311163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311288
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311163#pullrequestreview-2051992528
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as c7b37b43c394f94c96eb83539f0d7f681043b634.
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

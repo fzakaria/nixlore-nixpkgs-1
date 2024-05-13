@@ -1,33 +1,79 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ryzen-monitor-ng: excise (obsolete) binaries from upstream source
-Date: Mon, 13 May 2024 09:57:06 +0000
-Message-ID: <310507.rc1598206227@nixpkgs.nixlore.dev>
-In-Reply-To: <310507.patch.6b987b797186@nixpkgs.nixlore.dev>
-References: <310507@nixpkgs.nixlore.dev> <310507.patch.6b987b797186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.distributed: 2024.4.2 -> 2024.5.0
+Date: Mon, 13 May 2024 10:18:03 +0000
+Message-ID: <310551.c2107189728@nixpkgs.nixlore.dev>
+In-Reply-To: <310551@nixpkgs.nixlore.dev>
+References: <310551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310507#discussion_r1598206227
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310551#issuecomment-2107189728
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ry/ryzen-monitor-ng/package.nix b/pkgs/by-name/ry/ryzen-monitor-ng/package.nix
-> @@ -14,13 +14,14 @@ stdenv.mkDerivation {
-> [...]
->    preBuild = ''
->      rm src/ryzen_monitor
-> +    make clean
->    '';
->  
-> -  makeTargets = [ "clean" "install" ];
-> -
->    installPhase = ''
+Result of `nixpkgs-review pr 310551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not this PR's code, but upstream's `Makefile` can deal with the installation, if one sets
-```nix
-makeFlags = [
-  "DESTDIR=${placeholder "out"}"
-  "PREFIX="
-];
-```
+  2 packages failed to build:
+
+- python312Packages.devito
+- python312Packages.devito.dist
+
+  56 packages built:
+
+- ome_zarr (python311Packages.ome-zarr)
+- ome_zarr.dist (python311Packages.ome-zarr.dist)
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.dask-expr
+- python311Packages.dask-expr.dist
+- python311Packages.dask-gateway
+- python311Packages.dask-gateway.dist
+- python311Packages.dask-glm
+- python311Packages.dask-glm.dist
+- python311Packages.dask-jobqueue
+- python311Packages.dask-jobqueue.dist
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python311Packages.dask-mpi
+- python311Packages.dask-mpi.dist
+- python311Packages.dask-yarn
+- python311Packages.dask-yarn.dist
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.devito
+- python311Packages.devito.dist
+- python311Packages.distributed
+- python311Packages.distributed.dist
+- python311Packages.streamz
+- python311Packages.streamz.dist
+- python311Packages.stumpy
+- python311Packages.stumpy.dist
+- python311Packages.tsfresh
+- python311Packages.tsfresh.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-expr
+- python312Packages.dask-expr.dist
+- python312Packages.dask-gateway
+- python312Packages.dask-gateway.dist
+- python312Packages.dask-glm
+- python312Packages.dask-glm.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.dask-yarn
+- python312Packages.dask-yarn.dist
+- python312Packages.distributed
+- python312Packages.distributed.dist
+- python312Packages.ome-zarr
+- python312Packages.ome-zarr.dist
+- python312Packages.streamz
+- python312Packages.streamz.dist
+- python312Packages.stumpy
+- python312Packages.stumpy.dist

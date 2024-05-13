@@ -1,17 +1,84 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] todesk: init at 4.7.2.0
-Date: Mon, 13 May 2024 13:41:00 +0000
-Message-ID: <310474.c2107612090@nixpkgs.nixlore.dev>
-In-Reply-To: <310474@nixpkgs.nixlore.dev>
-References: <310474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.distributed: 2024.4.2 -> 2024.5.0
+Date: Mon, 13 May 2024 13:41:16 +0000
+Message-ID: <310551.c2107612701@nixpkgs.nixlore.dev>
+In-Reply-To: <310551@nixpkgs.nixlore.dev>
+References: <310551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#issuecomment-2107612090
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310551#issuecomment-2107612701
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 如果找不到可靠的来源，唯一的选择可能是使用类似[](https://nixos.org/manual/nixpkgs/unstable/#requirefile)的东西，并要求用户自己提供.deb文件，前提是他们可以可靠地做到这一点。但是_，也许_防火墙是由于缺少一个普通的浏览器外观的用户代理？我们可能不得不欺骗主机 Web 服务器，让他们认为我们只是一个试图安装他们的软件😅的无害用户
+Result of `nixpkgs-review pr 310551` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I tried to add many headers to curl. It failed. 😅 However, wget works properly. Are there any ways to download file via wget? Let's try 'requireFile'
+  18 packages marked as broken and skipped:
+
+- ome_zarr
+- ome_zarr.dist
+- python311Packages.dask-jobqueue
+- python311Packages.dask-jobqueue.dist
+- python311Packages.dask-yarn
+- python311Packages.dask-yarn.dist
+- python311Packages.ome-zarr
+- python311Packages.ome-zarr.dist
+- python311Packages.streamz
+- python311Packages.streamz.dist
+- python311Packages.tsfresh
+- python311Packages.tsfresh.dist
+- python312Packages.dask-yarn
+- python312Packages.dask-yarn.dist
+- python312Packages.ome-zarr
+- python312Packages.ome-zarr.dist
+- python312Packages.streamz
+- python312Packages.streamz.dist
+
+  4 packages failed to build:
+
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist
+
+  38 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.dask-expr
+- python311Packages.dask-expr.dist
+- python311Packages.dask-gateway
+- python311Packages.dask-gateway.dist
+- python311Packages.dask-glm
+- python311Packages.dask-glm.dist
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python311Packages.dask-mpi
+- python311Packages.dask-mpi.dist
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.distributed
+- python311Packages.distributed.dist
+- python311Packages.stumpy
+- python311Packages.stumpy.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-expr
+- python312Packages.dask-expr.dist
+- python312Packages.dask-gateway
+- python312Packages.dask-gateway.dist
+- python312Packages.dask-glm
+- python312Packages.dask-glm.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.distributed
+- python312Packages.distributed.dist
+- python312Packages.stumpy
+- python312Packages.stumpy.dist

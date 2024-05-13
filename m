@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eyewitness: init at 20230525.1
-Date: Mon, 13 May 2024 08:26:53 +0000
-Message-ID: <308431.rc1598073871@nixpkgs.nixlore.dev>
-In-Reply-To: <308431.patch.9b34b3f7379f@nixpkgs.nixlore.dev>
-References: <308431@nixpkgs.nixlore.dev> <308431.patch.9b34b3f7379f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vmagent: build from victoriametrics derivation
+Date: Mon, 13 May 2024 09:52:47 +0000
+Message-ID: <308271.c2107137768@nixpkgs.nixlore.dev>
+In-Reply-To: <308271@nixpkgs.nixlore.dev>
+References: <308271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308431#discussion_r1598073871
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308271#issuecomment-2107137768
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ey/eyewitness/package.nix b/pkgs/by-name/ey/eyewitness/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    pyvirtualdisplay
-> +    pylev
-> +    netaddr
-> +    pydevtool
-> +  ] ++ [
-> +    firefox-esr
-> +    xvfb-run
-> +    geckodriver
-
-Just out of curiosity, what are they for?
+I'm not quite sure why `vmagent` needs to be included in the normal `victoriametrics` package. Does it needs it for basic functioning (i.e. without the vmagent module probably?)?

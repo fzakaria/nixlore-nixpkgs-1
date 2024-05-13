@@ -1,15 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "DUOLabs333" <DUOLabs333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] wivrn: init at 0.15
-Date: Mon, 13 May 2024 22:05:50 +0000
-Message-ID: <299830.c2108882809@nixpkgs.nixlore.dev>
-In-Reply-To: <299830@nixpkgs.nixlore.dev>
-References: <299830@nixpkgs.nixlore.dev>
+Subject: Re: ncdu on Darwin unexpectedly depends on zig as runtime input
+Date: Mon, 13 May 2024 22:33:17 +0000
+Message-ID: <299680.c2108914448@nixpkgs.nixlore.dev>
+In-Reply-To: <299680@nixpkgs.nixlore.dev>
+References: <299680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#issuecomment-2108882809
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299680#issuecomment-2108914448
+X-GitHub-Login: DUOLabs333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-make sure to uninstall first before `adb install`ing, it can be picky sometimes
+If zig is only needed to build, why is it still being kept as a runtime dependency?

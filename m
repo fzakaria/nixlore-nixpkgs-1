@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiounifi: 77 -> 78
-Date: Mon, 13 May 2024 12:01:27 +0000
-Message-ID: <311343.patch.65c53eeb771b@nixpkgs.nixlore.dev>
-In-Reply-To: <311343@nixpkgs.nixlore.dev>
-References: <311343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miniscript: unstable-2022-07-19 -> unstable-2023-03-16
+Date: Mon, 13 May 2024 12:02:59 +0000
+Message-ID: <311338.c2107393050@nixpkgs.nixlore.dev>
+In-Reply-To: <311338@nixpkgs.nixlore.dev>
+References: <311338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311343/commits/65c53eeb771b169dd293514b307c1ee1ee26a9f1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311338#issuecomment-2107393050
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kane610/aiounifi/compare/refs/tags/v77...v78
+```
+$ ./results/miniscript/bin/miniscript 
+and(pk(A),or(pk(B),or(9@pk(C),older(1000))))
+X    256.9000000000   114 and_v(or_c(pk(B),or_c(pk(C),v:older(1000))),pk(A)) and(pk(A),or(pk(B),or(9@pk(C),older(1000))))
+```
 
-Changelog: https://github.com/Kane610/aiounifi/releases/tag/v78
----
- pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index f4f150c820f8..1bf95b718742 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "77";
-+  version = "78";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "aiounifi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-c3UR/AwnQLm6h1jsM6mk6MOii2/xQzFcrci+oG4BsDs=";
-+    hash = "sha256-fY3VsXJfs/uqqQjR6Sp03XlkCOk+8GvXq476dgagJQ8=";
-   };
- 
-   postPatch = ''
+Example from the [website](https://bitcoin.sipa.be/miniscript/) matches up on darwin (M2)

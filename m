@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torrentstream: 1.0.1.6 -> 1.0.1.11
-Date: Mon, 13 May 2024 00:02:12 +0000
-Message-ID: <311109.merged.1715558532@nixpkgs.nixlore.dev>
-In-Reply-To: <311109@nixpkgs.nixlore.dev>
-References: <311109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak.plugins.keycloak-metrics-spi: fix aarch64-linux build
+Date: Mon, 13 May 2024 00:02:29 +0000
+Message-ID: <311187.merged.1715558549@nixpkgs.nixlore.dev>
+In-Reply-To: <311187@nixpkgs.nixlore.dev>
+References: <311187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311109
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311187
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f9350605af9f269a74959cec79d7a047c9272d7.
+Merged into master as 9bd52d8fd1d1699bd615f8990fd5c5b0b9e8fc4d.

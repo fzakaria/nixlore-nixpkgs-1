@@ -1,27 +1,27 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kdePackages.kdeconnect-kde: hardcode sshfs path
-Date: Mon, 13 May 2024 14:37:13 +0000
-Message-ID: <311269.rc1598592923@nixpkgs.nixlore.dev>
-In-Reply-To: <311269.rc1598515535@nixpkgs.nixlore.dev>
-References: <311269@nixpkgs.nixlore.dev> <311269.rc1598515535@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 14:37:22 +0000
+Message-ID: <311269.rc1598593140@nixpkgs.nixlore.dev>
+In-Reply-To: <311269.rc1598459598@nixpkgs.nixlore.dev>
+References: <311269@nixpkgs.nixlore.dev> <311269.rc1598459598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311269#discussion_r1598592923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311269#discussion_r1598593140
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/kdeconnect-kde/default.nix b/pkgs/kde/gear/kdeconnect-kde/default.nix
-> @@ -11,6 +14,19 @@
+> diff --git a/pkgs/kde/gear/kdeconnect-kde/remove-old-host-key-algorithms.patch b/pkgs/kde/gear/kdeconnect-kde/remove-old-host-key-algorithms.patch
+> @@ -0,0 +1,12 @@
 > [...]
-> +      sshfs = lib.getExe sshfs;
-> +    })
-> +  ];
-> +
-> +  # Hardcoded as a QString, which is UTF-16 so Nix can't pick it up automatically
-> +  postFixup = ''
-> +    mkdir -p $out/nix-support
-> +    echo "${sshfs}" > $out/nix-support/depends
+> +index 29e94f3b..802ba679 100644
+> +--- a/plugins/sftp/mounter.cpp
+> ++++ b/plugins/sftp/mounter.cpp
+> +@@ -122,7 +122,6 @@ void Mounter::onPacketReceived(const NetworkPacket &np)
+> +                       << QStringLiteral("-o") << QStringLiteral("IdentityFile=") + KdeConnectConfig::instance().privateKeyPath()
+> +                       << QStringLiteral("-o") << QStringLiteral("StrictHostKeyChecking=no") // Do not ask for confirmation because it is not a known host
+> +                       << QStringLiteral("-o") << QStringLiteral("UserKnownHostsFile=/dev/null") // Prevent storing as a known host
+> +-                      << QStringLiteral("-o") << QStringLiteral("HostKeyAlgorithms=+ssh-dss\\,ssh-rsa") // https://bugs.kde.org/show_bug.cgi?id=351725
 
-That file isn't real and is not created by anything except us.
+Updated the patch and the comment.

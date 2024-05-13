@@ -1,27 +1,15 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-about: add darwin dependency
-Date: Mon, 13 May 2024 15:43:10 +0000
-Message-ID: <311359.rc1598688345@nixpkgs.nixlore.dev>
-In-Reply-To: <311359.patch.af52fae5f228@nixpkgs.nixlore.dev>
-References: <311359@nixpkgs.nixlore.dev> <311359.patch.af52fae5f228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update fontconfig propagatedBuildInputs
+Date: Mon, 13 May 2024 15:43:18 +0000
+Message-ID: <311273.c2108061756@nixpkgs.nixlore.dev>
+In-Reply-To: <311273@nixpkgs.nixlore.dev>
+References: <311273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311359#discussion_r1598688345
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311273#issuecomment-2108061756
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-about/default.nix b/pkgs/development/tools/rust/cargo-about/default.nix
-> @@ -22,20 +23,30 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  buildInputs = [ zstd ] ++ lib.optionals stdenv.isDarwin [
-> -    darwin.apple_sdk.frameworks.Security
-> -  ];
-> +  buildInputs =
-> +    [ zstd ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.Security
-> +      darwin.apple_sdk.frameworks.SystemConfiguration
-
-This is the actual change, the rest is just formatting
+I will close this PR then, thanks

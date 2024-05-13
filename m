@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.kdeconnect-kde: hardcode sshfs path
-Date: Mon, 13 May 2024 16:14:27 +0000
-Message-ID: <311269.rc1598729774@nixpkgs.nixlore.dev>
-In-Reply-To: <311269.rc1598515535@nixpkgs.nixlore.dev>
-References: <311269@nixpkgs.nixlore.dev> <311269.rc1598515535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mstflint: 4.26.0-1 -> 4.28.0-1
+Date: Mon, 13 May 2024 16:14:57 +0000
+Message-ID: <311374.merged.1715616897@nixpkgs.nixlore.dev>
+In-Reply-To: <311374@nixpkgs.nixlore.dev>
+References: <311374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311269#discussion_r1598729774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311374
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/kdeconnect-kde/default.nix b/pkgs/kde/gear/kdeconnect-kde/default.nix
-> @@ -11,6 +14,19 @@
-> [...]
-> +      sshfs = lib.getExe sshfs;
-> +    })
-> +  ];
-> +
-> +  # Hardcoded as a QString, which is UTF-16 so Nix can't pick it up automatically
-> +  postFixup = ''
-> +    mkdir -p $out/nix-support
-> +    echo "${sshfs}" > $out/nix-support/depends
-
-ah okay, I thought that was somehow also a special nix file.
+Merged into master as 7ed944be63682d0c5bc37e66f3c997390d0bbd8e.

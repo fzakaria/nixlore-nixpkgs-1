@@ -1,68 +1,59 @@
 From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bicpl: nixfmt-rfc-style
-Date: Mon, 13 May 2024 04:46:22 +0000
-Message-ID: <311264.patch.d628cd42d28b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bicpl: unstable-2020-10-15 -> unstable-2023-01-19
+Date: Mon, 13 May 2024 04:46:23 +0000
+Message-ID: <311264.patch.9ed8eec34677@nixpkgs.nixlore.dev>
 In-Reply-To: <311264@nixpkgs.nixlore.dev>
 References: <311264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311264/commits/d628cd42d28bb4c31af78d032a7e2eb03388287d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311264/commits/9ed8eec34677079792dd5a9c0d14cec08e44ce1a
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/bicpl/default.nix         | 25 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ .../libraries/science/biology/bicpl/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/science/biology/bicpl/default.nix b/pkgs/development/libraries/science/biology/bicpl/default.nix
-index c15689aa606a..5ad45b1f8c04 100644
+index 5ad45b1f8c04..45d1b159d074 100644
 --- a/pkgs/development/libraries/science/biology/bicpl/default.nix
 +++ b/pkgs/development/libraries/science/biology/bicpl/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, cmake, libminc, netpbm }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  libminc,
-+  netpbm,
-+}:
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   libminc,
+   netpbm,
+@@ -9,16 +10,24 @@
  
  stdenv.mkDerivation rec {
    pname = "bicpl";
-@@ -6,14 +13,17 @@ stdenv.mkDerivation rec {
+-  version = "unstable-2020-10-15";
++  version = "unstable-2023-01-19";
  
-   # current master is significantly ahead of most recent release, so use Git version:
+-  # current master is significantly ahead of most recent release, so use Git version:
++  # master is not actively maintained, using develop and develop-apple branches
    src = fetchFromGitHub {
--    owner  = "BIC-MNI";
--    repo   = pname;
--    rev    = "a58af912a71a4c62014975b89ef37a8e72de3c9d";
-+    owner = "BIC-MNI";
-+    repo = pname;
-+    rev = "a58af912a71a4c62014975b89ef37a8e72de3c9d";
-     sha256 = "0iw0pmr8xrifbx5l8a0xidfqbm1v8hwzqrw0lcmimxlzdihyri0g";
+     owner = "BIC-MNI";
+     repo = pname;
+-    rev = "a58af912a71a4c62014975b89ef37a8e72de3c9d";
+-    sha256 = "0iw0pmr8xrifbx5l8a0xidfqbm1v8hwzqrw0lcmimxlzdihyri0g";
++    rev = "884b3ac8db945a17df51a325d29f49b825a61c3e";
++    hash = "sha256-zAA+hPwjMawQ1rJuv8W30EqKO+AI0aq9ybquBnKlzC0=";
    };
  
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ libminc netpbm ];
-+  buildInputs = [
-+    libminc
-+    netpbm
++  patches = [
++    # fixes build by including missing time.h header
++    (fetchpatch {
++      url = "https://github.com/RaghavSood/bicpl/commit/3def4acd6bae61ff7a930ef8422ad920690382a6.patch";
++      hash = "sha256-VdAKuLWTZY7JriK1rexIiuj8y5ToaSEJ5Y+BbnfdYnI=";
++    })
 +  ];
- 
-   cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/cmake" ];
- 
-@@ -25,6 +35,9 @@ stdenv.mkDerivation rec {
-     description = "Brain Imaging Centre programming library";
-     maintainers = with maintainers; [ bcdarwin ];
-     platforms = platforms.unix;
--    license   = with licenses; [ hpndUc gpl3Plus ];
-+    license = with licenses; [
-+      hpndUc
-+      gpl3Plus
-+    ];
-   };
- }
++
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [
+     libminc

@@ -1,50 +1,43 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.hnix: build on 9.8
-Date: Mon, 13 May 2024 16:07:44 +0000
-Message-ID: <311403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.saltine: re-enable tests
+Date: Mon, 13 May 2024 16:07:45 +0000
+Message-ID: <311403.patch.8e00adca9cd1@nixpkgs.nixlore.dev>
+In-Reply-To: <311403@nixpkgs.nixlore.dev>
+References: <311403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311403/commits/8e00adca9cd18bd70ef0873bb35cd923293a9007
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Only needed to touch dependencies.
-Doesn't build for me on 9.0 specifically due to dep on `crpyton`: https://github.com/kazu-yamamoto/crypton/issues/35
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix    | 1 -
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311403
-base-commit: 0f28cc203ce26b3d7c0e791020d43384f431110e
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index aafc39aa205e..09931fbd46f7 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -732,7 +732,6 @@ self: super: {
+   Rlang-QQ = dontCheck super.Rlang-QQ;
+   safecopy = dontCheck super.safecopy;
+   sai-shape-syb = dontCheck super.sai-shape-syb;
+-  saltine = dontCheck super.saltine; # https://github.com/tel/saltine/pull/56
+   scp-streams = dontCheck super.scp-streams;
+   sdl2 = dontCheck super.sdl2; # the test suite needs an x server
+   separated = dontCheck super.separated;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index 31b3058ffae5..9a26c60a967e 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -105,6 +105,7 @@ self: super: {
+   terminfo_0_4_1_6 = doJailbreak super.terminfo_0_4_1_6;
+   HaskellNet-SSL = doJailbreak super.HaskellNet-SSL; # bytestring >=0.9 && <0.12
+   raven-haskell = doJailbreak super.raven-haskell; # aeson <2.2
++  saltine = doJailbreak super.saltine; # bytestring  && <0.12, deepseq <1.5, text > 1.2 && <1.3 || >=2.0 && <2.1
+   stripe-concepts = doJailbreak super.stripe-concepts; # text >=1.2.5 && <1.3 || >=2.0 && <2.1
+   stripe-signature = doJailbreak super.stripe-signature; # text >=1.2.5 && <1.3 || >=2.0 && <2.1
+   string-random = doJailbreak super.string-random; # text >=1.2.2.1 && <2.1

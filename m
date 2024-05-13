@@ -1,49 +1,58 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.rope:_0.6.2_=E2=86=92_0.6.3?=
-Date: Mon, 13 May 2024 07:11:49 +0000
-Message-ID: <311277@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.rope:_0.6.2_=E2=86=92_0.6.3?=
+Date: Mon, 13 May 2024 07:11:50 +0000
+Message-ID: <311277.patch.dc634b1e6a40@nixpkgs.nixlore.dev>
+In-Reply-To: <311277@nixpkgs.nixlore.dev>
+References: <311277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311277/commits/dc634b1e6a4099f4b6a2e8cadad18061ed86ecda
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Support for recent versions of OCaml.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/rope/default.nix            | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311277
-base-commit: dd4a69356cd7e77cbca60d9f874e6c17839c4056
+diff --git a/pkgs/development/ocaml-modules/rope/default.nix b/pkgs/development/ocaml-modules/rope/default.nix
+index ff4f304d6851..c6260d713bc1 100644
+--- a/pkgs/development/ocaml-modules/rope/default.nix
++++ b/pkgs/development/ocaml-modules/rope/default.nix
+@@ -1,20 +1,29 @@
+-{ lib, fetchurl, ocaml, buildDunePackage, benchmark }:
++{ lib, fetchurl, fetchpatch, ocaml, buildDunePackage
++, version ? if lib.versionAtLeast ocaml.version "5.0" then "0.6.3" else "0.6.2"
++, benchmark
++}:
+ 
+-lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
+-  "rope is not available for OCaml ${ocaml.version}"
+ 
+-buildDunePackage rec {
++buildDunePackage {
+   pname = "rope";
+-  version = "0.6.2";
++  inherit version;
+   minimalOCamlVersion = "4.03";
+ 
+   src = fetchurl {
+     url = "https://github.com/Chris00/ocaml-rope/releases/download/${version}/rope-${version}.tbz";
+-    sha256 = "15cvfa0s1vjx7gjd07d3fkznilishqf4z4h2q5f20wm9ysjh2h2i";
++    hash = {
++      "0.6.2" = "sha256:15cvfa0s1vjx7gjd07d3fkznilishqf4z4h2q5f20wm9ysjh2h2i";
++      "0.6.3" = "sha256-M14fiP9BDiz3WEoMqAJqZaXk4PoZ8Z1YjOk+F97z05Y=";
++    }."${version}";
+   };
+ 
+   buildInputs = [ benchmark ] ;
+ 
++  patches = lib.optional (version == "0.6.3") (fetchpatch {
++    url = "https://github.com/Chris00/ocaml-rope/commit/be53daa18dd3d1450a92881b33c997eafb1dc958.patch";
++    hash = "sha256-fHJNfD1ph3+QLmVJ8C4hhJ8hvrWIh7D0EL0XhOW2yqQ=";
++  });
++
+   meta = {
+     homepage = "https://github.com/Chris00/ocaml-rope";
+     description = "Ropes (“heavyweight strings”) in OCaml";

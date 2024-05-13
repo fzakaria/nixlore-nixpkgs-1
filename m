@@ -1,21 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jellyfin/jellyfin-web: 10.8.13 -> 10.9.1
-Date: Mon, 13 May 2024 09:08:10 +0000
-Message-ID: <310932.c2107043313@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 09:09:10 +0000
+Message-ID: <310932.merged.1715591350@nixpkgs.nixlore.dev>
 In-Reply-To: <310932@nixpkgs.nixlore.dev>
 References: <310932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932#issuecomment-2107043313
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310932
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- jellyfin
-- jellyfin-media-player
-- jellyfin-web
+Merged into master as 2b9358cf66870d0f9e8b0e42dd53fd139a75a613.

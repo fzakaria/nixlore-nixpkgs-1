@@ -1,49 +1,105 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntpd-rs: fix darwin build
-Date: Mon, 13 May 2024 21:58:09 +0000
-Message-ID: <311482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntpd-rs: fix darwin build
+Date: Mon, 13 May 2024 21:58:10 +0000
+Message-ID: <311482.patch.5861fd3d6d84@nixpkgs.nixlore.dev>
+In-Reply-To: <311482@nixpkgs.nixlore.dev>
+References: <311482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311482/commits/5861fd3d6d84a74223e244e443944a25dbaf8e19
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Maybe fixes darwin build. No access to a darwin machine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/ntpd-rs/default.nix | 45 ++++++++++++++++-------
+ pkgs/top-level/all-packages.nix           |  4 +-
+ 2 files changed, 34 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311482
-base-commit: 673f00ad7b85eae7fdf6f089684c57dcfb013048
+diff --git a/pkgs/tools/networking/ntpd-rs/default.nix b/pkgs/tools/networking/ntpd-rs/default.nix
+index 828110037896..618dc403aa6d 100644
+--- a/pkgs/tools/networking/ntpd-rs/default.nix
++++ b/pkgs/tools/networking/ntpd-rs/default.nix
+@@ -1,8 +1,11 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, installShellFiles
+-, pandoc
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  pandoc,
++  Security,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -18,7 +21,12 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-iZuDNFy8c2UZUh3J11lEtfHlDFN+qPl4iZg+ps7AenE=";
+ 
+-  nativeBuildInputs = [ pandoc installShellFiles ];
++  nativeBuildInputs = [
++    pandoc
++    installShellFiles
++  ];
++
++  buildInputs = lib.optional stdenv.isDarwin Security;
+ 
+   postPatch = ''
+     substituteInPlace utils/generate-man.sh \
+@@ -40,18 +48,27 @@ rustPlatform.buildRustPackage rec {
+     "--skip=hwtimestamp::tests::get_hwtimestamp"
+   ];
+ 
+-  postInstall = ''
+-    install -Dm444 -t $out/lib/systemd/system docs/examples/conf/{ntpd-rs,ntpd-rs-metrics}.service
+-    installManPage docs/precompiled/man/{ntp.toml.5,ntp-ctl.8,ntp-daemon.8,ntp-metrics-exporter.8}
+-  '';
++  postInstall =
++    lib.optionalString stdenv.isLinux ''
++      install -Dm444 -t $out/lib/systemd/system docs/examples/conf/{ntpd-rs,ntpd-rs-metrics}.service
++    ''
++    + ''
++      installManPage docs/precompiled/man/{ntp.toml.5,ntp-ctl.8,ntp-daemon.8,ntp-metrics-exporter.8}
++    '';
+ 
+-  outputs = [ "out" "man" ];
++  outputs = [
++    "out"
++    "man"
++  ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A full-featured implementation of the Network Time Protocol";
+     homepage = "https://tweedegolf.nl/en/pendulum";
+     changelog = "https://github.com/pendulum-project/ntpd-rs/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ mit /* or */ asl20 ];
+-    maintainers = with maintainers; [ fpletz ];
++    license = with lib.licenses; [
++      mit # or
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ fpletz ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5356f1ed4730..8f152af53d9b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1975,7 +1975,9 @@ with pkgs;
+ 
+   npm-check-updates = callPackage ../tools/package-management/npm-check-updates { };
+ 
+-  ntpd-rs = callPackage ../tools/networking/ntpd-rs { };
++  ntpd-rs = callPackage ../tools/networking/ntpd-rs {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   ocs-url = libsForQt5.callPackage ../tools/misc/ocs-url { };
+ 

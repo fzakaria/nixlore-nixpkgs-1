@@ -1,67 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.youless-api: format with nixfmt
-Date: Mon, 13 May 2024 18:16:02 +0000
-Message-ID: <311429.patch.a284111fb893@nixpkgs.nixlore.dev>
-In-Reply-To: <311429@nixpkgs.nixlore.dev>
-References: <311429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-python.python: 2023.1.10091012 -> 2024.5.11021008
+Date: Mon, 13 May 2024 18:19:29 +0000
+Message-ID: <311430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311429/commits/a284111fb89352a0e994f4cc7aaf0cf80a61df7d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311430
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/youless-api/default.nix    | 31 +++++++------------
- 1 file changed, 12 insertions(+), 19 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/youless-api/default.nix b/pkgs/development/python-modules/youless-api/default.nix
-index 1dce1219c551..5c923e0bb313 100644
---- a/pkgs/development/python-modules/youless-api/default.nix
-+++ b/pkgs/development/python-modules/youless-api/default.nix
-@@ -1,10 +1,11 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pytestCheckHook
--, pythonOlder
--, requests
--, setuptools
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  requests,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -21,21 +22,13 @@ buildPythonPackage rec {
-     hash = "sha256-J3YRRVcA4LYxuJMi//LJO8Qt8hapJruZGzONODE3SsQ=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  dependencies = [
--    requests
--  ];
-+  dependencies = [ requests ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "youless_api"
--  ];
-+  pythonImportsCheck = [ "youless_api" ];
- 
-   meta = with lib; {
-     description = "Python library for YouLess sensors";
+@r-ryantm  seems to have currently an issue with updating the package
+
+https://r.ryantm.com/log/vscode-extensions.ms-python.python/2024-05-07.log
+
+This also leads in being broken in nixos-unstable (dont know since when).
+I noticed that when re-opening some of my python projects in vscode.
+
+Reason we broke here is that the `pythonFiles` folder was renamed to `python_files` which was done here https://github.com/microsoft/vscode-python/pull/22921.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311430
+base-commit: 1daef0114a6074be56586f2cf81898ed142e1e44

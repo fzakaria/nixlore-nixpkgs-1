@@ -1,17 +1,49 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "kacperwyczawski" <kacperwyczawski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glm: 0.9.9.8 -> 1.0.1, opensplat: 1.1.2 -> 1.1.3, fix frogatto's engine's build
-Date: Mon, 13 May 2024 12:15:48 +0000
-Message-ID: <308253.c2107419913@nixpkgs.nixlore.dev>
-In-Reply-To: <308253@nixpkgs.nixlore.dev>
-References: <308253@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rembg
+Date: Mon, 13 May 2024 15:26:26 +0000
+Message-ID: <308329.c2107995401@nixpkgs.nixlore.dev>
+In-Reply-To: <308329@nixpkgs.nixlore.dev>
+References: <308329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308253#issuecomment-2107419913
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308329#issuecomment-2107995401
+X-GitHub-Login: kacperwyczawski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or is there any other reason this should be on staging?
+I tried to implement it, but got stuck on an error related to `opencv-python-headless`. Here is what I've written:
+```nix
+{
+  python3Packages,
+  fetchFromGitHub,
+}:
 
-This PR causes quite a few large rebuilds. I am not sure what the threshold for moving a change to staging usually is, but this one is probably on the edge :D
+with python3Packages;
+buildPythonApplication {
+  pname = "rembg";
+  version = "v2.0.56";
+
+  propagatedBuildInputs = [
+    jsonschema
+    numpy
+    onnxruntime
+    opencv4 # <-- problematic dependency
+    pillow
+    pooch
+    pymatting
+    scikit-image
+    scipy
+    tqdm
+    pip
+  ];
+
+  src = fetchFromGitHub {
+    owner = "danielgatis";
+    repo = "rembg";
+    rev = "v2.0.56";    
+    sha256 = "19s9qqq5jbj6qds62iv3b2c9nslmyh2i8rl6pi74r8glzcd7vk8x";
+  };
+}
+```
+Edit: seems like this is related to https://github.com/NixOS/nixpkgs/issues/157397

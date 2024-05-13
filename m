@@ -1,19 +1,20 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20240506 -> 20240509-1
-Date: Mon, 13 May 2024 17:26:33 +0000
-Message-ID: <311141.c2108337856@nixpkgs.nixlore.dev>
-In-Reply-To: <311141@nixpkgs.nixlore.dev>
-References: <311141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] whitesur-cursors: fix version, do small cleanup
+Date: Mon, 13 May 2024 17:28:09 +0000
+Message-ID: <311422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311141#issuecomment-2108337856
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311422
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311141` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #309298.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- signalbackup-tools
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311422
+base-commit: 8a4282c38b6cbea9f0989c0eafc6ce1837a26442

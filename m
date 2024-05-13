@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: 2024.0.0 -> 2024.1.0
-Date: Sun, 12 May 2024 22:24:31 +0000
-Message-ID: <307702.merged.1715552671@nixpkgs.nixlore.dev>
-In-Reply-To: <307702@nixpkgs.nixlore.dev>
-References: <307702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xarcan: bump and add update script
+Date: Mon, 13 May 2024 01:59:17 +0000
+Message-ID: <307792.r2051565333@nixpkgs.nixlore.dev>
+In-Reply-To: <307792@nixpkgs.nixlore.dev>
+References: <307792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307702
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792#pullrequestreview-2051565333
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b32ae4b70bc518545b42e9b5c69538e5b9f61f5.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

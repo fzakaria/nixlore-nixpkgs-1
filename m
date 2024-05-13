@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acr: 2.1.2 -> 2.1.4
-Date: Mon, 13 May 2024 21:54:36 +0000
-Message-ID: <311210.c2108867662@nixpkgs.nixlore.dev>
-In-Reply-To: <311210@nixpkgs.nixlore.dev>
-References: <311210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: fix `x86_64-darwin` build
+Date: Mon, 13 May 2024 21:56:30 +0000
+Message-ID: <311470.c2108870278@nixpkgs.nixlore.dev>
+In-Reply-To: <311470@nixpkgs.nixlore.dev>
+References: <311470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311210#issuecomment-2108867662
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311470#issuecomment-2108870278
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do not merge yet.
+Failed builds for `python31{1,2}Packages.{fastembed,magika}` are unrelated to this fix.

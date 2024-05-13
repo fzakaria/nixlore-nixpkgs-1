@@ -1,19 +1,20 @@
-From: "Intuinewin" <Intuinewin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.77 -> 0.79
-Date: Mon, 13 May 2024 08:07:39 +0000
-Message-ID: <311182.c2106914781@nixpkgs.nixlore.dev>
-In-Reply-To: <311182@nixpkgs.nixlore.dev>
-References: <311182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] linux_6_9: init at 6.9
+Date: Mon, 13 May 2024 08:08:05 +0000
+Message-ID: <311288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311182#issuecomment-2106914781
-X-GitHub-Login: Intuinewin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311288
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311182` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #311275.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- rectangle
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311288
+base-commit: 621d06a9a2b0cc566f57590c6e1b6c2617f9e648

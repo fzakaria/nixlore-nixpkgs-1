@@ -1,57 +1,68 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bicpl: unstable-2020-10-15 -> unstable-2023-01-19
-Date: Mon, 13 May 2024 04:46:21 +0000
-Message-ID: <311264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bicpl: nixfmt-rfc-style
+Date: Mon, 13 May 2024 04:46:22 +0000
+Message-ID: <311264.patch.d628cd42d28b@nixpkgs.nixlore.dev>
+In-Reply-To: <311264@nixpkgs.nixlore.dev>
+References: <311264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311264/commits/d628cd42d28bb4c31af78d032a7e2eb03388287d
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-Build was broken for darwin platforms - upstream has fixed some of the issues: https://github.com/BIC-MNI/bicpl/compare/a58af912a71a4c62014975b89ef37a8e72de3c9d..develop-apple
-
-One issue remained, which I have fixed and submitted as a PR upstream: https://github.com/BIC-MNI/bicpl/pull/9
-
-This also runs `nixfmt-rfc-style` to modernize the derivation a bit.
-
-This PR fixes `oobicpl` and `bicgl` - they depend on `bicpl` and were broken by extension.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/biology/bicpl/default.nix         | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311264
-base-commit: 7ed944be63682d0c5bc37e66f3c997390d0bbd8e
+diff --git a/pkgs/development/libraries/science/biology/bicpl/default.nix b/pkgs/development/libraries/science/biology/bicpl/default.nix
+index c15689aa606a..5ad45b1f8c04 100644
+--- a/pkgs/development/libraries/science/biology/bicpl/default.nix
++++ b/pkgs/development/libraries/science/biology/bicpl/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, libminc, netpbm }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  libminc,
++  netpbm,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bicpl";
+@@ -6,14 +13,17 @@ stdenv.mkDerivation rec {
+ 
+   # current master is significantly ahead of most recent release, so use Git version:
+   src = fetchFromGitHub {
+-    owner  = "BIC-MNI";
+-    repo   = pname;
+-    rev    = "a58af912a71a4c62014975b89ef37a8e72de3c9d";
++    owner = "BIC-MNI";
++    repo = pname;
++    rev = "a58af912a71a4c62014975b89ef37a8e72de3c9d";
+     sha256 = "0iw0pmr8xrifbx5l8a0xidfqbm1v8hwzqrw0lcmimxlzdihyri0g";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ libminc netpbm ];
++  buildInputs = [
++    libminc
++    netpbm
++  ];
+ 
+   cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/cmake" ];
+ 
+@@ -25,6 +35,9 @@ stdenv.mkDerivation rec {
+     description = "Brain Imaging Centre programming library";
+     maintainers = with maintainers; [ bcdarwin ];
+     platforms = platforms.unix;
+-    license   = with licenses; [ hpndUc gpl3Plus ];
++    license = with licenses; [
++      hpndUc
++      gpl3Plus
++    ];
+   };
+ }

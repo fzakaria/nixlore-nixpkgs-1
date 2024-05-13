@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2023.1.10091012 -> 2024.5.11021008
-Date: Mon, 13 May 2024 21:40:43 +0000
-Message-ID: <311430.merged.1715636443@nixpkgs.nixlore.dev>
-In-Reply-To: <311430@nixpkgs.nixlore.dev>
-References: <311430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docfd: 6.0.0 -> 6.0.1
+Date: Mon, 13 May 2024 21:45:41 +0000
+Message-ID: <311471.r2053879039@nixpkgs.nixlore.dev>
+In-Reply-To: <311471@nixpkgs.nixlore.dev>
+References: <311471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311430
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311471#pullrequestreview-2053879039
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8a3cf536e6146f9f142a0125c562c08db6e68bf.
+Approved.
+
+LGTM
+
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>

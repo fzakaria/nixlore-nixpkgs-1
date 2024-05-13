@@ -1,67 +1,86 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-bisect-rustc: fix darwin build
+Subject: [PATCH 1/1] nixos/tomcat: add 'port' option
 Date: Mon, 13 May 2024 14:14:27 +0000
-Message-ID: <311380.patch.182513d55853@nixpkgs.nixlore.dev>
-In-Reply-To: <311380@nixpkgs.nixlore.dev>
-References: <311380@nixpkgs.nixlore.dev>
+Message-ID: <311381.patch.a8da5dbf3287@nixpkgs.nixlore.dev>
+In-Reply-To: <311381@nixpkgs.nixlore.dev>
+References: <311381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311380/commits/182513d558534c79e0666904a1454c4e405b61a3
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311381/commits/a8da5dbf32870048279626d47bc9587462e7d955
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/rust/cargo-bisect-rustc/default.nix            | 9 +++++++--
- pkgs/top-level/all-packages.nix                          | 4 +---
- 2 files changed, 8 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-servers/tomcat.nix | 16 ++++++++++++++--
+ nixos/tests/tomcat.nix                        |  9 +++++----
+ 2 files changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix b/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
-index 39056d826ed7..9babac9ebade 100644
---- a/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
-+++ b/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
-@@ -2,13 +2,13 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  darwin,
-   rustPlatform,
-   pkg-config,
-   openssl,
-   runCommand,
-   patchelf,
-   zlib,
--  Security,
- }:
+diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
+index e243778cc747..1c5a9af5c924 100644
+--- a/nixos/modules/services/web-servers/tomcat.nix
++++ b/nixos/modules/services/web-servers/tomcat.nix
+@@ -21,6 +21,14 @@ in
+         example = "tomcat10";
+       };
  
- rustPlatform.buildRustPackage rec {
-@@ -43,7 +43,12 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      darwin.apple_sdk.frameworks.Security
-+      darwin.apple_sdk.frameworks.SystemConfiguration
-+    ];
- 
-   cargoHash = "sha256-CgEs0cejquFRY3VN6CgbE23Gipg+LEuWp/jSIkITrjw=";
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6aab5726b385..ad091e5eea7f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16618,9 +16618,7 @@ with pkgs;
++      port = lib.mkOption {
++        type = lib.types.port;
++        default = 8080;
++        description = ''
++          The TCP port Tomcat should listen on.
++        '';
++      };
++
+       purifyOnStart = lib.mkOption {
+         type = lib.types.bool;
+         default = false;
+@@ -244,8 +252,12 @@ in
+             hostElementsString = lib.concatMapStringsSep "\n" hostElementForVirtualHost cfg.virtualHosts;
+             hostElementsSedString = lib.replaceStrings ["\n"] ["\\\n"] hostElementsString;
+           in ''
+-            # Create a modified server.xml which also includes all virtual hosts
+-            sed -e "/<Engine name=\"Catalina\" defaultHost=\"localhost\">/a\\"${lib.escapeShellArg hostElementsSedString} \
++            # Create a modified server.xml which listens on the given port,
++            # and also includes all virtual hosts.
++            # The host modification must be last here,
++            # else if hostElementsSedString is empty sed gets confused as to what to append
++            sed -e 's/<Connector port="8080"/<Connector port="${toString cfg.port}"/' \
++                -e "/<Engine name=\"Catalina\" defaultHost=\"localhost\">/a\\"${lib.escapeShellArg hostElementsSedString} \
+                   ${tomcat}/conf/server.xml > ${cfg.baseDir}/conf/server.xml
+           ''
+         }
+diff --git a/nixos/tests/tomcat.nix b/nixos/tests/tomcat.nix
+index df5cb033b78f..c5e6e65ac600 100644
+--- a/nixos/tests/tomcat.nix
++++ b/nixos/tests/tomcat.nix
+@@ -5,23 +5,24 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+   nodes.machine = { pkgs, ... }: {
+     services.tomcat = {
+       enable = true;
++      port = 8001;
+       axis2.enable = true;
+     };
    };
-   cargo-benchcmp = callPackage ../development/tools/rust/cargo-benchcmp { };
-   cargo-binstall = callPackage ../development/tools/rust/cargo-binstall { };
--  cargo-bisect-rustc = callPackage ../development/tools/rust/cargo-bisect-rustc {
--    inherit (darwin.apple_sdk.frameworks) Security;
--  };
-+  cargo-bisect-rustc = callPackage ../development/tools/rust/cargo-bisect-rustc { };
-   cargo-bitbake = callPackage ../development/tools/rust/cargo-bitbake { };
-   cargo-c = callPackage ../development/tools/rust/cargo-c {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+ 
+   testScript = ''
+     machine.wait_for_unit("tomcat.service")
+-    machine.wait_for_open_port(8080)
++    machine.wait_for_open_port(8001)
+     machine.wait_for_file("/var/tomcat/webapps/examples");
+ 
+     machine.succeed(
+-        "curl -sS --fail http://localhost:8080/examples/servlets/servlet/HelloWorldExample | grep 'Hello World!'"
++        "curl -sS --fail http://localhost:8001/examples/servlets/servlet/HelloWorldExample | grep 'Hello World!'"
+     )
+     machine.succeed(
+-        "curl -sS --fail http://localhost:8080/examples/jsp/jsp2/simpletag/hello.jsp | grep 'Hello, world!'"
++        "curl -sS --fail http://localhost:8001/examples/jsp/jsp2/simpletag/hello.jsp | grep 'Hello, world!'"
+     )
+     machine.succeed(
+-        "curl -sS --fail http://localhost:8080/axis2/axis2-web/HappyAxis.jsp | grep 'Found Axis2'"
++        "curl -sS --fail http://localhost:8001/axis2/axis2-web/HappyAxis.jsp | grep 'Found Axis2'"
+     )
+   '';
+ })

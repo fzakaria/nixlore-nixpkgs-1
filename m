@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.augmax: switch to fetchFromGitHub
-Date: Mon, 13 May 2024 09:06:04 +0000
-Message-ID: <311296.c2107038376@nixpkgs.nixlore.dev>
-In-Reply-To: <311296@nixpkgs.nixlore.dev>
-References: <311296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retrospy: fix icon resolution
+Date: Mon, 13 May 2024 09:06:22 +0000
+Message-ID: <311127.r2052096730@nixpkgs.nixlore.dev>
+In-Reply-To: <311127@nixpkgs.nixlore.dev>
+References: <311127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311296#issuecomment-2107038376
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311127#pullrequestreview-2052096730
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311296` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
+
+A few things to correctly support icons on linux.
+1. Icons should not use a path as this breaks theming
+2. Icons should be installed to the hicolor icon theme
+3. I don't think ico files are supported by desktop files

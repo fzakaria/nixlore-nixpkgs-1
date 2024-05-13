@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python_module/fastapi does not expose the CLI program
-Date: Mon, 13 May 2024 13:57:27 +0000
-Message-ID: <311161.c2107649546@nixpkgs.nixlore.dev>
-In-Reply-To: <311161@nixpkgs.nixlore.dev>
-References: <311161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-butler: init at 0.11.7
+Date: Mon, 13 May 2024 13:58:28 +0000
+Message-ID: <311361.c2107651695@nixpkgs.nixlore.dev>
+In-Reply-To: <311361@nixpkgs.nixlore.dev>
+References: <311361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311161#issuecomment-2107649546
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311361#issuecomment-2107651695
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think FastAPI CLI was introduced in [fastapi 0.111.0](https://github.com/tiangolo/fastapi/releases/tag/0.111.0), but currently nixpkgs has [fastapi 0.110.2](https://github.com/NixOS/nixpkgs/blob/068c0e3c956eb0738beb212b6331a59c4fec7df5/pkgs/development/python-modules/fastapi/default.nix#L41)
+Result of `nixpkgs-review pr 311361` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  2 packages built:
+
+- git-butler
+- nix-init

@@ -1,19 +1,34 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Artoria2e5" <Artoria2e5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin-knots: 25.1.knots20231115 -> 26.1.knots20240325
-Date: Mon, 13 May 2024 05:08:04 +0000
-Message-ID: <311258.c2106665364@nixpkgs.nixlore.dev>
-In-Reply-To: <311258@nixpkgs.nixlore.dev>
-References: <311258@nixpkgs.nixlore.dev>
+Subject: Package request: ft2demos
+Date: Mon, 13 May 2024 05:09:14 +0000
+Message-ID: <311266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311258#issuecomment-2106665364
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311266
+X-GitHub-Login: Artoria2e5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311258` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+Freetype comes with a number of demo programs. ft2inspect is especially useful for checking and demonstrating a font's features such as Multiple Masters.
 
-- bitcoind-knots
+This package requires Freetype2 source code to build.
+
+**Metadata**
+
+* homepage URL: https://freetype.org/index.html
+* source URL: https://gitlab.freedesktop.org/freetype/freetype-demos.git
+* license: gpl2+
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311266

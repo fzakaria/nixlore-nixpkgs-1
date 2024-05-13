@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh: remove `lib.lib`
-Date: Mon, 13 May 2024 08:34:37 +0000
-Message-ID: <311292.r2052043566@nixpkgs.nixlore.dev>
-In-Reply-To: <311292@nixpkgs.nixlore.dev>
-References: <311292@nixpkgs.nixlore.dev>
+Subject: Re: Planify crash on task completion
+Date: Mon, 13 May 2024 08:37:00 +0000
+Message-ID: <311295.c2106976324@nixpkgs.nixlore.dev>
+In-Reply-To: <311295@nixpkgs.nixlore.dev>
+References: <311295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311292#pullrequestreview-2052043566
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311295#issuecomment-2106976324
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Going to "Preferences > Task Settings" and disabling "Task Complete Tone" does prevent the app from crashing.

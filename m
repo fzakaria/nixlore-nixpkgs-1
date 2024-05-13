@@ -1,19 +1,19 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-cloud-sdk: reduce closure size when using extra components
-Date: Mon, 13 May 2024 10:07:55 +0000
-Message-ID: <297933.c2107167955@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 10:55:58 +0000
+Message-ID: <297933.r2052358141@nixpkgs.nixlore.dev>
 In-Reply-To: <297933@nixpkgs.nixlore.dev>
 References: <297933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297933#issuecomment-2107167955
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297933#pullrequestreview-2052358141
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So seems there is a concept of hidden components in `google-cloud-sdk` which is to prevent such components from being listed and advertised for various reasons.
+Approved.
 
-I have now updated the script to check for the `snapshot.json` files to verify plugin is installed and also checking the component list output for components that are not marked as hidden.
+Lgtm
 
-This got a passing build for the command including all the Linux supported components.
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

@@ -1,56 +1,54 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mstflint: 4.26.0-1 -> 4.28.0-1
-Date: Mon, 13 May 2024 13:55:04 +0000
-Message-ID: <311374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mstflint: 4.26.0-1 -> 4.28.0-1
+Date: Mon, 13 May 2024 13:55:05 +0000
+Message-ID: <311374.patch.971e723a18b1@nixpkgs.nixlore.dev>
+In-Reply-To: <311374@nixpkgs.nixlore.dev>
+References: <311374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311374/commits/971e723a18b1ad75fc056a88a2cda57ce8f1844e
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Release Notes: https://github.com/Mellanox/mstflint/files/15226152/MSTFLINT.Package.-Firmware.Burning.and.Diagnostics.Tools.Documentation.v4.28.pdf
 
-mstflint:
+Notables Fixes:
 * Fix reboot on DPU
 * Fixes for multi-ASIC systems
 
-mstflint_access:
-* fix compilation with Linux 6.4 upwards
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
+ pkgs/tools/misc/mstflint/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311374
-base-commit: 068c0e3c956eb0738beb212b6331a59c4fec7df5
+diff --git a/pkgs/tools/misc/mstflint/default.nix b/pkgs/tools/misc/mstflint/default.nix
+index 425271b6ff36..16b46002a301 100644
+--- a/pkgs/tools/misc/mstflint/default.nix
++++ b/pkgs/tools/misc/mstflint/default.nix
+@@ -26,22 +26,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mstflint";
+-  version = "4.26.0-1";
++  version = "4.28.0-1";
+ 
+   src = fetchurl {
+     url = "https://github.com/Mellanox/mstflint/releases/download/v${version}/mstflint-${version}.tar.gz";
+-    hash = "sha256-P8XACcz6d8UTOhFFeTijfFOthBqnUghGlDj9K145sZ8=";
++    hash = "sha256-zvCDc/9wAqT3XBI9A5kOprnnm52Ek8oGe2Je3dKHti0=";
+   };
+ 
+-  patches = [
+-    # needed to introduce this with GCC 13. Remove, when https://github.com/Mellanox/mstflint/pull/916 is upstream.
+-    (fetchpatch {
+-      name = "elf.patch";
+-      url = "https://patch-diff.githubusercontent.com/raw/Mellanox/mstflint/pull/916.patch";
+-      hash = "sha256-quBdmiuzwThu4MkAaT74eJDlZwIcUZMrLZa8OIcO96w=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoconf
+     automake

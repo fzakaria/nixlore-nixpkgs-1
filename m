@@ -1,27 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add beanhub-cli and deps
-Date: Mon, 13 May 2024 10:03:35 +0000
-Message-ID: <310655.rc1598214531@nixpkgs.nixlore.dev>
-In-Reply-To: <310655.rc1598091747@nixpkgs.nixlore.dev>
-References: <310655@nixpkgs.nixlore.dev> <310655.rc1598091747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mako: 1.8.0 -> 1.9.0, and other cleanup
+Date: Mon, 13 May 2024 10:03:59 +0000
+Message-ID: <311029.c2107160194@nixpkgs.nixlore.dev>
+In-Reply-To: <311029@nixpkgs.nixlore.dev>
+References: <311029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310655#discussion_r1598214531
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311029#issuecomment-2107160194
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beanhub-extract/default.nix b/pkgs/development/python-modules/beanhub-extract/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "beanhub_extract"
-> +  ];
-> +
-> +  meta = with lib; {
-
-I don't have strong opinion here. I merely presenting people with information
+Thanks!

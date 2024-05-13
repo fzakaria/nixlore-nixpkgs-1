@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.androidtvremote2: 0.0.15 -> 0.1.1
-Date: Mon, 13 May 2024 11:09:29 +0000
-Message-ID: <311323.patch.c389faf0b542@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.androidtvremote2: refactor
+Date: Mon, 13 May 2024 11:09:30 +0000
+Message-ID: <311323.patch.fc9a70b7fdd2@nixpkgs.nixlore.dev>
 In-Reply-To: <311323@nixpkgs.nixlore.dev>
 References: <311323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311323/commits/c389faf0b54228ad18bc69895ea31c6b98ed386f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311323/commits/fc9a70b7fdd21c646492d64f2f704b6cf34f95be
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/androidtvremote2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/androidtvremote2/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/androidtvremote2/default.nix b/pkgs/development/python-modules/androidtvremote2/default.nix
-index a0c066c4d975..cc565523f16f 100644
+index cc565523f16f..fcf9b685b4a7 100644
 --- a/pkgs/development/python-modules/androidtvremote2/default.nix
 +++ b/pkgs/development/python-modules/androidtvremote2/default.nix
-@@ -10,7 +10,7 @@
- 
+@@ -11,9 +11,9 @@
  buildPythonPackage rec {
    pname = "androidtvremote2";
--  version = "0.0.15";
-+  version = "0.1.1";
-   format = "pyproject";
+   version = "0.1.1";
+-  format = "pyproject";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
      owner = "tronikos";
-     repo = "androidtvremote2";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-aLNmuMuwaMhl/Utv6bVU4fR8zmhj0fUiInL4RHT4dVw=";
-+    hash = "sha256-Zem2IWBUWmyVdBjqoVKFk+/lg5T7CPXCKFXhFusQFLY=";
+@@ -22,11 +22,11 @@ buildPythonPackage rec {
+     hash = "sha256-Zem2IWBUWmyVdBjqoVKFk+/lg5T7CPXCKFXhFusQFLY=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiofiles
+     cryptography
+     protobuf

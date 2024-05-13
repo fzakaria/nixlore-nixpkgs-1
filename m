@@ -1,22 +1,29 @@
-From: "eth3lbert" <eth3lbert@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipdeptree: Fix ModuleNotFoundError
-Date: Mon, 13 May 2024 03:55:02 +0000
-Message-ID: <311244.c2106586399@nixpkgs.nixlore.dev>
-In-Reply-To: <311244@nixpkgs.nixlore.dev>
-References: <311244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-fzf-tab: 1.1.1 -> 1.1.2
+Date: Mon, 13 May 2024 03:59:03 +0000
+Message-ID: <311237.rc1597842314@nixpkgs.nixlore.dev>
+In-Reply-To: <311237.rc1597834318@nixpkgs.nixlore.dev>
+References: <311237@nixpkgs.nixlore.dev> <311237.rc1597834318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311244#issuecomment-2106586399
-X-GitHub-Login: eth3lbert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311237#discussion_r1597842314
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311244` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
+> @@ -81,11 +81,11 @@ in stdenv.mkDerivation rec {
+> [...]
+> +  meta = {
+>      homepage = "https://github.com/Aloxaf/fzf-tab";
+>      description = "Replace zsh's default completion selection menu with fzf!";
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ vonfry ];
+> -    platforms = platforms.unix;
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ vonfry ];
 
-  4 packages built:
+>  I would be glad to remove you if you don't want to maintain the package though(and no hard feelings if you do! 
 
-- python311Packages.pipdeptree
-- python311Packages.pipdeptree.dist
-- python312Packages.pipdeptree
-- python312Packages.pipdeptree.dist
+If you don't want to be a maintainer, please keep me as one continuously.

@@ -1,39 +1,38 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] acr: split outputs
-Date: Mon, 13 May 2024 22:12:02 +0000
-Message-ID: <311486.patch.335cc11488ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] acr: 2.1.1 -> 2.1.4
+Date: Mon, 13 May 2024 22:12:03 +0000
+Message-ID: <311486.patch.546b01544d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <311486@nixpkgs.nixlore.dev>
 References: <311486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311486/commits/335cc11488aec0a2b4ecc6815ac48d71b9f1df9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311486/commits/546b01544d7d093885a5ffa89dce640e7c3d7e8a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ac/acr/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ac/acr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ac/acr/package.nix b/pkgs/by-name/ac/acr/package.nix
-index cfe15ac52150..df066cd7bac5 100644
+index df066cd7bac5..d277d796d30e 100644
 --- a/pkgs/by-name/ac/acr/package.nix
 +++ b/pkgs/by-name/ac/acr/package.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-JReYgIqQISQuLPd4pUbqbKtBOXT0/YJCn9czz2VTVBs=";
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "acr";
+-  version = "2.1.1";
++  version = "2.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "radareorg";
+     repo = "acr";
+     rev = finalAttrs.version;
+-    hash = "sha256-JReYgIqQISQuLPd4pUbqbKtBOXT0/YJCn9czz2VTVBs=";
++    hash = "sha256-RPqbL21gxM66Wjov0QVuiFJNAfia+xxF53fNdksU5fQ=";
    };
  
-+  outputs = [ "out" "doc" "man" ];
-+
-   preConfigure = ''
-     chmod +x ./autogen.sh && ./autogen.sh
-   '';
-@@ -27,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-       m4. This means that ACR is faster, smaller and easy to use.
-     '';
-     license = lib.licenses.gpl2Plus;
-+    mainProgram = "acr";
-     maintainers = with lib.maintainers; [ AndersonTorres ];
-     platforms = lib.platforms.all;
-   };
+   outputs = [ "out" "doc" "man" ];

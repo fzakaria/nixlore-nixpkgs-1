@@ -1,53 +1,42 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dim: add missing darwin dependencies
-Date: Mon, 13 May 2024 15:57:58 +0000
-Message-ID: <311400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dim: nixfmt-rfc-style
+Date: Mon, 13 May 2024 15:57:59 +0000
+Message-ID: <311400.patch.6a2874d266e2@nixpkgs.nixlore.dev>
+In-Reply-To: <311400@nixpkgs.nixlore.dev>
+References: <311400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311400/commits/6a2874d266e2fa2c3c3044ae9b3bb66c2c452cae
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-Fixes `dim` build for darwin systems by providing missing dependencies.
-
-Also runs nixfmt-rfc-style.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/dim/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311400
-base-commit: 2c30e8905020e3bf5b797099fe6e9faea44a4632
+diff --git a/pkgs/by-name/di/dim/package.nix b/pkgs/by-name/di/dim/package.nix
+index bf8140b471a7..30ad0a4e0f5b 100644
+--- a/pkgs/by-name/di/dim/package.nix
++++ b/pkgs/by-name/di/dim/package.nix
+@@ -66,9 +66,7 @@ rustPlatform.buildRustPackage rec {
+     git
+   ];
+ 
+-  buildInputs = [
+-    sqlite
+-  ] ++ lib.optional libvaSupport libva;
++  buildInputs = [ sqlite ] ++ lib.optional libvaSupport libva;
+ 
+   buildFeatures = lib.optional libvaSupport "vaapi";
+ 
+@@ -95,7 +93,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     wrapProgram $out/bin/dim \
+-      --prefix PATH : ${lib.makeBinPath [ffmpeg_5]}
++      --prefix PATH : ${lib.makeBinPath [ ffmpeg_5 ]}
+   '';
+ 
+   meta = {

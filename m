@@ -1,27 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add beanhub-cli and deps
-Date: Mon, 13 May 2024 09:34:12 +0000
-Message-ID: <310655.rc1598168069@nixpkgs.nixlore.dev>
-In-Reply-To: <310655.rc1598091747@nixpkgs.nixlore.dev>
-References: <310655@nixpkgs.nixlore.dev> <310655.rc1598091747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thermald: fixed handling of an external config
+Date: Mon, 13 May 2024 09:34:13 +0000
+Message-ID: <310819.merged.1715592853@nixpkgs.nixlore.dev>
+In-Reply-To: <310819@nixpkgs.nixlore.dev>
+References: <310819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310655#discussion_r1598168069
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310819
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beanhub-extract/default.nix b/pkgs/development/python-modules/beanhub-extract/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "beanhub_extract"
-> +  ];
-> +
-> +  meta = with lib; {
-
-I agree with Sandro here, it's fine if it's limited to a small scope (here `meta`, but I also find it okay for `options`). 👎 on changing it IMO.
+Merged into master as 5f8fffdec4ac2cacd7e152185b21f687f48b2ee0.

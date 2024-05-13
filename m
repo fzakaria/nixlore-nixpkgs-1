@@ -1,49 +1,113 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] acr: 2.1.1 -> 2.1.4
-Date: Mon, 13 May 2024 22:12:00 +0000
-Message-ID: <311486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] acr: migrate to by-name
+Date: Mon, 13 May 2024 22:12:01 +0000
+Message-ID: <311486.patch.d9b1a7342e98@nixpkgs.nixlore.dev>
+In-Reply-To: <311486@nixpkgs.nixlore.dev>
+References: <311486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311486/commits/d9b1a7342e987c3d1c6c60b9a59942869518a109
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/pull/311210
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ac/acr/package.nix             | 33 +++++++++++++++++++++
+ pkgs/development/tools/misc/acr/default.nix | 33 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 33 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/ac/acr/package.nix
+ delete mode 100644 pkgs/development/tools/misc/acr/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311486
-base-commit: 22b25d36f84f5449e2799af1def209278ef75147
+diff --git a/pkgs/by-name/ac/acr/package.nix b/pkgs/by-name/ac/acr/package.nix
+new file mode 100644
+index 000000000000..cfe15ac52150
+--- /dev/null
++++ b/pkgs/by-name/ac/acr/package.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "acr";
++  version = "2.1.1";
++
++  src = fetchFromGitHub {
++    owner = "radareorg";
++    repo = "acr";
++    rev = finalAttrs.version;
++    hash = "sha256-JReYgIqQISQuLPd4pUbqbKtBOXT0/YJCn9czz2VTVBs=";
++  };
++
++  preConfigure = ''
++    chmod +x ./autogen.sh && ./autogen.sh
++  '';
++
++  meta = {
++    homepage = "https://github.com/radareorg/acr/";
++    description = "Pure shell autoconf replacement";
++    longDescription = ''
++      ACR tries to replace autoconf functionality generating a full-compatible
++      'configure' script (runtime flags). But using shell-script instead of
++      m4. This means that ACR is faster, smaller and easy to use.
++    '';
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/development/tools/misc/acr/default.nix b/pkgs/development/tools/misc/acr/default.nix
+deleted file mode 100644
+index 2ddc23f51c3c..000000000000
+--- a/pkgs/development/tools/misc/acr/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "acr";
+-  version = "2.1.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "radareorg";
+-    repo = "acr";
+-    rev = finalAttrs.version;
+-    hash = "sha256-xKB9zBw9sX+z/yBzvfIzQPyOHzlCAGfGLyuLGRoyWbg=";
+-  };
+-
+-  preConfigure = ''
+-    chmod +x ./autogen.sh && ./autogen.sh
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/radareorg/acr/";
+-    description = "Pure shell autoconf replacement";
+-    longDescription = ''
+-      ACR tries to replace autoconf functionality generating a full-compatible
+-      'configure' script (runtime flags). But using shell-script instead of
+-      m4. This means that ACR is faster, smaller and easy to use.
+-    '';
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    platforms = lib.platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 160b65391fea..64445583c3c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18031,8 +18031,6 @@ with pkgs;
+   autoconf269 = callPackage ../development/tools/misc/autoconf/2.69.nix { };
+   autoconf271 = callPackage ../development/tools/misc/autoconf/2.71.nix { };
+ 
+-  acr  = callPackage ../development/tools/misc/acr { };
+-
+   autocutsel = callPackage ../tools/X11/autocutsel{ };
+ 
+   automake = automake116x;

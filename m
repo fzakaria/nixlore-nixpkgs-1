@@ -1,47 +1,103 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.rarfile: refactor
-Date: Mon, 13 May 2024 14:07:48 +0000
-Message-ID: <311377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.rarfile: refactor
+Date: Mon, 13 May 2024 14:07:49 +0000
+Message-ID: <311377.patch.834376e83efc@nixpkgs.nixlore.dev>
+In-Reply-To: <311377@nixpkgs.nixlore.dev>
+References: <311377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311377/commits/834376e83efc1fe78b955ec7aba3939d5633abf8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/rarfile/default.nix        | 56 +++++++++++++------
+ 1 file changed, 38 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311377
-base-commit: ff98479070a2cfae8f810e200012419efbd83cb0
+diff --git a/pkgs/development/python-modules/rarfile/default.nix b/pkgs/development/python-modules/rarfile/default.nix
+index 4f3cbc28ea77..c0c462cb4478 100644
+--- a/pkgs/development/python-modules/rarfile/default.nix
++++ b/pkgs/development/python-modules/rarfile/default.nix
+@@ -1,6 +1,14 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, nose, libarchive, glibcLocales, isPy27
+-# unrar is non-free software
+-, useUnrar ? false, unrar
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  libarchive,
++  pythonOlder,
++  setuptools,
++  # unrar is non-free software
++  useUnrar ? false,
++  unrar,
+ }:
+ 
+ assert useUnrar -> unrar != null;
+@@ -9,35 +17,47 @@ assert !useUnrar -> libarchive != null;
+ buildPythonPackage rec {
+   pname = "rarfile";
+   version = "4.2";
+-  format = "setuptools";
+-  disabled = isPy27;
++  pyproject = true;
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "markokr";
+     repo = "rarfile";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-ZiwD2LG25fMd4Z+QWsh/x3ceG5QRBH4s/TZDwMnfpNI=";
++    hash = "sha256-ZiwD2LG25fMd4Z+QWsh/x3ceG5QRBH4s/TZDwMnfpNI=";
+   };
+ 
+-  nativeCheckInputs = [ pytestCheckHook nose glibcLocales ];
+-
+-  prePatch = ''
+-    substituteInPlace rarfile.py \
+-  '' + (if useUnrar then
+-        ''--replace 'UNRAR_TOOL = "unrar"' "UNRAR_TOOL = \"${unrar}/bin/unrar\""
++  prePatch =
++    ''
++      substituteInPlace rarfile.py \
++    ''
++    + (
++      if useUnrar then
++        ''
++          --replace 'UNRAR_TOOL = "unrar"' "UNRAR_TOOL = \"${unrar}/bin/unrar\""
++        ''
++      else
++        ''
++          --replace 'ALT_TOOL = "bsdtar"' "ALT_TOOL = \"${libarchive}/bin/bsdtar\""
+         ''
+-       else
+-        ''--replace 'ALT_TOOL = "bsdtar"' "ALT_TOOL = \"${libarchive}/bin/bsdtar\""
+-        '')
+-     + "";
+-  # the tests only work with the standard unrar package
++    )
++    + "";
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # The tests only work with the standard unrar package
+   doCheck = useUnrar;
+-  LC_ALL = "en_US.UTF-8";
++
+   pythonImportsCheck = [ "rarfile" ];
+ 
+   meta = with lib; {
+     description = "RAR archive reader for Python";
+     homepage = "https://github.com/markokr/rarfile";
++    changelog = "https://github.com/markokr/rarfile/releases/tag/v${version}";
+     license = licenses.isc;
++    maintainers = with maintainers; [ ];
+   };
+ }

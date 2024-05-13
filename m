@@ -1,24 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maa-assistant-arknights: add dependency EmulatorExtras
-Date: Mon, 13 May 2024 08:19:54 +0000
-Message-ID: <311279.rc1598063452@nixpkgs.nixlore.dev>
-In-Reply-To: <311279.patch.bfb5db26d026@nixpkgs.nixlore.dev>
-References: <311279@nixpkgs.nixlore.dev> <311279.patch.bfb5db26d026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.{pxml,cadquery,globre,cryptacular,pathlib}, cq-editor: remove
+Date: Mon, 13 May 2024 08:20:06 +0000
+Message-ID: <311201.rc1598063818@nixpkgs.nixlore.dev>
+In-Reply-To: <311201.patch.1f8267e2b429@nixpkgs.nixlore.dev>
+References: <311201@nixpkgs.nixlore.dev> <311201.patch.1f8267e2b429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311279#discussion_r1598063452
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311201#discussion_r1598063818
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maa-assistant-arknights/package.nix b/pkgs/by-name/ma/maa-assistant-arknights/package.nix
-> @@ -31,6 +37,8 @@ stdenv.mkDerivation (finalAttr: {
+> diff --git a/pkgs/development/python-modules/pyscss/default.nix b/pkgs/development/python-modules/pyscss/default.nix
+> @@ -21,8 +19,8 @@ buildPythonPackage rec {
 >  
->    # https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=maa-assistant-arknights
->    postPatch = ''
-> +    cp -r ${emulator-extras}/* ./3rdparty/EmulatorExtras
+>    nativeCheckInputs = [ pytestCheckHook ];
+>  
+> -  propagatedBuildInputs = [ six ]
+> -    ++ lib.optionals (pythonOlder "3.4") [ enum34 pathlib ];
+> +  disabled = pythonOlder "3.4";
 
-```
-cp: target './3rdparty/EmulatorExtras': No such file or directory
-```
+We don't have any supported version <3.9, so disabled can be dropped in all those cases.

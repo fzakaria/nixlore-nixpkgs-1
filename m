@@ -1,17 +1,29 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goofcord: init at 1.4.2
-Date: Mon, 13 May 2024 01:55:00 +0000
-Message-ID: <310646.c2106498322@nixpkgs.nixlore.dev>
-In-Reply-To: <310646@nixpkgs.nixlore.dev>
-References: <310646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dosbox-staging: 0.80.1 -> 0.81.1
+Date: Mon, 13 May 2024 02:01:20 +0000
+Message-ID: <310664.rc1597791686@nixpkgs.nixlore.dev>
+In-Reply-To: <310664.patch.1a0c12d45e43@nixpkgs.nixlore.dev>
+References: <310664@nixpkgs.nixlore.dev> <310664.patch.1a0c12d45e43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310646#issuecomment-2106498322
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#discussion_r1597791686
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Slightly-silly question: could we not build the application from source, rather than pull in upstream's `deb` packages?
+> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+> @@ -81,20 +78,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -        "Emulator"
+> -        "Game"
+> -      ];
+> -    })
+> -  ];
+> +  postInstall = ''
+> +    mkdir -p $out/share/applications
+> +    cp ${finalAttrs.src}/contrib/linux/dosbox-staging.desktop $out/share/applications/dosbox-staging.desktop
 
-Probably, but it's going to be def a pain (I haven't figured it out, but if you have, feel free to post it here :3)
+```suggestion
+    install -Dm644 $src/contrib/linux/dosbox-staging.desktop $out/share/applications/
+```

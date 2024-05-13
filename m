@@ -1,15 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.kernels.linux_lqx
-Date: Mon, 13 May 2024 14:50:52 +0000
-Message-ID: <311365.c2107846275@nixpkgs.nixlore.dev>
-In-Reply-To: <311365@nixpkgs.nixlore.dev>
-References: <311365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megapixels: 1.8.1 -> 1.8.2
+Date: Mon, 13 May 2024 14:51:11 +0000
+Message-ID: <311226.r2052943792@nixpkgs.nixlore.dev>
+In-Reply-To: <311226@nixpkgs.nixlore.dev>
+References: <311226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311365#issuecomment-2107846275
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311226#pullrequestreview-2052943792
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think #302300 might be related to this, it changed the base kernel settings to always use zstd
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

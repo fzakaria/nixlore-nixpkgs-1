@@ -1,34 +1,17 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.luasnip: add jsregexp dependency
-Date: Mon, 13 May 2024 14:40:40 +0000
-Message-ID: <311386.patch.9b2e62243919@nixpkgs.nixlore.dev>
-In-Reply-To: <311386@nixpkgs.nixlore.dev>
-References: <311386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeezelite: 2.0.0.1486 -> 2.0.0.1488
+Date: Mon, 13 May 2024 14:40:44 +0000
+Message-ID: <311091.r2052917339@nixpkgs.nixlore.dev>
+In-Reply-To: <311091@nixpkgs.nixlore.dev>
+References: <311091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311386/commits/9b2e62243919d17b76d7a708e691cf4086e78802
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311091#pullrequestreview-2052917339
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, checkhealth reports warnings of missing functionality
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index c38f517d7369..c3711bd412fe 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -839,6 +839,10 @@
-     dependencies = with self; [ plenary-nvim ];
-   };
- 
-+  luasnip = super.luasnip.overrideAttrs {
-+    dependencies = with self; [ luaPackages.jsregexp ];
-+  };
-+
-   magma-nvim-goose = buildVimPlugin {
-     pname = "magma-nvim-goose";
-     version = "2023-03-13";
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

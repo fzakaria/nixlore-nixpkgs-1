@@ -1,17 +1,15 @@
-From: "saikatdas0790" <saikatdas0790@users.noreply.github.com>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BUG: "winegstreamer: failed to create decodebin, are 64-bit GStreamer "base" plugins installed?" Seeing this error with Bottles when running a game
-Date: Mon, 13 May 2024 07:09:40 +0000
-Message-ID: <311004.c2106813050@nixpkgs.nixlore.dev>
-In-Reply-To: <311004@nixpkgs.nixlore.dev>
-References: <311004@nixpkgs.nixlore.dev>
+Subject: Re: Openrazer-daemon fails to start on unstable (ImportError: cannot import name GLib, introspection typelib not found)
+Date: Mon, 13 May 2024 07:11:29 +0000
+Message-ID: <310674.c2106816271@nixpkgs.nixlore.dev>
+In-Reply-To: <310674@nixpkgs.nixlore.dev>
+References: <310674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311004#issuecomment-2106813050
-X-GitHub-Login: saikatdas0790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310674#issuecomment-2106816271
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we be reporting this somewhere upstream? Or is this specific to Nix?
-
-Happy to report and ask for help elsewhere if you think that makes sense 🙂
+You can take are look for my overlay to fix this issue for now in #310205

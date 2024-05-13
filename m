@@ -1,29 +1,27 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-find-repos: init at 2.1.0
-Date: Mon, 13 May 2024 08:46:33 +0000
-Message-ID: <310098.rc1598100342@nixpkgs.nixlore.dev>
-In-Reply-To: <310098.rc1596805672@nixpkgs.nixlore.dev>
-References: <310098@nixpkgs.nixlore.dev> <310098.rc1596805672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] root: 6.30.06 -> 6.32.00
+Date: Mon, 13 May 2024 08:46:35 +0000
+Message-ID: <310309.rc1598100380@nixpkgs.nixlore.dev>
+In-Reply-To: <310309.patch.86646f4d52e6@nixpkgs.nixlore.dev>
+References: <310309@nixpkgs.nixlore.dev> <310309.patch.86646f4d52e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310098#discussion_r1598100342
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310309#discussion_r1598100380
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/git-find-repos/default.nix b/pkgs/development/python-modules/git-find-repos/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+> @@ -58,15 +57,19 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "acroz";
-> +    repo = "git-find-repos";
-> +    rev = version;
-> +    sha256 = "sha256-4TuZlt6XH4//DBHPuIMl/i3Tp6Uft62dGCTAuZ2rseE=";
-> +  };
-> +
-> +  build-system = [setuptools-scm];
+> -    url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
+> -    hash = "sha256-MA237RtnjtL7ljXKZ1khoZRcfCED2oQAM7STCR9VcAw=";
+> +  # src = fetchurl {
+> +  #   url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
+> +  #   hash = "sha256-MA237RtnjtL7ljXKZ1khoZRcfCED2oQAM7STCR9VcAw=
+> +  src = fetchgit {
+> +    url = "https://github.com/root-project/root";
+> +    rev = "refs/tags/v6-32-00-rc1";
 
-Thanks! Honestly I'd expect some out-of-the-box pre-commit or treefmt integration at this point if nixpkgs cares about formatting.
-
-Done manually nevertheless.
+Marked as draft until the new upstream version is released

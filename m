@@ -1,15 +1,15 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6 packages do not handle webp or avif image formats
-Date: Mon, 13 May 2024 16:53:26 +0000
-Message-ID: <304523.c2108214006@nixpkgs.nixlore.dev>
-In-Reply-To: <304523@nixpkgs.nixlore.dev>
-References: <304523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.attrsets.matchAttrTag: init
+Date: Mon, 13 May 2024 17:03:38 +0000
+Message-ID: <304328.c2108250686@nixpkgs.nixlore.dev>
+In-Reply-To: <304328@nixpkgs.nixlore.dev>
+References: <304328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304523#issuecomment-2108214006
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304328#issuecomment-2108250686
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also an issue for the media player applet when playing youtube videos, since the thumbnails are webp images
+Oh this looks *really* nice. I make extensive use of `attrTag` and this would make the processing logic much easier (at least, it would be much simpler than [whatever this is](https://github.com/pluiedev/plasma-manager/blob/7446cfaaf17d48487822085f00dcd1fae49d4746/modules/widgets/default.nix) :sweat_smile:)

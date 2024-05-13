@@ -1,15 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcre2: patch shebang
-Date: Sun, 12 May 2024 14:08:24 +0000
-Message-ID: <271486.closed.1715522904@nixpkgs.nixlore.dev>
-In-Reply-To: <271486@nixpkgs.nixlore.dev>
-References: <271486@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hid-fanatecff
+Date: Mon, 13 May 2024 09:10:15 +0000
+Message-ID: <271117.c2107047836@nixpkgs.nixlore.dev>
+In-Reply-To: <271117@nixpkgs.nixlore.dev>
+References: <271117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271486
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271117#issuecomment-2107047836
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-add-a-local-package-to-boot-extramodulepackages/36614/12

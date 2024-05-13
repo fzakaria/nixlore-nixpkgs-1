@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.attrsets.matchAttrTag: init
-Date: Mon, 13 May 2024 19:25:39 +0000
-Message-ID: <304328.rc1598985442@nixpkgs.nixlore.dev>
-In-Reply-To: <304328.rc1566252574@nixpkgs.nixlore.dev>
-References: <304328@nixpkgs.nixlore.dev> <304328.rc1566252574@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 19:27:45 +0000
+Message-ID: <304328.rc1598987367@nixpkgs.nixlore.dev>
+In-Reply-To: <304328.rc1566256409@nixpkgs.nixlore.dev>
+References: <304328@nixpkgs.nixlore.dev> <304328.rc1566256409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304328#discussion_r1598985442
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304328#discussion_r1598987367
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,35 @@ Content-Transfer-Encoding: 8bit
 > @@ -1726,6 +1728,75 @@ rec {
 > [...]
 > +    }
-> +    => "It's the string Paul"
+> +    => error: test: Value has not exactly one tag: [ "n" "s" ]
+> +    ```
 > +
-> +    matchAttrTag "test" { unknown = null; } {
-> +      n = number: "It's the number ${toString number}";
-> +      s = str: "It's the string ${str}";
-> +    }
-> +    => error: test: No handler for tag "unknown"
+> +    :::
+> +  */
+> +  matchAttrTag =
+> +    context: value: handlers:
 
-I guess it also wouldn't be very backwards compatible, because any code that asserts for the attribute set to only have one attribute would fail.
+
+**Pipe friendly**:
+
+```nix
+map (matchAttrTag "context") myList
+```
+and
+```nix
+value |> matchAttrTag "context" {
+  ...
+}
+```
+
+**Not pipe friendly**:
+
+```nix
+map (flip (matchAttrTag "context")) myList
+```
+and
+```nix
+matchAttrTag "context" value {
+  ...
+}
+```

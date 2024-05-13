@@ -1,17 +1,19 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symbolic-preview: 0.0.3 -> 0.0.9
-Date: Mon, 13 May 2024 09:57:47 +0000
-Message-ID: <311294.r2052240787@nixpkgs.nixlore.dev>
-In-Reply-To: <311294@nixpkgs.nixlore.dev>
-References: <311294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Remove myself from some packages I no longer use
+Date: Mon, 13 May 2024 09:58:44 +0000
+Message-ID: <311307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311294#pullrequestreview-2052240787
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311307
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: pinpox <pinpox@users.noreply.github.com>
+I still want to be on the maintainers list, but I happen to no longer be using these programs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311307
+base-commit: 055b3296809e5b9ad37b20ac9917e2b24fc79cce

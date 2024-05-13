@@ -1,15 +1,56 @@
-From: "TerrorJack" <TerrorJack@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] HentaiAtHome: 1.6.2 -> 1.6.3
-Date: Mon, 13 May 2024 19:40:07 +0000
-Message-ID: <311216.c2108662183@nixpkgs.nixlore.dev>
-In-Reply-To: <311216@nixpkgs.nixlore.dev>
-References: <311216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.7.2 -> 2.8.5
+Date: Mon, 13 May 2024 19:40:51 +0000
+Message-ID: <311451.c2108663317@nixpkgs.nixlore.dev>
+In-Reply-To: <311451@nixpkgs.nixlore.dev>
+References: <311451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311216#issuecomment-2108662183
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311451#issuecomment-2108663317
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies in advance if I got the process wrong; since 24.05 is not out yet and there's no 24.05 label, I thought I'd open a backport to 23.11 for the time being? Or should I close this one and wait for 24.05? Will the update in `master` end up in 24.05 or should I open another backport by the time label is available? Thanks 🙏
+Currently the package doesn't build because of this test failure
+```
+_________________ TestDocumentApi.test_document_history_action _________________
+[gw5] linux -- Python 3.11.9 /nix/store/lpi16513bai8kg2bd841745vzk72475x-python3-3.11.9/bin/python3.11
+
+self = <documents.tests.test_api_documents.TestDocumentApi testMethod=test_document_history_action>
+
+    def test_document_history_action(self):
+        """
+        GIVEN:
+            - Document
+        WHEN:
+            - Document is updated
+        THEN:
+            - Audit log contains changes
+        """
+        doc = Document.objects.create(
+            title="First title",
+            checksum="123",
+            mime_type="application/pdf",
+        )
+        self.client.force_login(user=self.user)
+        self.client.patch(
+            f"/api/documents/{doc.pk}/",
+            {"title": "New title"},
+            format="json",
+        )
+
+        response = self.client.get(f"/api/documents/{doc.pk}/history/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 2)
+        self.assertEqual(response.data[0]["actor"]["id"], self.user.id)
+        self.assertEqual(response.data[0]["action"], "update")
+>       self.assertEqual(
+            response.data[0]["changes"],
+            {"title": ["First title", "New title"]},
+        )
+E       AssertionError: '{"title": ["First title", "New title"]}' != {'title': ['First title', 'New title']}
+
+src/documents/tests/test_api_documents.py:345: AssertionError
+```
+I really don't understand why this fails this way. This is a new test, but it seems to succeed in the upstream pipeline? I didn't discover any dependency differences, but I also didn't check all of them (only the ones that made sense to me). Anyone has an idea?

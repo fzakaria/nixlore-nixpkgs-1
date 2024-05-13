@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pex: pin hatchlings 1.21.1
-Date: Mon, 13 May 2024 18:11:58 +0000
-Message-ID: <308522.c2108501392@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 18:14:31 +0000
+Message-ID: <308522.c2108507383@nixpkgs.nixlore.dev>
 In-Reply-To: <308522@nixpkgs.nixlore.dev>
 References: <308522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308522#issuecomment-2108501392
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308522#issuecomment-2108507383
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3924
+Closing this as upstream has removed the pin a day ago, a new release is upcoming https://github.com/pex-tool/pex

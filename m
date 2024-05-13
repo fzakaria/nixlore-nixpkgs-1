@@ -1,56 +1,126 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xrdp: add update script
-Date: Mon, 13 May 2024 18:24:28 +0000
-Message-ID: <311434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrdp: add update script
+Date: Mon, 13 May 2024 18:24:29 +0000
+Message-ID: <311434.patch.7773daec0666@nixpkgs.nixlore.dev>
+In-Reply-To: <311434@nixpkgs.nixlore.dev>
+References: <311434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311434/commits/7773daec066628a0f50c5222079fd8c856ac6cc6
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- It also fixes the tests for pulseaudio-module-xrdp
-- To actually update xrdp one must edit the patch because it's not working with the latest version.
-- The update script is made in a way that updates both xrdp and xorgxrdp at once skipping beta tags.
-
-ZHF #309482
-
-## Instructions to test
-```
-nix build github:lucasew/nixpkgs/20240513-xrdp-and-friends#pulseaudio-module-xrdp.tests.xrdp-with-audio-pulseaudio
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ .../networking/remote/xrdp/default.nix        | 47 ++++++++++++-------
+ .../xrdp/pulseaudio-module-xrdp/default.nix   |  4 +-
+ 2 files changed, 31 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311434
-base-commit: 1daef0114a6074be56586f2cf81898ed142e1e44
+diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
+index 3d6d1de3d964..5c0dd23a9e13 100644
+--- a/pkgs/applications/networking/remote/xrdp/default.nix
++++ b/pkgs/applications/networking/remote/xrdp/default.nix
+@@ -19,22 +19,11 @@
+ , lame
+ , pixman
+ , libjpeg_turbo
++, _experimental-update-script-combinators
++, gitUpdater
+ }:
+ 
+ let
+-  version = "0.9.25.1";
+-  patchedXrdpSrc = applyPatches {
+-    patches = [ ./dynamic_config.patch ];
+-    name = "xrdp-patched-${version}";
+-    src = fetchFromGitHub {
+-      owner = "neutrinolabs";
+-      repo = "xrdp";
+-      rev = "v${version}";
+-      fetchSubmodules = true;
+-      hash = "sha256-oAs0oWkCyj3ObdJuHLfT25ZzkTrxNAXDiFU64OOP4Ow=";
+-    };
+-  };
+-
+   xorgxrdp = stdenv.mkDerivation rec {
+     pname = "xorgxrdp";
+     version = "0.9.20";
+@@ -62,16 +51,29 @@ let
+ 
+     preConfigure = "./bootstrap";
+ 
+-    configureFlags = [ "XRDP_CFLAGS=-I${patchedXrdpSrc}/common"  ];
++    configureFlags = [ "XRDP_CFLAGS=-I${xrdp.src}/common"  ];
+ 
+     enableParallelBuilding = true;
++
++    passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+   };
+ 
+-  xrdp = stdenv.mkDerivation {
+-    inherit version;
++  xrdp = stdenv.mkDerivation rec {
+     pname = "xrdp";
+-
+-    src = patchedXrdpSrc;
++    version = "0.9.25.1";
++
++    src = applyPatches {
++      inherit version;
++      patches = [ ./dynamic_config.patch ];
++      name = "xrdp-patched-${version}";
++      src = fetchFromGitHub {
++        owner = "neutrinolabs";
++        repo = "xrdp";
++        rev = "v${version}";
++        fetchSubmodules = true;
++        hash = "sha256-oAs0oWkCyj3ObdJuHLfT25ZzkTrxNAXDiFU64OOP4Ow=";
++      };
++    };
+ 
+     nativeBuildInputs = [ pkg-config autoconf automake which libtool nasm perl ];
+ 
+@@ -150,6 +152,15 @@ let
+ 
+     enableParallelBuilding = true;
+ 
++    passthru = {
++      inherit xorgxrdp;
++      updateScript = _experimental-update-script-combinators.sequence (map (item: item.command) [
++        (gitUpdater { rev-prefix = "v"; attrPath = "xrdp.src"; ignoredVersions = [ "beta" ]; })
++        { command = ["rm" "update-git-commits.txt"]; }
++        (gitUpdater { rev-prefix = "v"; attrPath = "xrdp.xorgxrdp"; })
++      ]);
++    };
++
+     meta = with lib; {
+       description = "An open source RDP server";
+       homepage = "https://github.com/neutrinolabs/xrdp";
+diff --git a/pkgs/applications/networking/remote/xrdp/pulseaudio-module-xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/pulseaudio-module-xrdp/default.nix
+index 86dc913b91e3..c83d08fc828f 100644
+--- a/pkgs/applications/networking/remote/xrdp/pulseaudio-module-xrdp/default.nix
++++ b/pkgs/applications/networking/remote/xrdp/pulseaudio-module-xrdp/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv
+ , fetchFromGitHub
+ , lib
+-, nix-update-script
+ , pulseaudio
+ , autoreconfHook
+ , pkg-config
+ , nixosTests
++, gitUpdater
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   passthru = {
+-    updateScript = nix-update-script { };
++    updateScript = gitUpdater { rev-prefix = "v"; };
+     tests = {
+       inherit (nixosTests) xrdp-with-audio-pulseaudio;
+     };

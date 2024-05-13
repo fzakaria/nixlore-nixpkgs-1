@@ -1,91 +1,98 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.phylophlan: init at 3.1.1
-Date: Mon, 13 May 2024 20:33:49 +0000
-Message-ID: <311463.patch.bb2b150a4260@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] metaphlan-db: init at Jun23_CHOCOPhlAnSGB_202307
+Date: Mon, 13 May 2024 20:33:50 +0000
+Message-ID: <311463.patch.45dec256b807@nixpkgs.nixlore.dev>
 In-Reply-To: <311463@nixpkgs.nixlore.dev>
 References: <311463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463/commits/bb2b150a42603adc30922368155e2a317d055bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463/commits/45dec256b8079efff621623cfabc4b3838a6d6b0
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 ---
- .../python-modules/phylophlan/default.nix     | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/phylophlan/default.nix
+ pkgs/by-name/me/metaphlan-db/package.nix | 73 ++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/me/metaphlan-db/package.nix
 
-diff --git a/pkgs/development/python-modules/phylophlan/default.nix b/pkgs/development/python-modules/phylophlan/default.nix
+diff --git a/pkgs/by-name/me/metaphlan-db/package.nix b/pkgs/by-name/me/metaphlan-db/package.nix
 new file mode 100644
-index 000000000000..ee3b9d9f6fd4
+index 000000000000..729761b85de5
 --- /dev/null
-+++ b/pkgs/development/python-modules/phylophlan/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/me/metaphlan-db/package.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  biopython,
-+  dendropy,
-+  matplotlib,
-+  nix-update-script,
-+  numpy,
-+  pandas,
-+  requests,
-+  seaborn,
-+  setuptools,
++  runCommand,
++  fetchurl,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "phylophlan";
-+  version = "3.1.1";
++let
++  version = "Jun23_CHOCOPhlAnSGB_202307";
 +
-+  pyproject = true;
-+  build-system = [ setuptools ];
-+
-+  src = fetchFromGitHub {
-+    owner = "biobakery";
-+    repo = "phylophlan";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-KlWKt2tH2lQBh/eQ2Hbcu2gXHEFfmFEc6LrybluxINc=";
++  # The server only supports HTTP for some reason. Otherwise, obviously I'd use HTTPS.
++  # This isn't vulnerable to MitM attacks, though, because the hash is checked.
++  mpa_database = fetchurl {
++    name = "mpa_v${version}.tar";
++    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_v${version}.tar";
++    hash = "sha256-MPQuPGg2yeWr/X8OfWM1euVJg2zQEP70V6aKVKoqMJc=";
 +  };
-+
-+  dependencies = [
-+    biopython
-+    dendropy
-+    matplotlib
-+    numpy
-+    pandas
-+    requests
-+    seaborn
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/biobakery/phylophlan/releases";
-+    description = "Precise phylogenetic analysis of microbial isolates and genomes from metagenomes";
-+    downloadPage = "https://pypi.org/project/PhyloPhlAn/#files";
-+    homepage = "https://github.com/biobakery/phylophlan";
-+    license = lib.licenses.mit;
-+    mainProgram = "phylophlan";
-+    maintainers = with lib.maintainers; [ pandapip1 ];
++  mpa_checksum = fetchurl {
++    name = "mpa_v${version}.md5";
++    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_v${version}.md5";
++    hash = "sha256-IDAFLTF/Vgqdk8oqgQuQbqFWs8vVT8SJpXl5io5FT/8=";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f9363c7a40e..eeb86c01df48 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9841,6 +9841,8 @@ self: super: with self; {
- 
-   phonopy = callPackage ../development/python-modules/phonopy { };
- 
-+  phylophlan = callPackage ../development/python-modules/phylophlan { };
++  mpa_marker_info = fetchurl {
++    name = "mpa_v${version}_marker_info.txt.bz2";
++    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_v${version}_marker_info.txt.bz2";
++    hash = "sha256-DiYRKR7lCSN5WmzeCKizSle9jERAgQpwINfHvApsw2M=";
++  };
++  mpa_species = fetchurl {
++    name = "mpa_v${version}_species.txt.bz2";
++    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/mpa_v${version}_species.txt.bz2";
++    hash = "sha256-gL5a/jqgjtS6a1JNa1Y5u+idlnSz3UFoaYVjyQLJhW4=";
++  };
++  mpa_bowtie_db = fetchurl {
++    name = "mpa_v${version}_bt2.tar";
++    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/bowtie2_indexes/mpa_v${version}_bt2.tar";
++    hash = "sha256-xSmxvH9WD653SK6DN+8eOpIbf70IhwNaG+A7IYD51DA=";
++  };
++  mpa_bowtie_checksum = fetchurl {
++    name = "mpa_v${version}_bt2.md5";
++    url = "http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/bowtie2_indexes/mpa_v${version}_bt2.md5";
++    hash = "sha256-w/w03ahaQ8YSrU0O/L9LcyXzrXGYpn4B6vfZ+1e08uU=";
++  };
++in
++runCommand "metaphlan-db"
++  {
++    version = "0-${version}";
 +
-   pixcat = callPackage ../development/python-modules/pixcat { };
- 
-   pinecone-client = callPackage ../development/python-modules/pinecone-client { };
++    meta = {
++      description = "Database files for MetaPhlAn";
++      homepage = "https://github.com/biobakery/MetaPhlAn";
++      license = lib.licenses.free; # These are raw data files not covered under copyright law
++      maintainers = with lib.maintainers; [ pandapip1 ];
++      platforms = lib.platforms.all;
++      hydraPlatforms = [ ]; # Exceeds Hydra's maximum build size
++    };
++  }
++  ''
++    mkdir -p $out
++
++    echo "mpa_v${version}" > $out/mpa_latest
++
++    ln -s ${mpa_database} $out/mpa_v${version}.tar
++    ln -s ${mpa_checksum} $out/mpa_v${version}.md5
++    ln -s ${mpa_marker_info} $out/mpa_v${version}_marker_info.txt.bz2
++    ln -s ${mpa_species} $out/mpa_v${version}_species.txt.bz2
++    ln -s ${mpa_bowtie_db} $out/mpa_v${version}_bt2.tar
++    ln -s ${mpa_bowtie_checksum} $out/mpa_v${version}_bt2.md5
++
++    tar -xf ${mpa_database} -C $out
++    tar -xf ${mpa_bowtie_db} -C $out
++
++    bunzip2 -c ${mpa_marker_info} > $out/mpa_v${version}_marker_info.txt
++    bunzip2 -c ${mpa_species} > $out/mpa_v${version}_species.txt
++  ''

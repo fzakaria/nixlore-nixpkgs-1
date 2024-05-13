@@ -1,15 +1,15 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-nix: Don't compress connection to index
-Date: Mon, 13 May 2024 01:32:54 +0000
-Message-ID: <309413.closed.1715563974@nixpkgs.nixlore.dev>
-In-Reply-To: <309413@nixpkgs.nixlore.dev>
-References: <309413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] zfs_2_2: 2.2.3 -> 2.2.4; zfs_unstable: 2.2.3-unstable-2024-04-09 -> 2.2.4
+Date: Mon, 13 May 2024 01:54:40 +0000
+Message-ID: <309454.c2106498068@nixpkgs.nixlore.dev>
+In-Reply-To: <309454@nixpkgs.nixlore.dev>
+References: <309454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309413
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309454#issuecomment-2106498068
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+All good. Pushed it up without the GPG sigs, we'll see if that works this time.

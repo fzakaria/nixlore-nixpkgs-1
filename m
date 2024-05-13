@@ -1,49 +1,73 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kdePackages.kdeconnect-kde: hardcode sshfs path
-Date: Mon, 13 May 2024 05:26:50 +0000
-Message-ID: <311269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdePackages.kdeconnect-kde: hardcode sshfs path
+Date: Mon, 13 May 2024 05:26:51 +0000
+Message-ID: <311269.patch.e526629d7599@nixpkgs.nixlore.dev>
+In-Reply-To: <311269@nixpkgs.nixlore.dev>
+References: <311269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311269/commits/e526629d759949faea584911171a4e1c71f9cc60
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #311236
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/kde/gear/kdeconnect-kde/default.nix         | 16 ++++++++++++++++
+ .../kdeconnect-kde/hardcode-sshfs-path.patch     | 13 +++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/kde/gear/kdeconnect-kde/hardcode-sshfs-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311269
-base-commit: a0321d0d340cceb9c59a62bbf6510a37c2c7ee6d
+diff --git a/pkgs/kde/gear/kdeconnect-kde/default.nix b/pkgs/kde/gear/kdeconnect-kde/default.nix
+index fd8868cf41c2..c8575ee51ea6 100644
+--- a/pkgs/kde/gear/kdeconnect-kde/default.nix
++++ b/pkgs/kde/gear/kdeconnect-kde/default.nix
+@@ -1,5 +1,8 @@
+ {
++  lib,
+   mkKdeDerivation,
++  substituteAll,
++  sshfs,
+   qtconnectivity,
+   qtmultimedia,
+   qtwayland,
+@@ -11,6 +14,19 @@
+ mkKdeDerivation {
+   pname = "kdeconnect-kde";
+ 
++  patches = [
++    (substituteAll {
++      src = ./hardcode-sshfs-path.patch;
++      sshfs = lib.getExe sshfs;
++    })
++  ];
++
++  # Hardcoded as a QString, which is UTF-16 so Nix can't pick it up automatically
++  postFixup = ''
++    mkdir -p $out/nix-support
++    echo "${sshfs}" > $out/nix-support/depends
++  '';
++
+   extraNativeBuildInputs = [pkg-config];
+   extraBuildInputs = [qtconnectivity qtmultimedia qtwayland wayland wayland-protocols libfakekey];
+ 
+diff --git a/pkgs/kde/gear/kdeconnect-kde/hardcode-sshfs-path.patch b/pkgs/kde/gear/kdeconnect-kde/hardcode-sshfs-path.patch
+new file mode 100644
+index 000000000000..df78f60fcf90
+--- /dev/null
++++ b/pkgs/kde/gear/kdeconnect-kde/hardcode-sshfs-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/plugins/sftp/mounter.cpp b/plugins/sftp/mounter.cpp
++index 29e94f3b..c71e552f 100644
++--- a/plugins/sftp/mounter.cpp
+++++ b/plugins/sftp/mounter.cpp
++@@ -94,7 +94,7 @@ void Mounter::onPacketReceived(const NetworkPacket &np)
++ 
++     QDir().mkpath(m_mountPoint);
++ 
++-    const QString program = QStringLiteral("sshfs");
+++    const QString program = QStringLiteral("@sshfs@");
++ 
++     QString path;
++     if (np.has(QStringLiteral("multiPaths")))

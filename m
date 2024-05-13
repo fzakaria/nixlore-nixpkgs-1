@@ -1,47 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.fakeredis: 2.21.3 -> 2.23.0
-Date: Mon, 13 May 2024 06:42:01 +0000
-Message-ID: <310172.c2106769315@nixpkgs.nixlore.dev>
-In-Reply-To: <310172@nixpkgs.nixlore.dev>
-References: <310172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.66.0 -> 1.66.1
+Date: Mon, 13 May 2024 06:49:41 +0000
+Message-ID: <310446.c2106779921@nixpkgs.nixlore.dev>
+In-Reply-To: <310446@nixpkgs.nixlore.dev>
+References: <310446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310172#issuecomment-2106769315
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310446#issuecomment-2106779921
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages failed to build:
-
-- baserow
-- baserow.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-
-  22 packages built:
-
-- pretix
-- pretix.dist
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.fakeredis
-- python311Packages.fakeredis.dist
-- python311Packages.fastapi-mail
-- python311Packages.fastapi-mail.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python312Packages.celery-redbeat
-- python312Packages.celery-redbeat.dist
-- python312Packages.fakeredis
-- python312Packages.fakeredis.dist
-- python312Packages.fastapi-mail
-- python312Packages.fastapi-mail.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
+@wahjava Can you take care of the backport?

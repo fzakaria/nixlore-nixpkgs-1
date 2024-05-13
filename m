@@ -1,17 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: renaming of file teensy_loader_cli
-Date: Mon, 13 May 2024 02:16:21 +0000
-Message-ID: <300067.c2106514618@nixpkgs.nixlore.dev>
-In-Reply-To: <300067@nixpkgs.nixlore.dev>
-References: <300067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boosteroid: init at 1.8.4
+Date: Mon, 13 May 2024 15:36:29 +0000
+Message-ID: <300361.c2108035200@nixpkgs.nixlore.dev>
+In-Reply-To: <300361@nixpkgs.nixlore.dev>
+References: <300361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300067#issuecomment-2106514618
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300361#issuecomment-2108035200
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, that package doesn't list any maintainers; a fix might take a while. Consider making a PR if you want a faster fix.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-(One note: technically, the fix is a breaking change.)
+https://discourse.nixos.org/t/packaging-non-redist-single-link-stuff/45357/2

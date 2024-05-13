@@ -1,15 +1,27 @@
-From: "johanno" <johanno@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Openrazer-daemon fails to start on unstable (ImportError: cannot import name GLib, introspection typelib not found)
-Date: Mon, 13 May 2024 17:09:22 +0000
-Message-ID: <310674.closed.1715620162@nixpkgs.nixlore.dev>
-In-Reply-To: <310674@nixpkgs.nixlore.dev>
-References: <310674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: add update script to packages maintained by johnrtitor
+Date: Mon, 13 May 2024 17:15:07 +0000
+Message-ID: <310859.rc1598800262@nixpkgs.nixlore.dev>
+In-Reply-To: <310859.rc1598733278@nixpkgs.nixlore.dev>
+References: <310859@nixpkgs.nixlore.dev> <310859.rc1598733278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310674
-X-GitHub-Login: johanno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859#discussion_r1598800262
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -142,6 +142,18 @@ in stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    '';
+>  
+> +  passthru = {
+> +    updateScript = writeScript "update-google-chrome.sh" ''
+> +      #!/usr/bin/env nix-shell
+> +      #!nix-shell -i bash -p curl jq common-updater-scripts
+> +      res="$(curl -sL \
+> +        'https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/all/versions/all/releases')"
+
+Thanks, you caught me cheating :)

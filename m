@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "guillaumematheron" <guillaumematheron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: add build date
-Date: Mon, 13 May 2024 13:51:18 +0000
-Message-ID: <311345.rc1598515701@nixpkgs.nixlore.dev>
-In-Reply-To: <311345.rc1598503212@nixpkgs.nixlore.dev>
-References: <311345@nixpkgs.nixlore.dev> <311345.rc1598503212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jailer: init at 16.1.4
+Date: Mon, 13 May 2024 13:52:21 +0000
+Message-ID: <311371.c2107638325@nixpkgs.nixlore.dev>
+In-Reply-To: <311371@nixpkgs.nixlore.dev>
+References: <311371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311345#discussion_r1598515701
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311371#issuecomment-2107638325
+X-GitHub-Login: guillaumematheron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
-> @@ -17,7 +17,13 @@ buildGoModule rec {
-> [...]
->      repo = "symfony-cli";
->      rev = "v${version}";
-> -    hash = "sha256-IanaxFhD0nAabr9w6ARCVie+sYW9bvgHoahsuHQYeqE=";
-> +    hash = "sha256-UmGyIZk5s5A8ModafWMZqeJHdZ4fa+hAHi62pdlfJ8I=";
-> +    leaveDotGit = true;
-> +    postFetch = ''
-> +      cd "$out"
-> +      git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE
+> Does the build use information from `.git` that requires us to use `fetchgit`? If not, fetchFromGitHub` might be better as it is usually faster and a smaller download
 
-I tried it, it doesn't work and I can't explain why TBH.
+Indeed, fetchFromGithub should work here. I updated the PR

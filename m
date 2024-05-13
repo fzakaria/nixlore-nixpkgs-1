@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrfconnect: 4.3.0 -> 4.4.1, fix build
-Date: Mon, 13 May 2024 14:01:03 +0000
-Message-ID: <311328.merged.1715608863@nixpkgs.nixlore.dev>
-In-Reply-To: <311328@nixpkgs.nixlore.dev>
-References: <311328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python312Packages.pymilter: fix test failure deprecation for pytest assertEqual(s) function
+Date: Mon, 13 May 2024 14:01:21 +0000
+Message-ID: <311086.merged.1715608881@nixpkgs.nixlore.dev>
+In-Reply-To: <311086@nixpkgs.nixlore.dev>
+References: <311086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311328
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311086
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 279b7bae8f1dd84de3b808c3f6a7a90ef0fd20e0.
+Merged into master as 78740d80e5aee77121cbe7a240343f261a38a980.

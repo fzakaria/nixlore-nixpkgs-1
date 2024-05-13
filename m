@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modprobed-db: 2.46 -> 2.47
-Date: Mon, 13 May 2024 13:28:18 +0000
-Message-ID: <311364.patch.4b12152de7e2@nixpkgs.nixlore.dev>
-In-Reply-To: <311364@nixpkgs.nixlore.dev>
-References: <311364@nixpkgs.nixlore.dev>
+Subject: Build failure: linuxKernel.kernels.linux_lqx
+Date: Mon, 13 May 2024 13:28:24 +0000
+Message-ID: <311365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311364/commits/4b12152de7e22c447299d77c999ad6facf475513
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311365
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/modprobed-db/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/mo/modprobed-db/package.nix b/pkgs/by-name/mo/modprobed-db/package.nix
-index 2a307aeb832c..84edaa3f6350 100644
---- a/pkgs/by-name/mo/modprobed-db/package.nix
-+++ b/pkgs/by-name/mo/modprobed-db/package.nix
-@@ -9,7 +9,7 @@
- }:
- let
-   pname = "modprobed-db";
--  version = "2.46";
-+  version = "2.47";
- in
- stdenv.mkDerivation {
-   inherit pname version;
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-     owner = "graysky2";
-     repo = "modprobed-db";
-     rev = "v${version}";
--    hash = "sha256-GQME5CAZsGVHSPowKQMyUR7OjHeFZi/5YcWFUT9L/AQ=";
-+    hash = "sha256-r/2ZENricRE03eyFnWDnfPNAz2863/9HKlF6a2xOkc0=";
-   };
- 
-   strictDeps = true;
+Steps to reproduce the behavior:
+1. Switch kernel to LQX (`boot.kernelPackages = pkgs.linuxPackages_lqx;`)
+
+### Build log
+
+https://gist.github.com/GGG-KILLER/e27fd7b8726e164933801eeca798c341
+
+Important lines:
+```
+error: option not set correctly: ZSWAP_COMPRESSOR_DEFAULT (wanted 'lz4', got 'zstd')
+error: option not set correctly: ZSWAP_COMPRESSOR_DEFAULT_LZ4 (wanted 'y', got 'n')
+```
+
+### Additional context
+
+None.
+
+### Notify maintainers
+@JerrySM64 
+
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Revision of nixpkgs: 6143fc5eeb9c4f00163267708e26191d1e918932
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.6-lqx2, NixOS, 24.05 (Uakari), 24.05.20240502.63c3a29`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.21.2`
+ - nixpkgs: `/nix/store/p69bcs7ma6ijj8v9xsrg3nq3nn8ryn95-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311365

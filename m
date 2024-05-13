@@ -1,15 +1,23 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] pythonPackages.optree: init 0.11.0
-Date: Mon, 13 May 2024 09:11:37 +0000
-Message-ID: <311208.c2107050726@nixpkgs.nixlore.dev>
-In-Reply-To: <311208@nixpkgs.nixlore.dev>
-References: <311208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retrospy: fix icon resolution
+Date: Mon, 13 May 2024 09:12:08 +0000
+Message-ID: <311127.c2107051803@nixpkgs.nixlore.dev>
+In-Reply-To: <311127@nixpkgs.nixlore.dev>
+References: <311127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311208#issuecomment-2107050726
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311127#issuecomment-2107051803
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to add missing commit (adding `pandapip1` to `maintainers`)
+> A few things to correctly support icons on linux.
+> 
+>     1. Icons should not use a path as this breaks theming
+> 
+>     2. Icons should be installed to the hicolor icon theme
+> 
+>     3. I don't think ico files are supported by desktop files
+
+Regarding (3), ico files are supported, at least on KDE. (1) and (2) make sense, I'll have a look at that for a separate PR.

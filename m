@@ -1,49 +1,175 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] smplayer: 23.12.0 -> 24.5.0
-Date: Mon, 13 May 2024 20:53:34 +0000
-Message-ID: <311466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] smplayer: migrate to by-name
+Date: Mon, 13 May 2024 20:53:35 +0000
+Message-ID: <311466.patch.cb7760c205ee@nixpkgs.nixlore.dev>
+In-Reply-To: <311466@nixpkgs.nixlore.dev>
+References: <311466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311466/commits/cb7760c205ee701eb8e8a0e5d6dcd01c9a50cea0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/311401
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/smplayer/default.nix | 62 ------------------
+ pkgs/by-name/sm/smplayer/package.nix         | 66 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 66 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/applications/video/smplayer/default.nix
+ create mode 100644 pkgs/by-name/sm/smplayer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311466
-base-commit: 9217de2956fe643360aa2ca846a0bce99ef89416
+diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
+deleted file mode 100644
+index 513468cb16cf..000000000000
+--- a/pkgs/applications/video/smplayer/default.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, qmake
+-, qtscript
+-, wrapQtAppsHook
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "smplayer";
+-  version = "23.12.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "smplayer-dev";
+-    repo = "smplayer";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-ip4y9GF2u1yl1Ts8T9XcFg9wdXVTYXfDrrPuHLz6oSs=";
+-  };
+-
+-  nativeBuildInputs = [
+-    qmake
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    qtscript
+-  ];
+-
+-  dontUseQmakeConfigure = true;
+-
+-  makeFlags = [
+-    "PREFIX=${placeholder "out"}"
+-  ];
+-
+-  meta = {
+-    homepage = "https://www.smplayer.info";
+-    description = "A complete front-end for MPlayer";
+-    longDescription = ''
+-      SMPlayer is a free media player for Windows and Linux with built-in codecs
+-      that can play virtually all video and audio formats. It doesn't need any
+-      external codecs. Just install SMPlayer and you'll be able to play all
+-      formats without the hassle to find and install codec packs.
+-
+-      One of the most interesting features of SMPlayer: it remembers the
+-      settings of all files you play. So you start to watch a movie but you have
+-      to leave... don't worry, when you open that movie again it will be resumed
+-      at the same point you left it, and with the same settings: audio track,
+-      subtitles, volume...
+-
+-      SMPlayer is a graphical user interface (GUI) for the award-winning
+-      MPlayer, which is capable of playing almost all known video and audio
+-      formats. But apart from providing access for the most common and useful
+-      options of MPlayer, SMPlayer adds other interesting features like the
+-      possibility to play Youtube videos or download subtitles.
+-    '';
+-    changelog = "https://github.com/smplayer-dev/smplayer/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+-# TODO [ AndersonTorres ]: create a wrapper including mplayer/mpv
+diff --git a/pkgs/by-name/sm/smplayer/package.nix b/pkgs/by-name/sm/smplayer/package.nix
+new file mode 100644
+index 000000000000..67ec92ddaef5
+--- /dev/null
++++ b/pkgs/by-name/sm/smplayer/package.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, qt5
++}:
++
++let
++  inherit (qt5)
++    qmake
++    qtscript
++    wrapQtAppsHook;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "smplayer";
++  version = "23.12.0";
++
++  src = fetchFromGitHub {
++    owner = "smplayer-dev";
++    repo = "smplayer";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-ip4y9GF2u1yl1Ts8T9XcFg9wdXVTYXfDrrPuHLz6oSs=";
++  };
++
++  nativeBuildInputs = [
++    qmake
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qtscript
++  ];
++
++  dontUseQmakeConfigure = true;
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
++
++  meta = {
++    homepage = "https://www.smplayer.info";
++    description = "A complete front-end for MPlayer";
++    longDescription = ''
++      SMPlayer is a free media player for Windows and Linux with built-in codecs
++      that can play virtually all video and audio formats. It doesn't need any
++      external codecs. Just install SMPlayer and you'll be able to play all
++      formats without the hassle to find and install codec packs.
++
++      One of the most interesting features of SMPlayer: it remembers the
++      settings of all files you play. So you start to watch a movie but you have
++      to leave... don't worry, when you open that movie again it will be resumed
++      at the same point you left it, and with the same settings: audio track,
++      subtitles, volume...
++
++      SMPlayer is a graphical user interface (GUI) for the award-winning
++      MPlayer, which is capable of playing almost all known video and audio
++      formats. But apart from providing access for the most common and useful
++      options of MPlayer, SMPlayer adds other interesting features like the
++      possibility to play Youtube videos or download subtitles.
++    '';
++    changelog = "https://github.com/smplayer-dev/smplayer/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.linux;
++  };
++})
++# TODO [ AndersonTorres ]: create a wrapper including mplayer/mpv
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee2907d324cc..75d4e2a0e7d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33280,8 +33280,6 @@ with pkgs;
+     protobuf = protobuf_21;
+   };
+ 
+-  smplayer = libsForQt5.callPackage ../applications/video/smplayer { };
+-
+   smtube = libsForQt5.callPackage ../applications/video/smtube { };
+ 
+   softmaker-office = callPackage ../applications/office/softmaker/softmaker_office.nix { };

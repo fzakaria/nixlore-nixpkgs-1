@@ -1,52 +1,55 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maa-assistant-arknights: add dependency EmulatorExtras
-Date: Mon, 13 May 2024 07:22:10 +0000
-Message-ID: <311279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maa-assistant-arknights: add dependency EmulatorExtras
+Date: Mon, 13 May 2024 07:22:11 +0000
+Message-ID: <311279.patch.bfb5db26d026@nixpkgs.nixlore.dev>
+In-Reply-To: <311279@nixpkgs.nixlore.dev>
+References: <311279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311279/commits/bfb5db26d02615456cd56c1257c7c5a06fd3586b
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 upstream: https://github.com/MaaAssistantArknights/MaaAssistantArknights/pull/8939
 fix: https://github.com/Cryolitia/nur-packages/actions/runs/9048315830
-
-update beta to v5.3.0-beta.1 in order to test in advance
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/maa-assistant-arknights/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311279
-base-commit: e8cec63ebf1a8ad613329dec1f3f3166d049fed1
+diff --git a/pkgs/by-name/ma/maa-assistant-arknights/package.nix b/pkgs/by-name/ma/maa-assistant-arknights/package.nix
+index c53c52562db8..074c97133298 100644
+--- a/pkgs/by-name/ma/maa-assistant-arknights/package.nix
++++ b/pkgs/by-name/ma/maa-assistant-arknights/package.nix
+@@ -5,7 +5,6 @@
+ , fetchFromGitHub
+ , asio
+ , cmake
+-, eigen
+ , libcpr
+ , onnxruntime
+ , opencv
+@@ -16,6 +15,13 @@
+ 
+ let
+   fastdeploy = callPackage ./fastdeploy-ppocr.nix { };
++  emulator-extras = fetchFromGitHub {
++    owner = "MaaXYZ";
++    repo = "EmulatorExtras";
++    # follows https://github.com/MaaAssistantArknights/MaaAssistantArknights/tree/dev/3rdparty
++    rev = "42442b11835844ee1ff01371e6537d0291ca9505";
++    hash = "sha256-gfzEono2v+G6V0PjU8+S7+TSZFBp7jXgJlPFM2KlYl8=";
++  };
+   sources = lib.importJSON ./pin.json;
+ in
+ stdenv.mkDerivation (finalAttr: {
+@@ -31,6 +37,8 @@ stdenv.mkDerivation (finalAttr: {
+ 
+   # https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=maa-assistant-arknights
+   postPatch = ''
++    cp -r ${emulator-extras}/* ./3rdparty/EmulatorExtras
++
+     substituteInPlace CMakeLists.txt \
+       --replace-fail 'RUNTIME DESTINATION .' ' ' \
+       --replace-fail 'LIBRARY DESTINATION .' ' ' \

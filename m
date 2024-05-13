@@ -1,53 +1,62 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.django-auditlog: 2.2.2 -> 3.0.0
-Date: Mon, 13 May 2024 19:38:52 +0000
-Message-ID: <311451.patch.70dc327d0c46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] paperless-ngx: 2.7.2 -> 2.8.5
+Date: Mon, 13 May 2024 19:38:53 +0000
+Message-ID: <311451.patch.2220d2b93b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <311451@nixpkgs.nixlore.dev>
 References: <311451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311451/commits/70dc327d0c468d5823fc13d119ba840687eab722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311451/commits/2220d2b93b4bb625b7f730afdf16ca8a579c46dd
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release Notes:
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.8.0
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.8.1
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.8.2
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.8.3
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.8.4
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.8.5
 ---
- .../python-modules/django-auditlog/default.nix         | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/office/paperless-ngx/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-auditlog/default.nix b/pkgs/development/python-modules/django-auditlog/default.nix
-index 4a176b0b14ec..ef7fbb133f47 100644
---- a/pkgs/development/python-modules/django-auditlog/default.nix
-+++ b/pkgs/development/python-modules/django-auditlog/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+index 808b04f3a329..d16e86581ed4 100644
+--- a/pkgs/applications/office/paperless-ngx/default.nix
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -24,13 +24,13 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "django-auditlog";
--  version = "2.2.2";
-+  version = "3.0.0";
-   pyproject = true;
+ let
+-  version = "2.7.2";
++  version = "2.8.5";
  
    src = fetchFromGitHub {
-     owner = "jazzband";
--    repo = pname;
-+    repo = "django-auditlog";
-     rev = "v${version}";
--    hash = "sha256-QHSGqtpkOgltAg+RlG/Ik3DfEjtSWt45sqlD+Zw4Bh0=";
-+    hash = "sha256-SJ4GJp/gVIxiLbdAj3ZS+weevqIDZCMQnW/pqc5liJU=";
+     owner = "paperless-ngx";
+     repo = "paperless-ngx";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-vXW2d45Mth3Y95xPPH8bFjVLWVdUl+WuvSXJyPD3FyU=";
++    hash = "sha256-ggPT+XIRVEvc8/q1ifoeBSWv3KqcpUaDtV6fo9n3XQ4=";
    };
  
-   nativeBuildInputs = [
-@@ -46,9 +46,11 @@ buildPythonPackage rec {
-   checkPhase = ''
-     runHook preCheck
+   # subpath installation is broken with uvicorn >= 0.26
+@@ -74,7 +74,7 @@ let
+       cd src-ui
+     '';
  
-+    # strip escape codes otherwise tests fail
-+    # see https://github.com/jazzband/django-auditlog/issues/644
-     TEST_DB_USER=$PGUSER \
-     TEST_DB_HOST=$PGHOST \
--    ${python.interpreter} runtests.py
-+    ${python.interpreter} runtests.py | cat
+-    npmDepsHash = "sha256-MJ5pnQChghZBfVN6Lbz6VcMtbe8QadiFLTsMF5TlebQ=";
++    npmDepsHash = "sha256-xRUZnFekzWHPtlUbpt0JZmlNjdjS1bBZDz8MmH8DC2U=";
  
-     runHook postCheck
-   '';
+     nativeBuildInputs = [
+       pkg-config
+@@ -244,6 +244,7 @@ python.pkgs.buildPythonApplication rec {
+   disabledTests = [
+     # FileNotFoundError(2, 'No such file or directory'): /build/tmp...
+     "test_script_with_output"
++    "test_script_exit_non_zero"
+     # AssertionError: 10 != 4 (timezone/time issue)
+     # Due to getting local time from modification date in test_consumer.py
+     "testNormalOperation"

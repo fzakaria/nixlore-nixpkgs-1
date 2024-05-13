@@ -1,49 +1,48 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocaml-ng.ocamlPackages=5F5=5F2.ocaml:_5.2.0-=CE=B22?= =?utf-8?q?_=E2=86=92_5.2.0?=
-Date: Mon, 13 May 2024 14:44:47 +0000
-Message-ID: <311389@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocaml-ng.ocamlPackages=5F5=5F2.ocaml:_5.2.0-=CE=B22?= =?utf-8?q?_=E2=86=92_5.2.0?=
+Date: Mon, 13 May 2024 14:44:48 +0000
+Message-ID: <311389.patch.699ddd8f8eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <311389@nixpkgs.nixlore.dev>
+References: <311389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311389/commits/699ddd8f8eb11eff1b5af0e1ebc08f166a252fdc
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://discuss.ocaml.org/t/ocaml-5-2-0-released/14638
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ocaml/5.2.nix | 7 ++-----
+ pkgs/top-level/ocaml-packages.nix        | 2 +-
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311389
-base-commit: a7a5e424b76241f86657838bb6d5549f5fcd56f1
+diff --git a/pkgs/development/compilers/ocaml/5.2.nix b/pkgs/development/compilers/ocaml/5.2.nix
+index 8df6f1d5d48e..5a0c2783207a 100644
+--- a/pkgs/development/compilers/ocaml/5.2.nix
++++ b/pkgs/development/compilers/ocaml/5.2.nix
+@@ -1,9 +1,6 @@
+ import ./generic.nix {
+   major_version = "5";
+   minor_version = "2";
+-  patch_version = "0-beta2";
+-  src = fetchTarball {
+-    url = "https://caml.inria.fr/pub/distrib/ocaml-5.2/ocaml-5.2.0~beta2.tar.xz";
+-    sha256 = "sha256:1cyw0w79j7kyr3x0ivsqm1si704b29ic33yj621dq7f125jabk00";
+-  };
++  patch_version = "0";
++  sha256 = "sha256-L0v0efUUefm/jH8WlKbqcza793T0rW2mtZ0a1JOd2Kc=";
+ }
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 8a7ad8a70aeb..0e67b4d96bdc 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -2010,7 +2010,7 @@ in let inherit (pkgs) callPackage; in rec
+ 
+   ocamlPackages_5_2 = mkOcamlPackages (callPackage ../development/compilers/ocaml/5.2.nix { });
+ 
+-  ocamlPackages_latest = ocamlPackages_5_1;
++  ocamlPackages_latest = ocamlPackages_5_2;
+ 
+   ocamlPackages = ocamlPackages_5_1;
+ 

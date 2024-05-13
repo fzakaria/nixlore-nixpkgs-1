@@ -1,48 +1,27 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mstflint_access: 4.26.0-1 -> 4.28.0-1
-Date: Mon, 13 May 2024 13:55:06 +0000
-Message-ID: <311374.patch.d45657d3ee0e@nixpkgs.nixlore.dev>
-In-Reply-To: <311374@nixpkgs.nixlore.dev>
-References: <311374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: add build date
+Date: Mon, 13 May 2024 13:55:13 +0000
+Message-ID: <311345.rc1598521319@nixpkgs.nixlore.dev>
+In-Reply-To: <311345.rc1598503212@nixpkgs.nixlore.dev>
+References: <311345@nixpkgs.nixlore.dev> <311345.rc1598503212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311374/commits/d45657d3ee0ed5b8a0395c26a940f17fbd430951
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311345#discussion_r1598521319
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes: see mstflint bump
+> diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
+> @@ -17,7 +17,13 @@ buildGoModule rec {
+> [...]
+>      repo = "symfony-cli";
+>      rev = "v${version}";
+> -    hash = "sha256-IanaxFhD0nAabr9w6ARCVie+sYW9bvgHoahsuHQYeqE=";
+> +    hash = "sha256-UmGyIZk5s5A8ModafWMZqeJHdZ4fa+hAHi62pdlfJ8I=";
+> +    leaveDotGit = true;
+> +    postFetch = ''
+> +      cd "$out"
+> +      git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE
 
-Notable Fixes:
-* fix compilation with Linux 6.4 upwards
-
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
----
- pkgs/os-specific/linux/mstflint_access/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/mstflint_access/default.nix b/pkgs/os-specific/linux/mstflint_access/default.nix
-index 6e29e27ccbf2..95168249122f 100644
---- a/pkgs/os-specific/linux/mstflint_access/default.nix
-+++ b/pkgs/os-specific/linux/mstflint_access/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/Mellanox/mstflint/releases/download/v${version}/kernel-mstflint-${version}.tar.gz";
--    hash = "sha256-rfZts0m8x6clVazpbAa2xK+dYgRU9Us5rbcWa0uHJ1M=";
-+    hash = "sha256-bWYglHJUNCPT13N7aBdjbLPMZIk7vjvF+o9W3abDNr0=";
-   };
- 
-   nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
-@@ -18,10 +18,6 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  preConfigure = lib.optionals (lib.versionAtLeast kernel.version "6.4") ''
--    sed -i "s/class_create(THIS_MODULE, dev->name)/class_create(dev->name)/g" mst_main.c
--  '';
--
-   installPhase = ''
-     runHook preInstall
- 
+Sorry, should've been `git --git-dir $out/.git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE`

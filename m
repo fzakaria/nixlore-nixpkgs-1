@@ -1,51 +1,53 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] miniscript: unstable-2022-07-19 -> unstable-2023-03-16
-Date: Mon, 13 May 2024 11:54:39 +0000
-Message-ID: <311338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] miniscript: nixfmt-rfc-style
+Date: Mon, 13 May 2024 11:54:40 +0000
+Message-ID: <311338.patch.41472a0e4590@nixpkgs.nixlore.dev>
+In-Reply-To: <311338@nixpkgs.nixlore.dev>
+References: <311338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311338/commits/41472a0e4590df71752caea52032b3bc8d284163
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumps miniscript to the latest master: https://github.com/sipa/miniscript/compare/ca675488c4aa9605f6ae70c0e68a148a6fb277b4..6806dfb15a1fafabf7dd28aae3c9d2bc49db01f1
-
-This also fixes the build for macos by disabling LTO and replacing out the hardcoded `g++` before building it on darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../blockchains/miniscript/default.nix        | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311338
-base-commit: 7ed944be63682d0c5bc37e66f3c997390d0bbd8e
+diff --git a/pkgs/applications/blockchains/miniscript/default.nix b/pkgs/applications/blockchains/miniscript/default.nix
+index acdcd108c607..e96d3732b7c4 100644
+--- a/pkgs/applications/blockchains/miniscript/default.nix
++++ b/pkgs/applications/blockchains/miniscript/default.nix
+@@ -1,4 +1,8 @@
+-{ stdenv, lib, fetchFromGitHub }:
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "miniscript";
+@@ -19,12 +23,15 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description     = "Compiler and inspector for the miniscript Bitcoin policy language";
++    description = "Compiler and inspector for the miniscript Bitcoin policy language";
+     longDescription = "Miniscript is a language for writing (a subset of) Bitcoin Scripts in a structured way, enabling analysis, composition, generic signing and more.";
+-    homepage        = "https://bitcoin.sipa.be/miniscript/";
+-    license         = licenses.mit;
+-    platforms       = platforms.linux;
+-    maintainers     = with maintainers; [ RaghavSood jb55 ];
++    homepage = "https://bitcoin.sipa.be/miniscript/";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [
++      RaghavSood
++      jb55
++    ];
+     mainProgram = "miniscript";
+   };
+ }

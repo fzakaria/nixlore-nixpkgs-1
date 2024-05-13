@@ -1,25 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python311Packages.distributed: 2024.4.2 -> 2024.5.0
-Date: Mon, 13 May 2024 10:18:03 +0000
-Message-ID: <310551.c2107189728@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 10:25:34 +0000
+Message-ID: <310551.c2107206137@nixpkgs.nixlore.dev>
 In-Reply-To: <310551@nixpkgs.nixlore.dev>
 References: <310551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310551#issuecomment-2107189728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310551#issuecomment-2107206137
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 310551` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  4 packages failed to build:
 
+- python311Packages.devito
+- python311Packages.devito.dist
 - python312Packages.devito
 - python312Packages.devito.dist
 
-  56 packages built:
+  54 packages built:
 
 - ome_zarr (python311Packages.ome-zarr)
 - ome_zarr.dist (python311Packages.ome-zarr.dist)
@@ -43,8 +45,6 @@ Result of `nixpkgs-review pr 310551` run on x86_64-linux [1](https://github.com/
 - python311Packages.dask-yarn.dist
 - python311Packages.datashader
 - python311Packages.datashader.dist
-- python311Packages.devito
-- python311Packages.devito.dist
 - python311Packages.distributed
 - python311Packages.distributed.dist
 - python311Packages.streamz

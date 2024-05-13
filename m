@@ -1,15 +1,15 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ms-vscode.cpptools fails with Error: EROFS: read-only file system, chmod
-Date: Mon, 13 May 2024 18:40:45 +0000
-Message-ID: <311425.c2108554236@nixpkgs.nixlore.dev>
-In-Reply-To: <311425@nixpkgs.nixlore.dev>
-References: <311425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rarfile: refactor
+Date: Mon, 13 May 2024 18:41:05 +0000
+Message-ID: <311377.merged.1715625665@nixpkgs.nixlore.dev>
+In-Reply-To: <311377@nixpkgs.nixlore.dev>
+References: <311377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311425#issuecomment-2108554236
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311377
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering if that libc.so should be 0555 instead of 0444.
+Merged into master as e1aa7eef9410ccc0aa9beab5dc9557a8441bf88a.

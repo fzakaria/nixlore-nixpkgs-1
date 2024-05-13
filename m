@@ -1,64 +1,51 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ms-vscode.cpptools fails with Error: EROFS: read-only file system, chmod
-Date: Mon, 13 May 2024 17:54:44 +0000
-Message-ID: <311425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glanceclient: unbreak and reformat
+Date: Mon, 13 May 2024 17:55:18 +0000
+Message-ID: <311426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311425
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311426
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Open a C++ project in vscode with the `ms-vscode.cpptools` extension installed and see the following in the Extension Host output window:
+## Description of changes
 
-> 2024-05-13 13:47:33.703 [error] Activating extension ms-vscode.cpptools failed due to an error:
-> 2024-05-13 13:47:33.703 [error] Error: EROFS: read-only file system, chmod '/nix/store/3zygrdic6q4wg40lmlb3gbffrgncvdv7-vscode-extensions/share/vscode/extensions/ms-vscode.cpptools/bin/libc.so'
+Some test are just failing for some random reason. Should not be very problematic
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open a C++ project in vscode with the `cpptools` extension installed
-2. Notice how autocompletion etc. features do not activate.
-3. Go to the output window and select the Extension Host and you will see the following:
+ZHF https://github.com/NixOS/nixpkgs/issues/309482
 
-> [error] Error: EROFS: read-only file system, chmod '/nix/store/3zygrdic6q4wg40lmlb3gbffrgncvdv7-vscode-extensions/share/vscode/extensions/ms-vscode.cpptools/bin/libc.so'
+## Things done
 
-### Expected behavior
-The extension should work
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/4325700/97eaf129-518a-4520-a6e9-3cf53ddd54e9)
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@jraygauthier 
-@StarGate01 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.29, NixOS, 24.05 (Uakari), 24.05.20240502.63c3a29`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.22.0`
- - channels(root): `"nixos"`
- - channels(jkolb): `""`
- - nixpkgs: `/nix/store/p69bcs7ma6ijj8v9xsrg3nq3nn8ryn95-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/311425
+GitHub: https://github.com/NixOS/nixpkgs/pull/311426
+base-commit: 7715ce37e78057e7d61aad2e9dc3dfa291da3391

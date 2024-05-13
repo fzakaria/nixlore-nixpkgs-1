@@ -1,29 +1,23 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] katriawm: add updateScript
-Date: Mon, 13 May 2024 00:57:16 +0000
-Message-ID: <311209.rc1597768278@nixpkgs.nixlore.dev>
-In-Reply-To: <311209.rc1597760141@nixpkgs.nixlore.dev>
-References: <311209@nixpkgs.nixlore.dev> <311209.rc1597760141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.stem: patch deprecated test assertions
+Date: Mon, 13 May 2024 01:06:58 +0000
+Message-ID: <311118.rc1597770854@nixpkgs.nixlore.dev>
+In-Reply-To: <311118.patch.d5c1f0dd3001@nixpkgs.nixlore.dev>
+References: <311118@nixpkgs.nixlore.dev> <311118.patch.d5c1f0dd3001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311209#discussion_r1597768278
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311118#discussion_r1597770854
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/katriawm/package.nix b/pkgs/by-name/ka/katriawm/package.nix
-> @@ -16,21 +18,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    "out"
-> +    "man"
-> +  ];
+> diff --git a/pkgs/development/python-modules/stem/default.nix b/pkgs/development/python-modules/stem/default.nix
+> @@ -23,6 +23,10 @@ buildPythonPackage rec {
+>      hash = "sha256-Oc73Jx31SLzuhT9Iym5HHszKfflKZ+3aky5flXudvmI=";
+>    };
 >  
->    strictDeps = true;
->  
-> -  makeFlags = [ "-C" "src" ];
-> +  makeFlags = [ "-Csrc" ];
+> +  patches = [
+> +    ./assertRaisesRegexp-to-assertRaisesRegex.patch
 
-Initially I've coupled them for an aesthetic reason: I believe, `-C` and `src` should belong to the same line, and `nixfmt-rfc-styles` spreads them in two lines.
-
-Reverted.
+maybe use `SubstituteInPlace` instead of doing a giant patch?

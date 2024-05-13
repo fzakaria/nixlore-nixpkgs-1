@@ -1,22 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart-mail: 0.6.0 -> 0.8.0; rocksdb_8_11: init at 8.11.4
-Date: Mon, 13 May 2024 13:47:19 +0000
-Message-ID: <304812.rc1598509556@nixpkgs.nixlore.dev>
-In-Reply-To: <304812.rc1598295888@nixpkgs.nixlore.dev>
-References: <304812@nixpkgs.nixlore.dev> <304812.rc1598295888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.3 -> 4.8.6
+Date: Mon, 13 May 2024 15:33:12 +0000
+Message-ID: <305047.r2053046189@nixpkgs.nixlore.dev>
+In-Reply-To: <305047@nixpkgs.nixlore.dev>
+References: <305047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304812#discussion_r1598509556
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305047#pullrequestreview-2053046189
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-> @@ -41,6 +48,20 @@ in {
->        storage.blob = mkDefault "blob";
->        resolver.type = mkDefault "system";
->        resolver.public-suffix = mkDefault ["https://publicsuffix.org/list/public_suffix_list.dat"];
-> +    } // lib.mkIf (stalwartGreaterOrEqualThan "0.7.0") {
+Approved.
 
-still trying to figure out how to use the module for both versions, 0.6 and >=0.7. not yet finished :)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "johanno" <johanno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwjs, nwjs084: added versioning for the nwjs package
-Date: Mon, 13 May 2024 17:05:29 +0000
-Message-ID: <310809.c2108257203@nixpkgs.nixlore.dev>
-In-Reply-To: <310809@nixpkgs.nixlore.dev>
-References: <310809@nixpkgs.nixlore.dev>
+Subject: Re: Openrazer-daemon fails to start on unstable (ImportError: cannot import name GLib, introspection typelib not found)
+Date: Mon, 13 May 2024 17:09:22 +0000
+Message-ID: <310674.c2108271493@nixpkgs.nixlore.dev>
+In-Reply-To: <310674@nixpkgs.nixlore.dev>
+References: <310674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809#issuecomment-2108257203
-X-GitHub-Login: ilya-epifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310674#issuecomment-2108271493
+X-GitHub-Login: johanno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't marking something as insecure require a CVE or eqv.? Also, the packages I'm fixing by the downgrade don't even access the internet (almost), don't open arbitrary files etc. So most probably not exploitable regardless of the vulnerability.
+Thanks this fix works.

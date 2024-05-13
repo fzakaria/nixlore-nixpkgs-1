@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Connect cannot browse device in Plasma 6
-Date: Mon, 13 May 2024 06:48:49 +0000
-Message-ID: <311236.c2106778668@nixpkgs.nixlore.dev>
-In-Reply-To: <311236@nixpkgs.nixlore.dev>
-References: <311236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] httpie-desktop: init at 2024.1.2
+Date: Mon, 13 May 2024 06:49:09 +0000
+Message-ID: <311163.c2106779168@nixpkgs.nixlore.dev>
+In-Reply-To: <311163@nixpkgs.nixlore.dev>
+References: <311163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311236#issuecomment-2106778668
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311163#issuecomment-2106779168
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you post the exact overlay you used?
+@nbraud Done!

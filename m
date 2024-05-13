@@ -1,74 +1,51 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mackup: init at 0.8.40
-Date: Mon, 13 May 2024 11:59:41 +0000
-Message-ID: <311340.patch.61d1d59c32e6@nixpkgs.nixlore.dev>
-In-Reply-To: <311340@nixpkgs.nixlore.dev>
-References: <311340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.fastcore: 1.5.33 -> 1.5.35
+Date: Mon, 13 May 2024 12:00:06 +0000
+Message-ID: <311341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311340/commits/61d1d59c32e650d97dc55d40a55788cb21115d13
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311341
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mackup/package.nix | 49 ++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/ma/mackup/package.nix
+Diff: https://github.com/fastai/fastcore/compare/refs/tags/1.5.33...1.5.35
 
-diff --git a/pkgs/by-name/ma/mackup/package.nix b/pkgs/by-name/ma/mackup/package.nix
-new file mode 100644
-index 000000000000..b39590b6454a
---- /dev/null
-+++ b/pkgs/by-name/ma/mackup/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  procps,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "mackup";
-+  version = "0.8.40";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "lra";
-+    repo = "mackup";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-hAIl9nGFRaROlt764IZg4ejw+b1dpnYpiYq4CB9dJqQ=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace mackup/utils.py \
-+      --replace-fail '"/usr/bin/pgrep"' '"${lib.getExe' procps "pgrep"}"'
-+  '';
-+
-+  nativeBuildInputs = with python3Packages; [
-+    poetry-core
-+    pythonRelaxDepsHook
-+    nose
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    six
-+    docopt
-+  ];
-+
-+  pythonImportsCheck = [ "mackup" ];
-+
-+  checkPhase = ''
-+    nosetests
-+  '';
-+
-+  meta = {
-+    description = "A tool to keep your application settings in sync (OS X/Linux)";
-+    changelog = "https://github.com/lra/mackup/releases/tag/${version}";
-+    license = lib.licenses.agpl3Only;
-+    homepage = "https://github.com/lra/mackup";
-+    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
-+    mainProgram = "mackup";
-+  };
-+}
+Changelog: https://github.com/fastai/fastcore/blob/1.5.35/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311341
+base-commit: 5e1830b877d6e32fd40771d5cc9fb8566f5104a7

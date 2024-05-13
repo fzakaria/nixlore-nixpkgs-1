@@ -1,44 +1,51 @@
-From: "Christoph Honal" <christoph.honal@web.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nrfconnect: 4.3.0 -> 4.4.1, fix build
-Date: Mon, 13 May 2024 11:30:20 +0000
-Message-ID: <311328.patch.a1eb299ff983@nixpkgs.nixlore.dev>
-In-Reply-To: <311328@nixpkgs.nixlore.dev>
-References: <311328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.dirigera: 1.1.6 -> 1.1.7
+Date: Mon, 13 May 2024 11:31:23 +0000
+Message-ID: <311329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311328/commits/a1eb299ff983a4bcd76e1cf82d0911f17622b6ae
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311329
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nr/nrfconnect/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Diff: https://github.com/Leggin/dirigera/compare/refs/tags/v1.1.6...v1.1.7
 
-diff --git a/pkgs/by-name/nr/nrfconnect/package.nix b/pkgs/by-name/nr/nrfconnect/package.nix
-index c3a6e0e7f3dd..5f62d6283851 100644
---- a/pkgs/by-name/nr/nrfconnect/package.nix
-+++ b/pkgs/by-name/nr/nrfconnect/package.nix
-@@ -5,11 +5,11 @@
- 
- let
-   pname = "nrfconnect";
--  version = "4.3.0";
-+  version = "4.4.1";
- 
-   src = fetchurl {
-     url = "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-connect-for-desktop/${lib.versions.major version}-${lib.versions.minor version}-${lib.versions.patch version}/nrfconnect-${version}-x86_64.appimage";
--    hash = "sha256-G8//dZqPxn6mR8Bjzf/bAn9Gv7t2AFWIF9twCGbqMd8=";
-+    hash = "sha256-x/vVSOEajuQtLATRXk8DVLlXHegCqP+acecaOFNeBb8=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
-@@ -25,7 +25,6 @@ in appimageTools.wrapType2 {
-   ];
- 
-   extraInstallCommands = ''
--    mv $out/bin/nrfconnect-* $out/bin/nrfconnect
-     install -Dm444 ${appimageContents}/nrfconnect.desktop -t $out/share/applications
-     install -Dm444 ${appimageContents}/usr/share/icons/hicolor/512x512/apps/nrfconnect.png \
-       -t $out/share/icons/hicolor/512x512/apps
+Changelog: https://github.com/Leggin/dirigera/releases/tag/v1.1.7
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311329
+base-commit: 31a5a35b7e8515b5941892e1e39a5e8f108f6521

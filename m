@@ -1,19 +1,19 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dosbox-staging: 0.80.1 -> 0.81.1
-Date: Mon, 13 May 2024 21:44:51 +0000
-Message-ID: <310664.c2108854917@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 21:47:35 +0000
+Message-ID: <310664.r2053881043@nixpkgs.nixlore.dev>
 In-Reply-To: <310664@nixpkgs.nixlore.dev>
 References: <310664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#issuecomment-2108854917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#pullrequestreview-2053881043
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+I've no opinion on the nix-update-script stuff, but everything else seemingly is working great for me. Thanks for your effort!
 
-- dosbox-staging
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

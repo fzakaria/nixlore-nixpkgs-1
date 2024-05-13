@@ -1,45 +1,39 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: add update script to packages maintained by johnrtitor
-Date: Mon, 13 May 2024 16:26:16 +0000
-Message-ID: <310859.rc1598743432@nixpkgs.nixlore.dev>
-In-Reply-To: <310859.patch.d95e9bf3a613@nixpkgs.nixlore.dev>
-References: <310859@nixpkgs.nixlore.dev> <310859.patch.d95e9bf3a613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwjs, nwjs084: added versioning for the nwjs package
+Date: Mon, 13 May 2024 16:36:45 +0000
+Message-ID: <310809.c2108167266@nixpkgs.nixlore.dev>
+In-Reply-To: <310809@nixpkgs.nixlore.dev>
+References: <310809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859#discussion_r1598743432
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809#issuecomment-2108167266
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-> @@ -142,6 +142,18 @@ in stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    updateScript = writeScript "update-google-chrome.sh" ''
-> +      #!/usr/bin/env nix-shell
-> +      #!nix-shell -i bash -p curl jq common-updater-scripts
-> +      res="$(curl -sL \
-> +        'https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/all/versions/all/releases')"
-> +
-> +      version="$(echo $res | jq '.releases[0].version' --raw-output)"
-> +      update-source-version ${finalAttrs.pname} "$version" --ignore-same-hash
+Another option could be to add 0.84.0 with it already marked as insecure
+which requires the user to override to build. 0.84.0 itself doesn’t seem to
+have any specific vulnerabilities except for using older chromium and
+nodejs which aren’t getting patched by nwjs. But could these packages using
+vulnerable nwjs be exploited and how so?
 
-And it looks like you simply copied this from `bcachefs-tools`.
+Just not sure nixpkgs policy regarding this.
 
-How about something like
-```suggestion
-      res=$(curl -sL https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions/all/releases)
-      version=$(jq '.releases[0].version' --raw-output <<< "$res")
-      update-source-version ${finalAttrs.pname} "$version" --ignore-same-hash
-```
-or even
-```suggestion
-      url="https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions/all/releases"
-      response=$(curl --silent $url)
-      version=$(jq ".releases[0].version" --raw-output <<< "$response")
-      update-source-version ${finalAttrs.pname} "$version" --ignore-same-hash
-```
-Using the first entry from the release API for Linux is, unlike for Windows and Darwin, good enough.
-Windows and Darwin use partial rollouts and such, which would need either some slightly more complex logic or `?filter=fraction>=0.5`.
+On Sun, May 12, 2024 at 15:08 Mikael Fangel ***@***.***>
+wrote:
 
-See https://developer.chrome.com/docs/web-platform/versionhistory/examples
+> Okay kinda had the feeling that it just wouldn't be that easy.
+>
+> But, then we agree that leaving this package as is and fixing/mark the
+> packages that may be broken from upgrades of nwjs is the best solution?
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/310809#issuecomment-2106346536>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/BC642ODU72PGQA4CHT6NYFLZB64ZZAVCNFSM6AAAAABHRZ7MJKVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCMBWGM2DMNJTGY>
+> .
+> You are receiving this because you commented.Message ID:
+> ***@***.***>
+>

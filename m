@@ -1,19 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Symfony CLI version command shows current time as build date
-Date: Mon, 13 May 2024 10:43:17 +0000
-Message-ID: <311315.c2107241608@nixpkgs.nixlore.dev>
-In-Reply-To: <311315@nixpkgs.nixlore.dev>
-References: <311315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pynws: 1.7.0 -> 1.8.0
+Date: Mon, 13 May 2024 10:47:58 +0000
+Message-ID: <311278.r2052343229@nixpkgs.nixlore.dev>
+In-Reply-To: <311278@nixpkgs.nixlore.dev>
+References: <311278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311315#issuecomment-2107241608
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311278#pullrequestreview-2052343229
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Approved.
 
-Is this really a problem?
+Change looks good to me.
 
-If you really want to fix it, it is possible to add: `"-X main.buildDate=<something>"` in [here](https://github.com/NixOS/nixpkgs/blob/aac3aeaf2ff230af121534e26262feb6428214ff/pkgs/by-name/sy/symfony-cli/package.nix#L23) with a fixed date value or possibly the date of the commit tag.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

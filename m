@@ -1,15 +1,26 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.ytmusicapi: 1.6.0 -> 1.7.1
-Date: Mon, 13 May 2024 18:44:44 +0000
-Message-ID: <311366.merged.1715625884@nixpkgs.nixlore.dev>
-In-Reply-To: <311366@nixpkgs.nixlore.dev>
-References: <311366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pyfaidx: refactor
+Date: Mon, 13 May 2024 18:45:03 +0000
+Message-ID: <311440.c2108561694@nixpkgs.nixlore.dev>
+In-Reply-To: <311440@nixpkgs.nixlore.dev>
+References: <311440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311440#issuecomment-2108561694
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfda13b1632c0ca09f8f6021e5d6f1802c83bc44.
+Result of `nixpkgs-review pr 311440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.cnvkit
+- python311Packages.cnvkit.dist
+- python311Packages.pyfaidx
+- python311Packages.pyfaidx.dist
+- python312Packages.cnvkit
+- python312Packages.cnvkit.dist
+- python312Packages.pyfaidx
+- python312Packages.pyfaidx.dist

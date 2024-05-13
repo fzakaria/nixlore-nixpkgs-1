@@ -1,31 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: add update script to packages maintained by johnrtitor
-Date: Mon, 13 May 2024 20:15:42 +0000
-Message-ID: <310859.rc1599032611@nixpkgs.nixlore.dev>
-In-Reply-To: <310859.rc1599000493@nixpkgs.nixlore.dev>
-References: <310859@nixpkgs.nixlore.dev> <310859.rc1599000493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_30: init 1.30.0+k3s1
+Date: Mon, 13 May 2024 20:32:36 +0000
+Message-ID: <310692.c2108749715@nixpkgs.nixlore.dev>
+In-Reply-To: <310692@nixpkgs.nixlore.dev>
+References: <310692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310859#discussion_r1599032611
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310692#issuecomment-2108749715
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-> @@ -142,6 +142,17 @@ in stdenv.mkDerivation (finalAttrs: {
-> [...]
->    '';
->  
-> +  passthru = {
-> +    updateScript = writeScript "update-google-chrome.sh" ''
-> +      #!/usr/bin/env nix-shell
-> +      #!nix-shell -i bash -p curl jq common-updater-scripts
-> +      url="https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions/all/releases"
-> +      response=$(curl --silent $url)
+Result of `nixpkgs-review pr 310692` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is there a particular reason why you want to quote a command substitution in a variable assignment in bash?
+  1 package built:
 
-For consistency?
+- k3s_1_30
 
-Genuinely curious.
+Result of `nixpkgs-review pr 310692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- k3s_1_30
+
+Test seem to be happy now as well, `etcd`, `singe-node`, and `multi-node`.

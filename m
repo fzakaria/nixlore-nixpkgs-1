@@ -1,45 +1,54 @@
-From: "fairct" <fairct@users.noreply.github.com>
+From: "Chris Fair" <fairct@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linuxPackages.r8168: 8.052.01 -> 8.053.00, remove broken
-Date: Mon, 13 May 2024 02:40:10 +0000
-Message-ID: <311238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linuxPackages.r8168: 8.052.01 -> 8.053.00, remove broken
+Date: Mon, 13 May 2024 02:40:11 +0000
+Message-ID: <311238.patch.da9e5f858cf8@nixpkgs.nixlore.dev>
+In-Reply-To: <311238@nixpkgs.nixlore.dev>
+References: <311238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311238/commits/da9e5f858cf895a36b68fdcf512b3898072ccfc5
 X-GitHub-Login: fairct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Bumping to latest r8168 module from mirror. Removed maintainer [per their request](https://github.com/NixOS/nixpkgs/issues/256329#issuecomment-2095392065) and updated broken to match [module's current compatibility](https://www.realtek.com/Download/List?cate_id=584) with kernels up to 6.8. 
-
-Successfully built this module (without my changes) and applied it to an install (using allow broken) and it worked well. I'm not confident in the syntax I used for the `broken` setting, nor was I able to build this change locally (almost certainly because I don't know clearly what I'm doing - I tried `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD -p r8168"` for example and it hung my terminal for a while then subsequently crashed)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/r8168/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311238
-base-commit: 83c38d36a797d05e971d1e0e994dd7abb6b1a4f6
+diff --git a/pkgs/os-specific/linux/r8168/default.nix b/pkgs/os-specific/linux/r8168/default.nix
+index 6eb53ca17f7a..ab02721445c4 100644
+--- a/pkgs/os-specific/linux/r8168/default.nix
++++ b/pkgs/os-specific/linux/r8168/default.nix
+@@ -6,18 +6,18 @@ let modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wi
+ in stdenv.mkDerivation rec {
+   name = "r8168-${kernel.version}-${version}";
+   # on update please verify that the source matches the realtek version
+-  version = "8.052.01";
++  version = "8.053.00";
+ 
+   # This is a mirror. The original website[1] doesn't allow non-interactive
+   # downloads, instead emailing you a download link.
+   # [1] https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software
+-  # I've verified manually (`diff -r`) that the source code for version 8.052.01
++  # I've verified manually (`diff -r`) that the source code for version 8.053.00
+   # is the same as the one available on the realtek website.
+   src = fetchFromGitHub {
+     owner = "mtorromeo";
+     repo = "r8168";
+     rev = version;
+-    sha256 = "01mi7hh92nc7jaxkfrpz7j0ci78djrhgmq0im4k1270mwmvr0yzj";
++    sha256 = "0bHGs8jyWd+ZiixOoNkBqhS9RjDpRp3vveAgk1YuOWU=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -53,7 +53,7 @@ in stdenv.mkDerivation rec {
+     '';
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ timokau ];
+-    broken = (lib.versions.majorMinor kernel.modDirVersion) != "5.15";
++    maintainers = with maintainers; [];
++    broken = (lib.versions.majorMinor kernel.modDirVersion) > "6.8";
+   };
+ }

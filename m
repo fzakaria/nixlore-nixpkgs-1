@@ -1,36 +1,15 @@
-From: "Panadestein" <Panadestein@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_cbqn_0.5.0_=E2=86=92_0.7.0?=
-Date: Mon, 13 May 2024 05:37:57 +0000
-Message-ID: <311274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update fontconfig propagatedBuildInputs
+Date: Mon, 13 May 2024 05:39:07 +0000
+Message-ID: <311273.c2106694237@nixpkgs.nixlore.dev>
+In-Reply-To: <311273@nixpkgs.nixlore.dev>
+References: <311273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311274
-X-GitHub-Login: Panadestein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311273#issuecomment-2106694237
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- CBQN:
-- Latest released version: 0.7.0
-
-- Current version on the unstable channel: 0.5.0
-- Current version on the stable/release channel: 0.5.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@AndersonTorres @sternenseemann @Detegr
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/311274
+This change triggers a rebuild of many packages. While I'm unable to test all of them, I've successfully built my NixOS configuration with these changes.

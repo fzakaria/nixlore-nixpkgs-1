@@ -1,223 +1,207 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] web-devmode: call as package
-Date: Mon, 13 May 2024 20:23:07 +0000
-Message-ID: <311459.patch.849cf137253f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] doc: make ./doc-support/lib-function-docs.nix callPackage style
+Date: Mon, 13 May 2024 20:23:08 +0000
+Message-ID: <311459.patch.87b8931d74d9@nixpkgs.nixlore.dev>
 In-Reply-To: <311459@nixpkgs.nixlore.dev>
 References: <311459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311459/commits/849cf137253f668d8544be3b0cb4e606be20134f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311459/commits/87b8931d74d9e744a16a00503003a46584f03b4a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/shell.nix                  | 19 +++-----
- nixos/doc/manual/shell.nix     | 19 +++-----
- pkgs/tools/nix/web-devmode.nix | 79 +++++++++++++++++++---------------
- 3 files changed, 56 insertions(+), 61 deletions(-)
+Move `libsets` over to it, since it's the only user.
 
-diff --git a/doc/shell.nix b/doc/shell.nix
-index d71e3f3a709a..d0d05d7ee4c4 100644
---- a/doc/shell.nix
-+++ b/doc/shell.nix
-@@ -1,20 +1,13 @@
+Format with `nixfmt` since we're changing it so dramatically.
+---
+ doc/default.nix                       |  27 +-----
+ doc/doc-support/lib-function-docs.nix | 115 +++++++++++++++++++++++---
+ 2 files changed, 108 insertions(+), 34 deletions(-)
+
+diff --git a/doc/default.nix b/doc/default.nix
+index 6492d78601c8..fe6fd477348b 100644
+--- a/doc/default.nix
++++ b/doc/default.nix
+@@ -1,34 +1,13 @@
+ { pkgs ? (import ./.. { }), nixpkgs ? { }}:
  let
-   pkgs = import ../. {
--    config = {};
--    overlays = [];
-+    config = { };
-+    overlays = [ ];
-   };
- 
-   common = import ./common.nix;
-   inherit (common) outputPath indexPath;
--
--  web-devmode = import ../pkgs/tools/nix/web-devmode.nix {
--    inherit pkgs;
--    buildArgs = "./.";
--    open = "/${outputPath}/${indexPath}";
--  };
- in
--  pkgs.mkShell {
--    packages = [
--      web-devmode
--    ];
--  }
-+pkgs.callPackage ../pkgs/tools/nix/web-devmode.nix {
-+  buildArgs = "./.";
-+  open = "/${outputPath}/${indexPath}";
-+}
-diff --git a/nixos/doc/manual/shell.nix b/nixos/doc/manual/shell.nix
-index 70500a12b037..7765358ddb32 100644
---- a/nixos/doc/manual/shell.nix
-+++ b/nixos/doc/manual/shell.nix
-@@ -1,20 +1,13 @@
- let
-   pkgs = import ../../.. {
--    config = {};
--    overlays = [];
-+    config = { };
-+    overlays = [ ];
-   };
- 
-   common = import ./common.nix;
-   inherit (common) outputPath indexPath;
--
--  web-devmode = import ../../../pkgs/tools/nix/web-devmode.nix {
--    inherit pkgs;
--    buildArgs = "../../release.nix -A manualHTML.${builtins.currentSystem}";
--    open = "/${outputPath}/${indexPath}";
--  };
- in
--  pkgs.mkShell {
--    packages = [
--      web-devmode
--    ];
--  }
-+pkgs.callPackage ../../../pkgs/tools/nix/web-devmode.nix {
-+  buildArgs = "../../release.nix -A manualHTML.${builtins.currentSystem}";
-+  open = "/${outputPath}/${indexPath}";
-+}
-diff --git a/pkgs/tools/nix/web-devmode.nix b/pkgs/tools/nix/web-devmode.nix
-index 6ebdc31118f0..202fa23c2a27 100644
---- a/pkgs/tools/nix/web-devmode.nix
-+++ b/pkgs/tools/nix/web-devmode.nix
-@@ -1,13 +1,21 @@
- {
--  pkgs,
-+  lib,
-+  findutils,
-+  mkShell,
-+  nodejs_latest,
-+  parallel,
-+  rsync,
-+  watchexec,
-+  writeShellScriptBin,
-   # arguments to `nix-build`, e.g. `"foo.nix -A bar"`
-   buildArgs,
-   # what path to open a browser at
-   open,
--}: let
 -  inherit (pkgs) lib;
-+}:
-+let
-+  inherit (nodejs_latest.pkgs) live-server;
++  inherit (pkgs) lib callPackage;
+   inherit (lib) hasPrefix removePrefix;
+   fs = lib.fileset;
  
--  error_page = pkgs.writeShellScriptBin "error_page" ''
-+  error_page = writeShellScriptBin "error_page" ''
-     echo "<!DOCTYPE html>
-     <html>
-     <head>
-@@ -30,7 +38,7 @@
-   # Using rsync here, instead of `cp`, to get as close to an atomic
-   # directory copy operation as possible. `--delay-updates` should
-   # also go towards that.
--  build_and_copy = pkgs.writeShellScriptBin "build_and_copy" ''
-+  build_and_copy = writeShellScriptBin "build_and_copy" ''
-     set -euxo pipefail
+   common = import ./common.nix;
  
-     set +e
-@@ -41,7 +49,7 @@
-     if [ $exit_status -eq 0 ];
-     then
-       # setting permissions to be able to clean up
--      ${lib.getBin pkgs.rsync}/bin/rsync \
-+      ${lib.getBin rsync}/bin/rsync \
-         --recursive \
-         --chmod=u=rwX \
-         --delete-before \
-@@ -53,7 +61,7 @@
-       ${lib.getBin error_page}/bin/error_page "$stderr" > $error_page_absolute
-       set -x
+-  lib-docs = import ./doc-support/lib-function-docs.nix {
+-    inherit pkgs nixpkgs;
+-    libsets = [
+-      { name = "asserts"; description = "assertion functions"; }
+-      { name = "attrsets"; description = "attribute set functions"; }
+-      { name = "strings"; description = "string manipulation functions"; }
+-      { name = "versions"; description = "version string functions"; }
+-      { name = "trivial"; description = "miscellaneous functions"; }
+-      { name = "fixedPoints"; baseName = "fixed-points"; description = "explicit recursion functions"; }
+-      { name = "lists"; description = "list manipulation functions"; }
+-      { name = "debug"; description = "debugging functions"; }
+-      { name = "options"; description = "NixOS / nixpkgs option handling"; }
+-      { name = "path"; description = "path functions"; }
+-      { name = "filesystem"; description = "filesystem functions"; }
+-      { name = "fileset"; description = "file set functions"; }
+-      { name = "sources"; description = "source filtering functions"; }
+-      { name = "cli"; description = "command-line serialization functions"; }
+-      { name = "generators"; description = "functions that create file formats from nix data structures"; }
+-      { name = "gvariant"; description = "GVariant formatted string serialization functions"; }
+-      { name = "customisation"; description = "Functions to customise (derivation-related) functions, derivatons, or attribute sets"; }
+-      { name = "meta"; description = "functions for derivation metadata"; }
+-      { name = "derivations"; description = "miscellaneous derivation-specific functions"; }
+-    ];
++  lib-docs = callPackage ./doc-support/lib-function-docs.nix {
++    inherit nixpkgs;
+   };
  
--      ${lib.getBin pkgs.findutils}/bin/find $serve \
-+      ${lib.getBin findutils}/bin/find $serve \
-         -type f \
-         ! -name $error_page_relative \
-         -delete
-@@ -61,10 +69,10 @@
-   '';
+   epub = pkgs.runCommand "manual.epub" {
+diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
+index 9e1fdedd2cb9..b1c197ae1627 100644
+--- a/doc/doc-support/lib-function-docs.nix
++++ b/doc/doc-support/lib-function-docs.nix
+@@ -1,23 +1,111 @@
+ # Generates the documentation for library functions via nixdoc.
  
-   # https://watchexec.github.io/
--  watcher = pkgs.writeShellScriptBin "watcher" ''
-+  watcher = writeShellScriptBin "watcher" ''
-     set -euxo pipefail
- 
--    ${lib.getBin pkgs.watchexec}/bin/watchexec \
-+    ${lib.getBin watchexec}/bin/watchexec \
-       --shell=none \
-       --restart \
-       --print-events \
-@@ -74,10 +82,10 @@
-   # A Rust alternative to live-server exists, but it was not in nixpkgs.
-   # `--no-css-inject`: without this it seems that only CSS is auto-reloaded.
-   # https://www.npmjs.com/package/live-server
--  server = pkgs.writeShellScriptBin "server" ''
-+  server = writeShellScriptBin "server" ''
-     set -euxo pipefail
- 
--    ${lib.getBin pkgs.nodePackages_latest.live-server}/bin/live-server \
-+    ${lib.getBin live-server}/bin/live-server \
-       --host=127.0.0.1 \
-       --verbose \
-       --no-css-inject \
-@@ -86,32 +94,33 @@
-       $serve
-   '';
- 
--  devmode =
--    pkgs.writeShellScriptBin "devmode"
--    ''
--      set -euxo pipefail
-+  devmode = writeShellScriptBin "devmode" ''
-+    set -euxo pipefail
- 
--      function handle_exit {
--        rm -rf "$tmpdir"
--      }
-+    function handle_exit {
-+      rm -rf "$tmpdir"
+-{ pkgs, nixpkgs, libsets }:
+-
+-with pkgs;
++{
++  lib,
++  stdenvNoCC,
++  nixdoc,
++  nix,
++  nixpkgs ? { },
++  libsets ? [
++    {
++      name = "asserts";
++      description = "assertion functions";
 +    }
++    {
++      name = "attrsets";
++      description = "attribute set functions";
++    }
++    {
++      name = "strings";
++      description = "string manipulation functions";
++    }
++    {
++      name = "versions";
++      description = "version string functions";
++    }
++    {
++      name = "trivial";
++      description = "miscellaneous functions";
++    }
++    {
++      name = "fixedPoints";
++      baseName = "fixed-points";
++      description = "explicit recursion functions";
++    }
++    {
++      name = "lists";
++      description = "list manipulation functions";
++    }
++    {
++      name = "debug";
++      description = "debugging functions";
++    }
++    {
++      name = "options";
++      description = "NixOS / nixpkgs option handling";
++    }
++    {
++      name = "path";
++      description = "path functions";
++    }
++    {
++      name = "filesystem";
++      description = "filesystem functions";
++    }
++    {
++      name = "fileset";
++      description = "file set functions";
++    }
++    {
++      name = "sources";
++      description = "source filtering functions";
++    }
++    {
++      name = "cli";
++      description = "command-line serialization functions";
++    }
++    {
++      name = "generators";
++      description = "functions that create file formats from nix data structures";
++    }
++    {
++      name = "gvariant";
++      description = "GVariant formatted string serialization functions";
++    }
++    {
++      name = "customisation";
++      description = "Functions to customise (derivation-related) functions, derivatons, or attribute sets";
++    }
++    {
++      name = "meta";
++      description = "functions for derivation metadata";
++    }
++    {
++      name = "derivations";
++      description = "miscellaneous derivation-specific functions";
++    }
++  ],
++}:
  
--      tmpdir=$(mktemp -d)
--      trap handle_exit EXIT
-+    tmpdir=$(mktemp -d)
-+    trap handle_exit EXIT
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   name = "nixpkgs-lib-docs";
+-  src = pkgs.lib.fileset.toSource {
++
++  src = lib.fileset.toSource {
+     root = ../..;
+     fileset = ../../lib;
+   };
  
--      export out_link="$tmpdir/result"
--      export serve="$tmpdir/serve"
--      mkdir $serve
--      export error_page_relative=error.html
--      export error_page_absolute=$serve/$error_page_relative
--      ${lib.getBin error_page}/bin/error_page "building …" > $error_page_absolute
-+    export out_link="$tmpdir/result"
-+    export serve="$tmpdir/serve"
-+    mkdir $serve
-+    export error_page_relative=error.html
-+    export error_page_absolute=$serve/$error_page_relative
-+    ${lib.getBin error_page}/bin/error_page "building …" > $error_page_absolute
+-  buildInputs = [ nixdoc nix ];
++  buildInputs = [
++    nixdoc
++    nix
++  ];
++
+   installPhase = ''
+     export NIX_STATE_DIR=$(mktemp -d)
+     nix-instantiate --eval --strict --json ${./lib-function-locations.nix} \
+       --arg nixpkgsPath "./." \
+       --argstr revision ${nixpkgs.rev or "master"} \
+-      --argstr libsetsJSON ${pkgs.lib.escapeShellArg (builtins.toJSON libsets)} \
++      --argstr libsetsJSON ${lib.escapeShellArg (builtins.toJSON libsets)} \
+       > locations.json
  
--      ${lib.getBin pkgs.parallel}/bin/parallel \
--        --will-cite \
--        --line-buffer \
--        --tagstr '{/}' \
--        ::: \
--        "${lib.getBin watcher}/bin/watcher" \
--        "${lib.getBin server}/bin/server"
--    '';
-+    ${lib.getBin parallel}/bin/parallel \
-+      --will-cite \
-+      --line-buffer \
-+      --tagstr '{/}' \
-+      ::: \
-+      "${lib.getBin watcher}/bin/watcher" \
-+      "${lib.getBin server}/bin/server"
-+  '';
- in
--  devmode
-+mkShell {
-+  name = "web-devmode";
-+  packages = [ devmode ];
-+}
+     function docgen {
+@@ -39,9 +127,16 @@ stdenv.mkDerivation {
+     ```{=include=} sections auto-id-prefix=auto-generated
+     EOF
+ 
+-    ${lib.concatMapStrings ({ name, baseName ? name, description }: ''
+-      docgen ${name} ${baseName} ${lib.escapeShellArg description}
+-    '') libsets}
++    ${lib.concatMapStrings (
++      {
++        name,
++        baseName ? name,
++        description,
++      }:
++      ''
++        docgen ${name} ${baseName} ${lib.escapeShellArg description}
++      ''
++    ) libsets}
+ 
+     echo '```' >> "$out/index.md"
+   '';

@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/systemd-initrd-modprobe: use loadable module
-Date: Mon, 13 May 2024 21:03:39 +0000
-Message-ID: <310823.merged.1715634219@nixpkgs.nixlore.dev>
-In-Reply-To: <310823@nixpkgs.nixlore.dev>
-References: <310823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
+Date: Mon, 13 May 2024 21:05:35 +0000
+Message-ID: <310701.r2053827136@nixpkgs.nixlore.dev>
+In-Reply-To: <310701@nixpkgs.nixlore.dev>
+References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310823
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#pullrequestreview-2053827136
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc96e711c384414e09926d8f1794d7cb75e4f64e.
+Approved.
+
+looks good!
+
+Reviewed-by: itslychee <itslychee@users.noreply.github.com>

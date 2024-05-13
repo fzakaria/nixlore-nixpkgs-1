@@ -1,35 +1,45 @@
 From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.rasterio: disable tests failing with latest gdal version
-Date: Mon, 13 May 2024 10:04:11 +0000
-Message-ID: <311310.patch.e18cf4f3cbd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gdal: fix build with latest hdf5 version
+Date: Mon, 13 May 2024 10:04:12 +0000
+Message-ID: <311310.patch.6997f6739f99@nixpkgs.nixlore.dev>
 In-Reply-To: <311310@nixpkgs.nixlore.dev>
 References: <311310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311310/commits/e18cf4f3cbd236180c0780033ded4bf0579b13f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311310/commits/6997f6739f9919b054aa1d4f2b5d4a9887fea388
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rasterio/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/gdal/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-index 158394a3b331..d7ab45fd4732 100644
---- a/pkgs/development/python-modules/rasterio/default.nix
-+++ b/pkgs/development/python-modules/rasterio/default.nix
-@@ -99,6 +99,12 @@ buildPythonPackage rec {
-   disabledTests = [
-     # flaky
-     "test_outer_boundless_pixel_fidelity"
-+
-+    # Failing with GDAL 3.9.
-+    # Fixed in https://github.com/rasterio/rasterio/commit/24d0845e576158217f6541c3c81b163d873a994d
-+    # Re-enable in next rasterio update.
-+    "test_create_sidecar_mask"
-+    "test_update_tags"
-   ] ++ lib.optionals stdenv.isDarwin [ "test_reproject_error_propagation" ];
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index 35875c8aef75..f8bf3f7c075a 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , callPackage
+ , fetchFromGitHub
++, fetchpatch
  
-   pythonImportsCheck = [ "rasterio" ];
+ , useMinimalFeatures ? false
+ , useTiledb ? (!useMinimalFeatures) && !(stdenv.isDarwin && stdenv.isx86_64)
+@@ -88,6 +89,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-xEekgF9GzsPYkwk7Nny9b1DMLTxBqTSdudYxaz4jl/c=";
+   };
+ 
++  patches = [
++    # HDF5: add support for libhdf5 >= 1.14.4.2 when built with Float16
++    (fetchpatch {
++      url = "https://github.com/OSGeo/gdal/commit/16ade8253f26200246abb5ab24d17e18216e7a11.patch";
++      sha256 = "sha256-N6YqfcOUWeaJXVE9RUo1dzulxqIY5Q/UygPnZHau3Lc=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     bison
+     cmake

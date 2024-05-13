@@ -1,42 +1,21 @@
-From: "Albert Safin" <xzfcpw@gmail.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] katriawm: add updateScript
-Date: Mon, 13 May 2024 00:20:06 +0000
-Message-ID: <311209.patch.d57ce05c498d@nixpkgs.nixlore.dev>
-In-Reply-To: <311209@nixpkgs.nixlore.dev>
-References: <311209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
+Date: Mon, 13 May 2024 00:21:54 +0000
+Message-ID: <311198.c2106429524@nixpkgs.nixlore.dev>
+In-Reply-To: <311198@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311209/commits/d57ce05c498d239b8f28df310688ce79393ce629
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#issuecomment-2106429524
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katriawm/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> Result of `nixpkgs-review pr 311198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+>    python311Packages.pymilter
+>   python311Packages.pymilter.dist
+>    python312Packages.pymilter
+>    python312Packages.pymilter.dist
 
-diff --git a/pkgs/by-name/ka/katriawm/package.nix b/pkgs/by-name/ka/katriawm/package.nix
-index 2a8df0bcf4ce..7e8817a9e87d 100644
---- a/pkgs/by-name/ka/katriawm/package.nix
-+++ b/pkgs/by-name/ka/katriawm/package.nix
-@@ -6,6 +6,7 @@
-   libXft,
-   libXrandr,
-   pkg-config,
-+  gitUpdater,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -44,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace pkg-config "$PKG_CONFIG"
-   '';
- 
-+  passthru.updateScript = gitUpdater {
-+    url = "https://www.uninformativ.de/git/katriawm.git/";
-+    rev-prefix = "v";
-+  };
-+
-   meta = {
-     homepage = "https://www.uninformativ.de/git/katriawm/file/README.html";
-     description = "A non-reparenting, dynamic window manager with decorations";
+Pymilter will be fixed once this issue is fixed upstream : https://github.com/sdgathman/pymilter/issues/61

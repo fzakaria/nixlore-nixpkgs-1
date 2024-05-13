@@ -1,15 +1,15 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_6_9: init at 6.9
-Date: Mon, 13 May 2024 06:31:37 +0000
-Message-ID: <311275.c2106755043@nixpkgs.nixlore.dev>
-In-Reply-To: <311275@nixpkgs.nixlore.dev>
-References: <311275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitcoin-knots: 25.1.knots20231115 -> 26.1.knots20240325
+Date: Mon, 13 May 2024 06:34:18 +0000
+Message-ID: <311258.merged.1715582058@nixpkgs.nixlore.dev>
+In-Reply-To: <311258@nixpkgs.nixlore.dev>
+References: <311258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311275#issuecomment-2106755043
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311258
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and works for me
+Merged into master as 3ea7786fa23be966c211daba0754a21dc01e2b3d.

@@ -1,24 +1,27 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/forgejo: Small cleanups and service capability changes
-Date: Mon, 13 May 2024 02:18:05 +0000
-Message-ID: <306457.rc1597798099@nixpkgs.nixlore.dev>
-In-Reply-To: <306457.rc1593259330@nixpkgs.nixlore.dev>
-References: <306457@nixpkgs.nixlore.dev> <306457.rc1593259330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] soundconverter: 4.0.3 -> 4.0.5
+Date: Mon, 13 May 2024 02:40:27 +0000
+Message-ID: <306447.rc1597807215@nixpkgs.nixlore.dev>
+In-Reply-To: <306447.rc1579904139@nixpkgs.nixlore.dev>
+References: <306447@nixpkgs.nixlore.dev> <306447.rc1579904139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306457#discussion_r1597798099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306447#discussion_r1597807215
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
-> @@ -590,15 +604,16 @@ in
->          ReadWritePaths = [ cfg.customDir cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ];
->          UMask = "0027";
->          # Capabilities
-> -        CapabilityBoundingSet = "";
-> +        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-> +        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+> diff --git a/pkgs/by-name/so/soundconverter/package.nix b/pkgs/by-name/so/soundconverter/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +      }
+> +      # FIXME: Fails due to weird Gio.file_parse_name() behavior.
+> +      sed -i '49 a\    @unittest.skip("Gio.file_parse_name issues")' tests/testcases/names.py
+> +    ''
+> +    + lib.optionalString (!faacSupport) ''
+> +      substituteInPlace tests/testcases/gui_integration.py --replace-warn \
+> +        "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
+> +        "for encoder in ['fdkaacenc', 'avenc_aac']:"
 
-I think it's a fair nit that the PR title wasn't appropriate, so I've updated it. Thanks for suggesting that, since the old title definitely didn't include the full scope of this PR.
+Actually updated this time.

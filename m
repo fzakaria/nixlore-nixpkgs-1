@@ -1,15 +1,15 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.graph-tool: fix build failure
-Date: Mon, 13 May 2024 10:09:06 +0000
-Message-ID: <311308.c2107170176@nixpkgs.nixlore.dev>
-In-Reply-To: <311308@nixpkgs.nixlore.dev>
-References: <311308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symbolic-preview: 0.0.3 -> 0.0.9
+Date: Mon, 13 May 2024 10:09:50 +0000
+Message-ID: <311294.merged.1715594990@nixpkgs.nixlore.dev>
+In-Reply-To: <311294@nixpkgs.nixlore.dev>
+References: <311294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311308#issuecomment-2107170176
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311294
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.graph-tool python312Packages.graph-tool
+Merged into master as aac3aeaf2ff230af121534e26262feb6428214ff.

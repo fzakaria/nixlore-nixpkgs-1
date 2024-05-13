@@ -1,26 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers/team-list: Set GitHub team for docs team
-Date: Mon, 13 May 2024 17:01:26 +0000
-Message-ID: <311414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers/team-list: Set GitHub team for docs team
+Date: Mon, 13 May 2024 17:01:27 +0000
+Message-ID: <311414.patch.198a5413bfd4@nixpkgs.nixlore.dev>
+In-Reply-To: <311414@nixpkgs.nixlore.dev>
+References: <311414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311414/commits/198a5413bfd4b3b07b7bbe4fc63a9b274eb3fb8c
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it so that the docs team gets pinged for each release.
-
-Also, remove mentions of the documentation-reviewers team, we don't need that anymore, see https://github.com/NixOS/nix.dev/pull/978
-
+Makes it so that the docs team gets pinged for each release
 ---
+ maintainers/team-list.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311414
-base-commit: eb078122bf2128db711a2baa83488fb26dd88737
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 8b609bce4f26..2f692cc86007 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -263,6 +263,9 @@ with lib.maintainers; {
+ 
+   docs = {
+     members = [ ];
++    githubTeams = [
++      "documentation-team"
++    ];
+     scope = "Maintain nixpkgs/NixOS documentation and tools for building it.";
+     shortName = "Docs";
+     enableFeatureFreezePing = true;

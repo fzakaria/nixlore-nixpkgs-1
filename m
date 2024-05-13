@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symbolic-preview: 0.0.3 -> 0.0.9
-Date: Mon, 13 May 2024 10:09:50 +0000
-Message-ID: <311294.merged.1715594990@nixpkgs.nixlore.dev>
-In-Reply-To: <311294@nixpkgs.nixlore.dev>
-References: <311294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlmc: init at 1.0.0
+Date: Mon, 13 May 2024 10:10:06 +0000
+Message-ID: <311088.rc1598222207@nixpkgs.nixlore.dev>
+In-Reply-To: <311088.rc1597746431@nixpkgs.nixlore.dev>
+References: <311088@nixpkgs.nixlore.dev> <311088.rc1597746431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311294
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311088#discussion_r1598222207
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aac3aeaf2ff230af121534e26262feb6428214ff.
+> diff --git a/pkgs/by-name/sq/sqlmc/package.nix b/pkgs/by-name/sq/sqlmc/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    multidict
+> +    pyfiglet
+> +    soupsieve
+> +    tabulate
+> +    yarl
+> +  ];
+> +
+> +  pythonImportsCheck = [ "sqlmc" ];
+
+There are no consumers of the module currently present in Nixpkgs and upstream is advertising it as a tool. 
+
+If that change we can move it to `python3Packages`.

@@ -1,17 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Valkey default package for redis service
-Date: Mon, 13 May 2024 01:51:15 +0000
-Message-ID: <310061.c2106495381@nixpkgs.nixlore.dev>
-In-Reply-To: <310061@nixpkgs.nixlore.dev>
-References: <310061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.66.0 -> 1.66.1
+Date: Mon, 13 May 2024 06:40:06 +0000
+Message-ID: <310446.c2106766663@nixpkgs.nixlore.dev>
+In-Reply-To: <310446@nixpkgs.nixlore.dev>
+References: <310446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310061#issuecomment-2106495381
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310446#issuecomment-2106766663
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, pinging:
-* Redis package maintainers @berdario, @globin, and @marsam
-* Valkey package maintainer @Rucadi
+Maybe backport is in order due to [security issue](https://tailscale.com/security-bulletins#ts-2024-005) ?

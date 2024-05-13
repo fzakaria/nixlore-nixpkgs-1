@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erg: 0.6.35 -> 0.6.36
-Date: Mon, 13 May 2024 21:32:12 +0000
-Message-ID: <310031.merged.1715635932@nixpkgs.nixlore.dev>
-In-Reply-To: <310031@nixpkgs.nixlore.dev>
-References: <310031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdiff3: 1.10.7 -> 1.11.0
+Date: Mon, 13 May 2024 21:32:51 +0000
+Message-ID: <310037.merged.1715635971@nixpkgs.nixlore.dev>
+In-Reply-To: <310037@nixpkgs.nixlore.dev>
+References: <310037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310037
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03ac0696e81a53291fcaeffa9a4df80970e852e9.
+Merged into master as 605d89de350ecb9328a583b9b6198fd369bc2566.

@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.{pxml,cadquery,globre,cryptacular,pathlib}, cq-editor: remove
-Date: Mon, 13 May 2024 14:59:58 +0000
-Message-ID: <311201.rc1598627003@nixpkgs.nixlore.dev>
-In-Reply-To: <311201.patch.65cb72413c65@nixpkgs.nixlore.dev>
-References: <311201@nixpkgs.nixlore.dev> <311201.patch.65cb72413c65@nixpkgs.nixlore.dev>
+Date: Mon, 13 May 2024 15:00:13 +0000
+Message-ID: <311201.rc1598627376@nixpkgs.nixlore.dev>
+In-Reply-To: <311201.rc1598627003@nixpkgs.nixlore.dev>
+References: <311201@nixpkgs.nixlore.dev> <311201.rc1598627003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311201#discussion_r1598627003
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311201#discussion_r1598627376
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  cq-editor = throw "cq-editor has been revomed, as it use a dependency that was disabled since python 3.8 and was last updated in 2021";
 
-```suggestion
-  cq-editor = throw "cq-editor has been removed, as it use a dependency that was disabled since python 3.8 and was last updated in 2021";
-```
+whoops

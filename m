@@ -1,17 +1,16 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onefetch: 2.20.0 -> 2.21.0
-Date: Mon, 13 May 2024 00:58:58 +0000
-Message-ID: <310564.c2106449753@nixpkgs.nixlore.dev>
-In-Reply-To: <310564@nixpkgs.nixlore.dev>
-References: <310564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HentaiAtHome: 1.6.2 -> 1.6.3
+Date: Mon, 13 May 2024 01:20:27 +0000
+Message-ID: <311044.c2106463276@nixpkgs.nixlore.dev>
+In-Reply-To: <311044@nixpkgs.nixlore.dev>
+References: <311044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310564#issuecomment-2106449753
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311044#issuecomment-2106463276
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the zstd pkg-config patch [needs to be rebased](https://logs.ofborg.org/?key=nixos/nixpkgs.310564&attempt_id=6297a228-ca49-459f-9cfe-98b6b5da86da)
-
-I searched for a while but still don't really understand how to update the patch file, can you guide me into the right direction?
+Successfully created backport PR for `release-23.11`:
+- #311216

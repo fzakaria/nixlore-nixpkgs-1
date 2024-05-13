@@ -1,23 +1,27 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
-Date: Mon, 13 May 2024 15:43:45 +0000
-Message-ID: <311198.rc1598689037@nixpkgs.nixlore.dev>
-In-Reply-To: <311198.patch.10e9deb7982f@nixpkgs.nixlore.dev>
-References: <311198@nixpkgs.nixlore.dev> <311198.patch.10e9deb7982f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bicpl: unstable-2020-10-15 -> unstable-2023-01-19
+Date: Mon, 13 May 2024 15:44:24 +0000
+Message-ID: <311264.rc1598689866@nixpkgs.nixlore.dev>
+In-Reply-To: <311264.patch.9ed8eec34677@nixpkgs.nixlore.dev>
+References: <311264@nixpkgs.nixlore.dev> <311264.patch.9ed8eec34677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1598689037
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311264#discussion_r1598689866
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bsddb3/default.nix b/pkgs/development/python-modules/bsddb3/default.nix
-> @@ -23,7 +23,15 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/libraries/science/biology/bicpl/default.nix b/pkgs/development/libraries/science/biology/bicpl/default.nix
+> @@ -1,19 +1,38 @@
+> [...]
 >  
->    buildInputs = [ pkgs.db ];
->  
-> -  doCheck = pythonOlder "3.12"; # distutils usage
-> +  broken = pythonOlder "3.6";
+> +  patches = [
+> +    # fixes build by including missing time.h header
+> +    (fetchpatch {
+> +      url = "https://github.com/RaghavSood/bicpl/commit/3def4acd6bae61ff7a930ef8422ad920690382a6.patch";
+> +      hash = "sha256-VdAKuLWTZY7JriK1rexIiuj8y5ToaSEJ5Y+BbnfdYnI=";
+> +    })
+> +  ];
 
-By my reading it's not actually broken until 3.10
+Actual fix, rest is just formatting

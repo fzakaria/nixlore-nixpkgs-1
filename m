@@ -1,15 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] throttled: use small GApps wrapper
-Date: Mon, 13 May 2024 09:24:05 +0000
-Message-ID: <311180.merged.1715592245@nixpkgs.nixlore.dev>
-In-Reply-To: <311180@nixpkgs.nixlore.dev>
-References: <311180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipdeptree: Fix ModuleNotFoundError
+Date: Mon, 13 May 2024 09:24:31 +0000
+Message-ID: <311244.c2107078051@nixpkgs.nixlore.dev>
+In-Reply-To: <311244@nixpkgs.nixlore.dev>
+References: <311244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311180
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311244#issuecomment-2107078051
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87351084b1d755d51050cf61f770dc61821fd32c.
+Result of `nixpkgs-review pr 311244` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.pipdeptree
+- python311Packages.pipdeptree.dist
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist

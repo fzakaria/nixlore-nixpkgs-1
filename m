@@ -1,29 +1,31 @@
 From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] arbtt: remove michaeplj as maintainer
-Date: Mon, 13 May 2024 09:58:47 +0000
-Message-ID: <311307.patch.bf5bec153828@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] heatseeker: remove michaelpj as maintainer
+Date: Mon, 13 May 2024 09:58:48 +0000
+Message-ID: <311307.patch.e8771cc3c74d@nixpkgs.nixlore.dev>
 In-Reply-To: <311307@nixpkgs.nixlore.dev>
 References: <311307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311307/commits/bf5bec1538289c65d5722e38215f860aa4d44202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311307/commits/e8771cc3c74de4d06f60c09272a1c5c6b558c7d5
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/arbtt.nix | 2 +-
+ pkgs/tools/misc/heatseeker/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/monitoring/arbtt.nix b/nixos/modules/services/monitoring/arbtt.nix
-index 6dad6bdec328..cf9a236c079c 100644
---- a/nixos/modules/services/monitoring/arbtt.nix
-+++ b/nixos/modules/services/monitoring/arbtt.nix
-@@ -45,5 +45,5 @@ in {
-     };
+diff --git a/pkgs/tools/misc/heatseeker/default.nix b/pkgs/tools/misc/heatseeker/default.nix
+index 24da793445cb..210e184e9d4a 100644
+--- a/pkgs/tools/misc/heatseeker/default.nix
++++ b/pkgs/tools/misc/heatseeker/default.nix
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
+     description = "A general-purpose fuzzy selector";
+     homepage = "https://github.com/rschmitt/heatseeker";
+     license = licenses.mit;
+-    maintainers = [ maintainers.michaelpj ];
++    maintainers = [ ];
+     mainProgram = "hs";
+     platforms = platforms.unix;
    };
- 
--  meta.maintainers = [ maintainers.michaelpj ];
-+  meta.maintainers = [ ];
- }

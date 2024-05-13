@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_gateway3: 4.0.3 -> 4.0.5
-Date: Mon, 13 May 2024 13:12:48 +0000
-Message-ID: <311335.merged.1715605968@nixpkgs.nixlore.dev>
-In-Reply-To: <311335@nixpkgs.nixlore.dev>
-References: <311335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.panasonic-viera: 0.4.0 -> 0.4.2
+Date: Mon, 13 May 2024 13:13:55 +0000
+Message-ID: <311354.c2107547771@nixpkgs.nixlore.dev>
+In-Reply-To: <311354@nixpkgs.nixlore.dev>
+References: <311354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311335
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311354#issuecomment-2107547771
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e91d7cf3f29fd0f5b0fcf372f3be698bcf602e4.
+Result of `nixpkgs-review pr 311354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.panasonic_viera
+
+  4 packages built:
+
+- python311Packages.panasonic-viera
+- python311Packages.panasonic-viera.dist
+- python312Packages.panasonic-viera
+- python312Packages.panasonic-viera.dist

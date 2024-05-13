@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-bisect-rustc: fix darwin build
-Date: Mon, 13 May 2024 15:16:49 +0000
-Message-ID: <311380.rc1598652197@nixpkgs.nixlore.dev>
-In-Reply-To: <311380.patch.182513d55853@nixpkgs.nixlore.dev>
-References: <311380@nixpkgs.nixlore.dev> <311380.patch.182513d55853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bc-detect-secrets: 1.5.9 -> 1.5.10
+Date: Mon, 13 May 2024 15:17:22 +0000
+Message-ID: <311350.r2053010998@nixpkgs.nixlore.dev>
+In-Reply-To: <311350@nixpkgs.nixlore.dev>
+References: <311350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311380#discussion_r1598652197
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311350#pullrequestreview-2053010998
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix b/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
-> @@ -23,41 +24,46 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  ] ++ lib.optionals stdenv.isDarwin [
-> -    Security
-> -  ];
-> +  buildInputs =
-> +    [ openssl ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.Security
-> +      darwin.apple_sdk.frameworks.SystemConfiguration
+Approved.
 
-This is the effective change which LGTM to me
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

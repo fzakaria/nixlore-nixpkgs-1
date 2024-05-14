@@ -1,31 +1,40 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] tests/teleports: ubuntu_font_family -> ubuntu-classic
-Date: Tue, 14 May 2024 23:59:13 +0000
-Message-ID: <311795.patch.029b06454efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python312Packages.pyserial-asyncio-fast: 0.13 -> 0.14
+Date: Tue, 14 May 2024 23:59:14 +0000
+Message-ID: <311795.patch.43ded946ff33@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/029b06454efb4360270fbcca90da42182dfdf68c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/43ded946ff33b55ee824a795498b4e026a86a4e6
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant-libs/pyserial-asyncio-fast/releases/tag/0.14
 ---
- nixos/tests/teleports.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/pyserial-asyncio-fast/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/teleports.nix b/nixos/tests/teleports.nix
-index 31f4946a0843..a4293f954a45 100644
---- a/nixos/tests/teleports.nix
-+++ b/nixos/tests/teleports.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/python-modules/pyserial-asyncio-fast/default.nix b/pkgs/development/python-modules/pyserial-asyncio-fast/default.nix
+index 18dc69489edf..17951563bed7 100644
+--- a/pkgs/development/python-modules/pyserial-asyncio-fast/default.nix
++++ b/pkgs/development/python-modules/pyserial-asyncio-fast/default.nix
+@@ -16,14 +16,14 @@
  
-       fonts.packages = with pkgs; [
-         # Intended font & helps with OCR
--        ubuntu_font_family
-+        ubuntu-classic
-       ];
-     };
+ buildPythonPackage rec {
+   pname = "pyserial-asyncio-fast";
+-  version = "0.13";
++  version = "0.14";
+   pyproject = true;
  
+   src = fetchFromGitHub {
+     owner = "bdraco";
+     repo = "pyserial-asyncio-fast";
+     rev = version;
+-    hash = "sha256-qAJ9jkhY2Gq/+/JBRObdSljTDPe3cKbjUfFon2ZgEps=";
++    hash = "sha256-ZnXuwHvYq/BrEW6YV6T0sQ03u2rpwNBnpF+dXAmvxKQ=";
+   };
+ 
+   build-system = [ setuptools ];

@@ -1,27 +1,27 @@
-From: "Detegr" <Detegr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bqn: update
-Date: Tue, 14 May 2024 11:46:30 +0000
-Message-ID: <311543.rc1599879556@nixpkgs.nixlore.dev>
-In-Reply-To: <311543@nixpkgs.nixlore.dev>
-References: <311543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-ratelimit: init at 4.1.0
+Date: Tue, 14 May 2024 11:46:41 +0000
+Message-ID: <311385.rc1599879811@nixpkgs.nixlore.dev>
+In-Reply-To: <311385.patch.eb85129277d5@nixpkgs.nixlore.dev>
+References: <311385@nixpkgs.nixlore.dev> <311385.patch.eb85129277d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311543#discussion_r1599879556
-X-GitHub-Login: Detegr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311385#discussion_r1599879811
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-> @@ -121,12 +127,18 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/django-ratelimit/default.nix b/pkgs/development/python-modules/django-ratelimit/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> -  meta = with lib; {
-> +  meta = {
->      homepage = "https://github.com/dzaima/CBQN/";
->      description = "BQN implementation in C";
-> -    license = licenses.gpl3Plus;
-> -    maintainers = with maintainers; [ AndersonTorres sternenseemann synthetica shnarazk detegr ];
-> -    platforms = platforms.all;
-> +    license = lib.licenses.gpl3Plus;
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    django
+> +    django-redis
+> +    pymemcache
+> +  ];
+> +
 
-CBQN has multiple licenses nowadays, see: https://github.com/dzaima/CBQN?tab=readme-ov-file#licensing
+Can we easily execute https://github.com/jsocol/django-ratelimit/blob/main/django_ratelimit/tests.py ?

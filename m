@@ -1,25 +1,15 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: run --check-config before merging
-Date: Fri, 03 May 2024 18:12:49 +0000
-Message-ID: <266450.rc1589571981@nixpkgs.nixlore.dev>
-In-Reply-To: <266450.rc1589552502@nixpkgs.nixlore.dev>
-References: <266450@nixpkgs.nixlore.dev> <266450.rc1589552502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stalwart-mail: small fixes for systemd settings
+Date: Tue, 14 May 2024 22:57:17 +0000
+Message-ID: <266095.c2111290250@nixpkgs.nixlore.dev>
+In-Reply-To: <266095@nixpkgs.nixlore.dev>
+References: <266095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266450#discussion_r1589571981
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266095#issuecomment-2111290250
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-> @@ -167,8 +167,13 @@ in {
->        preStart = optionalString (settings != null) ''
->          if    [ -e "$STATE_DIRECTORY/AdGuardHome.yaml" ] \
->             && [ "${toString cfg.mutableSettings}" = "1" ]; then
-> +          # First run a schema_version update on the existing configuration
-> +          # This ensures that both the new config and the existing one have the same schema_version
-> +          # Note: --check-config has the side effect of modifying the file at rest!
-> +          ${lib.getExe pkgs.adguardhome} -c "$STATE_DIRECTORY/AdGuardHome.yaml" --check-config
-
-True. Give me a second.
+That seems to have been fixed and merged in cd8aad903c8ecf47401c3dcb9a85649454d60078.

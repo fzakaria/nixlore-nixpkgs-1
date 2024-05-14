@@ -1,60 +1,36 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] adafruit-nrfutil: remove nose and modernize
-Date: Tue, 14 May 2024 23:57:59 +0000
-Message-ID: <311795.patch.91edc515baab@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] mysql80: 8.0.37 -> 8.0.38
+Date: Tue, 14 May 2024 23:58:00 +0000
+Message-ID: <311795.patch.0702caaa2e1a@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/91edc515baabce99abed39eadc7afe78df78d6b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/0702caaa2e1abbcd1747d4ebeb961a4fc0b476b4
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adafruit-nrfutil/package.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ad/adafruit-nrfutil/package.nix b/pkgs/by-name/ad/adafruit-nrfutil/package.nix
-index 6b300331f622..fda8682a8ca6 100644
---- a/pkgs/by-name/ad/adafruit-nrfutil/package.nix
-+++ b/pkgs/by-name/ad/adafruit-nrfutil/package.nix
-@@ -32,11 +32,9 @@ python3Packages.buildPythonApplication rec {
-     })
-   ];
+diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
+index 6de05cba60f3..20bf870af5ea 100644
+--- a/pkgs/servers/sql/mysql/8.0.x.nix
++++ b/pkgs/servers/sql/mysql/8.0.x.nix
+@@ -5,11 +5,11 @@
  
--  nativeBuildInputs = with python3Packages; [
--    setuptools
--  ];
-+  build-system = [ python3Packages.setuptools ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mysql";
+-  version = "8.0.37";
++  version = "8.0.38";
  
--  propagatedBuildInputs = with python3Packages; [
-+  dependencies = with python3Packages; [
-     click
-     ecdsa
-     pyserial
-@@ -44,7 +42,6 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeCheckInputs = with python3Packages; [
-     behave
--    nose
-     pytestCheckHook
-   ];
- 
-@@ -56,11 +53,12 @@ python3Packages.buildPythonApplication rec {
-     "nordicsemi"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/adafruit/Adafruit_nRF52_nrfutil";
-     description = "Modified version of Nordic's nrfutil 0.5.x for use with the Adafruit Feather nRF52";
-     mainProgram = "adafruit-nrfutil";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ stargate01 ];
-+    # https://github.com/adafruit/Adafruit_nRF52_nrfutil/issues/41
-+    license = lib.licenses.unfreeRedistributable;
-+    maintainers = with lib.maintainers; [ stargate01 ];
+   src = fetchurl {
+     url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-4GOgkazZ7EC7BfLATfZPiZan5OJuiDu2UChJ1fa0pho=";
++    hash = "sha256-0qXCL4tWLX4PEdm441yYeaUWYDlCTBNCclN9Ao1yGRQ=";
    };
- }
+ 
+   nativeBuildInputs = [ bison cmake pkg-config ]

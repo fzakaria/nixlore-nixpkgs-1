@@ -1,96 +1,49 @@
-From: "oo-infty" <oo-infty@outlook.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tickr: init at 0.7.1
-Date: Tue, 14 May 2024 08:52:26 +0000
-Message-ID: <311602.patch.5a2e0c314b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <311602@nixpkgs.nixlore.dev>
-References: <311602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wgnord: add platforms.linux to meta
+Date: Tue, 14 May 2024 08:52:27 +0000
+Message-ID: <311603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311602/commits/5a2e0c314b6f45b913798b66833b880aaef8934a
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311603
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tickr/package.nix | 71 +++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/ti/tickr/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ti/tickr/package.nix b/pkgs/by-name/ti/tickr/package.nix
-new file mode 100644
-index 000000000000..28308d0fc7ac
---- /dev/null
-+++ b/pkgs/by-name/ti/tickr/package.nix
-@@ -0,0 +1,71 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+
-+, fribidi
-+, gnutls
-+, gtk2
-+, libxml2
-+, pkg-config
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "tickr";
-+  version = "0.7.1";
-+
-+  src = fetchurl {
-+    url = "http://www.open-tickr.net/src/tickr-${version}.tar.gz";
-+    hash = "sha256-ORUpoRW4INXCyse0ZvrMRyK3+Q4CqwrNc1Co6Xrc7lg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    fribidi
-+    gnutls
-+    gtk2
-+    libxml2
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/tickr/tickr.h \
-+        --replace-fail "/usr/share" "$out/share"
-+  '';
-+
-+  # -Wformat is required by -Wsecurity-format
-+  makeFlags = [ "CFLAGS=-Wformat" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    mkdir -p $out/share/applications
-+    mkdir -p $out/share/icons/hicolor/64x64/apps
-+    mkdir -p $out/share/tickr/pixmaps
-+
-+    cp -r src/tickr/tickr $out/bin
-+    cp -r tickr.desktop $out/share/applications/tickr.desktop
-+    cp -r images/tickr-icon.* imags/tickr-rss-icon.* $out/share/tickr/pixmaps
-+    ln -s $out/share/tickr/pixmaps/tickr-icon.png $out/share/icons/hicolor/64x64/apps/tickr-icon.png
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    substituteInPlace $out/share/applications/tickr.desktop \
-+        --replace-fail "/usr/bin" "$out/bin" \
-+        --replace-fail "/usr/share" "$out/share"
-+  '';
-+
-+  meta = {
-+    description = "A GTK-based highly graphically-customizable Feed Ticker";
-+    homepage = "http://www.open-tickr.net";
-+    changelog = "https://www.open-tickr.net/history.php";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "tickr";
-+    maintainers = with lib.maintainers; [ oo-infty ];
-+  };
-+}
+Add platforms.linux because the configuration is not supported on MacOS.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311603
+base-commit: 0fa65181a64a65b77922fc2b84f3421d756090b0

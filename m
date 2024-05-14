@@ -1,15 +1,26 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: 0-unstable-2023-11-24 -> 0-unstable-2024-05-14
-Date: Tue, 14 May 2024 11:36:33 +0000
-Message-ID: <311570.c2109976886@nixpkgs.nixlore.dev>
-In-Reply-To: <311570@nixpkgs.nixlore.dev>
-References: <311570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harmonia: 0.7.5 -> 0.8.0, migrate to by-name
+Date: Tue, 14 May 2024 11:38:39 +0000
+Message-ID: <311634.c2109980396@nixpkgs.nixlore.dev>
+In-Reply-To: <311634@nixpkgs.nixlore.dev>
+References: <311634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311570#issuecomment-2109976886
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311634#issuecomment-2109980396
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build open-watcom-v2.passthru.tests
+There seems to be a broken Rust test for `harmonia` that attempts to create `/nix/var` in the sandbox (at least in flake eval mode):
+
+```
+       >      Running unittests src/main.rs (target/x86_64-unknown-linux-gnu/release/deps/harmonia-b5ad695ee6d6ae56)
+       >
+       > running 1 test
+       > terminate called after throwing an instance of 'nix::SysError'
+       >   what():  error: creating directory '/nix/var': Permission denied
+       > error: test failed, to rerun pass `-p harmonia --bin harmonia`
+```
+
+I think adding `doCheck = false;` could be interesting given that said test is redundant with the NixOS test suite.

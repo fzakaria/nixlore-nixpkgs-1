@@ -1,17 +1,17 @@
-From: "RGBCube" <RGBCube@users.noreply.github.com>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/binfmt: added assertion to prevent emulation of current system
-Date: Tue, 14 May 2024 22:04:32 +0000
-Message-ID: <275485.r2056536548@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 22:08:59 +0000
+Message-ID: <275485.r2056543116@nixpkgs.nixlore.dev>
 In-Reply-To: <275485@nixpkgs.nixlore.dev>
 References: <275485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275485#pullrequestreview-2056536548
-X-GitHub-Login: RGBCube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275485#pullrequestreview-2056543116
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: RGBCube <RGBCube@users.noreply.github.com>
+Reviewed-by: itslychee <itslychee@users.noreply.github.com>

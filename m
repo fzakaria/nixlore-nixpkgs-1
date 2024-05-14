@@ -1,15 +1,15 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM Greeter crashes in some combination used with kwin
-Date: Tue, 14 May 2024 09:55:29 +0000
-Message-ID: <311450.c2109776552@nixpkgs.nixlore.dev>
-In-Reply-To: <311450@nixpkgs.nixlore.dev>
-References: <311450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ogre: 14.2.4 -> 14.2.5
+Date: Tue, 14 May 2024 09:58:18 +0000
+Message-ID: <311496.c2109783049@nixpkgs.nixlore.dev>
+In-Reply-To: <311496@nixpkgs.nixlore.dev>
+References: <311496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311450#issuecomment-2109776552
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311496#issuecomment-2109783049
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, sddm with plasma and without theme. As locale (i18n.defaultLocale) I use en_US.UTF-8 and for the other LC_... envs I use de_DE.UTF-8
+@ofborg build cegui

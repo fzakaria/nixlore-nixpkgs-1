@@ -1,53 +1,105 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] conglomerate: unstable-2017-09-10 -> unstable-2023-01-19
-Date: Tue, 14 May 2024 06:30:03 +0000
-Message-ID: <311572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] conglomerate: nixfmt-rfc-style and modernization
+Date: Tue, 14 May 2024 06:30:04 +0000
+Message-ID: <311572.patch.b8b18a25178c@nixpkgs.nixlore.dev>
+In-Reply-To: <311572@nixpkgs.nixlore.dev>
+References: <311572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311572/commits/b8b18a25178c605444dc51b1d2e0f9d769230713
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-`conglomerate` remained broken after #311264, but upstream has already fixed the issue.
-
-This bumps the version to the latest one, and also modernizes and formats the derivation a bit.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/biology/conglomerate/default.nix  | 60 ++++++++++++++-----
+ 1 file changed, 46 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311572
-base-commit: 26a6233f80085bf3fde0bc0c953fa174a7b620ca
+diff --git a/pkgs/applications/science/biology/conglomerate/default.nix b/pkgs/applications/science/biology/conglomerate/default.nix
+index d9092b9eeb11..eed541b881f3 100644
+--- a/pkgs/applications/science/biology/conglomerate/default.nix
++++ b/pkgs/applications/science/biology/conglomerate/default.nix
+@@ -1,20 +1,47 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, coreutils, perlPackages, bicpl, libminc, zlib, minc_tools,
+-  makeWrapper }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  coreutils,
++  perlPackages,
++  bicpl,
++  libminc,
++  zlib,
++  minc_tools,
++  makeWrapper,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "conglomerate";
+   version = "unstable-2017-09-10";
+ 
+   src = fetchFromGitHub {
+-    owner  = "BIC-MNI";
+-    repo   = pname;
+-    rev    = "7343238bc6215942c7ecc885a224f24433a291b0";
+-    sha256 = "1mlqgmy3jc13bv7d01rjwldxq0p4ayqic85xcl222hhifi3w2prr";
++    owner = "BIC-MNI";
++    repo = pname;
++    rev = "7343238bc6215942c7ecc885a224f24433a291b0";
++    hash = "sha256-OV/BR3QRQiEEZb0gFrFX5ALcG+UyB9DOXiMwOXx9mNY=";
+   };
+ 
+-  nativeBuildInputs = [ cmake makeWrapper ];
+-  buildInputs = [ libminc zlib bicpl ];
+-  propagatedBuildInputs = [ coreutils minc_tools ] ++ (with perlPackages; [ perl GetoptTabular MNI-Perllib ]);
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++  ];
++  buildInputs = [
++    libminc
++    zlib
++    bicpl
++  ];
++  propagatedBuildInputs =
++    [
++      coreutils
++      minc_tools
++    ]
++    ++ (with perlPackages; [
++      perl
++      GetoptTabular
++      MNI-Perllib
++    ]);
+ 
+   cmakeFlags = [
+     "-DLIBMINC_DIR=${libminc}/lib/cmake"
+@@ -23,15 +50,20 @@ stdenv.mkDerivation rec {
+ 
+   postFixup = ''
+     for p in $out/bin/*; do
+-      wrapProgram $p --prefix PERL5LIB : $PERL5LIB --set PATH "${lib.makeBinPath [ coreutils minc_tools ]}";
++      wrapProgram $p --prefix PERL5LIB : $PERL5LIB --set PATH "${
++        lib.makeBinPath [
++          coreutils
++          minc_tools
++        ]
++      }";
+     done
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/BIC-MNI/conglomerate";
+     description = "More command-line utilities for working with MINC files";
+-    maintainers = with maintainers; [ bcdarwin ];
+-    platforms = platforms.unix;
+-    license   = licenses.hpndUc;
++    maintainers = with lib.maintainers; [ bcdarwin ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.hpndUc;
+   };
+ }

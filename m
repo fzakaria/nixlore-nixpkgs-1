@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: wrap correct executable on macOS
-Date: Tue, 14 May 2024 14:43:53 +0000
-Message-ID: <311655.c2110433737@nixpkgs.nixlore.dev>
-In-Reply-To: <311655@nixpkgs.nixlore.dev>
-References: <311655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scmpuff: add runtime dependencies
+Date: Tue, 14 May 2024 14:56:55 +0000
+Message-ID: <311621.rc1600196490@nixpkgs.nixlore.dev>
+In-Reply-To: <311621.patch.ef6002b80566@nixpkgs.nixlore.dev>
+References: <311621@nixpkgs.nixlore.dev> <311621.patch.ef6002b80566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311655#issuecomment-2110433737
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311621#discussion_r1600196490
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/version-management/scmpuff/default.nix b/pkgs/applications/version-management/scmpuff/default.nix
+> @@ -20,6 +20,11 @@ buildGoModule rec {
+>      command = "scmpuff version";
+>    };
+>  
+> +  propagatedUserEnvPkgs = [
 
-https://discourse.nixos.org/t/kitty-term-emulator-how-to-specify-custom-config/45413/1
+Would be better to use wrapProgram to add PATH.

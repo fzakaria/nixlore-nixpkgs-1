@@ -1,45 +1,40 @@
-From: "networkException" <git@nwex.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] ungoogled-chromium: 126.0.6478.126-1 -> 126.0.6478.182-1
-Date: Tue, 14 May 2024 23:58:18 +0000
-Message-ID: <311795.patch.74b764ebc9aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python312Packages.grpcio-testing: 1.64.1 -> 1.65.1
+Date: Tue, 14 May 2024 23:58:19 +0000
+Message-ID: <311795.patch.921f6675bb09@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/74b764ebc9aaa5452a562a9baee757532c949007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/921f6675bb093bff140cec76227f837e6bb47ed7
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/07/stable-channel-update-for-desktop.html
-
-This update includes 10 security fixes.
-
-CVEs:
-CVE-2024-6772 CVE-2024-6773 CVE-2024-6774 CVE-2024-6775 CVE-2024-6776
-CVE-2024-6777 CVE-2024-6778 CVE-2024-6779
 ---
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/grpcio-testing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 32d3c4ba21dc..5a133f0b5bf6 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -27,11 +27,11 @@
-         version = "2024-05-13";
-       };
-       ungoogled-patches = {
--        hash = "sha256-DLxtXcm4gPVzBeGxjD4harmdQWoH8LKn6GBlhtq/MVM=";
--        rev = "126.0.6478.126-1";
-+        hash = "sha256-jDWL4gXcWF6GMlFJ/sua4dfVURs9vWYXRMjnYNqESWc=";
-+        rev = "126.0.6478.182-1";
-       };
-     };
--    hash = "sha256-Z0QeUG4ykNqdlxXYgLteJQ0jS8apC5kwW5hwlUnhod0=";
--    version = "126.0.6478.126";
-+    hash = "sha256-vZ7P8+vHTMCo6lXkV84ENqRZVG3/fDEwl+BTNJTGMn4=";
-+    version = "126.0.6478.182";
+diff --git a/pkgs/development/python-modules/grpcio-testing/default.nix b/pkgs/development/python-modules/grpcio-testing/default.nix
+index 33ec8143c265..de158fed55a1 100644
+--- a/pkgs/development/python-modules/grpcio-testing/default.nix
++++ b/pkgs/development/python-modules/grpcio-testing/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "grpcio-testing";
+-  version = "1.64.1";
++  version = "1.65.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "grpcio_testing";
+     inherit version;
+-    hash = "sha256-Nta9aurAzEg/iUlYE35Jz7uQ+syH4NMnHNuMGq7XEBw=";
++    hash = "sha256-AdYhmtubPYxmrGYIbd5LpSu28icVxMzeYO7Qp4RQysE=";
    };
- }
+ 
+   postPatch = ''

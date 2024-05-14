@@ -1,15 +1,19 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.13.5 -> 1.14.3
-Date: Tue, 14 May 2024 07:08:31 +0000
-Message-ID: <311188.c2109441336@nixpkgs.nixlore.dev>
-In-Reply-To: <311188@nixpkgs.nixlore.dev>
-References: <311188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitsign: 0.10.1 -> 0.10.2
+Date: Tue, 14 May 2024 07:10:21 +0000
+Message-ID: <311438.r2054463641@nixpkgs.nixlore.dev>
+In-Reply-To: <311438@nixpkgs.nixlore.dev>
+References: <311438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311188#issuecomment-2109441336
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311438#pullrequestreview-2054463641
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange failure for x86_64-darwing, will check that out shortly
+Approved.
+
+Builds and works fine on Linux aarch64
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

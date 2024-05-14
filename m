@@ -1,99 +1,45 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dropbox: 11.36.2 -> 12.0.0
-Date: Tue, 14 May 2024 20:46:07 +0000
-Message-ID: <311742.patch.ac0ccbf8e1d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.maestral: relax dropbox dependency
+Date: Tue, 14 May 2024 20:46:08 +0000
+Message-ID: <311742.patch.5643058ab7e8@nixpkgs.nixlore.dev>
 In-Reply-To: <311742@nixpkgs.nixlore.dev>
 References: <311742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311742/commits/ac0ccbf8e1d5f7810f410d5fa160691f3fc67616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311742/commits/5643058ab7e8bdc0bef7222f63e2564574c4ae6b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dropbox/default.nix        | 27 ++++++++++++++++---
- 1 file changed, 23 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/maestral/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
-index b090f81da975..fd2813fe9e54 100644
---- a/pkgs/development/python-modules/dropbox/default.nix
-+++ b/pkgs/development/python-modules/dropbox/default.nix
-@@ -6,15 +6,18 @@
- , requests
- , six
- , stone
-+, urllib3
- , mock
- , pytest-mock
+diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
+index 52c24504174d..b58a764ece10 100644
+--- a/pkgs/development/python-modules/maestral/default.nix
++++ b/pkgs/development/python-modules/maestral/default.nix
+@@ -24,6 +24,7 @@
+ , typing-extensions
+ , watchdog
+ , xattr
++, fetchpatch
  , pytestCheckHook
- , sphinxHook
-+, sphinx-rtd-theme
-+, pythonRelaxDepsHook
+ , nixosTests
  }:
- 
- buildPythonPackage rec {
-   pname = "dropbox";
--  version = "11.36.2";
-+  version = "12.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +28,7 @@ buildPythonPackage rec {
-     owner = "dropbox";
-     repo = "dropbox-sdk-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-d++lxsbwPxnz1JPguWkImHXB+GQpMa9Uo3JNIxIe2ok=";
-+    hash = "sha256-0MDm6NB+0vkN8QRSHvuDYEyYhYQWQD4jsctyd5fLdwE=";
-   };
- 
-   build-system = [
-@@ -36,6 +39,7 @@ buildPythonPackage rec {
-     requests
-     six
-     stone
-+    urllib3
+@@ -69,6 +70,14 @@ buildPythonPackage rec {
+     rubicon-objc
    ];
  
-   nativeCheckInputs = [
-@@ -46,7 +50,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "'pytest-runner == 5.2.0'," ""
-+      --replace "'pytest-runner==5.2.0'," ""
-   '';
- 
-   doCheck = true;
-@@ -55,7 +59,20 @@ buildPythonPackage rec {
-     "dropbox"
-   ];
- 
--  nativeBuildInputs = [ sphinxHook ];
-+  nativeBuildInputs = [
-+    sphinxHook
-+    sphinx-rtd-theme
-+    pythonRelaxDepsHook
++  patches = [
++    (fetchpatch {
++      name = "upgrade-dropbox-version-bounds";
++      url = "https://github.com/samschott/maestral/commit/8fd581fa503391534913afbc33a61132ff2e21ce.patch";
++      hash = "sha256-2Dke9iF/5Ptsf3CSRHUkjdFRrmdKY+L3sILRMyYrUH0=";
++    })
 +  ];
 +
-+  # Version 12.0.0 re-introduced Python 2 support and set some very restrictive version bounds
-+  # https://github.com/dropbox/dropbox-sdk-python/commit/75596daf316b4a806f18057e2797a15bdf83cf6d
-+  # This will be the last major version to support Python 2, so version bounds might be more reasonable again in the future.
-+  pythonRelaxDeps = [
-+    "requests"
-+    "stone"
-+    "urllib3"
-+  ];
- 
-   # Set SCOPED_USER_DROPBOX_TOKEN environment variable to a valid value.
-   disabledTests = [
-@@ -77,6 +94,8 @@ buildPythonPackage rec {
-     "test_as_user"
-     "test_as_admin"
-     "test_clone_when_team_linked"
-+    "test_bad_pins"
-+    "test_bad_pins_session"
-   ];
- 
-   meta = with lib; {
+   makeWrapperArgs = [
+     # Add the installed directories to the python path so the daemon can find them
+     "--prefix PYTHONPATH : ${makePythonPath dependencies}"

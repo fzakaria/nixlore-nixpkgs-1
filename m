@@ -1,38 +1,32 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua-language-server: 3.9.0 -> 3.9.1
-Date: Tue, 14 May 2024 11:16:41 +0000
-Message-ID: <311629.patch.ec74559b99c2@nixpkgs.nixlore.dev>
-In-Reply-To: <311629@nixpkgs.nixlore.dev>
-References: <311629@nixpkgs.nixlore.dev>
+Subject: Package request: ncbi-datasets
+Date: Tue, 14 May 2024 11:18:01 +0000
+Message-ID: <311630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311629/commits/ec74559b99c2f3b9ba437ea45a51860498640a5b
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311630
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/language-servers/lua-language-server/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/language-servers/lua-language-server/default.nix b/pkgs/development/tools/language-servers/lua-language-server/default.nix
-index b69036f2f1cd..7b9ad09191d0 100644
---- a/pkgs/development/tools/language-servers/lua-language-server/default.nix
-+++ b/pkgs/development/tools/language-servers/lua-language-server/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lua-language-server";
--  version = "3.9.0";
-+  version = "3.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "luals";
-     repo = "lua-language-server";
-     rev = finalAttrs.version;
--    hash = "sha256-RINpfVg7TTRjAVFBOXXA7e/BnAvXNe32H0fchS3LMo0=";
-+    hash = "sha256-M4eTrs5Ue2+b40TPdW4LZEACGYCE/J9dQodEk9d+gpY=";
-     fetchSubmodules = true;
-   };
- 
+NCBI Datasets is a resource that lets you easily gather data from across NCBI databases. You can use it to find and download sequence, annotation, and metadata for genes and genomes using our command-line interface (CLI) tools or [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/) web interface.
+
+**Metadata**
+
+* homepage URL: https://www.ncbi.nlm.nih.gov/datasets
+* source URL: https://github.com/ncbi/datasets
+* license: publicDomain
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311630

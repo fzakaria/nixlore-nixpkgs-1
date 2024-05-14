@@ -1,54 +1,81 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3: fix build on native FreeBSD
-Date: Tue, 14 May 2024 22:49:07 +0000
-Message-ID: <311767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3: fix build on native FreeBSD
+Date: Tue, 14 May 2024 22:49:08 +0000
+Message-ID: <311767.patch.948d0cf589ee@nixpkgs.nixlore.dev>
+In-Reply-To: <311767@nixpkgs.nixlore.dev>
+References: <311767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311767/commits/948d0cf589ee818549e20c4315429c6aae2802a0
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of https://github.com/NixOS/nixpkgs/pull/296581
-
-- Deterministic uname is required since cpython will otherwise embed the current host kernel version.
-- invocations of uname actually need to be modified a little bit in order to create a cpython which, separately from above, is for x86_64-freebsd and not x86_64-freebsd14.
-- libxcrypt is explained inline
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Make use of libxcrypt conditional (documented inline)
+* Patch use of uname to to not pull in some impure information
+* Various cases where behavior is split out among operating systems are
+  now inclusive of FreeBSD
 ---
+ .../interpreters/python/cpython/default.nix   | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311767
-base-commit: 7537b4081330a0b26db23c1b17a14b41bdd360fe
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 37b9d19fe88d..f32787c04c8d 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -121,6 +121,9 @@ let
+     versionOlder
+   ;
+ 
++  # mixes libc and libxcrypt headers and libs and causes segfaults on importing crypt
++  libxcrypt = if stdenv.hostPlatform.isFreeBSD then null else inputs.libxcrypt;
++
+   buildPackages = pkgsBuildHost;
+   inherit (passthru) pythonOnBuildForHost;
+ 
+@@ -261,6 +264,7 @@ let
+ 
+     multiarch =
+       if isDarwin then "darwin"
++      else if isFreeBSD then ""
+       else if isWindows then ""
+       else "${multiarchCpu}-${machdep}-${pythonAbiName}";
+ 
+@@ -445,7 +449,11 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     "LDFLAGS=-static"
+   ];
+ 
+-  preConfigure = optionalString (pythonOlder "3.12") ''
++  preConfigure = ''
++    # Attempt to purify some of the host info collection
++    sed -E -i -e 's/uname -r/echo/g' -e 's/uname -n/echo nixpkgs/g' config.guess
++    sed -E -i -e 's/uname -r/echo/g' -e 's/uname -n/echo nixpkgs/g' configure
++  '' + optionalString (pythonOlder "3.12") ''
+     # Improve purity
+     for path in /usr /sw /opt /pkg; do
+       substituteInPlace ./setup.py --replace-warn $path /no-such-path
+@@ -476,10 +484,10 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+   postInstall = let
+     # References *not* to nuke from (sys)config files
+     keep-references = concatMapStringsSep " " (val: "-e ${val}") ([
+-      (placeholder "out") libxcrypt
+-    ] ++ optionals tzdataSupport [
+-      tzdata
+-    ]);
++      (placeholder "out")
++    ] ++ lib.optional (libxcrypt != null) libxcrypt
++      ++ lib.optional tzdataSupport tzdata
++    );
+   in lib.optionalString enableFramework ''
+     for dir in include lib share; do
+       ln -s $out/Library/Frameworks/Python.framework/Versions/Current/$dir $out/$dir
+@@ -661,7 +669,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = licenses.psfl;
+     pkgConfigModules = [ "python3" ];
+-    platforms = platforms.linux ++ platforms.darwin ++ platforms.windows;
++    platforms = platforms.linux ++ platforms.darwin ++ platforms.windows ++ platforms.freebsd;
+     mainProgram = executable;
+   };
+ })

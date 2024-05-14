@@ -1,15 +1,32 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "t56k" <t56k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: TEST move to by-name
-Date: Tue, 14 May 2024 03:16:47 +0000
-Message-ID: <311540.closed.1715656607@nixpkgs.nixlore.dev>
-In-Reply-To: <311540@nixpkgs.nixlore.dev>
-References: <311540@nixpkgs.nixlore.dev>
+Subject: Package request: pixi
+Date: Tue, 14 May 2024 03:18:33 +0000
+Message-ID: <311546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311540
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311546
+X-GitHub-Login: t56k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Project description**
+
+Pixi is an cross-platform open-source pixel art editor and animation editor written in [Zig](https://github.com/ziglang/zig).
+
+**Metadata**
+
+* homepage URL: https://foxnne.github.io/pixi/
+* source URL: https://github.com/foxnne/pixi
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311546

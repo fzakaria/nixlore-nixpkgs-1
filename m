@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DogeRam1500" <DogeRam1500@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wgnord: 0.2.0 -> 0.2.1
-Date: Tue, 14 May 2024 00:37:12 +0000
-Message-ID: <311511.patch.7a91dffc9702@nixpkgs.nixlore.dev>
-In-Reply-To: <311511@nixpkgs.nixlore.dev>
-References: <311511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] duplicacy-web init at 1.8.1
+Date: Tue, 14 May 2024 00:39:54 +0000
+Message-ID: <311512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311511/commits/7a91dffc97023c7651b715ddb2db0a9b5c43cc7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311512
+X-GitHub-Login: DogeRam1500
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/wgnord/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/wgnord/default.nix b/pkgs/applications/networking/wgnord/default.nix
-index 0e73d07616a7..7c3596215611 100644
---- a/pkgs/applications/networking/wgnord/default.nix
-+++ b/pkgs/applications/networking/wgnord/default.nix
-@@ -13,13 +13,13 @@
- 
- resholve.mkDerivation rec {
-   pname = "wgnord";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "phirecc";
-     repo = pname;
-     rev = version;
--    hash = "sha256-00513jr3Sk8YahqI14pQ7pU4P7MBUlsqXXfrACu35RQ=";
-+    hash = "sha256-26cfYXtZVQ7kIRxY6oNGCqIjdw/hjwXhVKimVgolLgk=";
-   };
- 
-   postPatch = ''
+Packaged duplicacy-web, a web-based frontend for the Duplicacy backup program. The homepage can be found at [1](https://duplicacy.com/) and release notes for 1.8.1 can be found at [2](https://forum.duplicacy.com/t/duplicacy-web-edition-1-8-1-releases/8419). It's also available as a dmg file for MacOS, but I haven't been able to figure out how to handle those.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [3](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- duplicacy-web
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311512
+base-commit: 333d5f902840650b63992711c3ab9757872b12c3

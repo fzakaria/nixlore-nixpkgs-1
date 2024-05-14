@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Tommimon" <Tommimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mcontrolcenter: init at 0.4.1
-Date: Tue, 14 May 2024 16:40:26 +0000
-Message-ID: <306216.rc1600349651@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 17:07:06 +0000
+Message-ID: <306216.rc1600382911@nixpkgs.nixlore.dev>
 In-Reply-To: <306216.rc1597637748@nixpkgs.nixlore.dev>
 References: <306216@nixpkgs.nixlore.dev> <306216.rc1597637748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216#discussion_r1600349651
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216#discussion_r1600382911
+X-GitHub-Login: Tommimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-yeah thats pretty much the recommended solution too
+I applied the suggested changes

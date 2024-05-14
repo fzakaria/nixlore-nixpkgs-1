@@ -1,15 +1,17 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: wrap correct executable on macOS
-Date: Tue, 14 May 2024 14:01:09 +0000
-Message-ID: <311655.c2110325514@nixpkgs.nixlore.dev>
-In-Reply-To: <311655@nixpkgs.nixlore.dev>
-References: <311655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flix: 0.46.0 -> 0.47.0
+Date: Tue, 14 May 2024 14:02:05 +0000
+Message-ID: <311648.r2055478484@nixpkgs.nixlore.dev>
+In-Reply-To: <311648@nixpkgs.nixlore.dev>
+References: <311648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311655#issuecomment-2110325514
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311648#pullrequestreview-2055478484
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build kitty
+Approved.
+
+Reviewed-by: athas <athas@users.noreply.github.com>

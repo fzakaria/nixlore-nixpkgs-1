@@ -1,55 +1,51 @@
 From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmime3: disable failing test on darwin
-Date: Tue, 14 May 2024 03:53:23 +0000
-Message-ID: <311550.c2109229215@nixpkgs.nixlore.dev>
-In-Reply-To: <311550@nixpkgs.nixlore.dev>
-References: <311550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bicpl: unstable-2023-01-19 -> unstable-2024-05-14
+Date: Tue, 14 May 2024 04:00:13 +0000
+Message-ID: <311553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311550#issuecomment-2109229215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311553
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311550` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package marked as broken and skipped:
+Cleans up the bicpl derivation.
 
-- balsa
+The patch introduced in #311264 has been [merged by upstream](https://github.com/BIC-MNI/bicpl/pull/9), and can be removed.
 
-  33 packages built:
+## Things done
 
-- aerc
-- afew
-- afew.dist
-- afew.doc
-- afew.man
-- emacsPackages.mu4e
-- gmime3
-- gmime3.dev
-- lbdb
-- lieer
-- lieer.dist
-- mu
-- mu.mu4e
-- muchsync
-- mujmap
-- neomutt
-- notifymuch
-- notifymuch.dist
-- notmuch
-- notmuch-addrlookup
-- notmuch-mailmover
-- notmuch.bindingconfig
-- notmuch.emacs
-- notmuch.info
-- notmuch.man
-- python311Packages.notmuch
-- python311Packages.notmuch.dist
-- python311Packages.notmuch2
-- python311Packages.notmuch2.dist
-- python312Packages.notmuch
-- python312Packages.notmuch.dist
-- python312Packages.notmuch2
-- python312Packages.notmuch2.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311553
+base-commit: bc4eacca8c7e764251c7640d065f60b300a742a8

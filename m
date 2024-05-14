@@ -1,40 +1,27 @@
-From: "command_block" <mtf@ik.me>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scmpuff: add runtime dependencies
-Date: Tue, 14 May 2024 10:25:45 +0000
-Message-ID: <311621.patch.ef6002b80566@nixpkgs.nixlore.dev>
-In-Reply-To: <311621@nixpkgs.nixlore.dev>
-References: <311621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgnord: add platforms.linux to meta
+Date: Tue, 14 May 2024 10:28:45 +0000
+Message-ID: <311603.rc1599780137@nixpkgs.nixlore.dev>
+In-Reply-To: <311603.patch.7314d335b32f@nixpkgs.nixlore.dev>
+References: <311603@nixpkgs.nixlore.dev> <311603.patch.7314d335b32f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311621/commits/ef6002b805662f74cd0bfa2fbf4e4e16e0419c9c
-X-GitHub-Login: Zh40Le1ZOOB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311603#discussion_r1599780137
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/scmpuff/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/wgnord/default.nix b/pkgs/applications/networking/wgnord/default.nix
+> @@ -55,12 +55,13 @@ resholve.mkDerivation rec {
+> [...]
+>    };
+>  
+> -  meta = with lib; {
+> +  meta = {
+>      description = "A NordVPN Wireguard (NordLynx) client in POSIX shell";
+>      homepage = "https://github.com/phirecc/wgnord";
+>      changelog = "https://github.com/phirecc/wgnord/releases/tag/v${version}";
+> -    maintainers = with lib.maintainers; [ urandom ];
 
-diff --git a/pkgs/applications/version-management/scmpuff/default.nix b/pkgs/applications/version-management/scmpuff/default.nix
-index a94099e30478..fc6f3bdd03dd 100644
---- a/pkgs/applications/version-management/scmpuff/default.nix
-+++ b/pkgs/applications/version-management/scmpuff/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, testers, scmpuff }:
-+{ lib, buildGoModule, fetchFromGitHub, testers, scmpuff, git, which }:
- 
- buildGoModule rec {
-   pname = "scmpuff";
-@@ -20,6 +20,11 @@ buildGoModule rec {
-     command = "scmpuff version";
-   };
- 
-+  propagatedUserEnvPkgs = [
-+    git
-+    which
-+  ];
-+
-   meta = with lib; {
-     description = "Add numbered shortcuts to common git commands";
-     homepage = "https://github.com/mroth/scmpuff";
+Why this?

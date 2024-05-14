@@ -1,31 +1,32 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "lboklin" <lboklin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chatzone-desktop: init at 5.2.1
-Date: Tue, 14 May 2024 13:38:26 +0000
-Message-ID: <311654.rc1600062178@nixpkgs.nixlore.dev>
-In-Reply-To: <311654.rc1600054535@nixpkgs.nixlore.dev>
-References: <311654@nixpkgs.nixlore.dev> <311654.rc1600054535@nixpkgs.nixlore.dev>
+Subject: Package request: big-AGI
+Date: Tue, 14 May 2024 13:38:30 +0000
+Message-ID: <311658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311654#discussion_r1600062178
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311658
+X-GitHub-Login: lboklin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chatzone-desktop/update.sh b/pkgs/by-name/ch/chatzone-desktop/update.sh
-> @@ -0,0 +1,22 @@
-> [...]
-> +set -eu -o pipefail
-> +
-> +die() {
-> +    echo "updater.sh: error $1" >&2
-> +    exit 1
-> +}
-> +
-> +url=$(curl "https://msg.o3.ru/apps/mattermost-desktop-setup-latest-linux" -sLI -o /dev/null -w '%{url_effective}')
+**Project description**
 
-It is not the private one, it is the one available directly from [apps.o3team.ru](https://apps.o3team.ru/).
+Generative AI suite powered by state-of-the-art models and providing advanced AI/AGI functions. It features AI personas, AGI functions, multi-model chats, text-to-image, voice, response streaming, code highlighting and execution, PDF import, presets for developers, much more. Deploy on-prem or in the cloud. 
 
-It is public (not hidden behind a VPN) and provides an up-to-date reference to the actual release binary (with the version in its name).
+**Metadata**
 
-Also note that this is an update script which is only called periodically to upgrade the exact params (version, artifact URL and hash) in the `package.nix` file.
+* homepage URL: https://big-agi.com/
+* source URL: https://github.com/enricoros/big-agi
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311658

@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] standardrb: init at 1.35.1
-Date: Tue, 14 May 2024 13:05:30 +0000
-Message-ID: <310929.r2055303965@nixpkgs.nixlore.dev>
-In-Reply-To: <310929@nixpkgs.nixlore.dev>
-References: <310929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.ena: 2.8.9 -> 2.12.0
+Date: Tue, 14 May 2024 13:14:39 +0000
+Message-ID: <310680.c2110212350@nixpkgs.nixlore.dev>
+In-Reply-To: <310680@nixpkgs.nixlore.dev>
+References: <310680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310929#pullrequestreview-2055303965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310680#issuecomment-2110212350
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if we want to merge this directly to master, we must remove the other updates or target staging
+I am trying to trace the issue and from what I understand (not an expert), [the check here](https://github.com/amzn/amzn-drivers/blob/c77d43c7b6cfa1572b9ced44918d660d94252e90/kernel/linux/ena/config/test_defs.sh#L47) should take care of renaming the function at preprocessing time via [this definition here](https://github.com/amzn/amzn-drivers/blob/c77d43c7b6cfa1572b9ced44918d660d94252e90/kernel/linux/ena/kcompat.h#L1158). Unfortunately, during build, as you can see in the build above, the test to check if the kernel has the `ethtool_puts` API function succeeds when it shouldn't have. Makes sense?
 
----
-
-This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
+UPDATE: I am checking with upstream to see if that should be the case. https://github.com/amzn/amzn-drivers/issues/302

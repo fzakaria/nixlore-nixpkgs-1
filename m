@@ -1,15 +1,23 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 2.0.3 -> 2.0.4
-Date: Tue, 14 May 2024 15:38:49 +0000
-Message-ID: <311457.merged.1715701129@nixpkgs.nixlore.dev>
-In-Reply-To: <311457@nixpkgs.nixlore.dev>
-References: <311457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.metaphlan: init at 4.1.0
+Date: Tue, 14 May 2024 15:50:38 +0000
+Message-ID: <311463.rc1600280221@nixpkgs.nixlore.dev>
+In-Reply-To: <311463.r2055808587@nixpkgs.nixlore.dev>
+References: <311463@nixpkgs.nixlore.dev> <311463.r2055808587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311457
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463#discussion_r1600280221
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0c0fba855b854e15619d4c59f7c9d3e29459c4b.
+> diff --git a/pkgs/by-name/hc/hclust2/package.nix b/pkgs/by-name/hc/hclust2/package.nix
+> @@ -0,0 +1,41 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, nix-update-script
+> +, python3Packages
+
+```suggestion
+```

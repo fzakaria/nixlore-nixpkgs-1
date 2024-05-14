@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotestwaf: 0.4.18 -> 0.4.19
-Date: Tue, 14 May 2024 09:17:17 +0000
-Message-ID: <311436.r2054781948@nixpkgs.nixlore.dev>
-In-Reply-To: <311436@nixpkgs.nixlore.dev>
-References: <311436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sendme: 0.6.0 -> 0.7.0
+Date: Tue, 14 May 2024 09:17:32 +0000
+Message-ID: <311541.c2109695610@nixpkgs.nixlore.dev>
+In-Reply-To: <311541@nixpkgs.nixlore.dev>
+References: <311541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311436#pullrequestreview-2054781948
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311541#issuecomment-2109695610
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 311541` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- sendme

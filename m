@@ -1,47 +1,90 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] errands: 45.1.9 -> 46.1
-Date: Tue, 14 May 2024 19:46:32 +0000
-Message-ID: <311730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] errands: 45.1.9 -> 46.1
+Date: Tue, 14 May 2024 19:46:33 +0000
+Message-ID: <311730.patch.26e908f4fbb6@nixpkgs.nixlore.dev>
+In-Reply-To: <311730@nixpkgs.nixlore.dev>
+References: <311730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311730/commits/26e908f4fbb63552fd7dcd67cda492ae56fd7ead
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/er/errands/package.nix | 41 ++++++++++++++++-------------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311730
-base-commit: e94e4b5396df49681eb642fa318fe4b2125303b7
+diff --git a/pkgs/by-name/er/errands/package.nix b/pkgs/by-name/er/errands/package.nix
+index afb41ae98e56..f857088e1dd4 100644
+--- a/pkgs/by-name/er/errands/package.nix
++++ b/pkgs/by-name/er/errands/package.nix
+@@ -1,22 +1,23 @@
+-{ lib
+-, fetchFromGitHub
+-, python3Packages
+-, gobject-introspection
+-, libadwaita
+-, wrapGAppsHook4
+-, meson
+-, ninja
+-, desktop-file-utils
+-, pkg-config
+-, appstream
+-, libsecret
+-, gtk4
+-, gtksourceview5
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  gobject-introspection,
++  libadwaita,
++  wrapGAppsHook4,
++  meson,
++  ninja,
++  desktop-file-utils,
++  pkg-config,
++  appstream,
++  libsecret,
++  libportal,
++  gtk4,
++  gtksourceview5,
+ }:
+-
+ python3Packages.buildPythonApplication rec {
+   pname = "errands";
+-  version = "45.1.9";
++  version = "46.1";
+ 
+   pyproject = false;
+ 
+@@ -24,7 +25,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "mrvladus";
+     repo = "Errands";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-q8vmT7XUx3XJjPfbEd/c3HrTENfopl1MqwT0x5OuG0c=";
++    hash = "sha256-v1ifArrfq+vOr7K2L7s/PeXXCH1FLzlvReBKEdXzr3U=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,6 +41,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   buildInputs = [
+     libadwaita
++    libportal
+     libsecret
+     gtksourceview5
+   ];
+@@ -62,6 +64,9 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://github.com/mrvladus/Errands";
+     license = licenses.mit;
+     mainProgram = "errands";
+-    maintainers = with maintainers; [ sund3RRR ];
++    maintainers = with maintainers; [
++      luftmensch-luftmensch
++      sund3RRR
++    ];
+   };
+ }

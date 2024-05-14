@@ -1,40 +1,60 @@
-From: "Corinna Raab" <cor.rizzle@protonmail.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-dlp: 3.16.0 -> 3.17.0
-Date: Tue, 14 May 2024 17:59:39 +0000
-Message-ID: <311708.patch.8d1874f25d7c@nixpkgs.nixlore.dev>
-In-Reply-To: <311708@nixpkgs.nixlore.dev>
-References: <311708@nixpkgs.nixlore.dev>
+Subject: are the default arguments for the module system broken?
+Date: Tue, 14 May 2024 18:00:51 +0000
+Message-ID: <311709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311708/commits/8d1874f25d7c14fd634610ded556d89a55e34872
-X-GitHub-Login: cor-rizzle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311709
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-dlp/blob/v3.17.0/CHANGELOG.md
----
- pkgs/development/python-modules/google-cloud-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@infinisil @roberth Hi guys, sorry to bother you, but I need help from people who understand quite well how the modular system works.
 
-diff --git a/pkgs/development/python-modules/google-cloud-dlp/default.nix b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-index f3895b8e3ef1..52c1ee3e4f2d 100644
---- a/pkgs/development/python-modules/google-cloud-dlp/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-dlp";
--  version = "3.16.0";
-+  version = "3.17.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-DWmh96XviHVsmeVrivTDnq5A0hBog/DieUxcs2QmltU=";
-+    hash = "sha256-YMUEBj8c154KA5Y/cm1gbypDxkfY4ncCq5wbym5rS9s=";
-   };
- 
-   nativeBuildInputs = [
+I recently started using `home-manager` and I wanted to have different values in the configuration when it is part of the NixOS module and when it is created using `homeManagerConfiguration`. My first attempt looked like this:
+
+```nix
+{ nixosConfig ? null, ... }:
+let
+  isNixos = nixosConfig == null;
+in
+{ # cfg }
+```
+
+But when I tried to evaluate the configuration using `homeManagerConfiguration`, I got the following error:
+
+```
+       error: attribute 'nixosConfig' missing
+
+       at /nix/store/vsbi6gfwf2bdamw0d0d9xndb1rrxfnbk-source/lib/modules.nix:508:28:
+
+          507|         builtins.addErrorContext (context name)
+          508|           (args.${name} or config._module.args.${name})
+             |                            ^
+          509|       ) (lib.functionArgs f);
+```
+
+After some investigation, I found a workaround:
+
+```nix
+{ lib, config, ... }@args:
+let
+  isNixos = args ? nixosConfig;
+  inherit (args) nixosConfig;
+in
+{ # cfg }
+```
+
+I got the desired result, but I'm left with the feeling that the default arguments should be available inside the module system as well. I've tried to figure things out on my own, but I lack expertise. I don't understand what "strict manner" means in the comment for `applyModuleArgs`.
+
+https://github.com/NixOS/nixpkgs/blob/f11fb1528779fb2932b27a82e946a1e8d3e36f64/lib/modules.nix#L491-L515
+
+Getting to the point, my suggestion and question boils down to this: shouldn't we add a check inside `applyModuleArgs` like the one that happens inside `callPackageWith`?
+
+When we check if the requested arguments are a subset of all available arguments (including default arguments):
+
+https://github.com/NixOS/nixpkgs/blob/f11fb1528779fb2932b27a82e946a1e8d3e36f64/lib/customisation.nix#L221-L227
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311709

@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rke: 1.5.8 -> 1.5.9
-Date: Tue, 14 May 2024 02:47:32 +0000
-Message-ID: <311539.patch.ce42fcd4fa88@nixpkgs.nixlore.dev>
-In-Reply-To: <311539@nixpkgs.nixlore.dev>
-References: <311539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: TEST move to by-name
+Date: Tue, 14 May 2024 02:50:38 +0000
+Message-ID: <311540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311539/commits/ce42fcd4fa88f1b0d37bb733dd003359e58103e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311540
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/rke/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/rke/default.nix b/pkgs/applications/networking/cluster/rke/default.nix
-index 6c9cd4d9b0aa..ebf37e05e5f2 100644
---- a/pkgs/applications/networking/cluster/rke/default.nix
-+++ b/pkgs/applications/networking/cluster/rke/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "rke";
--  version = "1.5.8";
-+  version = "1.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "rancher";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-f1Ilf2HSsp0Ygp0fItJVd8iJq12Z1jw2WKmLR4NgUKA=";
-+    hash = "sha256-JLP2fZALPJmfj8fCsEPT0S2xsZ1HNQlhORNNrGxxgVg=";
-   };
- 
--  vendorHash = "sha256-/HsZAMPGCaM5Em6doC8qffoSEveX/yDNwAGog3I0+c4=";
-+  vendorHash = "sha256-5SxRh9y8I0v3+lU4V9xGtbwWv6JmrvLmPX8TFKjvvD4=";
- 
-   subPackages = [ "." ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/311540
+base-commit: 83c29c2040be9a9856de2d15a840c7e24d2fe46d

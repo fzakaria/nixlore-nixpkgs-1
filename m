@@ -1,19 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-go: 1.70 -> 1.7.5
-Date: Tue, 14 May 2024 06:33:33 +0000
-Message-ID: <311444.c2109390447@nixpkgs.nixlore.dev>
-In-Reply-To: <311444@nixpkgs.nixlore.dev>
-References: <311444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phpinsights: fix build
+Date: Tue, 14 May 2024 06:34:26 +0000
+Message-ID: <311455.merged.1715668466@nixpkgs.nixlore.dev>
+In-Reply-To: <311455@nixpkgs.nixlore.dev>
+References: <311455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311444#issuecomment-2109390447
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311455
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I'm using alejandra as formatter in the editor, but usually I run `nixfmt-rfc-style` to format the document before commit (I forgot to do it).
-
-@Aleksanaa ~Should I make another commit with the changes made by `nixfmt-rfc-style`~?
-
-EDIT: Done!
+Merged into master as 1e54b8ca42c5520b48dc0e58a336f27c47c3f97d.

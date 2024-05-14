@@ -1,21 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: fails to start at aarch64-linux
-Date: Tue, 14 May 2024 21:51:55 +0000
-Message-ID: <295363.c2111197865@nixpkgs.nixlore.dev>
-In-Reply-To: <295363@nixpkgs.nixlore.dev>
-References: <295363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazecor: add wayland support
+Date: Tue, 14 May 2024 22:23:00 +0000
+Message-ID: <295447.r2056556843@nixpkgs.nixlore.dev>
+In-Reply-To: <295447@nixpkgs.nixlore.dev>
+References: <295447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2111197865
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#pullrequestreview-2056556843
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I specifically need to run these VMs on Darwin, so, unfortunately even if it works on a non-Darwin machine, its not too useful to me :(
+Approved.
 
-I find it relevant to narrow down the problem. Once we understand what is going on, it is easier to come up with a proper fix.
+:+1:
 
-> BTW, thanks for putting effort into this!
+Minor (sorry that I didn't link to this before):
 
-Sorry about delay.
+> When adding yourself as maintainer in the same pull request, make a separate commit with the message `maintainers: add <handle>`. Add the commit before those making changes to the package or module.
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+
+Reviewed-by: amesgen <amesgen@users.noreply.github.com>

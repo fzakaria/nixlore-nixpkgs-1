@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 467.0.0 -> 472.0.0
-Date: Tue, 14 May 2024 09:29:42 +0000
-Message-ID: <306237.closed.1715678982@nixpkgs.nixlore.dev>
-In-Reply-To: <306237@nixpkgs.nixlore.dev>
-References: <306237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-allauth: compile `.mo` files
+Date: Tue, 14 May 2024 14:01:31 +0000
+Message-ID: <306553.c2110326401@nixpkgs.nixlore.dev>
+In-Reply-To: <306553@nixpkgs.nixlore.dev>
+References: <306553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306237
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306553#issuecomment-2110326401
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`preBuild` strikes me as a better choice. If you do want to stick with `configurePhase` then please add `runHook preConfigure` and `runHook postConfigure`

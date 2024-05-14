@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.asyncwhois: 1.1.0 -> 1.1.2
+Subject: Re: [PATCH 0/2] gmime3: disable failing test on darwin
 Date: Tue, 14 May 2024 09:11:57 +0000
-Message-ID: <311549.c2109684679@nixpkgs.nixlore.dev>
-In-Reply-To: <311549@nixpkgs.nixlore.dev>
-References: <311549@nixpkgs.nixlore.dev>
+Message-ID: <311550.merged.1715677917@nixpkgs.nixlore.dev>
+In-Reply-To: <311550@nixpkgs.nixlore.dev>
+References: <311550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311549#issuecomment-2109684679
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311550
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.asyncwhois
-- python311Packages.asyncwhois.dist
-- python312Packages.asyncwhois
-- python312Packages.asyncwhois.dist
+Merged into master as 953a921e34d82544a156b7694b48df6a5cd6acf1.

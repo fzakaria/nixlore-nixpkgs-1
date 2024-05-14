@@ -1,27 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
-Date: Tue, 14 May 2024 08:32:00 +0000
-Message-ID: <311299.rc1599606377@nixpkgs.nixlore.dev>
-In-Reply-To: <311299.patch.083f211783ca@nixpkgs.nixlore.dev>
-References: <311299@nixpkgs.nixlore.dev> <311299.patch.083f211783ca@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: feishu
+Date: Tue, 14 May 2024 08:32:31 +0000
+Message-ID: <311368.c2109594580@nixpkgs.nixlore.dev>
+In-Reply-To: <311368@nixpkgs.nixlore.dev>
+References: <311368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1599606377
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311368#issuecomment-2109594580
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-> @@ -425,4 +425,48 @@ in runBuildTests {
-> [...]
-> +      null = null;
-> +      false = false;
-> +      true = true;
-> +      int = 10;
-> +      float = 3.141;
-> +      str = "foo";
-> +      str_special = "foo\ntesthello'''";
-> +      attrs.foo = null;
+> They replied me this:
+> 
+> 你好，可以用构造的这个版本试下，链接我下载两次查看时一样的 根据设备芯片版本选择下载
+> 
+> [voffline.byted.org/download/tos/schedule/mybucket/2c813f40/Feishu-linux_x64-7.11.0-dev.d9221687.zip](https://voffline.byted.org/download/tos/schedule/mybucket/2c813f40/Feishu-linux_x64-7.11.0-dev.d9221687.zip)
+> 
+> [voffline.byted.org/download/tos/schedule/mybucket/2c813f40/Feishu-linux_x64-7.11.0-dev.d9221687.uos.deb](https://voffline.byted.org/download/tos/schedule/mybucket/2c813f40/Feishu-linux_x64-7.11.0-dev.d9221687.uos.deb)
+> 
+> [voffline.byted.org/download/tos/schedule/mybucket/2c813f40/Feishu-linux_x64-7.11.0-dev.d9221687.deb](https://voffline.byted.org/download/tos/schedule/mybucket/2c813f40/Feishu-linux_x64-7.11.0-dev.d9221687.deb)
+> 
+> [voffline.byted.org/download/tos/schedule/mybucket/2c813f40/Feishu-linux_x64-7.11.0-dev.d9221687.rpm](https://voffline.byted.org/download/tos/schedule/mybucket/2c813f40/Feishu-linux_x64-7.11.0-dev.d9221687.rpm)
+> 
+> Is it of any use? (the mybucket on the url looks sus)
 
-If adding `attrs.bar = "bar";` just under this line, will it convert it correctly into a single `attrs => [ 'bar' => 'bar', 'foo' => null ]` ?
+Domain's unknown on my end. Might be internal or exclusive to China

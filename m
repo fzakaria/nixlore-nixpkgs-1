@@ -1,32 +1,47 @@
 From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/stalwart-mail: set default lookup storage
-Date: Tue, 14 May 2024 22:47:58 +0000
-Message-ID: <311766.patch.f4c5060ecc33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/stalwart-mail: fix vm test for v0.6.0
+Date: Tue, 14 May 2024 22:47:59 +0000
+Message-ID: <311766.patch.aa107a60c498@nixpkgs.nixlore.dev>
 In-Reply-To: <311766@nixpkgs.nixlore.dev>
 References: <311766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311766/commits/f4c5060ecc3367c71265fa5f3410e51a4b4a260e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311766/commits/aa107a60c498df364942e4ff7759082eec821224
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This configuration key is now required.
-The shared default DB is a good default.
----
- nixos/modules/services/mail/stalwart-mail.nix | 1 +
- 1 file changed, 1 insertion(+)
+This migrates the syntax for a few configuration values,
+which now need to be quoted strings for user values.
 
-diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-index 9cc919fd117d..08b07b885b69 100644
---- a/nixos/modules/services/mail/stalwart-mail.nix
-+++ b/nixos/modules/services/mail/stalwart-mail.nix
-@@ -38,6 +38,7 @@ in {
-       store.blob.path = mkDefault "${dataDir}/data/blobs";
-       storage.data = mkDefault "db";
-       storage.fts = mkDefault "db";
-+      storage.lookup = mkDefault "db";
-       storage.blob = mkDefault "blob";
-       resolver.type = mkDefault "system";
-       resolver.public-suffix = mkDefault ["https://publicsuffix.org/list/public_suffix_list.dat"];
+This also disables the use of a public resolver,
+which is not accessible in the sandbox.
+---
+ nixos/tests/stalwart-mail.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/stalwart-mail.nix b/nixos/tests/stalwart-mail.nix
+index 634c0e2e3926..581090cd70f4 100644
+--- a/nixos/tests/stalwart-mail.nix
++++ b/nixos/tests/stalwart-mail.nix
+@@ -40,12 +40,14 @@ in import ./make-test-python.nix ({ lib, ... }: {
+           };
+         };
+ 
+-        session.auth.mechanisms = [ "PLAIN" ];
+-        session.auth.directory = "in-memory";
+-        storage.directory = "in-memory";  # shared with imap
++        resolver.public-suffix = [ ];  # do not fetch from web in sandbox
+ 
+-        session.rcpt.directory = "in-memory";
+-        queue.outbound.next-hop = [ "local" ];
++        session.auth.mechanisms = "[plain]";
++        session.auth.directory = "'in-memory'";
++        storage.directory = "in-memory";
++
++        session.rcpt.directory = "'in-memory'";
++        queue.outbound.next-hop = "'local'";
+ 
+         directory."in-memory" = {
+           type = "memory";

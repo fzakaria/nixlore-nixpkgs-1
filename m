@@ -1,15 +1,15 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "guillaumematheron" <guillaumematheron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sendme: 0.6.0 -> 0.7.0
-Date: Tue, 14 May 2024 09:19:09 +0000
-Message-ID: <311541.merged.1715678349@nixpkgs.nixlore.dev>
-In-Reply-To: <311541@nixpkgs.nixlore.dev>
-References: <311541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jailer: init at 16.1.4
+Date: Tue, 14 May 2024 09:22:20 +0000
+Message-ID: <311371.c2109705511@nixpkgs.nixlore.dev>
+In-Reply-To: <311371@nixpkgs.nixlore.dev>
+References: <311371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311541
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311371#issuecomment-2109705511
+X-GitHub-Login: guillaumematheron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb2b1b234ba32cd0a0b357c14e1b55cfa78402d2.
+Thanks for the advice. I applied the suggestions and added myself as a maintainer but feel free to override this if needed (I have little nixos expertise but I expect to contribute a couple more packages later)

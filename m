@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbabel2: -std=c++14 for code from 2016
-Date: Tue, 14 May 2024 11:47:51 +0000
-Message-ID: <311636.rc1599881128@nixpkgs.nixlore.dev>
-In-Reply-To: <311636.patch.9579db6b02db@nixpkgs.nixlore.dev>
-References: <311636@nixpkgs.nixlore.dev> <311636.patch.9579db6b02db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harmonia: 0.7.5 -> 0.8.0, migrate to by-name
+Date: Tue, 14 May 2024 11:48:44 +0000
+Message-ID: <311634.c2110000346@nixpkgs.nixlore.dev>
+In-Reply-To: <311634@nixpkgs.nixlore.dev>
+References: <311634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311636#discussion_r1599881128
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311634#issuecomment-2110000346
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openbabel/2.nix b/pkgs/development/libraries/openbabel/2.nix
-> @@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ zlib libxml2 eigen python3 cairo pcre ];
->  
-> +  cmakeFlags = [ "-DCMAKE_CXX_STANDARD=14" ];
-
-```suggestion
-  cmakeFlags = lib.optionals stdenv.cc.isClang [
-    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "14")
-  ];
-```
-Should we apply this to gcc as well?
+By the way, is there a reason why we're not pulling the NixOS tests from harmonia upstream?

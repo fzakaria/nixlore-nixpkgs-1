@@ -1,49 +1,75 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinx-multiversion: init at version 0.2.4
-Date: Tue, 14 May 2024 07:47:49 +0000
-Message-ID: <311589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinx-multiversion: init at version 0.2.4
+Date: Tue, 14 May 2024 07:47:50 +0000
+Message-ID: <311589.patch.24b73ab42999@nixpkgs.nixlore.dev>
+In-Reply-To: <311589@nixpkgs.nixlore.dev>
+References: <311589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311589/commits/24b73ab429998e7b9227001a0605054d66d3fff4
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Addition of this handy sphinx extension.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sphinx-multiversion/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-multiversion/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311589
-base-commit: 566d3c2bf85f2aa86c73f23fc5e52fa8abcd96d5
+diff --git a/pkgs/development/python-modules/sphinx-multiversion/default.nix b/pkgs/development/python-modules/sphinx-multiversion/default.nix
+new file mode 100644
+index 000000000000..754f8038cc59
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinx-multiversion/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, sphinx
++, setuptools
++, unittestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "sphinx-multiversion";
++  version = "0.2.4";
++
++  disabled = pythonOlder "3.7";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "sphinx-multiversion";
++    hash = "sha256-XNHKnste7WPLjWzl6cQ4yhOvT6mOfrbzdr5UHdSZC8s=";
++  };
++
++  build-system = [ setuptools ];
++  dependencies = [ sphinx ];
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  pythonImportsCheck = [ "sphinx_multiversion" ];
++
++  meta = with lib; {
++    description = "Sphinx extension for building self-hosted versioned docs.";
++    homepage = "https://holzhaus.github.io/sphinx-multiversion";
++    changelog = "https://github.com/Holzhaus/sphinx-multiversion/releases/tag/v${version}";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ cynerd ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 52ea9be85bb1..0f39bb796745 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14280,6 +14280,8 @@ self: super: with self; {
+ 
+   sphinx-multitoc-numbering = callPackage ../development/python-modules/sphinx-multitoc-numbering { };
+ 
++  sphinx-multiversion = callPackage ../development/python-modules/sphinx-multiversion { };
++
+   sphinx-notfound-page = callPackage ../development/python-modules/sphinx-notfound-page { };
+ 
+   sphinx-pytest = callPackage ../development/python-modules/sphinx-pytest { };

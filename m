@@ -1,59 +1,40 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] top-level/all-packages: misc changes to support native FreeBSD
-Date: Tue, 14 May 2024 23:40:29 +0000
-Message-ID: <311789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] top-level/all-packages: Adjust bootstrap perl and coreutils to work for FreeBSD stdenv
+Date: Tue, 14 May 2024 23:40:30 +0000
+Message-ID: <311789.patch.d46967460d60@nixpkgs.nixlore.dev>
+In-Reply-To: <311789@nixpkgs.nixlore.dev>
+References: <311789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311789/commits/d46967460d609393f8d299491b3ae98aa9cf593f
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of https://github.com/NixOS/nixpkgs/pull/296581
-
-* autoPatchelfHook works on FreeBSD as well
-* bootstrapping perl needs bootstrapped zlib
-* fix some invocation parameters for bootstrapping coreutils
-* fix some parameters for invoking bintools and cc wrappers. related to https://github.com/NixOS/nixpkgs/pull/311762
-* cyrus_sasl no longer needs its special case for FreeBSD
-* add native-libc support to libiconv-libc. This is probably not needed anymore but it doesn't hurt to have!
-* iconv-bin should use the binary from the freebsd tree
-* libuuid is provided by e2fsprogs on freebsd
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311789
-base-commit: 356dc711b17bc5bf69a9e9741b5a4e20d049e573
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f800aaa51d77..a37e20dcea1a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1146,7 +1146,7 @@ with pkgs;
+             fetchurl = stdenv.fetchurlBoot;
+           };
+         });
+-        perl = buildPackages.perl.override { fetchurl = stdenv.fetchurlBoot; };
++        perl = buildPackages.perl.override { inherit zlib; fetchurl = stdenv.fetchurlBoot; };
+         openssl = buildPackages.openssl.override {
+           fetchurl = stdenv.fetchurlBoot;
+           buildPackages = {
+@@ -1154,7 +1154,7 @@ with pkgs;
+               fetchurl = stdenv.fetchurlBoot;
+               inherit perl;
+               xz = buildPackages.xz.override { fetchurl = stdenv.fetchurlBoot; };
+-              gmp = null;
++              gmpSupport = false;
+               aclSupport = false;
+               attrSupport = false;
+             };

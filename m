@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moar: 1.23.12 -> 1.23.14
-Date: Tue, 14 May 2024 16:44:52 +0000
-Message-ID: <311677.r2055928356@nixpkgs.nixlore.dev>
-In-Reply-To: <311677@nixpkgs.nixlore.dev>
-References: <311677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 7.5.0 -> 7.5.1
+Date: Tue, 14 May 2024 16:44:55 +0000
+Message-ID: <311676.r2055928447@nixpkgs.nixlore.dev>
+In-Reply-To: <311676@nixpkgs.nixlore.dev>
+References: <311676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311677#pullrequestreview-2055928356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311676#pullrequestreview-2055928447
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

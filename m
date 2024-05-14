@@ -1,23 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustls-ffi: 0.10.0 -> 0.13.0
-Date: Tue, 14 May 2024 07:05:01 +0000
-Message-ID: <305391.c2109435696@nixpkgs.nixlore.dev>
-In-Reply-To: <305391@nixpkgs.nixlore.dev>
-References: <305391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcsx2: 1.7.5587 -> 1.7.5779
+Date: Tue, 14 May 2024 09:51:49 +0000
+Message-ID: <305509.rc1599733297@nixpkgs.nixlore.dev>
+In-Reply-To: <305509.rc1593135305@nixpkgs.nixlore.dev>
+References: <305509@nixpkgs.nixlore.dev> <305509.rc1593135305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305391#issuecomment-2109435696
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305509#discussion_r1599733297
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking the time to compare!
+> diff --git a/pkgs/by-name/pc/pcsx2/package.nix b/pkgs/by-name/pc/pcsx2/package.nix
+> @@ -1,65 +1,67 @@
+> [...]
+>    };
+> +  inherit (qt6Packages)
+> +    qtbase
+> +    qtsvg
+> +    qttools
+> +    qtwayland
+> +    wrapQtAppsHook
+> +    ;
 
-> I also found a difference in the Library runpath, but I assume this is related to how NixOS works:
-
-Yup this one is not unexpected in the nixpkgs/NixOS context.
-
-> Overall I think dynamic linking should work fine, I couldn't figure out how to build `curl-rustls` (like which nix-shell command to run) but I'd be happy to give that a try too (I noticed there's `curlWithGnuTls` but no `curlWithRustls`).
-
-At the root of your nixpkgs clone you can run `nix-build -A rustls-ffi.tests.curl` to build it. I did not add `curlWithRustls` just yet as the backend is still marked experimental upstream and it might require some work between upgrades (as seen here :) ).
+Same reason as in the other PR. pkgs-by-name is not meant to replace existing wrappers with more copy paste code and for those it is totally fine to keep the current way.

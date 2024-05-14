@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
-Date: Tue, 14 May 2024 19:57:45 +0000
-Message-ID: <311299.rc1600575795@nixpkgs.nixlore.dev>
-In-Reply-To: <311299.patch.083f211783ca@nixpkgs.nixlore.dev>
-References: <311299@nixpkgs.nixlore.dev> <311299.patch.083f211783ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] testers.hasPkgConfigModules: fix bug in `versionCheck` handling
+Date: Tue, 14 May 2024 20:00:47 +0000
+Message-ID: <311069.c2111042672@nixpkgs.nixlore.dev>
+In-Reply-To: <311069@nixpkgs.nixlore.dev>
+References: <311069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1600575795
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311069#issuecomment-2111042672
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -274,6 +274,70 @@ rec {
-> [...]
-> +      if value == null then "null" else
-> +      if value == true then "true" else
-> +      if value == false then "false" else
-> +      if isInt value || isFloat value then toString value else
-> +      if isString value then string value else
-> +      if isAttrs value then attrs value else
-> +      if isList value then list value else
-> +      abort "formats.php: should never happen (value = ${value})";
+LGTM if you could rebase away the fixup.
 
-`${value}` will fail to be stringified if this problem occurs, so a different error will be displayed. You should probably use something like `"should never happen: unknown value type ${builtins.typeOf value}"`
+> I find it odd to talk about “warning fatigue” in that context, since it's usually meant for warnings emitted in nix evaluation.
+
+It's a concept that's applicable to all warnings. Eval warnings can be more visible, so it's worse there. Still bad in build logs though.
+
+> In any case, we could easily just not emit the warning at all unless `versionCheck` if that's a blocker
+
+Let's just fix it first. We can get into friendly nudging later.

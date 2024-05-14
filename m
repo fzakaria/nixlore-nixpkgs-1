@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnord: add platforms.linux to meta
-Date: Tue, 14 May 2024 10:34:26 +0000
-Message-ID: <311603.rc1599786832@nixpkgs.nixlore.dev>
-In-Reply-To: <311603.rc1599780137@nixpkgs.nixlore.dev>
-References: <311603@nixpkgs.nixlore.dev> <311603.rc1599780137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tickr: init at 0.7.1
+Date: Tue, 14 May 2024 10:36:09 +0000
+Message-ID: <311602.closed.1715682969@nixpkgs.nixlore.dev>
+In-Reply-To: <311602@nixpkgs.nixlore.dev>
+References: <311602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311603#discussion_r1599786832
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311602
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/wgnord/default.nix b/pkgs/applications/networking/wgnord/default.nix
-> @@ -55,12 +55,13 @@ resholve.mkDerivation rec {
-> [...]
->    };
->  
-> -  meta = with lib; {
-> +  meta = {
->      description = "A NordVPN Wireguard (NordLynx) client in POSIX shell";
->      homepage = "https://github.com/phirecc/wgnord";
->      changelog = "https://github.com/phirecc/wgnord/releases/tag/v${version}";
-> -    maintainers = with lib.maintainers; [ urandom ];
-
-Is `with lib.maintainers;` also bad?
+Closed without merging.

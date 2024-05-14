@@ -1,61 +1,49 @@
-From: "Laurent Arnoud" <laurent.arnoud@platform.sh>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upsun: add darwin build
-Date: Tue, 14 May 2024 12:34:17 +0000
-Message-ID: <311643.patch.b4c2ea968e2b@nixpkgs.nixlore.dev>
-In-Reply-To: <311643@nixpkgs.nixlore.dev>
-References: <311643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meson.setupHook: always set --print-errorlogs
+Date: Tue, 14 May 2024 12:40:12 +0000
+Message-ID: <311644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311643/commits/b4c2ea968e2b4e6f2fed61e0e3067fd98d0445e1
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311644
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upsun/package.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/up/upsun/package.nix b/pkgs/by-name/up/upsun/package.nix
-index 5e2d53d78667..3aac03e985a8 100644
---- a/pkgs/by-name/up/upsun/package.nix
-+++ b/pkgs/by-name/up/upsun/package.nix
-@@ -5,14 +5,22 @@ stdenvNoCC.mkDerivation rec {
-   version = "5.0.12";
- 
-   src = {
--    x86_64-linux = fetchurl {
-+    x86_64-darwin = (fetchurl {
-+      url = "https://github.com/platformsh/cli/releases/download/${version}/upsun_${version}_darwin_all.tar.gz";
-+      hash = "sha256-RwTMJwvkuX/okHSyxzpvaD6uD8fheVbr7bgBC2eMQOo=";
-+    });
-+    aarch64-darwin = (fetchurl {
-+      url = "https://github.com/platformsh/cli/releases/download/${version}/upsun_${version}_darwin_all.tar.gz";
-+      hash = "sha256-RwTMJwvkuX/okHSyxzpvaD6uD8fheVbr7bgBC2eMQOo=";
-+    });
-+    x86_64-linux = (fetchurl {
-       url = "https://github.com/platformsh/cli/releases/download/${version}/upsun_${version}_linux_amd64.tar.gz";
-       hash = "sha256-svEPMVY7r7pAoXwFIMYqCEduqR3Nkocaguf2nIGt+G8=";
--    };
--    aarch64-linux = fetchurl {
-+    });
-+    aarch64-linux = (fetchurl {
-       url = "https://github.com/platformsh/cli/releases/download/${version}/upsun_${version}_linux_arm64.tar.gz";
-       hash = "sha256-ZraS/PqSPL/kcj5o6hzDdL70IV2IWXOma6OHCiXIDQc=";
--    };
-+    });
-   }.${stdenvNoCC.system} or (throw "${pname}-${version}: ${stdenvNoCC.system} is unsupported.");
- 
-   dontConfigure = true;
-@@ -26,9 +34,10 @@ stdenvNoCC.mkDerivation rec {
-   meta = {
-     homepage = "https://github.com/platformsh/cli";
-     description = "The unified tool for managing your Upsun services from the command line";
-+    mainProgram = "upsun";
-     maintainers = with lib.maintainers; [ spk ];
-     license = lib.licenses.mit;
--    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
+Otherwise, the logs are discarded, unless you built with --keep-failed.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311644
+base-commit: 06a15575b068d1e7290bf9bf0e4c598c80cf4d97

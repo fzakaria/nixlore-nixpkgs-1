@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_26: 26.0.0 -> 26.1.3
-Date: Tue, 14 May 2024 18:53:24 +0000
-Message-ID: <311475.c2110923358@nixpkgs.nixlore.dev>
-In-Reply-To: <311475@nixpkgs.nixlore.dev>
-References: <311475@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: smartgithg
+Date: Tue, 14 May 2024 18:53:51 +0000
+Message-ID: <311142.c2110924645@nixpkgs.nixlore.dev>
+In-Reply-To: <311142@nixpkgs.nixlore.dev>
+References: <311142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311475#issuecomment-2110923358
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311142#issuecomment-2110924645
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeking feedback from @wegank & @Mic92 - what do you think? I'm open for feedback and switching this to 26.0.2 if desired.
+Duplicate of the aforementioned issue.
+
+This is fixed by https://github.com/NixOS/nixpkgs/pull/311262, at least until upstream makes another release and deletes the current version used in nixpkgs.

@@ -1,23 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.metaphlan: init at 4.1.0
-Date: Tue, 14 May 2024 17:39:57 +0000
-Message-ID: <311463.rc1600421138@nixpkgs.nixlore.dev>
-In-Reply-To: <311463.rc1600345506@nixpkgs.nixlore.dev>
-References: <311463@nixpkgs.nixlore.dev> <311463.rc1600345506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-butler: init at 0.11.7
+Date: Tue, 14 May 2024 17:48:11 +0000
+Message-ID: <311361.c2110795104@nixpkgs.nixlore.dev>
+In-Reply-To: <311361@nixpkgs.nixlore.dev>
+References: <311361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463#discussion_r1600421138
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311361#issuecomment-2110795104
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -925,6 +925,11 @@ in mkLicense lset) ({
->      fullName = "No Limit Public License";
->    };
->  
-> +  notCopyrightEligible = {
-> +    spdxId = "Not-Copyright-Eligible";
+As long as it works, I wouldn't object to merge this, but on the long term, it might be favorable to build from source, as tried in https://github.com/NixOS/nixpkgs/pull/289664
 
-Up to you.
+Given that the mentioned PR is open for a long time though, it might be a good short-term solution to package the AppImage

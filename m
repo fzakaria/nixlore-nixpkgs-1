@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 6.7.3 -> 6.7.4
-Date: Tue, 14 May 2024 18:13:51 +0000
-Message-ID: <311177.merged.1715710431@nixpkgs.nixlore.dev>
-In-Reply-To: <311177@nixpkgs.nixlore.dev>
-References: <311177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.openai-whisper: fix Darwin build
+Date: Tue, 14 May 2024 18:28:52 +0000
+Message-ID: <311503.merged.1715711332@nixpkgs.nixlore.dev>
+In-Reply-To: <311503@nixpkgs.nixlore.dev>
+References: <311503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311177
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311503
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 922a16eed57c993b676bf48e8126913974efd82c.
+Merged into master as a4ab96ff235c2100f5e1d82b079ce5364958c0db.

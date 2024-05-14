@@ -1,52 +1,23 @@
-From: "stove" <stove@rivosinc.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: don't use --with-cpu on riscv targets
-Date: Tue, 14 May 2024 23:44:35 +0000
-Message-ID: <311792.patch.3b12d88b4e5a@nixpkgs.nixlore.dev>
-In-Reply-To: <311792@nixpkgs.nixlore.dev>
-References: <311792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: add support for native FreeBSD
+Date: Tue, 14 May 2024 23:49:16 +0000
+Message-ID: <311777.rc1600786990@nixpkgs.nixlore.dev>
+In-Reply-To: <311777.patch.e49098e99d69@nixpkgs.nixlore.dev>
+References: <311777@nixpkgs.nixlore.dev> <311777.patch.e49098e99d69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311792/commits/3b12d88b4e5a2299da70cda35bd56f0e75643879
-X-GitHub-Login: picostove
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311777#discussion_r1600786990
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---with-cpu isn't supported on riscv-* targets, and causes an error
-at configure time:
+> diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+> @@ -13,7 +13,7 @@
+>  , python3
+>  , fixDarwinDylibNames
+>  , version
+> -, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else null
+> +, cxxabi ? null
 
- > This target does not support --with-cpu.
- > Valid --with options are: abi arch tune riscv_attribute isa_spec
-
-Note that gcc.cpu is still valid as an argument to -mcpu at runtime.
-
-Tested with:
-
-{
-  nixpkgs ? import ./default.nix,
-}: let
-  pkgs = nixpkgs {
-    crossSystem = {
-      config = "riscv64-unknown-linux-gnu";
-      gcc.cpu = "sifive-u54";
-    };
-  };
-in
-  pkgs.hello
----
- pkgs/development/compilers/gcc/common/platform-flags.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/gcc/common/platform-flags.nix b/pkgs/development/compilers/gcc/common/platform-flags.nix
-index cc6a67d64057..266cf53efbc5 100644
---- a/pkgs/development/compilers/gcc/common/platform-flags.nix
-+++ b/pkgs/development/compilers/gcc/common/platform-flags.nix
-@@ -9,7 +9,7 @@ in lib.concatLists [
-   # --with-arch= is unknown flag on x86_64 and aarch64-darwin.
-   (lib.optional (!targetPlatform.isx86_64 && !isAarch64Darwin && p ? arch) "--with-arch=${p.arch}")
-   # --with-cpu on aarch64-darwin fails with "Unknown cpu used in --with-cpu=apple-a13".
--  (lib.optional (!isAarch64Darwin && p ? cpu) "--with-cpu=${p.cpu}")
-+  (lib.optional (!isAarch64Darwin && !targetPlatform.isRiscV && p ? cpu) "--with-cpu=${p.cpu}")
-   (lib.optional (p ? abi) "--with-abi=${p.abi}")
-   (lib.optional (p ? fpu) "--with-fpu=${p.fpu}")
-   (lib.optional (p ? float) "--with-float=${p.float}")
+not sure if it matters, but to get `libcxxrt` working correctly i had to add `-DLIBCXX_ENABLE_NEW_DELETE_DEFINITIONS=ON` to the cxxCMakeFlags  https://libcxx.llvm.org/BuildingLibcxx.html#using-libcxxrt-on-linux to get freebsd cross and linux pkgsLLVM to work for various packages that used c++.

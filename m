@@ -1,57 +1,59 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] initrd-network: add /etc/hosts to initrd as well
-Date: Tue, 14 May 2024 10:54:36 +0000
-Message-ID: <311624.patch.2dff4ede3aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <311624@nixpkgs.nixlore.dev>
-References: <311624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] qt6.qtwebengine: fix build on darwin
+Date: Tue, 14 May 2024 10:56:31 +0000
+Message-ID: <311625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311624/commits/2dff4ede3aa5565ae8fcf8a50e527b0e367bed53
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311625
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/initrd-network.nix | 6 ++++++
- nixos/tests/systemd-initrd-networkd-ssh.nix  | 3 +++
- 2 files changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
-index 179297619367..86418937b562 100644
---- a/nixos/modules/system/boot/initrd-network.nix
-+++ b/nixos/modules/system/boot/initrd-network.nix
-@@ -160,6 +160,12 @@ in
-       )
-     );
- 
-+    # Ensure that /etc/hosts is available like on the final system;
-+    # this is useful especially for the test driver, where hosts
-+    # entries are injected for the other nodes in the test network.
-+    boot.initrd.systemd.contents."/etc/hosts".source = config.environment.etc.hosts.source;
-+    boot.initrd.extraFiles."/etc/hosts".source = config.environment.etc.hosts.source;
-+
-     boot.initrd.postMountCommands =
-       mkIf (cfg.flushBeforeStage2 && !config.boot.initrd.systemd.enable)
-         ''
-diff --git a/nixos/tests/systemd-initrd-networkd-ssh.nix b/nixos/tests/systemd-initrd-networkd-ssh.nix
-index 9805689be4aa..47b375309935 100644
---- a/nixos/tests/systemd-initrd-networkd-ssh.nix
-+++ b/nixos/tests/systemd-initrd-networkd-ssh.nix
-@@ -11,6 +11,7 @@ import ./make-test-python.nix (
-           testing.initrdBackdoor = true;
-           boot.initrd.systemd.enable = true;
-           boot.initrd.systemd.contents."/etc/msg".text = "foo";
-+          boot.initrd.systemd.extraBin.ping = "${pkgs.iputils}/bin/ping";
-           boot.initrd.network = {
-             enable = true;
-             ssh = {
-@@ -52,6 +53,8 @@ import ./make-test-python.nix (
-       with client.nested("waiting for SSH server to come up"):
-           retry(ssh_is_up)
- 
-+      # Ensure that the server can resolve hosts in initrd
-+      server.succeed("ping -c1 client")
-       msg = client.succeed(
-           "ssh -i /etc/sshKey -o UserKnownHostsFile=/etc/knownHosts server 'cat /etc/msg'"
-       )
+Work in progress.
+```
+[24852/29077] OBJCXX obj/content/browser/browser/tts_mac.o
+FAILED: obj/content/browser/browser/tts_mac.o 
+In file included from ../../../../../src/3rdparty/chromium/content/browser/speech/tts_mac.mm:5:
+../../../../../src/3rdparty/chromium/content/browser/speech/tts_mac.h:8:9: fatal error: 'AVFAudio/AVFAudio.h' file not found
+#import <AVFAudio/AVFAudio.h>
+        ^~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+```
+https://github.com/chromium/chromium/commit/1299120f15b90db3d3870dc18a0ccf3f2e5ac4db
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311625
+base-commit: fd89cbcf6fee140ed703349bc96dfcb7d2b73393

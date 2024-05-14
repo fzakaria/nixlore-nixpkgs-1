@@ -1,15 +1,15 @@
-From: "importantblimp" <importantblimp@users.noreply.github.com>
+From: "KultaPossu" <KultaPossu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/input-method: deprecate .enabled option; add .type and .enable options
-Date: Tue, 14 May 2024 08:10:55 +0000
-Message-ID: <310708.c2109550401@nixpkgs.nixlore.dev>
-In-Reply-To: <310708@nixpkgs.nixlore.dev>
-References: <310708@nixpkgs.nixlore.dev>
+Subject: Re: Package request: streamrip
+Date: Tue, 14 May 2024 08:16:54 +0000
+Message-ID: <310852.c2109561690@nixpkgs.nixlore.dev>
+In-Reply-To: <310852@nixpkgs.nixlore.dev>
+References: <310852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310708#issuecomment-2109550401
-X-GitHub-Login: importantblimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310852#issuecomment-2109561690
+X-GitHub-Login: KultaPossu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant this is ready to go
+Closing as duplicate

@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: 8.2.4 -> 9.0.0
-Date: Tue, 14 May 2024 09:54:09 +0000
-Message-ID: <298097.rc1599736670@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 09:56:56 +0000
+Message-ID: <298097.rc1599740562@nixpkgs.nixlore.dev>
 In-Reply-To: <298097.rc1599721281@nixpkgs.nixlore.dev>
 References: <298097@nixpkgs.nixlore.dev> <298097.rc1599721281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298097#discussion_r1599736670
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298097#discussion_r1599740562
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace scripts/virtio-run/solo5-virtio-run.sh \
 > +      --replace-fail "-no-acpi" "-machine acpi=off"
 
-Solo5/solo5#579
+Thanks!

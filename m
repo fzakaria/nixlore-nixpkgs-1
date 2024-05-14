@@ -1,19 +1,21 @@
-From: "gcleroux" <gcleroux@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazecor: add wayland support
-Date: Tue, 14 May 2024 21:11:06 +0000
-Message-ID: <295447.c2111149029@nixpkgs.nixlore.dev>
-In-Reply-To: <295447@nixpkgs.nixlore.dev>
-References: <295447@nixpkgs.nixlore.dev>
+Subject: Re: k3s: fails to start at aarch64-linux
+Date: Tue, 14 May 2024 21:51:55 +0000
+Message-ID: <295363.c2111197865@nixpkgs.nixlore.dev>
+In-Reply-To: <295363@nixpkgs.nixlore.dev>
+References: <295363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#issuecomment-2111149029
-X-GitHub-Login: gcleroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2111197865
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, LGTM!
-> 
-> (Minor: You could remove the merge commit by instead rebasing the two commits of this PR on a recent `master` commit.)
+>  I specifically need to run these VMs on Darwin, so, unfortunately even if it works on a non-Darwin machine, its not too useful to me :(
 
-Yeah good idea, should've done that from the get go to be honest. It should be good now.
+I find it relevant to narrow down the problem. Once we understand what is going on, it is easier to come up with a proper fix.
+
+> BTW, thanks for putting effort into this!
+
+Sorry about delay.

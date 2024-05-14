@@ -1,13 +1,13 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] boosteroid: init at 1.8.4
-Date: Tue, 14 May 2024 01:41:30 +0000
-Message-ID: <300361.rc1599274072@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 07:50:58 +0000
+Message-ID: <300361.rc1599545915@nixpkgs.nixlore.dev>
 In-Reply-To: <300361.rc1597583546@nixpkgs.nixlore.dev>
 References: <300361@nixpkgs.nixlore.dev> <300361.rc1597583546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300361#discussion_r1599274072
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300361#discussion_r1599545915
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "https://boosteroid.com/linux/installer/boosteroid-install-x64.deb";
 
-> Using an unstable source is not going to pass for nixpkgs. You need a stable mirror.
-
-Sounds like a reasonable constraint for packaging. I guess I'll be making `*-installer` package instead :)
+Yeah that's a more sane approach and there is precedent for this in i.e. Discord.

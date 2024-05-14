@@ -1,40 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.pylint: 3.1.0 -> 3.1.1
-Date: Tue, 14 May 2024 02:19:58 +0000
-Message-ID: <311536.patch.27c0cca8a9ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.pylint: refactor
+Date: Tue, 14 May 2024 02:19:59 +0000
+Message-ID: <311536.patch.becd4a584b95@nixpkgs.nixlore.dev>
 In-Reply-To: <311536@nixpkgs.nixlore.dev>
 References: <311536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311536/commits/27c0cca8a9ee080fc1c1d0b900aae3eeb189a906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311536/commits/becd4a584b950e6aed0e8cd854d05674791160df
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pylint/default.nix         | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 046277a5fa58..9a1f093e5754 100644
+index 9a1f093e5754..d6d410215173 100644
 --- a/pkgs/development/python-modules/pylint/default.nix
 +++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -22,7 +22,7 @@
+@@ -1,23 +1,23 @@
+-{ stdenv
+-, lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
++{ lib
++, stdenv
+ , astroid
++, buildPythonPackage
+ , dill
++, fetchFromGitHub
++, gitpython
+ , isort
+ , mccabe
+ , platformdirs
++, py
++, pytest-timeout
++, pytest-xdist
++, pytest7CheckHook
++, pythonOlder
+ , requests
+ , setuptools
+ , tomli
+ , tomlkit
+ , typing-extensions
+-, gitpython
+-, py
+-, pytest-timeout
+-, pytest-xdist
+-, pytest7CheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "pylint";
--  version = "3.1.0";
-+  version = "3.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "pylint-dev";
-     repo = "pylint";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JHtMaZNwl+yLwEDD4Nl0vOt9NQ9DO7iIy5LR/9ta1Pw=";
-+    hash = "sha256-LmpLt2GCzYU73BUpORHaFbGqkxyYqoPoKZpUJSChqKQ=";
+@@ -34,11 +34,11 @@ buildPythonPackage rec {
+     hash = "sha256-LmpLt2GCzYU73BUpORHaFbGqkxyYqoPoKZpUJSChqKQ=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     astroid
+     dill
+     isort
+@@ -47,7 +47,7 @@ buildPythonPackage rec {
+     tomlkit
+   ] ++ lib.optionals (pythonOlder "3.11") [
+     tomli
+-  ] ++ lib.optionals (pythonOlder "3.9") [
++  ] ++ lib.optionals (pythonOlder "3.10") [
+     typing-extensions
+   ];
+ 
+@@ -106,8 +106,8 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://pylint.readthedocs.io/en/stable/";
+     description = "A bug and style checker for Python";
++    homepage = "https://pylint.readthedocs.io/en/stable/";
+     changelog = "https://github.com/pylint-dev/pylint/releases/tag/v${version}";
+     longDescription = ''
+       Pylint is a Python static code analysis tool which looks for programming errors,
+@@ -118,7 +118,7 @@ buildPythonPackage rec {
+       - symilar: an independent similarities checker
+       - epylint: Emacs and Flymake compatible Pylint
+     '';
+-    license = licenses.gpl1Plus;
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ ];
+   };
+ }

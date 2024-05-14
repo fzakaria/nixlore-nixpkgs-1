@@ -1,64 +1,58 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Swift target (x86_64-pc-linux-gnu) and compiled output (x86_64-unknown-linux-gnu) does not align
-Date: Tue, 14 May 2024 05:40:21 +0000
-Message-ID: <311565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bcc/bpftrace: use default llvmPackages
+Date: Tue, 14 May 2024 05:43:08 +0000
+Message-ID: <311566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311565
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311566
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Reposted from https://discourse.nixos.org/t/swift-target-x86-64-pc-linux-gnu-and-compiled-output-x86-64-unknown-linux-gnu-does-not-align/39393:
+## Description of changes
 
-> When I run `swift --version`, I get:
->
-> ```
-> <unknown>:0: warning: glibc not found for 'x86_64-pc-linux-gnu'; C stdlib may be unavailable
-> Swift version 5.8 (swift-5.8-RELEASE)
-> Target: x86_64-pc-linux-gnu
-> ```
->
-> and when trying to compile my program, get:
->
-> ```
-> <unknown>:0: error: could not find module '_Concurrency' for target 'x86_64-pc-linux
-> ```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1.  Follow the [documentation](https://nixos.org/manual/nixpkgs/unstable/#swift) and run `nix-shell -p swift --run 'swiftc -' <<< 'print("Hello world!")'`
-```
-<unknown>:0: error: could not find module '_Concurrency' for target 'x86_64-pc-linux-gnu'; found: x86_64-unknown-linux-gnu, at: /nix/store/hfbzr5nzd2h90fs7ymbxvk505bcgynsi-swift-5.8-lib/lib/swift/linux/_Concurrency.swiftmodule
-```
-### Expected behavior
-Swift builds an executable `./main`, which, when run, prints "Hello world!".
+Switch bcc and bpftrace to the current default llvm version for linux.
 
-### Additional context
-[Adding swift to `enviroment.systemPackages` in NixOS configuration](https://discourse.nixos.org/t/swift-target-x86-64-pc-linux-gnu-and-compiled-output-x86-64-unknown-linux-gnu-does-not-align/39393/2) seems to be a workaround.
+This doesn't seem to bring anything useful, but we shouldn't pull in an older llvm version for no reason as that'll increase system closure size
 
-### Notify maintainers
+Back when we set a specific version the default linux version was very old and having a more modern version brought in some candies, but it doesn't seem to be as true now clang supports bpf well.
 
-@dtzWill @trepetti @dduan @trundle @stephank
+Conversely the latest llvm 18 isn't supported yet by the latest release of bpftrace, but it works with bcc's, and bpftrace master also has support so it won't be far behind: the nixos default version shouldn't break, so let's use it.
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[chuang@hawthorn:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240507.b211b39`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/f0ssy3p6898x9k880l23mhd0fl6rvrb2-source`
-```
+
+While here, also add the missing platforms.linux attribute so builder doesn't try to build it on darwin (pretty sure it stops fast anyway as dependency isn't available, but might as well make it clear)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+
+co-maintainers:
+@Mic92 (bcc)
+@thoughtpolice (bcc, bpftrace)
+@rvl (bpftrace)
+@mfrw (bpftrace)
+@ragnard (bcc)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/311565
+GitHub: https://github.com/NixOS/nixpkgs/pull/311566
+base-commit: c5e1cf1c936259e31c91d68624c196e40d173046

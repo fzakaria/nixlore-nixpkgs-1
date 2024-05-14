@@ -1,37 +1,30 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] coreutils: make autoreconfHook dependency conditional
-Date: Tue, 14 May 2024 22:46:29 +0000
-Message-ID: <311764.patch.6ece60868932@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] freebsd: Don't discard request to strip installed binaries
+Date: Tue, 14 May 2024 22:46:30 +0000
+Message-ID: <311764.patch.adb5d91ed2c3@nixpkgs.nixlore.dev>
 In-Reply-To: <311764@nixpkgs.nixlore.dev>
 References: <311764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764/commits/6ece60868932a3381d746ffceb2c9a171d19d00b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764/commits/adb5d91ed2c3d135ca84b59e51b68b5a8c22d3c4
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/coreutils/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 2fbb511a8966..1e85a6f542ee 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -99,13 +99,12 @@ stdenv.mkDerivation rec {
-   separateDebugInfo = true;
- 
-   nativeBuildInputs = [
--    # autoreconfHook is due to patch, normally only needed for cygwin
--    autoreconfHook
-     perl
-     xz.bin
-   ]
-   ++ optionals stdenv.hostPlatform.isCygwin [
-     # due to patch
-+    autoreconfHook
-     texinfo
-   ];
- 
+diff --git a/pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh b/pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh
+index 91a7a2679f20..97a2aaab22c0 100644
+--- a/pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh
++++ b/pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh
+@@ -14,7 +14,6 @@ while (( $# )); do
+   case $1 in
+     -C) ;;
+     -o | -g) shift ;;
+-    -s) ;;
+     -m | -l)
+       # handle next arg so not counted as path arg
+       args+=("$1" "$2")

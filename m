@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: License request: ncbiPD
-Date: Tue, 14 May 2024 08:46:21 +0000
-Message-ID: <311477.c2109623787@nixpkgs.nixlore.dev>
-In-Reply-To: <311477@nixpkgs.nixlore.dev>
-References: <311477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: add update script
+Date: Tue, 14 May 2024 08:56:47 +0000
+Message-ID: <311434.merged.1715677007@nixpkgs.nixlore.dev>
+In-Reply-To: <311434@nixpkgs.nixlore.dev>
+References: <311434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311477#issuecomment-2109623787
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311434
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same question a in #311476. We could add the license if there is a need for it.
+Merged into master as 40defe43b7d708333889758ee869f5133689ea64.

@@ -1,71 +1,36 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] cewler: init at 1.2.0
-Date: Tue, 14 May 2024 23:57:35 +0000
-Message-ID: <311795.patch.335505c0e37f@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] jmusicbot: 0.4.1 -> 0.4.2
+Date: Tue, 14 May 2024 23:57:36 +0000
+Message-ID: <311795.patch.42e552d2ff56@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/335505c0e37f976d2662363a4bfc87dfe21a2922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/42e552d2ff56453d07a827bf2701f23007cdf815
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ce/cewler/package.nix | 46 ++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ce/cewler/package.nix
+ pkgs/applications/audio/jmusicbot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ce/cewler/package.nix b/pkgs/by-name/ce/cewler/package.nix
-new file mode 100644
-index 000000000000..d0a4a2b15dea
---- /dev/null
-+++ b/pkgs/by-name/ce/cewler/package.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, gitUpdater
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "cewler";
-+  version = "1.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "roys";
-+    repo = "cewler";
-+    rev = "v${version}";
-+    hash = "sha256-nlF+B7Z1GRo3ZrGhG58c0vLcJAW+PvXT2tfFoyElw7w=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+    wheel
-+    pythonRelaxDepsHook
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    pypdf
-+    rich
-+    scrapy
-+    tld
-+    twisted
-+  ];
-+
-+  pythonRelaxDeps = true;
-+  # Tests require network access
-+  doCheck = false;
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-+  meta = with lib; {
-+    description = "Custom Word List generator Redefined";
-+    mainProgram = "cewler";
-+    homepage = "https://github.com/roys/cewler";
-+    license = licenses.cc-by-nc-40;
-+    maintainers = with maintainers; [ emilytrau ];
-+  };
-+}
+diff --git a/pkgs/applications/audio/jmusicbot/default.nix b/pkgs/applications/audio/jmusicbot/default.nix
+index 3bf4d63eec72..a03fc7aed242 100644
+--- a/pkgs/applications/audio/jmusicbot/default.nix
++++ b/pkgs/applications/audio/jmusicbot/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "JMusicBot";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/jagrosh/MusicBot/releases/download/${version}/JMusicBot-${version}.jar";
+-    sha256 = "sha256-+0814w4zKNr2TxZ9CS8FxeuTLa71jM+DhrfFvLMFlw0=";
++    sha256 = "sha256-Jg6/ju3ADBd7fc3njRzoEDVjIL4SzAzlTc02I4Q9hz4=";
+   };
+ 
+   dontUnpack = true;

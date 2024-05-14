@@ -1,215 +1,51 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cramjam: 2.8.2 -> 2.8.3
-Date: Tue, 14 May 2024 08:51:43 +0000
-Message-ID: <311584.c2109635116@nixpkgs.nixlore.dev>
-In-Reply-To: <311584@nixpkgs.nixlore.dev>
-References: <311584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tickr: init at 0.7.1
+Date: Tue, 14 May 2024 08:52:25 +0000
+Message-ID: <311602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311584#issuecomment-2109635116
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311602
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311584` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  16 packages marked as broken and skipped:
+Closes #308304.
 
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- python311Packages.apache-beam
-- python311Packages.apache-beam.dist
-- python311Packages.bytewax
-- python311Packages.bytewax.dist
-- python311Packages.pins
-- python311Packages.pins.dist
-- python311Packages.streamz
-- python311Packages.streamz.dist
-- python312Packages.bytewax
-- python312Packages.bytewax.dist
-- python312Packages.pins
-- python312Packages.pins.dist
-- python312Packages.streamz
-- python312Packages.streamz.dist
+`tickr` is a GTK-based highly graphically-customizable feed ticker. Homepage: <http://www.open-tickr.net>.
 
-  75 packages failed to build:
+## Things done
 
-- baserow
-- baserow.dist
-- paperless-ngx
-- python312Packages.acquire
-- python312Packages.acquire.dist
-- python312Packages.celery
-- python312Packages.celery-redbeat
-- python312Packages.celery-redbeat.dist
-- python312Packages.celery-singleton
-- python312Packages.celery-singleton.dist
-- python312Packages.celery.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.confluent-kafka
-- python312Packages.confluent-kafka.dist
-- python312Packages.cramjam
-- python312Packages.cramjam.dist
-- python312Packages.dask-awkward
-- python312Packages.dask-awkward.dist
-- python312Packages.dissect
-- python312Packages.dissect-cobaltstrike
-- python312Packages.dissect-cobaltstrike.dist
-- python312Packages.dissect-target
-- python312Packages.dissect-target.dist
-- python312Packages.dissect.dist
-- python312Packages.django-celery-beat
-- python312Packages.django-celery-beat.dist
-- python312Packages.django-celery-email
-- python312Packages.django-celery-email.dist
-- python312Packages.django-celery-results
-- python312Packages.django-celery-results.dist
-- python312Packages.django-google-analytics-app
-- python312Packages.django-google-analytics-app.dist
-- python312Packages.django-health-check
-- python312Packages.django-health-check.dist
-- python312Packages.django-raster
-- python312Packages.django-raster.dist
-- python312Packages.djmail
-- python312Packages.djmail.dist
-- python312Packages.dvc
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvc-task
-- python312Packages.dvc-task.dist
-- python312Packages.dvc.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.fastavro
-- python312Packages.fastavro.dist
-- python312Packages.fastparquet
-- python312Packages.fastparquet.dist
-- python312Packages.flow-record
-- python312Packages.flow-record.dist
-- python312Packages.flower
-- python312Packages.flower.dist
-- python312Packages.flowlogs-reader
-- python312Packages.flowlogs-reader.dist
-- python312Packages.intake-parquet
-- python312Packages.intake-parquet.dist
-- python312Packages.kombu
-- python312Packages.kombu.dist
-- python312Packages.mplhep
-- python312Packages.mplhep.dist
-- python312Packages.nameko
-- python312Packages.nameko.dist
-- python312Packages.parquet
-- python312Packages.parquet.dist
-- python312Packages.python-snappy
-- python312Packages.python-snappy.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  100 packages built:
+---
 
-- acquire (python311Packages.acquire)
-- acquire.dist (python311Packages.acquire.dist)
-- barman
-- barman.dist
-- dvc (python311Packages.dvc)
-- dvc.dist (python311Packages.dvc.dist)
-- python311Packages.celery
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.celery-singleton
-- python311Packages.celery-singleton.dist
-- python311Packages.celery.dist
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.cohere
-- python311Packages.cohere.dist
-- python311Packages.confluent-kafka
-- python311Packages.confluent-kafka.dist
-- python311Packages.cramjam
-- python311Packages.cramjam.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.datashader
-- python311Packages.datashader.dist
-- python311Packages.dissect
-- python311Packages.dissect-cobaltstrike
-- python311Packages.dissect-cobaltstrike.dist
-- python311Packages.dissect-target
-- python311Packages.dissect-target.dist
-- python311Packages.dissect.dist
-- python311Packages.django-celery-beat
-- python311Packages.django-celery-beat.dist
-- python311Packages.django-celery-email
-- python311Packages.django-celery-email.dist
-- python311Packages.django-celery-results
-- python311Packages.django-celery-results.dist
-- python311Packages.django-google-analytics-app
-- python311Packages.django-google-analytics-app.dist
-- python311Packages.django-health-check
-- python311Packages.django-health-check.dist
-- python311Packages.django-raster
-- python311Packages.django-raster.dist
-- python311Packages.djmail
-- python311Packages.djmail.dist
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc-task
-- python311Packages.dvc-task.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.fastavro
-- python311Packages.fastavro.dist
-- python311Packages.fastparquet
-- python311Packages.fastparquet.dist
-- python311Packages.flow-record
-- python311Packages.flow-record.dist
-- python311Packages.flower
-- python311Packages.flower.dist
-- python311Packages.flowlogs-reader
-- python311Packages.flowlogs-reader.dist
-- python311Packages.hdfs
-- python311Packages.hdfs.dist
-- python311Packages.intake
-- python311Packages.intake-parquet
-- python311Packages.intake-parquet.dist
-- python311Packages.intake.dist
-- python311Packages.kombu
-- python311Packages.kombu.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.nameko
-- python311Packages.nameko.dist
-- python311Packages.parquet
-- python311Packages.parquet.dist
-- python311Packages.python-snappy
-- python311Packages.python-snappy.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311602
+base-commit: 714b1db7b5ca0c7f4c36c70e5a291cd4b93ecb22

@@ -1,27 +1,24 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pgbouncer: add services.pgbouncer.settings option
-Date: Tue, 14 May 2024 16:41:21 +0000
-Message-ID: <308700.rc1600350842@nixpkgs.nixlore.dev>
-In-Reply-To: <308700.rc1599972565@nixpkgs.nixlore.dev>
-References: <308700@nixpkgs.nixlore.dev> <308700.rc1599972565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] linuxPackages.drbd: 9.2.8 -> 9.2.9
+Date: Tue, 14 May 2024 20:27:36 +0000
+Message-ID: <309022.rc1600604551@nixpkgs.nixlore.dev>
+In-Reply-To: <309022.patch.3d75926e8b6b@nixpkgs.nixlore.dev>
+References: <309022@nixpkgs.nixlore.dev> <309022.patch.3d75926e8b6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308700#discussion_r1600350842
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309022#discussion_r1600604551
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/pgbouncer.nix b/nixos/modules/services/databases/pgbouncer.nix
-> @@ -1,543 +1,58 @@
-> [...]
-> -in {
-> +  settingsFormat = pkgs.formats.ini { };
-> +  configFile = settingsFormat.generate "pgbouncer.ini" cfg.settings;
-> +  configPath = "pgbouncer/pgbouncer.ini";
-> +in
-> +{
-> +  imports = [
-> +    (lib.mkRemovedOptionModule [ "services" "pgbouncer" "logFile" ] "Use services.pgbouncer.settings instead.")
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -266,6 +266,7 @@ in {
+>    dovecot = handleTest ./dovecot.nix {};
+>    drawterm = discoverTests (import ./drawterm.nix);
+>    drbd = handleTest ./drbd.nix {};
+> +  drbd-driver = handleTest ./drbd-driver.nix {};
 
-Done.
+The `drbd` test above uses the `services.drbd.enable` option, which already enables the kernel module. This test is redundant.
+
+https://github.com/NixOS/nixpkgs/blob/44072e24566c5bcc0b7aa9178a0104f4cfffab19/nixos/modules/services/network-filesystems/drbd.nix#L43

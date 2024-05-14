@@ -1,47 +1,90 @@
-From: "cmspam" <cmspam@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs.incus (Version 6.1) -- Stopped virtual machines show 'ERROR'
-Date: Tue, 14 May 2024 01:26:07 +0000
-Message-ID: <311525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.1.7 -> 1.1.8
+Date: Tue, 14 May 2024 01:29:53 +0000
+Message-ID: <311526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311525
-X-GitHub-Login: cmspam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311526
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-This bugs happens only with incus 6.1 (it is fine with incus LTS)
-When a Virtual Machine is stopped, the virtual machine's status shows as "ERROR" and not as "STOPPED"
-This means it's not possible to edit the machine with the web UI, and may have other consequences.
-This was tested using LVM storage, but it may affect on any storage method.
+meta.description for bun is: Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable incus
-2. Set virtualisation.incus.package to pkgs.incus
-3. Create a VM
-4. Stop the VM
-5. Check "incus ls" and notice the status is ERROR
-### Expected behavior
-When using incus ls, the status should be STOPPED.
+meta.homepage for bun is: https://bun.sh
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+meta.changelog for bun is: https://bun.sh/blog/bun-v1.1.8
 
-### Additional context
-This problem happens only with pkgs.incus and LTS is fine.
-This issue does not occur in debian with Incus 6.1, so I can only assume it is nix specific.
+###### Updates performed
+- Ran passthru.UpdateScript
 
-### Notify maintainers
-@adamcstephens @mkg20001
+###### To inspect upstream changes
+
+- [Compare changes on GitHub](https://github.com/oven-sh/bun/compare/bun-v1.1.7...bun-v1.1.8)
+
+###### Impact
+
+**Checks done**
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 1.1.8 with grep in /nix/store/ckwisxpv8d8mxpnyga9653wssjk5j8ss-bun-1.1.8
+- found 1.1.8 in filename of file in /nix/store/ckwisxpv8d8mxpnyga9653wssjk5j8ss-bun-1.1.8
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/311525
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+1 total rebuild path(s)
+
+1 package rebuild(s)
+
+First fifty rebuilds by attrpath
+bun
+```
+**Instructions to test this update** (click to expand)
+---
+
+Build yourself:
+```
+nix-build -A bun https://github.com/r-ryantm/nixpkgs/archive/cb854ab475b28005ac59bbd6fe415f8253ac0b08.tar.gz
+```
+Or:
+```
+nix build github:r-ryantm/nixpkgs/cb854ab475b28005ac59bbd6fe415f8253ac0b08#bun
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/ckwisxpv8d8mxpnyga9653wssjk5j8ss-bun-1.1.8
+ls -la /nix/store/ckwisxpv8d8mxpnyga9653wssjk5j8ss-bun-1.1.8/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+Result of `nixpkgs-review --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- bun
+- helix-gpt
+
+---
+
+###### Maintainer pings
+
+cc @DAlperin @06kellyjac @thilobillerbeck @cdmistman @coffee-is-power for [testing](https://github.com/ryantm/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311526
+base-commit: 1bf2c8b095c22b02eb11bcc732568336bc3c70a5

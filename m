@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python312Packages.pyvmomi: 8.0.2.0.1 -> 8.0.3.0.1
-Date: Tue, 14 May 2024 23:57:47 +0000
-Message-ID: <311795.patch.d1ba7611538c@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nest-cli: 10.4.0 -> 10.4.2
+Date: Tue, 14 May 2024 23:57:48 +0000
+Message-ID: <311795.patch.1f49800c21d2@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/d1ba7611538c5e1c5903132fe73ebe0b28605842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/1f49800c21d2c4de6807456d5abfd5391db5c89c
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvmomi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/nest-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvmomi/default.nix b/pkgs/development/python-modules/pyvmomi/default.nix
-index c075df382106..47002d63d0b9 100644
---- a/pkgs/development/python-modules/pyvmomi/default.nix
-+++ b/pkgs/development/python-modules/pyvmomi/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/tools/nest-cli/default.nix b/pkgs/development/tools/nest-cli/default.nix
+index b45fe3cfb20a..656a24530265 100644
+--- a/pkgs/development/tools/nest-cli/default.nix
++++ b/pkgs/development/tools/nest-cli/default.nix
+@@ -8,16 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "pyvmomi";
--  version = "8.0.2.0.1";
-+  version = "8.0.3.0.1";
-   format = "setuptools";
+ buildNpmPackage rec {
+   pname = "nest-cli";
+-  version = "10.4.0";
++  version = "10.4.2";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "vmware";
+   src = fetchFromGitHub {
+     owner = "nestjs";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Y7Zor70P4lhkAslckg/prfCmnszVMFPntWdJpfWnvIM=";
-+    hash = "sha256-wJe45r9fWNkg8oWJZ47bcqoWzOvxpO4soV2SU4N0tb0=";
+     rev = version;
+-    hash = "sha256-0zml5gaDL7szlDob7xQOxWcSr1gwp05nhBZHlR2kM70=";
++    hash = "sha256-Xy4KhgDGEJGIAv7eC15nIU9ozhWUh2x8D8FnOf5jRDs=";
    };
  
-   propagatedBuildInputs = [
+-  npmDepsHash = "sha256-9Eze3z2eBpE8CtKkqMXrWPyLnpSZEVZN6UmdHhOkO28=";
++  npmDepsHash = "sha256-dCfoX1WOhPFIXrhoErx4CJVicB11Gz378POagS5B8bE=";
+ 
+   env = {
+     npm_config_build_from_source = true;

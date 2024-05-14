@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: nushell 0.92.1 -> 0.93.0
-Date: Tue, 14 May 2024 19:17:22 +0000
-Message-ID: <311373.closed.1715714242@nixpkgs.nixlore.dev>
-In-Reply-To: <311373@nixpkgs.nixlore.dev>
-References: <311373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-cpp: fix rocm support
+Date: Tue, 14 May 2024 19:19:23 +0000
+Message-ID: <311397.r2056218988@nixpkgs.nixlore.dev>
+In-Reply-To: <311397@nixpkgs.nixlore.dev>
+References: <311397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311373
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311397#pullrequestreview-2056218988
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Thanks for the fix!
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>

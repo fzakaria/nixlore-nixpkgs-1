@@ -1,15 +1,17 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: force unaliased `rm` in default fixup (avoids prompt)
-Date: Mon, 13 May 2024 19:46:53 +0000
-Message-ID: <290775.c2108672458@nixpkgs.nixlore.dev>
-In-Reply-To: <290775@nixpkgs.nixlore.dev>
-References: <290775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
+Date: Tue, 14 May 2024 10:56:15 +0000
+Message-ID: <290715.c2109898724@nixpkgs.nixlore.dev>
+In-Reply-To: <290715@nixpkgs.nixlore.dev>
+References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290775#issuecomment-2108672458
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2109898724
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nix/pull/10688 would supersede this if merged.
+This looks promising so far, I'm currently trying to repackage #290867 with fetchPnpmDeps, but it requires nodejs 18.
+buildNpmPackage had an easy way to override the nodejs package, I don't think there is an easy way to do that without overriding nodePackages here, right?
+Would be nice to have a similar option here as well.

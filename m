@@ -1,73 +1,86 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.torchsummary: init at 1.5.1
-Date: Tue, 14 May 2024 19:53:51 +0000
-Message-ID: <311731.patch.c1388008b46e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mokuro: init at 0.1.8
+Date: Tue, 14 May 2024 19:53:52 +0000
+Message-ID: <311731.patch.e32f6a13f112@nixpkgs.nixlore.dev>
 In-Reply-To: <311731@nixpkgs.nixlore.dev>
 References: <311731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311731/commits/c1388008b46e7891b1e2641e8c7bcb98b090db22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311731/commits/e32f6a13f11295d7b78f17169d2ef0c52e1cedea
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torchsummary/default.nix   | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchsummary/default.nix
+ pkgs/by-name/mo/mokuro/package.nix | 61 ++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/mo/mokuro/package.nix
 
-diff --git a/pkgs/development/python-modules/torchsummary/default.nix b/pkgs/development/python-modules/torchsummary/default.nix
+diff --git a/pkgs/by-name/mo/mokuro/package.nix b/pkgs/by-name/mo/mokuro/package.nix
 new file mode 100644
-index 000000000000..8805e8fa2117
+index 000000000000..95054f371480
 --- /dev/null
-+++ b/pkgs/development/python-modules/torchsummary/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/by-name/mo/mokuro/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  torch,
++  python3Packages,
++  fetchFromGitHub,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "torchsummary";
-+  version = "1.5.1";
++python3Packages.buildPythonApplication rec {
++  pname = "mokuro";
++  version = "0.1.8";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-mBv2ieIuDPf5XHRgAvIKJK0mqmudhhE0oUvGzpIjBZA=";
++  src = fetchFromGitHub {
++    owner = "kha-white";
++    repo = "mokuro";
++    rev = "v${version}";
++    hash = "sha256-w+hhUt2fTl9zrca4xotK5eNhbfragYNC0u5WDwNGb7k=";
++    fetchSubmodules = true;
 +  };
 +
-+  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace setup.py \
++        --replace-fail 'opencv-python' 'opencv'
++  '';
 +
-+  dependencies = [ torch ];
++  nativeBuildInputs = with python3Packages; [ pythonRelaxDepsHook ];
 +
-+  # no tests in pypi tarball
++  pythonRelaxDeps = [ "torchvision" ];
++
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = with python3Packages; [
++    fire
++    loguru
++    manga-ocr
++    natsort
++    numpy
++    opencv4
++    pillow
++    pyclipper
++    requests
++    scipy
++    shapely
++    torch
++    torchsummary
++    torchvision
++    transformers
++    tqdm
++    yattag
++  ];
++
++  # tests try to use the network
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "torchsummary" ];
-+
 +  meta = {
-+    description = "Model summary in PyTorch similar to `model.summary()` in Keras";
-+    homepage = "https://github.com/sksq96/pytorch-summary";
-+    license = lib.licenses.mit;
++    description = "Read Japanese manga inside browser with selectable text";
++    homepage = "https://github.com/kha-white/mokuro";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "mokuro";
 +    maintainers = with lib.maintainers; [ tomasajt ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 180c167c1f82..080ddd0e91b0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15306,6 +15306,8 @@ self: super: with self; {
- 
-   torchsde = callPackage ../development/python-modules/torchsde { };
- 
-+  torchsummary = callPackage ../development/python-modules/torchsummary { };
-+
-   torchvision = callPackage ../development/python-modules/torchvision { };
- 
-   torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix {

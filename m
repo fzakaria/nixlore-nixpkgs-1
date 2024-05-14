@@ -1,46 +1,39 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] just: 1.31.0 -> 1.32.0
-Date: Tue, 14 May 2024 23:58:39 +0000
-Message-ID: <311795.patch.520a05e8630e@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] quark-engine: 24.6.1 -> 24.7.1
+Date: Tue, 14 May 2024 23:58:40 +0000
+Message-ID: <311795.patch.28379a757034@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/520a05e8630e1195fa1b170db2f7866d5a56b340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/28379a75703426920e6ddb8674f5311aa90f5068
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/casey/just/compare/refs/tags/1.31.0...1.32.0
-Changelog: https://github.com/casey/just/blob/1.32.0/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
- pkgs/by-name/ju/just/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/quark-engine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index 809d03ba7d60..cdf4146a0315 100644
---- a/pkgs/by-name/ju/just/package.nix
-+++ b/pkgs/by-name/ju/just/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/tools/security/quark-engine/default.nix b/pkgs/tools/security/quark-engine/default.nix
+index b2325c0a9a69..c27088c50d78 100644
+--- a/pkgs/tools/security/quark-engine/default.nix
++++ b/pkgs/tools/security/quark-engine/default.nix
+@@ -7,14 +7,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "1.31.0";
-+  version = "1.32.0";
-   outputs = [ "out" "man" "doc" ];
+ python3.pkgs.buildPythonApplication rec {
+   pname = "quark-engine";
+-  version = "24.6.1";
++  version = "24.7.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-ljn51K3/reWxUy26XAUXNNRqiFgKMXTA5jX/kuKukqI=";
-+    hash = "sha256-4W0Ft4wM2iLeepqg9XnHV/uejJEE9gIBOwm7axnC8bo=";
+     owner = "quark-engine";
+     repo = "quark-engine";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-DDtDNa/QZ5n5ASN6Fu/nnVEQ/9Vu5HSKXKvbrg6Bsjs=";
++    hash = "sha256-Tk+pp6Bvc+fcrFp78UQCPLA/svMJIJ4FQlJ6D9jkMqg=";
    };
  
--  cargoHash = "sha256-cIoAYJw+wVwmBXy6ltcc3ImRCiRRv84C1iA/Bdf3tzE=";
-+  cargoHash = "sha256-kjvc87HKMoKWImeAMiESb7xHuA+znX5z6MsWu6ThrhE=";
- 
-   nativeBuildInputs = [ installShellFiles mdbook ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+   build-system = with python3.pkgs; [ setuptools ];

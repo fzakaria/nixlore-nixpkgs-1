@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codux: 15.25.1 -> 15.26.0
-Date: Tue, 14 May 2024 01:33:21 +0000
-Message-ID: <311488.c2109109618@nixpkgs.nixlore.dev>
-In-Reply-To: <311488@nixpkgs.nixlore.dev>
-References: <311488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.19.4 -> 1.19.5
+Date: Tue, 14 May 2024 01:33:46 +0000
+Message-ID: <311518.r2054090463@nixpkgs.nixlore.dev>
+In-Reply-To: <311518@nixpkgs.nixlore.dev>
+References: <311518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311488#issuecomment-2109109618
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311518#pullrequestreview-2054090463
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

@@ -1,17 +1,21 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kx-aspe-cli: init at 0-unstable-2024-04-06
-Date: Tue, 14 May 2024 09:36:01 +0000
-Message-ID: <311464.r2054826268@nixpkgs.nixlore.dev>
-In-Reply-To: <311464@nixpkgs.nixlore.dev>
-References: <311464@nixpkgs.nixlore.dev>
+Subject: Re: SDDM Greeter crashes in some combination used with kwin
+Date: Tue, 14 May 2024 09:50:29 +0000
+Message-ID: <311450.c2109767201@nixpkgs.nixlore.dev>
+In-Reply-To: <311450@nixpkgs.nixlore.dev>
+References: <311450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311464#pullrequestreview-2054826268
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311450#issuecomment-2109767201
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Detected locale "C" with character encoding "ANSI_X3.4-1968", 
 
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+Do you have some none default locale configured?
+
+Do you have some sddm theme?
+
+Are you using sddm with plasma?

@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sysbench: Use vendored statically linked libck
-Date: Tue, 14 May 2024 12:36:13 +0000
-Message-ID: <309564.rc1599954777@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 12:46:46 +0000
+Message-ID: <309564.rc1599969516@nixpkgs.nixlore.dev>
 In-Reply-To: <309564.rc1591514376@nixpkgs.nixlore.dev>
 References: <309564@nixpkgs.nixlore.dev> <309564.rc1591514376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309564#discussion_r1599954777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309564#discussion_r1599969516
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          'COMPILER=`./.1 2> /dev/null`' \
 > +          "COMPILER=gcc" \
 
-We support mingw64 as well, but it's very experimental, so I don't think we need to fix sysbench for it just now.
+Mhm. Actually this doesn't work for cross compiling. I just hard-coded the list for now. It's not very likely that we will get a lot of compilers here as it requires a quite significant amount of engineering to maintain.

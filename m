@@ -1,47 +1,42 @@
 From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/stalwart-mail: fix vm test for v0.6.0
-Date: Tue, 14 May 2024 22:47:59 +0000
-Message-ID: <311766.patch.aa107a60c498@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] stalwart-mail: add nixos vm test passthru
+Date: Tue, 14 May 2024 22:48:00 +0000
+Message-ID: <311766.patch.e995bb433e7c@nixpkgs.nixlore.dev>
 In-Reply-To: <311766@nixpkgs.nixlore.dev>
 References: <311766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311766/commits/aa107a60c498df364942e4ff7759082eec821224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311766/commits/e995bb433e7c6f2bbc023d4b2ed8a5f2af662422
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This migrates the syntax for a few configuration values,
-which now need to be quoted strings for user values.
-
-This also disables the use of a public resolver,
-which is not accessible in the sandbox.
 ---
- nixos/tests/stalwart-mail.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/servers/mail/stalwart/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/stalwart-mail.nix b/nixos/tests/stalwart-mail.nix
-index 634c0e2e3926..581090cd70f4 100644
---- a/nixos/tests/stalwart-mail.nix
-+++ b/nixos/tests/stalwart-mail.nix
-@@ -40,12 +40,14 @@ in import ./make-test-python.nix ({ lib, ... }: {
-           };
-         };
+diff --git a/pkgs/servers/mail/stalwart/default.nix b/pkgs/servers/mail/stalwart/default.nix
+index 44b2251ce0c7..be0d9109fa75 100644
+--- a/pkgs/servers/mail/stalwart/default.nix
++++ b/pkgs/servers/mail/stalwart/default.nix
+@@ -10,6 +10,7 @@
+ , stdenv
+ , darwin
+ , nix-update-script
++, nixosTests
+ , rocksdb_8_3
+ }:
  
--        session.auth.mechanisms = [ "PLAIN" ];
--        session.auth.directory = "in-memory";
--        storage.directory = "in-memory";  # shared with imap
-+        resolver.public-suffix = [ ];  # do not fetch from web in sandbox
+@@ -60,7 +61,10 @@ rustPlatform.buildRustPackage {
+   # Tests require reading to /etc/resolv.conf
+   doCheck = false;
  
--        session.rcpt.directory = "in-memory";
--        queue.outbound.next-hop = [ "local" ];
-+        session.auth.mechanisms = "[plain]";
-+        session.auth.directory = "'in-memory'";
-+        storage.directory = "in-memory";
-+
-+        session.rcpt.directory = "'in-memory'";
-+        queue.outbound.next-hop = "'local'";
+-  passthru.update-script = nix-update-script { };
++  passthru = {
++    update-script = nix-update-script { };
++    stalwart-mail = nixosTests.stalwart-mail;
++  };
  
-         directory."in-memory" = {
-           type = "memory";
+   meta = with lib; {
+     description = "Secure & Modern All-in-One Mail Server (IMAP, JMAP, SMTP)";

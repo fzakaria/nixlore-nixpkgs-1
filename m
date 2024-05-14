@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Charles Hall" <charles@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] trufflehog: 3.79.0 -> 3.80.0
-Date: Tue, 14 May 2024 23:58:20 +0000
-Message-ID: <311795.patch.05ac4ec49746@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] cargo-llvm-cov: 0.6.10 -> 0.6.11
+Date: Tue, 14 May 2024 23:58:21 +0000
+Message-ID: <311795.patch.c07cdd34deca@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/05ac4ec4974607fdfa681f0a96d0ab2f2436b507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/c07cdd34decacb4cac467962b20c94b3670d89a0
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/trufflehog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index 6d012096b461..d7aa4577fbc9 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+index 5bced7f36e9c..5c9ac80d56e7 100644
+--- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
++++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+@@ -26,7 +26,7 @@
  
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.79.0";
-+  version = "3.80.0";
+ let
+   pname = "cargo-llvm-cov";
+-  version = "0.6.10";
++  version = "0.6.11";
  
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YgalvCAhtL0y2bVqeI0w/n5eVMIW2QPPbm9zpBzzuAM=";
-+    hash = "sha256-ato5U/fmnOHuToGSXUNi1cbaWHNak7+3rpOZoQrAOfc=";
+   owner = "taiki-e";
+   homepage = "https://github.com/${owner}/${pname}";
+@@ -37,7 +37,7 @@ let
+   cargoLock = fetchurl {
+     name = "Cargo.lock";
+     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
+-    sha256 = "sha256-mlmvM/7FQkhSjLtueEJqZU3D86lL8Kf1EFXiY1+b/Oo=";
++    sha256 = "sha256-/PwzG+Erz1aMDg50glZBP7mNHzuvvn2Dn+dicMG2ouo=";
+     downloadToTemp = true;
+     postFetch = ''
+       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
+@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
+     inherit owner;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-yF4i1V50TpR3pEqHQfAK4VTUW+GmT+XU6WVTWMzCUwo=";
++    sha256 = "sha256-1HZNYC7bMG7olnZH4oOC/fXOAF9qt7MYhlQbaOKDmvg=";
    };
  
--  vendorHash = "sha256-fBcBY6P2V2ZkBDqCLk5AMBtGF1vTZzZ8ohxc1BPTSVQ=";
-+  vendorHash = "sha256-Gw/xgfGa2992F0whtioaiKJN0MG+NExat1LIgXo/ec8=";
+   # Upstream doesn't include the lockfile so we need to add it back
+@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage {
+     cp ${cargoLock} source/Cargo.lock
+   '';
  
-   proxyVendor = true;
+-  cargoSha256 = "sha256-6VQEu38g5a8bfbs8P/nOa3Zg2bSYnEOClzoMF95LAHI=";
++  cargoSha256 = "sha256-sN3vNZgi45pcDXI8kQ0L/r6HCDGs8l2VMwI+LHjwZ6Q=";
  
+   # `cargo-llvm-cov` reads these environment variables to find these binaries,
+   # which are needed to run the tests

@@ -1,54 +1,32 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/stalwart-mail: module and test fixes for v0.6.0
-Date: Tue, 14 May 2024 22:47:57 +0000
-Message-ID: <311766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/stalwart-mail: set default lookup storage
+Date: Tue, 14 May 2024 22:47:58 +0000
+Message-ID: <311766.patch.f4c5060ecc33@nixpkgs.nixlore.dev>
+In-Reply-To: <311766@nixpkgs.nixlore.dev>
+References: <311766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311766/commits/f4c5060ecc3367c71265fa5f3410e51a4b4a260e
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/311592.
-
-- nixos/stalwart-mail: set default lookup storage
-- nixos/stalwart-mail: fix vm test for v0.6.0
-
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
+This configuration key is now required.
+The shared default DB is a good default.
 ---
+ nixos/modules/services/mail/stalwart-mail.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311766
-base-commit: d1414f543e40172dfd20e5a42ccd8c9108219693
+diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
+index 9cc919fd117d..08b07b885b69 100644
+--- a/nixos/modules/services/mail/stalwart-mail.nix
++++ b/nixos/modules/services/mail/stalwart-mail.nix
+@@ -38,6 +38,7 @@ in {
+       store.blob.path = mkDefault "${dataDir}/data/blobs";
+       storage.data = mkDefault "db";
+       storage.fts = mkDefault "db";
++      storage.lookup = mkDefault "db";
+       storage.blob = mkDefault "blob";
+       resolver.type = mkDefault "system";
+       resolver.public-suffix = mkDefault ["https://publicsuffix.org/list/public_suffix_list.dat"];

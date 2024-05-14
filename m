@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updatecli: 0.76.1 -> 0.77.0
-Date: Tue, 14 May 2024 14:08:47 +0000
-Message-ID: <311490.merged.1715695727@nixpkgs.nixlore.dev>
-In-Reply-To: <311490@nixpkgs.nixlore.dev>
-References: <311490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kraft: 0.8.5 -> 0.8.6
+Date: Tue, 14 May 2024 14:09:42 +0000
+Message-ID: <311483.r2055504200@nixpkgs.nixlore.dev>
+In-Reply-To: <311483@nixpkgs.nixlore.dev>
+References: <311483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311483#pullrequestreview-2055504200
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeb3a22ac5b3bdef3cffd8c6a093c3d197e71ebb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

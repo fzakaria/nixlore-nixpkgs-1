@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] deck: 1.39.2 -> 1.39.3
-Date: Tue, 14 May 2024 23:58:49 +0000
-Message-ID: <311795.patch.beac2c39d0a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] minify: 2.20.35 -> 2.20.37
+Date: Tue, 14 May 2024 23:58:50 +0000
+Message-ID: <311795.patch.50336ef94e87@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/beac2c39d0a9324691fe2de182368959a2e3777e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/50336ef94e87a13b0cba82d7381c1a85373bc1e1
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/deck/default.nix | 4 ++--
+ pkgs/development/web/minify/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
-index 3aa7b3106258..d57e11209b30 100644
---- a/pkgs/applications/networking/deck/default.nix
-+++ b/pkgs/applications/networking/deck/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/web/minify/default.nix b/pkgs/development/web/minify/default.nix
+index bff154879034..9227793f506a 100644
+--- a/pkgs/development/web/minify/default.nix
++++ b/pkgs/development/web/minify/default.nix
+@@ -9,13 +9,13 @@
  
  buildGoModule rec {
-   pname = "deck";
--  version = "1.39.2";
-+  version = "1.39.3";
+   pname = "minify";
+-  version = "2.20.35";
++  version = "2.20.37";
  
    src = fetchFromGitHub {
-     owner = "Kong";
-     repo = "deck";
+     owner = "tdewolff";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-8Z2JBxVUoJKzxdMvyZg5SxHyIFW9lyA71GU7R6S27Rs=";
-+    hash = "sha256-Oi/2sIsnJp1wK9PCS4GMCnFPLIAwNZeP7Qnnum3a118=";
+-    hash = "sha256-eSU+AxCy7FIfMfKJXb3x4Iv1T7IgU0EHwDKHEBOW674=";
++    hash = "sha256-sBq1RlvyTelPS3gUgucWnyKV93npxvHetB4ezxnhIbU=";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
+   vendorHash = "sha256-LT39GYDcFL3hjiYwvbSYjV8hcg0KNgQmLMRWcdz4T48=";

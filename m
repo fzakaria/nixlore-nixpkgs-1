@@ -1,30 +1,30 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gcc14, gfortran14, gnat14, gccgo14: init at 14.1.0
-Date: Tue, 14 May 2024 21:13:17 +0000
-Message-ID: <309788.c2111151664@nixpkgs.nixlore.dev>
-In-Reply-To: <309788@nixpkgs.nixlore.dev>
-References: <309788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/garage: drop replication_mode setting
+Date: Tue, 14 May 2024 22:57:32 +0000
+Message-ID: <309643.rc1600760645@nixpkgs.nixlore.dev>
+In-Reply-To: <309643.patch.aa64bb27bab9@nixpkgs.nixlore.dev>
+References: <309643@nixpkgs.nixlore.dev> <309643.patch.aa64bb27bab9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309788#issuecomment-2111151664
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309643#discussion_r1600760645
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I completely forgot that some of the conditional patches need to be explicitly moved to `gcc14`.
+> diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
+> @@ -71,6 +64,24 @@ in
+> [...]
+> +    assertions = [
+> +      # We removed our module-level default for replication_mode. If a user upgraded
+> +      # to garage 1.0.0 while relying on the module-level default, they would be left
+> +      # with a config which evaluates and builds, but then garage refuses to start
+> +      # because either replication_factor or replication_mode is required.
+> +      # This assertion can be removed in NixOS 24.11, when all users have been warned once.
+> +      {
+> +        assertion = (cfg.settings ? replication_factor || cfg.settings ? replication_mode) || lib.versionOlder cfg.package "1.0.0";
 
-Added as:
-
-```diff
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -65,6 +65,7 @@ in
- ++ optionals (noSysDirs) (
-   [(if atLeast12 then ./gcc-12-no-sys-dirs.patch else ./no-sys-dirs.patch)] ++
-   ({
-+    "14" = [ ./13/no-sys-dirs-riscv.patch ./13/mangle-NIX_STORE-in-__FILE__.patch ];
-     "13" = [ ./13/no-sys-dirs-riscv.patch ./13/mangle-NIX_STORE-in-__FILE__.patch ];
-     "12" = [ ./no-sys-dirs-riscv.patch ./12/mangle-NIX_STORE-in-__FILE__.patch ];
-     "11" = [ ./no-sys-dirs-riscv.patch ];
+This should be
+```suggestion
+        assertion = (cfg.settings ? replication_factor || cfg.settings ? replication_mode) || lib.versionOlder cfg.package.version "1.0.0";
 ```

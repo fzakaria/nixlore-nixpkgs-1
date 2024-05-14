@@ -1,27 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ssh-mitm:_3.0.2_=E2=86=92_4.1.1?=
-Date: Tue, 14 May 2024 11:55:23 +0000
-Message-ID: <308093.rc1599891391@nixpkgs.nixlore.dev>
-In-Reply-To: <308093.rc1599462812@nixpkgs.nixlore.dev>
-References: <308093@nixpkgs.nixlore.dev> <308093.rc1599462812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajitPackages.sofa: init at 2024-04-30
+Date: Tue, 14 May 2024 13:51:52 +0000
+Message-ID: <308073.c2110303220@nixpkgs.nixlore.dev>
+In-Reply-To: <308073@nixpkgs.nixlore.dev>
+References: <308073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308093#discussion_r1599891391
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308073#issuecomment-2110303220
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ssh-mitm/default.nix b/pkgs/tools/security/ssh-mitm/default.nix
-> @@ -1,55 +1,43 @@
-> [...]
->      pytz
->      pyyaml
->      rich
-> +    tkinter
->      setuptools
->      sshpubkeys
-> -  ];
-> +  ] ++ lib.optionals stdenv.darwin [ setuptools ];
-
-Good now ? @marcusramberg
+didn't realize you were the author ^^'' I merged the dependency so you can update this. Looks like you already have busted tests so that's great. I am a bit hesitant to merge a 0-star software with a request by the author but the screenshots look good and I now want to make it work. Does sofa bring the fading in screenshots or is it some external wayland process ?

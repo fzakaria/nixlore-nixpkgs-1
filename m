@@ -1,27 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
-Date: Tue, 14 May 2024 21:08:02 +0000
-Message-ID: <311299.rc1600647710@nixpkgs.nixlore.dev>
-In-Reply-To: <311299.patch.083f211783ca@nixpkgs.nixlore.dev>
-References: <311299@nixpkgs.nixlore.dev> <311299.patch.083f211783ca@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 21:16:21 +0000
+Message-ID: <311299.r2056270472@nixpkgs.nixlore.dev>
+In-Reply-To: <311299@nixpkgs.nixlore.dev>
+References: <311299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1600647710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#pullrequestreview-2056270472
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -274,6 +274,70 @@ rec {
-> [...]
-> +    inherit type;
-> +
-> +    lib = {
-> +      mkMixedArray = list: assert list != []; set: {_phpType = "mixed_array"; value = { inherit list set;}; };
-> +      mkRaw = raw: {_phpType = "raw"; value = raw;};
-> +    };
-> +
-> +    generate = name: value: pkgs.writeTextFile {
-
-`name` is unused.
+Changes requested.

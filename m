@@ -1,31 +1,22 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wluma: add myself to maintainers
-Date: Tue, 14 May 2024 16:51:34 +0000
-Message-ID: <311698.patch.4686eb348fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <311698@nixpkgs.nixlore.dev>
-References: <311698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 7.5.0 -> 7.5.1
+Date: Tue, 14 May 2024 16:52:02 +0000
+Message-ID: <311676.c2110696667@nixpkgs.nixlore.dev>
+In-Reply-To: <311676@nixpkgs.nixlore.dev>
+References: <311676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311698/commits/4686eb348fdb4a3d9c5689b7068f19d6cac7d546
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311676#issuecomment-2110696667
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wluma/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 311676` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/wayland/wluma/default.nix b/pkgs/tools/wayland/wluma/default.nix
-index 7a9fe3d6d6ca..edc751fec511 100644
---- a/pkgs/tools/wayland/wluma/default.nix
-+++ b/pkgs/tools/wayland/wluma/default.nix
-@@ -51,7 +51,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/maximbaz/wluma";
-     changelog = "https://github.com/maximbaz/wluma/releases/tag/${version}";
-     license = licenses.isc;
--    maintainers = with maintainers; [ yshym jmc-figueira ];
-+    maintainers = with maintainers; [ yshym jmc-figueira atemu ];
-     platforms = platforms.linux;
-     mainProgram = "wluma";
-   };
+  4 packages built:
+
+- limine
+- limine.dev
+- limine.doc
+- limine.man

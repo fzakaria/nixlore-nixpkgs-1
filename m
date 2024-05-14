@@ -1,40 +1,31 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python312Packages.finvizfinance: 1.0.0 -> 1.0.1
-Date: Tue, 14 May 2024 23:58:23 +0000
-Message-ID: <311795.patch.524b8236f09f@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] linuxhw-edid-fetcher: unstable-2023-05-08 -> 0-unstable-2023-05-08
+Date: Tue, 14 May 2024 23:58:24 +0000
+Message-ID: <311795.patch.3f4f71f9a486@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/524b8236f09fc83adc2e4273e3d5e2ee31ef622f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/3f4f71f9a4868f34ffb862e31ac717faced9b75e
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/finvizfinance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/linuxhw-edid-fetcher/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/finvizfinance/default.nix b/pkgs/development/python-modules/finvizfinance/default.nix
-index 9d09ace0f578..7e0ad12fd798 100644
---- a/pkgs/development/python-modules/finvizfinance/default.nix
-+++ b/pkgs/development/python-modules/finvizfinance/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/li/linuxhw-edid-fetcher/package.nix b/pkgs/by-name/li/linuxhw-edid-fetcher/package.nix
+index 8eb9a4d5b7ad..18c91f1b18cd 100644
+--- a/pkgs/by-name/li/linuxhw-edid-fetcher/package.nix
++++ b/pkgs/by-name/li/linuxhw-edid-fetcher/package.nix
+@@ -20,7 +20,7 @@
+ #     "${edids}/lib/firmware/edid/PG278Q_2014.bin";
+ stdenv.mkDerivation rec {
+   pname = "linuxhw-edid-fetcher";
+-  version = "unstable-2023-05-08";
++  version = "0-unstable-2023-05-08";
  
- buildPythonPackage rec {
-   pname = "finvizfinance";
--  version = "1.0.0";
-+  version = "1.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "lit26";
-     repo = "finvizfinance";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cdQdpQWPnMJ69VxOrn8SvNWTRcGt3S/PwoClGO9uh5I=";
-+    hash = "sha256-4aR1x9GgbxnJUpn1+i95djZEVBFTAIzhMLxHe2FaciY=";
-   };
- 
-   postPatch = ''
+   src = fetchFromGitHub {
+     owner = "linuxhw";

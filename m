@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] gh-dash: 4.3.0 -> 4.4.0
-Date: Tue, 14 May 2024 23:59:00 +0000
-Message-ID: <311795.patch.194b0db036f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] emacsPackages.isearch-plus: trivialBuild -> melpaBuild
+Date: Tue, 14 May 2024 23:59:01 +0000
+Message-ID: <311795.patch.a070ab32b7a7@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/194b0db036f5e840e6e648d21c34b65293286e99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/a070ab32b7a7774ed73f2b187d1862f0ad636bec
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/gh-dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../manual-packages/isearch-plus/default.nix  | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/misc/gh-dash/default.nix b/pkgs/tools/misc/gh-dash/default.nix
-index d9ca5eb8ae5c..9fd5298abf29 100644
---- a/pkgs/tools/misc/gh-dash/default.nix
-+++ b/pkgs/tools/misc/gh-dash/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix
+index d4f60c609381..6c12d37664ae 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix
+@@ -1,11 +1,12 @@
+-{ lib
+-, trivialBuild
+-, fetchFromGitHub
+-, emacs
++{
++  lib,
++  melpaBuild,
++  fetchFromGitHub,
+ }:
  
- buildGoModule rec {
-   pname = "gh-dash";
--  version = "4.3.0";
-+  version = "4.4.0";
+-trivialBuild {
++melpaBuild {
+   pname = "isearch-plus";
++  ename = "isearch+";
+   version = "3434-unstable-2021-08-23";
  
    src = fetchFromGitHub {
-     owner = "dlvhdr";
-     repo = "gh-dash";
-     rev = "v${version}";
--    hash = "sha256-hH5GEVGwnX7i+WFrvHrt379CTQLeCiPQ/eLnQ5oVeec=";
-+    hash = "sha256-HNGg3e6QoAkcio/78u2U1u0EhX707yXmA4fyGIqJHX0=";
+@@ -15,11 +16,13 @@ trivialBuild {
+     hash = "sha256-kD+Fyps3fc5YK6ATU1nrkKHazGMYJnU2gRcpQZf6A1E=";
    };
  
-   vendorHash = "sha256-JOd2czYWVgE1jBfeuoVRp+oE/asyk50o5Pf021jD5mY=";
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.emacswiki.org/emacs/IsearchPlus";
+     description = "Extensions to isearch";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ leungbk AndersonTorres ];
+-    inherit (emacs.meta) platforms;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      leungbk
++      AndersonTorres
++    ];
+   };
+ }

@@ -1,58 +1,42 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages: add support for native FreeBSD
-Date: Tue, 14 May 2024 23:05:28 +0000
-Message-ID: <311777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.garage: run test for garage_1_x
+Date: Tue, 14 May 2024 23:05:29 +0000
+Message-ID: <311776.patch.948c55066995@nixpkgs.nixlore.dev>
+In-Reply-To: <311776@nixpkgs.nixlore.dev>
+References: <311776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311777
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311776/commits/948c55066995ed360efbcbe35a55a8c694545d48
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of https://github.com/NixOS/nixpkgs/pull/296581
-
-Tests were done with llvmPackages_16
-
-* asan doesn't work quite right, disable it
-* support for 32-bit FreeBSD uses by default logic tuned for a very old FreeBSD; fix that
-* Some llvm tests fail for the same reason as MacOS; disable them
-* libcxx no longer needs a FreeBSD special case
-* add a flag for the inclusion of terminfo, which helps compile static bootstrap files
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).]
-
+Add reminder comment to add new versions to tests
 ---
+ nixos/tests/garage/default.nix            | 1 +
+ pkgs/tools/filesystems/garage/default.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311777
-base-commit: 622cf216d31193836a25a7e4cf1527baf1da3ff9
+diff --git a/nixos/tests/garage/default.nix b/nixos/tests/garage/default.nix
+index a42236e9a5bb..b7f9bb4b865b 100644
+--- a/nixos/tests/garage/default.nix
++++ b/nixos/tests/garage/default.nix
+@@ -51,4 +51,5 @@ in
+   [
+     "0_8"
+     "0_9"
++    "1_x"
+   ]
+diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+index 311661a804e3..b90a2e49bffe 100644
+--- a/pkgs/tools/filesystems/garage/default.nix
++++ b/pkgs/tools/filesystems/garage/default.nix
+@@ -93,6 +93,7 @@ rec {
+   # Until Garage hits 1.0, 0.7.3 is equivalent to 7.3.0 for now, therefore
+   # we have to keep all the numbers in the version to handle major/minor/patch level.
+   # for <1.0.
++  # Please add new versions to nixos/tests/garage/default.nix as well.
+ 
+   garage_0_8_7 = generic {
+     version = "0.8.7";

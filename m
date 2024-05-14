@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] nest-cli: 10.4.0 -> 10.4.2
-Date: Tue, 14 May 2024 23:57:48 +0000
-Message-ID: <311795.patch.1f49800c21d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] fheroes2: 1.1.0 -> 1.1.1
+Date: Tue, 14 May 2024 23:57:49 +0000
+Message-ID: <311795.patch.943b886f6118@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/1f49800c21d2c4de6807456d5abfd5391db5c89c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/943b886f6118ab1e58db60cd63626874ff71ceb2
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/nest-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/fheroes2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/nest-cli/default.nix b/pkgs/development/tools/nest-cli/default.nix
-index b45fe3cfb20a..656a24530265 100644
---- a/pkgs/development/tools/nest-cli/default.nix
-+++ b/pkgs/development/tools/nest-cli/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
+index 0508fda01093..0d6ba0b24eb8 100644
+--- a/pkgs/games/fheroes2/default.nix
++++ b/pkgs/games/fheroes2/default.nix
+@@ -7,13 +7,13 @@
  
- buildNpmPackage rec {
-   pname = "nest-cli";
--  version = "10.4.0";
-+  version = "10.4.2";
+ stdenv.mkDerivation rec {
+   pname = "fheroes2";
+-  version = "1.1.0";
++  version = "1.1.1";
  
    src = fetchFromGitHub {
-     owner = "nestjs";
-     repo = pname;
+     owner = "ihhub";
+     repo = "fheroes2";
      rev = version;
--    hash = "sha256-0zml5gaDL7szlDob7xQOxWcSr1gwp05nhBZHlR2kM70=";
-+    hash = "sha256-Xy4KhgDGEJGIAv7eC15nIU9ozhWUh2x8D8FnOf5jRDs=";
+-    hash = "sha256-a4IZX0aq2iXLPKTVRWxkr50vhCEqAMUA0z50rOpEIjU=";
++    hash = "sha256-RzMSHcyDsdZYTJYU53DjoCrCpy5gjgrtZb8NuP5trPk=";
    };
  
--  npmDepsHash = "sha256-9Eze3z2eBpE8CtKkqMXrWPyLnpSZEVZN6UmdHhOkO28=";
-+  npmDepsHash = "sha256-dCfoX1WOhPFIXrhoErx4CJVicB11Gz378POagS5B8bE=";
- 
-   env = {
-     npm_config_build_from_source = true;
+   nativeBuildInputs = [ imagemagick ];

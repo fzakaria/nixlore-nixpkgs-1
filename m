@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimpPlugins.gmic: 3.3.5 -> 3.3.6
-Date: Tue, 14 May 2024 20:04:54 +0000
-Message-ID: <311734.patch.2f3bdcabfea8@nixpkgs.nixlore.dev>
-In-Reply-To: <311734@nixpkgs.nixlore.dev>
-References: <311734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnutls: fix an upstream regression in RSA certificates
+Date: Tue, 14 May 2024 20:10:01 +0000
+Message-ID: <311735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311734/commits/2f3bdcabfea84aee659b115ede6ea2d408f1d634
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311735
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gm/gmic-qt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/gm/gmic-qt/package.nix b/pkgs/by-name/gm/gmic-qt/package.nix
-index 48e4d24ef4c3..cae45005c57f 100644
---- a/pkgs/by-name/gm/gmic-qt/package.nix
-+++ b/pkgs/by-name/gm/gmic-qt/package.nix
-@@ -53,11 +53,11 @@ assert lib.assertMsg
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gmic-qt${lib.optionalString (variant != "standalone") "-${variant}"}";
--  version = "3.3.5";
-+  version = "3.3.6";
- 
-   src = fetchzip {
-     url = "https://gmic.eu/files/source/gmic_${finalAttrs.version}.tar.gz";
--    hash = "sha256-71i8vk9XR6Q8SSEWvGXMcAOIE6DoIVJkylS4SiZLUBY=";
-+    hash = "sha256-LZwAMLvQ+X6xkvnL+7LA/UmwDBGgapUtFHNJuV04F+Y=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/gmic-qt";
+The update to 3.8.5 involved adding a feature to conditionally disable RSAES-PKCS1-v1.5 [1]. It was intended to be turned on by default [2], but failed [3].
+Therefore it is disabled, which in turn throws a new error: "Fatal error: The encryption algorithm is not supported". (error 113).
+
+This can have severe implications, as for example Lets Encrypt signed RSA certificates aren't trusted anymore.
+
+This commit fetches the upstream patch, which hasn't been included in 3.8.5
+
+[1]: https://gitlab.com/gnutls/gnutls/-/merge_requests/1828
+[2]: https://gitlab.com/gnutls/gnutls/-/merge_requests/1828/diffs#cd5a2ba3b145c1bd292e027ef84c618b6b7fb895_267_274
+[3]: https://gitlab.com/gnutls/gnutls/-/issues/1540
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311735
+base-commit: 935cdc9f966633196febf18c6108b8adde666fa6

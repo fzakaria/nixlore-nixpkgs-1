@@ -1,27 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-go: 1.70 -> 1.7.5
-Date: Tue, 14 May 2024 04:03:22 +0000
-Message-ID: <311444.rc1599346579@nixpkgs.nixlore.dev>
-In-Reply-To: <311444.patch.c312a6cf723b@nixpkgs.nixlore.dev>
-References: <311444@nixpkgs.nixlore.dev> <311444.patch.c312a6cf723b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bicpl: unstable-2023-01-19 -> unstable-2024-05-14
+Date: Tue, 14 May 2024 04:15:54 +0000
+Message-ID: <311553.c2109247827@nixpkgs.nixlore.dev>
+In-Reply-To: <311553@nixpkgs.nixlore.dev>
+References: <311553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311444#discussion_r1599346579
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311553#issuecomment-2109247827
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/speedtest-go/default.nix b/pkgs/tools/networking/speedtest-go/default.nix
-> @@ -1,22 +1,22 @@
-> [...]
->      owner = "showwin";
->      repo = pname;
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-G/ovJk/4pDSDlOUSP9/d0vzTg5IaMPMMPhAN+VGxi/c=";
-> +    hash = "sha256-8YN7k7sP0S3MIArUfwDYMQvcCKNTxauQjevyOoisAuc=";
->    };
->  
->    vendorHash = "sha256-wQqAX7YuxxTiMWmV9LRoXunGMMzs12UyHbf4VvbQF1E=";
+Result of `nixpkgs-review pr 311553` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Are you sure there's no vendorHash update?
+  1 package marked as broken and skipped:
+
+- ezminc
+
+  1 package failed to build:
+
+- conglomerate
+
+  3 packages built:
+
+- bicgl
+- bicpl
+- oobicpl

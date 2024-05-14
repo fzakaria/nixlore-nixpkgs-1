@@ -1,52 +1,45 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] zfs: move maintainer adamcstephens to 2.2 only
-Date: Tue, 14 May 2024 23:58:56 +0000
-Message-ID: <311795.patch.a65001e9994e@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] palemoon-bin: 33.2.0 -> 33.2.1
+Date: Tue, 14 May 2024 23:58:57 +0000
+Message-ID: <311795.patch.69f2af5d55bf@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/a65001e9994e9c54ecd4c3e54f01b39c27834e2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/69f2af5d55bf4dd8f11352eedda2cb7bc875607a
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/zfs/2_2.nix     | 3 +++
- pkgs/os-specific/linux/zfs/generic.nix | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
-index 14c88f195dbf..cc4a3490a197 100644
---- a/pkgs/os-specific/linux/zfs/2_2.nix
-+++ b/pkgs/os-specific/linux/zfs/2_2.nix
-@@ -1,6 +1,7 @@
- { callPackage
- , kernel ? null
- , stdenv
-+, lib
- , linuxKernel
- , nixosTests
- , ...
-@@ -26,5 +27,7 @@ callPackage ./generic.nix args {
-     nixosTests.zfs.series_2_2
-   ];
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index fcd3b82f5092..49f6656c01ff 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -20,7 +20,7 @@
  
-+  maintainers = with lib.maintainers; [ adamcstephens amarshall ];
-+
-   hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
- }
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index ac32f034b7cd..3adcb97f6a69 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -30,7 +30,7 @@ let
-   , isUnstable ? false
-   , latestCompatibleLinuxPackages
-   , kernelCompatible ? null
--  , maintainers ? (with lib.maintainers; [ amarshall adamcstephens ])
-+  , maintainers ? (with lib.maintainers; [ amarshall ])
-   , tests
-   }@innerArgs:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "33.2.0";
++  version = "33.2.1";
+ 
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+ 
+@@ -158,11 +158,11 @@ stdenv.mkDerivation (finalAttrs: {
+     in {
+       gtk3 = fetchzip {
+         urls = urlRegionVariants "gtk3";
+-        hash = "sha256-h6ohLm9I6esvVa9bek/j2s/jiIcEOwjd8/dCyUvqyLw=";
++        hash = "sha256-GUizOnsjEq2UuRaBgjmsQLHuqnCt/MHFBb8lTHcwJOM=";
+       };
+       gtk2 = fetchzip {
+         urls = urlRegionVariants "gtk2";
+-        hash = "sha256-To/41og5hxFL6efJhNfRNJw/fOXZA5Le16DZsSJrXfc=";
++        hash = "sha256-RBEqBJNttuyMpeaC5scSY8Q2meZjgdeS2pppQ1n53uY=";
+       };
+     };
  

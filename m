@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python312Packages.google-generativeai: 0.7.1 -> 0.7.2
-Date: Tue, 14 May 2024 23:57:57 +0000
-Message-ID: <311795.patch.d7978826fdd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python312Packages.google-cloud-workflows: 1.14.3 -> 1.14.4
+Date: Tue, 14 May 2024 23:57:58 +0000
+Message-ID: <311795.patch.82fbceb1fa6c@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/d7978826fdd6c81fdb188ffff48618e5f40ad6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/82fbceb1fa6c188346f0649bb89c105d2d123162
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/generative-ai-python/compare/refs/tags/v0.7.1...v0.7.2
-
-Changelog: https://github.com/google/generative-ai-python/releases/tag/v0.7.2
+Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-workflows-v1.14.4/packages/google-cloud-workflows/CHANGELOG.md
 ---
- .../python-modules/google-generativeai/default.nix            | 4 ++--
+ .../python-modules/google-cloud-workflows/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-generativeai/default.nix b/pkgs/development/python-modules/google-generativeai/default.nix
-index 69882392bb98..ae1bdc82ae7f 100644
---- a/pkgs/development/python-modules/google-generativeai/default.nix
-+++ b/pkgs/development/python-modules/google-generativeai/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/google-cloud-workflows/default.nix b/pkgs/development/python-modules/google-cloud-workflows/default.nix
+index 95bf8d056e25..8b213a1e36c9 100644
+--- a/pkgs/development/python-modules/google-cloud-workflows/default.nix
++++ b/pkgs/development/python-modules/google-cloud-workflows/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "google-generativeai";
--  version = "0.7.1";
-+  version = "0.7.2";
+   pname = "google-cloud-workflows";
+-  version = "1.14.3";
++  version = "1.14.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "google";
-     repo = "generative-ai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4pfcZIRPxkZkKjzYtOn3r7mn0pJZeUzkYidZmePgDys=";
-+    hash = "sha256-KVKoPCpMaaVMU6VqYXD7vHmhv1AS5slRobRVDDuaDHc=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-IUC5f3gDe5Z9QYVXaIZ3L+F7530q6ZltIHozTtWnf/4=";
++    hash = "sha256-qylBTJ2yAJGZt+xv9hRyYvP4zlTibhIIHVJF9J67d9c=";
    };
  
-   pythonRelaxDeps = [ "google-ai-generativelanguage" ];
+   nativeBuildInputs = [ setuptools ];

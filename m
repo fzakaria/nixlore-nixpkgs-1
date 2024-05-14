@@ -1,63 +1,45 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.openwith: unbreak on x86_64-darwin
-Date: Tue, 14 May 2024 03:46:11 +0000
-Message-ID: <311551.patch.edeefbdccf9a@nixpkgs.nixlore.dev>
-In-Reply-To: <311551@nixpkgs.nixlore.dev>
-References: <311551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Small fixes for OCaml 5.2
+Date: Tue, 14 May 2024 03:50:14 +0000
+Message-ID: <311552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311551/commits/edeefbdccf9ace2772b776723fa007eb6aa18b89
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311552
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/openwith/default.nix | 6 +++---
- pkgs/top-level/darwin-packages.nix           | 4 +---
- 2 files changed, 4 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/os-specific/darwin/openwith/default.nix b/pkgs/os-specific/darwin/openwith/default.nix
-index eb78f7a1344c..d28ed4942821 100644
---- a/pkgs/os-specific/darwin/openwith/default.nix
-+++ b/pkgs/os-specific/darwin/openwith/default.nix
-@@ -1,6 +1,7 @@
--{ lib, stdenv, fetchFromGitHub, swift, AppKit, Foundation, UniformTypeIdentifiers }:
-+{ lib, swiftPackages, fetchFromGitHub }:
- 
- let
-+  inherit (swiftPackages) apple_sdk stdenv swift;
-   arch = if stdenv.isAarch64 then "arm64" else "x86_64";
- in
- stdenv.mkDerivation rec {
-@@ -16,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ swift ];
- 
--  buildInputs = [ AppKit Foundation UniformTypeIdentifiers ];
-+  buildInputs = with apple_sdk.frameworks; [ AppKit Foundation UniformTypeIdentifiers ];
- 
-   makeFlags = [ "openwith_${arch}" ];
- 
-@@ -32,6 +33,5 @@ stdenv.mkDerivation rec {
-     license = licenses.unlicense;
-     maintainers = with maintainers; [ zowoq ];
-     platforms = [ "aarch64-darwin" "x86_64-darwin" ];
--    broken = stdenv.isx86_64; # https://hydra.nixos.org/build/219354133/nixlog/3
-   };
- }
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index eef19ac6ef72..cca74e047dbd 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -172,9 +172,7 @@ impure-cmds // appleSourcePackages // chooseLibs // {
-     inherit (apple_sdk_11_0.libs) simd;
-   };
- 
--  openwith = pkgs.darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/openwith {
--    inherit (apple_sdk_11_0.frameworks) AppKit Foundation UniformTypeIdentifiers;
--  };
-+  openwith = callPackage ../os-specific/darwin/openwith { };
- 
-   stubs = pkgs.callPackages ../os-specific/darwin/stubs { };
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311552
+base-commit: bc4eacca8c7e764251c7640d065f60b300a742a8

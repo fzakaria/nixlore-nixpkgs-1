@@ -1,115 +1,37 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] quickemu: 4.9.5 -> 4.9.6
-Date: Tue, 14 May 2024 23:58:10 +0000
-Message-ID: <311795.patch.4494b6d93e73@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] qemu: 9.0.1 -> 9.0.2
+Date: Tue, 14 May 2024 23:58:11 +0000
+Message-ID: <311795.patch.3a194eb094a3@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/4494b6d93e734879b1e637bcbb5074543207ecab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/3a194eb094a3c3e64e21358e9085faf825a30309
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/quickemu-project/quickemu/releases/tag/4.9.6
-https://github.com/quickemu-project/quickemu/compare/4.9.5...4.9.6
+Fixes: CVE-2024-4467
 ---
- pkgs/by-name/qu/quickemu/package.nix | 57 +++++++++++++---------------
- 1 file changed, 27 insertions(+), 30 deletions(-)
+ pkgs/applications/virtualization/qemu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
-index 1f8e0cf07118..a97fcb46727d 100644
---- a/pkgs/by-name/qu/quickemu/package.nix
-+++ b/pkgs/by-name/qu/quickemu/package.nix
-@@ -10,7 +10,6 @@
-   gnugrep,
-   gnused,
-   jq,
--  ncurses,
-   pciutils,
-   procps,
-   python3,
-@@ -26,45 +25,45 @@
-   zsync,
-   OVMF,
-   OVMFFull,
--  quickemu,
-   testers,
-   installShellFiles,
- }:
- let
--  runtimePaths = [
--    cdrtools
--    curl
--    gawk
--    gnugrep
--    gnused
--    jq
--    ncurses
--    pciutils
--    procps
--    python3
--    qemu_full
--    socat
--    swtpm
--    util-linux
--    unzip
--    xrandr
--    zsync
--  ] ++ lib.optionals stdenv.isLinux [
--    glxinfo
--    usbutils
--    xdg-user-dirs
--  ];
-+  runtimePaths =
-+    [
-+      cdrtools
-+      curl
-+      gawk
-+      gnugrep
-+      gnused
-+      jq
-+      pciutils
-+      procps
-+      python3
-+      qemu_full
-+      socat
-+      swtpm
-+      util-linux
-+      unzip
-+      xrandr
-+      zsync
-+    ]
-+    ++ lib.optionals stdenv.isLinux [
-+      glxinfo
-+      usbutils
-+      xdg-user-dirs
-+    ];
- in
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 982eee2cbb1f..6f4241444b62 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -55,11 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString hostCpuOnly "-host-cpu-only"
+     + lib.optionalString nixosTestRunner "-for-vm-tests"
+     + lib.optionalString toolsOnly "-utils";
+-  version = "9.0.1";
++  version = "9.0.2";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quickemu";
--  version = "4.9.5";
-+  version = "4.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "quickemu-project";
-     repo = "quickemu";
-     rev = finalAttrs.version;
--    hash = "sha256-UlpNujF2E8H1zcWTen8D29od60pY8FaGueviT0iwupQ=";
-+    hash = "sha256-VaA39QNZNaomvSBMzJMjYN0KOTwWw2798KE8VnM+1so=";
+   src = fetchurl {
+     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-0PTbD70VHAzxb4SusqUA9ulQCXMlRvRNr6uNIEm7uAU=";
++    hash = "sha256-qMP1lq7Olto7AMr7dLqvoNFFFer7jtHuP39cLQ6/ArY=";
    };
  
-   postPatch = ''
-@@ -99,9 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru.tests = testers.testVersion {
--    package = quickemu;
--  };
-+  passthru.tests = testers.testVersion { package = finalAttrs.finalPackage; };
- 
-   meta = {
-     description = "Quickly create and run optimised Windows, macOS and Linux virtual machines";
+   depsBuildBuild = [ buildPackages.stdenv.cc ]

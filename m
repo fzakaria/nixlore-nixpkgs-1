@@ -1,40 +1,43 @@
-From: "Niko Strijbol" <strijbol.niko@gmail.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] gramps: 5.2.2 -> 5.2.3
-Date: Tue, 14 May 2024 23:58:06 +0000
-Message-ID: <311795.patch.2e1df33520b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python311Packages.openai: 1.35.13 -> 1.35.14
+Date: Tue, 14 May 2024 23:58:07 +0000
+Message-ID: <311795.patch.59f0dffeefa1@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/2e1df33520b9321c11a79c946c4b48bece8b0e3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/59f0dffeefa13f1e0b11242f8c9e69a0d7cabd8c
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.35.13...v1.35.14
+
+Changelog: https://github.com/openai/openai-python/releases/tag/v1.35.14
 ---
- pkgs/applications/misc/gramps/default.nix | 4 ++--
+ pkgs/development/python-modules/openai/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
-index 5ecab79226c8..ba5bce3a0edb 100644
---- a/pkgs/applications/misc/gramps/default.nix
-+++ b/pkgs/applications/misc/gramps/default.nix
-@@ -23,7 +23,7 @@ let
-   inherit (pythonPackages) buildPythonApplication pythonOlder;
- in
- buildPythonApplication rec {
--  version = "5.2.2";
-+  version = "5.2.3";
-   pname = "gramps";
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 8e9eeb912d93..77ae8d099276 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -25,7 +25,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "openai";
+-  version = "1.35.13";
++  version = "1.35.14";
    pyproject = true;
  
-@@ -33,7 +33,7 @@ buildPythonApplication rec {
-     owner = "gramps-project";
-     repo = "gramps";
+   disabled = pythonOlder "3.7.1";
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     owner = "openai";
+     repo = "openai-python";
      rev = "refs/tags/v${version}";
--    hash = "sha256-umyc5G4p0GSEQEtq6sPUgtq1waNL1OW7iLxnf5dGcLc=";
-+    hash = "sha256-DfKKB+rgMGQ8HTqhCp11UTYLj3Fdd0B0v4a922GJ8L8=";
+-    hash = "sha256-oEXulUsppaSOUwonY61tYPm7f3homNrb+rOpm+c/M84=";
++    hash = "sha256-Kxaf5bOFvvX6qoCyCIyGaL8eDp3C7MXQdSziiCDrfRs=";
    };
  
-   patches = [
+   build-system = [

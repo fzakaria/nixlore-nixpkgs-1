@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python312Packages.irc: 20.4.1 -> 20.4.3
-Date: Tue, 14 May 2024 23:57:44 +0000
-Message-ID: <311795.patch.9835d7e5bce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] ecs-agent: 1.84.0 -> 1.85.0
+Date: Tue, 14 May 2024 23:57:45 +0000
+Message-ID: <311795.patch.653e50c7fd25@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/9835d7e5bce3c2c8b254a80327ced6e6c82007ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/653e50c7fd250812c2b3ac1c8ea9a5a322771cd7
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/irc/default.nix | 4 ++--
+ pkgs/applications/virtualization/ecs-agent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
-index b73810bf3b8a..7d6fa662f0c8 100644
---- a/pkgs/development/python-modules/irc/default.nix
-+++ b/pkgs/development/python-modules/irc/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/applications/virtualization/ecs-agent/default.nix b/pkgs/applications/virtualization/ecs-agent/default.nix
+index ea5857768077..c8d33acd307a 100644
+--- a/pkgs/applications/virtualization/ecs-agent/default.nix
++++ b/pkgs/applications/virtualization/ecs-agent/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "irc";
--  version = "20.4.1";
-+  version = "20.4.3";
-   format = "pyproject";
+ buildGoModule rec {
+   pname = "amazon-ecs-agent";
+-  version = "1.84.0";
++  version = "1.85.0";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-J1aYebrlzYmRwhfNy0ZRkNe08YpqJnSeSNBT/QtaUsw=";
-+    hash = "sha256-dXguOB679BBEP3kU/XTKF/vcRBTRTUjaVhSZ6wlY0AI=";
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "aws";
+     repo = pname;
+-    hash = "sha256-6Les4qio+ad10b172Xw5bwU2OZiLOjZZhaoNW0MYFzk=";
++    hash = "sha256-IP1kZ2hSe1IJBNVYybZa+PYav3gHQayNyin3aOQCJS8=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   vendorHash = null;

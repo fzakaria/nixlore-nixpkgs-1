@@ -1,35 +1,32 @@
 From: "khaled" <khaled@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: k3s: fails to start at aarch64-linux
-Date: Tue, 14 May 2024 19:25:16 +0000
-Message-ID: <295363.c2110988203@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 20:16:11 +0000
+Message-ID: <295363.c2111067083@nixpkgs.nixlore.dev>
 In-Reply-To: <295363@nixpkgs.nixlore.dev>
 References: <295363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2110988203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2111067083
 X-GitHub-Login: khaled
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Thanks @superherointj. I tried pasting in your config, including the `extraFlags`, and I still get the same errors mentioned in the bug description in my aarch64-linux VM...
-> 
-> As error is:
-> 
-> > nf_tables: Couldn't load match `mark'
-> 
-> Did you test disabling firewall?
+@superherointj 
 
-yes, no luck :(
-
-> > networking.firewall.enable = lib.mkForce false; # Not used, for test only.
+> Why K3s tests for `aarch64-linux` aren't failing in nixpkgs?
 > 
-> Did you test using `iptables`?
+
+I adapted the single-node test to my flake (using `nixosTest`) and ran it , and it actually passes.  But, I see the iptables-restore error message scroll by in the logs as the test runs.  I don't see the same error in [the latest hydra run](https://cache.nixos.org/log/1dx7cjjfz0iampnak4jr34v8csw1jgsk-vm-test-run-k3s-1.29.4%2Bk3s1-single-node.drv), however.
+
+> I have just executed your test (k3s-aarch64 repository) on a Raspberry Pi 4 and I cannot reproduce issue.
 > 
-> > services.k3s.package = pkgs.iptables-legacy;
+> I don't see a special configuration in my Raspberry Pi 4 host system to justify the difference.
+> 
+> Maybe there is a difference in how your host system (that is Darwin based) that is affecting things? Can you test it in some non-Darwin hosted Linux, instead?
+> 
+> Maybe a VM from cloud?
 
-yes, no luck :( 
+There could be a difference in the host.  Or it could have something to do with the way qemu runs on apple silicon?  I've tried this on multiple apple silicon macs and it fails.  It works just fine on x86_64-darwin machines.  I specifically need to run these VMs on Darwin, so, unfortunately even if it works on a non-Darwin machine, its not too useful to me :(
 
-> Also, rebase nixpkgs to master. (nix flake update) Because it is old (2024-02-10) by now. (Current is: 2024-05-12)
-
-tried this, no luck :(
+BTW, thanks for putting effort into this!

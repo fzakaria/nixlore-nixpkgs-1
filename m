@@ -1,15 +1,30 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: are the default arguments for the module system broken?
-Date: Tue, 14 May 2024 18:42:43 +0000
-Message-ID: <311709.closed.1715712163@nixpkgs.nixlore.dev>
-In-Reply-To: <311709@nixpkgs.nixlore.dev>
-References: <311709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-bigquery-storage: 2.24.0 -> 2.25.0
+Date: Tue, 14 May 2024 18:44:54 +0000
+Message-ID: <311710.c2110899138@nixpkgs.nixlore.dev>
+In-Reply-To: <311710@nixpkgs.nixlore.dev>
+References: <311710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311709
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311710#issuecomment-2110899138
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 311710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery-storage
+- python311Packages.google-cloud-bigquery-storage.dist
+- python311Packages.google-cloud-bigquery.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.google-cloud-bigquery
+- python312Packages.google-cloud-bigquery-storage
+- python312Packages.google-cloud-bigquery-storage.dist
+- python312Packages.google-cloud-bigquery.dist

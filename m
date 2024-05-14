@@ -1,17 +1,17 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
-Date: Tue, 14 May 2024 02:22:03 +0000
-Message-ID: <311198.c2109152422@nixpkgs.nixlore.dev>
-In-Reply-To: <311198@nixpkgs.nixlore.dev>
-References: <311198@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython
+Date: Tue, 14 May 2024 02:29:05 +0000
+Message-ID: <311390.c2109158453@nixpkgs.nixlore.dev>
+In-Reply-To: <311390@nixpkgs.nixlore.dev>
+References: <311390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#issuecomment-2109152422
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311390#issuecomment-2109158453
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have any idea how I can lock maybe overriding ?
+Just a correction to add: `libusbio` does not depend on systemd, that dependency is specific to Linux systems and is replaced with Apple libraries on Darwin. I am able to build and run `pynitrokey` from `nixos-unstable` and `nixos-23.11` on Mac without circumventing the supported systems check, however I do not get the above error.
 
-I believe it should just be a matter of changing the input from `python` to `python39`.
+Tested on Darwin 23.4.0, macOS 14.4.1

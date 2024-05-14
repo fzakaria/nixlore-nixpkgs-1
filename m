@@ -1,43 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute2: 6.8.0 -> 6.9.0
-Date: Tue, 14 May 2024 21:06:26 +0000
-Message-ID: <311749.patch.8af4bfe36200@nixpkgs.nixlore.dev>
-In-Reply-To: <311749@nixpkgs.nixlore.dev>
-References: <311749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dropbox: 11.36.2 -> 12.0.0
+Date: Tue, 14 May 2024 21:12:42 +0000
+Message-ID: <311742.c2111150994@nixpkgs.nixlore.dev>
+In-Reply-To: <311742@nixpkgs.nixlore.dev>
+References: <311742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311749/commits/8af4bfe3620098cc2789b70d3d09b729c2cd69c2
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311742#issuecomment-2111150994
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lore.kernel.org/netdev/20240513161732.4a4dd47a@hermes.local/T/
----
- pkgs/os-specific/linux/iproute/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 311742` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 597989c5a064..6422583493ce 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -6,17 +6,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "6.8.0";
-+  version = "6.9.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-A6bMo9cakI0fFfe0lb4rj+hR+UFFjcRmSQDX9F/PaM4=";
-+    hash = "sha256-L2Q9CeoRpKKgQ8kuK0abX3MijL8kGugGdgKW7Q7EE9A=";
-   };
- 
-   postPatch = ''
--    # Don't try to create /var/lib/arpd:
--    sed -e '/ARPDDIR/d' -i Makefile
--
-     substituteInPlace Makefile \
-       --replace "CC := gcc" "CC ?= $CC"
-   '';
+  6 packages failed to build:
+
+- baserow
+- baserow.dist
+- maestral (python311Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python311Packages.maestral.dist)
+
+  9 packages built:
+
+- authentik
+- git-annex-remote-dbx
+- git-annex-remote-dbx.dist
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.dropbox
+- python311Packages.dropbox.dist
+- python311Packages.dropbox.doc
+- tandoor-recipes

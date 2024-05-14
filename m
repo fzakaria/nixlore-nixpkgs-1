@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: use mesonCheckFlags
-Date: Tue, 14 May 2024 10:45:18 +0000
-Message-ID: <311613.rc1599799791@nixpkgs.nixlore.dev>
-In-Reply-To: <311613.patch.16c029cc9ab2@nixpkgs.nixlore.dev>
-References: <311613@nixpkgs.nixlore.dev> <311613.patch.16c029cc9ab2@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 10:46:13 +0000
+Message-ID: <311613.rc1599802011@nixpkgs.nixlore.dev>
+In-Reply-To: <311613.patch.da0cb25032c0@nixpkgs.nixlore.dev>
+References: <311613@nixpkgs.nixlore.dev> <311613.patch.da0cb25032c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311613#discussion_r1599799791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311613#discussion_r1599802011
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
-> @@ -91,11 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+> @@ -269,13 +269,7 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->  
->    # Prevents e-d-s add-contacts-stress-test from timing out
 > -  checkPhase = ''
 > -    runHook preCheck
-> -    meson test --timeout-multiplier 4
+> -
+> -    meson test --print-errorlogs
+> -
 > -    runHook postCheck
 > -  '';
-> +  mesonCheckFlags = [ "--timeout-multiplier" "4" ];
+> +  mesonCheckFlags = [ "--print-errorlogs" ];
 
-Could you please move the comment inside so that it does not get disconnected if more flags are added?
+Unrelated to this PR, I wonder if we should not have the setup hook do this by default. Unless one is building with `--keep-failed` the logs will be discarded, requiring building one more time when debugging.

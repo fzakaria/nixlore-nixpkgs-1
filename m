@@ -1,19 +1,17 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.35.0 -> 0.35.1
-Date: Tue, 14 May 2024 08:17:17 +0000
-Message-ID: <311501.c2109562423@nixpkgs.nixlore.dev>
-In-Reply-To: <311501@nixpkgs.nixlore.dev>
-References: <311501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.16.1 -> 1.16.2
+Date: Tue, 14 May 2024 08:18:37 +0000
+Message-ID: <311533.r2054621932@nixpkgs.nixlore.dev>
+In-Reply-To: <311533@nixpkgs.nixlore.dev>
+References: <311533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311501#issuecomment-2109562423
-X-GitHub-Login: nokazn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311533#pullrequestreview-2054621932
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311501` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- proto
+Reviewed-by: kilimnik <kilimnik@users.noreply.github.com>

@@ -1,39 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] awscli2: 2.17.5 -> 2.17.13
-Date: Tue, 14 May 2024 23:58:13 +0000
-Message-ID: <311795.patch.866f468a2b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] brave: 1.67.123 -> 1.67.134
+Date: Tue, 14 May 2024 23:58:14 +0000
+Message-ID: <311795.patch.bdf81d0b5fc8@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/866f468a2b06742b06bacb99fb8c592d9e6d0cf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/bdf81d0b5fc871872bffe1a650994e0a2d9c1374
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/awscli2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/brave/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index ff441ea316c6..4ba5c6cfc162 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -59,14 +59,14 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.17.5"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.17.13"; # N.B: if you change this, check if overrides are still up-to-date
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Y8qXAKEDW82dZSNx88X2PSPY88VkBgwK67Ya0hHk3tU=";
-+    hash = "sha256-hnD+2NE7gqbe99UQmRlHoPGdWZj0o2Buvk3kRR15tgI=";
-   };
- 
-   postPatch = ''
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index 13e1a71d45e0..abb49edcc0dc 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
+     if stdenv.isAarch64 then
+       {
+         pname = "brave";
+-        version = "1.67.123";
+-        url = "https://github.com/brave/brave-browser/releases/download/v1.67.123/brave-browser_1.67.123_arm64.deb";
+-        hash = "sha256-YcTwa1sTKpLn9O4/M11nrjgItD6ktug1GFw0tNcZplg=";
++        version = "1.67.134";
++        url = "https://github.com/brave/brave-browser/releases/download/v1.67.134/brave-browser_1.67.134_arm64.deb";
++        hash = "sha256-5wa4y+3PlcrT+U7xiPjkXqhpFz1rC+wyH6q9blmjaCI=";
+         platform = "aarch64-linux";
+       }
+     else if stdenv.isx86_64 then
+       {
+         pname = "brave";
+-        version = "1.67.123";
+-        url = "https://github.com/brave/brave-browser/releases/download/v1.67.123/brave-browser_1.67.123_amd64.deb";
+-        hash = "sha256-L9Jcug6HQxJ4E2C9p8BdwxkD75F2j+HaEmgjdrU9oEo=";
++        version = "1.67.134";
++        url = "https://github.com/brave/brave-browser/releases/download/v1.67.134/brave-browser_1.67.134_amd64.deb";
++        hash = "sha256-OJYPV3yJkqGh4OdX4lFZNrOxv33ysFQSTwYmlToXOq8=";
+         platform = "x86_64-linux";
+       }
+     else

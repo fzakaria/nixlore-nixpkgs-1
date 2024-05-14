@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] spicetify-cli: 2.36.14 -> 2.36.15
-Date: Tue, 14 May 2024 23:58:37 +0000
-Message-ID: <311795.patch.1859b7d8b0a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] malwoverview: 5.4.5 -> 6.0.0
+Date: Tue, 14 May 2024 23:58:38 +0000
+Message-ID: <311795.patch.00ce48f891e1@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/1859b7d8b0a3ac1aab1d8529e64a373da0bad6b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/00ce48f891e19183abac158ed294312f79f7e9c6
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spicetify-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/malwoverview/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spicetify-cli/package.nix b/pkgs/by-name/sp/spicetify-cli/package.nix
-index a2578f6687a0..b393ff872324 100644
---- a/pkgs/by-name/sp/spicetify-cli/package.nix
-+++ b/pkgs/by-name/sp/spicetify-cli/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/ma/malwoverview/package.nix b/pkgs/by-name/ma/malwoverview/package.nix
+index 02a5fc015162..664c99eeede9 100644
+--- a/pkgs/by-name/ma/malwoverview/package.nix
++++ b/pkgs/by-name/ma/malwoverview/package.nix
+@@ -5,14 +5,14 @@
  
- buildGoModule rec {
-   pname = "spicetify-cli";
--  version = "2.36.14";
-+  version = "2.36.15";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "malwoverview";
+-  version = "5.4.5";
++  version = "6.0.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "spicetify";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-F5fXTkUbpVwscM2GwMA/hSpe0ZVQU12Jb8I8dxuRzYc=";
-+    hash = "sha256-K3lhPeW6L9N9OljNn8e6iQqx4k4HX5A9mX7SUlv2IRw=";
+     owner = "alexandreborges";
+     repo = "malwoverview";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-8miPlWBQSOf153l70C4Ya7gWF6D/gTArzJ5FyR0nVwA=";
++    hash = "sha256-qwNWYwMkxnRczqc4QvniuqwDVgpSlNTVOpzbzYcoMFg=";
    };
  
--  vendorHash = "sha256-po0ZrIXtyK0txK+eWGZDEIGMI1/cwyLVsGUVnTaHKP0=";
-+  vendorHash = "sha256-i3xnf440lslzeDJ4pLLONqw8ACbdkKgPIhlPSuC1Vng=";
- 
-   ldflags = [
-     "-s -w"
+   pythonRemoveDeps = [

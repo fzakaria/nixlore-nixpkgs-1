@@ -1,38 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workout-tracker: 0.14.2 -> 0.14.3
-Date: Tue, 14 May 2024 05:38:22 +0000
-Message-ID: <311564.patch.50b11536db8f@nixpkgs.nixlore.dev>
-In-Reply-To: <311564@nixpkgs.nixlore.dev>
-References: <311564@nixpkgs.nixlore.dev>
+Subject: Swift target (x86_64-pc-linux-gnu) and compiled output (x86_64-unknown-linux-gnu) does not align
+Date: Tue, 14 May 2024 05:40:21 +0000
+Message-ID: <311565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311564/commits/50b11536db8f238bc1bedff0c44720202eb5751e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311565
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/workout-tracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Reposted from https://discourse.nixos.org/t/swift-target-x86-64-pc-linux-gnu-and-compiled-output-x86-64-unknown-linux-gnu-does-not-align/39393:
 
-diff --git a/pkgs/by-name/wo/workout-tracker/package.nix b/pkgs/by-name/wo/workout-tracker/package.nix
-index d22ebbe3aba6..ab15fced522c 100644
---- a/pkgs/by-name/wo/workout-tracker/package.nix
-+++ b/pkgs/by-name/wo/workout-tracker/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "workout-tracker";
--  version = "0.14.2";
-+  version = "0.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "jovandeginste";
-     repo = "workout-tracker";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hQPBptpsxksfILZXXAVIcFf+W7Eea3pcgnndHY4mO9c=";
-+    hash = "sha256-NGj3W6SYZauaAhMinPzsSXM8Dqy+B+am985JJjh6xTs=";
-   };
- 
-   vendorHash = null;
+> When I run `swift --version`, I get:
+>
+> ```
+> <unknown>:0: warning: glibc not found for 'x86_64-pc-linux-gnu'; C stdlib may be unavailable
+> Swift version 5.8 (swift-5.8-RELEASE)
+> Target: x86_64-pc-linux-gnu
+> ```
+>
+> and when trying to compile my program, get:
+>
+> ```
+> <unknown>:0: error: could not find module '_Concurrency' for target 'x86_64-pc-linux
+> ```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1.  Follow the [documentation](https://nixos.org/manual/nixpkgs/unstable/#swift) and run `nix-shell -p swift --run 'swiftc -' <<< 'print("Hello world!")'`
+```
+<unknown>:0: error: could not find module '_Concurrency' for target 'x86_64-pc-linux-gnu'; found: x86_64-unknown-linux-gnu, at: /nix/store/hfbzr5nzd2h90fs7ymbxvk505bcgynsi-swift-5.8-lib/lib/swift/linux/_Concurrency.swiftmodule
+```
+### Expected behavior
+Swift builds an executable `./main`, which, when run, prints "Hello world!".
+
+### Additional context
+[Adding swift to `enviroment.systemPackages` in NixOS configuration](https://discourse.nixos.org/t/swift-target-x86-64-pc-linux-gnu-and-compiled-output-x86-64-unknown-linux-gnu-does-not-align/39393/2) seems to be a workaround.
+
+### Notify maintainers
+
+@dtzWill @trepetti @dduan @trundle @stephank
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[chuang@hawthorn:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240507.b211b39`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/f0ssy3p6898x9k880l23mhd0fl6rvrb2-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311565

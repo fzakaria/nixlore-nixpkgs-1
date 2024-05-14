@@ -1,29 +1,27 @@
-From: "Patka" <patka@patka.dev>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trayscale: restrict to linux platform
-Date: Tue, 14 May 2024 10:33:21 +0000
-Message-ID: <311622.patch.b03b5dcd8efa@nixpkgs.nixlore.dev>
-In-Reply-To: <311622@nixpkgs.nixlore.dev>
-References: <311622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgnord: add platforms.linux to meta
+Date: Tue, 14 May 2024 10:34:26 +0000
+Message-ID: <311603.rc1599786832@nixpkgs.nixlore.dev>
+In-Reply-To: <311603.rc1599780137@nixpkgs.nixlore.dev>
+References: <311603@nixpkgs.nixlore.dev> <311603.rc1599780137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311622/commits/b03b5dcd8efa961b2bf2e5c148edfa811c5c8fbe
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311603#discussion_r1599786832
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/trayscale/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/networking/wgnord/default.nix b/pkgs/applications/networking/wgnord/default.nix
+> @@ -55,12 +55,13 @@ resholve.mkDerivation rec {
+> [...]
+>    };
+>  
+> -  meta = with lib; {
+> +  meta = {
+>      description = "A NordVPN Wireguard (NordLynx) client in POSIX shell";
+>      homepage = "https://github.com/phirecc/wgnord";
+>      changelog = "https://github.com/phirecc/wgnord/releases/tag/v${version}";
+> -    maintainers = with lib.maintainers; [ urandom ];
 
-diff --git a/pkgs/applications/networking/trayscale/default.nix b/pkgs/applications/networking/trayscale/default.nix
-index 72b204e11f8e..e6960e298713 100644
---- a/pkgs/applications/networking/trayscale/default.nix
-+++ b/pkgs/applications/networking/trayscale/default.nix
-@@ -52,5 +52,6 @@ buildGoModule rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ patka ];
-     mainProgram = "trayscale";
-+    platforms = platforms.linux;
-   };
- }
+Is `with lib.maintainers;` also bad?

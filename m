@@ -1,47 +1,55 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] famistudio: 4.1.3 -> 4.2.0
-Date: Tue, 14 May 2024 06:12:20 +0000
-Message-ID: <311569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] famistudio: 4.1.3 -> 4.2.0
+Date: Tue, 14 May 2024 06:12:21 +0000
+Message-ID: <311569.patch.bce1863bc9f2@nixpkgs.nixlore.dev>
+In-Reply-To: <311569@nixpkgs.nixlore.dev>
+References: <311569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311569/commits/bce1863bc9f2bc3da9dea7637af01cf65d96a316
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/famistudio/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311569
-base-commit: be4e943d73266c7bc5b7ef3494243a20bf635e04
+diff --git a/pkgs/applications/audio/famistudio/default.nix b/pkgs/applications/audio/famistudio/default.nix
+index 7d738065ce3a..3d7b0563ac22 100644
+--- a/pkgs/applications/audio/famistudio/default.nix
++++ b/pkgs/applications/audio/famistudio/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , buildDotnetModule
++, dotnetCorePackages
+ , callPackage
+ , fetchFromGitHub
+ , ffmpeg
+@@ -22,13 +23,13 @@ let
+ in
+ buildDotnetModule rec {
+   pname = "famistudio";
+-  version = "4.1.3";
++  version = "4.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "BleuBleu";
+     repo = "FamiStudio";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-bryxhminkrTVe5qhGeMStZp3NTHBREXrsUlyQkfPkao=";
++    hash = "sha256-ydEWLL05B86672j3MVo/90tgDHg8FJ2EZaesqrBZy4A=";
+   };
+ 
+   postPatch = let
+@@ -85,6 +86,8 @@ buildDotnetModule rec {
+ 
+   projectFile = "FamiStudio/${csprojName}.csproj";
+   nugetDeps = ./deps.nix;
++  dotnet-sdk = dotnetCorePackages.sdk_7_0;
++  dotnet-runtime = dotnetCorePackages.runtime_7_0;
+ 
+   executables = [ "FamiStudio" ];
+ 

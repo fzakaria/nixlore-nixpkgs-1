@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "iosmanthus" <iosmanthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Zero_Hydra_Failures?=
-Date: Tue, 14 May 2024 06:28:04 +0000
-Message-ID: <309482.c2109383760@nixpkgs.nixlore.dev>
-In-Reply-To: <309482@nixpkgs.nixlore.dev>
-References: <309482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat-uos: 1.0.0.238 -> 1.0.0.241
+Date: Tue, 14 May 2024 06:35:41 +0000
+Message-ID: <309435.c2109393370@nixpkgs.nixlore.dev>
+In-Reply-To: <309435@nixpkgs.nixlore.dev>
+References: <309435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309482#issuecomment-2109383760
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309435#issuecomment-2109393370
+X-GitHub-Login: iosmanthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reported it earlier on chat and @dasJ fixed it already.
+LGTM. I have tested it in my flake, everything seems fine.

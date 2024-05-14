@@ -1,35 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] vunnel: fix build
-Date: Tue, 14 May 2024 23:58:15 +0000
-Message-ID: <311795.patch.0ccd244a8dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] chromedriver: 126.0.6478.126 -> 126.0.6478.182
+Date: Tue, 14 May 2024 23:58:16 +0000
+Message-ID: <311795.patch.8be3a256fd28@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/0ccd244a8dfd807a3aa49aa02ceee0cb44843dba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/8be3a256fd28c58ce188aef8e23643a383950587
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vu/vunnel/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/vu/vunnel/package.nix b/pkgs/by-name/vu/vunnel/package.nix
-index 53df74f8533c..49ca6562f59e 100644
---- a/pkgs/by-name/vu/vunnel/package.nix
-+++ b/pkgs/by-name/vu/vunnel/package.nix
-@@ -18,11 +18,11 @@ python3.pkgs.buildPythonApplication rec {
-   };
- 
-   pythonRelaxDeps = [
-+    "defusedxml"
-     "ijson"
-     "sqlalchemy"
-   ];
- 
--
-   build-system = with python3.pkgs; [
-     poetry-core
-     poetry-dynamic-versioning
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 7a6ad1abca4d..6dcfdf0e8b5e 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,11 +1,11 @@
+ {
+   stable = {
+     chromedriver = {
+-      hash_darwin = "sha256-154JPXP5qCM94zQRkRSvPKk6RGIhani7FUwOXgIwUZ0=";
++      hash_darwin = "sha256-YdQgrcTgyGtSfT6wBedSfBt40DaK3fG+uvB0yanvROU=";
+       hash_darwin_aarch64 =
+-        "sha256-HButB8+2DRiaazyBiT3643sBLaauRAZ1rvmEtt8Whac=";
+-      hash_linux = "sha256-6P9K6XTByonHaZYvOP+jTGizkmVdS8Ryn8UwV4BMGdQ=";
+-      version = "126.0.6478.126";
++        "sha256-ht7LoA4ibEcWuXOk+JimCN0sjjPomHBcO8IZFNnMauk=";
++      hash_linux = "sha256-VeCNeBKsKZ2bEM6Z9lJJaBVRjS1pW2gK2DMvmghfNEA=";
++      version = "126.0.6478.182";
+     };
+     deps = {
+       gn = {

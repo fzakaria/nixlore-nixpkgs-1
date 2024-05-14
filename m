@@ -1,17 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xervon" <xervon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.9.5 -> 0.10.0
-Date: Tue, 14 May 2024 14:26:44 +0000
-Message-ID: <311047.c2110390160@nixpkgs.nixlore.dev>
-In-Reply-To: <311047@nixpkgs.nixlore.dev>
-References: <311047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xairedit: init at 1.8.1
+Date: Tue, 14 May 2024 18:33:37 +0000
+Message-ID: <310943.rc1600483628@nixpkgs.nixlore.dev>
+In-Reply-To: <310943.rc1597551595@nixpkgs.nixlore.dev>
+References: <310943@nixpkgs.nixlore.dev> <310943.rc1597551595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311047#issuecomment-2110390160
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310943#discussion_r1600483628
+X-GitHub-Login: xervon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage I looked at the nvimpager test failure with the latest neovim and it looks like they changed the default colorscheme. My tests depend on that so they fail. Sadly the name "vim" which is used for the legacy scheme in v0.10 is not available in v0.9 so I will have to hack around a bit to fix that. I might also just drop v0.9 and only support v0.10 for simplicity (but obviously only after 0.10 is released). I have to think about it and see when I find the time.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -35613,6 +35613,8 @@ with pkgs;
+>  
+>    x42-plugins = callPackage ../applications/audio/x42-plugins { };
+>  
+> +  xairedit = callPackage ../applications/audio/midas/xairedit.nix { };
 
-Ok, so the failure of `nvimpager` should not be a blocker to merging this PR then. You will take care of fixing it after the fact right ?
+How would I move this to the by-name architecture? Considering this is using a helper function to generate multiple packages with different names (x32mixer, m32mixer, xairmixer) and as far as I understood the by-name architecture you're only supposed to use files from that package's directory (or you can't use files outside that directory)?

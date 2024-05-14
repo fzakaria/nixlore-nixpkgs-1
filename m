@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pgbouncer: add services.pgbouncer.settings option
-Date: Tue, 14 May 2024 12:50:39 +0000
-Message-ID: <308700.rc1599974999@nixpkgs.nixlore.dev>
-In-Reply-To: <308700.patch.bfb9d1825d54@nixpkgs.nixlore.dev>
-References: <308700@nixpkgs.nixlore.dev> <308700.patch.bfb9d1825d54@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luajitPackages.luatext, lua51Packages.luatext, lua52Packages.luatext, lua53Packages.luatext, lua54Packages.luatext: init at 2024-05-04
+Date: Tue, 14 May 2024 13:34:06 +0000
+Message-ID: <309030.c2110261886@nixpkgs.nixlore.dev>
+In-Reply-To: <309030@nixpkgs.nixlore.dev>
+References: <309030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308700#discussion_r1599974999
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309030#issuecomment-2110261886
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/pgbouncer.nix b/nixos/modules/services/databases/pgbouncer.nix
-> @@ -1,543 +1,58 @@
-> [...]
-> -    # Authentication settings
-> -    authType = mkOption {
-> -      type = types.enum [ "cert" "md5" "scram-sha-256" "plain" "trust" "any" "hba" "pam" ];
-> -      default = "md5";
-> +    settings = lib.mkOption {
-> +      type = settingsFormat.type;
-> +      default = { };
->        description = ''
+Result of `nixpkgs-review pr 309030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think it would be worth to keep some key settings to have them show up in search.nixos.org and have the types documented.
+  5 packages built:
+
+- lua51Packages.luatext
+- luaPackages.luatext (lua52Packages.luatext)
+- lua53Packages.luatext
+- lua54Packages.luatext
+- luajitPackages.luatext

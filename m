@@ -1,51 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "pkgsMusl.libeatmydata: fix build"
-Date: Tue, 14 May 2024 09:52:45 +0000
-Message-ID: <311616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "pkgsMusl.libeatmydata: fix build"
+Date: Tue, 14 May 2024 09:52:46 +0000
+Message-ID: <311616.patch.9c999054b875@nixpkgs.nixlore.dev>
+In-Reply-To: <311616@nixpkgs.nixlore.dev>
+References: <311616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311616/commits/9c999054b875d9032a34e7c912168cc9dedc96bd
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This reverts commit c988fcc9b0cffbd2684e996d77a871f32741b3b8.
 
-The patch is no longer necessary since upstream commit https://github.com/stewartsmith/libeatmydata/commit/1d06f46 ("Fix compile error with musl libc").
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The patch is no longer necessary since upstream commit
+1d06f46 ("Fix compile error with musl libc").
 ---
+ pkgs/development/libraries/libeatmydata/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311616
-base-commit: 714b1db7b5ca0c7f4c36c70e5a291cd4b93ecb22
+diff --git a/pkgs/development/libraries/libeatmydata/default.nix b/pkgs/development/libraries/libeatmydata/default.nix
+index 7be484538ab1..2a76731829a7 100644
+--- a/pkgs/development/libraries/libeatmydata/default.nix
++++ b/pkgs/development/libraries/libeatmydata/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch2
+ , autoreconfHook
+ , strace
+ , which
+@@ -18,14 +17,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-0lrYDW51/KSr809whGwg9FYhzcLRfmoxipIgrK1zFCc=";
+   };
+ 
+-  patches = [
+-    # Fixes "error: redefinition of 'open'" on musl
+-    (fetchpatch2 {
+-      url = "https://raw.githubusercontent.com/void-linux/void-packages/861ac185a6b60134292ff93d40e40b5391d0aa8e/srcpkgs/libeatmydata/patches/musl.patch";
+-      hash = "sha256-MZfTgf2Qn94UpPlYNRM2zK99iKQorKQrlbU5/1WJhJM=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs .
+   '';

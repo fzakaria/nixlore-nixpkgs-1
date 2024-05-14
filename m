@@ -1,13 +1,13 @@
-From: "Tommimon" <Tommimon@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mcontrolcenter: init at 0.4.1
-Date: Tue, 14 May 2024 16:33:59 +0000
-Message-ID: <306216.rc1600340780@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 16:40:26 +0000
+Message-ID: <306216.rc1600349651@nixpkgs.nixlore.dev>
 In-Reply-To: <306216.rc1597637748@nixpkgs.nixlore.dev>
 References: <306216@nixpkgs.nixlore.dev> <306216.rc1597637748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216#discussion_r1600340780
-X-GitHub-Login: Tommimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216#discussion_r1600349651
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-Is using `lib.licenses.gpl3Plus`, `lib.platforms.linux` and `lib.maintainers.Tommimon` instead of `with lib;` an acceptable solution?
+yeah thats pretty much the recommended solution too

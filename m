@@ -1,15 +1,28 @@
-From: "python-coding-404" <python-coding-404@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mingw-w64 Packages
-Date: Tue, 14 May 2024 15:44:24 +0000
-Message-ID: <310055.c2110568237@nixpkgs.nixlore.dev>
-In-Reply-To: <310055@nixpkgs.nixlore.dev>
-References: <310055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.filedate: init at 3.0
+Date: Tue, 14 May 2024 15:46:39 +0000
+Message-ID: <309885.rc1600274323@nixpkgs.nixlore.dev>
+In-Reply-To: <309885.rc1595668816@nixpkgs.nixlore.dev>
+References: <309885@nixpkgs.nixlore.dev> <309885.rc1595668816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310055#issuecomment-2110568237
-X-GitHub-Login: python-coding-404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309885#discussion_r1600274323
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok
+> diff --git a/pkgs/development/python-modules/filedate/default.nix b/pkgs/development/python-modules/filedate/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +      --replace-fail 'desc = open("../ReadMe.md", encoding = "UTF-8").read().rstrip()' 'desc = open("ReadMe.md", encoding = "UTF-8").read().rstrip()'
+> +
+> +    # Disable renaming "filedate" dir back to "src"
+> +    substituteInPlace setup.py \
+> +      --replace-fail "if os.path.exists(__title__):" ""
+> +    substituteInPlace setup.py \
+> +      --replace-fail "	os.rename(__title__, directory)" ""
+> +  '';
+
+Ah, yes, please try `sourceRoot`.
+The readme should already be in the right place.

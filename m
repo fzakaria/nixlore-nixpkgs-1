@@ -1,26 +1,37 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama 0.1.31 -> 0.1.33
-Date: Tue, 14 May 2024 10:56:57 +0000
-Message-ID: <309330.c2109899898@nixpkgs.nixlore.dev>
-In-Reply-To: <309330@nixpkgs.nixlore.dev>
-References: <309330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckstation: 0.1-6292 -> 0.1-6658
+Date: Tue, 14 May 2024 13:58:51 +0000
+Message-ID: <309064.rc1600096056@nixpkgs.nixlore.dev>
+In-Reply-To: <309064.rc1595249685@nixpkgs.nixlore.dev>
+References: <309064@nixpkgs.nixlore.dev> <309064.rc1595249685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309330#issuecomment-2109899898
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309064#discussion_r1600096056
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volfyd I tested these changes with 0.1.37, but it doesn't appear to work for me; I'm not sure if I'm doing something wrong. My changes are in [this branch](https://github.com/abysssol/nixpkgs/tree/ollama-update-0.1.37). I did test with `rocmClang` included as well like your diff, that didn't work either.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2664,7 +2664,21 @@ with pkgs;
+> [...]
+>    };
+>  
+> -  duckstation = qt6Packages.callPackage ../applications/emulators/duckstation { };
+> +  duckstation = callPackage ../by-name/du/duckstation/package.nix {
+> +    shaderc = shaderc.overrideAttrs (old: {
+> +      patches = (old.patches or [ ]) ++ [
+> +        (fetchpatch {
+> +          url = "file://${duckstation.src}/scripts/shaderc-changes.patch";
 
-Ollama does run, but doesn't detect the libraries. This is the relevant section of ollama's debug logs. I also confirmed that only the cpu is used when actually running a model.
-```
-time=2024-05-14T06:38:09.748-04:00 level=INFO source=routes.go:1052 msg="Listening on 127.0.0.1:11434 (version 0.1.37)"
-time=2024-05-14T06:38:09.753-04:00 level=INFO source=payload.go:30 msg="extracting embedded files" dir=/tmp/ollama902218830/runners
-time=2024-05-14T06:38:09.869-04:00 level=INFO source=payload.go:44 msg="Dynamic LLM libraries [cpu cpu_avx cpu_avx2 rocm]"
-time=2024-05-14T06:38:09.869-04:00 level=WARN source=amd_linux.go:48 msg="ollama recommends running the https://www.amd.com/en/support/linux-drivers" error="amdgpu version file missing: /sys/module/amdgpu/version stat /sys/module/amdgpu/version: no such file or directory"
-time=2024-05-14T06:38:09.870-04:00 level=WARN source=amd_linux.go:346 msg="amdgpu detected, but no compatible rocm library found.  Either install rocm v6, or follow manual install instructions at https://github.com/ollama/ollama/blob/main/docs/linux.md#manual-install"
-time=2024-05-14T06:38:09.870-04:00 level=WARN source=amd_linux.go:278 msg="unable to verify rocm library, will use cpu" error="no suitable rocm found, falling back to CPU"
-time=2024-05-14T06:38:09.870-04:00 level=INFO source=types.go:71 msg="inference compute" id=0 library=cpu compute="" driver=0.0 name="" total="62.0 GiB" available="2.6 GiB"
-```
+The only technical consideration I will stand upon, is to not put so many details in `all-packages.nix`, and avoid editing it as much as possible (only removing lines is OK of course). I tried to explain how your personal philosophy/vision/ideals imprison you, and don't help you get away from `all-packages.nix`, IMO for no good reason.
+
+I don't mind blocking this PR in order to avoid adding so many lines to `all-packages.nix`. If you had come upon a different reviewer with merge permission that wouldn't have minded this, my world wouldn't have collapsed, but since I'm already a bit invested in this PR, I'm willing to stand on this principle.
+
+> If you are to cite precedents, then I can cite occurrences similar to mine:
+
+That example was written before we had `pkgs/by-name` - before we officially agreed upon to avoid as much as possible modifying `all-packages.nix`.
+
+Besides my above comment, I won't continue the discussion, as I have nothing left to add. I feel you prefer misunderstanding me, instead of acknowledge the subtleties I am trying to layout for you, to help you with your PR.
+
+I wish you best of luck in your future contribution to Nixpkgs, and I hope you'd get along with the community by abandoning your ideals a bit :).

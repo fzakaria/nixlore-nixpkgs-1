@@ -1,15 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flix: 0.46.0 -> 0.47.0
-Date: Tue, 14 May 2024 17:14:53 +0000
-Message-ID: <311648.merged.1715706893@nixpkgs.nixlore.dev>
-In-Reply-To: <311648@nixpkgs.nixlore.dev>
-References: <311648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 1.9.0 -> 1.9.1
+Date: Tue, 14 May 2024 17:15:02 +0000
+Message-ID: <311647.merged.1715706902@nixpkgs.nixlore.dev>
+In-Reply-To: <311647@nixpkgs.nixlore.dev>
+References: <311647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311647
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc1ae0085afb3c68b41ce247e36182116032d645.
+Merged into master as 9179dcb85960154a3ba041792e8018a8ee0cb7c7.

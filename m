@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tartan: 0.3.0-unstable-2021-12-13 -> 0.3.0-unstable-2023-10-11
-Date: Tue, 14 May 2024 10:54:15 +0000
-Message-ID: <311443.merged.1715684055@nixpkgs.nixlore.dev>
-In-Reply-To: <311443@nixpkgs.nixlore.dev>
-References: <311443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.webdataset: 0.2.88 -> 0.2.90
+Date: Tue, 14 May 2024 11:10:34 +0000
+Message-ID: <311505.c2109926608@nixpkgs.nixlore.dev>
+In-Reply-To: <311505@nixpkgs.nixlore.dev>
+References: <311505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311443
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311505#issuecomment-2109926608
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fa65181a64a65b77922fc2b84f3421d756090b0.
+aarch64-darwin build broken because of build error in pillow-heif, fix in #311623

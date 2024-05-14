@@ -1,15 +1,15 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsnip: init at unstable-2022-08-02
-Date: Mon, 13 May 2024 18:13:32 +0000
-Message-ID: <284091.closed.1715624012@nixpkgs.nixlore.dev>
-In-Reply-To: <284091@nixpkgs.nixlore.dev>
-References: <284091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] ruby-modules/gem-config: make prometheus-client-mmap not have a rustc runtime dependency
+Date: Tue, 14 May 2024 06:25:25 +0000
+Message-ID: <284503.c2109380602@nixpkgs.nixlore.dev>
+In-Reply-To: <284503@nixpkgs.nixlore.dev>
+References: <284503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284091
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284503#issuecomment-2109380602
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ajs124 is this still relevant?

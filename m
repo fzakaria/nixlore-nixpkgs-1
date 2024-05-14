@@ -1,32 +1,32 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ncbi-datasets
-Date: Tue, 14 May 2024 11:18:01 +0000
-Message-ID: <311630@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_qemacs_5.4.1c_=E2=86=92_6.1.1c?=
+Date: Tue, 14 May 2024 11:21:01 +0000
+Message-ID: <311631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311630
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311631
+X-GitHub-Login: antoniocorbi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+- Package name:
+qemacs
 
-NCBI Datasets is a resource that lets you easily gather data from across NCBI databases. You can use it to find and download sequence, annotation, and metadata for genes and genomes using our command-line interface (CLI) tools or [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/) web interface.
+- Latest released version:
+6.1.1c
 
-**Metadata**
+- [ x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-* homepage URL: https://www.ncbi.nlm.nih.gov/datasets
-* source URL: https://github.com/ncbi/datasets
-* license: publicDomain
-* platforms: linux
+There's a pull request for 6.1.1b, but there's even a newer version.
+
+**Notify maintainers**
+
+Ingo Blechschmidt, iblech@speicherleck.de
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/311630
+GitHub: https://github.com/NixOS/nixpkgs/issues/311631

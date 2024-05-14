@@ -1,240 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.argilla: format with nixfmt
-Date: Tue, 14 May 2024 21:38:29 +0000
-Message-ID: <311753.patch.b8b69c7cee90@nixpkgs.nixlore.dev>
-In-Reply-To: <311753@nixpkgs.nixlore.dev>
-References: <311753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] katawa-shoujo-re-engineered: 1.4.4 -> 1.4.7
+Date: Tue, 14 May 2024 21:39:56 +0000
+Message-ID: <311754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311753/commits/b8b69c7cee909df1354ab179786c9487759df43a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311754
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/argilla/default.nix        | 192 +++++++++---------
- 1 file changed, 97 insertions(+), 95 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/argilla/default.nix b/pkgs/development/python-modules/argilla/default.nix
-index 101f7e228496..2d2e25a83ed5 100644
---- a/pkgs/development/python-modules/argilla/default.nix
-+++ b/pkgs/development/python-modules/argilla/default.nix
-@@ -1,63 +1,64 @@
--{ lib
--, aiofiles
--, aiosqlite
--, alembic
--, asyncpg
--, backoff
--, brotli-asgi
--, buildPythonPackage
--, cleanlab
--, datasets
--, deprecated
--, elasticsearch8
--, evaluate
--, factory-boy
--, faiss
--, fastapi
--, fetchFromGitHub
--, flyingsquid
--, greenlet
--, httpx
--, huggingface-hub
--, luqum
--, monotonic
--, numpy
--, openai
--, opensearch-py
--, packaging
--, pandas
--, passlib
--, peft
--, pgmpy
--, plotly
--, prodict
--, psutil
--, psycopg2
--, pydantic
--, pytest-asyncio
--, pytest-mock
--, pytestCheckHook
--, python-jose
--, python-multipart
--, pythonOlder
--, pythonRelaxDepsHook
--, pyyaml
--, rich
--, schedule
--, scikit-learn
--, sentence-transformers
--, seqeval
--, setuptools
--, smart-open
--, snorkel
--, spacy
--, spacy-transformers
--, sqlalchemy
--, tqdm
--, transformers
--, typer
--, uvicorn
--, wrapt
-+{
-+  lib,
-+  aiofiles,
-+  aiosqlite,
-+  alembic,
-+  asyncpg,
-+  backoff,
-+  brotli-asgi,
-+  buildPythonPackage,
-+  cleanlab,
-+  datasets,
-+  deprecated,
-+  elasticsearch8,
-+  evaluate,
-+  factory-boy,
-+  faiss,
-+  fastapi,
-+  fetchFromGitHub,
-+  flyingsquid,
-+  greenlet,
-+  httpx,
-+  huggingface-hub,
-+  luqum,
-+  monotonic,
-+  numpy,
-+  openai,
-+  opensearch-py,
-+  packaging,
-+  pandas,
-+  passlib,
-+  peft,
-+  pgmpy,
-+  plotly,
-+  prodict,
-+  psutil,
-+  psycopg2,
-+  pydantic,
-+  pytest-asyncio,
-+  pytest-mock,
-+  pytestCheckHook,
-+  python-jose,
-+  python-multipart,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  pyyaml,
-+  rich,
-+  schedule,
-+  scikit-learn,
-+  sentence-transformers,
-+  seqeval,
-+  setuptools,
-+  smart-open,
-+  snorkel,
-+  spacy,
-+  spacy-transformers,
-+  sqlalchemy,
-+  tqdm,
-+  transformers,
-+  typer,
-+  uvicorn,
-+  wrapt,
- # , flair
- # , setfit
- # , spacy-huggingface-hub
-@@ -87,13 +88,9 @@ buildPythonPackage rec {
-     "wrapt"
-   ];
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
- 
-   dependencies = [
-     httpx
-@@ -111,32 +108,39 @@ buildPythonPackage rec {
-   ];
- 
-   passthru.optional-dependencies = {
--    server = [
--      aiofiles
--      aiosqlite
--      alembic
--      brotli-asgi
--      elasticsearch8
--      fastapi
--      greenlet
--      luqum
--      opensearch-py
--      passlib
--      psutil
--      python-jose
--      python-multipart
--      pyyaml
--      scikit-learn
--      smart-open
--      sqlalchemy
--      uvicorn
--    ] ++
--      elasticsearch8.optional-dependencies.async ++
--      uvicorn.optional-dependencies.standard ++
--      python-jose.optional-dependencies.cryptography ++
--      passlib.optional-dependencies.bcrypt;
--    postgresql = [ asyncpg psycopg2 ];
--    listeners = [ schedule prodict ];
-+    server =
-+      [
-+        aiofiles
-+        aiosqlite
-+        alembic
-+        brotli-asgi
-+        elasticsearch8
-+        fastapi
-+        greenlet
-+        luqum
-+        opensearch-py
-+        passlib
-+        psutil
-+        python-jose
-+        python-multipart
-+        pyyaml
-+        scikit-learn
-+        smart-open
-+        sqlalchemy
-+        uvicorn
-+      ]
-+      ++ elasticsearch8.optional-dependencies.async
-+      ++ uvicorn.optional-dependencies.standard
-+      ++ python-jose.optional-dependencies.cryptography
-+      ++ passlib.optional-dependencies.bcrypt;
-+    postgresql = [
-+      asyncpg
-+      psycopg2
-+    ];
-+    listeners = [
-+      schedule
-+      prodict
-+    ];
-     integrations = [
-       cleanlab
-       datasets
-@@ -177,9 +181,7 @@ buildPythonPackage rec {
-     factory-boy
-   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
--  disabledTestPaths = [
--    "tests/server/datasets/test_dao.py"
--  ];
-+  disabledTestPaths = [ "tests/server/datasets/test_dao.py" ];
- 
-   meta = with lib; {
-     description = "Open-source data curation platform for LLMs";
+Update the sources to the last version.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311754
+base-commit: f0ffef50494f1e45800f593c65cb593dcb80b0de

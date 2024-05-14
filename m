@@ -1,18 +1,25 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: feishu
-Date: Tue, 14 May 2024 12:20:53 +0000
-Message-ID: <311368.c2110062332@nixpkgs.nixlore.dev>
-In-Reply-To: <311368@nixpkgs.nixlore.dev>
-References: <311368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: fix tailscale ssh
+Date: Tue, 14 May 2024 12:28:00 +0000
+Message-ID: <311176.rc1599941459@nixpkgs.nixlore.dev>
+In-Reply-To: <311176.rc1599382630@nixpkgs.nixlore.dev>
+References: <311176@nixpkgs.nixlore.dev> <311176.rc1599382630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311368#issuecomment-2110062332
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311176#discussion_r1599941459
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It gives 404 to me without the `/obj/`
+> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+> @@ -24,6 +25,16 @@ buildGoModule {
+>      rev = "v${version}";
+>      hash = "sha256-1Yt8W/UanAghaElGiD+z7BKeV/Ge+OElA+B9yBnu3vw=";
+>    };
+> +
+> +  patches = [
+> +    # Fix "tailscale ssh" when built with ts_include_cli tag
+> +    # https://github.com/tailscale/tailscale/pull/12109
 
-Oops! Try `curl -sf "https://www.feishu.cn/api/package_info?platform=12" | jq -r '.data.download_link' | sed 's/lf[0-9]*-ug-sign.feishucdn.com/sf3-cn.feishucdn.com\/obj/;s/?.*$//'` instead :sweat_smile: 
-Yes, sed is very hard to read but it's a lot simpler than doing it in jq
+This is a none security relevant change and we understand the underlying issue pretty well, so we don't necessarily need the upstream review.

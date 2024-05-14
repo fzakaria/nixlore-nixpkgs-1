@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Inky editor
-Date: Mon, 13 May 2024 21:43:51 +0000
-Message-ID: <309024.reopened.1715636631@nixpkgs.nixlore.dev>
-In-Reply-To: <309024@nixpkgs.nixlore.dev>
-References: <309024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php82Extensions.opentelemetry: 1.0.2 -> 1.0.3
+Date: Tue, 14 May 2024 06:41:18 +0000
+Message-ID: <308947.closed.1715668878@nixpkgs.nixlore.dev>
+In-Reply-To: <308947@nixpkgs.nixlore.dev>
+References: <308947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309024
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308947
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

@@ -1,15 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "f4z3r" <f4z3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luajitPackages.sofa: init at 2024-04-30
-Date: Tue, 14 May 2024 13:51:52 +0000
-Message-ID: <308073.c2110303220@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 18:45:15 +0000
+Message-ID: <308073.c2110900333@nixpkgs.nixlore.dev>
 In-Reply-To: <308073@nixpkgs.nixlore.dev>
 References: <308073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308073#issuecomment-2110303220
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308073#issuecomment-2110900333
+X-GitHub-Login: f4z3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-didn't realize you were the author ^^'' I merged the dependency so you can update this. Looks like you already have busted tests so that's great. I am a bit hesitant to merge a 0-star software with a request by the author but the screenshots look good and I now want to make it work. Does sofa bring the fading in screenshots or is it some external wayland process ?
+Sofa uses `rofi` (x11, not wayland) for the prompting (or you can configure it to use `fzf` instead, or use xwayland for rofi). The look and feel of the program is then based on your personal rofi configuration. `sofa` just patches the commands together, does the parameter substitution, default injections, etc. So when you want to try it out, you will need to either have `rofi` or `fzf` on your system (and configure `sofa` accordingly when using `fzf`).
+
+> Does sofa bring the fading in screenshots or is it some external wayland process ?
+
+I am not sure what you are asking here. If you are talking about the fading in and out of the prompt windows, that is defined based on your compositor.
+
+Regarding the star count: Yeah I know. It is a very new software project, and I don't advertise about such stuff. But I might give it a go, since everyone I have shown it so far has ended up using it.
+
+I will update the PR to use the newest version with the `luatext` dependency asap.

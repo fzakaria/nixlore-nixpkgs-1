@@ -1,47 +1,50 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] katawa-shoujo-re-engineered: 1.4.4 -> 1.4.7
-Date: Tue, 14 May 2024 21:39:56 +0000
-Message-ID: <311754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] katawa-shoujo-re-engineered: 1.4.4 -> 1.4.7
+Date: Tue, 14 May 2024 21:39:57 +0000
+Message-ID: <311754.patch.6ff911c8f9f7@nixpkgs.nixlore.dev>
+In-Reply-To: <311754@nixpkgs.nixlore.dev>
+References: <311754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311754/commits/6ff911c8f9f7db2a36cd18ac8007f0ecc820e0ff
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Update the sources to the last version.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311754
-base-commit: f0ffef50494f1e45800f593c65cb593dcb80b0de
+diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+index 34ec710a9b45..f00de11e27fa 100644
+--- a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
++++ b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+@@ -9,7 +9,7 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "katawa-shoujo-re-engineered";
+-  version = "1.4.4";
++  version = "1.4.7";
+ 
+   src = fetchFromGitea {
+     # GitHub mirror at fleetingheart/ksre
+@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "fhs";
+     repo = "katawa-shoujo-re-engineered";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-RYJM/wGVWqIRZzHLUtUZ5mKUrUftDVaOwS1f/EpW6Tk=";
++    hash = "sha256-E+2G47vWA7o4bFWttoMDfPjAG32K8FDv+OluMjzPDQw=";
+   };
+ 
+   desktopItems = [
+@@ -59,7 +59,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       cc-by-nc-nd-30
+     ];
+     mainProgram = "katawa-shoujo-re-engineered";
+-    maintainers = with lib.maintainers; [ quantenzitrone ];
++    maintainers = with lib.maintainers; [ quantenzitrone rapiteanu ];
+     platforms = renpy.meta.platforms;
+   };
+ })

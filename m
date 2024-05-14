@@ -1,49 +1,52 @@
-From: "cor-rizzle" <cor-rizzle@users.noreply.github.com>
+From: "Corinna Raab" <cor.rizzle@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.google-cloud-bigquery: 3.21.0 -> 3.22.0
-Date: Tue, 14 May 2024 18:53:01 +0000
-Message-ID: <311723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.google-cloud-bigquery: 3.21.0 -> 3.22.0
+Date: Tue, 14 May 2024 18:53:02 +0000
+Message-ID: <311723.patch.5d5ab9a63e81@nixpkgs.nixlore.dev>
+In-Reply-To: <311723@nixpkgs.nixlore.dev>
+References: <311723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311723/commits/5d5ab9a63e81d269d63a7bcf511fc85e20c08fbd
 X-GitHub-Login: cor-rizzle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/googleapis/python-bigquery/blob/v3.22.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/google-cloud-bigquery/default.nix      | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311723
-base-commit: a4ab96ff235c2100f5e1d82b079ce5364958c0db
+diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+index a079fffd2510..564ea58c7136 100644
+--- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
++++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
+@@ -30,14 +30,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-bigquery";
+-  version = "3.21.0";
++  version = "3.22.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-YmXDn51b31DxHLganCoGBdKF3zSsE53g0jM7ElCt0P8=";
++    hash = "sha256-lXWR5vlI18tKoPeo5OR7RhfNfwJp4opxw3lTw5tuikw=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -93,8 +93,10 @@ buildPythonPackage rec {
+     "test_arrow_extension_types_same_for_storage_and_REST_APIs_894"
+     "test_list_rows_empty_table"
+     "test_list_rows_page_size"
+-    "test_list_rows_scalars"
++    "test_list_rows_range_csv"
++    "test_list_rows_range"
+     "test_list_rows_scalars_extreme"
++    "test_list_rows_scalars"
+     "test_dry_run"
+     "test_session"
+     # Mocking of _ensure_bqstorage_client fails

@@ -1,40 +1,67 @@
-From: "DogeRam1500" <DogeRam1500@users.noreply.github.com>
+From: "John Napoli" <jnapoli@itsporkroll.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] duplicacy-web init at 1.8.1
-Date: Tue, 14 May 2024 00:39:54 +0000
-Message-ID: <311512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] duplicacy-web init at 1.8.1 https://forum.duplicacy.com/t/duplicacy-web-edition-1-8-1-releases/8419
+Date: Tue, 14 May 2024 00:39:55 +0000
+Message-ID: <311512.patch.5823d5a4728e@nixpkgs.nixlore.dev>
+In-Reply-To: <311512@nixpkgs.nixlore.dev>
+References: <311512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311512/commits/5823d5a4728ef1db273860ab9cd3452da027f784
 X-GitHub-Login: DogeRam1500
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaged duplicacy-web, a web-based frontend for the Duplicacy backup program. The homepage can be found at [1](https://duplicacy.com/) and release notes for 1.8.1 can be found at [2](https://forum.duplicacy.com/t/duplicacy-web-edition-1-8-1-releases/8419). It's also available as a dmg file for MacOS, but I haven't been able to figure out how to handle those.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [3](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- duplicacy-web
-
 ---
+ pkgs/by-name/du/duplicacy-web/package.nix | 42 +++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/du/duplicacy-web/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311512
-base-commit: 333d5f902840650b63992711c3ab9757872b12c3
+diff --git a/pkgs/by-name/du/duplicacy-web/package.nix b/pkgs/by-name/du/duplicacy-web/package.nix
+new file mode 100644
+index 000000000000..22c80970646c
+--- /dev/null
++++ b/pkgs/by-name/du/duplicacy-web/package.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchurl, lib }:
++
++let
++  version = "1.8.1";
++  urls = {
++    x86_64-linux = "https://acrosync.com/duplicacy-web/duplicacy_web_linux_x64_${version}";
++    aarch64-linux = "https://acrosync.com/duplicacy-web/duplicacy_web_linux_arm64_${version}";
++    armv5tel-linux = "https://acrosync.com/duplicacy-web/duplicacy_web_linux_arm_${version}";
++  };
++  hashes = {
++    "x86_64-linux" = "sha256-XgyMlA7rN4YU6bXWP52/9K2LhEigjzgD2xQenGU6dn4=";
++    "aarch64-linux" = "sha256-M2RluQKsP1002khAXwWcrTMeBu8sHgV8d9iYRMw3Zbc=";
++    "armv5tel-linux" = "sha256-O4CHtKiRTciqKehwCNOJciD8wP40cL95n+Qg/NhVSGQ=";
++  };
++in
++
++stdenv.mkDerivation {
++  pname = "duplicacy-web";
++  version = version;
++
++  src = fetchurl {
++    url = urls.${stdenv.hostPlatform.system};
++    sha256 = hashes.${stdenv.hostPlatform.system};
++  };
++
++  phases = [ "installPhase" ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp $src $out/bin/duplicacy-web
++    chmod +x $out/bin/duplicacy-web
++  '';
++
++  meta = with lib; {
++    homepage = "https://duplicacy.com";
++    description = "A new generation cloud backup tool with web-based GUI";
++    platforms = platforms.linux;
++    license = licenses.unfree;
++    maintainers = [ maintainers.DogeRam1500 ];
++    downloadPage = "https://duplicacy.com/download.html";
++  };
++}

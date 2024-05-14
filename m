@@ -1,56 +1,40 @@
-From: "Lin Jian" <me@linj.tech>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] emacsPackages.rect-mark: trivialBuild -> melpaBuild
-Date: Tue, 14 May 2024 23:59:03 +0000
-Message-ID: <311795.patch.c1114304a7b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python312Packages.weaviate-client: 4.6.5 -> 4.6.7
+Date: Tue, 14 May 2024 23:59:04 +0000
+Message-ID: <311795.patch.da35ec2c07f8@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/c1114304a7b6bc318e1950969a33c7a5cefd3edb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/da35ec2c07f8dae7c3ddfd24f05cccda7ab8313a
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual-packages/rect-mark/default.nix     | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/weaviate-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/default.nix
-index 8d4fcf5090c3..890893115b1c 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/default.nix
-@@ -1,24 +1,23 @@
--{ lib
--, trivialBuild
--, fetchFromGitHub
--, emacs
-- }:
-+{
-+  lib,
-+  melpaBuild,
-+  fetchFromGitHub,
-+}:
+diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
+index fc9aa1050f51..4050296e5042 100644
+--- a/pkgs/development/python-modules/weaviate-client/default.nix
++++ b/pkgs/development/python-modules/weaviate-client/default.nix
+@@ -16,7 +16,7 @@
  
--trivialBuild rec {
-+melpaBuild rec {
-   pname = "rect-mark";
-   version = "1.4";
+ buildPythonPackage rec {
+   pname = "weaviate-client";
+-  version = "4.6.5";
++  version = "4.6.7";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "emacsmirror";
--    repo = pname;
-+    repo = "rect-mark";
-     rev = version;
-     hash = "sha256-/8T1VTYkKUxlNWXuuS54S5jpl4UxJBbgSuWc17a/VyM=";
+   disabled = pythonOlder "3.8";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "weaviate";
+     repo = "weaviate-python-client";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-mlM3fzjKwWvIfqH3LxAiRL3MgqT6RbMuAUzzEwLhlZs=";
++    hash = "sha256-Y+KX9ZJhQgXGdweLtnh7vQO7U7WBvT9RR94ro9kw7qg=";
    };
  
--  meta = with lib; {
-+  meta = {
-     homepage = "http://emacswiki.org/emacs/RectangleMark";
-     description = "Mark a rectangle of text with highlighting";
--    license = licenses.gpl2Plus;
--    inherit (emacs.meta) platforms;
-+    license = lib.licenses.gpl2Plus;
-   };
- }
+   pythonRelaxDeps = [

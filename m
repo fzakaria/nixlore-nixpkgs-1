@@ -1,17 +1,26 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodePackages.typescript-language-server
-Date: Tue, 14 May 2024 17:38:09 +0000
-Message-ID: <311638.c2110779388@nixpkgs.nixlore.dev>
-In-Reply-To: <311638@nixpkgs.nixlore.dev>
-References: <311638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.92.1 -> 0.93.0
+Date: Tue, 14 May 2024 17:39:15 +0000
+Message-ID: <311699.c2110781019@nixpkgs.nixlore.dev>
+In-Reply-To: <311699@nixpkgs.nixlore.dev>
+References: <311699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311638#issuecomment-2110779388
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311699#issuecomment-2110781019
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this failure. I have tried `nix build nixpkgs/e0da498ad77a#nodePackages.typescript-language-server` and the command you provided (with an extra -I because nix-build was complaining it can't find <unstable> file)  which builds the package without any errors.
+Result of `nixpkgs-review pr 311699` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This doesn't seem like a package specific issue, my guess is it's an issue with Nix. Can you try updating your channel, and build this package with Nix 2.18.2?
+  3 packages failed to build:
+
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.query
+
+  2 packages built:
+
+- nushell
+- nushellFull

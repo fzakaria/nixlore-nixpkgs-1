@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-23.11] firefox-unwrapped: 125.0.3 -> 126.0
-Date: Tue, 14 May 2024 07:47:17 +0000
-Message-ID: <311588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] dump_syms: fix building with LLVM 16
+Date: Tue, 14 May 2024 07:47:18 +0000
+Message-ID: <311588.patch.883185f82aab@nixpkgs.nixlore.dev>
+In-Reply-To: <311588@nixpkgs.nixlore.dev>
+References: <311588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311588/commits/883185f82aab565de1b7395f0dd1ff2753060651
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #311498.
+Builds were broken on Darwin with
+https://github.com/nixos/nixpkgs/pull/241692, so this applies the
+workaround from https://github.com/nixos/nixpkgs/issues/166205
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 904913ee1635be1f5528d740b16b85b7d88bcad2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/311588
-base-commit: 6c7da9d305628d92202eb475048129cb86a89e9d
+ pkgs/development/tools/dump_syms/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
+index 7cfb93d9b719..a5dab42219f8 100644
+--- a/pkgs/development/tools/dump_syms/default.nix
++++ b/pkgs/development/tools/dump_syms/default.nix
+@@ -30,6 +30,11 @@ rustPlatform.buildRustPackage {
+ 
+   cargoSha256 = "sha256-5WiGckh/jq7AHH3JWZL8tIsj1Gqr8iLX7IyppKsW96k=";
+ 
++  # Workaround for https://github.com/nixos/nixpkgs/issues/166205
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
++  };
++
+   nativeBuildInputs = [
+     pkg-config
+   ];

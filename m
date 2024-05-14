@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy: drop pycparser dependency to fix build
-Date: Tue, 14 May 2024 14:34:22 +0000
-Message-ID: <311073.merged.1715697262@nixpkgs.nixlore.dev>
-In-Reply-To: <311073@nixpkgs.nixlore.dev>
-References: <311073@nixpkgs.nixlore.dev>
+Subject: Re: License request: ncbiPD
+Date: Tue, 14 May 2024 14:41:46 +0000
+Message-ID: <311477.c2110428858@nixpkgs.nixlore.dev>
+In-Reply-To: <311477@nixpkgs.nixlore.dev>
+References: <311477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311073
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311477#issuecomment-2110428858
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 167594dc4b857d68f544d1dd6eced006e3a51f9d.
+> As questions a in https://github.com/NixOS/nixpkgs/issues/311476. We could add the license if there is a need for it.
+
+That would be for `sratoolkit`, which is **not** public domain worldwide.

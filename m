@@ -1,15 +1,15 @@
-From: "frogamic" <frogamic@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-dnspython
-Date: Tue, 14 May 2024 04:25:44 +0000
-Message-ID: <311390.c2109256821@nixpkgs.nixlore.dev>
-In-Reply-To: <311390@nixpkgs.nixlore.dev>
-References: <311390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: fix `x86_64-darwin` build
+Date: Tue, 14 May 2024 04:50:30 +0000
+Message-ID: <311470.merged.1715662230@nixpkgs.nixlore.dev>
+In-Reply-To: <311470@nixpkgs.nixlore.dev>
+References: <311470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311390#issuecomment-2109256821
-X-GitHub-Login: frogamic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311470
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahhh my bad, I missed the very old nixpkgs revision.
+Merged into master as 46c5d7a22f33a8625fde917b4eb66b44cc10d8c5.

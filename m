@@ -1,12 +1,12 @@
 From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/garage: drop replication_mode setting
-Date: Tue, 14 May 2024 22:57:32 +0000
-Message-ID: <309643.rc1600760645@nixpkgs.nixlore.dev>
-In-Reply-To: <309643.patch.aa64bb27bab9@nixpkgs.nixlore.dev>
-References: <309643@nixpkgs.nixlore.dev> <309643.patch.aa64bb27bab9@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 23:06:05 +0000
+Message-ID: <309643.rc1600765294@nixpkgs.nixlore.dev>
+In-Reply-To: <309643.rc1600760645@nixpkgs.nixlore.dev>
+References: <309643@nixpkgs.nixlore.dev> <309643.rc1600760645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309643#discussion_r1600760645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309643#discussion_r1600765294
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      {
 > +        assertion = (cfg.settings ? replication_factor || cfg.settings ? replication_mode) || lib.versionOlder cfg.package "1.0.0";
 
-This should be
-```suggestion
-        assertion = (cfg.settings ? replication_factor || cfg.settings ? replication_mode) || lib.versionOlder cfg.package.version "1.0.0";
-```
+Created #311776

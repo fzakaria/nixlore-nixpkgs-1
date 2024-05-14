@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.openai-whisper: fix Darwin build
-Date: Tue, 14 May 2024 18:28:52 +0000
-Message-ID: <311503.merged.1715711332@nixpkgs.nixlore.dev>
-In-Reply-To: <311503@nixpkgs.nixlore.dev>
-References: <311503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_26: 26.0.0 -> 26.1.3
+Date: Tue, 14 May 2024 18:53:24 +0000
+Message-ID: <311475.c2110923358@nixpkgs.nixlore.dev>
+In-Reply-To: <311475@nixpkgs.nixlore.dev>
+References: <311475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311503
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311475#issuecomment-2110923358
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4ab96ff235c2100f5e1d82b079ce5364958c0db.
+Seeking feedback from @wegank & @Mic92 - what do you think? I'm open for feedback and switching this to 26.0.2 if desired.

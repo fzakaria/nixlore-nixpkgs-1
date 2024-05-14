@@ -1,17 +1,35 @@
-From: "alecandido" <alecandido@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buck2: unstable-2024-03-15 -> unstable-2024-04-01
-Date: Tue, 14 May 2024 15:00:12 +0000
-Message-ID: <303473.c2110470463@nixpkgs.nixlore.dev>
-In-Reply-To: <303473@nixpkgs.nixlore.dev>
-References: <303473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vectorscan: 5.4.10.1 -> 5.4.11
+Date: Tue, 14 May 2024 18:19:52 +0000
+Message-ID: <303207.rc1600467016@nixpkgs.nixlore.dev>
+In-Reply-To: <303207.patch.dbaa125957f8@nixpkgs.nixlore.dev>
+References: <303207@nixpkgs.nixlore.dev> <303207.patch.dbaa125957f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303473#issuecomment-2110470463
-X-GitHub-Login: alecandido
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303207#discussion_r1600467016
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is already outdated, since there is yet another release. Making another one would be rather simple (it should be just a matter of running `update.sh`), but even this could be already good enough to make `buck2` compatible with the current prelude.
+> diff --git a/pkgs/development/libraries/vectorscan/default.nix b/pkgs/development/libraries/vectorscan/default.nix
+> @@ -2,39 +2,67 @@
+> [...]
+> +          ++ lib.optional stdenv.hostPlatform.avx512Support "-DBUILD_AVX512=ON"
+> +      )
+> +    );
+> +
+> +  doCheck = true;
+> +  checkPhase = ''
+> +    ./bin/unit-hyperscan
+> +  '';
 
-Any chance to get it merged? @thoughtpolice
+```suggestion
+  checkPhase = ''
+    runHook preCheck
+
+    ./bin/unit-hyperscan
+
+    runHook postCheck
+  '';
+```

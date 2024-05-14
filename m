@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python312Packages.ollama: 0.2.1 -> 0.3.0
-Date: Tue, 14 May 2024 23:58:25 +0000
-Message-ID: <311795.patch.c8078ee0599e@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] sqlcmd: 1.7.0 -> 1.8.0
+Date: Tue, 14 May 2024 23:58:26 +0000
+Message-ID: <311795.patch.39b52d31696f@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/c8078ee0599e9852ade9477c15342f8dd4be70a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/39b52d31696fbc95ad6d22a0783613b5693c653c
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ollama/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/database/sqlcmd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ollama/default.nix b/pkgs/development/python-modules/ollama/default.nix
-index 33433bc17ac9..4db5cface157 100644
---- a/pkgs/development/python-modules/ollama/default.nix
-+++ b/pkgs/development/python-modules/ollama/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/tools/database/sqlcmd/default.nix b/pkgs/development/tools/database/sqlcmd/default.nix
+index f636092ec5c9..15c0542de096 100644
+--- a/pkgs/development/tools/database/sqlcmd/default.nix
++++ b/pkgs/development/tools/database/sqlcmd/default.nix
+@@ -8,16 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "ollama";
--  version = "0.2.1";
-+  version = "0.3.0";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "sqlcmd";
+-  version = "1.7.0";
++  version = "1.8.0";
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "ollama";
-     repo = "ollama-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+1qhmz5WehbtjE+Dh/WTsqpiAmTjJg+tBjvYRQYkYy0=";
-+    hash = "sha256-+qgWkfrsWeEpU3hiH0KFQSVvF6e7tzMEzXjJJGUSyOU=";
+   src = fetchFromGitHub {
+     repo = "go-sqlcmd";
+     owner = "microsoft";
+     rev = "v${version}";
+-    sha256 = "sha256-69vSRwRl6Ep+lBpy31PkDdEV58yEhtqQBeisaih43CU=";
++    sha256 = "sha256-QW8cDGXaj/10Y9UsU3WLalnFkf1+2ZBrFpf0Y5eTPUQ=";
    };
  
-   postPatch = ''
+-  vendorHash = "sha256-boMvZf8+o1JDaxiyttbW/7hcuTN9wAeTUWT89N0FsSU=";
++  vendorHash = "sha256-DgIn01nUIX1+JigC1Jr5ZqG3tAYiOPUm6md/TdcD2U4=";
+   proxyVendor = true;
+ 
+   ldflags = [ "-s" "-w" "-X main.version=${version}" ];

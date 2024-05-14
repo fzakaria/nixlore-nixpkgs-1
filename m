@@ -1,25 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tailscale: fix tailscale ssh
-Date: Tue, 14 May 2024 12:28:00 +0000
-Message-ID: <311176.rc1599941459@nixpkgs.nixlore.dev>
-In-Reply-To: <311176.rc1599382630@nixpkgs.nixlore.dev>
-References: <311176@nixpkgs.nixlore.dev> <311176.rc1599382630@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 12:30:34 +0000
+Message-ID: <311176.c2110090794@nixpkgs.nixlore.dev>
+In-Reply-To: <311176@nixpkgs.nixlore.dev>
+References: <311176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311176#discussion_r1599941459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311176#issuecomment-2110090794
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-> @@ -24,6 +25,16 @@ buildGoModule {
->      rev = "v${version}";
->      hash = "sha256-1Yt8W/UanAghaElGiD+z7BKeV/Ge+OElA+B9yBnu3vw=";
->    };
-> +
-> +  patches = [
-> +    # Fix "tailscale ssh" when built with ts_include_cli tag
-> +    # https://github.com/tailscale/tailscale/pull/12109
+> (Reviewed the patch and there's technically also a slight regression).
 
-This is a none security relevant change and we understand the underlying issue pretty well, so we don't necessarily need the upstream review.
+That was easy to fix by using the same method the tailscaled uses to detect if it should start the cli https://github.com/tailscale/tailscale/pull/5193/files
+
+> We should revert the combination PR rather than shipping an un-reviewed PR as a patch - We clearly don't have enough testing infrastructure in place here, and repeatedly breaking folks networking and security boundary software is painfully invasive.
+
+"We" as in tailscale. I took this from their upstream documentation https://tailscale.com/kb/1207/small-tailscale and since there were no hints at all, I assumed this is straightforward and easy to use to reduce unnecessary binary size.
+
+I think we understand the problem at hand pretty well and I have looked at all other usages of os.Executable() and there should not be affected by this, so a revert would create a noisy history.

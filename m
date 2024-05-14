@@ -1,48 +1,50 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.aeson-gadt-th: fix build
-Date: Tue, 14 May 2024 03:21:33 +0000
-Message-ID: <311547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.dependent-sum-template: fix build
+Date: Tue, 14 May 2024 03:21:34 +0000
+Message-ID: <311547.patch.8d465db72b46@nixpkgs.nixlore.dev>
+In-Reply-To: <311547@nixpkgs.nixlore.dev>
+References: <311547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311547/commits/8d465db72b469d2b5097d5633869a8ad0bca730b
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Won't have access to a machine with a case sensitive filesystem for a couple days, so tweaked `hackage-packages.nix` manually as I can't run the regenerate script.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
+ .../haskell-modules/configuration-ghc-9.8.x.nix            | 2 +-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311547
-base-commit: 105028cf9ef90cb9f1a58ca30ccd4c534fb72b27
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 09931fbd46f7..d0f518372643 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2611,6 +2611,13 @@ self: super: {
+     hash = "sha256-Pzjl2yp01XsYWcyhpLnsuccg7bOACgv+RpafauUox8c=";
+   }) super.dependent-sum-aeson-orphans;
+ 
++  # https://github.com/obsidiansystems/dependent-sum/pull/73
++  dependent-sum-template = appendPatch (fetchpatch {
++    url = "https://github.com/obsidiansystems/dependent-sum/commit/619727ba1792e39a68d23c62e75a923672e87a54.patch";
++    hash = "sha256-SyD1/KrX1KUjrR82fvI+BRcqLC2Q3AbvSeKNrdGstjg=";
++    relative = "dependent-sum-template";
++  }) super.dependent-sum-template;
++
+   # Too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
+   system-fileio = doJailbreak super.system-fileio;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index 48543d27f2db..a065117aaa08 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -88,7 +88,7 @@ self: super: {
+   #
+   blaze-svg = doJailbreak super.blaze-svg; # base <4.19
+   commutative-semigroups = doJailbreak super.commutative-semigroups; # base < 4.19
+-  dependent-sum-template_0_2_0_1 = doJailbreak super.dependent-sum-template_0_2_0_1; # template-haskell < 2.21
++  dependent-sum-template = doJailbreak super.dependent-sum-template_0_2_0_1; # template-haskell < 2.21
+   diagrams-lib = doJailbreak super.diagrams-lib; # base <4.19, text <2.1
+   diagrams-postscript = doJailbreak super.diagrams-postscript;  # base <4.19, bytestring <0.12
+   diagrams-svg = doJailbreak super.diagrams-svg;  # base <4.19, text <2.1

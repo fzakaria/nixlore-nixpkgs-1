@@ -1,49 +1,96 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "Laurent Arnoud" <laurent@spkdev.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dreamchess: init at 0.3.0
-Date: Tue, 14 May 2024 20:23:44 +0000
-Message-ID: <311736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dreamchess: init at 0.3.0
+Date: Tue, 14 May 2024 20:23:45 +0000
+Message-ID: <311736.patch.5cfeab887c3e@nixpkgs.nixlore.dev>
+In-Reply-To: <311736@nixpkgs.nixlore.dev>
+References: <311736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311736/commits/5cfeab887c3e3e725d8eedb686bdaea7e28a064e
 X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/dreamchess/dreamchess/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dr/dreamchess/package.nix | 71 ++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/dr/dreamchess/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311736
-base-commit: da127f212e0cc14069b0928e196246cddaf2326f
+diff --git a/pkgs/by-name/dr/dreamchess/package.nix b/pkgs/by-name/dr/dreamchess/package.nix
+new file mode 100644
+index 000000000000..f8829ac9587e
+--- /dev/null
++++ b/pkgs/by-name/dr/dreamchess/package.nix
+@@ -0,0 +1,71 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, bison
++, flex
++, gettext
++, SDL2
++, SDL2_image
++, SDL2_mixer
++, expat
++, glew
++, freetype
++, libSM
++, libXext
++, libGL
++, libGLU
++, xorg
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dreamchess";
++  version = "0.3.0";
++  src = fetchFromGitHub {
++    owner = "dreamchess";
++    repo = "dreamchess";
++    rev = "${finalAttrs.version}";
++    hash = "sha256-qus/RjwdAl9SuDXfLVKTPImqrvPF3xSDVlbXYLM3JNE=";
++  };
++
++  buildInputs = [
++    SDL2
++    SDL2_image
++    SDL2_mixer
++    expat
++    glew
++    freetype
++    libSM
++    libXext
++    libGL
++    libGLU
++    xorg.libxcb
++    xorg.libX11
++  ];
++  nativeBuildInputs = [
++    cmake
++    bison
++    flex
++    gettext
++  ];
++  cmakeFlags = [
++    (lib.cmakeBool "CMAKE_VERBOSE_MAKEFILE" true)
++    (lib.cmakeFeature "OpenGL_GL_PREFERENCE" "GLVND")
++    (lib.cmakeFeature "CMAKE_INSTALL_DATAROOTDIR" "${placeholder "out"}/share")
++  ];
++
++  doInstallCheck = true;
++
++  postInstallCheck = ''
++    stat "''${!outputBin}/bin/${finalAttrs.meta.mainProgram}"
++  '';
++
++  meta = {
++    homepage = "https://github.com/dreamchess/dreamchess";
++    description = "An OpenGL Chess Game";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ spk ];
++    platforms = lib.platforms.linux;
++    mainProgram = "dreamchess";
++  };
++})

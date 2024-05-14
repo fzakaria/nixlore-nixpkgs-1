@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mympd: 15.0.1 -> 15.0.2
-Date: Tue, 14 May 2024 02:14:14 +0000
-Message-ID: <311535.patch.cab14b52af73@nixpkgs.nixlore.dev>
-In-Reply-To: <311535@nixpkgs.nixlore.dev>
-References: <311535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.52.0 -> 0.52.1
+Date: Tue, 14 May 2024 02:17:45 +0000
+Message-ID: <311461.merged.1715653065@nixpkgs.nixlore.dev>
+In-Reply-To: <311461@nixpkgs.nixlore.dev>
+References: <311461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311535/commits/cab14b52af731f6ce8f55d500d35878141976984
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311461
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mympd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/mympd/default.nix b/pkgs/applications/audio/mympd/default.nix
-index d0273e1c6950..5d60783e0171 100644
---- a/pkgs/applications/audio/mympd/default.nix
-+++ b/pkgs/applications/audio/mympd/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mympd";
--  version = "15.0.1";
-+  version = "15.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "jcorporation";
-     repo = "myMPD";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-rZfpGvxDV8KWGfQJ+mXsxLI8DIMSM0D9A3yrEZ+Zc38=";
-+    sha256 = "sha256-Yz6gL87Vc8iFTRgKhyUgLL1ool+oinvwq2W9OjFl/OQ=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 9f940170277ebb5a905be8d9028dcb7742f2d40c.

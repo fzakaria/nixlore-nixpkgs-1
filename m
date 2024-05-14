@@ -1,26 +1,24 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: k3s: fails to start at aarch64-linux
-Date: Tue, 14 May 2024 17:09:37 +0000
-Message-ID: <295363.c2110730211@nixpkgs.nixlore.dev>
+Date: Tue, 14 May 2024 17:32:14 +0000
+Message-ID: <295363.c2110770170@nixpkgs.nixlore.dev>
 In-Reply-To: <295363@nixpkgs.nixlore.dev>
 References: <295363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2110730211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2110770170
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks @superherointj. I tried pasting in your config, including the `extraFlags`, and I still get the same errors mentioned in the bug description in my aarch64-linux VM...
+Why K3s tests for `aarch64-linux` aren't failing in nixpkgs?
 
-As error is:
-> nf_tables: Couldn't load match `mark'
+I have just executed your test (k3s-aarch64 repository) on a Raspberry Pi 4 and I cannot reproduce issue.
 
-Did you test disabling firewall?
-> networking.firewall.enable = lib.mkForce false; # Not used, for test only.
+I don't see a special configuration in my Raspberry Pi 4 host system to justify the difference.
 
-Did you test using `iptables`?
-> services.k3s.package = pkgs.iptables-legacy;
+Maybe there is a difference in how your host system (that is Darwin based) that is affecting things?
+Can you test it in some non-Darwin hosted Linux, instead?
 
-Also, rebase nixpkgs to master. (nix flake update) Because it is old (2024-02-10) by now. (Current is: 2024-05-12)
+Maybe a VM from cloud?

@@ -1,50 +1,97 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "thomasjm" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bash-kernel: fix and add smoke test
-Date: Tue, 14 May 2024 00:10:26 +0000
-Message-ID: <311507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash-kernel: fix and add smoke test
+Date: Tue, 14 May 2024 00:10:27 +0000
+Message-ID: <311507.patch.0427fa64c847@nixpkgs.nixlore.dev>
+In-Reply-To: <311507@nixpkgs.nixlore.dev>
+References: <311507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311507/commits/0427fa64c84707cad1547088348c79a38a3c7a50
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The `bash-kernel` in Nixpkgs is currently broken due to https://github.com/takluyver/bash_kernel/issues/142.
-
-The underlying issue is that `bash-kernel` uses invisible characters in its prompt, which are currently not being output.
-
-This PR fixes it by using `bashInteractive` instead of `bash`.  I don't totally understand why this fix works--AFAICT, the main difference between the two is that `bashInteractive` has the `readline` library included. In any case, using `bashInteractive` is probably closer to how most people use `bash-kernel`, as it just runs whatever `bash` is on the PATH.
-
-This PR also adds a smoke test, in the form of a test notebook that gets evaluated by Papermill. If this succeeds, we know basic kernel evaluation works.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC @zimbatm @teto
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/311507
-base-commit: d1414f543e40172dfd20e5a42ccd8c9108219693
+ .../python-modules/bash-kernel/default.nix    | 20 +++++++++++---
+ .../python-modules/bash-kernel/test.ipynb     | 26 +++++++++++++++++++
+ 2 files changed, 42 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/python-modules/bash-kernel/test.ipynb
+
+diff --git a/pkgs/development/python-modules/bash-kernel/default.nix b/pkgs/development/python-modules/bash-kernel/default.nix
+index c3ab6083ba1d..57f28860fca9 100644
+--- a/pkgs/development/python-modules/bash-kernel/default.nix
++++ b/pkgs/development/python-modules/bash-kernel/default.nix
+@@ -6,7 +6,7 @@
+ , ipykernel
+ , python
+ , pexpect
+-, bash
++, bashInteractive
+ , substituteAll
+ }:
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   patches = [
+     (substituteAll {
+       src = ./bash-path.patch;
+-      bash = lib.getExe bash;
++      bash = lib.getExe bashInteractive;
+     })
+   ];
+ 
+@@ -45,8 +45,20 @@ buildPythonPackage rec {
+     ${python.pythonOnBuildForHost.interpreter} -m bash_kernel.install --prefix $out
+   '';
+ 
+-  # no tests
+-  doCheck = false;
++  checkPhase = ''
++    runHook preCheck
++
++    # Create a JUPYTER_PATH with the kernelspec
++    export JUPYTER_PATH=$(mktemp -d)
++    mkdir -p $JUPYTER_PATH/kernels/bash
++    echo '{ "language": "bash", "argv": [ "${python}/bin/python", "-m", "bash_kernel", "-f", "{connection_file}" ] }' > $JUPYTER_PATH/kernels/bash/kernel.json
++
++    # Evaluate a test notebook with papermill
++    cd $(mktemp -d)
++    ${python.withPackages (ps: [ps.papermill])}/bin/papermill --kernel bash ${./test.ipynb} out.ipynb
++
++    runHook postCheck
++  '';
+ 
+   meta = with lib; {
+     description = "Bash Kernel for Jupyter";
+diff --git a/pkgs/development/python-modules/bash-kernel/test.ipynb b/pkgs/development/python-modules/bash-kernel/test.ipynb
+new file mode 100644
+index 000000000000..4d061381b96d
+--- /dev/null
++++ b/pkgs/development/python-modules/bash-kernel/test.ipynb
+@@ -0,0 +1,26 @@
++{
++  "cells": [
++    {
++      "cell_type": "code",
++      "execution_count": null,
++      "metadata": {},
++      "outputs": [],
++      "source": [
++        "echo hi"
++      ]
++    }
++  ],
++  "metadata": {
++    "kernel_info": {
++      "display_name": "Unknown",
++      "name": "bash"
++    },
++    "language_info": {
++      "file_extension": ".ipynb",
++      "name": "bash",
++      "version": "5.0"
++    }
++  },
++  "nbformat": 4,
++  "nbformat_minor": 2
++}

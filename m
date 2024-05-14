@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] jmusicbot: 0.4.1 -> 0.4.2
-Date: Tue, 14 May 2024 23:57:36 +0000
-Message-ID: <311795.patch.42e552d2ff56@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] gnmic: 0.37.0 -> 0.38.0
+Date: Tue, 14 May 2024 23:57:37 +0000
+Message-ID: <311795.patch.f1b946d0b0c1@nixpkgs.nixlore.dev>
 In-Reply-To: <311795@nixpkgs.nixlore.dev>
 References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/42e552d2ff56453d07a827bf2701f23007cdf815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795/commits/f1b946d0b0c185e78df5ce1c71a42934a4562795
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/jmusicbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/gnmic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/jmusicbot/default.nix b/pkgs/applications/audio/jmusicbot/default.nix
-index 3bf4d63eec72..a03fc7aed242 100644
---- a/pkgs/applications/audio/jmusicbot/default.nix
-+++ b/pkgs/applications/audio/jmusicbot/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/networking/gnmic/default.nix b/pkgs/applications/networking/gnmic/default.nix
+index 4ecc4b044055..b592c1568693 100644
+--- a/pkgs/applications/networking/gnmic/default.nix
++++ b/pkgs/applications/networking/gnmic/default.nix
+@@ -8,16 +8,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "JMusicBot";
--  version = "0.4.1";
-+  version = "0.4.2";
+ buildGoModule rec {
+   pname = "gnmic";
+-  version = "0.37.0";
++  version = "0.38.0";
  
-   src = fetchurl {
-     url = "https://github.com/jagrosh/MusicBot/releases/download/${version}/JMusicBot-${version}.jar";
--    sha256 = "sha256-+0814w4zKNr2TxZ9CS8FxeuTLa71jM+DhrfFvLMFlw0=";
-+    sha256 = "sha256-Jg6/ju3ADBd7fc3njRzoEDVjIL4SzAzlTc02I4Q9hz4=";
+   src = fetchFromGitHub {
+     owner = "openconfig";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-PktDdwtdCHLgLVpCRLi+Rna7dO2JeAAT6myFesIhpYc=";
++    hash = "sha256-sFjr43rHFnhTpOutwgt7yg5wJtpSe2+ShUggb1QVCWE=";
    };
  
-   dontUnpack = true;
+-  vendorHash = "sha256-gxtVvh39VqJgS5VetnLpUyKJE8DcUZgn4MA8zdD/ccU=";
++  vendorHash = "sha256-+TrSvGbpQSTanf5rm955WE8jj/RlZGtacbBo6JsOW4Y=";
+ 
+   ldflags = [
+     "-s" "-w"

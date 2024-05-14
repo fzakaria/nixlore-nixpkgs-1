@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.owslib: 0.30.0 -> 0.31.0
-Date: Tue, 14 May 2024 21:41:49 +0000
-Message-ID: <311585.r2056511635@nixpkgs.nixlore.dev>
-In-Reply-To: <311585@nixpkgs.nixlore.dev>
-References: <311585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.11.31 -> 3.11.33
+Date: Tue, 14 May 2024 21:47:48 +0000
+Message-ID: <311741.merged.1715723268@nixpkgs.nixlore.dev>
+In-Reply-To: <311741@nixpkgs.nixlore.dev>
+References: <311741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311585#pullrequestreview-2056511635
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311741
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Merged into master as 1cd23ed4ac35f6bb8e40342b45a8efa74adb628a.

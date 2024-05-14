@@ -1,30 +1,20 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] freebsd: Don't discard request to strip installed binaries
-Date: Tue, 14 May 2024 22:46:30 +0000
-Message-ID: <311764.patch.adb5d91ed2c3@nixpkgs.nixlore.dev>
-In-Reply-To: <311764@nixpkgs.nixlore.dev>
-References: <311764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nodeinfo: init at 0.3.2
+Date: Tue, 14 May 2024 22:47:40 +0000
+Message-ID: <311765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764/commits/adb5d91ed2c3d135ca84b59e51b68b5a8c22d3c4
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311765
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #307090.
 
-diff --git a/pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh b/pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh
-index 91a7a2679f20..97a2aaab22c0 100644
---- a/pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh
-+++ b/pkgs/os-specific/bsd/freebsd/lib/install-wrapper.sh
-@@ -14,7 +14,6 @@ while (( $# )); do
-   case $1 in
-     -C) ;;
-     -o | -g) shift ;;
--    -s) ;;
-     -m | -l)
-       # handle next arg so not counted as path arg
-       args+=("$1" "$2")
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311765
+base-commit: 62fc408217e78e00c4b26a3ca3e8be2166cf7cb9

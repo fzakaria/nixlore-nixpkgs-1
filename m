@@ -1,40 +1,33 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] top-level/all-packages: Adjust bootstrap perl and coreutils to work for FreeBSD stdenv
-Date: Tue, 14 May 2024 23:40:30 +0000
-Message-ID: <311789.patch.d46967460d60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] top-level/all-packages: Remove FreeBSD special case for cyrus_sasl
+Date: Tue, 14 May 2024 23:40:31 +0000
+Message-ID: <311789.patch.51c1a3e46ff1@nixpkgs.nixlore.dev>
 In-Reply-To: <311789@nixpkgs.nixlore.dev>
 References: <311789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311789/commits/d46967460d609393f8d299491b3ae98aa9cf593f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311789/commits/51c1a3e46ff1dd1250c315737f3d60623d6473e2
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f800aaa51d77..a37e20dcea1a 100644
+index a37e20dcea1a..25e145dbca93 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1146,7 +1146,7 @@ with pkgs;
-             fetchurl = stdenv.fetchurlBoot;
-           };
-         });
--        perl = buildPackages.perl.override { fetchurl = stdenv.fetchurlBoot; };
-+        perl = buildPackages.perl.override { inherit zlib; fetchurl = stdenv.fetchurlBoot; };
-         openssl = buildPackages.openssl.override {
-           fetchurl = stdenv.fetchurlBoot;
-           buildPackages = {
-@@ -1154,7 +1154,7 @@ with pkgs;
-               fetchurl = stdenv.fetchurlBoot;
-               inherit perl;
-               xz = buildPackages.xz.override { fetchurl = stdenv.fetchurlBoot; };
--              gmp = null;
-+              gmpSupport = false;
-               aclSupport = false;
-               attrSupport = false;
-             };
+@@ -20443,9 +20443,7 @@ with pkgs;
+ 
+   cypress = callPackage ../development/web/cypress { };
+ 
+-  cyrus_sasl = callPackage ../development/libraries/cyrus-sasl {
+-    libkrb5 = if stdenv.isFreeBSD then heimdal else libkrb5;
+-  };
++  cyrus_sasl = callPackage ../development/libraries/cyrus-sasl { };
+ 
+   cyrus-sasl-xoauth2 = callPackage ../development/libraries/cyrus-sasl-xoauth2 { };
+ 

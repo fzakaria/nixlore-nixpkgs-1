@@ -1,49 +1,132 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFlutterApplication: add macos support
-Date: Wed, 15 May 2024 04:37:01 +0000
-Message-ID: <311848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFlutterApplication: add macos support
+Date: Wed, 15 May 2024 04:37:02 +0000
+Message-ID: <311848.patch.06656f862ea7@nixpkgs.nixlore.dev>
+In-Reply-To: <311848@nixpkgs.nixlore.dev>
+References: <311848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311848/commits/06656f862ea77a5ac32f40274b1583e1ef0881e5
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds macOS support to the Flutter app builder.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/flutter/default.nix        | 56 +++++++++++++++++--
+ .../compilers/flutter/flutter-tools.nix       |  3 +
+ 2 files changed, 55 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311848
-base-commit: 78ff3a2807ea2febd0f77480aaf25a834babb907
+diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+index 2af03d5f98e3..2494d4d6bdac 100644
+--- a/pkgs/build-support/flutter/default.nix
++++ b/pkgs/build-support/flutter/default.nix
+@@ -4,6 +4,9 @@
+ , makeWrapper
+ , wrapGAppsHook3
+ , buildDartApplication
++, darwin
++, cocoapods
++, xcbuild
+ , cacert
+ , glib
+ , flutter
+@@ -11,13 +14,15 @@
+ , jq
+ , yq
+ , moreutils
++, targetPlatform
+ }:
+ 
+-# absolutely no mac support for now
+-
+ { pubGetScript ? "flutter pub get"
+ , flutterBuildFlags ? [ ]
+-, targetFlutterPlatform ? "linux"
++, targetFlutterPlatform ?
++  if targetPlatform.isLinux then "linux"
++  else if targetPlatform.isDarwin then "macos"
++  else "universal"
+ , extraWrapProgramArgs ? ""
+ , ...
+ }@args:
+@@ -48,7 +53,7 @@ let
+ 
+         export HOME="$NIX_BUILD_TOP"
+         flutter config --no-analytics &>/dev/null # mute first-run
+-        flutter config --enable-linux-desktop >/dev/null
++        flutter config --enable-${targetFlutterPlatform}-desktop >/dev/null
+       '';
+ 
+       inherit pubGetScript;
+@@ -149,6 +154,49 @@ let
+       '';
+     };
+ 
++    macos = universal // {
++      outputs = universal.outputs or [ ] ++ [ "debug" ];
++
++      nativeBuildInputs = (universal.nativeBuildInputs or [ ]) ++ [
++        darwin.DarwinTools
++        cocoapods
++        xcbuild
++      ];
++      buildInputs = (universal.buildInputs or [ ]);
++
++      dontDartBuild = true;
++      buildPhase = universal.buildPhase or ''
++        runHook preBuild
++
++        mkdir -p build/flutter_assets/fonts
++
++        export HOME=$(mktemp -d)
++        flutter build macos -v --release --split-debug-info="$debug" ${builtins.concatStringsSep " " (map (flag: "\"${flag}\"") flutterBuildFlags)}
++
++        runHook postBuild
++      '';
++
++      dontDartInstall = true;
++      installPhase = universal.installPhase or ''
++        runHook preInstall
++
++        built=build/macos/*/release/bundle
++
++        mkdir -p $out/bin
++        mv $built $out/app
++
++        for f in $(find $out/app -iname "*.desktop" -type f); do
++          install -D $f $out/share/applications/$(basename $f)
++        done
++
++        for f in $(find $out/app -maxdepth 1 -type f); do
++          ln -s $f $out/bin/$(basename $f)
++        done
++
++        runHook postInstall
++      '';
++    };
++
+     web = universal // {
+       dontDartBuild = true;
+       buildPhase = universal.buildPhase or ''
+diff --git a/pkgs/development/compilers/flutter/flutter-tools.nix b/pkgs/development/compilers/flutter/flutter-tools.nix
+index cf35ed8cbc45..91a8209bc825 100644
+--- a/pkgs/development/compilers/flutter/flutter-tools.nix
++++ b/pkgs/development/compilers/flutter/flutter-tools.nix
+@@ -5,6 +5,7 @@
+ , git
+ , which
+ , dart
++, xcbuild
+ , version
+ , flutterSrc
+ , patches ? [ ]
+@@ -30,6 +31,8 @@ buildDartApplication.override { inherit dart; } rec {
+   + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace lib/src/ios/xcodeproj.dart \
+       --replace-fail arm64e arm64
++    substituteInPlace lib/src/ios/plist_parser.dart \
++      --replace-fail '/usr/bin/plutil' '${xcbuild}/bin/plutil'
+   '';
+ 
+   # When the JIT snapshot is being built, the application needs to run.

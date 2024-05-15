@@ -1,15 +1,38 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 23.2.6 -> 24.1.0, add a few things, add myself as maintainer
-Date: Wed, 15 May 2024 16:03:09 +0000
-Message-ID: <311966.merged.1715788989@nixpkgs.nixlore.dev>
-In-Reply-To: <311966@nixpkgs.nixlore.dev>
-References: <311966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimalloc: 2.1.4 -> 2.1.6
+Date: Wed, 15 May 2024 16:04:38 +0000
+Message-ID: <311837.c2112937784@nixpkgs.nixlore.dev>
+In-Reply-To: <311837@nixpkgs.nixlore.dev>
+References: <311837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311966
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311837#issuecomment-2112937784
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef464583a8f787d93fb60e44080eddf83192320a.
+Result of `nixpkgs-review pr 311837` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- dragonflydb
+
+  16 packages built:
+
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- mimalloc
+- mimalloc.dev
+- mold
+- mold-wrapped
+- python311Packages.flet
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python311Packages.flet.dist
+- python312Packages.flet
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist
+- python312Packages.flet.dist
+- universal-android-debloater

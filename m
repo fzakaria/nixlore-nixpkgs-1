@@ -1,20 +1,26 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cava: 0.10.1 -> 0.10.2
+Subject: [PATCH 0/1] Revert "nixos/garage: drop replication_mode setting"
 Date: Wed, 15 May 2024 07:52:13 +0000
-Message-ID: <311808.c2111820396@nixpkgs.nixlore.dev>
-In-Reply-To: <311808@nixpkgs.nixlore.dev>
-References: <311808@nixpkgs.nixlore.dev>
+Message-ID: <311872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311808#issuecomment-2111820396
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311872
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reverts NixOS/nixpkgs#309643
 
-  2 packages built:
+Broke the NixOS test
 
-- cava
-- cavalier
+```
+node4 # [   16.586440] garage[858]: Error: TOML decode error: TOML parse error at line 3, column 20
+node4 # [   16.588235] garage[858]:   |
+node4 # [   16.588473] garage[858]: 3 | replication_mode = 3
+node4 # [   16.588802] garage[858]:   |                    ^
+node4 # [   16.589127] garage[858]: invalid type: integer `3`, expected a string
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311872
+base-commit: 6278ba4ea9ced7a7c1a304040cd9d735c7e2ffa8

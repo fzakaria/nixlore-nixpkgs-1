@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 124.0.2478.80 -> 124.0.2478.97
-Date: Wed, 15 May 2024 11:36:59 +0000
-Message-ID: <311255.merged.1715773019@nixpkgs.nixlore.dev>
-In-Reply-To: <311255@nixpkgs.nixlore.dev>
-References: <311255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
+Date: Wed, 15 May 2024 11:37:21 +0000
+Message-ID: <311299.rc1601469333@nixpkgs.nixlore.dev>
+In-Reply-To: <311299.rc1600642438@nixpkgs.nixlore.dev>
+References: <311299@nixpkgs.nixlore.dev> <311299.rc1600642438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311255
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1601469333
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0600fabff793411e1bf2a2d7535a2999c2a25557.
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -274,6 +274,70 @@ rec {
+> [...]
+> +    string = value: "'${escapePHP value}'";
+> +
+> +    listContent = values: concatStringsSep ", " (map toPHP values);
+> +    list = values: "[" + (listContent values) + "]";
+> +
+> +    attrsContent = values: pipe values [
+> +      (mapAttrsToList (k: v: "${toPHP k} => ${toPHP v}"))
+> +      (concatStringsSep ", ")
+
+Indeed, I'm also unable to get it working now. WTH ?!?!

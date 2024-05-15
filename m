@@ -1,49 +1,126 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jabref: 5.12 -> 5.13
-Date: Wed, 15 May 2024 05:53:36 +0000
-Message-ID: <311859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jabref: 5.12 -> 5.13
+Date: Wed, 15 May 2024 05:53:37 +0000
+Message-ID: <311859.patch.20edaf9a4790@nixpkgs.nixlore.dev>
+In-Reply-To: <311859@nixpkgs.nixlore.dev>
+References: <311859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311859/commits/20edaf9a4790256add37b38ba4329b158dd138c8
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enable webkit for jfx so that we don't need to extract webkit from javafx-web.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/jabref/default.nix | 26 +++++----------------
+ pkgs/top-level/all-packages.nix             |  6 +++--
+ 2 files changed, 10 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311859
-base-commit: a49ac031009b52fadeeafd2109d2a330f6526207
+diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
+index d49e8c8a98e8..286ab63cbd0a 100644
+--- a/pkgs/applications/office/jabref/default.nix
++++ b/pkgs/applications/office/jabref/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
+-, fetchurl
+ , fetchFromGitHub
+ , wrapGAppsHook3
+ , makeDesktopItem
+@@ -21,20 +20,16 @@ let
+       pin = "2.2.1-20230117.075740-16";
+     };
+   };
+-  jackson-datatype-jsr310 = fetchurl {
+-    url = "https://repo1.maven.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.3/jackson-datatype-jsr310-2.15.3.jar";
+-    hash = "sha256-vqHXgAnrxOXVSRij967F2p+9CfZiwZGiF//PN+hSfF4=";
+-  };
+ in
+ stdenv.mkDerivation rec {
+-  version = "5.12";
++  version = "5.13";
+   pname = "jabref";
+ 
+   src = fetchFromGitHub {
+     owner = "JabRef";
+     repo = "jabref";
+     rev = "v${version}";
+-    hash = "sha256-+ltd9hItmMkEpKzX6TFfFy5fiOkLBK/tQNsh8OVDeoc=";
++    hash = "sha256-inE2FXAaEEiq7343KwtjEiTEHLtn01AzP0foTpsLoAw=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -47,7 +42,7 @@ stdenv.mkDerivation rec {
+       categories = [ "Office" ];
+       icon = "jabref";
+       exec = "JabRef %U";
+-      startupWMClass = "org.jabref.gui.JabRefMain";
++      startupWMClass = "org.jabref.gui.JabRefGUI";
+       mimeTypes = [ "text/x-bibtex" ];
+     })
+   ];
+@@ -69,13 +64,11 @@ stdenv.mkDerivation rec {
+         | sh
+       mv $out/com/tobiasdiez/easybind/${versionReplace.easybind.pin} \
+         $out/com/tobiasdiez/easybind/${versionReplace.easybind.snapshot}
+-      # This is used but not cached by Gradle.
+-      cp ${jackson-datatype-jsr310} $out/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.3/jackson-datatype-jsr310-2.15.3.jar
+     '';
+     # Don't move info to share/
+     forceShare = [ "dummy" ];
+     outputHashMode = "recursive";
+-    outputHash = "sha256-baP/zNgcc6oYwwbWvT7ontULcKKCw0rTQRkdZMgcWfY=";
++    outputHash = "sha256-lpFIhvPgkzIsHR6IVnn+oPhdSjo0yOIw7USo2+SJCVQ=";
+   };
+ 
+   postPatch = ''
+@@ -93,9 +86,6 @@ stdenv.mkDerivation rec {
+     substituteInPlace src/main/java/org/jabref/logic/openoffice/OpenOfficePreferences.java \
+       --replace '/usr' '/run/current-system/sw'
+ 
+-    # Don't fetch predatory sources. These source are fetched from online webpages.
+-    sed -i -e '/new PJSource/,/);/c);' src/main/java/org/jabref/logic/journals/predatory/PredatoryJournalListCrawler.java
+-
+     # Add back downloadDependencies task for deps download which is removed upstream in https://github.com/JabRef/jabref/pull/10326
+     cat <<EOF >> build.gradle
+     task downloadDependencies {
+@@ -117,9 +107,8 @@ stdenv.mkDerivation rec {
+ 
+   preBuild = ''
+     # Use the local packages from -deps
+-    sed -i -e '/repositories {/a maven { url uri("${deps}") }' \
+-      build.gradle \
+-      settings.gradle
++    sed -i -e '/repositories {/a maven { url uri("${deps}") }' build.gradle
++    sed -i -e '1i pluginManagement { repositories { maven { url uri("${deps}") } } }' settings.gradle
+   '';
+ 
+   nativeBuildInputs = [
+@@ -170,9 +159,6 @@ stdenv.mkDerivation rec {
+ 
+     tar xf build/distributions/JabRef-${version}.tar -C $out --strip-components=1
+ 
+-    # workaround for https://github.com/NixOS/nixpkgs/issues/162064
+-    unzip $out/lib/javafx-web-*-*.jar libjfxwebkit.so -d $out/lib/
+-
+     DEFAULT_JVM_OPTS=$(sed -n -E "s/^DEFAULT_JVM_OPTS='(.*)'$/\1/p" $out/bin/JabRef | sed -e "s|\$APP_HOME|$out|g" -e 's/"//g')
+ 
+     runHook postInstall
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70c7e48a82bb..07a1ac056aac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32010,8 +32010,10 @@ with pkgs;
+   };
+ 
+   jabref = callPackage ../applications/office/jabref {
+-    jdk = jdk21.override { enableJavaFX = true; };
+-    gradle = gradle_8;
++    jdk = jdk.override {
++      enableJavaFX = true;
++      openjfx = openjfx22.override { withWebKit = true; };
++    };
+   };
+ 
+   jack_capture = callPackage ../applications/audio/jack-capture { };

@@ -1,19 +1,53 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: build on darwin
-Date: Wed, 15 May 2024 16:16:36 +0000
-Message-ID: <311919.c2112961645@nixpkgs.nixlore.dev>
-In-Reply-To: <311919@nixpkgs.nixlore.dev>
-References: <311919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] util-linux: try to fix parallel build failures
+Date: Wed, 15 May 2024 16:17:24 +0000
+Message-ID: <311988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311919#issuecomment-2112961645
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311988
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. I'd mostly given up trying to maintain Darwin stuff because even when I could get it working locally on my Apple hardware, it seems like Darwin builds are not fully hermetic and thus they may not work on Hydra even if they work locally, due to SDK versions or something along those lines.
+## Description of changes
 
-I can try to make sure the Darwin build works on my Mac mini but I can not guarantee it will remain unbroken everywhere. I'm not sure if I can commit to maintaining packages with Darwin support.
+Difficult to know if these actually fix it, since it only happens sometimes.
 
-Somewhat less related, [I already had a Ruffle update in flight](https://github.com/NixOS/nixpkgs/pull/308399). Unfortunately, though, merging of PRs, even after review, feels like it has slowed down very significantly, so it has been sitting around and likely will continue to sit around for at least a few more weeks. I suppose depending on what order the PRs get merged in, one of us will have to rebase.
+See https://github.com/NixOS/nixpkgs/pull/309805#issuecomment-2109348209.
+
+Should be backported to 24.05 once possible.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311988
+base-commit: 3a4faefddfe09fe565bd02d4c6beaa49d771ca96

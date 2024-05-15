@@ -1,48 +1,90 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datatrove: init at 0.2.0
-Date: Wed, 15 May 2024 07:19:13 +0000
-Message-ID: <311867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datatrove: init at 0.2.0
+Date: Wed, 15 May 2024 07:19:14 +0000
+Message-ID: <311867.patch.cbf635795d2c@nixpkgs.nixlore.dev>
+In-Reply-To: <311867@nixpkgs.nixlore.dev>
+References: <311867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311867/commits/cbf635795d2c40b1f5c1983248e327e872c13f6e
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #311862
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/da/datatrove/package.nix | 65 +++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/da/datatrove/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311867
-base-commit: e4c22dc16b36c17bea471ecc3ae616f64e69d3d2
+diff --git a/pkgs/by-name/da/datatrove/package.nix b/pkgs/by-name/da/datatrove/package.nix
+new file mode 100644
+index 000000000000..61ac911cc8e4
+--- /dev/null
++++ b/pkgs/by-name/da/datatrove/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++}:
++let
++  version = "0.2.0";
++in
++python3Packages.buildPythonPackage {
++  pname = "datatrove";
++  inherit version;
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "huggingface";
++    repo = "datatrove";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-2NJja2yWeHOgo1pCuwHN6SgYnsimuZdK0jE8ucTH4r8=";
++  };
++
++  nativeBuildInputs = with python3Packages; [ setuptools ];
++
++  propagatedBuildInputs = with python3Packages; [
++    dill
++    fsspec
++    huggingface-hub
++    tokenizers
++    humanize
++    loguru
++    multiprocess
++    numpy
++    rich
++  ];
++
++  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
++  dependencies = with python3Packages; [
++    boto3
++    fasteners
++    huggingface-hub
++    moto
++    nltk
++    s3fs
++    xxhash
++  ];
++
++  disabledTestPaths = [
++    "tests/executor/test_local.py"
++    "tests/pipeline/test_filters.py"
++    "tests/pipeline/test_bloom_filter.py"
++    "tests/pipeline/test_minhash.py"
++    "tests/pipeline/test_sentence_deduplication.py"
++    "tests/pipeline/test_tokenization.py"
++    "tests/pipeline/test_exact_substrings.py"
++  ];
++
++  pythonImportsCheck = [ "datatrove" ];
++  meta = {
++    description = "Set of platform-agnostic customizable pipeline processing blocks for data processing";
++    homepage = "https://github.com/huggingface/datatrove";
++    changelog = "https://github.com/huggingface/datatrove/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
++    platforms = lib.platforms.all;
++  };
++}

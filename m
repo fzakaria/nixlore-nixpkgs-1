@@ -1,15 +1,19 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-repart broken when emulating aarch64
-Date: Wed, 15 May 2024 16:34:00 +0000
-Message-ID: <311978.c2112993201@nixpkgs.nixlore.dev>
-In-Reply-To: <311978@nixpkgs.nixlore.dev>
-References: <311978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenv: 1.10.1 -> 1.11.0
+Date: Wed, 15 May 2024 16:34:17 +0000
+Message-ID: <311980.c2112993647@nixpkgs.nixlore.dev>
+In-Reply-To: <311980@nixpkgs.nixlore.dev>
+References: <311980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311978#issuecomment-2112993201
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311980#issuecomment-2112993647
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a bit of time now, so will see if I can debug
+Result of `nixpkgs-review pr 311980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tenv

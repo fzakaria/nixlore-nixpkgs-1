@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
-Date: Wed, 15 May 2024 08:56:14 +0000
-Message-ID: <311299.rc1601233199@nixpkgs.nixlore.dev>
-In-Reply-To: <311299.rc1600642438@nixpkgs.nixlore.dev>
-References: <311299@nixpkgs.nixlore.dev> <311299.rc1600642438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.10.0 -> 3.11.0
+Date: Wed, 15 May 2024 08:56:16 +0000
+Message-ID: <311418.r2057348663@nixpkgs.nixlore.dev>
+In-Reply-To: <311418@nixpkgs.nixlore.dev>
+References: <311418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1601233199
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311418#pullrequestreview-2057348663
+X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -274,6 +274,70 @@ rec {
-> [...]
-> +    string = value: "'${escapePHP value}'";
-> +
-> +    listContent = values: concatStringsSep ", " (map toPHP values);
-> +    list = values: "[" + (listContent values) + "]";
-> +
-> +    attrsContent = values: pipe values [
-> +      (mapAttrsToList (k: v: "${toPHP k} => ${toPHP v}"))
-> +      (concatStringsSep ", ")
+Approved.
 
-PHP-CS-Fixer is the way to go indeed.
+Reviewed-by: MrFreezeex <MrFreezeex@users.noreply.github.com>

@@ -1,56 +1,23 @@
-From: "Dee Anzorge" <d.anzorge@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamlink: drop exceptiongroup input
-Date: Wed, 15 May 2024 14:41:18 +0000
-Message-ID: <311963.patch.9ecb7e18230b@nixpkgs.nixlore.dev>
-In-Reply-To: <311963@nixpkgs.nixlore.dev>
-References: <311963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aioairq: 0.3.2 -> 0.4.2
+Date: Wed, 15 May 2024 14:42:22 +0000
+Message-ID: <311962.c2112736700@nixpkgs.nixlore.dev>
+In-Reply-To: <311962@nixpkgs.nixlore.dev>
+References: <311962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311963/commits/9ecb7e18230b9a7b3dfe376237cf762f34ab7261
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311962#issuecomment-2112736700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-exceptiongroup is only used for Python<3.11, and this package currently
-builds against Python 3.11
----
- pkgs/applications/video/streamlink/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 311962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/streamlink/default.nix b/pkgs/applications/video/streamlink/default.nix
-index e5f0cac20b52..4258faa488aa 100644
---- a/pkgs/applications/video/streamlink/default.nix
-+++ b/pkgs/applications/video/streamlink/default.nix
-@@ -24,6 +24,7 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeBuildInputs = with python3Packages; [
-     setuptools
-+    pythonRelaxDepsHook
-   ];
- 
-   nativeCheckInputs = with python3Packages; [
-@@ -40,9 +41,14 @@ python3Packages.buildPythonApplication rec {
-     "test_no_cache"
-   ];
- 
-+  pythonRemoveDeps = [
-+    # only used for Python<3.11, but pythonRuntimeDepsCheckHook will complain
-+    # if it's left in
-+    "exceptiongroup"
-+  ];
-+
-   propagatedBuildInputs = with python3Packages; [
-     certifi
--    exceptiongroup
-     isodate
-     lxml
-     pycountry
-@@ -56,6 +62,7 @@ python3Packages.buildPythonApplication rec {
-     websocket-client
-   ];
- 
-+
-   meta = {
-     changelog = "https://github.com/streamlink/streamlink/raw/${version}/CHANGELOG.md";
-     description = "CLI for extracting streams from various websites to video player of your choosing";
+  5 packages built:
+
+- home-assistant-component-tests.airq
+- python311Packages.aioairq
+- python311Packages.aioairq.dist
+- python312Packages.aioairq
+- python312Packages.aioairq.dist

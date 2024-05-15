@@ -1,39 +1,54 @@
 From: "CherryKitten" <sammy@cherrykitten.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add cherrykitten
-Date: Wed, 15 May 2024 08:23:44 +0000
-Message-ID: <311881.patch.799516426613@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gungnir: init at 1.0.8
+Date: Wed, 15 May 2024 08:23:45 +0000
+Message-ID: <311881.patch.a80a708afd2c@nixpkgs.nixlore.dev>
 In-Reply-To: <311881@nixpkgs.nixlore.dev>
 References: <311881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311881/commits/79951642661372c6022eb2a5a955cc1d7de2c655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311881/commits/a80a708afd2cdfc728375d51e8e44ac7cc6cac3f
 X-GitHub-Login: CherryKitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/gu/gungnir/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/gu/gungnir/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 783e974fce8e..947cb6f7797a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3525,6 +3525,16 @@
-     githubId = 28303440;
-     name = "Max Hausch";
-   };
-+  cherrykitten = {
-+    email = "contact@cherrykitten.dev";
-+    github = "cherrykitten";
-+    githubId = 20300586;
-+    matrix = "@sammy:cherrykitten.dev";
-+    name = "CherryKitten";
-+    keys = [{
-+      fingerprint = "264C FA1A 194C 585D F822  F673 C01A 7CBB A617 BD5F";
-+    }];
+diff --git a/pkgs/by-name/gu/gungnir/package.nix b/pkgs/by-name/gu/gungnir/package.nix
+new file mode 100644
+index 000000000000..04f02865c4b9
+--- /dev/null
++++ b/pkgs/by-name/gu/gungnir/package.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "gungnir";
++  version = "1.0.8";
++
++  src = fetchFromGitHub {
++    owner = "g0ldencybersec";
++    repo = "gungnir";
++    rev = "v${version}";
++    hash = "sha256-k6fxAvUBAAcTHzdeGhekYhPpnS05jHq/7EqxafQfMio=";
 +  };
-   chessai = {
-     email = "chessai1996@gmail.com";
-     github = "chessai";
++
++  vendorHash = "sha256-r2aU59L0fnSdc/lpR04K/GQ1eZ7ihV+tKlyuS6sPX2o=";
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = "A command-line tool that continuously monitors certificate transparency (CT) logs for newly issued SSL/TLS certificates";
++    homepage = "https://github.com/g0ldencybersec/gungnir";
++    license = licenses.mit;
++    maintainers = with maintainers; [ cherrykitten ];
++    mainProgram = "gungnir";
++  };
++}
++

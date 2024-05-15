@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiomisc: 17.5.15 -> 17.5.19
-Date: Wed, 15 May 2024 20:17:51 +0000
-Message-ID: <312018.merged.1715804271@nixpkgs.nixlore.dev>
-In-Reply-To: <312018@nixpkgs.nixlore.dev>
-References: <312018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.exchangelib: 5.3.0 -> 5.4.0
+Date: Wed, 15 May 2024 20:19:30 +0000
+Message-ID: <312016.r2058926345@nixpkgs.nixlore.dev>
+In-Reply-To: <312016@nixpkgs.nixlore.dev>
+References: <312016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312016#pullrequestreview-2058926345
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b86c13e402209255399b929afa26f5d3253c226.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

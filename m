@@ -1,17 +1,24 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "ali-abrar" <ali-abrar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dramatiq: 1.16.0 -> 1.17.0
-Date: Wed, 15 May 2024 19:33:17 +0000
-Message-ID: <311913.r2058848457@nixpkgs.nixlore.dev>
-In-Reply-To: <311913@nixpkgs.nixlore.dev>
-References: <311913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 15 May 2024 19:35:03 +0000
+Message-ID: <311836.rc1602153472@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.rc1600918008@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.rc1600918008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311913#pullrequestreview-2058848457
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1602153472
+X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
+> @@ -150,6 +150,9 @@ in let
+>            src = ../common/clang/clang-at-least-16-LLVMgold-path.patch;
+>            libllvmLibdir = "${tools.libllvm.lib}/lib";
+>          })
+> +      ] ++ lib.optionals stdenv.targetPlatform.isOpenBSD [
+> +        # TODO make unconditional
+> +        ../common/clang/openbsd-no-assume-path-exists.patch
 
-Reviewed-by: traxys <traxys@users.noreply.github.com>
+Switched to LLVM 18 with these patches.

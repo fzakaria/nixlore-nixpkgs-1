@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.llama-parse: 0.4.2 -> 0.4.3
-Date: Wed, 15 May 2024 07:46:08 +0000
-Message-ID: <311870.patch.f1e97b9b3bab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.llama-parse: format with nixfmt
+Date: Wed, 15 May 2024 07:46:09 +0000
+Message-ID: <311870.patch.24de62e0ec3b@nixpkgs.nixlore.dev>
 In-Reply-To: <311870@nixpkgs.nixlore.dev>
 References: <311870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311870/commits/f1e97b9b3bab94ee170714d2d98fbfacc33e2757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311870/commits/24de62e0ec3b908a4147cfd8530e8d7e8dff68ee
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llama-parse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/llama-parse/default.nix    | 25 ++++++++-----------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
-index 1f6183df9ae3..987b5b6ebfbd 100644
+index 987b5b6ebfbd..e56d34436ce9 100644
 --- a/pkgs/development/python-modules/llama-parse/default.nix
 +++ b/pkgs/development/python-modules/llama-parse/default.nix
-@@ -8,7 +8,7 @@
+@@ -1,9 +1,10 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, llama-index-core
+-, poetry-core
+-, pythonOlder
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  llama-index-core,
++  poetry-core,
++  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "llama-parse";
--  version = "0.4.2";
-+  version = "0.4.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_parse";
-     inherit version;
--    hash = "sha256-+gTAlzCxAhVfZQXenPkZmMhtM0WB8PEll8XrR8pduFk=";
-+    hash = "sha256-AYNhR7UjiHOySn3UHFq5QrAbCbktdVcPMM8oYcCEoOs=";
+@@ -19,17 +20,11 @@ buildPythonPackage rec {
+     hash = "sha256-AYNhR7UjiHOySn3UHFq5QrAbCbktdVcPMM8oYcCEoOs=";
    };
  
-   build-system = [
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
+-  dependencies = [
+-    llama-index-core
+-  ];
++  dependencies = [ llama-index-core ];
+ 
+-  pythonImportsCheck = [
+-    "llama_parse"
+-  ];
++  pythonImportsCheck = [ "llama_parse" ];
+ 
+   meta = with lib; {
+     description = "Parse files into RAG-Optimized formats";

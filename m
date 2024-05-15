@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.virtualbox: fix tests, remove minimal profile
-Date: Wed, 15 May 2024 08:56:39 +0000
-Message-ID: <311689.merged.1715763399@nixpkgs.nixlore.dev>
-In-Reply-To: <311689@nixpkgs.nixlore.dev>
-References: <311689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv/freebsd: revive
+Date: Wed, 15 May 2024 08:59:03 +0000
+Message-ID: <311795.c2111950111@nixpkgs.nixlore.dev>
+In-Reply-To: <311795@nixpkgs.nixlore.dev>
+References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311689
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795#issuecomment-2111950111
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88b7d613f58538d683d09f739ad12f9b27d9781e.
+Can you ping me when all the dependency PRs are merged and this is ready for review?

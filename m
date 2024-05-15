@@ -1,54 +1,79 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver-bin: init at 24.0.4
-Date: Wed, 15 May 2024 14:57:43 +0000
-Message-ID: <311968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver-bin: init at 24.0.4
+Date: Wed, 15 May 2024 14:57:44 +0000
+Message-ID: <311968.patch.d2c38c6b08d6@nixpkgs.nixlore.dev>
+In-Reply-To: <311968@nixpkgs.nixlore.dev>
+References: <311968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311968/commits/d2c38c6b08d6f4d011a20f9d26ef3d767afa1f1b
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package dbeaver is being removed for issues regarding to building from source (https://github.com/NixOS/nixpkgs/pull/311888).
-
-Can I add you to the maintainers @jojosch @mkg20001?
-
-It's strange that using the nojdk tarballs still runs without adding a jdk/jre to build inputs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files **on x86_64-linux** (usually in `./result/bin/`)
-- [ ] Tested basic functionality of all binary files **on aarch64-linux** (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/db/dbeaver-bin/package.nix | 54 +++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/db/dbeaver-bin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311968
-base-commit: 7cc127e4c3c9146d98f9e03452186d0675a923f2
+diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
+new file mode 100644
+index 000000000000..04bdf0e82549
+--- /dev/null
++++ b/pkgs/by-name/db/dbeaver-bin/package.nix
+@@ -0,0 +1,54 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dbeaver-bin";
++  version = "24.0.4";
++
++  src =
++    let
++      inherit (stdenvNoCC.hostPlatform) system;
++      selectSystem = attrs: attrs.${system} or (throw "Unsupported system: ${system}");
++      suffix = selectSystem {
++        x86_64-linux = "linux.gtk.x86_64-nojdk.tar.gz";
++        aarch64-linux = "linux.gtk.aarch64-nojdk.tar.gz";
++      };
++      hash = selectSystem {
++        x86_64-linux = "sha256-sRXfEXTZNHJqBIwHGvYJUoa20qH7KLjygGP7uoaxT1M=";
++        aarch64-linux = "sha256-CQg2+p1P+Bg1uFM1PMTWtweS0TNElXTP7tI7D5WxixM=";
++      };
++    in
++    fetchurl {
++      url = "https://github.com/dbeaver/dbeaver/releases/download/${finalAttrs.version}/dbeaver-ce-${finalAttrs.version}-${suffix}";
++      inherit hash;
++    };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/usr/share/dbeaver $out/bin
++    cp -r * $out/usr/share/dbeaver
++    ln -s $out/usr/share/dbeaver/dbeaver $out/bin/dbeaver
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://dbeaver.io/";
++    description = "Universal SQL Client for developers, DBA and analysts. Supports MySQL, PostgreSQL, MariaDB, SQLite, and more";
++    longDescription = ''
++      Free multi-platform database tool for developers, SQL programmers, database
++      administrators and analysts. Supports all popular databases: MySQL,
++      PostgreSQL, MariaDB, SQLite, Oracle, DB2, SQL Server, Sybase, MS Access,
++      Teradata, Firebird, Derby, etc.
++    '';
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.asl20;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ gepbird mkg20001 ];
++    mainProgram = "dbeaver";
++  };
++})

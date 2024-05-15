@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenv: 1.10.1 -> 1.11.0
-Date: Wed, 15 May 2024 16:35:26 +0000
-Message-ID: <311980.merged.1715790926@nixpkgs.nixlore.dev>
-In-Reply-To: <311980@nixpkgs.nixlore.dev>
-References: <311980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 15 May 2024 16:35:59 +0000
+Message-ID: <311836.rc1601948762@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.rc1601845890@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.rc1601845890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311980
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601948762
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b2e10395bb6cfcc42c0c53dd7cd5b8cecca02a9.
+> diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/openbsd/pkgs/mkDerivation.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +      COMPONENT_PATH = attrs.path or null;
+> +
+> +      strictDeps = true;
+> +
+> +      meta = with lib; {
+> +        maintainers = with maintainers; [ ericson2314 ];
+> +        platforms = platforms.unix;
+
+Good catch! :)

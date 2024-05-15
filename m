@@ -1,31 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.owslib: 0.30.0 -> 0.31.0
-Date: Wed, 15 May 2024 06:13:49 +0000
-Message-ID: <311585.c2111663320@nixpkgs.nixlore.dev>
-In-Reply-To: <311585@nixpkgs.nixlore.dev>
-References: <311585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: Make enableLZ4 and enableOpenSSL parameters work when set to false
+Date: Wed, 15 May 2024 06:14:55 +0000
+Message-ID: <311785.r2056979585@nixpkgs.nixlore.dev>
+In-Reply-To: <311785@nixpkgs.nixlore.dev>
+References: <311785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311585#issuecomment-2111663320
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311785#pullrequestreview-2056979585
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311585` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages failed to build:
+Builds for me now with all the optional dependencies disabled. Thanks!
 
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python312Packages.cartopy
-- python312Packages.cartopy.dist
-
-  6 packages built:
-
-- python311Packages.owslib
-- python311Packages.owslib.dist
-- python312Packages.owslib
-- python312Packages.owslib.dist
-- qgis
-- qgis-ltr
+Reviewed-by: Princemachiavelli <Princemachiavelli@users.noreply.github.com>

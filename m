@@ -1,30 +1,19 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yapf: add meta.mainProgram
-Date: Wed, 15 May 2024 20:28:39 +0000
-Message-ID: <312033.patch.09860bfaf2ae@nixpkgs.nixlore.dev>
-In-Reply-To: <312033@nixpkgs.nixlore.dev>
-References: <312033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.134.4 -> 0.135.2
+Date: Wed, 15 May 2024 20:40:42 +0000
+Message-ID: <312030.c2113420537@nixpkgs.nixlore.dev>
+In-Reply-To: <312030@nixpkgs.nixlore.dev>
+References: <312030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312033/commits/09860bfaf2ae70733f0a56569ba2e51734f8b1d8
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312030#issuecomment-2113420537
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yapf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 312030` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
-index 70f31fe5308b..01b84b2f3dc2 100644
---- a/pkgs/development/python-modules/yapf/default.nix
-+++ b/pkgs/development/python-modules/yapf/default.nix
-@@ -66,6 +66,7 @@ buildPythonPackage rec {
-       takes away some of the drudgery of maintaining your code.
-     '';
-     license = lib.licenses.asl20;
-+    mainProgram = "yapf";
-     maintainers = with lib.maintainers; [ AndersonTorres siddharthist ];
-   };
- }
+  1 package built:
+
+- zed-editor

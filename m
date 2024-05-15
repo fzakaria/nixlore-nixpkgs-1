@@ -1,32 +1,27 @@
-From: "no-mood" <no-mood@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: astronvim
-Date: Wed, 15 May 2024 08:52:45 +0000
-Message-ID: <311887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 15 May 2024 08:53:09 +0000
+Message-ID: <311836.rc1601228702@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.patch.888dee445d72@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.patch.888dee445d72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311887
-X-GitHub-Login: no-mood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601228702
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/libc/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/libc/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    "lib/librpcsvc"
+> +    "lib/librpcsvc"
+> +    "lib/librthread"
+> +    "lib/libutil"
+> +  ];
+> +
+> +  patches = [
+> +    # NetBSD's make usess `${variable:tl}` not `${variable:L}`.
 
-Astronvim is a well-known NeoVim distribution.
-
-**Metadata**
-
-* homepage URL: https://astronvim.com/
-* source URL: https://github.com/AstroNvim/AstroNvim
-* license: GPL-3.0
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/311887
+Could we move this into the patch file (everything at the start is interpreted as a comment) so the explanation lives closer to the code change?

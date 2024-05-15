@@ -1,54 +1,15 @@
-From: "CherryKitten" <sammy@cherrykitten.dev>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gungnir: init at 1.0.8
-Date: Wed, 15 May 2024 08:23:45 +0000
-Message-ID: <311881.patch.a80a708afd2c@nixpkgs.nixlore.dev>
-In-Reply-To: <311881@nixpkgs.nixlore.dev>
-References: <311881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polymake: 4.11 -> 4.12
+Date: Wed, 15 May 2024 08:24:25 +0000
+Message-ID: <311829.c2111881405@nixpkgs.nixlore.dev>
+In-Reply-To: <311829@nixpkgs.nixlore.dev>
+References: <311829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311881/commits/a80a708afd2cdfc728375d51e8e44ac7cc6cac3f
-X-GitHub-Login: CherryKitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311829#issuecomment-2111881405
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/gungnir/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/gu/gungnir/package.nix
-
-diff --git a/pkgs/by-name/gu/gungnir/package.nix b/pkgs/by-name/gu/gungnir/package.nix
-new file mode 100644
-index 000000000000..04f02865c4b9
---- /dev/null
-+++ b/pkgs/by-name/gu/gungnir/package.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "gungnir";
-+  version = "1.0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "g0ldencybersec";
-+    repo = "gungnir";
-+    rev = "v${version}";
-+    hash = "sha256-k6fxAvUBAAcTHzdeGhekYhPpnS05jHq/7EqxafQfMio=";
-+  };
-+
-+  vendorHash = "sha256-r2aU59L0fnSdc/lpR04K/GQ1eZ7ihV+tKlyuS6sPX2o=";
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  meta = with lib; {
-+    description = "A command-line tool that continuously monitors certificate transparency (CT) logs for newly issued SSL/TLS certificates";
-+    homepage = "https://github.com/g0ldencybersec/gungnir";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ cherrykitten ];
-+    mainProgram = "gungnir";
-+  };
-+}
-+
+@ofborg build sageWithDoc

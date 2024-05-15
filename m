@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Arcan updates
-Date: Wed, 15 May 2024 12:02:23 +0000
-Message-ID: <310831.c2112344677@nixpkgs.nixlore.dev>
-In-Reply-To: <310831@nixpkgs.nixlore.dev>
-References: <310831@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: toppler
+Date: Wed, 15 May 2024 12:58:22 +0000
+Message-ID: <311017.c2112452119@nixpkgs.nixlore.dev>
+In-Reply-To: <311017@nixpkgs.nixlore.dev>
+References: <311017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2112344677
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311017#issuecomment-2112452119
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3934
+I'm bisecting but it's going to take a while. While the game itself is small, it has a very large build closure due to povray and gimp

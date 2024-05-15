@@ -1,49 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Defining variables with default values in package arguments can lead to problems
-Date: Wed, 15 May 2024 08:30:13 +0000
-Message-ID: <309892.c2111892363@nixpkgs.nixlore.dev>
-In-Reply-To: <309892@nixpkgs.nixlore.dev>
-References: <309892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: fix linking with `lld` 17+
+Date: Wed, 15 May 2024 11:23:40 +0000
+Message-ID: <309887.rc1601450750@nixpkgs.nixlore.dev>
+In-Reply-To: <309887.patch.6080bfb6cb05@nixpkgs.nixlore.dev>
+References: <309887@nixpkgs.nixlore.dev> <309887.patch.6080bfb6cb05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309892#issuecomment-2111892363
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309887#discussion_r1601450750
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would say  that if you need to pass `doCheck`, `src`, `patches` or other `mkDerivation` arguments, you are not calling a package but a package builder/factory, so you should not use `callPackage`. And if your goal is to be overridable, those can be overridden nicely with `overrideAttrs` (assuming `finalAttrs` pattern) without having to stuff them into package expression arguments.
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -24,14 +24,22 @@ stdenv.mkDerivation (finalAttrs: {
+>    outputs = [ "out" "dev" "man" ];
+>    setOutputFlags = false; # some aren't supported
+>  
+> -  configureFlags = [
+> +  configureFlags = let
+> +    lld17Plus = stdenv.cc.bintools.isLLVM
+> +      && lib.versionAtLeast stdenv.cc.bintools.version "17";
+> +  in [
 
-And if you are doing that trying to follow DRY or something, that is just more mess. Especially since using `callPackage` inside `callPackage` will break `override` anyway https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601106653
-
-The boolean/enum feature parameters are also ugly but at least they typically follow consistent naming pattern that is unlikely to conflict.
-
-Lastly, as for internal packages, it might be fine if they are not overridable. They are often temporary or tied to the main derivation closely enough that the need to override them should be rare.
-
-Though if we really want to, …
-we could create a private scope and call the package from within – something like the example below. Then it would be just possible to use override like with any other package `mainProgram.override (old: { internalLib = old.internalLib.overrideAttrs …; })`
-
-### `pkgs/top-level/all-packages.nix`
-```nix
-# …
-my-program = import pkgs/applications/my-program { inherit pkgs lib; };
-# …
-```
-### `pkgs/applications/my-program/default.nix`
-```nix
-{ pkgs, lib }:
-
-let
-  privateScope = lib.makeScope pkgs.newScope (self:
-    let
-      inherit (self) callPackage;
-    in {
-      internalLib = callPackage ./foo {};
-      # depends on internalLib
-      mainProgram = callPackage ./prog {};
-    }
-  );
-
-in
-privateScope.mainProgram
+```suggestion
+  configureFlags = [
 ```

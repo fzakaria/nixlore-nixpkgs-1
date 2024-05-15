@@ -1,55 +1,75 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] pretalx.plugins.youtube: init at 2.1.0
-Date: Wed, 15 May 2024 11:28:46 +0000
-Message-ID: <311916.patch.110e635afbdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] nixos/pretalx: add plugins option
+Date: Wed, 15 May 2024 11:28:47 +0000
+Message-ID: <311916.patch.f4f9f9603724@nixpkgs.nixlore.dev>
 In-Reply-To: <311916@nixpkgs.nixlore.dev>
 References: <311916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311916/commits/110e635afbdd3a239d688f512a3711775a91b32a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311916/commits/f4f9f960372443609b7157d7a540c2da593d1983
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Allow loading pretalx plugins in a declarative manner. They are passed
+into the package dependencies at build time, so that collectstatic and
+other django maintenance functions account for them, since we cannot
+regenerate assets at runtime anyway.
 ---
- pkgs/by-name/pr/pretalx/plugins/youtube.nix | 30 +++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/pr/pretalx/plugins/youtube.nix
+ nixos/modules/services/web-apps/pretalx.nix | 35 ++++++++++++++++-----
+ 1 file changed, 27 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretalx/plugins/youtube.nix b/pkgs/by-name/pr/pretalx/plugins/youtube.nix
-new file mode 100644
-index 000000000000..4424225c7b09
---- /dev/null
-+++ b/pkgs/by-name/pr/pretalx/plugins/youtube.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pretalx-youtube";
-+  version = "2.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pretalx";
-+    repo = "pretalx-youtube";
-+    rev = "v${version}";
-+    hash = "sha256-j3NZ+5QBbdpE2bxenqq5bW/42CWvQ9FqrKMmfYIe4Lo=";
+diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+index d0b1512f77c5..1411d11982c8 100644
+--- a/nixos/modules/services/web-apps/pretalx.nix
++++ b/nixos/modules/services/web-apps/pretalx.nix
+@@ -11,14 +11,19 @@ let
+ 
+   configFile = format.generate "pretalx.cfg" cfg.settings;
+ 
+-  extras = cfg.package.optional-dependencies.redis
+-    ++ lib.optionals (cfg.settings.database.backend == "mysql") cfg.package.optional-dependencies.mysql
+-    ++ lib.optionals (cfg.settings.database.backend == "postgresql") cfg.package.optional-dependencies.postgres;
+-
+-  pythonEnv = cfg.package.python.buildEnv.override {
+-    extraLibs = [ (cfg.package.python.pkgs.toPythonModule cfg.package) ]
+-      ++ (with cfg.package.python.pkgs; [ gunicorn ]
+-      ++ lib.optional cfg.celery.enable celery) ++ extras;
++  finalPackage = cfg.package.override {
++    inherit (cfg) plugins;
 +  };
 +
-+  build-system = [ setuptools ];
++  pythonEnv = finalPackage.python.buildEnv.override {
++    extraLibs = with finalPackage.python.pkgs; [
++      (toPythonModule finalPackage)
++      gunicorn
++    ]
++    ++ finalPackage.optional-dependencies.redis
++    ++ lib.optionals cfg.celery.enable [ celery ]
++    ++ lib.optionals (cfg.settings.database.backend == "mysql") finalPackage.optional-dependencies.mysql
++    ++ lib.optionals (cfg.settings.database.backend == "postgresql") finalPackage.optional-dependencies.postgres;
+   };
+ in
+ 
+@@ -44,6 +49,20 @@ in
+       description = "User under which pretalx should run.";
+     };
+ 
++    plugins = lib.mkOption {
++      type = with lib.types; listOf package;
++      default = [];
++      example = lib.literalExpression ''
++        with config.services.pretalx.package.plugins; [
++          pages
++          youtube
++        ];
++      '';
++      description = ''
++        Pretalx plugins to install into the Python environment.
++      '';
++    };
 +
-+  pythonImportsCheck = [ "pretalx_youtube" ];
-+
-+  meta = {
-+    description = "Static youtube for pretalx, e.g. information, venue listings, a Code of Conduct, etc";
-+    homepage = "https://github.com/pretalx/pretalx-youtube";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ wegank ];
-+  };
-+}
+     gunicorn.extraArgs = lib.mkOption {
+       type = with lib.types; listOf str;
+       default = [

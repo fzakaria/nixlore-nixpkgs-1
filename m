@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ldappool: fix build, use pyproject = true, clean up
-Date: Wed, 15 May 2024 06:58:34 +0000
-Message-ID: <311703.merged.1715756314@nixpkgs.nixlore.dev>
-In-Reply-To: <311703@nixpkgs.nixlore.dev>
-References: <311703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stalwart-mail: module and test fixes for v0.6.0
+Date: Wed, 15 May 2024 06:58:39 +0000
+Message-ID: <311766.rc1601052300@nixpkgs.nixlore.dev>
+In-Reply-To: <311766.rc1600816294@nixpkgs.nixlore.dev>
+References: <311766@nixpkgs.nixlore.dev> <311766.rc1600816294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311703
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311766#discussion_r1601052300
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 032b636d4360bad59680055d8a7f5dd8bf92edac.
+> diff --git a/nixos/tests/stalwart-mail.nix b/nixos/tests/stalwart-mail.nix
+> @@ -40,12 +40,14 @@ in import ./make-test-python.nix ({ lib, ... }: {
+> [...]
+> -        session.rcpt.directory = "in-memory";
+> -        queue.outbound.next-hop = [ "local" ];
+> +        session.auth.mechanisms = "[plain]";
+> +        session.auth.directory = "'in-memory'";
+> +        storage.directory = "in-memory";
+> +
+> +        session.rcpt.directory = "'in-memory'";
+> +        queue.outbound.next-hop = "'local'";
+
+Or maybe we're just going to fix the tests as they already should work and improve the module in an other PR?

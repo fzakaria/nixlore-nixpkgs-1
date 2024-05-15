@@ -1,27 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
-Date: Wed, 15 May 2024 18:28:48 +0000
-Message-ID: <311763.rc1602081256@nixpkgs.nixlore.dev>
-In-Reply-To: <311763.patch.057c0f0b9df7@nixpkgs.nixlore.dev>
-References: <311763@nixpkgs.nixlore.dev> <311763.patch.057c0f0b9df7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoconf-archive: Fix build on FreeBSD
+Date: Wed, 15 May 2024 18:32:40 +0000
+Message-ID: <311760.rc1602085510@nixpkgs.nixlore.dev>
+In-Reply-To: <311760.rc1601210233@nixpkgs.nixlore.dev>
+References: <311760@nixpkgs.nixlore.dev> <311760.rc1601210233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1602081256
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311760#discussion_r1602085510
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-> @@ -66,7 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff;
-> +  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff
-> +  # On platforms where ps is not part of stdenv, patch the invocation of ps to use an absolute path.
-> +  ++ lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) (
-> +    substituteAll {
-> +      src = ./007-darwin-bsd-ps-abspath.diff;
-> +      ps = "${lib.getBin ps}/bin/ps";
-> +    });
+> diff --git a/pkgs/development/tools/misc/autoconf-archive/default.nix b/pkgs/development/tools/misc/autoconf-archive/default.nix
+> @@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+>    enableParallelBuilding = true;
+>  
+>    buildInputs = [ xz ];
+> +  nativeBuildInputs = lib.optionals stdenv.buildPlatform.isFreeBSD [ texinfo ];
 
-This might be more concisely done with a substituteInPlace or sed.
+done

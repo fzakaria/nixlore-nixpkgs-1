@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/k3s: fix data corruption on shutdown
-Date: Wed, 15 May 2024 22:40:24 +0000
-Message-ID: <311971.rc1602334889@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2024 22:49:40 +0000
+Message-ID: <311971.rc1602341181@nixpkgs.nixlore.dev>
 In-Reply-To: <311971.rc1601961824@nixpkgs.nixlore.dev>
 References: <311971@nixpkgs.nixlore.dev> <311971.rc1601961824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311971#discussion_r1602334889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311971#discussion_r1602341181
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,14 +22,16 @@ Content-Transfer-Encoding: 8bit
 > +    # On host shutdown, containers are still running and needs to be stopped for avoiding data corruption.
 > +    systemd.services.killall-k3s = {
 
-> I don't mind having the default upstream provided killall as an optional addon for those that may want to use it, just comes down to documentation so that users know its limitations and possible examples for alternative solutions.
+> I just made a very related [comment](https://github.com/NixOS/nixpkgs/issues/255783#issuecomment-2113157680) in #255783, however, I haven't really noticed data corruption so far.
 
-As it is now, it seems `killall` script would not be useful. Because it is not a graceful shutdown. And it would be already equal to what already is happening.
+Thanks.
 
-> I am not sure the main module needs to catch everyone's use case, there can be so many combinations of services and edge cases to try to catch.
+> Do you have a setup where corruption on node shut down can be reproduced reliably and can share the config?
 
-The other abstractions (k3s-node, k3s-cluster) I talked about are new abstractions, new NixOS modules, for facilitating the configuration of services, it's unrelated to current k3s module. No changes to current K3s module would happen. I'm not advocating expansion of K3s module for services. Also, I did not properly convey how it works. Only commented because the Calico solution likely should be part of that and not the K3s module. (Considering the layers of abstractions.) But that is another topic unrelated to this.
+Unfortunately I don't have a reproducible solution for that.
 
-The containers not going through a graceful shutdown on host shutdown, I think, could still be solved at the NixOS module because it is a fundamental function that seems to be causing the data corruption.
+> I would like to check if the combination of graceful node shutdown + patched local-storage-provisioner prevents data corruption.
 
-Atm I no longer plan of tackling this problem, since the proposed solution came short and was naive. And I don't have a proper solution atm.
+I think, the graceful shutdown of containers on host shutdown makes sense to avoid data corruption of containers. I was trying to guarantee that. But even that, has to be tested too.
+
+For now, I'll just close this naive PR.

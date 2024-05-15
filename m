@@ -1,27 +1,23 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stalwart-mail: module and test fixes for v0.6.0
-Date: Wed, 15 May 2024 06:58:39 +0000
-Message-ID: <311766.rc1601052300@nixpkgs.nixlore.dev>
-In-Reply-To: <311766.rc1600816294@nixpkgs.nixlore.dev>
-References: <311766@nixpkgs.nixlore.dev> <311766.rc1600816294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.pyezviz: 0.2.2.3 -> 0.2.2.4
+Date: Wed, 15 May 2024 06:59:12 +0000
+Message-ID: <311755.c2111727109@nixpkgs.nixlore.dev>
+In-Reply-To: <311755@nixpkgs.nixlore.dev>
+References: <311755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311766#discussion_r1601052300
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311755#issuecomment-2111727109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/stalwart-mail.nix b/nixos/tests/stalwart-mail.nix
-> @@ -40,12 +40,14 @@ in import ./make-test-python.nix ({ lib, ... }: {
-> [...]
-> -        session.rcpt.directory = "in-memory";
-> -        queue.outbound.next-hop = [ "local" ];
-> +        session.auth.mechanisms = "[plain]";
-> +        session.auth.directory = "'in-memory'";
-> +        storage.directory = "in-memory";
-> +
-> +        session.rcpt.directory = "'in-memory'";
-> +        queue.outbound.next-hop = "'local'";
+Result of `nixpkgs-review pr 311755` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Or maybe we're just going to fix the tests as they already should work and improve the module in an other PR?
+  5 packages built:
+
+- home-assistant-component-tests.ezviz
+- python311Packages.pyezviz
+- python311Packages.pyezviz.dist
+- python312Packages.pyezviz
+- python312Packages.pyezviz.dist

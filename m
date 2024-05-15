@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
-Date: Mon, 13 May 2024 16:06:08 +0000
-Message-ID: <291705.merged.1715616368@nixpkgs.nixlore.dev>
-In-Reply-To: <291705@nixpkgs.nixlore.dev>
-References: <291705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: build from source
+Date: Wed, 15 May 2024 15:17:57 +0000
+Message-ID: <291640.rc1601839059@nixpkgs.nixlore.dev>
+In-Reply-To: <291640.rc1554511306@nixpkgs.nixlore.dev>
+References: <291640@nixpkgs.nixlore.dev> <291640.rc1554511306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291640#discussion_r1601839059
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a993d32444337caa4db6b85580d83825d6f596b.
+> diff --git a/pkgs/by-name/so/sonarr/buildprops.patch b/pkgs/by-name/so/sonarr/buildprops.patch
+
+That’s neat. Uh, I guess I’ll also have to fix structured attributes support for .NET infrastructure because copyright string contains spaces 😅

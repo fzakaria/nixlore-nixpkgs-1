@@ -1,25 +1,22 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: Fix build on FreeBSD native + cross
-Date: Wed, 15 May 2024 08:41:15 +0000
-Message-ID: <311761.rc1601209226@nixpkgs.nixlore.dev>
-In-Reply-To: <311761.patch.31c73ee9e57e@nixpkgs.nixlore.dev>
-References: <311761@nixpkgs.nixlore.dev> <311761.patch.31c73ee9e57e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoconf-archive: Fix build on FreeBSD
+Date: Wed, 15 May 2024 08:41:37 +0000
+Message-ID: <311760.rc1601210233@nixpkgs.nixlore.dev>
+In-Reply-To: <311760.patch.170b5e9acbb9@nixpkgs.nixlore.dev>
+References: <311760@nixpkgs.nixlore.dev> <311760.patch.170b5e9acbb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311761#discussion_r1601209226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311760#discussion_r1601210233
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
-> @@ -88,6 +88,10 @@ stdenv.mkDerivation rec {
->      "bash_cv_termcap_lib=libncurses"
->    ] ++ lib.optionals (stdenv.hostPlatform.libc == "musl") [
->      "--disable-nls"
-> +  ] ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-> +    "bash_cv_getenv_redef=no"
-> +  ] ++ lib.optionals (stdenv.hostPlatform.isFreeBSD && stdenv.buildPlatform != stdenv.hostPlatform) [
-> +    "bash_cv_dev_fd=absent"
+> diff --git a/pkgs/development/tools/misc/autoconf-archive/default.nix b/pkgs/development/tools/misc/autoconf-archive/default.nix
+> @@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+>    enableParallelBuilding = true;
+>  
+>    buildInputs = [ xz ];
+> +  nativeBuildInputs = lib.optionals stdenv.buildPlatform.isFreeBSD [ texinfo ];
 
-FreeBSD doesn't have /dev/fd?
+Why just on FreeBSD?

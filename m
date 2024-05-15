@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eepers: init at 1.3
-Date: Wed, 15 May 2024 09:39:19 +0000
-Message-ID: <304221.rc1601312305@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2024 09:57:34 +0000
+Message-ID: <304221.rc1601337322@nixpkgs.nixlore.dev>
 In-Reply-To: <304221.rc1574954608@nixpkgs.nixlore.dev>
 References: <304221@nixpkgs.nixlore.dev> <304221.rc1574954608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304221#discussion_r1601312305
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304221#discussion_r1601337322
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/bin
 > +    mv ./eepers-linux $out/bin/eepers
 
-@Sigmanificient I did the modification. Why should we use `cp` over `mv` though ?
+Consistency with other packages

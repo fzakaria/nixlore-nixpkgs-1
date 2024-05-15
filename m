@@ -1,38 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckstation: 0.1-6292 -> 0.1-6658
-Date: Wed, 15 May 2024 01:50:04 +0000
-Message-ID: <309064.rc1600844805@nixpkgs.nixlore.dev>
-In-Reply-To: <309064.rc1595249685@nixpkgs.nixlore.dev>
-References: <309064@nixpkgs.nixlore.dev> <309064.rc1595249685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama 0.1.31 -> 0.1.33
+Date: Wed, 15 May 2024 03:53:03 +0000
+Message-ID: <309330.c2111530986@nixpkgs.nixlore.dev>
+In-Reply-To: <309330@nixpkgs.nixlore.dev>
+References: <309330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309064#discussion_r1600844805
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309330#issuecomment-2111530986
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2664,7 +2664,21 @@ with pkgs;
-> [...]
->    };
->  
-> -  duckstation = qt6Packages.callPackage ../applications/emulators/duckstation { };
-> +  duckstation = callPackage ../by-name/du/duckstation/package.nix {
-> +    shaderc = shaderc.overrideAttrs (old: {
-> +      patches = (old.patches or [ ]) ++ [
-> +        (fetchpatch {
-> +          url = "file://${duckstation.src}/scripts/shaderc-changes.patch";
+@volfyd I tried setting `HSA_OVERRIDE_GFX_VERSION` to `10.3.0`, but that seemed to have no effect. For reference, I have an rx 6950 xt, and it's worked correctly with previous versions of ollama.
 
-> The only technical consideration I will stand upon, is to not put so many details in `all-packages.nix`, and avoid editing it as much as possible (only removing lines is OK of course).
-
-I do not like to edit `all-packages` too.
-Indeed when I was doing tree-wide migration Infinisil theemself told me to stop.
-
-However there is almost no other way to override inputs.
-Many of the ideas were rejected in the [RFC 140 itself](https://github.com/NixOS/rfcs/blob/f15c1cf8a73013d32092148147abaaddbf1b5e75/rfcs/0140-simple-package-paths.md?plain=1#L357)
-
-> I feel you prefer misunderstanding me, instead of acknowledge the subtleties I am trying to layout for you, to help you with your PR.
-
-I am trying to see your point, but I feel that hiding the modifications over shaderc is not correct.
-I will try another idea.
+Have you tested the changes on [my branch](https://github.com/abysssol/nixpkgs/tree/ollama-update-0.1.37) to see if they work for you? If it doesn't work, then I must have just set something up wrong, but if it does work for you then there must be some strange hardware specific incompatibility.

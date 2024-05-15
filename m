@@ -1,31 +1,39 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/32] git-annex: Update hash
-Date: Wed, 15 May 2024 12:54:46 +0000
-Message-ID: <311940.patch.01737f49e1ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/32] taffybar: Drop obsolete patch
+Date: Wed, 15 May 2024 12:54:47 +0000
+Message-ID: <311940.patch.789d2b887111@nixpkgs.nixlore.dev>
 In-Reply-To: <311940@nixpkgs.nixlore.dev>
 References: <311940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311940/commits/01737f49e1aebe41b62bdaa9bd351b58ac925cf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311940/commits/789d2b8871115bdf40eded982de728f1edf3f0b7
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/configuration-common.nix           | 10 ----------
+ 1 file changed, 10 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 30340d9782bd..76272a411bb1 100644
+index 76272a411bb1..f4196ee83d20 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -389,7 +389,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "sha256-tlEsBXfELnK9rU4LHSDNby/yym+guqXjsh2GA+L9aWA=";
-+      sha256 = "sha256-adV7I1P0O/dqH1rEyf3c2Vp4GSiiHReJyqnkSOYQGT0=";
-       # delete android and Android directories which cause issues on
-       # darwin (case insensitive directory). Since we don't need them
-       # during the build process, we can delete it to prevent a hash
+@@ -220,16 +220,6 @@ self: super: {
+   fused-effects-random = doJailbreak super.fused-effects-random;
+   fused-effects-readline = doJailbreak super.fused-effects-readline;
+ 
+-  # Allow scotty < 0.21
+-  # For < 0.22 add https://github.com/taffybar/taffybar/commit/71fe820d892a85e49ad2f2843eac0a59e01f3fd4
+-  taffybar = appendPatches [
+-    (pkgs.fetchpatch {
+-      name = "taffybar-scotty-0.20.patch";
+-      url = "https://github.com/taffybar/taffybar/commit/dcc4184fa63295d51b6c6efb2f97f23b13170e66.patch";
+-      sha256 = "0hsn0zxpc8icabdq48jlkfn2v07xfjy4l344fnq2pbdc5apcm0fy";
+-    })
+-  ] super.taffybar;
+-
+   # fix tests failure for base≥4.15 (https://github.com/kim/leveldb-haskell/pull/41)
+   leveldb-haskell = appendPatch (fetchpatch {
+     url = "https://github.com/kim/leveldb-haskell/commit/f5249081f589233890ddb1945ec548ca9fb717cf.patch";

@@ -1,27 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openbsd: init at 7.5
-Date: Wed, 15 May 2024 16:53:17 +0000
-Message-ID: <311836.rc1601969250@nixpkgs.nixlore.dev>
-In-Reply-To: <311836.rc1601219030@nixpkgs.nixlore.dev>
-References: <311836@nixpkgs.nixlore.dev> <311836.rc1601219030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 8.2.3 -> 8.2.4
+Date: Wed, 15 May 2024 16:53:56 +0000
+Message-ID: <311873.r2058553482@nixpkgs.nixlore.dev>
+In-Reply-To: <311873@nixpkgs.nixlore.dev>
+References: <311873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601969250
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311873#pullrequestreview-2058553482
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix b/pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  version = "9.2";
-> +  noCC = true;
-> +
-> +  buildInputs = [ ];
-> +  nativeBuildInputs = [
-> +    bsdSetupHook
-> +    netbsdSetupHook
-> +    rsync
+Approved.
 
-NetBSD's combining the extra paths, which is not as good as what we did for FreeBSD and OpenBSD. We should really (**edit** at some future point) switch it over to the same way of doing things as the others at some point.
+Thanks!
+
+Reviewed-by: jcumming <jcumming@users.noreply.github.com>

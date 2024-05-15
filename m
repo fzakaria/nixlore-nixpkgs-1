@@ -1,15 +1,15 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pybrowserid: Fix on Darwin
-Date: Wed, 15 May 2024 15:28:37 +0000
-Message-ID: <311854.closed.1715786917@nixpkgs.nixlore.dev>
-In-Reply-To: <311854@nixpkgs.nixlore.dev>
-References: <311854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: systemd build flag combinations
+Date: Wed, 15 May 2024 15:30:22 +0000
+Message-ID: <311675.merged.1715787022@nixpkgs.nixlore.dev>
+In-Reply-To: <311675@nixpkgs.nixlore.dev>
+References: <311675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311854
-X-GitHub-Login: DaGenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311675
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 3a4faefddfe09fe565bd02d4c6beaa49d771ca96.

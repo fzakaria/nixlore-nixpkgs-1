@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tencentcloud-sdk-python: 3.0.1145 -> 3.0.1146
-Date: Wed, 15 May 2024 11:54:15 +0000
-Message-ID: <311875.merged.1715774055@nixpkgs.nixlore.dev>
-In-Reply-To: <311875@nixpkgs.nixlore.dev>
-References: <311875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
+Date: Wed, 15 May 2024 11:58:36 +0000
+Message-ID: <311763.rc1601504616@nixpkgs.nixlore.dev>
+In-Reply-To: <311763.patch.057c0f0b9df7@nixpkgs.nixlore.dev>
+References: <311763@nixpkgs.nixlore.dev> <311763.patch.057c0f0b9df7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1601504616
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5752bc84b0d9dd3ae4910275b0ffec9bb035d40e.
+> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+> @@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optional stdenv.isDarwin CoreServices
+>    ++ lib.optional (stdenv.isDarwin && !isMinimalBuild) SystemConfiguration;
+>  
+> -  propagatedBuildInputs = lib.optional stdenv.isDarwin ps;
+> +  propagatedBuildInputs = lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) ps;
+
+Why not propagate it over Linux too?

@@ -1,49 +1,42 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "Magnus Viernickel" <magnus.viernickel@wire.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5FPACK?= =?utf-8?q?AGE=5FPATH_in_checkPha=E2=80=A6?=
-Date: Wed, 15 May 2024 11:13:51 +0000
-Message-ID: <311912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.mkDrivation: unset GHC_PACKAGE_PATH also in checkPhase
+Date: Wed, 15 May 2024 11:13:52 +0000
+Message-ID: <311912.patch.3c0914d2240c@nixpkgs.nixlore.dev>
+In-Reply-To: <311912@nixpkgs.nixlore.dev>
+References: <311912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912/commits/3c0914d2240c88bf60c9474f0f2e15e5911e1678
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/311024 , supersedes #311025 as @NorfairKing requested that.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since https://github.com/haskell/cabal/commit/d6e38041a7c778fadf8f416015bb1067a89ae75c
+Cabal checks for the absence of this environment variable when running
+./Setup test.
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311912
-base-commit: cbddeb5e2a92d2a45e9d54748cde5bb5adfbae83
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index f9acdd0f4a27..0dd36c57fc05 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -567,11 +567,16 @@ stdenv.mkDerivation ({
+   # `--test-option`, so Cabal passes it to the underlying test suite binary.
+   checkPhase = ''
+     runHook preCheck
++
++    unset GHC_PACKAGE_PATH      # Cabal complains if this variable is set during check.
++
+     checkFlagsArray+=(
+       "--show-details=streaming"
+       ${lib.escapeShellArgs (builtins.map (opt: "--test-option=${opt}") testFlags)}
+     )
+     ${setupCommand} test ${testTarget} $checkFlags ''${checkFlagsArray:+"''${checkFlagsArray[@]}"}
++    export GHC_PACKAGE_PATH="$packageConfDir:"
++
+     runHook postCheck
+   '';
+ 

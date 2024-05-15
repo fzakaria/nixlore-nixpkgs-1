@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exodus: 24.19.3 -> 24.19.4
-Date: Wed, 15 May 2024 12:31:19 +0000
-Message-ID: <311929.patch.c041236f9225@nixpkgs.nixlore.dev>
-In-Reply-To: <311929@nixpkgs.nixlore.dev>
-References: <311929@nixpkgs.nixlore.dev>
+Subject: Build failure: rustc on LLVM stdenv
+Date: Wed, 15 May 2024 12:31:40 +0000
+Message-ID: <311930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311929/commits/c041236f9225f6f804f7e00533701d57179b56a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311930
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/exodus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
-index b4e737fa7805..5e13ece9a51e 100644
---- a/pkgs/applications/blockchains/exodus/default.nix
-+++ b/pkgs/applications/blockchains/exodus/default.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exodus";
--  version = "24.19.3";
-+  version = "24.19.4";
- 
-   src = fetchurl {
-     name = "exodus-linux-x64-${finalAttrs.version}.zip";
-     url = "https://downloads.exodus.com/releases/exodus-linux-x64-${finalAttrs.version}.zip";
-     curlOptsList = [ "--user-agent" "Mozilla/5.0" ];
--    hash = "sha256-zqi1En22H3b2pD95C747gF9TtyMCX4TzXC10mP7iUoM=";
-+    hash = "sha256-+g7DdDrSVmBl1wCSCoJcO2gmbWQBnJUYqjT+GuDlCYw=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Steps to reproduce the behavior:
+1. build *rustc* with LLVM stdenv.
+```nix
+let
+  nixpkgs = builtins.getFlake "github:NixOS/nixpkgs/nixos-unstable";
+  pkgs = import nixpkgs {
+    localSystem = "x86_64-linux";
+    crossSystem = {
+      system = "x86_64-linux";
+      useLLVM = true;
+      linker = "lld";
+    };
+  };
+in pkgs.pkgsBuildHost.rustc
+```
+### Build log
+
+[Here](https://gist.github.com/thenhnn/3da34df9941fd136169b997409c0d26c)
+
+### Notify maintainers
+
+@figsoda @Mic92 @tjni @winterqt @zowoq
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240507.b211b39`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/f0ssy3p6898x9k880l23mhd0fl6rvrb2-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311930

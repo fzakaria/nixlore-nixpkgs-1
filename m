@@ -1,19 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoconf-archive: Fix build on FreeBSD
-Date: Wed, 15 May 2024 18:37:42 +0000
-Message-ID: <311760.r2058752765@nixpkgs.nixlore.dev>
-In-Reply-To: <311760@nixpkgs.nixlore.dev>
-References: <311760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
+Date: Wed, 15 May 2024 18:38:40 +0000
+Message-ID: <311763.rc1602093952@nixpkgs.nixlore.dev>
+In-Reply-To: <311763.rc1602081256@nixpkgs.nixlore.dev>
+References: <311763@nixpkgs.nixlore.dev> <311763.rc1602081256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311760#pullrequestreview-2058752765
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1602093952
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+> @@ -66,7 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff;
+> +  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff
+> +  # On platforms where ps is not part of stdenv, patch the invocation of ps to use an absolute path.
+> +  ++ lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) (
+> +    substituteAll {
+> +      src = ./007-darwin-bsd-ps-abspath.diff;
+> +      ps = "${lib.getBin ps}/bin/ps";
+> +    });
 
-Looks good with a squash.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+isn't not building preferable to failing in mysterious ways down the line?

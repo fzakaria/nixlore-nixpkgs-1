@@ -1,121 +1,49 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glances: 3.4.0.5 -> 4.0.3
-Date: Wed, 15 May 2024 00:43:12 +0000
-Message-ID: <311797.patch.c8e43c4359ea@nixpkgs.nixlore.dev>
-In-Reply-To: <311797@nixpkgs.nixlore.dev>
-References: <311797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprnome: 0.2.0 -> 0.3.0
+Date: Wed, 15 May 2024 00:45:15 +0000
+Message-ID: <311798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311797/commits/c8e43c4359ea1e78455ded384c86ac984b73fd0e
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311798
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nicolargo/glances/releases/tag/v4.0.2
-https://github.com/nicolargo/glances/releases/tag/v4.0.3
----
- pkgs/applications/system/glances/default.nix | 57 +++++++++++++++-----
- 1 file changed, 43 insertions(+), 14 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
-index 1aaf202c9f14..77167ed56183 100644
---- a/pkgs/applications/system/glances/default.nix
-+++ b/pkgs/applications/system/glances/default.nix
-@@ -1,22 +1,39 @@
--{ stdenv, buildPythonApplication, fetchFromGitHub, fetchpatch, isPyPy, lib
--, defusedxml, future, ujson, packaging, psutil, setuptools
--# Optional dependencies:
--, bottle, pysnmp
--, hddtemp
--, netifaces # IP module
--, py-cpuinfo
-+{
-+  stdenv,
-+  buildPythonApplication,
-+  fetchFromGitHub,
-+  isPyPy,
-+  lib,
-+  defusedxml,
-+  future,
-+  ujson,
-+  packaging,
-+  psutil,
-+  setuptools,
-+  pydantic,
-+  # Optional dependencies:
-+  fastapi,
-+  jinja2,
-+  orjson,
-+  pysnmp,
-+  hddtemp,
-+  netifaces, # IP module
-+  py-cpuinfo,
-+  uvicorn,
-+  requests,
-+  prometheus-client,
- }:
- 
- buildPythonApplication rec {
-   pname = "glances";
--  version = "3.4.0.5";
-+  version = "4.0.3";
-   disabled = isPyPy;
- 
-   src = fetchFromGitHub {
-     owner = "nicolargo";
-     repo = "glances";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Ho4vcmTEVja7rkgLSfNkXvnpopYupRxPL1UVlnmdGCg=";
-+    hash = "sha256-cjOr9EC57n8n7ckPV2N+92Ct1eZjrmcVU7HSCzeVmCo=";
-   };
- 
-   # On Darwin this package segfaults due to mismatch of pure and impure
-@@ -24,7 +41,9 @@ buildPythonApplication rec {
-   # scripts a workaround below is still required.
-   # Relevant: https://github.com/NixOS/nixpkgs/issues/24693
-   makeWrapperArgs = lib.optionals stdenv.isDarwin [
--    "--set" "DYLD_FRAMEWORK_PATH" "/System/Library/Frameworks"
-+    "--set"
-+    "DYLD_FRAMEWORK_PATH"
-+    "/System/Library/Frameworks"
-   ];
- 
-   doCheck = true;
-@@ -33,7 +52,6 @@ buildPythonApplication rec {
-   '';
- 
-   propagatedBuildInputs = [
--    bottle
-     defusedxml
-     future
-     ujson
-@@ -43,14 +61,25 @@ buildPythonApplication rec {
-     pysnmp
-     setuptools
-     py-cpuinfo
-+    pydantic
-+    fastapi
-+    uvicorn
-+    requests
-+    jinja2
-+    orjson
-+    prometheus-client
-   ] ++ lib.optional stdenv.isLinux hddtemp;
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://nicolargo.github.io/glances/";
-     description = "Cross-platform curses-based monitoring tool";
-     mainProgram = "glances";
-     changelog = "https://github.com/nicolargo/glances/blob/v${version}/NEWS.rst";
--    license = licenses.lgpl3Only;
--    maintainers = with maintainers; [ jonringer primeos koral ];
-+    license = lib.licenses.lgpl3Only;
-+    maintainers = with lib.maintainers; [
-+      jonringer
-+      primeos
-+      koral
-+    ];
-   };
- }
+https://github.com/donovanglover/hyprnome/releases/tag/0.3.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311798
+base-commit: 311cd0a3d88abaafdd5b5218efd6affea48fba7e

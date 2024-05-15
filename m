@@ -1,17 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] celluloid: add youtubeSupport
-Date: Tue, 14 May 2024 15:38:47 +0000
-Message-ID: <295818.r2055780452@nixpkgs.nixlore.dev>
-In-Reply-To: <295818@nixpkgs.nixlore.dev>
-References: <295818@nixpkgs.nixlore.dev>
+Subject: Re: `singularity` fails to run images
+Date: Wed, 15 May 2024 22:43:15 +0000
+Message-ID: <295809.c2113601613@nixpkgs.nixlore.dev>
+In-Reply-To: <295809@nixpkgs.nixlore.dev>
+References: <295809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295818#pullrequestreview-2055780452
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295809#issuecomment-2113601613
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1639

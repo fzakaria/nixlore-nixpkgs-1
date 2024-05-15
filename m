@@ -1,22 +1,58 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openbsd: init at 7.5
-Date: Wed, 15 May 2024 16:54:12 +0000
-Message-ID: <311836.rc1601970378@nixpkgs.nixlore.dev>
-In-Reply-To: <311836.rc1601222960@nixpkgs.nixlore.dev>
-References: <311836@nixpkgs.nixlore.dev> <311836.rc1601222960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdatachannel: 0.21.0 -> 0.21.1
+Date: Wed, 15 May 2024 16:58:04 +0000
+Message-ID: <311961.c2113033991@nixpkgs.nixlore.dev>
+In-Reply-To: <311961@nixpkgs.nixlore.dev>
+References: <311961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601970378
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311961#issuecomment-2113033991
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
-> @@ -408,6 +408,11 @@ in let
->            url = "https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch";
->            hash = "sha256-jo+DYA6zuSv9OH3A0bYwY5TlkWprup4OKQ7rfK1WHBI=";
->          })
-> +      ] ++ lib.optionals stdenv.hostPlatform.isOpenBSD [
+Result of `nixpkgs-review pr 311961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just to avoid rebuilds. Like before I hope we can avoid that problem by switching to 18.
+  40 packages built:
+
+- libdatachannel
+- libdatachannel.dev
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-rgb-levels-filter
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-webkitgtk
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs

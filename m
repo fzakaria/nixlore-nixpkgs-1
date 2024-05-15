@@ -1,38 +1,29 @@
-From: =?utf-8?q?Anger_J=C3=A9r=C3=A9my?= <angerj.dev@gmail.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtiff: Add ZSTD support
-Date: Wed, 15 May 2024 11:40:55 +0000
-Message-ID: <311922.patch.a4d0d49a52e4@nixpkgs.nixlore.dev>
-In-Reply-To: <311922@nixpkgs.nixlore.dev>
-References: <311922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] izrss: init at 0.0.5
+Date: Wed, 15 May 2024 11:41:57 +0000
+Message-ID: <311889.rc1601478009@nixpkgs.nixlore.dev>
+In-Reply-To: <311889.rc1601412448@nixpkgs.nixlore.dev>
+References: <311889@nixpkgs.nixlore.dev> <311889.rc1601412448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311922/commits/a4d0d49a52e422bb95d5ce827f972539bcd12b63
-X-GitHub-Login: kidanger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311889#discussion_r1601478009
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libtiff/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/iz/izrss/package.nix b/pkgs/by-name/iz/izrss/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  ];
+> +
+> +  vendorHash = "sha256-gH5AFroreBD0tQmT99Bmo2pAdPkiPWUNGsmKX4p3/JA=";
+> +
+> +  meta = with lib; {
+> +    description = "An RSS feed reader for the terminal written in Go";
+> +    homepage = "https://github.com/isabelroses/izrss";
+> +    license = licenses.agpl3Plus;
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index c8871a4ba68e..f7d3e45c9145 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -12,6 +12,7 @@
- , libjpeg
- , xz
- , zlib
-+, zstd
- 
-   # for passthru.tests
- , libgeotiff
-@@ -62,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     lerc
-+    zstd
-   ];
- 
-   # TODO: opengl support (bogus configure detection)
+Oh I missed that!
+
+EDIT: Fixed!

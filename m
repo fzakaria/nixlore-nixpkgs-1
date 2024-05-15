@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jshort" <jshort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waf: 2.0.27 -> 2.1.0
-Date: Wed, 15 May 2024 16:29:57 +0000
-Message-ID: <308960.c2112985963@nixpkgs.nixlore.dev>
-In-Reply-To: <308960@nixpkgs.nixlore.dev>
-References: <308960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eternal-terminal: 6.2.4 -> 6.2.8
+Date: Wed, 15 May 2024 16:34:25 +0000
+Message-ID: <308918.c2112993868@nixpkgs.nixlore.dev>
+In-Reply-To: <308918@nixpkgs.nixlore.dev>
+References: <308918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308960#issuecomment-2112985963
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308918#issuecomment-2112993868
+X-GitHub-Login: jshort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsStatic.waf
+@pbsds done.

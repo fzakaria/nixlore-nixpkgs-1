@@ -1,40 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octave.buildEnv: fix Exec= line in .desktop file
-Date: Wed, 15 May 2024 13:06:10 +0000
-Message-ID: <311943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octave.buildEnv: fix Exec= line in .desktop file
+Date: Wed, 15 May 2024 13:06:11 +0000
+Message-ID: <311943.patch.2bf27860a057@nixpkgs.nixlore.dev>
+In-Reply-To: <311943@nixpkgs.nixlore.dev>
+References: <311943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311943/commits/2bf27860a05787cff0f43675761310bf6f04ec9a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #311926.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/311943
-base-commit: 666c73f226e5e62d371b24dbaa150501a6836220
+ pkgs/development/interpreters/octave/build-env.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/interpreters/octave/build-env.nix b/pkgs/development/interpreters/octave/build-env.nix
+index 59575f95fc4b..e7da04b38144 100644
+--- a/pkgs/development/interpreters/octave/build-env.nix
++++ b/pkgs/development/interpreters/octave/build-env.nix
+@@ -63,6 +63,14 @@ in buildEnv {
+       addPkgLocalList $out ${octave}
+ 
+       wrapOctavePrograms "${lib.concatStringsSep " " packages}"
++      # We also need to modify the Exec= line of the desktop file, so it will point
++      # to the wrapper we generated above.
++      rm $out/share/applications # should be a symlink to ${octave}/share/applications
++      mkdir $out/share/applications
++      substitute \
++        ${octave}/share/applications/org.octave.Octave.desktop \
++        $out/share/applications/org.octave.Octave.desktop \
++        --replace-fail ${octave}/bin/octave $out/bin/octave
+      '' + postBuild;
+ 
+   inherit (octave) meta;

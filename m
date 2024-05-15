@@ -1,38 +1,41 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresql16Packages.pg_libversion: 2.0.0 -> 2.0.1
-Date: Wed, 15 May 2024 16:44:16 +0000
-Message-ID: <311994.patch.0fad153e4736@nixpkgs.nixlore.dev>
-In-Reply-To: <311994@nixpkgs.nixlore.dev>
-References: <311994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: fix data corruption on shutdown
+Date: Wed, 15 May 2024 16:47:05 +0000
+Message-ID: <311971.rc1601961824@nixpkgs.nixlore.dev>
+In-Reply-To: <311971.patch.9d8bf352fcbd@nixpkgs.nixlore.dev>
+References: <311971@nixpkgs.nixlore.dev> <311971.patch.9d8bf352fcbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311994/commits/0fad153e47367425c7a8dc936f7c79ef552832c8
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311971#discussion_r1601961824
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_libversion.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -190,5 +190,25 @@ in
+>          );
+>        };
+>      };
+> +
+> +    # K3s doesn't stop containers when service is stopped.
+> +    # On host shutdown, containers are still running and needs to be stopped for avoiding data corruption.
+> +    systemd.services.killall-k3s = {
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_libversion.nix b/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
-index 795605a52dfa..b5c3ad6acab8 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pg_libversion";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "repology";
-     repo = "postgresql-libversion";
-     rev = finalAttrs.version;
--    hash = "sha256-60HX/Y+6QIzqmDnjNpgO4GCbDhNfeek9myMWoYLdrAA=";
-+    hash = "sha256-3nqXaBwPRUSo6wUY5YMjJ/nFFKmhgP1zFKapD+RqSDw=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    systemd.services.killall-k3s = mkIf cfg.enableKillAll {
+```
+
+With the following in the proper place above: 
+
+```
+enableKillAll = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Execute k3s-killall.sh on shutdown.
+
+        The killall script cleans up containers, K3s directories, and networking components while also removing the iptables chain with all the associated rules for the default k3s use cases. The cluster data will not be deleted.
+      '';
+};
+```

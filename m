@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.arp: 3.1.0 -> 3.1.1
-Date: Wed, 15 May 2024 17:16:19 +0000
-Message-ID: <312000.patch.1da9eef0899d@nixpkgs.nixlore.dev>
-In-Reply-To: <312000@nixpkgs.nixlore.dev>
-References: <312000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoconf-archive: Fix build on FreeBSD
+Date: Wed, 15 May 2024 17:18:21 +0000
+Message-ID: <311760.rc1601997916@nixpkgs.nixlore.dev>
+In-Reply-To: <311760.rc1601210233@nixpkgs.nixlore.dev>
+References: <311760@nixpkgs.nixlore.dev> <311760.rc1601210233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312000/commits/1da9eef0899d655e894f2d154c65e5c84214670c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311760#discussion_r1601997916
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/arp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/autoconf-archive/default.nix b/pkgs/development/tools/misc/autoconf-archive/default.nix
+> @@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+>    enableParallelBuilding = true;
+>  
+>    buildInputs = [ xz ];
+> +  nativeBuildInputs = lib.optionals stdenv.buildPlatform.isFreeBSD [ texinfo ];
 
-diff --git a/pkgs/development/ocaml-modules/arp/default.nix b/pkgs/development/ocaml-modules/arp/default.nix
-index c2109b49af1b..a4facc6cddfc 100644
---- a/pkgs/development/ocaml-modules/arp/default.nix
-+++ b/pkgs/development/ocaml-modules/arp/default.nix
-@@ -22,11 +22,11 @@
- 
- buildDunePackage rec {
-   pname = "arp";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
--    hash = "sha256-g/aEhpufQcyS/vCtKk0Z1sYaYNRmQFaZ9rTp9F4nq54=";
-+    hash = "sha256-6jPFiene6jAPtivCugtVfP3+6k9A5gBoWzpoxoaPBvE=";
-   };
- 
-   minimalOCamlVersion = "4.08";
+See conversation with John on the main thread. The unqualified-uname problem which precipitates this is present for a few operating systems, but I believe FreeBSD is the only one we support building from. We _can_ enable this for all platforms and it will be harmless, but I think this signals the mechanism more clearly. I can also add a comment.

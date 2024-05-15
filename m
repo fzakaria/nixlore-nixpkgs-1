@@ -1,23 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openbsd: init at 7.5
-Date: Wed, 15 May 2024 08:48:30 +0000
-Message-ID: <311836.rc1601221967@nixpkgs.nixlore.dev>
-In-Reply-To: <311836.r2057320951@nixpkgs.nixlore.dev>
-References: <311836@nixpkgs.nixlore.dev> <311836.r2057320951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: only use fuse on linux systems
+Date: Wed, 15 May 2024 08:48:39 +0000
+Message-ID: <311883.rc1601222203@nixpkgs.nixlore.dev>
+In-Reply-To: <311883.patch.75f6aca38b59@nixpkgs.nixlore.dev>
+References: <311883@nixpkgs.nixlore.dev> <311883.patch.75f6aca38b59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601221967
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311883#discussion_r1601222203
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
-> @@ -150,6 +150,9 @@ in let
->            src = ../common/clang/clang-at-least-16-LLVMgold-path.patch;
->            libllvmLibdir = "${tools.libllvm.lib}/lib";
->          })
-> +      ] ++ lib.optionals stdenv.targetPlatform.isOpenBSD [
-> +        # TODO make unconditional
+> diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
+> @@ -42,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      openssl gnome.adwaita-icon-theme json-glib libsodium
+>      harfbuzz python3
+>      wayland
+> -  ] ++ lib.optionals stdenv.isLinux [ libappindicator-gtk3 libdbusmenu-gtk3 webkitgtk_4_1 ]
+> +  ] ++ lib.optionals stdenv.isLinux [ libappindicator-gtk3 libdbusmenu-gtk3 webkitgtk_4_1 fuse3]
 
-Is this a promise to submit a PR to staging making it unconditional as soon as this is merged to staging?
+```suggestion
+  ] ++ lib.optionals stdenv.isLinux [ fuse3 libappindicator-gtk3 libdbusmenu-gtk3 webkitgtk_4_1 ]
+```
+might as well keep this sorted

@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.peewee: 3.17.3 -> 3.17.5
-Date: Wed, 15 May 2024 08:15:20 +0000
-Message-ID: <311878.patch.842d86d185b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.peewee: refactor
+Date: Wed, 15 May 2024 08:15:21 +0000
+Message-ID: <311878.patch.051f11acf4da@nixpkgs.nixlore.dev>
 In-Reply-To: <311878@nixpkgs.nixlore.dev>
 References: <311878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311878/commits/842d86d185b13d7909009c82c88e2dcc7169e326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311878/commits/051f11acf4dab5f7d490e5c3ac889a29992bec19
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/peewee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/peewee/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/peewee/default.nix b/pkgs/development/python-modules/peewee/default.nix
-index a99abb74559d..92aaedbc2159 100644
+index 92aaedbc2159..423ba8d914e5 100644
 --- a/pkgs/development/python-modules/peewee/default.nix
 +++ b/pkgs/development/python-modules/peewee/default.nix
-@@ -15,7 +15,7 @@
+@@ -11,22 +11,27 @@
+ , withPostgres ? false
+ , psycopg2
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "peewee";
--  version = "3.17.3";
-+  version = "3.17.5";
-   format = "setuptools";
+   version = "3.17.5";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
      owner = "coleifer";
-     repo = pname;
+-    repo = pname;
++    repo = "peewee";
      rev = "refs/tags/${version}";
--    hash = "sha256-F0bv9J2etrVF8wMU3caQ1ZA6TmQQOPTZWFjGsKOEPwo=";
-+    hash = "sha256-2SrqWPyeDBKOweLu7bEcDIAqCCtnKv0VBdzfpaA22ow=";
+     hash = "sha256-2SrqWPyeDBKOweLu7bEcDIAqCCtnKv0VBdzfpaA22ow=";
    };
  
++  build-system = [
++    setuptools
++  ];
++
    buildInputs = [
+     sqlite
+     cython
+@@ -57,9 +62,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Python ORM with support for various database implementation";
+-    mainProgram = "pwiz.py";
+     homepage = "http://peewee-orm.com";
++    changelog = "https://github.com/coleifer/peewee/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
++    mainProgram = "pwiz.py";
+   };
+ }

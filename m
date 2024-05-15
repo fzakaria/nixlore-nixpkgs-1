@@ -1,58 +1,28 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdatachannel: 0.21.0 -> 0.21.1
-Date: Wed, 15 May 2024 16:58:04 +0000
-Message-ID: <311961.c2113033991@nixpkgs.nixlore.dev>
-In-Reply-To: <311961@nixpkgs.nixlore.dev>
-References: <311961@nixpkgs.nixlore.dev>
+Subject: Re: systemd-repart broken when emulating aarch64
+Date: Wed, 15 May 2024 16:59:39 +0000
+Message-ID: <311978.c2113036399@nixpkgs.nixlore.dev>
+In-Reply-To: <311978@nixpkgs.nixlore.dev>
+References: <311978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311961#issuecomment-2113033991
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311978#issuecomment-2113036399
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+OK, the problematic command is 
+```
+unshare --map-root-user fakeroot systemd-repart --architecture=arm64 image.raw
+```
 
-  40 packages built:
+here is the strace:
 
-- libdatachannel
-- libdatachannel.dev
-- obs-studio
-- obs-studio-plugins.advanced-scene-switcher
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-3d-effect
-- obs-studio-plugins.obs-backgroundremoval
-- obs-studio-plugins.obs-command-source
-- obs-studio-plugins.obs-composite-blur
-- obs-studio-plugins.obs-freeze-filter
-- obs-studio-plugins.obs-gradient-source
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-hyperion
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-mute-filter
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-replay-source
-- obs-studio-plugins.obs-rgb-levels-filter
-- obs-studio-plugins.obs-scale-to-sound
-- obs-studio-plugins.obs-shaderfilter
-- obs-studio-plugins.obs-source-clone
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-source-switcher
-- obs-studio-plugins.obs-teleport
-- obs-studio-plugins.obs-text-pthread
-- obs-studio-plugins.obs-transition-table
-- obs-studio-plugins.obs-tuna
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vertical-canvas
-- obs-studio-plugins.obs-vintage-filter
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.obs-webkitgtk
-- obs-studio-plugins.obs-websocket
-- obs-studio-plugins.waveform
-- obs-studio-plugins.wlrobs
+https://gist.github.com/danielbarter/a44e575d73c77fbd7a91dd88af30e4f2.
+
+Seems like
+```
+unshare(CLONE_NEWUSER)                  = -1 EINVAL (Invalid argument)
+```
+is the offending system call

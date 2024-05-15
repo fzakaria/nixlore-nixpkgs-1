@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.29.2 -> 0.30.0
-Date: Wed, 15 May 2024 19:54:35 +0000
-Message-ID: <312023.patch.d08a62214f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <312023@nixpkgs.nixlore.dev>
-References: <312023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
+Date: Wed, 15 May 2024 19:56:33 +0000
+Message-ID: <311763.rc1602175213@nixpkgs.nixlore.dev>
+In-Reply-To: <311763.rc1602081256@nixpkgs.nixlore.dev>
+References: <311763@nixpkgs.nixlore.dev> <311763.rc1602081256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312023/commits/d08a62214f0e195fd4beafbea1ed2e997b5626fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1602175213
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+> @@ -66,7 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff;
+> +  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff
+> +  # On platforms where ps is not part of stdenv, patch the invocation of ps to use an absolute path.
+> +  ++ lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) (
+> +    substituteAll {
+> +      src = ./007-darwin-bsd-ps-abspath.diff;
+> +      ps = "${lib.getBin ps}/bin/ps";
+> +    });
 
-diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-index b554353a508c..55a5108dbbda 100644
---- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-+++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tarpaulin";
--  version = "0.29.2";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     rev = version;
--    hash = "sha256-3OLMTiMX5dsW691MX432YUuVqKOtrmS6Tpk96QVEyo8=";
-+    hash = "sha256-RtkW2FDey049URmr0WGNYcz5sTZXIQ7dZL/OlIaKX20=";
-   };
- 
--  cargoHash = "sha256-+xCA0LVEHhBGOgMx+/ABZL1I7NSJEWf21p9gmQJNBJo=";
-+  cargoHash = "sha256-HBpEMjc2FQvFqvvcCtxHJBj2waFau77t+m+1ZfomguA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+A mass rebuild will happen anyway in other machines.

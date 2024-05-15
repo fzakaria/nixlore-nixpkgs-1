@@ -1,30 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: fix linking with `lld` 17+
-Date: Wed, 15 May 2024 11:24:01 +0000
-Message-ID: <309887.rc1601451120@nixpkgs.nixlore.dev>
-In-Reply-To: <309887.patch.6080bfb6cb05@nixpkgs.nixlore.dev>
-References: <309887@nixpkgs.nixlore.dev> <309887.patch.6080bfb6cb05@nixpkgs.nixlore.dev>
+Subject: Re: luaPackages.lua-resty-openssl can't load openssl
+Date: Wed, 15 May 2024 12:49:55 +0000
+Message-ID: <310052.c2112434818@nixpkgs.nixlore.dev>
+In-Reply-To: <310052@nixpkgs.nixlore.dev>
+References: <310052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309887#discussion_r1601451120
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310052#issuecomment-2112434818
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -24,14 +24,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      (lib.withFeature (!enableStatic) "shared")
->      "--without-debug"
->      "--enable-pc-files"
->      "--enable-symlinks"
->      "--with-manpage-format=normal"
->      "--disable-stripping"
->      "--with-versioned-syms"
-> +  ] ++ lib.optionals lld17Plus [
+@teto I have been looking into how to add the tests given by `lua-resty-openssl` for the past few days and I have (partially) figured it out, I am not sure how to adhere to the current conventions of the `overrides.nix` file, so I have submitted the PR as a draft. But even with the tests, none of them seem to indicate any problem with not having the actual `.so` library in their path. In trying to make a simple test as you suggested, I was unable to reproduce the environment for which that test would work. The closes I got while randomly trying some things was
+```nix
+      libraryImportTest = writeText "test.lua" ''
+        local openssl, err = require("resty.openssl")
+        print(openssl.load_library())
+      '';
 
-```suggestion
-  ] ++ lib.optionals (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") [
+      checkPhase = ''
+        # prove -r t
+        LUA_PATH="$PWD/lib/?.lua;$LUA_PATH;;" \
+          ${prev.lua.withPackages (ps: with ps; [ luaffi ])}/bin/lua ${libraryImportTest}
+      '';
 ```
-the other conditions in that file don't do that either.
+But this just results in segmentation fault...

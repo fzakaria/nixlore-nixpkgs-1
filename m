@@ -1,44 +1,52 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoconf-archive: Fix build on FreeBSD
-Date: Wed, 15 May 2024 04:59:38 +0000
-Message-ID: <311760.c2111588668@nixpkgs.nixlore.dev>
-In-Reply-To: <311760@nixpkgs.nixlore.dev>
-References: <311760@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] treewide: adopt some packages with no maintainers
+Date: Wed, 15 May 2024 05:05:31 +0000
+Message-ID: <311853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311760#issuecomment-2111588668
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311853
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-       last 25 log lines:                                                                                                          
-       > cd "$am__cwd"; \                                                                                                          
-       > if /nix/store/5fxljnxqia0f76xfykzqrr6p60yrkv1c-bash/bin/bash '/build/autoconf-archive-2023.02.20/build-aux/missing' makeinfo   -I . \
-       >  -o autoconf-archive.info autoconf-archive.texi; \                                                                        
-       > then \                                                                                                                    
-       >   rc=0; \                                                                                                                 
-       >   CDPATH="${ZSH_VERSION+.}:" && cd .; \                                                                                   
-       > else \                                                                                                                    
-       >   rc=$?; \                                                                                                                
-       >   CDPATH="${ZSH_VERSION+.}:" && cd . && \                                                                                 
-       >   $restore $backupdir/* `echo "./autoconf-archive.info" | sed 's|[^/]*$||'`; \                          
-       > fi; \                                                                                                                     
-       > rm -rf $backupdir; exit $rc                                                                                               
-       > /build/autoconf-archive-2023.02.20/build-aux/missing: line 81: makeinfo: command not found              
-       > WARNING: 'makeinfo' is missing on your system.                                                                            
-       >          You should only need it if you modified a '.texi' file, or                                  
-       >          any other file indirectly affecting the aspect of the manual.                                     
-       >          You might want to install the Texinfo package:                                                                                                                                                                                                      
-       >          <https://www.gnu.org/software/texinfo/>
-       >          The spurious makeinfo call might also be the consequence of
-       >          using a buggy 'make' (AIX, DU, IRIX), in which case you might
-       >          want to install GNU make:
-       >          <https://www.gnu.org/software/make/>
-       > make[1]: *** [Makefile:325: autoconf-archive.info] Error 127
-       > make[1]: Leaving directory '/build/autoconf-archive-2023.02.20/doc'
-       > make: *** [Makefile:420: install-recursive] Error 1
-       For full logs, run 'nix-store -l /nix/store/3ypq5y2pdmdwh3m0rqjgmf6jivm8hrxm-autoconf-archive-2023.02.20.drv'.
-```
-I believe this is in turn because of https://github.com/NixOS/nixpkgs/pull/311795/files#diff-4b5da784f51cdf538452c429273232dce5d0155b75dd461ab67c0d7665c07322. We have to change `uname` unqualified to `/nix/store/.../bin/uname`, which triggers the rebuild.
+## Description of changes
+
+Ran `grep -rE "maintainers\s*=.*\[\s*\];" | cut -d ':' -f 1  | sort | uniq | xargs -i nvim {}`, took 3 hours to look at each packages, adopted a few that i liked and was able to properly test.
+- Refactor / migrate / reformat some packages.
+
+I saw some packages that I also use for myself: `apl386`, `gcovr`, `wakatime`. Discover some other that i will likely use :D
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311853
+base-commit: 55033503fe11b214f0783d5bd642998416e5ee89

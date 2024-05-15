@@ -1,22 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-allauth: compile `.mo` files
-Date: Wed, 15 May 2024 17:29:53 +0000
-Message-ID: <306553.rc1602011313@nixpkgs.nixlore.dev>
-In-Reply-To: <306553.rc1601646424@nixpkgs.nixlore.dev>
-References: <306553@nixpkgs.nixlore.dev> <306553.rc1601646424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moneydance: 2023.3_5064 -> 2024.1_5118
+Date: Wed, 15 May 2024 18:09:28 +0000
+Message-ID: <306372.c2113149496@nixpkgs.nixlore.dev>
+In-Reply-To: <306372@nixpkgs.nixlore.dev>
+References: <306372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306553#discussion_r1602011313
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306372#issuecomment-2113149496
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-> @@ -52,6 +56,8 @@ buildPythonPackage rec {
->      requests-oauthlib
->    ] ++ pyjwt.optional-dependencies.crypto;
->  
-> +  preBuild = "python -m django compilemessages";
+Perhaps it's worth it to remove darwin as a support platform for this until it can be addressed.
 
-please view https://github.com/NixOS/nixpkgs/pull/312003
+I'm not familiar enough with our Java handling to give it a shot or suggest a more practical workaround for now, unfortunately.

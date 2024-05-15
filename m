@@ -1,29 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openbsd: init at 7.5
-Date: Wed, 15 May 2024 08:44:20 +0000
-Message-ID: <311836.rc1601215840@nixpkgs.nixlore.dev>
-In-Reply-To: <311836.r2057320951@nixpkgs.nixlore.dev>
-References: <311836@nixpkgs.nixlore.dev> <311836.r2057320951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 1.20.2 -> 1.20.5
+Date: Wed, 15 May 2024 08:45:28 +0000
+Message-ID: <311695.c2111923342@nixpkgs.nixlore.dev>
+In-Reply-To: <311695@nixpkgs.nixlore.dev>
+References: <311695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601215840
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311695#issuecomment-2111923342
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libcxx/openbsd.patch b/pkgs/development/compilers/llvm/common/libcxx/openbsd.patch
-> @@ -0,0 +1,127 @@
-> [...]
-> +
-> +    - No indirect syscalls on OpenBSD
-> +
-> +    - Clock:
-> +
-> +      See https://lists.boost.org/boost-bugs/2015/07/41690.php and
-> +      https://github.com/boostorg/log/commit/c98b1f459add14d5ce3e9e63e2469064601d7f71
-> +      for a description of an analogou problem an fix for Boost.
-
-```suggestion
-      for a description of an analogous problem an fix for Boost.
-```
+Does this PR fix #311425 ?

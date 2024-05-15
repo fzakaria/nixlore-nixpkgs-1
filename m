@@ -1,21 +1,27 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] izrss: init at 0.0.5
-Date: Wed, 15 May 2024 13:24:07 +0000
-Message-ID: <311889.r2058012833@nixpkgs.nixlore.dev>
-In-Reply-To: <311889@nixpkgs.nixlore.dev>
-References: <311889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cdemu: updates, fixes and build simplification
+Date: Wed, 15 May 2024 13:26:39 +0000
+Message-ID: <311780.rc1601648648@nixpkgs.nixlore.dev>
+In-Reply-To: <311780.rc1601133029@nixpkgs.nixlore.dev>
+References: <311780@nixpkgs.nixlore.dev> <311780.rc1601133029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311889#pullrequestreview-2058012833
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601648648
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/emulators/cdemu/analyzer.nix b/pkgs/applications/emulators/cdemu/analyzer.nix
+> @@ -1,20 +1,14 @@
+> [...]
+> -        --set GI_TYPELIB_PATH "$GI_TYPELIB_PATH" \
+> -        --prefix XDG_DATA_DIRS : "$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+> -    '';
+> -  };
+> +                  python3Packages.pygobject3 python3Packages.matplotlib ];
+> +  nativeBuildInputs = [ gobject-introspection cmake wrapGAppsHook3 intltool ];
+> +  postFixup = ''
+> +    wrapProgram $out/bin/image-analyzer \
 
-I don't think the version should be "unstable"?
-```
-$ ./results/izrss/bin/izrss --version
-izrss version unstable
-```
+You are missing `gobject-introspection.setupHook` from `nativeBuildInputs`.

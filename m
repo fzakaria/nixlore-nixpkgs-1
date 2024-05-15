@@ -1,15 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
-Date: Tue, 14 May 2024 20:45:09 +0000
-Message-ID: <296581.c2111109770@nixpkgs.nixlore.dev>
-In-Reply-To: <296581@nixpkgs.nixlore.dev>
-References: <296581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pymc: 5.10.4 -> 5.13.0
+Date: Wed, 15 May 2024 11:32:59 +0000
+Message-ID: <296665.c2112287846@nixpkgs.nixlore.dev>
+In-Reply-To: <296665@nixpkgs.nixlore.dev>
+References: <296665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581#issuecomment-2111109770
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296665#issuecomment-2112287846
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been compiling the bootstrap tools cross, so that should work fine.
+thanks! As for bambi, it takes too long indeed

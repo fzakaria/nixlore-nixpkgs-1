@@ -1,23 +1,15 @@
-From: "thenhnn" <thenhnn@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
-Date: Wed, 15 May 2024 09:07:11 +0000
-Message-ID: <311299.rc1601249059@nixpkgs.nixlore.dev>
-In-Reply-To: <311299.rc1600574997@nixpkgs.nixlore.dev>
-References: <311299@nixpkgs.nixlore.dev> <311299.rc1600574997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox & virtualboxGuestAdditions: 7.0.14 -> 7.0.18
+Date: Wed, 15 May 2024 09:07:33 +0000
+Message-ID: <311362.c2111967196@nixpkgs.nixlore.dev>
+In-Reply-To: <311362@nixpkgs.nixlore.dev>
+References: <311362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1601249059
-X-GitHub-Login: thenhnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311362#issuecomment-2111967196
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -274,6 +274,70 @@ rec {
->  
->    };
->  
-> +  # Format for defining configuration of some PHP services, that use "include 'config.php';" approach.
-> +  php = {finalVariable ? null}: with lib; let
-
-IMO it's not big enough for external file.
+The KVM patch is being work on. Should be out today or tomorrow, if all goes well.

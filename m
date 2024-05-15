@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] klee: make llvmPackages and uclibc overridable
-Date: Wed, 15 May 2024 09:07:07 +0000
-Message-ID: <304204.c2111966302@nixpkgs.nixlore.dev>
-In-Reply-To: <304204@nixpkgs.nixlore.dev>
-References: <304204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eepers: init at 1.3
+Date: Wed, 15 May 2024 09:39:19 +0000
+Message-ID: <304221.rc1601312305@nixpkgs.nixlore.dev>
+In-Reply-To: <304221.rc1574954608@nixpkgs.nixlore.dev>
+References: <304221@nixpkgs.nixlore.dev> <304221.rc1574954608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#issuecomment-2111966302
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304221#discussion_r1601312305
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally had time to fix this.
+> diff --git a/pkgs/by-name/ee/eepers/package.nix b/pkgs/by-name/ee/eepers/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    mv ./eepers-linux $out/bin/eepers
+
+@Sigmanificient I did the modification. Why should we use `cp` over `mv` though ?

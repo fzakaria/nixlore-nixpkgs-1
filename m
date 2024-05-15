@@ -1,45 +1,49 @@
-From: "EzekielEnns" <EzekielEnns@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tools to update ssl ca break
-Date: Wed, 15 May 2024 15:19:38 +0000
-Message-ID: <311976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strace: 6.8 -> 6.9
+Date: Wed, 15 May 2024 15:22:34 +0000
+Message-ID: <311977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311976
-X-GitHub-Login: EzekielEnns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311977
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I don't know to classify this as a bug or a feature request, all I know is it sucks for my day job.
-There is no way for tools to update ssl certs pragmatically, commands like `update-ca-certificates` are not on the 
-system this causes things like `mkcert --install` to break and makes it really hard to practically get dev certs up and running
-as you have to set them up differently then any other OS
 
-### Expected behaviour
-The expected behaviour would be to have access to `update-ca-certificates` and enable tools to modify the trust.
-Also, maybe use this issues as a way to talk about how to deal with dev ssl certs better on NixOS for new people 
+## Description of changes
+ChangeLog: https://github.com/strace/strace/releases/tag/v6.9
 
-### Additional context
-Yes, you can use add these certs to `security.pki.certificates` or `security.pki.certificateFiles`
-to add the certs to your ca, but this process is not ideal for local dev environments, not to mention it forces your config to either be impure or for you to copy and paste the cert in. 
+## Things done
 
-### Metadata
-```console
-This path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/c52g9afwz53mx23qc1spw5kpz4wrlnva-nix-info
-copying path '/nix/store/c52g9afwz53mx23qc1spw5kpz4wrlnva-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.90, NixOS, 23.11 (Tapir), 23.11.20240506.27c1399`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - channels(ezekiel): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
-
-let me know if I have to move this, thank you to anyone who responds
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/311976
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311977
+base-commit: ec2f5e1cb9f8ceda3529e03807eec41fbeabace3

@@ -1,17 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ayugram-desktop: init at 4.16.8
-Date: Tue, 14 May 2024 18:49:34 +0000
-Message-ID: <307584.c2110913757@nixpkgs.nixlore.dev>
-In-Reply-To: <307584@nixpkgs.nixlore.dev>
-References: <307584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcl: 23.4.0.023.2321 -> 24.1.0.087.0929
+Date: Wed, 15 May 2024 17:46:43 +0000
+Message-ID: <307708.c2113112802@nixpkgs.nixlore.dev>
+In-Reply-To: <307708@nixpkgs.nixlore.dev>
+References: <307708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307584#issuecomment-2110913757
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307708#issuecomment-2113112802
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Official prebuilt AyuGram uses [these](https://github.com/AyuGram/AyuGramDesktop/blob/5566a8ca0abe448a7f1865222b64b68ed735ee07/docs/building-linux.md?plain=1#L32) API keys, would it be okay to use them? I used my own for now.
+Result of `nixpkgs-review pr 307708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Would be better to ask them.
+  1 package built:
+
+- sqlcl

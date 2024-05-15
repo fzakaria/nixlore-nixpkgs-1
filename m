@@ -1,18 +1,24 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox & virtualboxGuestAdditions: 7.0.14 -> 7.0.18
-Date: Wed, 15 May 2024 14:48:25 +0000
-Message-ID: <311362.c2112752290@nixpkgs.nixlore.dev>
-In-Reply-To: <311362@nixpkgs.nixlore.dev>
-References: <311362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: Build standard terminfo dirs into static ncurses
+Date: Wed, 15 May 2024 15:08:05 +0000
+Message-ID: <311411.rc1601821720@nixpkgs.nixlore.dev>
+In-Reply-To: <311411.rc1601721156@nixpkgs.nixlore.dev>
+References: <311411@nixpkgs.nixlore.dev> <311411.rc1601721156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311362#issuecomment-2112752290
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311411#discussion_r1601821720
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The KVM patch is being work on. Should be out today or tomorrow, if all goes well.
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      ++ lib.optionals stdenv.hostPlatform.isWindows [
+>        "--enable-sp-funcs"
+>        "--enable-term-driver"
+> -  ] ++ lib.optionals (stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isStatic) [
+> +  ] ++ lib.optionals (stdenv.hostPlatform.isUnix && (enableStatic || stdenv.hostPlatform.isStatic)) [
 
-There you go:
-https://github.com/cyberus-technology/virtualbox-kvm/releases/tag/dev-20240515
+@midchildan Does `enableStatic` get activated automatically on `stdenv.hostPlatform.isStatic`?
+Or do I need to change the default value for `enableStatic` to `stdenv.hostPlatform.isStatic`?

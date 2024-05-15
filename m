@@ -1,12 +1,12 @@
 From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
-Date: Wed, 15 May 2024 18:38:40 +0000
-Message-ID: <311763.rc1602093952@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2024 18:39:33 +0000
+Message-ID: <311763.rc1602095022@nixpkgs.nixlore.dev>
 In-Reply-To: <311763.rc1602081256@nixpkgs.nixlore.dev>
 References: <311763@nixpkgs.nixlore.dev> <311763.rc1602081256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1602093952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1602095022
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ps = "${lib.getBin ps}/bin/ps";
 > +    });
 
-isn't not building preferable to failing in mysterious ways down the line?
+I can also make it unconditional on linux, but this will be another mass rebuild.

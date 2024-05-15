@@ -1,15 +1,27 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
-Date: Wed, 15 May 2024 11:21:22 +0000
-Message-ID: <311912.c2112259264@nixpkgs.nixlore.dev>
-In-Reply-To: <311912@nixpkgs.nixlore.dev>
-References: <311912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: Fix build on FreeBSD native + cross
+Date: Wed, 15 May 2024 11:21:33 +0000
+Message-ID: <311761.rc1601448240@nixpkgs.nixlore.dev>
+In-Reply-To: <311761.rc1601209226@nixpkgs.nixlore.dev>
+References: <311761@nixpkgs.nixlore.dev> <311761.rc1601209226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2112259264
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311761#discussion_r1601448240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gonna be kinda problematic to try out for everything, I'm currently trying it out on th-abstraction because it doesn't have too many deps and I know it didn't work but this rebuilds the entire haskell world so I think the hydra will be the more reliable way of trying this out...
+> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+> @@ -88,6 +88,10 @@ stdenv.mkDerivation rec {
+>      "bash_cv_termcap_lib=libncurses"
+>    ] ++ lib.optionals (stdenv.hostPlatform.libc == "musl") [
+>      "--disable-nls"
+> +  ] ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+> +    "bash_cv_getenv_redef=no"
+> +  ] ++ lib.optionals (stdenv.hostPlatform.isFreeBSD && stdenv.buildPlatform != stdenv.hostPlatform) [
+> +    "bash_cv_dev_fd=absent"
+
+there is probably some extra step required
+
+https://forums.freebsd.org/threads/needless-requirement-for-running-bash.50214/

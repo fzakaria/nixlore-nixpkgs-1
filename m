@@ -1,22 +1,45 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flarum: init at 1.8.1, module
-Date: Wed, 15 May 2024 02:17:43 +0000
-Message-ID: <311608.c2111457636@nixpkgs.nixlore.dev>
-In-Reply-To: <311608@nixpkgs.nixlore.dev>
-References: <311608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport staging-23.11] git: 2.42.0 -> 2.42.2
+Date: Wed, 15 May 2024 02:19:59 +0000
+Message-ID: <311817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311608#issuecomment-2111457636
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311817
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> did you used their repo as source for the code? Context: [ngi-nix/ngipkgs#56](https://github.com/ngi-nix/ngipkgs/pull/56)
+## Description of changes
 
-Yes, only changes I made were updating the version and hash, some cleanup,  and [modifying this line](https://github.com/NixOS/nixpkgs/pull/311608/commits/3d7849c2a927c0e36116f6c47a447b3c700e98b0#diff-d694d99e5b93515b9aeb968b1335e30f9349a205780f0f558d131988c7913decR44) to avoid this error:
-```
-Cacheable portion of option doc build failed.
-Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
-```
-I'm open to suggestions especially from someone at ngi-nix, and very willing to add them as maintainer. Just give me a ping.
+CVE-2024-32002, CVE-2024-32004, CVE-2024-32465, CVE-2024-32020, CVE-2024-32021
+https://github.blog/2024-05-14-securing-git-addressing-5-new-vulnerabilities/
+
+Backport of #311801
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311817
+base-commit: a9ea92c77e062876eb69c52f4e31b1d12a30225f

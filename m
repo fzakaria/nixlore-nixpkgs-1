@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fix issue in config generation on lqx kernel
-Date: Wed, 15 May 2024 04:09:42 +0000
-Message-ID: <311793.merged.1715746182@nixpkgs.nixlore.dev>
-In-Reply-To: <311793@nixpkgs.nixlore.dev>
-References: <311793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 15 May 2024 04:15:27 +0000
+Message-ID: <311836.rc1600918008@nixpkgs.nixlore.dev>
+In-Reply-To: <311836@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311793
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1600918008
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ac3a8f68031de7f9199963155089323498d4472.
+> diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
+> @@ -150,6 +150,9 @@ in let
+>            src = ../common/clang/clang-at-least-16-LLVMgold-path.patch;
+>            libllvmLibdir = "${tools.libllvm.lib}/lib";
+>          })
+> +      ] ++ lib.optionals stdenv.targetPlatform.isOpenBSD [
+> +        # TODO make unconditional
+> +        ../common/clang/openbsd-no-assume-path-exists.patch
+
+https://github.com/llvm/llvm-project/pull/92183

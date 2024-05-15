@@ -1,17 +1,23 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: 4.2.0 -> 4.3.0
-Date: Wed, 15 May 2024 06:24:29 +0000
-Message-ID: <311733.r2056992758@nixpkgs.nixlore.dev>
-In-Reply-To: <311733@nixpkgs.nixlore.dev>
-References: <311733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: add support for native FreeBSD
+Date: Wed, 15 May 2024 06:25:19 +0000
+Message-ID: <311777.rc1601010993@nixpkgs.nixlore.dev>
+In-Reply-To: <311777.rc1600786990@nixpkgs.nixlore.dev>
+References: <311777@nixpkgs.nixlore.dev> <311777.rc1600786990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311733#pullrequestreview-2056992758
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311777#discussion_r1601010993
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+> @@ -13,7 +13,7 @@
+>  , python3
+>  , fixDarwinDylibNames
+>  , version
+> -, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else null
+> +, cxxabi ? null
 
-Reviewed-by: eonpatapon <eonpatapon@users.noreply.github.com>
+I'm not sure what you're referring to - is "with libcxxabi" the consequence of my diff?

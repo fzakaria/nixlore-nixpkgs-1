@@ -1,19 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "nydragon" <nydragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qemu: enable canokey by default
-Date: Wed, 15 May 2024 22:08:39 +0000
-Message-ID: <311914.r2059099035@nixpkgs.nixlore.dev>
-In-Reply-To: <311914@nixpkgs.nixlore.dev>
-References: <311914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add thunderbird policies
+Date: Wed, 15 May 2024 22:09:47 +0000
+Message-ID: <311669.rc1602306029@nixpkgs.nixlore.dev>
+In-Reply-To: <311669.patch.70b284d60cbd@nixpkgs.nixlore.dev>
+References: <311669@nixpkgs.nixlore.dev> <311669.patch.70b284d60cbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311914#pullrequestreview-2059099035
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311669#discussion_r1602306029
+X-GitHub-Login: nydragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/thunderbird.nix b/nixos/modules/programs/thunderbird.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +  config,
+> +  lib,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.programs.thunderbird;
+> +  policyFormat = pkgs.formats.json { };
+> +  thunderbirdVersion = "115";
 
-I'm fine with enabling it as default. Diff LGTM.
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+I reached out on [Matrix](https://matrix.to/#/!fubIsJzeAcCcjYTQvm:mozilla.org/$4byxRrFJmBIJRIm9azPT-jVF6HmSjBCNkaetM5Qip2E?via=kewis.ch&via=mozilla.org&via=matrix.org) and their [support site](https://support.mozilla.org/en-US/questions/1447457), i'll update here once I get a reply.

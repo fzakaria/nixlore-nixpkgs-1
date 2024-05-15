@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gcc14, gfortran14, gnat14, gccgo14: init at 14.1.0
-Date: Wed, 15 May 2024 15:45:43 +0000
-Message-ID: <309788.c2112898263@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2024 15:52:44 +0000
+Message-ID: <309788.c2112913080@nixpkgs.nixlore.dev>
 In-Reply-To: <309788@nixpkgs.nixlore.dev>
 References: <309788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309788#issuecomment-2112898263
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309788#issuecomment-2112913080
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does gnat 14 need the same fixes from https://github.com/NixOS/nixpkgs/pull/310450?
-
-Edit: No, it looks like it’s set up the same in this PR.
+It's missing `CoreServices` again...

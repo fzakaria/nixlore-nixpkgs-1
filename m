@@ -1,15 +1,15 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
-Date: Wed, 15 May 2024 12:12:44 +0000
-Message-ID: <311912.c2112365067@nixpkgs.nixlore.dev>
-In-Reply-To: <311912@nixpkgs.nixlore.dev>
-References: <311912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chrome: 124.0.6367.201 -> 125.0.6422.60
+Date: Wed, 15 May 2024 12:17:41 +0000
+Message-ID: <311923.r2057837980@nixpkgs.nixlore.dev>
+In-Reply-To: <311923@nixpkgs.nixlore.dev>
+References: <311923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2112365067
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311923#pullrequestreview-2057837980
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my bad, it has to be `_0_7_0_0`
+Can you also update Chrome with this PR? Afaik `.207` patch has been released.

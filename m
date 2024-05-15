@@ -1,54 +1,210 @@
-From: "ali-abrar" <ali-abrar@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] openbsd: init at 7.5
-Date: Wed, 15 May 2024 04:05:50 +0000
-Message-ID: <311836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] netbsd.makeMinimal: Make it possible to override the rules
+Date: Wed, 15 May 2024 04:05:51 +0000
+Message-ID: <311836.patch.d9c9da5d6596@nixpkgs.nixlore.dev>
+In-Reply-To: <311836@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836/commits/d9c9da5d659631aaa927c5a37713e39119abdd0c
 X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add OpenBSD support similar to FreeBSD/NetBSD. We use some NetBSD tools to help bootstrap. Currently these are known o build:
-```
-nix-build -A pkgsCross.x86_64-openbsd.hello
-nix-build -A pkgsCross.x86_64-openbsd.zlib
-```
-Actually *running* these OpenBSD executables on OpenBSD will take more work, but @ericson2314 thinks that is fine for now, because it is easier to fix that after there is a building foundation.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Rahul Butani <rrbutani@users.noreply.github.com>
 ---
+ .../bsd/netbsd/pkgs/make-rules.nix            | 75 +++++++++++++++++++
+ pkgs/os-specific/bsd/netbsd/pkgs/make.nix     | 52 ++-----------
+ .../bsd/netbsd/pkgs/makeMinimal.nix           |  9 ++-
+ 3 files changed, 87 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311836
-base-commit: 4615c9daf677d613da81fa40402ffcef6698a9f8
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix b/pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix
+new file mode 100644
+index 000000000000..852860616546
+--- /dev/null
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  mkDerivation,
++  fetchNetBSD,
++  stdenv,
++  bsdSetupHook,
++  netbsdSetupHook,
++  rsync,
++}:
++
++mkDerivation {
++  path = "share/mk";
++  sha256 = "0w9x77cfnm6zwy40slradzi0ip9gz80x6lk7pvnlxzsr2m5ra5sy";
++  version = "9.2";
++  noCC = true;
++
++  buildInputs = [ ];
++  nativeBuildInputs = [
++    bsdSetupHook
++    netbsdSetupHook
++    rsync
++  ];
++
++  dontBuild = true;
++
++  postPatch =
++    ''
++      substituteInPlace $BSDSRCDIR/share/mk/bsd.doc.mk \
++        --replace '-o ''${DOCOWN}' "" \
++        --replace '-g ''${DOCGRP}' ""
++      for mk in $BSDSRCDIR/share/mk/bsd.inc.mk $BSDSRCDIR/share/mk/bsd.kinc.mk; do
++        substituteInPlace $mk \
++          --replace '-o ''${BINOWN}' "" \
++          --replace '-g ''${BINGRP}' ""
++      done
++      substituteInPlace $BSDSRCDIR/share/mk/bsd.kmodule.mk \
++        --replace '-o ''${KMODULEOWN}' "" \
++        --replace '-g ''${KMODULEGRP}' ""
++      substituteInPlace $BSDSRCDIR/share/mk/bsd.lib.mk \
++        --replace '-o ''${LIBOWN}' "" \
++        --replace '-g ''${LIBGRP}' "" \
++        --replace '-o ''${DEBUGOWN}' "" \
++        --replace '-g ''${DEBUGGRP}' ""
++      substituteInPlace $BSDSRCDIR/share/mk/bsd.lua.mk \
++        --replace '-o ''${LIBOWN}' "" \
++        --replace '-g ''${LIBGRP}' ""
++      substituteInPlace $BSDSRCDIR/share/mk/bsd.man.mk \
++        --replace '-o ''${MANOWN}' "" \
++        --replace '-g ''${MANGRP}' ""
++      substituteInPlace $BSDSRCDIR/share/mk/bsd.nls.mk \
++        --replace '-o ''${NLSOWN}' "" \
++        --replace '-g ''${NLSGRP}' ""
++      substituteInPlace $BSDSRCDIR/share/mk/bsd.prog.mk \
++        --replace '-o ''${BINOWN}' "" \
++        --replace '-g ''${BINGRP}' "" \
++        --replace '-o ''${RUMPBINOWN}' "" \
++        --replace '-g ''${RUMPBINGRP}' "" \
++        --replace '-o ''${DEBUGOWN}' "" \
++        --replace '-g ''${DEBUGGRP}' ""
++
++       substituteInPlace $BSDSRCDIR/share/mk/bsd.lib.mk \
++         --replace '_INSTRANLIB=''${empty(PRESERVE):?-a "''${RANLIB} -t":}' '_INSTRANLIB='
++       substituteInPlace $BSDSRCDIR/share/mk/bsd.kinc.mk \
++         --replace /bin/rm rm
++    ''
++    + lib.optionalString stdenv.targetPlatform.isDarwin ''
++      substituteInPlace $BSDSRCDIR/share/mk/bsd.sys.mk \
++        --replace '-Wl,--fatal-warnings' "" \
++        --replace '-Wl,--warn-shared-textrel' ""
++    '';
++
++  installPhase = ''
++    cp -r . $out
++  '';
++}
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/make.nix b/pkgs/os-specific/bsd/netbsd/pkgs/make.nix
+index 381e30916407..4d0b9f4b4cf2 100644
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/make.nix
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/make.nix
+@@ -3,6 +3,7 @@
+   mkDerivation,
+   fetchNetBSD,
+   stdenv,
++  make-rules,
+ }:
+ 
+ mkDerivation {
+@@ -11,53 +12,12 @@ mkDerivation {
+   version = "9.2";
+ 
+   postPatch =
+-    ''
+-      substituteInPlace $BSDSRCDIR/share/mk/bsd.doc.mk \
+-        --replace '-o ''${DOCOWN}' "" \
+-        --replace '-g ''${DOCGRP}' ""
+-      for mk in $BSDSRCDIR/share/mk/bsd.inc.mk $BSDSRCDIR/share/mk/bsd.kinc.mk; do
+-        substituteInPlace $mk \
+-          --replace '-o ''${BINOWN}' "" \
+-          --replace '-g ''${BINGRP}' ""
+-      done
+-      substituteInPlace $BSDSRCDIR/share/mk/bsd.kmodule.mk \
+-        --replace '-o ''${KMODULEOWN}' "" \
+-        --replace '-g ''${KMODULEGRP}' ""
+-      substituteInPlace $BSDSRCDIR/share/mk/bsd.lib.mk \
+-        --replace '-o ''${LIBOWN}' "" \
+-        --replace '-g ''${LIBGRP}' "" \
+-        --replace '-o ''${DEBUGOWN}' "" \
+-        --replace '-g ''${DEBUGGRP}' ""
+-      substituteInPlace $BSDSRCDIR/share/mk/bsd.lua.mk \
+-        --replace '-o ''${LIBOWN}' "" \
+-        --replace '-g ''${LIBGRP}' ""
+-      substituteInPlace $BSDSRCDIR/share/mk/bsd.man.mk \
+-        --replace '-o ''${MANOWN}' "" \
+-        --replace '-g ''${MANGRP}' ""
+-      substituteInPlace $BSDSRCDIR/share/mk/bsd.nls.mk \
+-        --replace '-o ''${NLSOWN}' "" \
+-        --replace '-g ''${NLSGRP}' ""
+-      substituteInPlace $BSDSRCDIR/share/mk/bsd.prog.mk \
+-        --replace '-o ''${BINOWN}' "" \
+-        --replace '-g ''${BINGRP}' "" \
+-        --replace '-o ''${RUMPBINOWN}' "" \
+-        --replace '-g ''${RUMPBINGRP}' "" \
+-        --replace '-o ''${DEBUGOWN}' "" \
+-        --replace '-g ''${DEBUGGRP}' ""
+-
+-       # make needs this to pick up our sys make files
+-       export NIX_CFLAGS_COMPILE+=" -D_PATH_DEFSYSPATH=\"$out/share/mk\""
+-
+-       substituteInPlace $BSDSRCDIR/share/mk/bsd.lib.mk \
+-         --replace '_INSTRANLIB=''${empty(PRESERVE):?-a "''${RANLIB} -t":}' '_INSTRANLIB='
+-       substituteInPlace $BSDSRCDIR/share/mk/bsd.kinc.mk \
+-         --replace /bin/rm rm
+-    ''
+-    + lib.optionalString stdenv.isDarwin ''
+-      substituteInPlace $BSDSRCDIR/share/mk/bsd.sys.mk \
+-        --replace '-Wl,--fatal-warnings' "" \
+-        --replace '-Wl,--warn-shared-textrel' ""
++    make-rules.postPatch
++    + ''
++      # make needs this to pick up our sys make files
++      appendToVar NIX_CFLAGS_COMPILE "-D_PATH_DEFSYSPATH=\"$out/share/mk\""
+     '';
++
+   postInstall = ''
+     make -C $BSDSRCDIR/share/mk FILESDIR=$out/share/mk install
+   '';
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/makeMinimal.nix b/pkgs/os-specific/bsd/netbsd/pkgs/makeMinimal.nix
+index 585c72bd1798..62a4d4a6a124 100644
+--- a/pkgs/os-specific/bsd/netbsd/pkgs/makeMinimal.nix
++++ b/pkgs/os-specific/bsd/netbsd/pkgs/makeMinimal.nix
+@@ -4,6 +4,7 @@
+   netbsdSetupHook,
+   rsync,
+   make,
++  make-rules,
+ }:
+ 
+ mkDerivation {
+@@ -22,7 +23,9 @@ mkDerivation {
+ 
+   postPatch = ''
+     patchShebangs $COMPONENT_PATH/configure
+-    ${make.postPatch}
++
++    # make needs this to pick up our sys make files
++    appendToVar NIX_CFLAGS_COMPILE "-D_PATH_DEFSYSPATH=\"$out/share/mk\""
+   '';
+ 
+   buildPhase = ''
+@@ -39,10 +42,10 @@ mkDerivation {
+     install -D nbmake $out/bin/nbmake
+     ln -s $out/bin/nbmake $out/bin/make
+     mkdir -p $out/share
+-    cp -r $BSDSRCDIR/share/mk $out/share/mk
++    cp -r ${make-rules} $out/share/mk
+ 
+     runHook postInstall
+   '';
+ 
+-  extraPaths = [ make.src ] ++ make.extraPaths;
++  extraPaths = [ make.src ];
+ }

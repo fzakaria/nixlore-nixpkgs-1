@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cdemu: updates, fixes and build simplification
-Date: Wed, 15 May 2024 12:41:04 +0000
-Message-ID: <311780.rc1601573182@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2024 12:43:19 +0000
+Message-ID: <311780.rc1601576367@nixpkgs.nixlore.dev>
 In-Reply-To: <311780.rc1601133029@nixpkgs.nixlore.dev>
 References: <311780@nixpkgs.nixlore.dev> <311780.rc1601133029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601573182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601576367
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postFixup = ''
 > +    wrapProgram $out/bin/image-analyzer \
 
-> Is that supposed to pick up buildInputs?
-
-No. Python modules are only picked from `propagatedBuildInputs` and `pythonPath`.
+Well, if you need GTK, you should add it to `buildInputs` or use `wrapGAppsHook3`.

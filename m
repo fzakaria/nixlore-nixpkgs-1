@@ -1,17 +1,19 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-udev-rules: 2021-09-10 -> 2024-02-12
-Date: Wed, 15 May 2024 20:14:45 +0000
-Message-ID: <311899.r2058916752@nixpkgs.nixlore.dev>
-In-Reply-To: <311899@nixpkgs.nixlore.dev>
-References: <311899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiomisc: 17.5.15 -> 17.5.19
+Date: Wed, 15 May 2024 20:17:43 +0000
+Message-ID: <312018.r2058923617@nixpkgs.nixlore.dev>
+In-Reply-To: <312018@nixpkgs.nixlore.dev>
+References: <312018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311899#pullrequestreview-2058916752
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312018#pullrequestreview-2058923617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thanks for the update -- a small change.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: fix build
-Date: Wed, 15 May 2024 11:53:23 +0000
-Message-ID: <311819.c2112327974@nixpkgs.nixlore.dev>
-In-Reply-To: <311819@nixpkgs.nixlore.dev>
-References: <311819@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
+Date: Wed, 15 May 2024 11:53:25 +0000
+Message-ID: <311912.c2112328038@nixpkgs.nixlore.dev>
+In-Reply-To: <311912@nixpkgs.nixlore.dev>
+References: <311912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311819#issuecomment-2112327974
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2112328038
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because the normal wayland package is not failing on Hydra: https://hydra.nixos.org/job/nixpkgs/trunk/wayland.x86_64-linux
+I'm already in stage 1, I will tell you what happens, don't waste the CPU cycles ;)

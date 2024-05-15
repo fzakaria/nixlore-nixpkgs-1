@@ -1,26 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: only use fuse on linux systems
-Date: Wed, 15 May 2024 08:48:39 +0000
-Message-ID: <311883.rc1601222203@nixpkgs.nixlore.dev>
-In-Reply-To: <311883.patch.75f6aca38b59@nixpkgs.nixlore.dev>
-References: <311883@nixpkgs.nixlore.dev> <311883.patch.75f6aca38b59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 15 May 2024 08:49:07 +0000
+Message-ID: <311836.rc1601222960@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.r2057320951@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.r2057320951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311883#discussion_r1601222203
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601222960
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
-> @@ -42,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
->      openssl gnome.adwaita-icon-theme json-glib libsodium
->      harfbuzz python3
->      wayland
-> -  ] ++ lib.optionals stdenv.isLinux [ libappindicator-gtk3 libdbusmenu-gtk3 webkitgtk_4_1 ]
-> +  ] ++ lib.optionals stdenv.isLinux [ libappindicator-gtk3 libdbusmenu-gtk3 webkitgtk_4_1 fuse3]
+> diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
+> @@ -408,6 +408,11 @@ in let
+>            url = "https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch";
+>            hash = "sha256-jo+DYA6zuSv9OH3A0bYwY5TlkWprup4OKQ7rfK1WHBI=";
+>          })
+> +      ] ++ lib.optionals stdenv.hostPlatform.isOpenBSD [
 
-```suggestion
-  ] ++ lib.optionals stdenv.isLinux [ fuse3 libappindicator-gtk3 libdbusmenu-gtk3 webkitgtk_4_1 ]
-```
-might as well keep this sorted
+Why conditional?

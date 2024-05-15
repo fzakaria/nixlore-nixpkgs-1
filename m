@@ -1,15 +1,16 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.21.4 -> 0.22.3
-Date: Wed, 15 May 2024 03:03:45 +0000
-Message-ID: <311727.merged.1715742225@nixpkgs.nixlore.dev>
-In-Reply-To: <311727@nixpkgs.nixlore.dev>
-References: <311727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: fix build
+Date: Wed, 15 May 2024 03:22:22 +0000
+Message-ID: <311819.c2111508045@nixpkgs.nixlore.dev>
+In-Reply-To: <311819@nixpkgs.nixlore.dev>
+References: <311819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311727
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311819#issuecomment-2111508045
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dee8bf3fd491cca2e6b541e17cd8bed4894dda6.
+Where exactly was the build failure? I can't reproduce locally on `master` (8dee8bf3fd491cca2e6b541e17cd8bed4894dda6) nor on `staging` with
+`nix build --impure --rebuild --expr 'with (import ./. {}); wayland.override { withDocumentation = true; }'`, it builds just fine on `x86_64-linux`

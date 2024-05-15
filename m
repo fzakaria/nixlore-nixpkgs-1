@@ -1,19 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] microsoft-edge: 124.0.2478.67 -> 124.0.2478.80
-Date: Tue, 14 May 2024 23:43:26 +0000
-Message-ID: <310520.r2056646474@nixpkgs.nixlore.dev>
-In-Reply-To: <310520@nixpkgs.nixlore.dev>
-References: <310520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ryzen-monitor-ng: excise (obsolete) binaries from upstream source
+Date: Wed, 15 May 2024 01:20:11 +0000
+Message-ID: <310507.c2111411506@nixpkgs.nixlore.dev>
+In-Reply-To: <310507@nixpkgs.nixlore.dev>
+References: <310507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310520#pullrequestreview-2056646474
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310507#issuecomment-2111411506
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Browsing looks good
-
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+Thanks for the review and the suggestions @nbraud, I will implement them. Unfortunately, my test machine needed a service, so I won't be able to verify any changes for a week or two. I will push an update when I have the machine back.

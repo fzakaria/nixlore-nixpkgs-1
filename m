@@ -1,31 +1,26 @@
-From: "Nanotwerp" <Nanotwerp@gmail.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_latest: llvmPackages_17 -> llvmPackages_18
-Date: Wed, 15 May 2024 20:13:19 +0000
-Message-ID: <312029.patch.809a4d450ce8@nixpkgs.nixlore.dev>
-In-Reply-To: <312029@nixpkgs.nixlore.dev>
-References: <312029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-udev-rules: 2021-09-10 -> 2024-02-12
+Date: Wed, 15 May 2024 20:14:08 +0000
+Message-ID: <311899.rc1602192587@nixpkgs.nixlore.dev>
+In-Reply-To: <311899.rc1602191673@nixpkgs.nixlore.dev>
+References: <311899@nixpkgs.nixlore.dev> <311899.rc1602191673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312029/commits/809a4d450ce82a80f1889f28be3b34f9f1d72448
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311899#discussion_r1602192587
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/ledger-udev-rules/default.nix b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "ledger-udev-rules";
+> -  version = "unstable-2021-09-10";
+> +  version = "0-unstable-2024-05-15";
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 72c54eed2e20..6ab0f3753eb1 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1412,7 +1412,7 @@ mapAliases ({
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform; # Added 2023-01-09
- 
-   # LLVM packages for (integration) testing that should not be used inside Nixpkgs:
--  llvmPackages_latest = llvmPackages_17;
-+  llvmPackages_latest = llvmPackages_18;
-   llvmPackages_git = recurseIntoAttrs (callPackage ../development/compilers/llvm/git {
-     inherit (stdenvAdapters) overrideCC;
-     buildLlvmTools = buildPackages.llvmPackages_git.tools;
+Also, this should be the date of the upstream commit, so 
+```suggestion
+  version = "unstable-2024-02-12";
+```

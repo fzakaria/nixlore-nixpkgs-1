@@ -1,58 +1,52 @@
-From: "toimine" <toimine@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Most Window Maker dockapps don't work
-Date: Wed, 15 May 2024 19:42:03 +0000
-Message-ID: <312019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] atlauncher: fix build
+Date: Wed, 15 May 2024 19:42:28 +0000
+Message-ID: <312020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312019
-X-GitHub-Login: toimine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312020
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I found a way to install the dockapps that exist in nixpkgs, but the only dockapp that *did* work was cputnik (libdockapp also seemed to compile fine, but I'm not sure what it does), the rest had were broken in various ways:
-1. AlsaMixer-app doesn't create an executable, so the OS can't find it when you put AlsaMixer-app in the terminal, same thing for wmCalClock
-2. wmcube outputs `ERROR: wmcube object-file not found (/usr/share/wmcube/).`
-3. wmsm-app and wmsystemtray stop nixos-rebuild, with `undefined variable src` and `undefined variable platforms` respectively.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. In configuration.nix, in the package list after `environment.systemPackages = with pkgs; [`, add `windowmaker.passthru.dockapps.<your dockapp here>` (I added as many as I could)
-4. `# nixos-rebuild switch`
-5. Try to launch them
+## Description of changes
 
-### Expected behavior
-Normally these apps create an icon in your dock that modifies itself to show some info (cputnik shows your cpu and memory usage, for example). They only work on Window Maker though.
+Launching any instance would throw an error due to a missing library.
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+Issues and solutions brought to light in https://discourse.nixos.org/t/atlauncher-executables-not-found
 
-### Additional context
-I'm using NixOS 23.11
+## Things done
 
-### Notify maintainers
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-^i'm not sure who to @ there, none of the dockapp .nix files had maintainers mentioned, it's just empty space.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[toimine@adjklfasjga:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.90, NixOS, 23.11 (Tapir), 23.11.7071.71bae31b7dbc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/312019
+GitHub: https://github.com/NixOS/nixpkgs/pull/312020
+base-commit: 10955966a54cd52b090691bf1839c385f5c8d0e7

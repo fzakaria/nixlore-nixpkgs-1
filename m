@@ -1,29 +1,23 @@
-From: "sylvesterroos" <sylvesterroos@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cups-brother-mfcl2800dw
-Date: Wed, 15 May 2024 12:05:09 +0000
-Message-ID: <311925@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
+Date: Wed, 15 May 2024 12:06:06 +0000
+Message-ID: <311912.c2112351674@nixpkgs.nixlore.dev>
+In-Reply-To: <311912@nixpkgs.nixlore.dev>
+References: <311912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311925
-X-GitHub-Login: sylvesterroos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2112351674
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-CUPS driver for the Brother MFC-L2800DW
-
-**Metadata**
-
-* homepage URL: https://support.brother.com/g/b/producttop.aspx?c=gb&lang=en&prod=mfcl2800dw_eu_as
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/311925
+```
+th-abstraction> Running phase: checkPhase
+th-abstraction> Running 1 test suites...
+th-abstraction> Test suite unit-tests: RUNNING...
+th-abstraction> Test suite unit-tests: PASS
+th-abstraction> Test suite logged to: dist/test/th-abstraction-0.7.0.0-unit-tests.log
+th-abstraction> 1 of 1 test suites (1 of 1 test cases) passed.
+```
+looks like this worked...

@@ -1,15 +1,16 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "bastimeyer" <bastimeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: fix patches for darwin
-Date: Tue, 14 May 2024 23:56:50 +0000
-Message-ID: <311145.merged.1715731010@nixpkgs.nixlore.dev>
-In-Reply-To: <311145@nixpkgs.nixlore.dev>
-References: <311145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 6.7.3 -> 6.7.4
+Date: Wed, 15 May 2024 01:27:17 +0000
+Message-ID: <311177.c2111416697@nixpkgs.nixlore.dev>
+In-Reply-To: <311177@nixpkgs.nixlore.dev>
+References: <311177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311145
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311177#issuecomment-2111416697
+X-GitHub-Login: bastimeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 311cd0a3d88abaafdd5b5218efd6affea48fba7e.
+On Python 3.11 (which this package is based on), you don't need `exceptiongroup` as a dependency anymore since 6.7.4. See the changelog:
+https://streamlink.github.io/changelog.html#streamlink-6-7-4-2024-05-12

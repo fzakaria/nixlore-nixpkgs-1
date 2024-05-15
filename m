@@ -1,15 +1,36 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing: fix markdown link in enableOCR description
-Date: Wed, 15 May 2024 07:32:09 +0000
-Message-ID: <311814.merged.1715758329@nixpkgs.nixlore.dev>
-In-Reply-To: <311814@nixpkgs.nixlore.dev>
-References: <311814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.esper: init at 3.2
+Date: Wed, 15 May 2024 07:32:18 +0000
+Message-ID: <311759.rc1601109280@nixpkgs.nixlore.dev>
+In-Reply-To: <311759.patch.7c63311f4525@nixpkgs.nixlore.dev>
+References: <311759@nixpkgs.nixlore.dev> <311759.patch.7c63311f4525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311814
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311759#discussion_r1601109280
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b30832e0189ecdbd85d3b0964226fd025c4aa5df.
+> diff --git a/pkgs/development/python-modules/esper/default.nix b/pkgs/development/python-modules/esper/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +    repo = "esper";
+> +    rev = "v${version}";
+> +    hash = "sha256-oH3POxrQPge9BZHG5Y/n9/sWjiCA19mqpoCZfPM6BzA=";
+> +  };
+> +
+> +  build-system = [flit-core];
+> +  doCheck = false;
+> +}
+
+`meta` is missing.
+
+```suggestion
+  doCheck = false;
+  
+  meta = with lib; {
+    ...
+   };
+}
+```

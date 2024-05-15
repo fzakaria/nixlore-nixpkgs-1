@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gau: 2.2.1 -> 2.2.3
-Date: Wed, 15 May 2024 07:28:15 +0000
-Message-ID: <311821.c2111779455@nixpkgs.nixlore.dev>
-In-Reply-To: <311821@nixpkgs.nixlore.dev>
-References: <311821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushellPlugins.formats,nushellPlugins.gstat,nushellPlugins.query: 0.92.1 -> 0.93.0
+Date: Wed, 15 May 2024 07:28:17 +0000
+Message-ID: <311861.merged.1715758097@nixpkgs.nixlore.dev>
+In-Reply-To: <311861@nixpkgs.nixlore.dev>
+References: <311861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311821#issuecomment-2111779455
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311861
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gau
+Merged into master as 47046687200dea3390d86e3bebce8cbf6c179ef8.

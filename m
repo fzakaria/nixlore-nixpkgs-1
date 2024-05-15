@@ -1,23 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
-Date: Wed, 15 May 2024 11:58:36 +0000
-Message-ID: <311763.rc1601504616@nixpkgs.nixlore.dev>
-In-Reply-To: <311763.patch.057c0f0b9df7@nixpkgs.nixlore.dev>
-References: <311763@nixpkgs.nixlore.dev> <311763.patch.057c0f0b9df7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chrome: 124.0.6367.201 -> 125.0.6422.60
+Date: Wed, 15 May 2024 11:59:13 +0000
+Message-ID: <311923.rc1601505342@nixpkgs.nixlore.dev>
+In-Reply-To: <311923.patch.b85faff72369@nixpkgs.nixlore.dev>
+References: <311923@nixpkgs.nixlore.dev> <311923.patch.b85faff72369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1601504616
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311923#discussion_r1601505342
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-> @@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optional stdenv.isDarwin CoreServices
->    ++ lib.optional (stdenv.isDarwin && !isMinimalBuild) SystemConfiguration;
->  
-> -  propagatedBuildInputs = lib.optional stdenv.isDarwin ps;
-> +  propagatedBuildInputs = lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) ps;
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -146,6 +146,7 @@ in stdenv.mkDerivation (finalAttrs: {
+>      updateScript = writeScript "update-google-chrome.sh" ''
+>        #!/usr/bin/env nix-shell
+>        #!nix-shell -i bash -p curl jq common-updater-scripts
+> +      set -euo pipefail
+>        url="https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions/all/releases"
+>        response=$(curl --silent $url)
 
-Why not propagate it over Linux too?
+Quote `response` and `version` here.

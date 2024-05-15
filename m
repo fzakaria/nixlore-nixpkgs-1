@@ -1,21 +1,26 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 1.20.2 -> 1.20.5
-Date: Wed, 15 May 2024 14:29:55 +0000
-Message-ID: <311695.c2112705314@nixpkgs.nixlore.dev>
-In-Reply-To: <311695@nixpkgs.nixlore.dev>
-References: <311695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 15 May 2024 14:31:19 +0000
+Message-ID: <311836.rc1601761006@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.rc1601231572@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.rc1601231572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311695#issuecomment-2112705314
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601761006
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this PR fix #311425 ?
+> diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/make-rules/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/make-rules/package.nix
+> @@ -0,0 +1,28 @@
+> +{ mkDerivation, stdenv }:
+> +
+> +mkDerivation {
+> +  path = "share/mk";
+> +  noCC = true;
+> +
+> +  buildInputs = [ ];
+> +  nativeBuildInputs = [ ];
 
-https://github.com/NixOS/nixpkgs/issues/311425#issuecomment-2110361868
-
-Still, the upgrade is available, even if not fixing that, likely the upgrade should proceed. Unless there is a reason not to.
-
-My context is limited since I'm not an user of such extension. So, I'm waiting for further feedback before merging this.
+Yes because there are default deps to be cancelled.

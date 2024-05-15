@@ -1,34 +1,46 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] buildHomeAssistantComponent: support custom sentences
+Subject: [PATCH 1/2] less: introduce withSecure flag
 Date: Wed, 15 May 2024 12:28:31 +0000
-Message-ID: <311927.patch.7d10db150676@nixpkgs.nixlore.dev>
-In-Reply-To: <311927@nixpkgs.nixlore.dev>
-References: <311927@nixpkgs.nixlore.dev>
+Message-ID: <311928.patch.b685c22bba45@nixpkgs.nixlore.dev>
+In-Reply-To: <311928@nixpkgs.nixlore.dev>
+References: <311928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311927/commits/7d10db150676bcd6ae48c7656dc28f3baa4f3b02
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311928/commits/b685c22bba4511f47a99e38d395bd0d80a651aa6
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Custom components can also ship with sentences that extend the grammar-
-based voice infrastructur of Home Assistant.
----
- pkgs/servers/home-assistant/build-custom-component/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+`--with-secure` is a hardening compile flag to disable potentially
+dangerous commands within less(1).
 
-diff --git a/pkgs/servers/home-assistant/build-custom-component/default.nix b/pkgs/servers/home-assistant/build-custom-component/default.nix
-index 2948d15bb814..17677e99d125 100644
---- a/pkgs/servers/home-assistant/build-custom-component/default.nix
-+++ b/pkgs/servers/home-assistant/build-custom-component/default.nix
-@@ -27,6 +27,9 @@ home-assistant.python.pkgs.buildPythonPackage (
-       mkdir $out
-       cp -r ./custom_components/ $out/
+References:
+
+* https://man7.org/linux/man-pages/man1/less.1.html#SECURITY
+* https://seclists.org/fulldisclosure/2014/Nov/74
+---
+ pkgs/by-name/le/less/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
+index f7791a2636eb..326e4e2df017 100644
+--- a/pkgs/by-name/le/less/package.nix
++++ b/pkgs/by-name/le/less/package.nix
+@@ -4,6 +4,7 @@
+ , fetchpatch
+ , ncurses
+ , pcre2
++, withSecure ? false
+ }:
  
-+      # optionally copy sentences, if they exist
-+      cp -r ./custom_sentences/ $out/ || true
-+
-       runHook postInstall
-     '';
+ stdenv.mkDerivation (finalAttrs: {
+@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Look for 'sysless' in /etc.
+     "--sysconfdir=/etc"
+     "--with-regex=pcre2"
+-  ];
++  ] ++ lib.optional withSecure "--with-secure";
  
+   meta = {
+     homepage = "https://www.greenwoodsoftware.com/less/";

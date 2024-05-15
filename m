@@ -1,15 +1,15 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
-Date: Wed, 15 May 2024 11:14:05 +0000
-Message-ID: <311912.c2112240673@nixpkgs.nixlore.dev>
-In-Reply-To: <311912@nixpkgs.nixlore.dev>
-References: <311912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.argilla: 1.27.0 -> 1.28.0
+Date: Wed, 15 May 2024 11:14:49 +0000
+Message-ID: <311753.merged.1715771689@nixpkgs.nixlore.dev>
+In-Reply-To: <311753@nixpkgs.nixlore.dev>
+References: <311753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2112240673
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311753
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @sternenseemann @NorfairKing
+Merged into master as d25663ce36897a9378aa878c8f3bca3f114b9668.

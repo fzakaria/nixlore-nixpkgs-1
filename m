@@ -1,15 +1,19 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wideriver: init at 1.1.0
-Date: Wed, 15 May 2024 13:00:11 +0000
-Message-ID: <311935.r2057937475@nixpkgs.nixlore.dev>
-In-Reply-To: <311935@nixpkgs.nixlore.dev>
-References: <311935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 1.4.4 -> 1.4.7
+Date: Wed, 15 May 2024 13:00:21 +0000
+Message-ID: <311754.c2112455851@nixpkgs.nixlore.dev>
+In-Reply-To: <311754@nixpkgs.nixlore.dev>
+References: <311754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311935#pullrequestreview-2057937475
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311754#issuecomment-2112455851
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also `maintainers: add clebs` must be older than `wideriver: init at 1.1.0`.
+Result of `nixpkgs-review pr 311754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- katawa-shoujo-re-engineered

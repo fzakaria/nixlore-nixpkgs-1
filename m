@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
-Date: Wed, 15 May 2024 11:37:21 +0000
-Message-ID: <311299.rc1601469333@nixpkgs.nixlore.dev>
-In-Reply-To: <311299.rc1600642438@nixpkgs.nixlore.dev>
-References: <311299@nixpkgs.nixlore.dev> <311299.rc1600642438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.10.0 -> 3.11.0
+Date: Wed, 15 May 2024 11:37:31 +0000
+Message-ID: <311418.merged.1715773051@nixpkgs.nixlore.dev>
+In-Reply-To: <311418@nixpkgs.nixlore.dev>
+References: <311418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1601469333
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311418
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -274,6 +274,70 @@ rec {
-> [...]
-> +    string = value: "'${escapePHP value}'";
-> +
-> +    listContent = values: concatStringsSep ", " (map toPHP values);
-> +    list = values: "[" + (listContent values) + "]";
-> +
-> +    attrsContent = values: pipe values [
-> +      (mapAttrsToList (k: v: "${toPHP k} => ${toPHP v}"))
-> +      (concatStringsSep ", ")
-
-Indeed, I'm also unable to get it working now. WTH ?!?!
+Merged into master as 085bcf14c3e250f83f3a8d781d9130223e03e8f0.

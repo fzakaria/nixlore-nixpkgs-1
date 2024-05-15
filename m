@@ -1,15 +1,20 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkg-config: Fix build on native FreeBSD
-Date: Wed, 15 May 2024 02:05:34 +0000
-Message-ID: <311782.closed.1715738734@nixpkgs.nixlore.dev>
-In-Reply-To: <311782@nixpkgs.nixlore.dev>
-References: <311782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] imagemagick: 7.1.1-30 -> 7.1.1-32
+Date: Wed, 15 May 2024 02:07:36 +0000
+Message-ID: <311816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311782
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311816
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `staging-23.11`, triggered by a label in #307309.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311816
+base-commit: a9ea92c77e062876eb69c52f4e31b1d12a30225f

@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Wed, 15 May 2024 13:11:21 +0000
-Message-ID: <290715.c2112480449@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2024 13:42:57 +0000
+Message-ID: <290715.c2112577712@nixpkgs.nixlore.dev>
 In-Reply-To: <290715@nixpkgs.nixlore.dev>
 References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2112480449
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2112577712
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [`pnpm server --lock --store-dir "${pnpmDeps?}" start`](https://pnpm.io/cli/server)
+Yes — you've understood correctly. If the artifacts we create can be compatible with upstream tooling with no ongoing cost, it is worth thinking now.
 
-Are you talking about some kind of a development setup? Were you define in a `flake.nix` or a `shell.nix` a `pnpmDeps` using `fetchPnpmDeps`? I'm not sure I understand correctly.
+One use case is development (I typically use nix only for language tools, not dependencies, but here the dependencies are provided as an optimization). Another is to run custom pnpm utilities in CI (though I'm sure there's a straightforward way to do so with the current code).

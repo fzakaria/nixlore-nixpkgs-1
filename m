@@ -1,19 +1,23 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocamlformat:_0.26.1_=E2=86=92_0.2?= =?utf-8?q?6.2?=
-Date: Wed, 15 May 2024 08:38:53 +0000
-Message-ID: <311849.r2057296346@nixpkgs.nixlore.dev>
-In-Reply-To: <311849@nixpkgs.nixlore.dev>
-References: <311849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreutils: Fix build on native FreeBSD
+Date: Wed, 15 May 2024 08:38:57 +0000
+Message-ID: <311764.rc1601201369@nixpkgs.nixlore.dev>
+In-Reply-To: <311764.patch.6ece60868932@nixpkgs.nixlore.dev>
+References: <311764@nixpkgs.nixlore.dev> <311764.patch.6ece60868932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311849#pullrequestreview-2057296346
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1601201369
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -16,7 +16,7 @@
+>  , minimal ? true
+>  , withOpenssl ? !minimal, openssl
+>  , withPrefix ? false
+> -, singleBinary ? "symlinks" # you can also pass "shebangs" or false
+> +, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
 
-I tested the version checks, that works :)
-
-Reviewed-by: Julow <Julow@users.noreply.github.com>
+Does shebangs work?

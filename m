@@ -1,19 +1,37 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-udev-rules: 2021-09-10 -> 2024-02-12
-Date: Wed, 15 May 2024 11:24:00 +0000
-Message-ID: <311899.c2112266204@nixpkgs.nixlore.dev>
-In-Reply-To: <311899@nixpkgs.nixlore.dev>
-References: <311899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cdemu: updates, fixes and build simplification
+Date: Wed, 15 May 2024 11:24:06 +0000
+Message-ID: <311780.rc1601451210@nixpkgs.nixlore.dev>
+In-Reply-To: <311780.rc1601133029@nixpkgs.nixlore.dev>
+References: <311780@nixpkgs.nixlore.dev> <311780.rc1601133029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311899#issuecomment-2112266204
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601451210
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/emulators/cdemu/analyzer.nix b/pkgs/applications/emulators/cdemu/analyzer.nix
+> @@ -1,20 +1,14 @@
+> [...]
+> -        --set GI_TYPELIB_PATH "$GI_TYPELIB_PATH" \
+> -        --prefix XDG_DATA_DIRS : "$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+> -    '';
+> -  };
+> +                  python3Packages.pygobject3 python3Packages.matplotlib ];
+> +  nativeBuildInputs = [ gobject-introspection cmake wrapGAppsHook3 intltool ];
+> +  postFixup = ''
+> +    wrapProgram $out/bin/image-analyzer \
 
-  1 package built:
+Partially my bad: I managed to fix this with the info you provided @jtojnar 
 
-- ledger-udev-rules
+```sh
+makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+```
+
+However: When going that route, we suddenly only have `dconf` and `gobject-introspection` on the `GI_TYPELIB_PATH`, which makes the gtk3 import fail:
+
+```console
+ValueError: Namespace Gtk not available
+```

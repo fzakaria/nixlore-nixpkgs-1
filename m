@@ -1,89 +1,31 @@
-From: "GetPsyched" <priyanshu@getpsyched.dev>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] atlauncher: add options and missing libs
-Date: Wed, 15 May 2024 19:42:30 +0000
-Message-ID: <312020.patch.74e18ebb6285@nixpkgs.nixlore.dev>
-In-Reply-To: <312020@nixpkgs.nixlore.dev>
-References: <312020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: fix data corruption on shutdown
+Date: Wed, 15 May 2024 19:43:28 +0000
+Message-ID: <311971.rc1602162124@nixpkgs.nixlore.dev>
+In-Reply-To: <311971.rc1601961824@nixpkgs.nixlore.dev>
+References: <311971@nixpkgs.nixlore.dev> <311971.rc1601961824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312020/commits/74e18ebb6285d457982bb65c2e18a2bd3f2c32a8
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311971#discussion_r1602162124
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: eljamm <fedi.jamoussi@protonmail.ch>
----
- pkgs/by-name/at/atlauncher/package.nix | 47 ++++++++++++++++++--------
- 1 file changed, 33 insertions(+), 14 deletions(-)
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -190,5 +190,25 @@ in
+>          );
+>        };
+>      };
+> +
+> +    # K3s doesn't stop containers when service is stopped.
+> +    # On host shutdown, containers are still running and needs to be stopped for avoiding data corruption.
+> +    systemd.services.killall-k3s = {
 
-diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-index 9d246519c263..428ffffd8836 100644
---- a/pkgs/by-name/at/atlauncher/package.nix
-+++ b/pkgs/by-name/at/atlauncher/package.nix
-@@ -6,8 +6,15 @@
- , makeWrapper
- , stdenv
- 
-+, gamemodeSupport ? stdenv.isLinux
-+, textToSpeechSupport ? stdenv.isLinux
-+, additionalLibs ? [ ]
-+
- , # dependencies
--  libglvnd
-+  flite
-+, gamemode
-+, libglvnd
-+, libpulseaudio
- , udev
- , xorg
- }:
-@@ -30,23 +37,35 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ copyDesktopItems makeWrapper ];
- 
--  installPhase = ''
--    runHook preInstall
-+  installPhase =
-+    let
-+      runtimeLibraries = [
-+        libglvnd
-+        libpulseaudio
-+        udev
-+        xorg.libXxf86vm
-+      ]
-+      ++ lib.optional gamemodeSupport gamemode.lib
-+      ++ lib.optional textToSpeechSupport flite
-+      ++ additionalLibs;
-+    in
-+    ''
-+      runHook preInstall
- 
--    mkdir -p $out/bin $out/share/java
--    cp $src $out/share/java/ATLauncher.jar
-+      mkdir -p $out/bin $out/share/java
-+      cp $src $out/share/java/ATLauncher.jar
- 
--    makeWrapper ${jre}/bin/java $out/bin/atlauncher \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd udev xorg.libXxf86vm ]}" \
--      --add-flags "-jar $out/share/java/ATLauncher.jar" \
--      --add-flags "--working-dir \"\''${XDG_DATA_HOME:-\$HOME/.local/share}/ATLauncher\"" \
--      --add-flags "--no-launcher-update"
-+      makeWrapper ${jre}/bin/java $out/bin/atlauncher \
-+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibraries}" \
-+        --add-flags "-jar $out/share/java/ATLauncher.jar" \
-+        --add-flags "--working-dir \"\''${XDG_DATA_HOME:-\$HOME/.local/share}/ATLauncher\"" \
-+        --add-flags "--no-launcher-update"
- 
--    mkdir -p $out/share/icons/hicolor/scalable/apps
--    cp $ICON $out/share/icons/hicolor/scalable/apps/atlauncher.svg
-+      mkdir -p $out/share/icons/hicolor/scalable/apps
-+      cp $ICON $out/share/icons/hicolor/scalable/apps/atlauncher.svg
- 
--    runHook postInstall
--  '';
-+      runHook postInstall
-+    '';
- 
-   desktopItems = [
-     (makeDesktopItem {
+> Which commands are you using currently? Anything special? Thoughts?
+
+Automated reboots are handled by [a systemd timer check](https://github.com/wrmilling/nixos-configuration/blob/main/hosts/common/optional/reboot-required.nix) which will create a file at `/var/run/reboot-required` if a reboot is needed and [kured config](https://github.com/wrmilling/k3s-gitops/blob/main/kube-system/kured/kured.yaml#L47) checking that file on a schedule and rebooting via systemd if needed
+
+Manual reboots, I run `kubectl drain $node --ignore-daemonsets --delete-emptydir-data` which will cordon and drain the node before rebooting via SSH. I also have to uncordon the node after its back up and I am ready to put workloads on it again. 
+
+I don't mind having the default upstream provided killall as an optional addon for those that may want to use it, just comes down to documentation so that users know its limitations and possible examples for alternative solutions. I am not sure the main module needs to catch everyone's use case, there can be so many combinations of services and edge cases to try to catch.

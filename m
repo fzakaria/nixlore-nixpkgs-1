@@ -1,42 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2024.4.2 -> 2024.5.2
-Date: Wed, 15 May 2024 07:50:28 +0000
-Message-ID: <311871.patch.97d379347bae@nixpkgs.nixlore.dev>
-In-Reply-To: <311871@nixpkgs.nixlore.dev>
-References: <311871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cdemu: updates, fixes and build simplification
+Date: Wed, 15 May 2024 07:51:02 +0000
+Message-ID: <311780.rc1601134565@nixpkgs.nixlore.dev>
+In-Reply-To: <311780.patch.8a01a18b1ceb@nixpkgs.nixlore.dev>
+References: <311780@nixpkgs.nixlore.dev> <311780.patch.8a01a18b1ceb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311871/commits/97d379347bae733064a4a298d1d8ac3872113fbf
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601134565
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2024.5.0
-https://github.com/esphome/esphome/releases/tag/2024.5.1
-https://github.com/esphome/esphome/releases/tag/2024.5.2
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/emulators/cdemu/analyzer.nix b/pkgs/applications/emulators/cdemu/analyzer.nix
+> @@ -1,20 +1,14 @@
+> -{ callPackage, makeWrapper, gobject-introspection, cmake
+> +{ callPackage, makeWrapper, gobject-introspection, cmake, wrapGAppsHook3
+>  , python3Packages, gtk3, glib, libxml2, gnuplot, gnome, gdk-pixbuf, librsvg, intltool, libmirage }:
+> -let pkg = import ./base.nix {
+> -  version = "3.2.5";
+> +callPackage ./base.nix {
+> +  version = "3.2.6";
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 2593ef5b7bb8..dccdd8958f81 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -19,14 +19,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2024.4.2";
-+  version = "2024.5.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-q4SVsfd5PJjeqt6UJJG6vuyxTA/bqDDl6e5dxhWIfYM=";
-+    hash = "sha256-LcRqqwMVDgXeUqBS7gmfZqGJxKmXgRfnjNbejlQgijI=";
-   };
- 
-   nativeBuildInputs = with python.pkgs; [
+Probably best to do cleanup first and then update in a separate commit so that it is easier to review.

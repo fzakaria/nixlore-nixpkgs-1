@@ -1,32 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.timm: 0.9.16 -> 1.0.3
-Date: Wed, 15 May 2024 21:07:25 +0000
-Message-ID: <312031.c2113458011@nixpkgs.nixlore.dev>
-In-Reply-To: <312031@nixpkgs.nixlore.dev>
-References: <312031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: only use fuse on linux systems
+Date: Wed, 15 May 2024 21:09:43 +0000
+Message-ID: <311883.merged.1715807383@nixpkgs.nixlore.dev>
+In-Reply-To: <311883@nixpkgs.nixlore.dev>
+References: <311883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312031#issuecomment-2113458011
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311883
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312031` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- python311Packages.effdet
-- python311Packages.effdet.dist
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python311Packages.timm
-- python311Packages.timm.dist
-- python312Packages.effdet
-- python312Packages.effdet.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.timm
-- python312Packages.timm.dist
-- rclip
-- rclip.dist
+Merged into master as da2910473ebffef1096c1d48af6c5dcaed44ecb1.

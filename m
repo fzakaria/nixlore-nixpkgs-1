@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcxxrt: Add multiple outputs
-Date: Wed, 15 May 2024 04:40:53 +0000
-Message-ID: <305409.merged.1715748053@nixpkgs.nixlore.dev>
-In-Reply-To: <305409@nixpkgs.nixlore.dev>
-References: <305409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_26: 26.0.0 -> 26.0.2
+Date: Wed, 15 May 2024 12:30:13 +0000
+Message-ID: <305229.r2057867940@nixpkgs.nixlore.dev>
+In-Reply-To: <305229@nixpkgs.nixlore.dev>
+References: <305229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305409
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305229#pullrequestreview-2057867940
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a49ac031009b52fadeeafd2109d2a330f6526207.
+Approved.
+
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

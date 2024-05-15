@@ -1,23 +1,18 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: add support for native FreeBSD
-Date: Wed, 15 May 2024 01:54:44 +0000
-Message-ID: <311777.rc1600846905@nixpkgs.nixlore.dev>
-In-Reply-To: <311777.rc1600807105@nixpkgs.nixlore.dev>
-References: <311777@nixpkgs.nixlore.dev> <311777.rc1600807105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkg-config: Fix build on native FreeBSD
+Date: Wed, 15 May 2024 01:59:12 +0000
+Message-ID: <311782.r2056738081@nixpkgs.nixlore.dev>
+In-Reply-To: <311782@nixpkgs.nixlore.dev>
+References: <311782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311777#discussion_r1600846905
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311782#pullrequestreview-2056738081
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -381,6 +393,8 @@ stdenv.mkDerivation (rec {
->          nativeInstallFlags
->        ])
->      )
-> +  ] ++ optionals (!enableTerminfo) [
-> +    "-DLLVM_ENABLE_TERMINFO=OFF"
+Is this still required?
 
-By plunging into the icy depths of the commit history from several branches ago, I was able to determine this was added while I was trying to get a bunch of things to compile cross-static for the bootstrap files. Sounds like I couldn't get a staticlib out of terminfo.
+`-Wno-int-conversion` was added to `NIX_CFLAGS_COMPILE` in b9d1dde37ba8f039c28b3d38e85aa3c919740a2a and `pkgsLLVM.pkg-config` (on `x86_64` where clang 17 is used) currently builds fine for me:
+https://github.com/NixOS/nixpkgs/blob/8e7b2d07dfd83280183acba611aec998d7a810e8/pkgs/development/tools/misc/pkg-config/default.nix#L40-L41

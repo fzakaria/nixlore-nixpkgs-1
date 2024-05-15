@@ -1,27 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: fix build for native FreeBSD
+Subject: [PATCH 1/6] upsun: add missing phases
 Date: Wed, 15 May 2024 08:29:49 +0000
-Message-ID: <311779.rc1601188718@nixpkgs.nixlore.dev>
-In-Reply-To: <311779.patch.497d4b38369a@nixpkgs.nixlore.dev>
-References: <311779@nixpkgs.nixlore.dev> <311779.patch.497d4b38369a@nixpkgs.nixlore.dev>
+Message-ID: <311884.patch.145661005b47@nixpkgs.nixlore.dev>
+In-Reply-To: <311884@nixpkgs.nixlore.dev>
+References: <311884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311779#discussion_r1601188718
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311884/commits/145661005b4700520acacb9f8ff5dd24ec4acb62
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-> @@ -116,7 +122,13 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->      ''test cases/osx/7 bitcode''
-> -  ])
-> +  ] ++ lib.optionals stdenv.isFreeBSD [
-> +    # pch doesn't work quite right on FreeBSD, I think
-> +    ''test cases/common/13 pch''
-> +    # tests hardcode lib instead of libdata, which FreeBSD uses
-> +    ''test cases/common/44 pkgconfig-gen''
-> +    ''test cases/common/230 external project''
+---
+ pkgs/by-name/up/upsun/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Since we're patching anyway for this, can't we just change them too?
+diff --git a/pkgs/by-name/up/upsun/package.nix b/pkgs/by-name/up/upsun/package.nix
+index 3aac03e985a8..d47aaa1418bd 100644
+--- a/pkgs/by-name/up/upsun/package.nix
++++ b/pkgs/by-name/up/upsun/package.nix
+@@ -28,7 +28,11 @@ stdenvNoCC.mkDerivation rec {
+ 
+   sourceRoot = ".";
+   installPhase = ''
++    runHook preInstall
++
+     install -Dm755 upsun $out/bin/upsun
++
++    runHook postInstall
+   '';
+ 
+   meta = {

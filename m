@@ -1,15 +1,23 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Dotnet upgrade: May 2024
-Date: Wed, 15 May 2024 14:01:20 +0000
-Message-ID: <311802.c2112633768@nixpkgs.nixlore.dev>
-In-Reply-To: <311802@nixpkgs.nixlore.dev>
-References: <311802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: add support for native FreeBSD
+Date: Wed, 15 May 2024 14:02:04 +0000
+Message-ID: <311777.rc1601714161@nixpkgs.nixlore.dev>
+In-Reply-To: <311777.rc1600807105@nixpkgs.nixlore.dev>
+References: <311777@nixpkgs.nixlore.dev> <311777.rc1600807105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311802#issuecomment-2112633768
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311777#discussion_r1601714161
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GGG-KILLER I had a bunch of problems with preview 3 that I haven't quite worked through yet.  I may end up moving the next release if I don't fix it first.
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -381,6 +393,8 @@ stdenv.mkDerivation (rec {
+>          nativeInstallFlags
+>        ])
+>      )
+> +  ] ++ optionals (!enableTerminfo) [
+> +    "-DLLVM_ENABLE_TERMINFO=OFF"
+
+Can you mention this in the commit message?

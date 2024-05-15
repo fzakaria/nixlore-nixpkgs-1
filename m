@@ -1,27 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cdemu: updates, fixes and build simplification
-Date: Wed, 15 May 2024 14:29:27 +0000
-Message-ID: <311780.rc1601757943@nixpkgs.nixlore.dev>
-In-Reply-To: <311780.rc1601133029@nixpkgs.nixlore.dev>
-References: <311780@nixpkgs.nixlore.dev> <311780.rc1601133029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.30.0 -> 1.30.1
+Date: Wed, 15 May 2024 14:29:44 +0000
+Message-ID: <311960.r2058205889@nixpkgs.nixlore.dev>
+In-Reply-To: <311960@nixpkgs.nixlore.dev>
+References: <311960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601757943
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311960#pullrequestreview-2058205889
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/cdemu/analyzer.nix b/pkgs/applications/emulators/cdemu/analyzer.nix
-> @@ -1,20 +1,14 @@
-> [...]
-> -        --set GI_TYPELIB_PATH "$GI_TYPELIB_PATH" \
-> -        --prefix XDG_DATA_DIRS : "$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-> -    '';
-> -  };
-> +                  python3Packages.pygobject3 python3Packages.matplotlib ];
-> +  nativeBuildInputs = [ gobject-introspection cmake wrapGAppsHook3 intltool ];
-> +  postFixup = ''
-> +    wrapProgram $out/bin/image-analyzer \
+Approved.
 
-that works. let's continue here https://github.com/NixOS/nixpkgs/pull/311959
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>

@@ -1,19 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texturepacker: 7.3.0 -> 7.4.0
-Date: Wed, 15 May 2024 09:41:24 +0000
-Message-ID: <311835.r2057471394@nixpkgs.nixlore.dev>
-In-Reply-To: <311835@nixpkgs.nixlore.dev>
-References: <311835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gungnir: init at 1.0.8
+Date: Wed, 15 May 2024 09:42:22 +0000
+Message-ID: <311881.rc1601316530@nixpkgs.nixlore.dev>
+In-Reply-To: <311881.rc1601312688@nixpkgs.nixlore.dev>
+References: <311881@nixpkgs.nixlore.dev> <311881.rc1601312688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311835#pullrequestreview-2057471394
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311881#discussion_r1601316530
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gu/gungnir/package.nix b/pkgs/by-name/gu/gungnir/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-r2aU59L0fnSdc/lpR04K/GQ1eZ7ihV+tKlyuS6sPX2o=";
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  meta = with lib; {
+> +    description = "command-line tool that continuously monitors certificate transparency (CT) logs for newly issued SSL/TLS certificates.";
 
-Runs fine
-
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+also not sure if it's a valid sentence without that article at the start

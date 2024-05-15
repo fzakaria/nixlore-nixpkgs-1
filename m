@@ -1,19 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
-Date: Wed, 15 May 2024 07:08:46 +0000
-Message-ID: <311299.c2111746279@nixpkgs.nixlore.dev>
-In-Reply-To: <311299@nixpkgs.nixlore.dev>
-References: <311299@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2024 07:11:08 +0000
+Message-ID: <311299.rc1601076966@nixpkgs.nixlore.dev>
+In-Reply-To: <311299.rc1600566477@nixpkgs.nixlore.dev>
+References: <311299@nixpkgs.nixlore.dev> <311299.rc1600566477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#issuecomment-2111746279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1601076966
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm wondering if we could validate the config with `php -l` by default and eventually format it using PSR-12  with PHP-CS-Fixer.
-> 
-> I'm afraid that it will slow down evaluation a lot.
+> diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+> @@ -146,6 +146,27 @@ have a predefined type and string generator already declared under
+> [...]
+> +    The `lib` attribute contains functions to be used in settings, for
+> +    generating special PHP values:
+> +
+> +    `mkRaw phpCode`
+> +
+> +    :   Outputs the given string as raw PHP code
+> +
+> +    `mkMixedArray list set`
 
-It would be done at build time so there should be negligible effect on evaluation time.
+Maybe specify the order at least?

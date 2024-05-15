@@ -1,19 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cornelis: init at 2024-04-08
-Date: Wed, 15 May 2024 15:21:27 +0000
-Message-ID: <304335.r2058346536@nixpkgs.nixlore.dev>
-In-Reply-To: <304335@nixpkgs.nixlore.dev>
-References: <304335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pynitrokey: unpin cryptography, nitrokey-app2: 2.1.5 -> 2.2.2, fix qt somewhat
+Date: Wed, 15 May 2024 17:35:43 +0000
+Message-ID: <304110.c2113095434@nixpkgs.nixlore.dev>
+In-Reply-To: <304110@nixpkgs.nixlore.dev>
+References: <304110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304335#pullrequestreview-2058346536
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304110#issuecomment-2113095434
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks good
-
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1635

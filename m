@@ -1,19 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] izrss: init at 0.0.5
-Date: Wed, 15 May 2024 10:35:34 +0000
-Message-ID: <311889.r2057589933@nixpkgs.nixlore.dev>
-In-Reply-To: <311889@nixpkgs.nixlore.dev>
-References: <311889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cdemu: updates, fixes and build simplification
+Date: Wed, 15 May 2024 10:36:46 +0000
+Message-ID: <311780.rc1601390987@nixpkgs.nixlore.dev>
+In-Reply-To: <311780.rc1601106653@nixpkgs.nixlore.dev>
+References: <311780@nixpkgs.nixlore.dev> <311780.rc1601106653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311889#pullrequestreview-2057589933
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601390987
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/emulators/cdemu/base.nix b/pkgs/applications/emulators/cdemu/base.nix
+> @@ -1,12 +1,16 @@
+> -{ pname, version, pkgSha256 }:
 
-Do you mind adding me as a maintainer, otherwise this seems good to go.
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+I avoided the nested callPackage in latest commit

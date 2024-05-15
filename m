@@ -1,82 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.datauri: refactor
-Date: Wed, 15 May 2024 17:55:40 +0000
-Message-ID: <312008.patch.affad4fc02d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.datauri: format with nixfmt
+Date: Wed, 15 May 2024 17:55:41 +0000
+Message-ID: <312008.patch.47286902c10d@nixpkgs.nixlore.dev>
 In-Reply-To: <312008@nixpkgs.nixlore.dev>
 References: <312008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312008/commits/affad4fc02d7063867d8ceffd6da1e1a2a806f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312008/commits/47286902c10dab26d72583ff4c0d802c5dc5e180
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/datauri/default.nix        | 24 +++++++++++++------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ .../python-modules/datauri/default.nix        | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/development/python-modules/datauri/default.nix b/pkgs/development/python-modules/datauri/default.nix
-index b9ba42274138..658437d4bd84 100644
+index 658437d4bd84..58fec0584968 100644
 --- a/pkgs/development/python-modules/datauri/default.nix
 +++ b/pkgs/development/python-modules/datauri/default.nix
-@@ -1,15 +1,19 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
+@@ -1,11 +1,12 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pydantic
+-, pytestCheckHook
+-, pythonOlder
 -, setuptools
- , pydantic
- , pytestCheckHook
-+, pythonOlder
-+, setuptools
-+, typing-extensions
+-, typing-extensions
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pydantic,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++  typing-extensions,
  }:
  
  buildPythonPackage rec {
-   pname = "datauri";
-   version = "2.1.1";
--  format = "pyproject";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "fcurella";
-@@ -18,12 +22,12 @@ buildPythonPackage rec {
+@@ -22,22 +23,16 @@ buildPythonPackage rec {
      hash = "sha256-+R1J4IjJ+Vf/+V2kiZyIyAqTAgGLTMJjGePyVRuO5rs=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+-  dependencies = [
+-    typing-extensions
+-  ];
++  dependencies = [ typing-extensions ];
+ 
+   nativeCheckInputs = [
+     pydantic
+     pytestCheckHook
    ];
  
 -  pythonImportsCheck = [
 -    "datauri"
-+  dependencies = [
-+    typing-extensions
-   ];
+-  ];
++  pythonImportsCheck = [ "datauri" ];
  
-   nativeCheckInputs = [
-@@ -31,13 +35,19 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  pythonImportsCheck = [
-+    "datauri"
-+  ];
-+
    disabledTests = [
--    "test_pydantic" # incompatible with pydantic v2
-+    # Test is incompatible with pydantic >=2
-+    "test_pydantic"
-   ];
- 
-   meta = with lib; {
--    description = "Data URI manipulation made easy.";
-+    description = "Module for Data URI manipulation";
-     homepage = "https://github.com/fcurella/python-datauri";
-+    changelog = "https://github.com/fcurella/python-datauri/releases/tag/v${version}";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [ yuu ];
-   };
+     # Test is incompatible with pydantic >=2

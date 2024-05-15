@@ -1,22 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scmpuff: add runtime dependencies
-Date: Wed, 15 May 2024 09:40:44 +0000
-Message-ID: <311621.rc1601314302@nixpkgs.nixlore.dev>
-In-Reply-To: <311621.rc1600196490@nixpkgs.nixlore.dev>
-References: <311621@nixpkgs.nixlore.dev> <311621.rc1600196490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texturepacker: 7.3.0 -> 7.4.0
+Date: Wed, 15 May 2024 09:41:24 +0000
+Message-ID: <311835.r2057471394@nixpkgs.nixlore.dev>
+In-Reply-To: <311835@nixpkgs.nixlore.dev>
+References: <311835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311621#discussion_r1601314302
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311835#pullrequestreview-2057471394
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/scmpuff/default.nix b/pkgs/applications/version-management/scmpuff/default.nix
-> @@ -20,6 +20,11 @@ buildGoModule rec {
->      command = "scmpuff version";
->    };
->  
-> +  propagatedUserEnvPkgs = [
+Approved.
 
-It should work, as the spawned process will inherit environment variables. You can also try substitution anyway. Propagating doesn't seem to be that popular in this area...
+Runs fine
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

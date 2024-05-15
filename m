@@ -1,40 +1,25 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 8.2.3 -> 8.2.4
-Date: Wed, 15 May 2024 07:58:05 +0000
-Message-ID: <311873.patch.155a7b52278a@nixpkgs.nixlore.dev>
-In-Reply-To: <311873@nixpkgs.nixlore.dev>
-References: <311873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cdemu: updates, fixes and build simplification
+Date: Wed, 15 May 2024 08:01:30 +0000
+Message-ID: <311780.rc1601148608@nixpkgs.nixlore.dev>
+In-Reply-To: <311780.rc1601134565@nixpkgs.nixlore.dev>
+References: <311780@nixpkgs.nixlore.dev> <311780.rc1601134565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311873/commits/155a7b52278a0bc71c9b9dcb524b7449a663655e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601148608
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New release was created in part to work around issues with CDN caching
-of multiple versions of the 8.2.3 tarball.
+> diff --git a/pkgs/applications/emulators/cdemu/analyzer.nix b/pkgs/applications/emulators/cdemu/analyzer.nix
+> @@ -1,20 +1,14 @@
+> -{ callPackage, makeWrapper, gobject-introspection, cmake
+> +{ callPackage, makeWrapper, gobject-introspection, cmake, wrapGAppsHook3
+>  , python3Packages, gtk3, glib, libxml2, gnuplot, gnome, gdk-pixbuf, librsvg, intltool, libmirage }:
+> -let pkg = import ./base.nix {
+> -  version = "3.2.5";
+> +callPackage ./base.nix {
+> +  version = "3.2.6";
 
-Closes: https://github.com/NixOS/nixpkgs/issues/311497
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index cf8012b2a3e0..05f93613087b 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -55,11 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString hostCpuOnly "-host-cpu-only"
-     + lib.optionalString nixosTestRunner "-for-vm-tests"
-     + lib.optionalString toolsOnly "-utils";
--  version = "8.2.3";
-+  version = "8.2.4";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-d1sRjKpjZiCnr0saFWRFoaKA9a1Ss7y7F/jilkhB21g=";
-+    hash = "sha256-7PVTf+q5JkG5nXSC9VHyGV06W9NKzvnVK/v/NTpgc5c=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ]
+usually yeah, in this case nah. I prefer to commit from testable state to testable state and unfortunately, cdemu had been broken, by a gobject update and had to be updated to even be testable

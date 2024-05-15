@@ -1,17 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bb: fix bulid by setting C std to c89
-Date: Wed, 15 May 2024 06:22:15 +0000
-Message-ID: <311302.c2111673231@nixpkgs.nixlore.dev>
-In-Reply-To: <311302@nixpkgs.nixlore.dev>
-References: <311302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
+Date: Wed, 15 May 2024 06:23:33 +0000
+Message-ID: <311299.rc1601009371@nixpkgs.nixlore.dev>
+In-Reply-To: <311299.rc1600626092@nixpkgs.nixlore.dev>
+References: <311299@nixpkgs.nixlore.dev> <311299.rc1600626092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311302#issuecomment-2111673231
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1601009371
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [x86_64-darwin](https://logs.ofborg.org/?key=nixos/nixpkgs.311302&attempt_id=f24648ad-cf40-402f-9944-58312cb2902f) is still broken
+> diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+> @@ -146,6 +146,27 @@ have a predefined type and string generator already declared under
+>      :   Outputs the given attribute set as an Elixir map, instead of the
+>          default Elixir keyword list
+>  
+> +`pkgs.formats.php { finalVariable }`
 
-Oof, I didn't notice.
+Something like `[]{#pkgs-formats-php} { finalVariable }`?

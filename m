@@ -1,22 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "no-mood" <no-mood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-keyring: support cross compilation
-Date: Wed, 15 May 2024 08:52:38 +0000
-Message-ID: <311773.rc1601227949@nixpkgs.nixlore.dev>
-In-Reply-To: <311773.patch.1ad936e7ce78@nixpkgs.nixlore.dev>
-References: <311773@nixpkgs.nixlore.dev> <311773.patch.1ad936e7ce78@nixpkgs.nixlore.dev>
+Subject: Package request: astronvim
+Date: Wed, 15 May 2024 08:52:45 +0000
+Message-ID: <311887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311773#discussion_r1601227949
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311887
+X-GitHub-Login: no-mood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/gnome-keyring/default.nix b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-> @@ -63,6 +63,9 @@ stdenv.mkDerivation rec {
->      # gnome-keyring doesn't build with ssh-agent by default anymore, we need to
->      # switch to using gcr https://github.com/NixOS/nixpkgs/issues/140824
->      "--enable-ssh-agent"
-> +    "LIBGCRYPT_CONFIG=${lib.getExe' (lib.getDev libgcrypt) "libgcrypt-config"}"
+**Project description**
 
-Please mention these are for cross in a comment or they will be likely removed in the future.
+Astronvim is a well-known NeoVim distribution.
+
+**Metadata**
+
+* homepage URL: https://astronvim.com/
+* source URL: https://github.com/AstroNvim/AstroNvim
+* license: GPL-3.0
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/311887

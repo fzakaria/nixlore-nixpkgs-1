@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sdellysse" <sdellysse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockutil: 3.0.2 -> 3.1.3 and refactor to build from source
-Date: Tue, 14 May 2024 15:06:11 +0000
-Message-ID: <293032.c2110485035@nixpkgs.nixlore.dev>
-In-Reply-To: <293032@nixpkgs.nixlore.dev>
-References: <293032@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6: Application Menu Does not Refresh List when Applications added/removed
+Date: Wed, 15 May 2024 19:19:47 +0000
+Message-ID: <292632.c2113296938@nixpkgs.nixlore.dev>
+In-Reply-To: <292632@nixpkgs.nixlore.dev>
+References: <292632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293032#issuecomment-2110485035
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292632#issuecomment-2113296938
+X-GitHub-Login: sdellysse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3931
+I'm still seeing this issue. I run `nixos-rebuild switch` and now when I click on apps in my KDE "Start Menu", nothing happens. Running latest nixos-stable, updated and rebuilt this morning

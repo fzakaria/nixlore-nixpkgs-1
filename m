@@ -1,57 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdk-pixbuf: 2.42.11 -> 2.42.12
-Date: Wed, 15 May 2024 20:44:12 +0000
-Message-ID: <312036.patch.35e5c5f86fec@nixpkgs.nixlore.dev>
-In-Reply-To: <312036@nixpkgs.nixlore.dev>
-References: <312036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghidra: call hooks as part of phases
+Date: Wed, 15 May 2024 20:47:24 +0000
+Message-ID: <312037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312036/commits/35e5c5f86fec43a7cdbcc8fe64dba43970c80c22
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312037
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/blob/2.42.12/NEWS
----
- pkgs/development/libraries/gdk-pixbuf/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index f9fd75f1a6af..d8d51bc19920 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -21,12 +21,11 @@
- , buildPackages
- , withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
- , gobject-introspection
--, fetchpatch
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdk-pixbuf";
--  version = "2.42.11";
-+  version = "2.42.12";
- 
-   outputs = [ "out" "dev" "man" ]
-     ++ lib.optional withIntrospection "devdoc"
-@@ -36,18 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version;
-   in fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-Sdy0AjiHCGR+jDIdVrb7MPIeUeUV0MWpQiaNIwUqLwA=";
-+    hash = "sha256-uVBbNEW5p+SM7TR2DDvLc+lm3zrJTJWhSMtmmrdI48c=";
-   };
- 
-   patches = [
-     # Move installed tests to a separate output
-     ./installed-tests-path.patch
--    # Remove post 2.42.11
--    (fetchpatch {
--      name = "fix-meson.build-typo.patch";
--      url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/238893d8cd6f9c2616a05ab521a29651a17a38c2.patch";
--      hash = "sha256-6IhdNH6hhygSXD7EJo/hoBLFeb2lJlBIHNBPTkA3Do0=";
--    })
-   ];
- 
-   # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
+Call hooks in all defined phases to allow downstream consumers to insert their own code.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312037
+base-commit: 1863d9cfeb0a36da5ff3a2896eb7ed9c7a7d6f77

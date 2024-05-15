@@ -1,59 +1,49 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "clebs" <clebs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] everdo: init at 1.9.0
-Date: Wed, 15 May 2024 12:38:54 +0000
-Message-ID: <311934.patch.ff1eb41ffe2a@nixpkgs.nixlore.dev>
-In-Reply-To: <311934@nixpkgs.nixlore.dev>
-References: <311934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wideriver: init at 1.1.0
+Date: Wed, 15 May 2024 12:39:40 +0000
+Message-ID: <311935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311934/commits/ff1eb41ffe2a8fa7a9d7bdee17d2f2540bcec1ad
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311935
+X-GitHub-Login: clebs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ev/everdo/package.nix | 34 ++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ev/everdo/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ev/everdo/package.nix b/pkgs/by-name/ev/everdo/package.nix
-new file mode 100644
-index 000000000000..764e923cc7cc
---- /dev/null
-+++ b/pkgs/by-name/ev/everdo/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  appimageTools,
-+  lib,
-+  fetchurl,
-+}: let
-+  pname = "everdo";
-+  version = "1.9.0";
-+
-+  src = fetchurl {
-+    url = "https://release.everdo.net/${version}/Everdo-${version}.AppImage";
-+    hash = "sha256-0yxAzM+qmgm4E726QDYS9QwMdp6dUcuvjZzWYEZx7kU=";
-+  };
-+
-+  appimageContents = appimageTools.extractType2 {inherit pname version src;};
-+in
-+  appimageTools.wrapType2 {
-+    inherit pname version src;
-+
-+    extraInstallCommands = ''
-+      install -Dm444 ${appimageContents}/everdo.desktop -t $out/share/applications
-+      substituteInPlace $out/share/applications/everdo.desktop \
-+        --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=everdo %u'
-+      cp -r ${appimageContents}/usr/share/icons $out/share
-+    '';
-+
-+    meta = {
-+      description = "A cross-platform GTD app with focus on privacy";
-+      homepage = "https://everdo.net/";
-+      license = lib.licenses.unfree;
-+      maintainers = [lib.maintainers.luftmensch-luftmensch];
-+      mainProgram = "everdo";
-+      platforms = ["x86_64-linux"];
-+    };
-+  }
+Closes #307238
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/311935
+base-commit: 69d5a72b60f60fb03464673d107ff561eacdae45

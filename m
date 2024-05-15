@@ -1,52 +1,81 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] music-assistant: init at 2.0.7
-Date: Wed, 15 May 2024 12:28:24 +0000
-Message-ID: <311927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python311Packages.memory-tempfile: init at 2.2.3
+Date: Wed, 15 May 2024 12:28:25 +0000
+Message-ID: <311927.patch.1876f93d4089@nixpkgs.nixlore.dev>
+In-Reply-To: <311927@nixpkgs.nixlore.dev>
+References: <311927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311927/commits/1876f93d4089704736d1291cfcd12da389cfd9e0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/music-assistant/server
-https://github.com/music-assistant/frontend
-
-and a few other things from https://github.com/music-assistant
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../memory-tempfile/default.nix               | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/memory-tempfile/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/311927
-base-commit: 353f6714e862be6083d1d498fc0775d4ea8d8166
+diff --git a/pkgs/development/python-modules/memory-tempfile/default.nix b/pkgs/development/python-modules/memory-tempfile/default.nix
+new file mode 100644
+index 000000000000..7255e35f18ef
+--- /dev/null
++++ b/pkgs/development/python-modules/memory-tempfile/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fetchpatch2
++, poetry-core
++}:
++
++buildPythonPackage rec {
++  pname = "memory-tempfile";
++  version = "2.2.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mbello";
++    repo = "memory-tempfile";
++    rev = "v${version}";
++    hash = "sha256-4fz2CLkZdy2e1GwGw/afG54LkUVJ4cza70jcbX3rVlQ=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      # Migrate to poetry-core build backend
++      # https://github.com/mbello/memory-tempfile/pull/13
++      name = "poetry-core.patch";
++      url = "https://github.com/mbello/memory-tempfile/commit/938a3a3abf01756b1629eca6c69e970021bbc7c0.patch";
++      hash = "sha256-q3027MwKXtX09MH7T2UrX19BImK1FJo+YxADfxcdTME=";
++    })
++  ];
++
++  build-system = [ poetry-core ];
++
++  doCheck = false; # constrained selection of memory backed filesystems due to build sandbox
++
++  pythonImportsCheck = [ "memory_tempfile" ];
++
++  meta = with lib; {
++    description = "Create temporary files and temporary dirs in memory-based filesystems on Linux";
++    homepage = "https://github.com/mbello/memory-tempfile";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7651d1f56724..67a80df18cd4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7518,6 +7518,8 @@ self: super: with self; {
+ 
+   memory-profiler = callPackage ../development/python-modules/memory-profiler { };
+ 
++  memory-tempfile = callPackage ../development/python-modules/memory-tempfile { };
++
+   meraki = callPackage ../development/python-modules/meraki { };
+ 
+   mercadopago = callPackage ../development/python-modules/mercadopago { };

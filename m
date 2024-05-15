@@ -1,54 +1,40 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] canokey-qemu: unstable-2022-06-23 -> 0-unstable-2023-06-06
-Date: Wed, 15 May 2024 11:16:54 +0000
-Message-ID: <311914.patch.11dd5923625f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] canokey-qemu: fix build with clang
+Date: Wed, 15 May 2024 11:16:55 +0000
+Message-ID: <311914.patch.2ab410dbf589@nixpkgs.nixlore.dev>
 In-Reply-To: <311914@nixpkgs.nixlore.dev>
 References: <311914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311914/commits/11dd5923625f2692cdcd01a46c23a8574ca012a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311914/commits/2ab410dbf589efae6d07431e55f714f0e46da37c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/qemu/canokey-qemu.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../applications/virtualization/qemu/canokey-qemu.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/applications/virtualization/qemu/canokey-qemu.nix b/pkgs/applications/virtualization/qemu/canokey-qemu.nix
-index 9536b91ba540..f2bf337bfc50 100644
+index f2bf337bfc50..e98415b188f3 100644
 --- a/pkgs/applications/virtualization/qemu/canokey-qemu.nix
 +++ b/pkgs/applications/virtualization/qemu/canokey-qemu.nix
-@@ -3,18 +3,19 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  unstableGitUpdater,
- }:
- stdenv.mkDerivation rec {
-   pname = "canokey-qemu";
--  version = "unstable-2022-06-23";
--  rev = "b70af31229f1858089c3366f71b8d771de4a1e84";
-+  version = "0-unstable-2023-06-06";
-+  rev = "151568c34f5e92b086b7a3a62a11c43dd39f628b";
+@@ -23,6 +23,17 @@ stdenv.mkDerivation rec {
+       --replace "COMMAND git describe --always --tags --long --abbrev=8 --dirty >>" "COMMAND echo '$rev' >>"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "canokeys";
-     repo = "canokey-qemu";
-     inherit rev;
-     fetchSubmodules = true;
--    hash = "sha256-VJb59K/skx+DhoJs5qGUu070hAjQZC2Z6hAMXuX0bMw=";
-+    hash = "sha256-4V/2UOgGWgL+tFJO/k90bCDjWSVyIpxw3nYi9NU/OxA=";
-   };
- 
-   postPatch = ''
-@@ -26,6 +27,8 @@ stdenv.mkDerivation rec {
++  preConfigure = ''
++    cmakeFlagsArray+=(
++      -DCMAKE_C_FLAGS=${lib.escapeShellArg ([
++        "-Wno-error=unused-but-set-parameter"
++        "-Wno-error=unused-but-set-variable"
++      ] ++ lib.optionals stdenv.cc.isClang [
++        "-Wno-error=documentation"
++      ])}
++    )
++  '';
++
+   outputs = [ "out" "dev" ];
  
    nativeBuildInputs = [ cmake ];
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = with lib; {
-     homepage = "https://github.com/canokeys/canokey-qemu";
-     description = "CanoKey QEMU Virt Card";

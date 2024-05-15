@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaom: don't disable runtime cpu detection on aarch64-darwin
-Date: Wed, 15 May 2024 12:59:40 +0000
-Message-ID: <311751.r2057942780@nixpkgs.nixlore.dev>
-In-Reply-To: <311751@nixpkgs.nixlore.dev>
-References: <311751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wideriver: init at 1.1.0
+Date: Wed, 15 May 2024 13:00:11 +0000
+Message-ID: <311935.r2057937475@nixpkgs.nixlore.dev>
+In-Reply-To: <311935@nixpkgs.nixlore.dev>
+References: <311935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311751#pullrequestreview-2057942780
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311935#pullrequestreview-2057937475
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Also `maintainers: add clebs` must be older than `wideriver: init at 1.1.0`.

@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm-shell-completion: 0.5.3 -> 0.5.4
-Date: Wed, 15 May 2024 17:12:49 +0000
-Message-ID: <311998.patch.cdd90a4a3db3@nixpkgs.nixlore.dev>
-In-Reply-To: <311998@nixpkgs.nixlore.dev>
-References: <311998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: add support for native FreeBSD
+Date: Wed, 15 May 2024 17:13:50 +0000
+Message-ID: <311777.rc1601993212@nixpkgs.nixlore.dev>
+In-Reply-To: <311777.rc1600807105@nixpkgs.nixlore.dev>
+References: <311777@nixpkgs.nixlore.dev> <311777.rc1600807105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311998/commits/cdd90a4a3db3f36909ee417cbcf813d9551806f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311777#discussion_r1601993212
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pn/pnpm-shell-completion/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -381,6 +393,8 @@ stdenv.mkDerivation (rec {
+>          nativeInstallFlags
+>        ])
+>      )
+> +  ] ++ optionals (!enableTerminfo) [
+> +    "-DLLVM_ENABLE_TERMINFO=OFF"
 
-diff --git a/pkgs/by-name/pn/pnpm-shell-completion/package.nix b/pkgs/by-name/pn/pnpm-shell-completion/package.nix
-index b789a1024a72..3ec44b2e175d 100644
---- a/pkgs/by-name/pn/pnpm-shell-completion/package.nix
-+++ b/pkgs/by-name/pn/pnpm-shell-completion/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pnpm-shell-completion";
--  version = "0.5.3";
-+  version = "0.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "g-plane";
-     repo = "pnpm-shell-completion";
-     rev = "v${version}";
--    hash = "sha256-UKuAUN1uGNy/1Fm4vXaTWBClHgda+Vns9C4ugfHm+0s=";
-+    hash = "sha256-bc2ZVHQF+lSAmhy/fvdiVfg9uzPPcXYrtiNChjkjHtA=";
-   };
- 
--  cargoHash = "sha256-Kf28hQ5PUHeH5ZSRSRdfHljlqIYU8MN0zQsyT0Sa2+4=";
-+  cargoHash = "sha256-pGACCT96pTG4ZcJZtSWCup7Iejf6r3RvQ+4tMOwiShw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Done. I was also able to clarify some of the other parts of the commit message.

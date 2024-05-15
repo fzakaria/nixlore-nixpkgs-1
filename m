@@ -1,27 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cdemu: updates, fixes and build simplification
-Date: Wed, 15 May 2024 08:03:58 +0000
-Message-ID: <311780.rc1601151715@nixpkgs.nixlore.dev>
-In-Reply-To: <311780.rc1601133029@nixpkgs.nixlore.dev>
-References: <311780@nixpkgs.nixlore.dev> <311780.rc1601133029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2024-05-01T01-11-10Z -> 2024-05-10T01-41-38Z
+Date: Wed, 15 May 2024 08:04:15 +0000
+Message-ID: <311694.merged.1715760255@nixpkgs.nixlore.dev>
+In-Reply-To: <311694@nixpkgs.nixlore.dev>
+References: <311694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601151715
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311694
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/cdemu/analyzer.nix b/pkgs/applications/emulators/cdemu/analyzer.nix
-> @@ -1,20 +1,14 @@
-> [...]
-> -        --set GI_TYPELIB_PATH "$GI_TYPELIB_PATH" \
-> -        --prefix XDG_DATA_DIRS : "$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-> -    '';
-> -  };
-> +                  python3Packages.pygobject3 python3Packages.matplotlib ];
-> +  nativeBuildInputs = [ gobject-introspection cmake wrapGAppsHook3 intltool ];
-> +  postFixup = ''
-> +    wrapProgram $out/bin/image-analyzer \
-
-I'm very aware, and that was also why I asked in matrix about it. I'll try your suggestion of using `buildPythonApplication` with `pyproject = false`
+Merged into master as bceda8911e7386a3843cfeb673b581799ca782ef.

@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{gmpy,gmpy2,phe}: bump version, refactor, adopt
-Date: Wed, 15 May 2024 08:58:14 +0000
-Message-ID: <311196.c2111948572@nixpkgs.nixlore.dev>
-In-Reply-To: <311196@nixpkgs.nixlore.dev>
-References: <311196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
+Date: Wed, 15 May 2024 09:07:11 +0000
+Message-ID: <311299.rc1601249059@nixpkgs.nixlore.dev>
+In-Reply-To: <311299.rc1600574997@nixpkgs.nixlore.dev>
+References: <311299@nixpkgs.nixlore.dev> <311299.rc1600574997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311196#issuecomment-2111948572
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1601249059
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sageWithDoc
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -274,6 +274,70 @@ rec {
+>  
+>    };
+>  
+> +  # Format for defining configuration of some PHP services, that use "include 'config.php';" approach.
+> +  php = {finalVariable ? null}: with lib; let
+
+IMO it's not big enough for external file.

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.uproot: 5.3.2 -> 5.3.6, python311Packages.coffea: 2024.4.1 -> 2024.5.0
-Date: Wed, 15 May 2024 09:27:22 +0000
-Message-ID: <307316.merged.1715765242@nixpkgs.nixlore.dev>
-In-Reply-To: <307316@nixpkgs.nixlore.dev>
-References: <307316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/87] haskellPackages: update stackage and hackage
+Date: Wed, 15 May 2024 12:52:03 +0000
+Message-ID: <307204.merged.1715777523@nixpkgs.nixlore.dev>
+In-Reply-To: <307204@nixpkgs.nixlore.dev>
+References: <307204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307316
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307204
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f1b4523daaeb0d3d77d7dd37c8df76a690848a2.
+Merged into master as c029b7f004009923bbfc90bbc31263cd4b08759f.

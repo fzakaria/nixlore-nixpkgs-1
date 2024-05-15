@@ -1,37 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxHeaders: 6.7 -> 6.9
-Date: Wed, 15 May 2024 16:50:33 +0000
-Message-ID: <311995.patch.87d17e203810@nixpkgs.nixlore.dev>
-In-Reply-To: <311995@nixpkgs.nixlore.dev>
-References: <311995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 15 May 2024 16:51:23 +0000
+Message-ID: <311836.rc1601967039@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.rc1601227939@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.rc1601227939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311995/commits/87d17e20381033671244d905efad9992eba1a285
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601967039
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/libc/libpthread-no-werror.patch b/pkgs/os-specific/bsd/openbsd/pkgs/libc/libpthread-no-werror.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/lib/librthread/Makefile
+> ++++ b/lib/librthread/Makefile
+> +@@ -3,7 +3,7 @@
+> + LIB=pthread
+> + LIBCSRCDIR=    ${.CURDIR}/../libc
+> +
+> +-CFLAGS+=-Wall -g -Werror -Wshadow
+> ++CFLAGS+=-Wall -g -Wshadow
 
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index fc2f8ddbd143..bf3bf4950a25 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -111,12 +111,12 @@ let
- in {
-   inherit makeLinuxHeaders;
- 
--  linuxHeaders = let version = "6.7"; in
-+  linuxHeaders = let version = "6.9"; in
-     makeLinuxHeaders {
-       inherit version;
-       src = fetchurl {
-         url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
--        hash = "sha256-7zEUSiV20IDYwxaY6D7J9mv5fGd/oqrw1bu58zRbEGk=";
-+        hash = "sha256-JPoB+5icej4oRT8Rd5kWhxN2bhGcU4HawwEV8Y8mgUk=";
-       };
-       patches = [
-         ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
+With `-Wno-error`?

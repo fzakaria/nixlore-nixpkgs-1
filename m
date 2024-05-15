@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sdrangel: 7.20.0 -> 7.20.1
-Date: Wed, 15 May 2024 15:08:52 +0000
-Message-ID: <311973.patch.a1e9561f7d2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sdrangel: fix build on x86_64-darwin
+Date: Wed, 15 May 2024 15:08:53 +0000
+Message-ID: <311973.patch.2581379f6dd3@nixpkgs.nixlore.dev>
 In-Reply-To: <311973@nixpkgs.nixlore.dev>
 References: <311973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311973/commits/a1e9561f7d2e6ebb49ea0536037de2eb0a4967ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311973/commits/2581379f6dd3278971f127814e7e0699a7ff41cc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/sdrangel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-index dd9dda24a7da..639fee520c85 100644
---- a/pkgs/applications/radio/sdrangel/default.nix
-+++ b/pkgs/applications/radio/sdrangel/default.nix
-@@ -52,13 +52,13 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3dfb71748bff..e6f5e4373280 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27837,7 +27837,9 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdrangel";
--  version = "7.20.0";
-+  version = "7.20.1";
+   sdparm = callPackage ../os-specific/linux/sdparm { };
  
-   src = fetchFromGitHub {
-     owner = "f4exb";
-     repo = "sdrangel";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sS/ASTMdNJpllHqtmUsG+qBQ77j8IcG6l4g53/Lmcwk=";
-+    hash = "sha256-8v00JiPRCFqg+6wEZw5BrsHMvUYweigbroBHKQGOlHI=";
-   };
+-  sdrangel = libsForQt5.callPackage ../applications/radio/sdrangel { };
++  sdrangel = libsForQt5.callPackage ../applications/radio/sdrangel {
++    stdenv = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
++  };
  
-   nativeBuildInputs = [
+   setools = callPackage ../os-specific/linux/setools { };
+ 

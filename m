@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sedbytes" <sedbytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gcc14, gfortran14, gnat14, gccgo14: init at 14.1.0
-Date: Wed, 15 May 2024 15:52:44 +0000
-Message-ID: <309788.c2112913080@nixpkgs.nixlore.dev>
-In-Reply-To: <309788@nixpkgs.nixlore.dev>
-References: <309788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
+Date: Wed, 15 May 2024 16:36:29 +0000
+Message-ID: <309886.c2112997555@nixpkgs.nixlore.dev>
+In-Reply-To: <309886@nixpkgs.nixlore.dev>
+References: <309886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309788#issuecomment-2112913080
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#issuecomment-2112997555
+X-GitHub-Login: sedbytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's missing `CoreServices` again...
+Added the `updateScript` :rocket:

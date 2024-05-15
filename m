@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthingtray-minimal: 1.5.2 -> 1.5.3
-Date: Wed, 15 May 2024 18:00:19 +0000
-Message-ID: <312010.patch.42b4988c16ab@nixpkgs.nixlore.dev>
-In-Reply-To: <312010@nixpkgs.nixlore.dev>
-References: <312010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp: build with private components, adjust license
+Date: Wed, 15 May 2024 18:00:25 +0000
+Message-ID: <311924.c2113134729@nixpkgs.nixlore.dev>
+In-Reply-To: <311924@nixpkgs.nixlore.dev>
+References: <311924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312010/commits/42b4988c16ab3e959f7085e07fcc8623f894f9a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311924#issuecomment-2113134729
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/syncthingtray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Would you be willing to take maintainership, regardless of which way we go here?
 
-diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
-index 414606fa2084..e16625b02e17 100644
---- a/pkgs/applications/misc/syncthingtray/default.nix
-+++ b/pkgs/applications/misc/syncthingtray/default.nix
-@@ -34,14 +34,14 @@ https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1310136382 */
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.5.2";
-+  version = "1.5.3";
-   pname = "syncthingtray";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-OjrkmpH9sVrO3M25PKj6jhmI2DmbP+/r4mOZ4BqE/1Y=";
-+    hash = "sha256-wE6N0GSdcLDQOO+M3Ahlv3Z2S+PqdvZAnueCKB9+R08=";
-   };
- 
-   buildInputs = [
+Hmm, actually, probably not. My work schedule can be unpredictable at times, and I'm afraid of the scenario where upstream makes some big change that breaks the build script and I don't have the time to fix it. Not that unlikely of a scenario, seeing as they're planning on moving from extended support release to rapid releases soon.
+
+I wouldn't mind being _added_ as a maintainer, but I definitely wouldn't want to be the _only_ one for that reason.
+
+Think I'll probably close this PR then for now, but if someone else wants to have the torch, feel free to use this as a base for your own.
+
+-----
+
+In the meantime, if someone stumbles across this wanting workspaces in their Floorp, and also doesn't mind to compile the entire thing from scratch for every update, you can add this in your nix config instead of `pkgs.floorp`:
+
+```nix
+(pkgs.wrapFirefox
+  (pkgs.floorp-unwrapped.overrideAttrs (old: {
+    configureFlags = (old.configureFlags or [ ]) ++ [
+      "--enable-private-components"
+    ];
+  }))
+  { })
+```
+
+Note that this will pull in `unfree` code to your installation!

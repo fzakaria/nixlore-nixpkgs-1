@@ -1,37 +1,29 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 6.8 -> 6.9
-Date: Wed, 15 May 2024 15:22:35 +0000
-Message-ID: <311977.patch.c2bc33647f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <311977@nixpkgs.nixlore.dev>
-References: <311977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 15 May 2024 15:22:36 +0000
+Message-ID: <311836.rc1601845890@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.patch.888dee445d72@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.patch.888dee445d72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311977/commits/c2bc33647f4c4b856ee28589322b7f913050f1f8
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601845890
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v6.9
----
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/openbsd/pkgs/mkDerivation.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +      COMPONENT_PATH = attrs.path or null;
+> +
+> +      strictDeps = true;
+> +
+> +      meta = with lib; {
+> +        maintainers = with maintainers; [ ericson2314 ];
+> +        platforms = platforms.unix;
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 3cae7fc017d4..e1cd72ea683a 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "6.8";
-+  version = "6.9";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-umlQqWgkzfk6WE+gTwpzOJbSprxfCtn/5QXZtB6XAUk=";
-+    sha256 = "sha256-2hiemQqC48o6WkYxAS9+z9SJ2rRZhU2C2Mr2qGXBNWo=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+> OpenBSD doesn't have any tools/compat or similar way to build its programs with host platform != OpenBSD.
+
+In that case, why are we aren't we defaulting this to OpenBSD?

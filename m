@@ -1,27 +1,27 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] pretalx.plugins.media-ccc-de: init at 1.2.1
-Date: Wed, 15 May 2024 11:28:41 +0000
-Message-ID: <311916.patch.e52264a8e035@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] pretalx.plugins.pages: init at 1.4.0
+Date: Wed, 15 May 2024 11:28:42 +0000
+Message-ID: <311916.patch.df155f2bd7d6@nixpkgs.nixlore.dev>
 In-Reply-To: <311916@nixpkgs.nixlore.dev>
 References: <311916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311916/commits/e52264a8e035d96593897f314c93564b6805533f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311916/commits/df155f2bd7d6afa5561137813d59d9f8d1c5fd5f
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pr/pretalx/plugins/media-ccc-de.nix       | 30 +++++++++++++++++++
+ pkgs/by-name/pr/pretalx/plugins/pages.nix | 30 +++++++++++++++++++++++
  1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix
+ create mode 100644 pkgs/by-name/pr/pretalx/plugins/pages.nix
 
-diff --git a/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix b/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix
+diff --git a/pkgs/by-name/pr/pretalx/plugins/pages.nix b/pkgs/by-name/pr/pretalx/plugins/pages.nix
 new file mode 100644
-index 000000000000..91cb42f791e3
+index 000000000000..3f8d254542a7
 --- /dev/null
-+++ b/pkgs/by-name/pr/pretalx/plugins/media-ccc-de.nix
++++ b/pkgs/by-name/pr/pretalx/plugins/pages.nix
 @@ -0,0 +1,30 @@
 +{
 +  lib,
@@ -31,24 +31,24 @@ index 000000000000..91cb42f791e3
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pretalx-media-ccc-de";
-+  version = "1.2.1";
++  pname = "pretalx-pages";
++  version = "1.4.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "pretalx";
-+    repo = "pretalx-media-ccc-de";
++    repo = "pretalx-pages";
 +    rev = "v${version}";
-+    hash = "sha256-QCnZZpYjHxj92Dl2nRd4lXapufcqRmlVH6LEq0rzQ2U=";
++    hash = "sha256-Wzd3uf+mdoyeMCZ4ZYcPLGqlUWCqSL02eeKRubTiH00=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "pretalx_media_ccc_de" ];
++  pythonImportsCheck = [ "pretalx_pages" ];
 +
 +  meta = {
-+    description = "Pull recordings from media.ccc.de and embed them in talk pages";
-+    homepage = "https://github.com/pretalx/pretalx-media-ccc-de";
++    description = "Static pages for pretalx, e.g. information, venue listings, a Code of Conduct, etc";
++    homepage = "https://github.com/pretalx/pretalx-pages";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ wegank ];
 +  };

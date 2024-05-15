@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsun: add darwin build
-Date: Wed, 15 May 2024 08:46:41 +0000
-Message-ID: <311643.merged.1715762801@nixpkgs.nixlore.dev>
-In-Reply-To: <311643@nixpkgs.nixlore.dev>
-References: <311643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 15 May 2024 08:47:34 +0000
+Message-ID: <311836.rc1601220606@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.patch.d9c9da5d6596@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.patch.d9c9da5d6596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311643
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1601220606
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 305203ef867cbbd06a94f34ca58ad8066885c59b.
+> diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/make.nix b/pkgs/os-specific/bsd/netbsd/pkgs/make.nix
+> @@ -11,53 +12,12 @@ mkDerivation {
+> [...]
+> -    + lib.optionalString stdenv.isDarwin ''
+> -      substituteInPlace $BSDSRCDIR/share/mk/bsd.sys.mk \
+> -        --replace '-Wl,--fatal-warnings' "" \
+> -        --replace '-Wl,--warn-shared-textrel' ""
+> +    make-rules.postPatch
+> +    + ''
+> +      # make needs this to pick up our sys make files
+> +      export NIX_CFLAGS_COMPILE+=" -D_PATH_DEFSYSPATH=\"$out/share/mk\""
+
+appendToVar?

@@ -1,20 +1,32 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ssh-mitm:_3.0.2_=E2=86=92_4.1.1?=
-Date: Wed, 15 May 2024 12:58:06 +0000
-Message-ID: <308093.c2112451531@nixpkgs.nixlore.dev>
-In-Reply-To: <308093@nixpkgs.nixlore.dev>
-References: <308093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: init at 1.12.3
+Date: Wed, 15 May 2024 14:35:26 +0000
+Message-ID: <308503.c2112718836@nixpkgs.nixlore.dev>
+In-Reply-To: <308503@nixpkgs.nixlore.dev>
+References: <308503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308093#issuecomment-2112451531
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308503#issuecomment-2112718836
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Updated to latest version released today.
+```
+ nix shell .#basedpyright -L
+[...]
 
-  2 packages built:
+ cat << EOF > test.py; basedpyright --version; basedpyright test.py
+import sys
 
-- ssh-mitm
-- ssh-mitm.dist
+if sys.platform == "win32":
+    a = "a" + 1
+EOF
+basedpyright 1.12.2
+based on pyright 1.1.363
+/home/kiike/projects/nixpkgs/test.py
+  /home/kiike/projects/nixpkgs/test.py:4:5 - error: Type of "a" is unknown (reportUnknownVariableType)
+  /home/kiike/projects/nixpkgs/test.py:4:9 - error: Operator "+" not supported for types "Literal['a']" and "Literal[1]" (reportOperatorIssue)
+2 errors, 0 warnings, 0 notes
+```

@@ -1,17 +1,20 @@
-From: "judemille" <judemille@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] Update tmuxPlugins, en masse.
-Date: Tue, 14 May 2024 16:12:08 +0000
-Message-ID: <272954.c2110621806@nixpkgs.nixlore.dev>
+Date: Wed, 15 May 2024 07:39:33 +0000
+Message-ID: <272954.c2111798184@nixpkgs.nixlore.dev>
 In-Reply-To: <272954@nixpkgs.nixlore.dev>
 References: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954#issuecomment-2110621806
-X-GitHub-Login: judemille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954#issuecomment-2111798184
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: the plugin `urlview` had to be removed, since `urlview` was removed from Nixpkgs. Unsure if the procedure I followed is best.
+Seems this pr now reverts #290575, otherwise looks good to me.
 
-E: This procedure is not best. Just going to remove the attribute entirely, since I see no way to alias this sensibly.
+```
+10 packages built:
+tmuxPlugins.better-mouse-mode tmuxPlugins.catppuccin tmuxPlugins.continuum tmuxPlugins.extrakto tmuxPlugins.fuzzback tmuxPlugins.jump tmuxPlugins.mode-indicator tmuxPlugins.resurrect tmuxPlugins.tmux-fzf tmuxPlugins.vim-tmux-focus-events
+```

@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vector: Added Prometheus exporter integration to tests
-Date: Wed, 15 May 2024 08:01:32 +0000
-Message-ID: <311790.c2111836495@nixpkgs.nixlore.dev>
-In-Reply-To: <311790@nixpkgs.nixlore.dev>
-References: <311790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: fix build
+Date: Wed, 15 May 2024 08:03:05 +0000
+Message-ID: <311819.c2111839139@nixpkgs.nixlore.dev>
+In-Reply-To: <311819@nixpkgs.nixlore.dev>
+References: <311819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311790#issuecomment-2111836495
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311819#issuecomment-2111839139
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada [as the bot didn't assign you]
+This was only in noXlibs, right?  Commit message definitely needs to reflect that.

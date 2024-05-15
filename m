@@ -1,27 +1,17 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
-Date: Wed, 15 May 2024 18:39:33 +0000
-Message-ID: <311763.rc1602095022@nixpkgs.nixlore.dev>
-In-Reply-To: <311763.rc1602081256@nixpkgs.nixlore.dev>
-References: <311763@nixpkgs.nixlore.dev> <311763.rc1602081256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castxml: remove strict deps; unbreak darwin
+Date: Wed, 15 May 2024 18:40:35 +0000
+Message-ID: <311950.c2113213998@nixpkgs.nixlore.dev>
+In-Reply-To: <311950@nixpkgs.nixlore.dev>
+References: <311950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1602095022
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311950#issuecomment-2113213998
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-> @@ -66,7 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff;
-> +  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff
-> +  # On platforms where ps is not part of stdenv, patch the invocation of ps to use an absolute path.
-> +  ++ lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) (
-> +    substituteAll {
-> +      src = ./007-darwin-bsd-ps-abspath.diff;
-> +      ps = "${lib.getBin ps}/bin/ps";
-> +    });
+> The correct fix should be a patch to the upstream source code, not a workaround.
 
-I can also make it unconditional on linux, but this will be another mass rebuild.
+sure. fix it then @AndersonTorres  as you broke it.

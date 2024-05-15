@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_24: 24.0.5 -> 24.0.9
-Date: Wed, 15 May 2024 14:28:57 +0000
-Message-ID: <311392.c2112703046@nixpkgs.nixlore.dev>
-In-Reply-To: <311392@nixpkgs.nixlore.dev>
-References: <311392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
+Date: Wed, 15 May 2024 14:44:47 +0000
+Message-ID: <311299.rc1601785731@nixpkgs.nixlore.dev>
+In-Reply-To: <311299.rc1600642438@nixpkgs.nixlore.dev>
+References: <311299@nixpkgs.nixlore.dev> <311299.rc1600642438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311392#issuecomment-2112703046
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1601785731
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #311958
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -274,6 +274,70 @@ rec {
+> [...]
+> +    string = value: "'${escapePHP value}'";
+> +
+> +    listContent = values: concatStringsSep ", " (map toPHP values);
+> +    list = values: "[" + (listContent values) + "]";
+> +
+> +    attrsContent = values: pipe values [
+> +      (mapAttrsToList (k: v: "${toPHP k} => ${toPHP v}"))
+> +      (concatStringsSep ", ")
+
+I'm afraid to write custom indentation code because I'm not a PHP programmer. Is there any other formatters for PHP?

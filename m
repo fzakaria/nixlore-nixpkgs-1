@@ -1,17 +1,21 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wideriver: init at 1.1.0
-Date: Wed, 15 May 2024 13:24:05 +0000
-Message-ID: <311935.c2112518366@nixpkgs.nixlore.dev>
-In-Reply-To: <311935@nixpkgs.nixlore.dev>
-References: <311935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] izrss: init at 0.0.5
+Date: Wed, 15 May 2024 13:24:07 +0000
+Message-ID: <311889.r2058012833@nixpkgs.nixlore.dev>
+In-Reply-To: <311889@nixpkgs.nixlore.dev>
+References: <311889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311935#issuecomment-2112518366
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311889#pullrequestreview-2058012833
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yunfachi do you mean I need to invert the order of my commits? (first `add maintainers` and then `wideriver: init`)
+Changes requested.
 
-I rebased the 2 commits and squashed the suggestion into `wideriver: init at 1.1.0`
+I don't think the version should be "unstable"?
+```
+$ ./results/izrss/bin/izrss --version
+izrss version unstable
+```

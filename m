@@ -1,17 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "sedbytes" <sedbytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetrio-desktop: run with --in-process-gpu flag
-Date: Wed, 15 May 2024 19:23:29 +0000
-Message-ID: <309975.c2113302514@nixpkgs.nixlore.dev>
-In-Reply-To: <309975@nixpkgs.nixlore.dev>
-References: <309975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
+Date: Wed, 15 May 2024 19:50:46 +0000
+Message-ID: <309886.c2113342938@nixpkgs.nixlore.dev>
+In-Reply-To: <309886@nixpkgs.nixlore.dev>
+References: <309886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309975#issuecomment-2113302514
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#issuecomment-2113342938
+X-GitHub-Login: sedbytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, forgot about this. I'll test performance on my system, but if it fixes some issues without performance regression on others, probably worth.
-
-What does this flag actually do btw?
+Thanks a lot!

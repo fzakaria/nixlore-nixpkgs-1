@@ -1,39 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] glslang: 14.1.0 -> 14.2.0
-Date: Wed, 15 May 2024 05:21:59 +0000
-Message-ID: <311855.patch.62623162cdcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] vulkan-headers: 1.3.280.0 -> 1.3.283.0
+Date: Wed, 15 May 2024 05:22:00 +0000
+Message-ID: <311855.patch.a6f3cc62f7cb@nixpkgs.nixlore.dev>
 In-Reply-To: <311855@nixpkgs.nixlore.dev>
 References: <311855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311855/commits/62623162cdcb4c5eab975accbcfc8c0ad8bc9a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311855/commits/a6f3cc62f7cb3335c9c7e0c38c462da8abe6bdad
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/glslang/compare/14.1.0...14.2.0
+Diff: https://github.com/KhronosGroup/Vulkan-Headers/compare/vulkan-sdk-1.3.280.0...vulkan-sdk-1.3.283.0
 ---
- pkgs/development/compilers/glslang/default.nix | 4 ++--
+ pkgs/development/libraries/vulkan-headers/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-index 1f84487239d2..91dfb296318c 100644
---- a/pkgs/development/compilers/glslang/default.nix
-+++ b/pkgs/development/compilers/glslang/default.nix
-@@ -9,13 +9,13 @@
- }:
+diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
+index 5793905a75a1..cd9dbec03208 100644
+--- a/pkgs/development/libraries/vulkan-headers/default.nix
++++ b/pkgs/development/libraries/vulkan-headers/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, cmake }:
  stdenv.mkDerivation rec {
-   pname = "glslang";
--  version = "14.1.0";
-+  version = "14.2.0";
+   pname = "vulkan-headers";
+-  version = "1.3.280.0";
++  version = "1.3.283.0";
  
-   src = fetchFromGitHub {
+   nativeBuildInputs = [ cmake ];
+ 
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
      owner = "KhronosGroup";
-     repo = "glslang";
-     rev = version;
--    hash = "sha256-trm5bR3/2w+oQppHQBB+b6l0N0sLjTk5+rRGDfnGb+8=";
-+    hash = "sha256-B6jVCeoFjd2H6+7tIses+Kj8DgHS6E2dkVzQAIzDHEc=";
+     repo = "Vulkan-Headers";
+     rev = "vulkan-sdk-${version}";
+-    hash = "sha256-EnKiCtH6rh3ACQgokSSfp4FPFluMZW0dheP8IEzZtY4=";
++    hash = "sha256-DpbTYlEJPtyf/m9QEI8fdAm1Hw8MpFd+iCd7WB2gp/M=";
    };
  
-   # These get set at all-packages, keep onto them for child drvs
+   passthru.updateScript = ./update.sh;

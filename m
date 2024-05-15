@@ -1,25 +1,25 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: 124.0.6367.201 -> 125.0.6422.60
-Date: Wed, 15 May 2024 12:02:02 +0000
-Message-ID: <311923.rc1601508699@nixpkgs.nixlore.dev>
-In-Reply-To: <311923.patch.b85faff72369@nixpkgs.nixlore.dev>
-References: <311923@nixpkgs.nixlore.dev> <311923.patch.b85faff72369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: Fix build on FreeBSD native + cross
+Date: Wed, 15 May 2024 12:03:22 +0000
+Message-ID: <311761.rc1601510271@nixpkgs.nixlore.dev>
+In-Reply-To: <311761.rc1601209226@nixpkgs.nixlore.dev>
+References: <311761@nixpkgs.nixlore.dev> <311761.rc1601209226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311923#discussion_r1601508699
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311761#discussion_r1601510271
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-> @@ -146,6 +146,7 @@ in stdenv.mkDerivation (finalAttrs: {
->      updateScript = writeScript "update-google-chrome.sh" ''
->        #!/usr/bin/env nix-shell
->        #!nix-shell -i bash -p curl jq common-updater-scripts
-> +      set -euo pipefail
->        url="https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions/all/releases"
->        response=$(curl --silent $url)
->        version=$(jq ".releases[0].version" --raw-output <<< "$response")
+> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+> @@ -88,6 +88,10 @@ stdenv.mkDerivation rec {
+>      "bash_cv_termcap_lib=libncurses"
+>    ] ++ lib.optionals (stdenv.hostPlatform.libc == "musl") [
+>      "--disable-nls"
+> +  ] ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+> +    "bash_cv_getenv_redef=no"
+> +  ] ++ lib.optionals (stdenv.hostPlatform.isFreeBSD && stdenv.buildPlatform != stdenv.hostPlatform) [
+> +    "bash_cv_dev_fd=absent"
 
-Don't double wrap response and version below.
+Ah, I see, it's an optional filesystem.

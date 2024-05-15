@@ -1,44 +1,44 @@
 From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/32] haskellPackages.http2-client: unbroken
-Date: Wed, 15 May 2024 12:54:39 +0000
-Message-ID: <311940.patch.caccbc6bf192@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/32] haskellPackages.ihp-hsx: unbroken
+Date: Wed, 15 May 2024 12:54:40 +0000
+Message-ID: <311940.patch.fc7a7dd2f760@nixpkgs.nixlore.dev>
 In-Reply-To: <311940@nixpkgs.nixlore.dev>
 References: <311940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311940/commits/caccbc6bf19290eb87367ca1fc94e835d0351d98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311940/commits/fc7a7dd2f7606d745dc0e7778ff98010957b73c4
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package works fine locally. Looks like the failing build was fixed with the recent release
+With v1.3 ihp-hsx should work now
 ---
  .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
  pkgs/development/haskell-modules/hackage-packages.nix            | 1 -
  2 files changed, 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index b32bd0d79d25..59b1609bea99 100644
+index b32bd0d79d25..95180d13e16b 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2897,7 +2897,6 @@ broken-packages:
-   - hts # failure in job https://hydra.nixos.org/build/233256407 at 2023-09-02
-   - htsn # failure in job https://hydra.nixos.org/build/233197004 at 2023-09-02
-   - htssets # failure in job https://hydra.nixos.org/build/233195420 at 2023-09-02
--  - http2-client # failure in job https://hydra.nixos.org/build/233214193 at 2023-09-02
-   - http2-grpc-types # failure in job https://hydra.nixos.org/build/233197769 at 2023-09-02
-   - http2-tls # failure in job https://hydra.nixos.org/build/233227095 at 2023-09-02
-   - http-attoparsec # failure in job https://hydra.nixos.org/build/233233534 at 2023-09-02
+@@ -3031,7 +3031,6 @@ broken-packages:
+   - ihaskell-hvega # failure in job https://hydra.nixos.org/build/241514418 at 2023-11-20
+   - ihaskell-parsec # failure in job https://hydra.nixos.org/build/233244271 at 2023-09-02
+   - ihaskell-plot # failure in job https://hydra.nixos.org/build/233255936 at 2023-09-02
+-  - ihp-hsx # failure in job https://hydra.nixos.org/build/233211401 at 2023-09-02
+   - illuminate # failure in job https://hydra.nixos.org/build/233219478 at 2023-09-02
+   - imagemagick # failure in job https://hydra.nixos.org/build/233598237 at 2023-09-02
+   - imagepaste # failure in job https://hydra.nixos.org/build/233211716 at 2023-09-02
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 573d17b2bf6c..517cb704ac52 100644
+index 573d17b2bf6c..9f5a33dfe2f5 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -165046,7 +165046,6 @@ self: {
-        description = "A native HTTP2 client library";
-        license = lib.licenses.bsd3;
+@@ -170183,7 +170183,6 @@ self: {
+        description = "JSX-like but for Haskell";
+        license = lib.licenses.mit;
         hydraPlatforms = lib.platforms.none;
 -       broken = true;
       }) {};
  
-   "http2-client-exe" = callPackage
+   "ihs" = callPackage

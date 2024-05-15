@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-23.11] imagemagick: 7.1.1-30 -> 7.1.1-32
-Date: Wed, 15 May 2024 02:07:36 +0000
-Message-ID: <311816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 7.1.1-30 -> 7.1.1-32
+Date: Wed, 15 May 2024 02:07:37 +0000
+Message-ID: <311816.patch.2b60aa7f7391@nixpkgs.nixlore.dev>
+In-Reply-To: <311816@nixpkgs.nixlore.dev>
+References: <311816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311816/commits/2b60aa7f739143ad9468e156fff0a84e5b4280fd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-23.11`, triggered by a label in #307309.
+Changes:
+- https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.1-31
+- https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.1-32
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 45c1d2a3ae2d96709c1109bb2359e70d1a3f5c3d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/311816
-base-commit: a9ea92c77e062876eb69c52f4e31b1d12a30225f
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 40b844d1b7cf..6fec018e0abc 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -49,13 +49,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.1-30";
++  version = "7.1.1-32";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = finalAttrs.version;
+-    hash = "sha256-btXl1J/WjV+5BZibgUzylVmBrhR3KBK/ZSbP0B2fM5c=";
++    hash = "sha256-9pDxnUNMmrwnP4rrR41OSZOJZjQnlVvedpLvMZJJnJo=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big

@@ -1,15 +1,15 @@
-From: "ardishko" <ardishko@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: 1.7.3 -> 1.7.4; add childwindow patch; pin WINE ver. to 9.2-staging
-Date: Sun, 12 May 2024 08:46:36 +0000
-Message-ID: <305099.c2106170056@nixpkgs.nixlore.dev>
-In-Reply-To: <305099@nixpkgs.nixlore.dev>
-References: <305099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kresd: add link to upstream doc
+Date: Wed, 15 May 2024 11:17:16 +0000
+Message-ID: <305124.closed.1715771836@nixpkgs.nixlore.dev>
+In-Reply-To: <305124@nixpkgs.nixlore.dev>
+References: <305124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305099#issuecomment-2106170056
-X-GitHub-Login: ardishko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Ghidra extensions
-Date: Wed, 15 May 2024 14:41:28 +0000
-Message-ID: <310343.c2112734494@nixpkgs.nixlore.dev>
-In-Reply-To: <310343@nixpkgs.nixlore.dev>
-References: <310343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wafHook: don't add cross compilation flags
+Date: Wed, 15 May 2024 14:47:16 +0000
+Message-ID: <310377.merged.1715784436@nixpkgs.nixlore.dev>
+In-Reply-To: <310377@nixpkgs.nixlore.dev>
+References: <310377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#issuecomment-2112734494
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310377
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-YES THANKS YOU
+Merged into staging as 67641d0589ea6a3ab821cae0278fc2c013940a3a.

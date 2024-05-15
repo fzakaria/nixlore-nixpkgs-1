@@ -1,30 +1,46 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] alt-tab-macos: add maintainer donteatoreo
-Date: Wed, 15 May 2024 20:48:17 +0000
-Message-ID: <312038.patch.13929eb1a6a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] alt-tab-macos: remove `with lib;` from meta
+Date: Wed, 15 May 2024 20:48:18 +0000
+Message-ID: <312038.patch.e9187a73b4de@nixpkgs.nixlore.dev>
 In-Reply-To: <312038@nixpkgs.nixlore.dev>
 References: <312038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312038/commits/13929eb1a6a1a48dd84171249bb7aee004a1a149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312038/commits/e9187a73b4dead764fd7df89109b38fc17fb741e
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As well-sorted meta-alphabetically
 ---
- pkgs/by-name/al/alt-tab-macos/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/al/alt-tab-macos/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-index 84cc705dd5b9..047f61597dea 100644
+index 047f61597dea..b451b27dcdfd 100644
 --- a/pkgs/by-name/al/alt-tab-macos/package.nix
 +++ b/pkgs/by-name/al/alt-tab-macos/package.nix
-@@ -41,6 +41,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     maintainers = with maintainers; [
+@@ -33,16 +33,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     rev-prefix = "v";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Windows alt-tab on macOS";
+     homepage = "https://alt-tab-macos.netlify.app";
+-    license = licenses.gpl3Plus;
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      donteatoreo
        emilytrau
        Enzime
-+      donteatoreo
+-      donteatoreo
      ];
-     platforms = platforms.darwin;
+-    platforms = platforms.darwin;
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
    };
+ })

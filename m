@@ -1,27 +1,17 @@
-From: "JoanMassachs" <JoanMassachs@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] m1ddc: init at 1.2.0
-Date: Wed, 15 May 2024 09:41:44 +0000
-Message-ID: <310288.rc1601315727@nixpkgs.nixlore.dev>
-In-Reply-To: <310288.rc1601229698@nixpkgs.nixlore.dev>
-References: <310288@nixpkgs.nixlore.dev> <310288.rc1601229698@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Gnome Extension - OpenWeather Refined
+Date: Wed, 15 May 2024 11:52:55 +0000
+Message-ID: <310277.c2112327164@nixpkgs.nixlore.dev>
+In-Reply-To: <310277@nixpkgs.nixlore.dev>
+References: <310277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310288#discussion_r1601315727
-X-GitHub-Login: JoanMassachs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310277#issuecomment-2112327164
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/m1/m1ddc/package.nix b/pkgs/by-name/m1/m1ddc/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    description = ''
-> +      Control external displays using DDC/CI on Apple Silicon Macs
-> +    '';
-> +    homepage = "https://github.com/waydabber/m1ddc";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "m1ddc";
-> +    maintainers = [ lib.maintainers.joanmassachs ];
-> +    platforms = [ "aarch64-darwin" ];
+It seems like this is listed in [`extensions.json`](https://raw.githubusercontent.com/NixOS/nixpkgs/d85ca92dd2ccdd64ea8ad7c1f8fbaf8207f56841/pkgs/desktops/gnome/extensions/extensions.json) but has the same `pname` as the old extension. I guess it needs renaming here: https://github.com/NixOS/nixpkgs/blob/d85ca92dd2ccdd64ea8ad7c1f8fbaf8207f56841/pkgs/desktops/gnome/extensions/extensionRenames.nix
 
-Well, the m1ddc readme says that it does not support Intel Macs, only Apple Silicon Macs. Even if ofborg managed to compile it, I imagine that the tool would not work
+Not sure why it didn't get put in `collisions.json`: https://github.com/NixOS/nixpkgs/blob/d85ca92dd2ccdd64ea8ad7c1f8fbaf8207f56841/pkgs/desktops/gnome/extensions/collisions.json

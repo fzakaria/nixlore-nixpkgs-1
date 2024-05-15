@@ -1,23 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: add support for native FreeBSD
-Date: Wed, 15 May 2024 06:25:19 +0000
-Message-ID: <311777.rc1601010993@nixpkgs.nixlore.dev>
-In-Reply-To: <311777.rc1600786990@nixpkgs.nixlore.dev>
-References: <311777@nixpkgs.nixlore.dev> <311777.rc1600786990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-expand: 1.0.86 -> 1.0.87
+Date: Wed, 15 May 2024 06:26:09 +0000
+Message-ID: <311842.c2111677521@nixpkgs.nixlore.dev>
+In-Reply-To: <311842@nixpkgs.nixlore.dev>
+References: <311842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311777#discussion_r1601010993
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311842#issuecomment-2111677521
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-> @@ -13,7 +13,7 @@
->  , python3
->  , fixDarwinDylibNames
->  , version
-> -, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else null
-> +, cxxabi ? null
-
-I'm not sure what you're referring to - is "with libcxxabi" the consequence of my diff?
+@NixOS/nixpkgs-merge-bot merge

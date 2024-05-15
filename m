@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.pylint: 3.1.0 -> 3.1.1
-Date: Wed, 15 May 2024 08:00:33 +0000
-Message-ID: <311536.merged.1715760033@nixpkgs.nixlore.dev>
-In-Reply-To: <311536@nixpkgs.nixlore.dev>
-References: <311536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
+Date: Wed, 15 May 2024 08:17:05 +0000
+Message-ID: <311299.rc1601169484@nixpkgs.nixlore.dev>
+In-Reply-To: <311299.rc1600566477@nixpkgs.nixlore.dev>
+References: <311299@nixpkgs.nixlore.dev> <311299.rc1600566477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311536
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1601169484
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ffd46cbfefe725733f800da8bc2332b62b7a6b4.
+> diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+> @@ -146,6 +146,27 @@ have a predefined type and string generator already declared under
+> [...]
+> +    The `lib` attribute contains functions to be used in settings, for
+> +    generating special PHP values:
+> +
+> +    `mkRaw phpCode`
+> +
+> +    :   Outputs the given string as raw PHP code
+> +
+> +    `mkMixedArray list set`
+
+What do you mean? The order is `array(<list items>, <keys> => <values>)`.

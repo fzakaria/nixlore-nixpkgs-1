@@ -1,27 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cdemu: updates, fixes and build simplification
-Date: Wed, 15 May 2024 09:44:23 +0000
-Message-ID: <311780.rc1601319174@nixpkgs.nixlore.dev>
-In-Reply-To: <311780.rc1601141979@nixpkgs.nixlore.dev>
-References: <311780@nixpkgs.nixlore.dev> <311780.rc1601141979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gungnir: init at 1.0.8
+Date: Wed, 15 May 2024 09:44:27 +0000
+Message-ID: <311881.c2112053029@nixpkgs.nixlore.dev>
+In-Reply-To: <311881@nixpkgs.nixlore.dev>
+References: <311881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311780#discussion_r1601319174
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311881#issuecomment-2112053029
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/cdemu/base.nix b/pkgs/applications/emulators/cdemu/base.nix
-> @@ -1,12 +1,16 @@
-> [...]
->    src = fetchurl {
->      url = "mirror://sourceforge/cdemu/${pname}-${version}.tar.xz";
-> -    sha256 = pkgSha256;
-> +    inherit sha256;
->    };
-> -  nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ [ pkg-config cmake ];
-> +  nativeBuildInputs = nativeBuildInputs ++ [ pkg-config cmake ];
->    setSourceRoot = ''
-
-yep, turns out that nowadays, the cmake hook does the right thing out of the box
+it goes so fast damn

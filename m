@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polymake: 4.11 -> 4.12
-Date: Wed, 15 May 2024 16:26:23 +0000
-Message-ID: <311829.merged.1715790383@nixpkgs.nixlore.dev>
-In-Reply-To: <311829@nixpkgs.nixlore.dev>
-References: <311829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castxml: remove strict deps; unbreak darwin
+Date: Wed, 15 May 2024 16:27:25 +0000
+Message-ID: <311950.c2112981443@nixpkgs.nixlore.dev>
+In-Reply-To: <311950@nixpkgs.nixlore.dev>
+References: <311950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311829
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311950#issuecomment-2112981443
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 511c13b4d486e9978fc183218cdb757618abcb5b.
+The correct fix should be a patch to the upstream source code, not a workaround.

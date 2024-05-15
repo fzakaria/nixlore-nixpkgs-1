@@ -1,25 +1,53 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
-Date: Wed, 15 May 2024 17:36:28 +0000
-Message-ID: <311763.rc1602018588@nixpkgs.nixlore.dev>
-In-Reply-To: <311763.rc1601504616@nixpkgs.nixlore.dev>
-References: <311763@nixpkgs.nixlore.dev> <311763.rc1601504616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: fix data corruption on shutdown
+Date: Wed, 15 May 2024 17:37:07 +0000
+Message-ID: <311971.rc1602019288@nixpkgs.nixlore.dev>
+In-Reply-To: <311971.rc1601961824@nixpkgs.nixlore.dev>
+References: <311971@nixpkgs.nixlore.dev> <311971.rc1601961824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1602018588
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311971#discussion_r1602019288
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-> @@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optional stdenv.isDarwin CoreServices
->    ++ lib.optional (stdenv.isDarwin && !isMinimalBuild) SystemConfiguration;
->  
-> -  propagatedBuildInputs = lib.optional stdenv.isDarwin ps;
-> +  propagatedBuildInputs = lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) ps;
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -190,5 +190,25 @@ in
+>          );
+>        };
+>      };
+> +
+> +    # K3s doesn't stop containers when service is stopped.
+> +    # On host shutdown, containers are still running and needs to be stopped for avoiding data corruption.
+> +    systemd.services.killall-k3s = {
 
-Looks to be both. However, the place it's used is extremely well isolated and unlikely to change (it's a vendored lib), so we can assuredly just patch it to use an absolute path. This can remove the propagation on Darwin as well.
+Thanks for bringing awareness of the Calico/eBFP use case. I eventually want to use Calico for myself.
 
-I suspect ps is part of stdenv on linux so it is not needed there, so I will make the patch only apply to Darwin | FreeBSD in order to minimize rebuilds.
+> I would suggest we make this possible to use, but optional so that someone could inject their own cleanup script if desired.
+
+The script is handling the default use case for K3s. (Which currently suffers from data loss and corruption if containers aren't gracefully stopped on shutdown.)
+
+Users can already overwrite or disable the script by overwriting `systemd.services.killall-k3s` rule. For example:
+> `systemd.services.killall-k3s = lib.mkForce { };`
+
+But this could be documented. Or if you want it to be a flag, it should be a reversed flag, for disabling this. Since default configuration already require this to avoid data loss as is.
+
+A release note for this addition likely is desirable. Since this is a meaningful change. And should be carefully considered.
+
+For Calico (eBPF based), ideally a solution for it should be documented and codified too.
+
+Are you using Calico?
+What do you think the actual solution for Calico is going to be?
+
+I happen to have 2 other abstractions I use for K3s, `k3s-node` (local to node) and `k3s-cluster` (global to cluster), as NixOS module that is missing from nixpkgs.
+- `k3s-node` configures node services, such as longhorn, NFS, etc. 
+- `k3s-cluster` configures `k3s-node` in each node/host automatically (as defined in cluster configuration).
+
+Any service or feature used in Kubernetes cluster I configure that way.
+
+I wonder, the correct way of approaching this (Calico configuration). (Where should this code go.)
+
+I am not ready to upstream my abstractions yet because it needs clean-up. My queue of to do things for K3s is quite long by now. Just another item... But still, I think, this likely a good direction to go. I just need to polish it so we can debate how acceptable this is for nixpkgs. By that logic, I keep `services.k3s` lean, mimicking upstream configuration patterns. And the services complexity goes to `k3s-node`. This was the result of a debate I had with @euank long ago. This pattern, seems a good pattern. We should be sharing these advances we have. Others will likely find it useful and can also extend it to their needs and we can benefit from mutual contributions/expertise.
+
+(These abstractions being obviously optional.)

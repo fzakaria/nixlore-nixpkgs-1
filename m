@@ -1,33 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: 124.0.6367.201 -> 125.0.6422.60
-Date: Wed, 15 May 2024 13:06:30 +0000
-Message-ID: <311923.rc1601610918@nixpkgs.nixlore.dev>
-In-Reply-To: <311923.patch.b85faff72369@nixpkgs.nixlore.dev>
-References: <311923@nixpkgs.nixlore.dev> <311923.patch.b85faff72369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.14 -> 13.0.15
+Date: Wed, 15 May 2024 13:07:02 +0000
+Message-ID: <311894.r2057961114@nixpkgs.nixlore.dev>
+In-Reply-To: <311894@nixpkgs.nixlore.dev>
+References: <311894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311923#discussion_r1601610918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311894#pullrequestreview-2057961114
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-> @@ -146,10 +146,11 @@ in stdenv.mkDerivation (finalAttrs: {
-> [...]
->        #!/usr/bin/env nix-shell
->        #!nix-shell -i bash -p curl jq common-updater-scripts
-> +      set -euo pipefail
->        url="https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions/all/releases"
-> -      response=$(curl --silent $url)
-> -      version=$(jq ".releases[0].version" --raw-output <<< "$response")
-> -      update-source-version ${finalAttrs.pname} "$version" --ignore-same-hash
-> +      response="$(curl --silent $url)"
+Approved.
 
-```suggestion
-      response="$(curl --silent --fail $url)"
-```
+Result of `nixpkgs-review pr 311894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-you can see the difference with eg ``curl --silent -v https://example.com/test`` ``curl --silent --fail -v https://example.com/test``
+  2 packages built:
 
---fail makes 404 a hard error.
+- mullvad-browser
+- tor-browser
+
+I tested both applications. They seem to work fine.
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>

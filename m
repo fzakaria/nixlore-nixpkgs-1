@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] top-level/all-packages: misc changes to support native FreeBSD
-Date: Wed, 15 May 2024 08:21:17 +0000
-Message-ID: <311789.r2057245367@nixpkgs.nixlore.dev>
-In-Reply-To: <311789@nixpkgs.nixlore.dev>
-References: <311789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datatrove: init at 0.2.0
+Date: Wed, 15 May 2024 08:21:29 +0000
+Message-ID: <311867.c2111874423@nixpkgs.nixlore.dev>
+In-Reply-To: <311867@nixpkgs.nixlore.dev>
+References: <311867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311789#pullrequestreview-2057245367
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311867#issuecomment-2111874423
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is small enough to review in a single PR, but it would still be nice if all the little independent changes in here could be separated into their own commits.
+Shouldn't be this possible automatically?
+
+EDIT: Done!

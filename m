@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] docker_24: 24.0.5 -> 24.0.9
-Date: Thu, 16 May 2024 10:32:47 +0000
-Message-ID: <311958.c2114843432@nixpkgs.nixlore.dev>
-In-Reply-To: <311958@nixpkgs.nixlore.dev>
-References: <311958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: Add ZSTD support
+Date: Thu, 16 May 2024 10:32:48 +0000
+Message-ID: <311979.merged.1715855568@nixpkgs.nixlore.dev>
+In-Reply-To: <311979@nixpkgs.nixlore.dev>
+References: <311979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311958#issuecomment-2114843432
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311979
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-23.11` channel is being blocked by this right now.
+Merged into staging as 034497ac4944e30e3a4f2eaa7ea39d859c4e8c43.

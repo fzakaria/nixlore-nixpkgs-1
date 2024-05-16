@@ -1,17 +1,15 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "Swipe650" <Swipe650@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_radicle-node:_1.0.0-rc.8_=E2=86=92_1.0.0-rc.9?=
-Date: Thu, 16 May 2024 17:47:33 +0000
-Message-ID: <312015.r2061482054@nixpkgs.nixlore.dev>
-In-Reply-To: <312015@nixpkgs.nixlore.dev>
-References: <312015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 5.11.0 -> 5.12.0
+Date: Thu, 16 May 2024 18:02:19 +0000
+Message-ID: <311841.c2115880758@nixpkgs.nixlore.dev>
+In-Reply-To: <311841@nixpkgs.nixlore.dev>
+References: <311841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312015#pullrequestreview-2061482054
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311841#issuecomment-2115880758
+X-GitHub-Login: Swipe650
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+I'm getting the javascript popup error message on 5.12.0

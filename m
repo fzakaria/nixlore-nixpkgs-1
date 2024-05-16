@@ -1,24 +1,27 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] percona: restructure releases according to upstream release policy
-Date: Thu, 16 May 2024 17:07:13 +0000
-Message-ID: <309953.rc1603742390@nixpkgs.nixlore.dev>
-In-Reply-To: <309953.rc1603073328@nixpkgs.nixlore.dev>
-References: <309953@nixpkgs.nixlore.dev> <309953.rc1603073328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bdffont: 0.0.20 -> 0.0.24
+Date: Thu, 16 May 2024 17:16:03 +0000
+Message-ID: <309804.c2115803387@nixpkgs.nixlore.dev>
+In-Reply-To: <309804@nixpkgs.nixlore.dev>
+References: <309804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309953#discussion_r1603742390
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309804#issuecomment-2115803387
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -960,6 +960,8 @@ mapAliases ({
->    pdf2xml = throw "'pdf2xml' was removed: abandoned for years."; # Added 2023-10-22
->    peach = asouldocs; # Added 2022-08-28
->    pentablet-driver = xp-pen-g430-driver; # Added 2022-06-23
-> +  percona-server_8_0 = percona-server_lts; # Added 2024-05-07
-> +  percona-xtrabackup_8_0 = percona-xtrabackup_lts; # Added 2024-05-07
+Result of `nixpkgs-review pr 309804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, the main question is whether we want to keep version-specific aliases for specific LTS versions.
-I've seen that for Oracle MySQL there are currently two LTS versions supported in parallel, 8.0 and 8.4. Let's see how Percona might handle this, then we might even turn the aliasing around, package both 8_0 and 8_4 in parallel, and let `percona_lts` be the alias to one of them that stays stable throughout a release cycle.
+  9 packages built:
+
+- ark-pixel-font
+- python311Packages.bdffont
+- python311Packages.bdffont.dist
+- python311Packages.pixel-font-builder
+- python311Packages.pixel-font-builder.dist
+- python312Packages.bdffont
+- python312Packages.bdffont.dist
+- python312Packages.pixel-font-builder
+- python312Packages.pixel-font-builder.dist

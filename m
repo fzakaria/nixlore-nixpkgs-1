@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.aioairq: 0.3.2 -> 0.4.2
-Date: Thu, 16 May 2024 06:27:14 +0000
-Message-ID: <311962.merged.1715840834@nixpkgs.nixlore.dev>
-In-Reply-To: <311962@nixpkgs.nixlore.dev>
-References: <311962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add thunderbird policies
+Date: Thu, 16 May 2024 06:27:22 +0000
+Message-ID: <311669.rc1602687667@nixpkgs.nixlore.dev>
+In-Reply-To: <311669.patch.70b284d60cbd@nixpkgs.nixlore.dev>
+References: <311669@nixpkgs.nixlore.dev> <311669.patch.70b284d60cbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311669#discussion_r1602687667
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc8c892ea49f2901dc1d7bd2bf1f2e597d84e9ad.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -278,6 +278,7 @@
+>    ./programs/system-config-printer.nix
+>    ./programs/systemtap.nix
+>    ./programs/thefuck.nix
+> +  ./programs/thunderbird.nix
+
+Tiny nit, thunderbird is sorted after thunar. Though the list isn't quite sorted anyway as of now.

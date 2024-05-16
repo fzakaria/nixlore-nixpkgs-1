@@ -1,19 +1,17 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS modules should not set environment variables to executable names available in $PATH
-Date: Thu, 16 May 2024 13:29:46 +0000
-Message-ID: <311207.c2115253620@nixpkgs.nixlore.dev>
-In-Reply-To: <311207@nixpkgs.nixlore.dev>
-References: <311207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hunspellDict.tr_TR: init at 1.1.1
+Date: Thu, 16 May 2024 13:33:24 +0000
+Message-ID: <311416.c2115264198@nixpkgs.nixlore.dev>
+In-Reply-To: <311416@nixpkgs.nixlore.dev>
+References: <311416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311207#issuecomment-2115253620
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311416#issuecomment-2115264198
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > environement variables could contain outdated store path (or even non existing store paths after nix-collect-garbage --delete-old)
-> 
-> Are you sure? My experiment shows that `nix-collect-garbage` keeps all store paths referenced by environment variables.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-my bad, this was my bad assumption on how nix behaves.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3943

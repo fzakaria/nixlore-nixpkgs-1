@@ -1,15 +1,27 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] eduke32: migrate to pkgs/by-name, format with nixfmt-rfc-style, 0-unstable-2024-02-17 -> 0-unstable-2024-07-26, add ion fury and fix wrappers
-Date: Thu, 16 May 2024 07:50:48 +0000
-Message-ID: <311494.c2114308965@nixpkgs.nixlore.dev>
-In-Reply-To: <311494@nixpkgs.nixlore.dev>
-References: <311494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
+Date: Thu, 16 May 2024 07:54:47 +0000
+Message-ID: <311299.c2114324707@nixpkgs.nixlore.dev>
+In-Reply-To: <311299@nixpkgs.nixlore.dev>
+References: <311299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494#issuecomment-2114308965
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#issuecomment-2114324707
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you remove me from maintainers list also?
+> > Can we just omit it for now?
+> 
+> Yes, that is what I meant.
+> 
+> > I think it's ready to merge.
+> 
+> No other input from me, other than the minor preference for moving it to a separate file.
+> 
+> We should probably give @infinisil as a code owner a bit more time to react if they want.
+
+I moved it to separate file, yeah, it's better :)
+
+Got it, thank you!

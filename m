@@ -1,13 +1,13 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "bwkam" <bwkam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Thu, 16 May 2024 20:56:33 +0000
-Message-ID: <310701.rc1604030741@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 21:01:09 +0000
+Message-ID: <310701.rc1604035232@nixpkgs.nixlore.dev>
 In-Reply-To: <310701.rc1603785128@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev> <310701.rc1603785128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1604030741
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1604035232
+X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "zotify";
 > +    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
 
-Putting a comment explaining that then would probably be good, even if it's just "Repository has no version tags."
+Done :+1:

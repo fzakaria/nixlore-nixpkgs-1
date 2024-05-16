@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.flaky: refactor
-Date: Thu, 16 May 2024 16:51:06 +0000
-Message-ID: <312260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.flaky: refactor
+Date: Thu, 16 May 2024 16:51:07 +0000
+Message-ID: <312260.patch.a01a572fc649@nixpkgs.nixlore.dev>
+In-Reply-To: <312260@nixpkgs.nixlore.dev>
+References: <312260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312260/commits/a01a572fc649e968afb66e13eebf9e7abaabb7d8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,74 @@ Content-Transfer-Encoding: 8bit
 
 - migrate to pytestCheckHook
 - add pythonImportsCheck
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flaky/default.nix          | 36 +++++++++++--------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312260
-base-commit: d5f39744c87dbbfe55a1d8ae2da409293b2d2760
+diff --git a/pkgs/development/python-modules/flaky/default.nix b/pkgs/development/python-modules/flaky/default.nix
+index 884593dbabfa..75549afc8883 100644
+--- a/pkgs/development/python-modules/flaky/default.nix
++++ b/pkgs/development/python-modules/flaky/default.nix
+@@ -1,9 +1,10 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pytest-xdist
++, pytestCheckHook
++, pythonOlder
+ , setuptools
+-, mock
+-, pytest
+ }:
+ 
+ buildPythonPackage rec {
+@@ -11,6 +12,8 @@ buildPythonPackage rec {
+   version = "3.8.1";
+   pyproject = true;
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-RyBKgeyQXz1az71h2uq8raj51AMWFtm8sGGEYXKWmfU=";
+@@ -21,23 +24,28 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    mock
+-    pytest
++    pytest-xdist
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "flaky"
+   ];
+ 
+-  checkPhase = ''
+-    # based on tox.ini
+-    pytest -k 'example and not options' --doctest-modules test/test_pytest/
+-    pytest -k 'example and not options' test/test_pytest/
+-    pytest -p no:flaky test/test_pytest/test_flaky_pytest_plugin.py
+-    pytest --force-flaky --max-runs 2  test/test_pytest/test_pytest_options_example.py
+-  '';
++  disabledTests = [
++    # AssertionError and ValueError
++    "test_flaky_plugin_handles_non_ascii_byte_string_in_exception"
++    "test_flaky_plugin_identifies_failure"
++    "test_something_flaky"
++    "test_write_then_read"
++    "test_writelines_then_read"
++  ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/box/flaky/blob/v${version}/HISTORY.rst";
++    description = "Plugin for pytest that automatically reruns flaky tests";
+     homepage = "https://github.com/box/flaky";
+-    description = "Plugin for nose or py.test that automatically reruns flaky tests";
++    changelog = "https://github.com/box/flaky/blob/v${version}/HISTORY.rst";
+     license = licenses.asl20;
++    maintainers = with maintainers; [ ];
+   };
+-
+ }

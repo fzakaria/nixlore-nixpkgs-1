@@ -1,15 +1,31 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ironicclient: 5.5.0 -> 5.6.0
-Date: Thu, 16 May 2024 16:56:29 +0000
-Message-ID: <310075.merged.1715878589@nixpkgs.nixlore.dev>
-In-Reply-To: <310075@nixpkgs.nixlore.dev>
-References: <310075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Ghidra extensions
+Date: Thu, 16 May 2024 20:20:01 +0000
+Message-ID: <310343.rc1603982324@nixpkgs.nixlore.dev>
+In-Reply-To: <310343.patch.a44a2981efcd@nixpkgs.nixlore.dev>
+References: <310343@nixpkgs.nixlore.dev> <310343.patch.a44a2981efcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310075
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#discussion_r1603982324
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9202f18707f527c910ad9f8c37e13cf428b16b92.
+> diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+> @@ -152,9 +192,17 @@ in stdenv.mkDerivation {
+> [...]
+>        --prefix PATH : ${lib.makeBinPath [ openjdk17 ]}
+>    '';
+>  
+> +  passthru = {
+> +    inherit releaseName distroPrefix;
+> +    inherit (ghidra-extensions) buildGhidraExtension buildGhidraScripts;
+> +
+> +    withExtensions = callPackage ./with-extensions.nix { };
+
+this has broken recursion structure, i think this should fix it
+
+```suggestion
+    withExtensions = callPackage ./with-extensions.nix { ghidra = finalAttrs.finalPackage; };
+```

@@ -1,15 +1,27 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsemixer: fix darwin libpulseaudio reference
-Date: Thu, 16 May 2024 01:48:59 +0000
-Message-ID: <309150.merged.1715824139@nixpkgs.nixlore.dev>
-In-Reply-To: <309150@nixpkgs.nixlore.dev>
-References: <309150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckstation: 0.1-6292 -> 0.1-6658
+Date: Thu, 16 May 2024 04:26:46 +0000
+Message-ID: <309064.rc1602588059@nixpkgs.nixlore.dev>
+In-Reply-To: <309064.rc1601627778@nixpkgs.nixlore.dev>
+References: <309064@nixpkgs.nixlore.dev> <309064.rc1601627778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309150
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309064#discussion_r1602588059
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e243ea85ce6f1d945723bb0003a1fb1a6ed1dbf6.
+> diff --git a/pkgs/by-name/du/duckstation/package.nix b/pkgs/by-name/du/duckstation/package.nix
+> @@ -57,27 +65,34 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  qtWrapperArgs =
+> +    let
+> +      libPath = lib.makeLibraryPath ([
+> +        vulkan-loader
+> +      ] ++ cubeb.passthru.backendLibs);
+> +    in [
+> +      "--prefix LD_LIBRARY_PATH : ${libPath}"
+> +    ];
+
+I split this in a separate commit.

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: refactor cross-compilation tests
-Date: Thu, 16 May 2024 13:53:07 +0000
-Message-ID: <312213.c2115316713@nixpkgs.nixlore.dev>
-In-Reply-To: <312213@nixpkgs.nixlore.dev>
-References: <312213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: support UAPI Version Format in IMAGE_VERSION field
+Date: Thu, 16 May 2024 13:54:24 +0000
+Message-ID: <312212.r2060853395@nixpkgs.nixlore.dev>
+In-Reply-To: <312212@nixpkgs.nixlore.dev>
+References: <312212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312213#issuecomment-2115316713
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312212#pullrequestreview-2060853395
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3944
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>

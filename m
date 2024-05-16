@@ -1,20 +1,17 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.0.36 -> 0.0.37
-Date: Thu, 16 May 2024 11:27:04 +0000
-Message-ID: <312162.c2114971142@nixpkgs.nixlore.dev>
-In-Reply-To: <312162@nixpkgs.nixlore.dev>
-References: <312162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.8.2 -> 1.8.4
+Date: Thu, 16 May 2024 11:27:05 +0000
+Message-ID: <312114.r2060454359@nixpkgs.nixlore.dev>
+In-Reply-To: <312114@nixpkgs.nixlore.dev>
+References: <312114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312162#issuecomment-2114971142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312114#pullrequestreview-2060454359
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- rio
-- rio.terminfo
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

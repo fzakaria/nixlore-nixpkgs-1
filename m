@@ -1,27 +1,29 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bdffont: 0.0.20 -> 0.0.24
-Date: Thu, 16 May 2024 17:16:03 +0000
-Message-ID: <309804.c2115803387@nixpkgs.nixlore.dev>
-In-Reply-To: <309804@nixpkgs.nixlore.dev>
-References: <309804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tatsu: 5.12.0 -> 5.12.1
+Date: Thu, 16 May 2024 17:17:07 +0000
+Message-ID: <309776.c2115804994@nixpkgs.nixlore.dev>
+In-Reply-To: <309776@nixpkgs.nixlore.dev>
+References: <309776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309804#issuecomment-2115803387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309776#issuecomment-2115804994
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 309776` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  9 packages built:
+  4 packages failed to build:
 
-- ark-pixel-font
-- python311Packages.bdffont
-- python311Packages.bdffont.dist
-- python311Packages.pixel-font-builder
-- python311Packages.pixel-font-builder.dist
-- python312Packages.bdffont
-- python312Packages.bdffont.dist
-- python312Packages.pixel-font-builder
-- python312Packages.pixel-font-builder.dist
+- python311Packages.ics
+- python311Packages.ics.dist
+- python312Packages.ics
+- python312Packages.ics.dist
+
+  4 packages built:
+
+- python311Packages.tatsu
+- python311Packages.tatsu.dist
+- python312Packages.tatsu
+- python312Packages.tatsu.dist

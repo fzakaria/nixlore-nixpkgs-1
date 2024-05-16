@@ -1,77 +1,39 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] pythonCatchConflictsHook: cleanup due to visiting each path once
-Date: Thu, 16 May 2024 05:42:54 +0000
-Message-ID: <312133.patch.7f14d675a7e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] pythonCatchConflictsHook: split propagated-build-inputs on runs of whitespace
+Date: Thu, 16 May 2024 05:42:55 +0000
+Message-ID: <312133.patch.f9de72f24776@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/7f14d675a7e1e2bdef3c9c1b6f83c42474715e51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/f9de72f24776538e7e2243f54ab46f3e3a921ab5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that we only visit each path once, a few things can be simplified.
-We no longer have to keep a list of different dependency chains leading
-to a package, since only one chain will ever be found. Also, the already
-visited check also takes care of cycles, so the other cycle check can be
-removed.
+Currently, nix-support/propagated-build-inputs is parsed by splitting on
+a single space. This means that if this file contains multiple spaces
+separating two paths, the build_inputs list will end up containing an
+empty string.
+
+Instead, call split() with no arguments, which splits on runs of
+whitespace and also ignores whitespace at the beginning and end of the
+string, eliminating the need for strip().
 ---
- .../python/catch_conflicts/catch_conflicts.py | 20 +++++++------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ .../interpreters/python/catch_conflicts/catch_conflicts.py      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-index 648fec015903..cb2bd56c71d5 100644
+index cb2bd56c71d5..4713cfb7026e 100644
 --- a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
 +++ b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-@@ -5,7 +5,7 @@ import sys
- import os
- from typing import Dict, List, Set, Tuple
- do_abort: bool = False
--packages: Dict[str, Dict[str, List[Dict[str, List[str]]]]] = collections.defaultdict(list)
-+packages: Dict[str, Dict[str, Dict[str, List[str]]]] = collections.defaultdict(dict)
- found_paths: Set[Path] = set()
- out_path: Path = Path(os.getenv("out"))
- version: Tuple[int, int] = sys.version_info
-@@ -32,14 +32,10 @@ def describe_parents(parents: List[str]) -> str:
- 
- # inserts an entry into 'packages'
- def add_entry(name: str, version: str, store_path: str, parents: List[str]) -> None:
--    if name not in packages:
--        packages[name] = {}
--    if store_path not in packages[name]:
--        packages[name][store_path] = []
--    packages[name][store_path].append(dict(
-+    packages[name][store_path] = dict(
-         version=version,
-         parents=parents,
--    ))
-+    )
- 
- 
- # transitively discover python dependencies and store them in 'packages'
-@@ -64,8 +60,7 @@ def find_packages(store_path: Path, site_packages_path: str, parents: List[str])
+@@ -58,7 +58,7 @@ def find_packages(store_path: Path, site_packages_path: str, parents: List[str])
+     # recursively add dependencies
+     if propagated_build_inputs.exists():
          with open(propagated_build_inputs, "r") as f:
-             build_inputs: List[str] = f.read().strip().split(" ")
+-            build_inputs: List[str] = f.read().strip().split(" ")
++            build_inputs: List[str] = f.read().split()
              for build_input in build_inputs:
--                if build_input not in parents:
--                    find_packages(Path(build_input), site_packages_path, parents + [build_input])
-+                find_packages(Path(build_input), site_packages_path, parents + [build_input])
+                 find_packages(Path(build_input), site_packages_path, parents + [build_input])
  
- 
- find_packages(out_path, site_packages_path, [f"this derivation: {out_path}"])
-@@ -75,10 +70,9 @@ for name, store_paths in packages.items():
-     if len(store_paths) > 1:
-         do_abort = True
-         print("Found duplicated packages in closure for dependency '{}': ".format(name))
--        for store_path, candidates in store_paths.items():
--            for candidate in candidates:
--                print(f"  {name} {candidate['version']} ({store_path})")
--                print(describe_parents(candidate['parents']))
-+        for store_path, candidate in store_paths.items():
-+            print(f"  {name} {candidate['version']} ({store_path})")
-+            print(describe_parents(candidate['parents']))
- 
- # fail if duplicates were found
- if do_abort:

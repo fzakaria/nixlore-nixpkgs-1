@@ -1,47 +1,38 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] google-chrome: add update-script
-Date: Thu, 16 May 2024 06:14:09 +0000
-Message-ID: <312136.patch.afb9014937e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] google-chrome: increase safety of update-script
+Date: Thu, 16 May 2024 06:14:10 +0000
+Message-ID: <312136.patch.6fbc4e0bfac3@nixpkgs.nixlore.dev>
 In-Reply-To: <312136@nixpkgs.nixlore.dev>
 References: <312136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312136/commits/afb9014937e9bfb05f00f5b733152304bb19f435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312136/commits/6fbc4e0bfac3f51779f3bc067fa956c953fed179
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d95e9bf3a61395f00b18379d9fb6388d3e6645f9)
+(cherry picked from commit 751f923d7a4354661a5a23411fa6c3a7e498154b)
 ---
- pkgs/by-name/go/google-chrome/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/go/google-chrome/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index d31d5bafe09b..ff54ecddd68e 100644
+index ff54ecddd68e..f0ad77a2bfcf 100644
 --- a/pkgs/by-name/go/google-chrome/package.nix
 +++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, patchelf, makeWrapper, fetchurl
-+{ lib, stdenv, patchelf, makeWrapper, fetchurl, writeScript
+@@ -146,10 +146,11 @@ in stdenv.mkDerivation (finalAttrs: {
+     updateScript = writeScript "update-google-chrome.sh" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p curl jq common-updater-scripts
++      set -euo pipefail
+       url="https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions/all/releases"
+-      response=$(curl --silent $url)
+-      version=$(jq ".releases[0].version" --raw-output <<< "$response")
+-      update-source-version ${finalAttrs.pname} "$version" --ignore-same-hash
++      response="$(curl --silent --fail $url)"
++      version="$(jq ".releases[0].version" --raw-output <<< $response)"
++      update-source-version ${finalAttrs.pname} $version --ignore-same-hash
+     '';
+   };
  
- # Linked dynamic libraries.
- , glib, fontconfig, freetype, pango, cairo, libX11, libXi, atk, nss, nspr
-@@ -142,6 +142,17 @@ in stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru = {
-+    updateScript = writeScript "update-google-chrome.sh" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p curl jq common-updater-scripts
-+      url="https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions/all/releases"
-+      response=$(curl --silent $url)
-+      version=$(jq ".releases[0].version" --raw-output <<< "$response")
-+      update-source-version ${finalAttrs.pname} "$version" --ignore-same-hash
-+    '';
-+  };
-+
-   meta = {
-     description = "A freeware web browser developed by Google";
-     homepage = "https://www.google.com/chrome/browser/";

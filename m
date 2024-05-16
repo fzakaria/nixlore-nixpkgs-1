@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 6.8 -> 6.9
-Date: Thu, 16 May 2024 12:24:27 +0000
-Message-ID: <311977.c2115110302@nixpkgs.nixlore.dev>
-In-Reply-To: <311977@nixpkgs.nixlore.dev>
-References: <311977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fooyin: init at 0.4.1
+Date: Thu, 16 May 2024 12:32:25 +0000
+Message-ID: <311879.rc1603260146@nixpkgs.nixlore.dev>
+In-Reply-To: <311879.patch.317d2051ca6d@nixpkgs.nixlore.dev>
+References: <311879@nixpkgs.nixlore.dev> <311879.patch.317d2051ca6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311977#issuecomment-2115110302
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311879#discussion_r1603260146
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #312189
+> diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +, pipewire
+> +, taglib
+> +, zlib
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "fooyin";
+> +  version = "0.4.1";
+
+```suggestion
+  version = "0.4.2";
+```

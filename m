@@ -1,43 +1,62 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "freekvh" <freekvh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eza: 0.18.15 -> 0.18.16
-Date: Thu, 16 May 2024 14:45:08 +0000
-Message-ID: <312228.patch.8360081bed09@nixpkgs.nixlore.dev>
-In-Reply-To: <312228@nixpkgs.nixlore.dev>
-References: <312228@nixpkgs.nixlore.dev>
+Subject: Incus containers nor VMs have networking
+Date: Thu, 16 May 2024 14:45:59 +0000
+Message-ID: <312229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312228/commits/8360081bed094790756c39f6350251fd275ccd53
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312229
+X-GitHub-Login: freekvh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- pkgs/by-name/ez/eza/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Creating incus container or VMs works but they can't access the internet
 
-diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-index 6080850add19..2eb046cf6943 100644
---- a/pkgs/by-name/ez/eza/package.nix
-+++ b/pkgs/by-name/ez/eza/package.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "eza";
--  version = "0.18.15";
-+  version = "0.18.16";
- 
-   src = fetchFromGitHub {
-     owner = "eza-community";
-     repo = "eza";
-     rev = "v${version}";
--    hash = "sha256-8Kv2jDWb1HDjxeGZ36btQM/b+lx3yKkkvMxDyzmMUvw=";
-+    hash = "sha256-VaQLPQseLgxzDMnlMsfh5XGhjNYIBrMDBm2JsY2Gou4=";
-   };
- 
--  cargoHash = "sha256-xV1pa2vQwB9u7KUMiTawuVSgg7fmxOUxz6tFsyXak8o=";
-+  cargoHash = "sha256-zxIGYNdgAJQHng1jfaJPwAlbflJi0W5osAf5F2Is0ws=";
- 
-   nativeBuildInputs = [ cmake pkg-config installShellFiles pandoc ];
-   buildInputs = [ zlib ]
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install incus according to instructions: https://linuxcontainers.org/incus/docs/main/installing/ (click NixOS)
+2. Start an Ubuntu 24.04 VM: `incus launch images:ubuntu/24.04 ubuntu-2404 --vm`
+3. Enter the VM: `incus exec ubuntu-2404 -- bash`
+4. Ping google `ping google.com`
+5. See result: `ping: google.com: Temporary failure in name resolution`
+
+### Expected behavior
+There is no network connection, no IPv4 address, I expect to be able to ping other machines
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+The problem is descibed in the Incus repo here but the conclusion is that there is something NixOS specific that is not working: https://github.com/lxc/incus/issues/525
+
+### Notify maintainers
+
+@aanderse
+@adamcstephens
+@jnsgruk
+@megheaiulian
+@mkg20001
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.90, NixOS, 23.11 (Tapir), 23.11.7122.9ddcaffecdf0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312229

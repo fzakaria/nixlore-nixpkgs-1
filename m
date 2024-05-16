@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Thu, 16 May 2024 17:23:42 +0000
-Message-ID: <310701.r2061433329@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 17:35:47 +0000
+Message-ID: <310701.c2115835679@nixpkgs.nixlore.dev>
 In-Reply-To: <310701@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#pullrequestreview-2061433329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#issuecomment-2115835679
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Last thing, did you use `nixfmt-rfc-style` to format the new files you're introducing?

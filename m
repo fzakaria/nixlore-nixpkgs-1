@@ -1,73 +1,130 @@
 From: =?utf-8?q?Cl=C3=A9ment?= <clement2104.boillot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] sfml: fix pkg-config
-Date: Thu, 16 May 2024 09:03:00 +0000
-Message-ID: <312161.patch.2221cab9a3c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] sfml: fix pkg-config
+Date: Thu, 16 May 2024 09:03:01 +0000
+Message-ID: <312161.patch.2c67068660bf@nixpkgs.nixlore.dev>
 In-Reply-To: <312161@nixpkgs.nixlore.dev>
 References: <312161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161/commits/2221cab9a3c50ebe41b77b6e40e35473e3ad42d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161/commits/2c67068660bfe79a16e041c0908bdad1bfb0e1f5
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sf/sfml/CMakeLists.txt-pkgconfig.patch        | 14 ++++++++++++++
- pkgs/by-name/sf/sfml/package.nix                  | 15 ++++++++++++++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/sf/sfml/CMakeLists.txt-pkgconfig.patch
+ pkgs/by-name/cs/csfml/package.nix     |  6 +-
+ pkgs/by-name/cs/csfml/pkgconfig.patch | 87 +++++++++++++++++++++++++++
+ 2 files changed, 89 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/cs/csfml/pkgconfig.patch
 
-diff --git a/pkgs/by-name/sf/sfml/CMakeLists.txt-pkgconfig.patch b/pkgs/by-name/sf/sfml/CMakeLists.txt-pkgconfig.patch
-new file mode 100644
-index 000000000000..c8e36750419d
---- /dev/null
-+++ b/pkgs/by-name/sf/sfml/CMakeLists.txt-pkgconfig.patch
-@@ -0,0 +1,14 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index fc9a268e..512eb6a7 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -301,6 +301,9 @@ endif()
-+ sfml_set_option(SFML_INSTALL_PKGCONFIG_FILES ${SFML_INSTALL_PKGCONFIG_DEFAULT} BOOL "TRUE to automatically install pkg-config files so other projects can find SFML")
-+ 
-+ if(SFML_INSTALL_PKGCONFIG_FILES)
-++    file(RELATIVE_PATH SFML_RELATIVE_INSTALL_LIBDIR ${CMAKE_INSTALL_PREFIX} ${CMAKE_INSTALL_FULL_LIBDIR})
-++    set(SFML_PKGCONFIG_DIR "/${SFML_RELATIVE_INSTALL_LIBDIR}/pkgconfig")
-++
-+     sfml_set_option(SFML_PKGCONFIG_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}/${SFML_PKGCONFIG_DIR}" PATH "Install directory for SFML's pkg-config .pc files")
-+ 
-+     foreach(sfml_module IN ITEMS all system window graphics audio network)
-diff --git a/pkgs/by-name/sf/sfml/package.nix b/pkgs/by-name/sf/sfml/package.nix
-index 24fd39a5b54e..38cd27fe151e 100644
---- a/pkgs/by-name/sf/sfml/package.nix
-+++ b/pkgs/by-name/sf/sfml/package.nix
-@@ -16,6 +16,7 @@
-   xcbutilimage,
-   darwin,
-   libXcursor,
-+  fetchpatch,
- }:
+diff --git a/pkgs/by-name/cs/csfml/package.nix b/pkgs/by-name/cs/csfml/package.nix
+index c0952eec2a35..e0ed03b7a49f 100644
+--- a/pkgs/by-name/cs/csfml/package.nix
++++ b/pkgs/by-name/cs/csfml/package.nix
+@@ -19,10 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -62,7 +63,19 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DSFML_MISC_INSTALL_PREFIX=share/SFML"
-     "-DSFML_BUILD_FRAMEWORKS=no"
-     "-DSFML_USE_SYSTEM_DEPS=yes"
--    "-DSFML_PKGCONFIG_INSTALL_PREFIX=share/pkgconfig"
-+  ];
-+
-+  patches = [
-+    # Fix pkg-config
-+    # See https://github.com/SFML/SFML/issues/2815
-+    # Also, too much changes in CMakeLists.txt and changelog.md,
-+    # so we patchin cmake ourself
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/SFML/SFML/pull/2835.patch";
-+      hash = "sha256-kdOAXR9YPQllx64z9dgwCV+vy0cJvIsZZboZKFc4Q8Q=";
-+      excludes = [ "changelog.md" "CMakeLists.txt" ];
-+    })
-+    ./CMakeLists.txt-pkgconfig.patch
-   ];
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ sfml ];
+-  cmakeFlags = [
+-    "-DCMAKE_MODULE_PATH=${sfml}/share/SFML/cmake/Modules/"
+-    "-DCSFML_PKGCONFIG_INSTALL_PREFIX=share/pkgconfig"
+-  ];
++  cmakeFlags = [ "-DCMAKE_MODULE_PATH=${sfml}/share/SFML/cmake/Modules/" ];
++  patches = [ ./pkgconfig.patch ];
  
    meta = {
+     homepage = "https://www.sfml-dev.org/";
+diff --git a/pkgs/by-name/cs/csfml/pkgconfig.patch b/pkgs/by-name/cs/csfml/pkgconfig.patch
+new file mode 100644
+index 000000000000..1fb62d1940cf
+--- /dev/null
++++ b/pkgs/by-name/cs/csfml/pkgconfig.patch
+@@ -0,0 +1,87 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index fdf29f5..b0b456a 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -76,7 +76,9 @@ endif()
++ csfml_set_option(CSFML_INSTALL_PKGCONFIG_FILES ${CSFML_INSTALL_PKGCONFIG_DEFAULT} BOOL "TRUE to automatically install pkg-config files so other projects can find SFML")
++ 
++ if(CSFML_INSTALL_PKGCONFIG_FILES)
++-    csfml_set_option(CSFML_PKGCONFIG_INSTALL_DIR "${CSFML_PKGCONFIG_DIR}" PATH "Install directory for CSFML's pkg-config .pc files")
+++    file(RELATIVE_PATH CSFML_RELATIVE_INSTALL_LIBDIR ${CMAKE_INSTALL_PREFIX} ${CMAKE_INSTALL_FULL_LIBDIR})
+++    set(CSFML_PKGCONFIG_DIR "/${CSFML_RELATIVE_INSTALL_LIBDIR}/pkgconfig")
+++    csfml_set_option(CSFML_PKGCONFIG_INSTALL_DIR "${CMAKE_INSTALL_PREFIX}/${CSFML_PKGCONFIG_DIR}" PATH "Install directory for CSFML's pkg-config .pc files")
++ 
++     foreach(csfml_module IN ITEMS all system window graphics audio network)
++         configure_file(
++diff --git a/tools/pkg-config/csfml-all.pc.in b/tools/pkg-config/csfml-all.pc.in
++index 61e0d3e..bebe44c 100644
++--- a/tools/pkg-config/csfml-all.pc.in
+++++ b/tools/pkg-config/csfml-all.pc.in
++@@ -1,6 +1,6 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++ exec_prefix=${prefix}
++-libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+++libdir=${exec_prefix}/@SFML_RELATIVE_INSTALL_LIBDIR@
++ includedir=${prefix}/include
++ 
++ Name: CSFML-all
++diff --git a/tools/pkg-config/csfml-audio.pc.in b/tools/pkg-config/csfml-audio.pc.in
++index 4a5391b..3946fce 100644
++--- a/tools/pkg-config/csfml-audio.pc.in
+++++ b/tools/pkg-config/csfml-audio.pc.in
++@@ -1,6 +1,6 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++ exec_prefix=${prefix}
++-libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+++libdir=${exec_prefix}/@SFML_RELATIVE_INSTALL_LIBDIR@
++ includedir=${prefix}/include
++ 
++ Name: CSFML-audio
++diff --git a/tools/pkg-config/csfml-graphics.pc.in b/tools/pkg-config/csfml-graphics.pc.in
++index aee20e0..d05b026 100644
++--- a/tools/pkg-config/csfml-graphics.pc.in
+++++ b/tools/pkg-config/csfml-graphics.pc.in
++@@ -1,6 +1,6 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++ exec_prefix=${prefix}
++-libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+++libdir=${exec_prefix}/@SFML_RELATIVE_INSTALL_LIBDIR@
++ includedir=${prefix}/include
++ 
++ Name: CSFML-graphics
++diff --git a/tools/pkg-config/csfml-network.pc.in b/tools/pkg-config/csfml-network.pc.in
++index 7dcaecb..9a5b950 100644
++--- a/tools/pkg-config/csfml-network.pc.in
+++++ b/tools/pkg-config/csfml-network.pc.in
++@@ -1,6 +1,6 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++ exec_prefix=${prefix}
++-libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+++libdir=${exec_prefix}/@SFML_RELATIVE_INSTALL_LIBDIR@
++ includedir=${prefix}/include
++ 
++ Name: CSFML-network
++diff --git a/tools/pkg-config/csfml-system.pc.in b/tools/pkg-config/csfml-system.pc.in
++index 71b5e1f..80f63ba 100644
++--- a/tools/pkg-config/csfml-system.pc.in
+++++ b/tools/pkg-config/csfml-system.pc.in
++@@ -1,6 +1,6 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++ exec_prefix=${prefix}
++-libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+++libdir=${exec_prefix}/@SFML_RELATIVE_INSTALL_LIBDIR@
++ includedir=${prefix}/include
++ 
++ Name: CSFML-system
++diff --git a/tools/pkg-config/csfml-window.pc.in b/tools/pkg-config/csfml-window.pc.in
++index 6672372..02bc751 100644
++--- a/tools/pkg-config/csfml-window.pc.in
+++++ b/tools/pkg-config/csfml-window.pc.in
++@@ -1,6 +1,6 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++ exec_prefix=${prefix}
++-libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+++libdir=${exec_prefix}/@SFML_RELATIVE_INSTALL_LIBDIR@
++ includedir=${prefix}/include
++ 
++ Name: CSFML-window

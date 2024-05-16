@@ -1,17 +1,22 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/printers: fix `ppdOptions` of ensured printers
-Date: Thu, 16 May 2024 19:36:12 +0000
-Message-ID: <312261.r2061722856@nixpkgs.nixlore.dev>
-In-Reply-To: <312261@nixpkgs.nixlore.dev>
-References: <312261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: fix suda-vim and update
+Date: Thu, 16 May 2024 19:48:14 +0000
+Message-ID: <312245.rc1603952226@nixpkgs.nixlore.dev>
+In-Reply-To: <312245.patch.c1e22a9eb32a@nixpkgs.nixlore.dev>
+References: <312245@nixpkgs.nixlore.dev> <312245.patch.c1e22a9eb32a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312261#pullrequestreview-2061722856
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312245#discussion_r1603952226
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+> @@ -414,12 +414,12 @@
+>    };
+>    diff = buildGrammar {
+>      language = "diff";
+> -    version = "0.0.0+rev=710e881";
 
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+How did you generate this?

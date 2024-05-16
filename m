@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-shell-innovation: 8.3.0 -> 8.4.0
-Date: Thu, 16 May 2024 09:15:58 +0000
-Message-ID: <311967.merged.1715850958@nixpkgs.nixlore.dev>
-In-Reply-To: <311967@nixpkgs.nixlore.dev>
-References: <311967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: Fix build on native FreeBSD
+Date: Thu, 16 May 2024 09:16:32 +0000
+Message-ID: <311788.rc1602950086@nixpkgs.nixlore.dev>
+In-Reply-To: <311788.rc1602794648@nixpkgs.nixlore.dev>
+References: <311788@nixpkgs.nixlore.dev> <311788.rc1602794648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311967
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311788#discussion_r1602950086
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e36a098b21f80af4f8ca1335d48a495049a60f18.
+> diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+> @@ -40,7 +40,7 @@ stdenv.mkDerivation {
+>  
+>    # ncurses is required to build `makedoc'
+>    # this feature is introduced by the ./cross-tools-flags.patch
+> -  NATIVE_TOOLS_CFLAGS = if crossBuildTools then "-I${getDev buildPackages.ncurses}/include" else null;
+> +  NATIVE_TOOLS_CFLAGS = lib.optionals crossBuildTools [ "-I${getDev buildPackages.ncurses}/include" ];
+
+Oh, oops. I didn't realize that's not how it started...

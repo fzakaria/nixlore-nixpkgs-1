@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipaste: init at 2.9-Beta2
-Date: Thu, 16 May 2024 23:19:47 +0000
-Message-ID: <311358.c2116363475@nixpkgs.nixlore.dev>
-In-Reply-To: <311358@nixpkgs.nixlore.dev>
-References: <311358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icomoon-feather: init at 0-unstable-2024-05-12
+Date: Thu, 16 May 2024 23:22:13 +0000
+Message-ID: <311170.c2116365376@nixpkgs.nixlore.dev>
+In-Reply-To: <311170@nixpkgs.nixlore.dev>
+References: <311170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311358#issuecomment-2116363475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311170#issuecomment-2116365376
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

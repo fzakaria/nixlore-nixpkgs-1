@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datatrove: init at 0.2.0
-Date: Thu, 16 May 2024 07:41:46 +0000
-Message-ID: <311867.c2114292468@nixpkgs.nixlore.dev>
-In-Reply-To: <311867@nixpkgs.nixlore.dev>
-References: <311867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.types-ujson: 5.9.0.0 -> 5.10.0.20240515
+Date: Thu, 16 May 2024 07:44:33 +0000
+Message-ID: <312025.r2059859372@nixpkgs.nixlore.dev>
+In-Reply-To: <312025@nixpkgs.nixlore.dev>
+References: <312025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311867#issuecomment-2114292468
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312025#pullrequestreview-2059859372
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1641
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

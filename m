@@ -1,13 +1,13 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "bwkam" <bwkam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Thu, 16 May 2024 19:20:08 +0000
-Message-ID: <310701.rc1603924096@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 19:34:10 +0000
+Message-ID: <310701.rc1603937520@nixpkgs.nixlore.dev>
 In-Reply-To: <310701.rc1603786394@nixpkgs.nixlore.dev>
 References: <310701@nixpkgs.nixlore.dev> <310701.rc1603786394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1603924096
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1603937520
+X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    substituteInPlace ./setup.cfg --replace-fail "protobuf==3.20.1" "protobuf"
 
-You need to add `python3Packages.pythonRelaxDepsHook` to `nativeBuildInputs` and set `pythonRelaxDeps = [ "protobuf" ];`
+~It's working now~, I didn't know you had to add it to `nativeBuildInputs`, thanks! I'll modify it now.
+Edit: oops I forgot to remove the substitute line

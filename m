@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OfBorg is unable to build mpv 0.38.0
-Date: Thu, 16 May 2024 04:09:03 +0000
-Message-ID: <311467.closed.1715832543@nixpkgs.nixlore.dev>
-In-Reply-To: <311467@nixpkgs.nixlore.dev>
-References: <311467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/mediamtx: make more robust, reformat
+Date: Thu, 16 May 2024 05:57:51 +0000
+Message-ID: <311479.merged.1715839071@nixpkgs.nixlore.dev>
+In-Reply-To: <311479@nixpkgs.nixlore.dev>
+References: <311479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311467
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311479
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 389408695ea58bb517d43090cf81df36fc479108.

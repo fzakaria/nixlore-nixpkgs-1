@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Astavie" <Astavie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lektor: 3.4.0b8 -> 3.4.0b12
-Date: Thu, 16 May 2024 08:43:57 +0000
-Message-ID: <311756.c2114527062@nixpkgs.nixlore.dev>
-In-Reply-To: <311756@nixpkgs.nixlore.dev>
-References: <311756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ols: 0-unstable-2024-05-06 -> 0-unstable-2024-05-11
+Date: Thu, 16 May 2024 08:46:43 +0000
+Message-ID: <312022.r2060028729@nixpkgs.nixlore.dev>
+In-Reply-To: <312022@nixpkgs.nixlore.dev>
+References: <312022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311756#issuecomment-2114527062
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312022#pullrequestreview-2060028729
+X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tests/demo-project/content/icc-profile-test/{LICENSE,license}.txt` cause a hash mismatch on case-insensitive file systems. I'll see what I can do.
+Approved.
+
+Reviewed-by: Astavie <Astavie@users.noreply.github.com>

@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ft2-clone: 1.83 -> 1.84
-Date: Thu, 16 May 2024 08:22:32 +0000
-Message-ID: <312156.patch.a58d22ac04f2@nixpkgs.nixlore.dev>
-In-Reply-To: <312156@nixpkgs.nixlore.dev>
-References: <312156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.langchain-text-splitters: 0.0.1 -> 0.0.2, python312Packages.langsmith: 0.1.57 -> 0.1.59
+Date: Thu, 16 May 2024 08:24:09 +0000
+Message-ID: <312152.c2114448347@nixpkgs.nixlore.dev>
+In-Reply-To: <312152@nixpkgs.nixlore.dev>
+References: <312152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312156/commits/a58d22ac04f2816bfd7a1752a6b61ffb87712792
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312152#issuecomment-2114448347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ft2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 312152` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
-index 1af7a8a00d3d..20615369cb64 100644
---- a/pkgs/applications/audio/ft2-clone/default.nix
-+++ b/pkgs/applications/audio/ft2-clone/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ft2-clone";
--  version = "1.83";
-+  version = "1.84";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${version}";
--    hash = "sha256-JMHLB/a86rfxTxl3GXU+lhYtliR8WOAzWilbWei0K2A=";
-+    hash = "sha256-RPrNpm+0N//CpVtG6cJD+m+0G6ca75hZwdEdHsGadEg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  22 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist

@@ -1,60 +1,77 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] pythonCatchConflictsHook: prevent exponential worst-case
-Date: Thu, 16 May 2024 05:42:53 +0000
-Message-ID: <312133.patch.a25e43e6d708@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pythonCatchConflictsHook: cleanup due to visiting each path once
+Date: Thu, 16 May 2024 05:42:54 +0000
+Message-ID: <312133.patch.7f14d675a7e1@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/a25e43e6d7089d4655f945c9874bd6756fbb5c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/7f14d675a7e1e2bdef3c9c1b6f83c42474715e51
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hook performs a depth first search on the graph defined by
-propagatedBuildInputs. This traverses all paths through the graph,
-except for any cycles. In the worst case with a highly connected graph,
-this search can take exponential time. In practice, this means that in
-cases with long dependency chains and multiple packages depending on the
-same package, the hook can take several hours to run.
-
-Avoid this problem by keeping track of already visited paths and only
-visiting each path once. This makes the search complete in linear time.
-
-The visible effect of this change is that, if a conflict is found, only
-one dependency chain that leads to the conflicting package is printed,
-rather than all the possible dependency chains.
+Now that we only visit each path once, a few things can be simplified.
+We no longer have to keep a list of different dependency chains leading
+to a package, since only one chain will ever be found. Also, the already
+visited check also takes care of cycles, so the other cycle check can be
+removed.
 ---
- .../python/catch_conflicts/catch_conflicts.py            | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../python/catch_conflicts/catch_conflicts.py | 20 +++++++------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-index ad679d9f9f99..648fec015903 100644
+index 648fec015903..cb2bd56c71d5 100644
 --- a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
 +++ b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-@@ -3,9 +3,10 @@ from pathlib import Path
- import collections
- import sys
+@@ -5,7 +5,7 @@ import sys
  import os
--from typing import Dict, List, Tuple
-+from typing import Dict, List, Set, Tuple
+ from typing import Dict, List, Set, Tuple
  do_abort: bool = False
- packages: Dict[str, Dict[str, List[Dict[str, List[str]]]]] = collections.defaultdict(list)
-+found_paths: Set[Path] = set()
+-packages: Dict[str, Dict[str, List[Dict[str, List[str]]]]] = collections.defaultdict(list)
++packages: Dict[str, Dict[str, Dict[str, List[str]]]] = collections.defaultdict(dict)
+ found_paths: Set[Path] = set()
  out_path: Path = Path(os.getenv("out"))
  version: Tuple[int, int] = sys.version_info
- site_packages_path: str = f'lib/python{version[0]}.{version[1]}/site-packages'
-@@ -46,6 +47,12 @@ def find_packages(store_path: Path, site_packages_path: str, parents: List[str])
-     site_packages: Path = (store_path / site_packages_path)
-     propagated_build_inputs: Path = (store_path / "nix-support/propagated-build-inputs")
+@@ -32,14 +32,10 @@ def describe_parents(parents: List[str]) -> str:
  
-+    # only visit each path once, to avoid exponential complexity with highly
-+    # connected dependency graphs
-+    if store_path in found_paths:
-+        return
-+    found_paths.add(store_path)
-+
-     # add the current package to the list
-     if site_packages.exists():
-         for dist_info in site_packages.glob("*.dist-info"):
+ # inserts an entry into 'packages'
+ def add_entry(name: str, version: str, store_path: str, parents: List[str]) -> None:
+-    if name not in packages:
+-        packages[name] = {}
+-    if store_path not in packages[name]:
+-        packages[name][store_path] = []
+-    packages[name][store_path].append(dict(
++    packages[name][store_path] = dict(
+         version=version,
+         parents=parents,
+-    ))
++    )
+ 
+ 
+ # transitively discover python dependencies and store them in 'packages'
+@@ -64,8 +60,7 @@ def find_packages(store_path: Path, site_packages_path: str, parents: List[str])
+         with open(propagated_build_inputs, "r") as f:
+             build_inputs: List[str] = f.read().strip().split(" ")
+             for build_input in build_inputs:
+-                if build_input not in parents:
+-                    find_packages(Path(build_input), site_packages_path, parents + [build_input])
++                find_packages(Path(build_input), site_packages_path, parents + [build_input])
+ 
+ 
+ find_packages(out_path, site_packages_path, [f"this derivation: {out_path}"])
+@@ -75,10 +70,9 @@ for name, store_paths in packages.items():
+     if len(store_paths) > 1:
+         do_abort = True
+         print("Found duplicated packages in closure for dependency '{}': ".format(name))
+-        for store_path, candidates in store_paths.items():
+-            for candidate in candidates:
+-                print(f"  {name} {candidate['version']} ({store_path})")
+-                print(describe_parents(candidate['parents']))
++        for store_path, candidate in store_paths.items():
++            print(f"  {name} {candidate['version']} ({store_path})")
++            print(describe_parents(candidate['parents']))
+ 
+ # fail if duplicates were found
+ if do_abort:

@@ -1,22 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: fix suda-vim and update
-Date: Thu, 16 May 2024 20:21:33 +0000
-Message-ID: <312245.rc1603983834@nixpkgs.nixlore.dev>
-In-Reply-To: <312245.rc1603952226@nixpkgs.nixlore.dev>
-References: <312245@nixpkgs.nixlore.dev> <312245.rc1603952226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.40.4 -> 0.40.5
+Date: Thu, 16 May 2024 20:22:34 +0000
+Message-ID: <312280.merged.1715890954@nixpkgs.nixlore.dev>
+In-Reply-To: <312280@nixpkgs.nixlore.dev>
+References: <312280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312245#discussion_r1603983834
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312280
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-> @@ -414,12 +414,12 @@
->    };
->    diff = buildGrammar {
->      language = "diff";
-> -    version = "0.0.0+rev=710e881";
-
-I just ran the update script 🤷
+Merged into master as a927a5095a9c7c34062b2a490a846931815df715.

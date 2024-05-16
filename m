@@ -1,17 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: webcord-vencord: Hang and segmentation fault on startup.
-Date: Thu, 16 May 2024 22:56:13 +0000
-Message-ID: <312208.c2116331271@nixpkgs.nixlore.dev>
-In-Reply-To: <312208@nixpkgs.nixlore.dev>
-References: <312208@nixpkgs.nixlore.dev>
+Subject: Re: Incus containers nor VMs have networking
+Date: Thu, 16 May 2024 23:35:33 +0000
+Message-ID: <312229.c2116375721@nixpkgs.nixlore.dev>
+In-Reply-To: <312229@nixpkgs.nixlore.dev>
+References: <312229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312208#issuecomment-2116331271
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312229#issuecomment-2116375721
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NotAShelf 
-On nixos-unstable webcord-vencord launches on Xorg but does not have anything relating to vencord working
-on master everything works properly on Xorg
+Did you add a network to incus, either manually or through preseed?

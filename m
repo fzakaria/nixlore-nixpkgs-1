@@ -1,17 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.66.1 -> 1.66.3
-Date: Thu, 16 May 2024 04:48:29 +0000
-Message-ID: <312053.r2059585580@nixpkgs.nixlore.dev>
-In-Reply-To: <312053@nixpkgs.nixlore.dev>
-References: <312053@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jellyfin-web-10.9.1
+Date: Thu, 16 May 2024 04:57:40 +0000
+Message-ID: <312048.closed.1715835460@nixpkgs.nixlore.dev>
+In-Reply-To: <312048@nixpkgs.nixlore.dev>
+References: <312048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312053#pullrequestreview-2059585580
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312048
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Closed.

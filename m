@@ -1,52 +1,62 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kde-rounded-corners: support on Plasma 6
-Date: Thu, 16 May 2024 03:09:01 +0000
-Message-ID: <312109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kde-rounded-corners: switch to kdePackages
+Date: Thu, 16 May 2024 03:09:02 +0000
+Message-ID: <312109.patch.dde154d5a4c3@nixpkgs.nixlore.dev>
+In-Reply-To: <312109@nixpkgs.nixlore.dev>
+References: <312109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312109/commits/dde154d5a4c3e4b90097aabdc981c90a37d81da4
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- switch package to `kdePackages` and Qt6 for Plasma 6 support
-- add devusb to maintainers
-
-Closes #312034
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../kwin-decorations/kde-rounded-corners/default.nix   | 10 +++-------
+ pkgs/top-level/all-packages.nix                        |  2 +-
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312109
-base-commit: 4c0171822671f5f87761852c1ce591a8c7e36a8b
+diff --git a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
+index 99c5f7fe3fe0..5d2745e64974 100644
+--- a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
++++ b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
+@@ -3,8 +3,9 @@
+ , cmake
+ , extra-cmake-modules
+ , wrapQtAppsHook
++, qtbase
+ , kwin
+-, kdelibs4support
++, kcmutils
+ , libepoxy
+ , libxcb
+ , lib
+@@ -21,13 +22,8 @@ stdenv.mkDerivation rec {
+     hash = "sha256-g7gNFv4/ighfxYz/VXF5KvcoT6t4lT5soDLlV3oAKvc=";
+   };
+ 
+-  postConfigure = ''
+-    substituteInPlace cmake_install.cmake \
+-      --replace "${kdelibs4support}" "$out"
+-  '';
+-
+   nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
+-  buildInputs = [ kwin kdelibs4support libepoxy libxcb ];
++  buildInputs = [ kcmutils kwin libepoxy libxcb qtbase ];
+ 
+   meta = with lib; {
+     description = "Rounds the corners of your windows";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05aca9f4018f..dc553d278b94 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28666,7 +28666,7 @@ with pkgs;
+ 
+   kawkab-mono-font = callPackage ../data/fonts/kawkab-mono { };
+ 
+-  kde-rounded-corners = libsForQt5.callPackage ../data/themes/kwin-decorations/kde-rounded-corners { };
++  kde-rounded-corners = kdePackages.callPackage ../data/themes/kwin-decorations/kde-rounded-corners { };
+ 
+   khmeros = callPackage ../data/fonts/khmeros { };
+ 

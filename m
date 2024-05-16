@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.smart-copy-paste-2: init at 0-unstable-2023-11-25
-Date: Thu, 16 May 2024 22:39:02 +0000
-Message-ID: <311388.c2116316699@nixpkgs.nixlore.dev>
-In-Reply-To: <311388@nixpkgs.nixlore.dev>
-References: <311388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] eduke32: migrate to pkgs/by-name, format with nixfmt-rfc-style, 0-unstable-2024-02-17 -> 0-unstable-2024-07-26, add ion fury and fix wrappers
+Date: Thu, 16 May 2024 23:01:19 +0000
+Message-ID: <311494.c2116335690@nixpkgs.nixlore.dev>
+In-Reply-To: <311494@nixpkgs.nixlore.dev>
+References: <311494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311388#issuecomment-2116316699
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494#issuecomment-2116335690
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 311494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3951
+  1 package built:
+
+- eduke32

@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Thu, 16 May 2024 17:44:33 +0000
-Message-ID: <310701.rc1603786394@nixpkgs.nixlore.dev>
-In-Reply-To: <310701.patch.9982056b38f1@nixpkgs.nixlore.dev>
-References: <310701@nixpkgs.nixlore.dev> <310701.patch.9982056b38f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goofcord: init at 1.4.2
+Date: Thu, 16 May 2024 17:55:11 +0000
+Message-ID: <310646.rc1603799129@nixpkgs.nixlore.dev>
+In-Reply-To: <310646.patch.fcd9efc71834@nixpkgs.nixlore.dev>
+References: <310646@nixpkgs.nixlore.dev> <310646.patch.fcd9efc71834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1603786394
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310646#discussion_r1603799129
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/by-name/go/goofcord/package.nix b/pkgs/by-name/go/goofcord/package.nix
+> @@ -0,0 +1,151 @@
 > [...]
-> +    owner = "zotify-dev";
-> +    repo = "zotify";
-> +    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
-> +    hash = "sha256-KA+Q4sk+riaFTybRQ3aO5lgPg4ECZE6G+By+x2uP/VM=";
-> +  };
+> +      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=UseOzonePlatform,WaylandWindowDecorations,WebRTCPipeWireCapturer}}" \
+> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" \
+> +      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
 > +
-> +  postPatch = ''
-> +    substituteInPlace ./setup.cfg --replace-fail "protobuf==3.20.1" "protobuf"
+> +    # Fix desktop link
+> +    substituteInPlace $out/share/applications/goofcord.desktop \
+> +      --replace /opt/goofcord/ $out/bin/
 
-Can't we relax dependencies here instead of doing a substitute?
+Assuming this is for the Exec entry, this should replace to an unqualified command rather than an absolute path. See https://github.com/NixOS/nixpkgs/issues/308324

@@ -1,96 +1,56 @@
 From: =?utf-8?q?Cl=C3=A9ment?= <clement2104.boillot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] sfml: move to by-name
-Date: Thu, 16 May 2024 09:02:58 +0000
-Message-ID: <312161.patch.8fd5b41eb5d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] csfml: move to by-name
+Date: Thu, 16 May 2024 09:02:59 +0000
+Message-ID: <312161.patch.5a41764d25e6@nixpkgs.nixlore.dev>
 In-Reply-To: <312161@nixpkgs.nixlore.dev>
 References: <312161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161/commits/8fd5b41eb5d11eef153a8486ff4f63ea69599bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161/commits/5a41764d25e6a0c8b6f9882021fdc02ef6cc434d
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+move to byname
 ---
- pkgs/by-name/sf/sfml/package.nix            | 80 +++++++++++++++++++++
- pkgs/development/libraries/sfml/default.nix | 80 ---------------------
- pkgs/top-level/all-packages.nix             |  3 -
- 3 files changed, 80 insertions(+), 83 deletions(-)
- create mode 100644 pkgs/by-name/sf/sfml/package.nix
- delete mode 100644 pkgs/development/libraries/sfml/default.nix
+ pkgs/by-name/cs/csfml/package.nix            | 39 ++++++++++++++++++++
+ pkgs/development/libraries/csfml/default.nix | 39 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 39 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/cs/csfml/package.nix
+ delete mode 100644 pkgs/development/libraries/csfml/default.nix
 
-diff --git a/pkgs/by-name/sf/sfml/package.nix b/pkgs/by-name/sf/sfml/package.nix
+diff --git a/pkgs/by-name/cs/csfml/package.nix b/pkgs/by-name/cs/csfml/package.nix
 new file mode 100644
-index 000000000000..24fd39a5b54e
+index 000000000000..c0952eec2a35
 --- /dev/null
-+++ b/pkgs/by-name/sf/sfml/package.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/by-name/cs/csfml/package.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
-+  libX11,
-+  freetype,
-+  libjpeg,
-+  openal,
-+  flac,
-+  libvorbis,
-+  glew,
-+  libXrandr,
-+  libXrender,
-+  udev,
-+  xcbutilimage,
-+  darwin,
-+  libXcursor,
++  sfml,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "sfml";
-+  version = "2.6.1";
++  pname = "csfml";
++  version = "2.6.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "SFML";
-+    repo = "SFML";
++    repo = "CSFML";
 +    rev = finalAttrs.version;
-+    hash = "sha256-R+ULgaKSPadcPNW4D2/jlxMKHc1L9e4FprgqLRuyZk4=";
++    hash = "sha256-wwDHuyh4zMi0XCjIK7dUWiscPA+r8zLEvomuul6nlyQ=";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs =
-+    [
-+      freetype
-+      libjpeg
-+      openal
-+      flac
-+      libvorbis
-+      glew
-+    ]
-+    ++ lib.optional stdenv.hostPlatform.isLinux udev
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+      libX11
-+      libXrandr
-+      libXrender
-+      xcbutilimage
-+      libXcursor
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin (
-+      with darwin.apple_sdk.frameworks;
-+      [
-+        IOKit
-+        Foundation
-+        AppKit
-+        OpenAL
-+      ]
-+    );
-+
++  buildInputs = [ sfml ];
 +  cmakeFlags = [
-+    "-DSFML_INSTALL_PKGCONFIG_FILES=yes"
-+    "-DSFML_MISC_INSTALL_PREFIX=share/SFML"
-+    "-DSFML_BUILD_FRAMEWORKS=no"
-+    "-DSFML_USE_SYSTEM_DEPS=yes"
-+    "-DSFML_PKGCONFIG_INSTALL_PREFIX=share/pkgconfig"
++    "-DCMAKE_MODULE_PATH=${sfml}/share/SFML/cmake/Modules/"
++    "-DCSFML_PKGCONFIG_INSTALL_PREFIX=share/pkgconfig"
 +  ];
 +
 +  meta = {
@@ -102,81 +62,40 @@ index 000000000000..24fd39a5b54e
 +      It is written in C++, and has bindings for various languages such as C, .Net, Ruby, Python.
 +    '';
 +    license = lib.licenses.zlib;
-+    maintainers = with lib.maintainers; [ astsmtl ];
-+    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ jpdoyle ];
++    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/development/libraries/sfml/default.nix b/pkgs/development/libraries/sfml/default.nix
+diff --git a/pkgs/development/libraries/csfml/default.nix b/pkgs/development/libraries/csfml/default.nix
 deleted file mode 100644
-index 63357482fd4f..000000000000
---- a/pkgs/development/libraries/sfml/default.nix
+index c0952eec2a35..000000000000
+--- a/pkgs/development/libraries/csfml/default.nix
 +++ /dev/null
-@@ -1,80 +0,0 @@
+@@ -1,39 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
 -  cmake,
--  libX11,
--  freetype,
--  libjpeg,
--  openal,
--  flac,
--  libvorbis,
--  glew,
--  libXrandr,
--  libXrender,
--  udev,
--  xcbutilimage,
--  IOKit,
--  Foundation,
--  AppKit,
--  OpenAL,
--  libXcursor,
+-  sfml,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "sfml";
--  version = "2.6.1";
+-  pname = "csfml";
+-  version = "2.6.0";
 -
 -  src = fetchFromGitHub {
 -    owner = "SFML";
--    repo = "SFML";
+-    repo = "CSFML";
 -    rev = finalAttrs.version;
--    hash = "sha256-R+ULgaKSPadcPNW4D2/jlxMKHc1L9e4FprgqLRuyZk4=";
+-    hash = "sha256-wwDHuyh4zMi0XCjIK7dUWiscPA+r8zLEvomuul6nlyQ=";
 -  };
 -
 -  nativeBuildInputs = [ cmake ];
--  buildInputs =
--    [
--      freetype
--      libjpeg
--      openal
--      flac
--      libvorbis
--      glew
--    ]
--    ++ lib.optional stdenv.hostPlatform.isLinux udev
--    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
--      libX11
--      libXrandr
--      libXrender
--      xcbutilimage
--      libXcursor
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      IOKit
--      Foundation
--      AppKit
--      OpenAL
--    ];
--
+-  buildInputs = [ sfml ];
 -  cmakeFlags = [
--    "-DSFML_INSTALL_PKGCONFIG_FILES=yes"
--    "-DSFML_MISC_INSTALL_PREFIX=share/SFML"
--    "-DSFML_BUILD_FRAMEWORKS=no"
--    "-DSFML_USE_SYSTEM_DEPS=yes"
--    "-DSFML_PKGCONFIG_INSTALL_PREFIX=share/pkgconfig"
+-    "-DCMAKE_MODULE_PATH=${sfml}/share/SFML/cmake/Modules/"
+-    "-DCSFML_PKGCONFIG_INSTALL_PREFIX=share/pkgconfig"
 -  ];
 -
 -  meta = {
@@ -188,21 +107,20 @@ index 63357482fd4f..000000000000
 -      It is written in C++, and has bindings for various languages such as C, .Net, Ruby, Python.
 -    '';
 -    license = lib.licenses.zlib;
--    maintainers = with lib.maintainers; [ astsmtl ];
--    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ jpdoyle ];
+-    platforms = lib.platforms.linux;
 -  };
 -})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b15df4f0cfde..1fabfc2ffb32 100644
+index 1fabfc2ffb32..83b3b32b2d2e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22948,9 +22948,6 @@ with pkgs;
+@@ -22948,8 +22948,6 @@ with pkgs;
  
    simpleitk = callPackage ../development/libraries/simpleitk { lua = lua5_4; };
  
--  sfml = callPackage ../development/libraries/sfml {
--    inherit (darwin.apple_sdk.frameworks) IOKit Foundation AppKit OpenAL;
--  };
-   csfml = callPackage ../development/libraries/csfml { };
- 
+-  csfml = callPackage ../development/libraries/csfml { };
+-
    sharness = callPackage ../development/libraries/sharness { };
+ 
+   shibboleth-sp = callPackage ../development/libraries/shibboleth-sp { };

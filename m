@@ -1,15 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-symbols: unstable-2023-11-17 -> 4.0.0-unstable-2024-05-17
-Date: Thu, 16 May 2024 22:17:33 +0000
-Message-ID: <312296.c2116297092@nixpkgs.nixlore.dev>
-In-Reply-To: <312296@nixpkgs.nixlore.dev>
-References: <312296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haredo: remove shell wrapper
+Date: Thu, 16 May 2024 22:23:16 +0000
+Message-ID: <312286.c2116302379@nixpkgs.nixlore.dev>
+In-Reply-To: <312286@nixpkgs.nixlore.dev>
+References: <312286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312296#issuecomment-2116297092
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312286#issuecomment-2116302379
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay then, no objections.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3947

@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcad: 3.29.6.4 -> 3.29.6.5
-Date: Thu, 16 May 2024 21:58:43 +0000
-Message-ID: <312307.patch.e82f36e188aa@nixpkgs.nixlore.dev>
-In-Reply-To: <312307@nixpkgs.nixlore.dev>
-References: <312307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] stats: 2.10.11 -> 2.10.13
+Date: Thu, 16 May 2024 21:59:30 +0000
+Message-ID: <312308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312307/commits/e82f36e188aaa7cd8d1df3fd87c204570d7a645d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312308
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qcad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #309569.
 
-diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-index e8d216d391d0..5882057988a4 100644
---- a/pkgs/applications/misc/qcad/default.nix
-+++ b/pkgs/applications/misc/qcad/default.nix
-@@ -18,14 +18,14 @@
- 
- mkDerivation rec {
-   pname = "qcad";
--  version = "3.29.6.4";
-+  version = "3.29.6.5";
- 
-   src = fetchFromGitHub {
-     name = "qcad-${version}-src";
-     owner = "qcad";
-     repo = "qcad";
-     rev = "v${version}";
--    hash = "sha256-/Tz3brcny9wp8DnCvO7GpPczglJpJD0kWzBR6exRlPA=";
-+    hash = "sha256-2x3np1cmjJ/IN/vSqKX6mTQbtFROxPzhXPjeJ6mxe9k=";
-   };
- 
-   patches = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312308
+base-commit: 5aab418b48c79823439d0f71b1e1a1c9300cd4fc

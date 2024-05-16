@@ -1,15 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki4deck: 1.6.6 -> 1.7.0
-Date: Thu, 16 May 2024 11:43:40 +0000
-Message-ID: <312093.merged.1715859820@nixpkgs.nixlore.dev>
-In-Reply-To: <312093@nixpkgs.nixlore.dev>
-References: <312093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netclient: 0.24.0 -> 0.24.1
+Date: Thu, 16 May 2024 11:43:53 +0000
+Message-ID: <312089.c2115008414@nixpkgs.nixlore.dev>
+In-Reply-To: <312089@nixpkgs.nixlore.dev>
+References: <312089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312089#issuecomment-2115008414
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48fd0e41e8daf0745ac95ad14211641603a317a8.
+Result of `nixpkgs-review pr 312089` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- netclient

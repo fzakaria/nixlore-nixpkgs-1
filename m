@@ -1,57 +1,155 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sword: 1.8.1 -> 1.9.0
-Date: Thu, 16 May 2024 22:24:20 +0000
-Message-ID: <312310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sword: 1.8.1 -> 1.9.0
+Date: Thu, 16 May 2024 22:24:21 +0000
+Message-ID: <312310.patch.f4dc8f8e7994@nixpkgs.nixlore.dev>
+In-Reply-To: <312310@nixpkgs.nixlore.dev>
+References: <312310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310/commits/f4dc8f8e7994f45bbedca8034d64fff197528e54
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Update to 1.9.0
-* Migrate to `pkgs/by-name`
-* Remove superfluous use of `pname`
-* Improve `src.url` path by using `lib.version.majorMinor`
-* Migrate to `finalAttrs` and `hash` from `rec` and `sha256`
-* Add `dev` output for include files
-* Remove `with lib` from `meta`
-* Change `homepage` url scheme to `https`
-* Ran nixfmt
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/sword/package.nix            | 64 ++++++++++++++++++++
+ pkgs/development/libraries/sword/default.nix | 44 --------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 64 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/by-name/sw/sword/package.nix
+ delete mode 100644 pkgs/development/libraries/sword/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312310
-base-commit: ea77cefecb0ab07e61d6bde3e24c7ae6820b96d5
+diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+new file mode 100644
+index 000000000000..c8382ccbaa7c
+--- /dev/null
++++ b/pkgs/by-name/sw/sword/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  icu,
++  clucene_core,
++  curl,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sword";
++  version = "1.9.0";
++
++  src = fetchurl {
++    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v${lib.versions.majorMinor finalAttrs.version}/sword-${finalAttrs.version}.tar.gz";
++    hash = "sha256-QkCc894vrxEIUj4sWsB0XSH57SpceO2HjuncwwNCa4o=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    icu
++    clucene_core
++    curl
++  ];
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  prePatch = ''
++    patchShebangs .;
++  '';
++
++  configureFlags = [
++    "--without-conf"
++    "--enable-tests=no"
++  ];
++
++  CXXFLAGS = [
++    "-Wno-unused-but-set-variable"
++    "-Wno-unknown-warning-option"
++    # compat with icu61+ https://github.com/unicode-org/icu/blob/release-64-2/icu4c/readme.html#L554
++    "-DU_USING_ICU_NAMESPACE=1"
++  ];
++
++  meta = {
++    description = "Software framework that allows research manipulation of Biblical texts";
++    homepage = "https://www.crosswire.org/sword/";
++    longDescription = ''
++      The SWORD Project is the CrossWire Bible Society's free Bible software
++      project. Its purpose is to create cross-platform open-source tools --
++      covered by the GNU General Public License -- that allow programmers and
++      Bible societies to write new Bible software more quickly and easily. We
++      also create Bible study software for all readers, students, scholars, and
++      translators of the Bible, and have a growing collection of many hundred
++      texts in around 100 languages.
++    '';
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/development/libraries/sword/default.nix b/pkgs/development/libraries/sword/default.nix
+deleted file mode 100644
+index 8871a66fd8c9..000000000000
+--- a/pkgs/development/libraries/sword/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, icu, clucene_core, curl }:
+-
+-stdenv.mkDerivation rec {
+-
+-  pname = "sword";
+-  version = "1.8.1";
+-
+-  src = fetchurl {
+-    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v1.8/${pname}-${version}.tar.gz";
+-    sha256 = "14syphc47g6svkbg018nrsgq4z6hid1zydax243g8dx747vsi6nf";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ icu clucene_core curl ];
+-
+-  prePatch = ''
+-    patchShebangs .;
+-  '';
+-
+-  configureFlags = [ "--without-conf" "--enable-tests=no" ];
+-  CXXFLAGS = [
+-    "-Wno-unused-but-set-variable"
+-    # compat with icu61+ https://github.com/unicode-org/icu/blob/release-64-2/icu4c/readme.html#L554
+-    "-DU_USING_ICU_NAMESPACE=1"
+-  ];
+-
+-  meta = with lib; {
+-    description = "A software framework that allows research manipulation of Biblical texts";
+-    homepage = "http://www.crosswire.org/sword/";
+-    longDescription = ''
+-      The SWORD Project is the CrossWire Bible Society's free Bible software
+-      project. Its purpose is to create cross-platform open-source tools --
+-      covered by the GNU General Public License -- that allow programmers and
+-      Bible societies to write new Bible software more quickly and easily. We
+-      also create Bible study software for all readers, students, scholars, and
+-      translators of the Bible, and have a growing collection of many hundred
+-      texts in around 100 languages.
+-    '';
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.unix;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 160b65391fea..586b593d92dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24565,8 +24565,6 @@ with pkgs;
+ 
+   swiftclient = with python3Packages; toPythonApplication python-swiftclient;
+ 
+-  sword = callPackage ../development/libraries/sword { };
+-
+   biblesync = callPackage ../development/libraries/biblesync { };
+ 
+   szip = callPackage ../development/libraries/szip { };

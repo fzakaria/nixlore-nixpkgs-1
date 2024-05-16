@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plugwise: 0.37.3 -> 0.37.5
-Date: Thu, 16 May 2024 20:30:16 +0000
-Message-ID: <312235.merged.1715891416@nixpkgs.nixlore.dev>
-In-Reply-To: <312235@nixpkgs.nixlore.dev>
-References: <312235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.wcmatch: 8.5.1 -> 8.5.2
+Date: Thu, 16 May 2024 20:33:01 +0000
+Message-ID: <312137.merged.1715891581@nixpkgs.nixlore.dev>
+In-Reply-To: <312137@nixpkgs.nixlore.dev>
+References: <312137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312137
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00f3f914ffd7d15b06c1dfe65f032938f7a15f1d.
+Merged into master as 1448245fe23cf374dfe22066fe741a21599bb953.

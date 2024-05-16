@@ -1,49 +1,72 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin-media-player: 1.9.1 -> 1.10.0, clean up a bit
-Date: Thu, 16 May 2024 08:19:28 +0000
-Message-ID: <312153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-media-player: 1.9.1 -> 1.10.0, clean up a bit
+Date: Thu, 16 May 2024 08:19:29 +0000
+Message-ID: <312153.patch.82bdb4745be3@nixpkgs.nixlore.dev>
+In-Reply-To: <312153@nixpkgs.nixlore.dev>
+References: <312153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312153/commits/82bdb4745be3c1a18dff571dba0e0b0789ec8314
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This breaks compatibility with older Jellyfin versions, because they run the web UI on the client and the API broke. This is very normal.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/jellyfin-media-player/default.nix | 7 +++----
+ .../disable-update-notifications.patch                    | 8 ++++----
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312153
-base-commit: 770a6c6cf20c08ccef4b28f6524c78cd30d11cdf
+diff --git a/pkgs/applications/video/jellyfin-media-player/default.nix b/pkgs/applications/video/jellyfin-media-player/default.nix
+index 47afaef81a63..9e48585e563e 100644
+--- a/pkgs/applications/video/jellyfin-media-player/default.nix
++++ b/pkgs/applications/video/jellyfin-media-player/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , fetchFromGitHub
+-, fetchzip
+ , mkDerivation
+ , stdenv
+ , Cocoa
+@@ -23,18 +22,18 @@
+ , qtwebengine
+ , qtx11extras
+ , jellyfin-web
+-, withDbus ? stdenv.isLinux, dbus
++, withDbus ? stdenv.isLinux
+ }:
+ 
+ mkDerivation rec {
+   pname = "jellyfin-media-player";
+-  version = "1.9.1";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-media-player";
+     rev = "v${version}";
+-    sha256 = "sha256-97/9UYXOsg8v7QoRqo5rh0UGhjjS85K9OvUwtlG249c=";
++    sha256 = "sha256-XeDyNSQpnTgV6u1vT69DEfbFHvBu1LNhvsQmKvUYq2o=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/applications/video/jellyfin-media-player/disable-update-notifications.patch b/pkgs/applications/video/jellyfin-media-player/disable-update-notifications.patch
+index dd56d71f9075..82978b65c677 100644
+--- a/pkgs/applications/video/jellyfin-media-player/disable-update-notifications.patch
++++ b/pkgs/applications/video/jellyfin-media-player/disable-update-notifications.patch
+@@ -1,11 +1,11 @@
+ diff --git a/resources/settings/settings_description.json b/resources/settings/settings_description.json
+-index 20fff81..9979de5 100644
++index 3329d0d..ccd5718 100644
+ --- a/resources/settings/settings_description.json
+ +++ b/resources/settings/settings_description.json
+-@@ -118,7 +118,7 @@
+-       },
+-       {
++@@ -127,7 +127,7 @@
+          "value": "checkForUpdates",
++         "display_name": "Check For Updates",
++         "help": "Allows user to disable update check plugin script.",
+ -        "default": true
+ +        "default": false
+        },

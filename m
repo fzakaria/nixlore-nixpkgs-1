@@ -1,17 +1,23 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.trytond: 7.0.10 -> 7.2.1
-Date: Thu, 16 May 2024 14:12:15 +0000
-Message-ID: <309628.r2060902552@nixpkgs.nixlore.dev>
-In-Reply-To: <309628@nixpkgs.nixlore.dev>
-References: <309628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pywbem: 1.7.1 -> 1.7.2
+Date: Thu, 16 May 2024 14:20:19 +0000
+Message-ID: <309634.c2115382277@nixpkgs.nixlore.dev>
+In-Reply-To: <309634@nixpkgs.nixlore.dev>
+References: <309634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309628#pullrequestreview-2060902552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309634#issuecomment-2115382277
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 309634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+  5 packages built:
+
+- check-esxi-hardware
+- python311Packages.pywbem
+- python311Packages.pywbem.dist
+- python312Packages.pywbem
+- python312Packages.pywbem.dist

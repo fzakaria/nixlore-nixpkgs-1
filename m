@@ -1,67 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.reolink-aio: format with nixfmt
-Date: Thu, 16 May 2024 15:07:59 +0000
-Message-ID: <312233.patch.91d584a6b7db@nixpkgs.nixlore.dev>
-In-Reply-To: <312233@nixpkgs.nixlore.dev>
-References: <312233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.stdlibs: 2024.1.28 -> 2024.5.15
+Date: Thu, 16 May 2024 15:09:25 +0000
+Message-ID: <312234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312233/commits/91d584a6b7dbe3577b2fca4186c8c677e36efde0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312234
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/reolink-aio/default.nix    | 27 +++++++++----------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+Diff: https://github.com/omnilib/stdlibs/compare/refs/tags/v2024.1.28...v2024.5.15
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 37490bc6dd45..65746304921a 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -1,12 +1,13 @@
--{ lib
--, aiohttp
--, aiortsp
--, buildPythonPackage
--, fetchFromGitHub
--, orjson
--, pythonOlder
--, setuptools
--, typing-extensions
-+{
-+  lib,
-+  aiohttp,
-+  aiortsp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  orjson,
-+  pythonOlder,
-+  setuptools,
-+  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-@@ -23,9 +24,7 @@ buildPythonPackage rec {
-     hash = "sha256-qawrTTLp+qFUVn5TUQ73TcPu37c0EywzJl+8oFW8L04=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     aiohttp
-@@ -34,9 +33,7 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
--  pythonImportsCheck = [
--    "reolink_aio"
--  ];
-+  pythonImportsCheck = [ "reolink_aio" ];
- 
-   # All tests require a network device
-   doCheck = false;
+Changelog: https://github.com/omnilib/stdlibs/blob/2024.5.15/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312234
+base-commit: b3edf80d9628c03eeab0a10640f46ef24f7f72d7

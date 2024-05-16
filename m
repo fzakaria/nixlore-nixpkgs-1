@@ -1,12 +1,12 @@
 From: =?utf-8?q?Cl=C3=A9ment?= <clement2104.boillot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] sfml: use finalAttrs instead of rec
-Date: Thu, 16 May 2024 09:02:56 +0000
-Message-ID: <312161.patch.0ccfd7fc9f81@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] csfml: use finalAttrs instead of rec
+Date: Thu, 16 May 2024 09:02:57 +0000
+Message-ID: <312161.patch.a8fc0ddeb9b1@nixpkgs.nixlore.dev>
 In-Reply-To: <312161@nixpkgs.nixlore.dev>
 References: <312161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161/commits/0ccfd7fc9f81dcdb9621436475cc242c9c4fec95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161/commits/a8fc0ddeb9b1b2aee44028a0262737e8bcfc0628
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sigmanificient <edhyjox@gmail.com>
 ---
- pkgs/development/libraries/sfml/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/csfml/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/sfml/default.nix b/pkgs/development/libraries/sfml/default.nix
-index 9133b92c8e40..63357482fd4f 100644
---- a/pkgs/development/libraries/sfml/default.nix
-+++ b/pkgs/development/libraries/sfml/default.nix
-@@ -21,14 +21,14 @@
-   libXcursor,
+diff --git a/pkgs/development/libraries/csfml/default.nix b/pkgs/development/libraries/csfml/default.nix
+index 12d01d0e0119..c0952eec2a35 100644
+--- a/pkgs/development/libraries/csfml/default.nix
++++ b/pkgs/development/libraries/csfml/default.nix
+@@ -6,15 +6,17 @@
+   sfml,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "sfml";
-   version = "2.6.1";
- 
+   pname = "csfml";
+   version = "2.6.0";
++
    src = fetchFromGitHub {
      owner = "SFML";
-     repo = "SFML";
+     repo = "CSFML";
 -    rev = version;
 +    rev = finalAttrs.version;
-     hash = "sha256-R+ULgaKSPadcPNW4D2/jlxMKHc1L9e4FprgqLRuyZk4=";
+     hash = "sha256-wwDHuyh4zMi0XCjIK7dUWiscPA+r8zLEvomuul6nlyQ=";
    };
- 
-@@ -77,4 +77,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ astsmtl ];
-     platforms = lib.platforms.unix;
++
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ sfml ];
+   cmakeFlags = [
+@@ -34,4 +36,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ jpdoyle ];
+     platforms = lib.platforms.linux;
    };
 -}
 +})

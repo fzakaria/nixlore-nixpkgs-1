@@ -1,13 +1,13 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dosbox-staging: 0.80.1 -> 0.81.1
-Date: Thu, 16 May 2024 02:41:00 +0000
-Message-ID: <310664.rc1602517495@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 02:44:41 +0000
+Message-ID: <310664.rc1602519554@nixpkgs.nixlore.dev>
 In-Reply-To: <310664.rc1599750325@nixpkgs.nixlore.dev>
 References: <310664@nixpkgs.nixlore.dev> <310664.rc1599750325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#discussion_r1602517495
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#discussion_r1602519554
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -154,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
 >      popd
 
-Just opened. https://github.com/NixOS/nixpkgs/issues/312101
+Resolving this, then.

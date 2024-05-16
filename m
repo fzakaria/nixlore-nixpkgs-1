@@ -1,27 +1,25 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] openbsd: init at 7.5
-Date: Thu, 16 May 2024 16:03:18 +0000
-Message-ID: <311836.rc1603654777@nixpkgs.nixlore.dev>
-In-Reply-To: <311836.rc1601223846@nixpkgs.nixlore.dev>
-References: <311836@nixpkgs.nixlore.dev> <311836.rc1601223846@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 16:03:29 +0000
+Message-ID: <311836.rc1603655031@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.rc1601224723@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.rc1601224723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1603654777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1603655031
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-> @@ -87,12 +87,6 @@ let
-> [...]
->    cmakeFlags = [
->      "-DLLVM_ENABLE_RUNTIMES=${lib.concatStringsSep ";" runtimes}"
-> -  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
-> -    # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
-> -    # but that does not appear to be the case for example when building
-> -    # pkgsLLVM.libcxxabi (which uses clangNoCompilerRtWithLibc).
-> -    "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
-> -    "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -149,7 +150,9 @@ stdenv.mkDerivation ({
+>      ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
+>      ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
+>    '' + lib.optionalString doFakeLibgcc ''
+> -     ln -s $out/lib/freebsd/libclang_rt.builtins-*.a $out/lib/libgcc.a
+> +     ln -s $out/lib/*/libclang_rt.builtins-*.a $out/lib/libgcc.a
+> +  '' + lib.optionalString forceLinkCompilerRt ''
+> +     ln -s $out/lib/*/libclang_rt.builtins-*.a $out/lib/libcompiler_rt.a
 
-Done
+Added those comments

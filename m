@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.105 -> 1.34.106
-Date: Thu, 16 May 2024 14:56:22 +0000
-Message-ID: <312151.merged.1715871382@nixpkgs.nixlore.dev>
-In-Reply-To: <312151@nixpkgs.nixlore.dev>
-References: <312151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1146 -> 3.0.1148
+Date: Thu, 16 May 2024 14:57:37 +0000
+Message-ID: <312149.merged.1715871457@nixpkgs.nixlore.dev>
+In-Reply-To: <312149@nixpkgs.nixlore.dev>
+References: <312149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312149
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca2b55140121b87b0a71083f73bdb788496a916b.
+Merged into master as 5c9818492319a23ce468ba10cc194c46c78d4a59.

@@ -1,30 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3.pkgs.dbus-python: fix cross build
-Date: Thu, 16 May 2024 05:43:54 +0000
-Message-ID: <312133.patch.8df62b078d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] Merge pull request #310609 from alyssais/dbus-python-cross
+Date: Thu, 16 May 2024 05:43:55 +0000
+Message-ID: <312133.patch.91c735570984@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/8df62b078d46adec7da4daf8ab6b4132082283a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/91c735570984eb4c5d713e2a1b0c0c01a6b2070c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbus-python/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/dbus-python/default.nix b/pkgs/development/python-modules/dbus-python/default.nix
-index 4e6f67f0a8ec..9b7656993c59 100644
---- a/pkgs/development/python-modules/dbus-python/default.nix
-+++ b/pkgs/development/python-modules/dbus-python/default.nix
-@@ -52,6 +52,7 @@ buildPythonPackage rec {
-   '';
- 
-   nativeBuildInputs = [
-+    dbus # build systems checks for `dbus-run-session` in PATH
-     meson
-     meson-python
-     pkg-config
+[nixlore: commit 91c735570984eb4c5d713e2a1b0c0c01a6b2070c is a merge and has no patch of its own.]

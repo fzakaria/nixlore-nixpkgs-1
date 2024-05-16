@@ -1,49 +1,182 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xemu: use upstream xemu.desktop
-Date: Thu, 16 May 2024 00:02:11 +0000
-Message-ID: <312069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xemu: nixfmt
+Date: Thu, 16 May 2024 00:02:12 +0000
+Message-ID: <312069.patch.87b380dbfb4b@nixpkgs.nixlore.dev>
+In-Reply-To: <312069@nixpkgs.nixlore.dev>
+References: <312069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312069/commits/87b380dbfb4b69737a6bfb66bf46b0b153f0b0e2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/311640
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xe/xemu/package.nix | 135 +++++++++++++++++--------------
+ 1 file changed, 75 insertions(+), 60 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312069
-base-commit: 0f2ebf4b0bf2f8bf49dd70956805631221c63a55
+diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
+index e8d2f665f919..54b44a1997ec 100644
+--- a/pkgs/by-name/xe/xemu/package.nix
++++ b/pkgs/by-name/xe/xemu/package.nix
+@@ -1,29 +1,30 @@
+-{ lib
+-, SDL2
+-, SDL2_image
+-, copyDesktopItems
+-, fetchFromGitHub
+-, gettext
+-, glib
+-, gtk3
+-, libGLU
+-, libdrm
+-, libepoxy
+-, libpcap
+-, libsamplerate
+-, libslirp
+-, makeDesktopItem
+-, mesa
+-, meson
+-, ninja
+-, openssl
+-, perl
+-, pkg-config
+-, python3Packages
+-, stdenv
+-, vte
+-, which
+-, wrapGAppsHook3
++{
++  lib,
++  SDL2,
++  SDL2_image,
++  copyDesktopItems,
++  fetchFromGitHub,
++  gettext,
++  glib,
++  gtk3,
++  libGLU,
++  libdrm,
++  libepoxy,
++  libpcap,
++  libsamplerate,
++  libslirp,
++  makeDesktopItem,
++  mesa,
++  meson,
++  ninja,
++  openssl,
++  perl,
++  pkg-config,
++  python3Packages,
++  stdenv,
++  vte,
++  which,
++  wrapGAppsHook3,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -38,18 +39,20 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-VcztVzG/IN9N0SVKj6BipyqnhxXC2nTTuMjKMtFKzGw=";
+   };
+ 
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    meson
+-    ninja
+-    perl
+-    pkg-config
+-    which
+-    wrapGAppsHook3
+-  ] ++ (with python3Packages; [
+-    python
+-    pyyaml
+-  ]);
++  nativeBuildInputs =
++    [
++      copyDesktopItems
++      meson
++      ninja
++      perl
++      pkg-config
++      which
++      wrapGAppsHook3
++    ]
++    ++ (with python3Packages; [
++      python
++      pyyaml
++    ]);
+ 
+   buildInputs = [
+     SDL2
+@@ -98,35 +101,47 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace 'date -u' "date -d @$SOURCE_DATE_EPOCH '+%Y-%m-%d %H:%M:%S'"
+   '';
+ 
+-  preConfigure = ''
+-    configureFlagsArray+=("--extra-cflags=-DXBOX=1 -Wno-error=redundant-decls")
+-  '' +
+-  # When the data below can't be obtained through git, the build process tries
+-  # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
+-  ''
+-    echo '${finalAttrs.version}' > XEMU_VERSION
+-  '';
++  preConfigure =
++    ''
++      configureFlagsArray+=("--extra-cflags=-DXBOX=1 -Wno-error=redundant-decls")
++    ''
++    +
++      # When the data below can't be obtained through git, the build process tries
++      # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
++      ''
++        echo '${finalAttrs.version}' > XEMU_VERSION
++      '';
+ 
+   preBuild = ''
+     cd build
+     substituteInPlace ./build.ninja --replace /usr/bin/env $(which env)
+   '';
+ 
+-  installPhase = let
+-    installIcon = resolution: ''
+-      install -Dm644 -T ../ui/icons/xemu_${resolution}.png \
+-        $out/share/icons/hicolor/${resolution}/apps/xemu.png
++  installPhase =
++    let
++      installIcon = resolution: ''
++        install -Dm644 -T ../ui/icons/xemu_${resolution}.png \
++          $out/share/icons/hicolor/${resolution}/apps/xemu.png
++      '';
++    in
++    ''
++      runHook preInstall
++
++      install -Dm755 -T qemu-system-i386 $out/bin/xemu
++    ''
++    + (lib.concatMapStringsSep "\n" installIcon [
++      "16x16"
++      "24x24"
++      "32x32"
++      "48x48"
++      "128x128"
++      "256x256"
++      "512x512"
++    ])
++    + "\n"
++    + ''
++      runHook postInstall
+     '';
+-  in ''
+-    runHook preInstall
+-
+-    install -Dm755 -T qemu-system-i386 $out/bin/xemu
+-  '' +
+-  (lib.concatMapStringsSep "\n" installIcon
+-    [ "16x16" "24x24" "32x32" "48x48" "128x128" "256x256" "512x512" ]) + "\n" +
+-  ''
+-    runHook postInstall
+-  '';
+ 
+   meta = {
+     homepage = "https://xemu.app/";

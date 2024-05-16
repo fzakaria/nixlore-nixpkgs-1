@@ -1,15 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grizzly: 0.4.1 -> 0.4.2
-Date: Thu, 16 May 2024 11:29:24 +0000
-Message-ID: <312132.merged.1715858964@nixpkgs.nixlore.dev>
-In-Reply-To: <312132@nixpkgs.nixlore.dev>
-References: <312132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl-cli: 0.8.8 -> 0.8.9
+Date: Thu, 16 May 2024 11:29:28 +0000
+Message-ID: <312130.c2114976824@nixpkgs.nixlore.dev>
+In-Reply-To: <312130@nixpkgs.nixlore.dev>
+References: <312130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312130#issuecomment-2114976824
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dba7b5af12071f54f74e8bf7f04c9fd7871fd8c.
+Result of `nixpkgs-review pr 312130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kcl-cli

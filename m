@@ -1,24 +1,27 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: remove package
-Date: Thu, 16 May 2024 21:19:47 +0000
-Message-ID: <311888.rc1604054340@nixpkgs.nixlore.dev>
-In-Reply-To: <311888.rc1604039457@nixpkgs.nixlore.dev>
-References: <311888@nixpkgs.nixlore.dev> <311888.rc1604039457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Thu, 16 May 2024 21:25:54 +0000
+Message-ID: <311836.rc1604059264@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.rc1603997875@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.rc1603997875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311888#discussion_r1604054340
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1604059264
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -237,6 +237,7 @@ mapAliases ({
->    dart_stable = dart; # Added 2020-01-15
->    dart-sass-embedded = throw "dart-sass-embedded has been removed from nixpkgs, as is now included in Dart Sass itself.";
->    dat = nodePackages.dat;
-> +  dbeaver = throw "'dbeaver' has been removed, as it was broken and outdated"; # Added 2024-05-15
+> diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix b/pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +        --replace '-g ''${DEBUGGRP}' ""
+> +
+> +       substituteInPlace $BSDSRCDIR/share/mk/bsd.lib.mk \
+> +         --replace '_INSTRANLIB=''${empty(PRESERVE):?-a "''${RANLIB} -t":}' '_INSTRANLIB='
+> +       substituteInPlace $BSDSRCDIR/share/mk/bsd.kinc.mk \
+> +         --replace /bin/rm rm
+> +    ''
+> +    + lib.optionalString stdenv.targetPlatform.isDarwin ''
 
-Glad to hear it! I've amended the message to indicate the replacement.
-
-I'm not keen on (silently) redirecting to the new `-bin` package, since it's not compiled from source, and thus may be undesirable for some people, for one reason or another. It's also not technically the same package.
+The make rules are always a build-time input to something, so I don't really get the sense of getting in the host platform of the rules themselves (i.e. the build platform of the thing to be built).

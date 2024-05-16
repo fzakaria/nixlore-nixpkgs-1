@@ -1,22 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: fix suda-vim and update
-Date: Thu, 16 May 2024 19:48:14 +0000
-Message-ID: <312245.rc1603952226@nixpkgs.nixlore.dev>
-In-Reply-To: <312245.patch.c1e22a9eb32a@nixpkgs.nixlore.dev>
-References: <312245@nixpkgs.nixlore.dev> <312245.patch.c1e22a9eb32a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 1.1.0 -> 1.1.1
+Date: Thu, 16 May 2024 19:48:44 +0000
+Message-ID: <312254.merged.1715888924@nixpkgs.nixlore.dev>
+In-Reply-To: <312254@nixpkgs.nixlore.dev>
+References: <312254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312245#discussion_r1603952226
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312254
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-> @@ -414,12 +414,12 @@
->    };
->    diff = buildGrammar {
->      language = "diff";
-> -    version = "0.0.0+rev=710e881";
-
-How did you generate this?
+Merged into master as dad88187b85a4adf8dcfda04fe7e8c2b0ff9a3bc.

@@ -1,15 +1,15 @@
-From: "tbaumann" <tbaumann@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.openvpn.servers.<name>.authUserPass should allow paths
-Date: Thu, 16 May 2024 20:16:40 +0000
-Message-ID: <312283.c2116104430@nixpkgs.nixlore.dev>
-In-Reply-To: <312283@nixpkgs.nixlore.dev>
-References: <312283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: dev-2024-04a -> dev-2024-05
+Date: Thu, 16 May 2024 20:18:36 +0000
+Message-ID: <312155.merged.1715890716@nixpkgs.nixlore.dev>
+In-Reply-To: <312155@nixpkgs.nixlore.dev>
+References: <312155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312283#issuecomment-2116104430
-X-GitHub-Login: tbaumann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312155
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sub-issue as you can see above. openvpn doesn't use update-systemd-resolved when `updateResolvConf` is used. Which I think is default in nixos, or at least very common.
+Merged into master as e79136911a99b5be92ae08cae90176754ad76389.

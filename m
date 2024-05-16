@@ -1,106 +1,74 @@
-From: =?utf-8?q?Thomas_M=C3=BChlbacher?= <tmuehlbacher@posteo.net>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] polkit: move patch from archived upstream to local
-Date: Thu, 16 May 2024 05:42:51 +0000
-Message-ID: <312133.patch.4b8fa41e8346@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] pythonCatchConflictsHook: add test for multiple dependency chains
+Date: Thu, 16 May 2024 05:42:52 +0000
+Message-ID: <312133.patch.21833407b436@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/4b8fa41e8346f39387fd49538153944c59b4a444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/21833407b4364b7266a1b234d06182f655ec6cb7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since the repo at gitlab.fredesktop.org is archived, it's likely safer
-to pull down this patch into nixpkgs directly. in case the archived repo
-vanishes in the future.
+Add a test where a conflicting package can be found at the end of
+multiple dependency chains. This is far too simple an example to
+demonstrate the ill effects of exponential time complexity, but does
+serve to demonstrate how the error output changes when each path is only
+visited once.
 ---
- ...otdir-in-Meson-generated-pkg-config-.patch | 53 +++++++++++++++++++
- pkgs/development/libraries/polkit/default.nix |  6 +--
- 2 files changed, 54 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/libraries/polkit/0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
+ .../python-catch-conflicts-hook-tests.nix     | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/pkgs/development/libraries/polkit/0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch b/pkgs/development/libraries/polkit/0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
-new file mode 100644
-index 000000000000..4e38660217fe
---- /dev/null
-+++ b/pkgs/development/libraries/polkit/0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
-@@ -0,0 +1,53 @@
-+From 7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3 Mon Sep 17 00:00:00 2001
-+From: Jan Tojnar <jtojnar@gmail.com>
-+Date: Mon, 1 Nov 2021 14:17:17 +0100
-+Subject: [PATCH] build: Use datarootdir in Meson-generated pkg-config files
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
+diff --git a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
+index cba1034e0963..3890df40cb74 100644
+--- a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
++++ b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
+@@ -143,4 +143,46 @@ in {
+     };
+   in
+     expectFailure toplevel "Found duplicated packages in closure for dependency 'leaf'";
 +
-+With datadir outside of prefix (currently unsupported by Meson[1]
-+but a frequent occurrence in Nixpkgs), the `datadir` entry,
-+in the `polkit-gobject-1` pkg-config file will be an absolute path.
-+This will prevent changing the base directory of `policydir`
-+with `--define-variable=prefix=…`, which many projects use
-+to install policy files to their own prefix.
++  /*
++    Transitive conflict with multiple dependency chains leading to the
++    conflicting package.
 +
-+Previously, this worked without changes on Nixpkgs’s part because
-+the pkg-config template used by Autotools contained `@datarootdir@`,
-+which resolves to `$(prefix)/share`[2], taking no heed of the changed datadir.
++    Test sets up this dependency tree:
 +
-+Similar issue can happen when a distribution package redefines datadir
-+like Debian does/did.[3]
-+
-+This patch changes Meson-based build system to use `$(prefix)/share`
-+in the generated pkg-config files, mirroring Autotools.
-+
-+---
-+
-+1. Likely to change in the future: https://github.com/mesonbuild/meson/issues/2561#issuecomment-939253717
-+2. https://www.gnu.org/prep/standards/html_node/Directory-Variables.html
-+3. https://blogs.gnome.org/hughsie/2014/06/16/datarootdir-v-s-datadir/
-+---
-+ src/polkit/meson.build | 5 ++---
-+ 1 file changed, 2 insertions(+), 3 deletions(-)
-+
-+diff --git a/src/polkit/meson.build b/src/polkit/meson.build
-+index 63dc1e85..c92cb70f 100644
-+--- a/src/polkit/meson.build
-++++ b/src/polkit/meson.build
-+@@ -113,9 +113,8 @@ pkg.generate(
-+   requires: common_deps,
-+   variables: [
-+     'exec_prefix=${prefix}',
-+-    'datadir=' + ('${prefix}' / pk_datadir),
-+-    'policydir=' + ('${datadir}' / pk_actiondir),
-+-    'actiondir=' + ('${datadir}' / pk_actiondir),
-++    'policydir=' + ('${prefix}' / 'share' / pk_actiondir),
-++    'actiondir=' + ('${prefix}' / 'share' / pk_actiondir),
-+     'pkcheck_supports_uid=true',
-+   ],
-+ )
-+-- 
-+GitLab
-+
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index 54c86e42ad91..69b2233a8559 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -10,7 +10,6 @@
- , ninja
- , perl
- , python3
--, fetchpatch
- , gettext
- , duktape
- , gobject-introspection
-@@ -53,10 +52,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     # Allow changing base for paths in pkg-config file as before.
-     # https://gitlab.freedesktop.org/polkit/polkit/-/merge_requests/100
--    (fetchpatch {
--      url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3.patch";
--      sha256 = "ebbLILncq1hAZTBMsLm+vDGw6j0iQ0crGyhzyLZQgKA=";
--    })
-+    ./0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
-   ];
- 
-   depsBuildBuild = [
++      toplevel
++      ├── dep1
++      │   └── leaf
++      ├── dep2
++      │   └── leaf
++      └── dep3
++          └── leaf (customized version -> conflicting)
++  */
++  catches-conflict-multiple-chains = let
++    # package depending on dependency1, dependency2 and dependency3
++    toplevel = generatePythonPackage {
++      pname = "catches-conflict-multiple-chains";
++      propagatedBuildInputs = [ dep1 dep2 dep3 ];
++    };
++    # dep1 package depending on leaf
++    dep1 = generatePythonPackage {
++      pname = "dependency1";
++      propagatedBuildInputs = [ leaf ];
++    };
++    # dep2 package depending on leaf
++    dep2 = generatePythonPackage {
++      pname = "dependency2";
++      propagatedBuildInputs = [ leaf ];
++    };
++    # dep3 package depending on conflicting version of leaf
++    dep3 = generatePythonPackage {
++      pname = "dependency3";
++      propagatedBuildInputs = [ (customize leaf) ];
++    };
++    # some leaf package
++    leaf = generatePythonPackage {
++      pname = "leaf";
++    };
++  in
++    expectFailure toplevel "Found duplicated packages in closure for dependency 'leaf'";
+ }

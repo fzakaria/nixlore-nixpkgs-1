@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] py_slvs: init at 1.0.6
-Date: Thu, 16 May 2024 15:13:26 +0000
-Message-ID: <303561.c2115520673@nixpkgs.nixlore.dev>
-In-Reply-To: <303561@nixpkgs.nixlore.dev>
-References: <303561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby-terminal: init at 1.0.207
+Date: Thu, 16 May 2024 15:13:58 +0000
+Message-ID: <303924.rc1603572254@nixpkgs.nixlore.dev>
+In-Reply-To: <303924.patch.ac249b87aec0@nixpkgs.nixlore.dev>
+References: <303924@nixpkgs.nixlore.dev> <303924.patch.ac249b87aec0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303561#issuecomment-2115520673
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1603572254
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    libxkbcommon
+> +    mesa
+> +    expat
+> +    xorg.libxcb
+> +    alsa-lib
+> +    libGL
+> +    libsecret
+> +    musl
 
-https://discourse.nixos.org/t/python-package-py-slvs-appreas-stuck/45534/1
+That executable is dynamically linking `musl`? Are you sure?

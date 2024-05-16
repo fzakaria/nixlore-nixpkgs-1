@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] errands: 45.1.9 -> 46.1
-Date: Thu, 16 May 2024 07:50:12 +0000
-Message-ID: <311730.merged.1715845812@nixpkgs.nixlore.dev>
-In-Reply-To: <311730@nixpkgs.nixlore.dev>
-References: <311730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expect: Fix compilation on FreeBSD
+Date: Thu, 16 May 2024 07:50:48 +0000
+Message-ID: <311770.rc1602793137@nixpkgs.nixlore.dev>
+In-Reply-To: <311770.patch.77ff1492aad9@nixpkgs.nixlore.dev>
+References: <311770@nixpkgs.nixlore.dev> <311770.patch.77ff1492aad9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311730
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311770#discussion_r1602793137
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 045129539611f4d367d9e63fa33e47208c3ded08.
+> diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
+> @@ -28,13 +24,25 @@ tcl.mkTclDerivation rec {
+> [...]
+> -    ./fix-darwin-clang16.patch
+> +    # Include `termios.h` on FreeBSD for `openpty`
+> +    ./fix-darwin-bsd-clang16.patch
+> +  ] ++ lib.optionals (!stdenv.isFreeBSD) [
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/buildroot/buildroot/c05e6aa361a4049eabd8b21eb64a34899ef83fc7/package/expect/0001-enable-cross-compilation.patch";
+> +      hash = "sha256-yyzE0Jjac5qaj7Svn4VpMiAqSNLYrw7VZbtFqgMVncs=";
+> +    })
+
+So on FreeBSD it cross compiles fine without this patch?  Does that mean we don't need it (and can use the other workarounds) for other platforms too?

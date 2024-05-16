@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fakeredis: 2.23.0 -> 2.23.1
-Date: Thu, 16 May 2024 20:26:45 +0000
-Message-ID: <312256.merged.1715891205@nixpkgs.nixlore.dev>
-In-Reply-To: <312256@nixpkgs.nixlore.dev>
-References: <312256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: correct latest version
+Date: Thu, 16 May 2024 20:27:53 +0000
+Message-ID: <312249.merged.1715891273@nixpkgs.nixlore.dev>
+In-Reply-To: <312249@nixpkgs.nixlore.dev>
+References: <312249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312249
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9723e8d84bb161410707c4b5d0554b4a05a05c68.
+Merged into master as 3da72dcbc5c953f420de2c6b1c571c6ed263c83f.

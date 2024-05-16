@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Prunkles" <Prunkles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_watchman_2023.08.14.00_=E2=86=92_2023.12.25?= =?utf-8?q?.00?=
-Date: Sat, 11 May 2024 03:59:42 +0000
-Message-ID: <277998.closed.1715399982@nixpkgs.nixlore.dev>
-In-Reply-To: <277998@nixpkgs.nixlore.dev>
-References: <277998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuget-to-nix: Add `/` before `base_address` for better nuget implementation support
+Date: Thu, 16 May 2024 19:00:48 +0000
+Message-ID: <277702.c2115985367@nixpkgs.nixlore.dev>
+In-Reply-To: <277702@nixpkgs.nixlore.dev>
+References: <277702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277998
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277702#issuecomment-2115985367
+X-GitHub-Login: Prunkles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed by #295812 instead

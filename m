@@ -1,23 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: add support for native FreeBSD
-Date: Thu, 16 May 2024 20:33:12 +0000
-Message-ID: <311777.rc1603996508@nixpkgs.nixlore.dev>
-In-Reply-To: <311777.rc1600786990@nixpkgs.nixlore.dev>
-References: <311777@nixpkgs.nixlore.dev> <311777.rc1600786990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Thu, 16 May 2024 20:34:44 +0000
+Message-ID: <311836.rc1603997875@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.patch.d9c9da5d6596@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.patch.d9c9da5d6596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311777#discussion_r1603996508
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1603997875
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-> @@ -13,7 +13,7 @@
->  , python3
->  , fixDarwinDylibNames
->  , version
-> -, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else null
-> +, cxxabi ? null
+> diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix b/pkgs/os-specific/bsd/netbsd/pkgs/make-rules.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +        --replace '-g ''${DEBUGGRP}' ""
+> +
+> +       substituteInPlace $BSDSRCDIR/share/mk/bsd.lib.mk \
+> +         --replace '_INSTRANLIB=''${empty(PRESERVE):?-a "''${RANLIB} -t":}' '_INSTRANLIB='
+> +       substituteInPlace $BSDSRCDIR/share/mk/bsd.kinc.mk \
+> +         --replace /bin/rm rm
+> +    ''
+> +    + lib.optionalString stdenv.targetPlatform.isDarwin ''
 
-Yeah whatever we do, it should be consistent between cross and native.
+Was changing this from `stdenv.isDarwin` to `stdenv.targetPlatform.isDarwin` intentional?

@@ -1,17 +1,27 @@
-From: "EBADBEEF" <EBADBEEF@users.noreply.github.com>
+From: "bwkam" <bwkam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxtune: 5060 -> 5061
-Date: Thu, 16 May 2024 20:45:29 +0000
-Message-ID: <310760.r2061837953@nixpkgs.nixlore.dev>
-In-Reply-To: <310760@nixpkgs.nixlore.dev>
-References: <310760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
+Date: Thu, 16 May 2024 20:53:06 +0000
+Message-ID: <310701.rc1604021977@nixpkgs.nixlore.dev>
+In-Reply-To: <310701.rc1603786394@nixpkgs.nixlore.dev>
+References: <310701@nixpkgs.nixlore.dev> <310701.rc1603786394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310760#pullrequestreview-2061837953
-X-GitHub-Login: EBADBEEF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1604021977
+X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    owner = "zotify-dev";
+> +    repo = "zotify";
+> +    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
+> +    hash = "sha256-KA+Q4sk+riaFTybRQ3aO5lgPg4ECZE6G+By+x2uP/VM=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace ./setup.cfg --replace-fail "protobuf==3.20.1" "protobuf"
 
-Reviewed-by: EBADBEEF <EBADBEEF@users.noreply.github.com>
+Oh, yeah that builds fine for me too. Thanks, I pushed the new modifications.

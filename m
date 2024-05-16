@@ -1,38 +1,33 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] libbpf: 1.4.1 -> 1.4.2
-Date: Thu, 16 May 2024 05:44:01 +0000
-Message-ID: <312133.patch.d450529c1db4@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] pkgsStatic.xorg.libpciaccess: mark unsupported
+Date: Thu, 16 May 2024 05:44:02 +0000
+Message-ID: <312133.patch.4fc3b0b3a4c7@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/d450529c1db479caeb34dc6014831481dabe2da4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/4fc3b0b3a4c75f91d87a811b9bd07ee7eee1b1bd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libbpf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/x11/xorg/overrides.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-index e910835ea0d7..6a0ee908347c 100644
---- a/pkgs/os-specific/linux/libbpf/default.nix
-+++ b/pkgs/os-specific/linux/libbpf/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 246709dd1c1c..a6d7d7e6a7f0 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -422,6 +422,10 @@ self: super:
+       # https://gitlab.freedesktop.org/xorg/lib/libpciaccess/-/blob/master/configure.ac#L108-114
+       platforms = lib.fold (os: ps: ps ++ lib.platforms.${os}) []
+         [ "cygwin" "freebsd" "linux" "netbsd" "openbsd" "illumos" ];
++      badPlatforms = [
++        # mandatory shared library
++        lib.systems.inspect.platformPatterns.isStatic
++      ];
+     };
+   });
  
- stdenv.mkDerivation rec {
-   pname = "libbpf";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "libbpf";
-     repo = "libbpf";
-     rev = "v${version}";
--    sha256 = "sha256-dAyUBcOItDZNe2xBWoegCAmOnTugc1C7+k/hj20icJA=";
-+    sha256 = "sha256-PlGr/qZbKnaY37wikdmX/iYtP11WHShn1I7vACUgLG0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];

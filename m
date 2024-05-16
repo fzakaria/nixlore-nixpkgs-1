@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tbaumann" <tbaumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tipp10: 3.2.1 -> 3.3.2, move to Qt6
-Date: Thu, 16 May 2024 20:15:29 +0000
-Message-ID: <312186.c2116102844@nixpkgs.nixlore.dev>
-In-Reply-To: <312186@nixpkgs.nixlore.dev>
-References: <312186@nixpkgs.nixlore.dev>
+Subject: Re: services.openvpn.servers.<name>.authUserPass should allow paths
+Date: Thu, 16 May 2024 20:16:40 +0000
+Message-ID: <312283.c2116104430@nixpkgs.nixlore.dev>
+In-Reply-To: <312283@nixpkgs.nixlore.dev>
+References: <312283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312186#issuecomment-2116102844
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312283#issuecomment-2116104430
+X-GitHub-Login: tbaumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the hash!! welp rip, will fix it in next release ig x)
+sub-issue as you can see above. openvpn doesn't use update-systemd-resolved when `updateResolvConf` is used. Which I think is default in nixos, or at least very common.

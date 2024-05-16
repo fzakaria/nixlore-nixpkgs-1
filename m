@@ -1,121 +1,49 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "cryptoluks" <cryptoluks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] collision: fix build
-Date: Thu, 16 May 2024 19:26:15 +0000
-Message-ID: <312290.patch.18d8d7757abe@nixpkgs.nixlore.dev>
-In-Reply-To: <312290@nixpkgs.nixlore.dev>
-References: <312290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] canon-capt: init at 0.1.4.2-GxB
+Date: Thu, 16 May 2024 19:32:54 +0000
+Message-ID: <312291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312290/commits/18d8d7757abefea9149c31f79fa58fc81e769336
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312291
+X-GitHub-Login: cryptoluks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/applications/misc/collision/default.nix | 32 +++++++++++++++++---
- pkgs/applications/misc/collision/make.patch  | 20 ------------
- 2 files changed, 28 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/applications/misc/collision/make.patch
+Add canon-capt driver package. This is a community-driven driver for Canon CAPT-based printers, based on reverse engineering attempts. Note that this is not the official Canon driver.
 
-diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
-index b86053932a86..8fd8ad8f33ba 100644
---- a/pkgs/applications/misc/collision/default.nix
-+++ b/pkgs/applications/misc/collision/default.nix
-@@ -4,8 +4,9 @@
- , crystal
- , wrapGAppsHook4
- , desktopToDarwinBundle
--, gi-crystal
- , gobject-introspection
-+, gnome
-+, python3
- , libadwaita
- , openssl
- , libxml2
-@@ -16,6 +17,7 @@
- , crystal2nix
- , writeShellScript
- }:
-+
- crystal.buildCrystalPackage rec {
-   pname = "Collision";
-   version = "3.8.0";
-@@ -26,17 +28,35 @@ crystal.buildCrystalPackage rec {
-     rev = "v${version}";
-     hash = "sha256-Bo/u0UYM/N7tLqdCs2OU5pdj2s9LXPooSR1PCGk9dSc=";
-   };
--  patches = [ ./make.patch ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail 'gtk-update-icon-cache $(PREFIX)/share/icons/hicolor' 'true'
-+  '';
-+
-   shardsFile = ./shards.nix;
-+  copyShardDeps = true;
-+
-+  preBuild = ''
-+    cd lib/gi-crystal && shards build -Dpreview_mt --release --no-debug
-+    cd ../.. && mkdir bin/ && cp lib/gi-crystal/bin/gi-crystal bin/
-+  '';
- 
-   # Crystal compiler has a strange issue with OpenSSL. The project will not compile due to
-   # main_module:(.text+0x6f0): undefined reference to `SSL_library_init'
-   # There is an explanation for this https://danilafe.com/blog/crystal_nix_revisited/
-   # Shortly, adding pkg-config to buildInputs along with openssl fixes the issue.
- 
--  nativeBuildInputs = [ wrapGAppsHook4 pkg-config gobject-introspection gi-crystal ]
-+  nativeBuildInputs = [ wrapGAppsHook4 pkg-config gobject-introspection ]
-     ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
--  buildInputs = [ libadwaita openssl libxml2 ];
-+
-+  buildInputs = [
-+    libadwaita
-+    openssl
-+    libxml2
-+    gnome.nautilus-python
-+    python3.pkgs.pygobject3
-+  ];
- 
-   buildTargets = ["bindings" "build"];
- 
-@@ -45,6 +65,10 @@ crystal.buildCrystalPackage rec {
- 
-   installTargets = ["desktop" "install"];
- 
-+  postInstall = ''
-+      install -Dm555 ./nautilus-extension/collision-extension.py -t $out/share/nautilus-python/extensions
-+  '';
-+
-   passthru = {
-     updateScript = _experimental-update-script-combinators.sequence [
-       (gitUpdater { rev-prefix = "v"; })
-diff --git a/pkgs/applications/misc/collision/make.patch b/pkgs/applications/misc/collision/make.patch
-deleted file mode 100644
-index 73872a789278..000000000000
---- a/pkgs/applications/misc/collision/make.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
----- a/Makefile	2023-07-09 10:49:31.064190374 +0300
--+++ b/Makefile	2023-07-19 11:19:37.415480179 +0300
--@@ -6,7 +6,7 @@
-- all: desktop bindings build
-- 
-- bindings: 
---	./bin/gi-crystal || $(CRYSTAL_LOCATION)shards install && ./bin/gi-crystal
--+	gi-crystal
-- 
-- build:
-- 	COLLISION_LOCALE_LOCATION="$(PREFIX)$(LOCALE_LOCATION)" $(CRYSTAL_LOCATION)shards build -Dpreview_mt --release --no-debug
--@@ -43,7 +43,7 @@
-- 	install -D -m 0644 data/dev.geopjr.Collision.desktop $(PREFIX)/share/applications/dev.geopjr.Collision.desktop
-- 	install -D -m 0644 data/icons/dev.geopjr.Collision.svg $(PREFIX)/share/icons/hicolor/scalable/apps/dev.geopjr.Collision.svg
-- 	install -D -m 0644 data/icons/dev.geopjr.Collision-symbolic.svg $(PREFIX)/share/icons/hicolor/symbolic/apps/dev.geopjr.Collision-symbolic.svg
---	gtk-update-icon-cache $(PREFIX)/share/icons/hicolor
--+	gtk4-update-icon-cache --ignore-theme-index $(PREFIX)/share/icons/hicolor
-- 	glib-compile-schemas $(PREFIX)/share/glib-2.0/schemas/
-- 
-- uninstall:
-\ No newline at end of file
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312291
+base-commit: 0e3393d523351358b9df877be532275113a03592

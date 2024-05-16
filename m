@@ -1,74 +1,60 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] pythonCatchConflictsHook: add test for multiple dependency chains
-Date: Thu, 16 May 2024 05:42:52 +0000
-Message-ID: <312133.patch.21833407b436@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] pythonCatchConflictsHook: prevent exponential worst-case
+Date: Thu, 16 May 2024 05:42:53 +0000
+Message-ID: <312133.patch.a25e43e6d708@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/21833407b4364b7266a1b234d06182f655ec6cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/a25e43e6d7089d4655f945c9874bd6756fbb5c90
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a test where a conflicting package can be found at the end of
-multiple dependency chains. This is far too simple an example to
-demonstrate the ill effects of exponential time complexity, but does
-serve to demonstrate how the error output changes when each path is only
-visited once.
----
- .../python-catch-conflicts-hook-tests.nix     | 42 +++++++++++++++++++
- 1 file changed, 42 insertions(+)
+The hook performs a depth first search on the graph defined by
+propagatedBuildInputs. This traverses all paths through the graph,
+except for any cycles. In the worst case with a highly connected graph,
+this search can take exponential time. In practice, this means that in
+cases with long dependency chains and multiple packages depending on the
+same package, the hook can take several hours to run.
 
-diff --git a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
-index cba1034e0963..3890df40cb74 100644
---- a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
-+++ b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
-@@ -143,4 +143,46 @@ in {
-     };
-   in
-     expectFailure toplevel "Found duplicated packages in closure for dependency 'leaf'";
+Avoid this problem by keeping track of already visited paths and only
+visiting each path once. This makes the search complete in linear time.
+
+The visible effect of this change is that, if a conflict is found, only
+one dependency chain that leads to the conflicting package is printed,
+rather than all the possible dependency chains.
+---
+ .../python/catch_conflicts/catch_conflicts.py            | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
+index ad679d9f9f99..648fec015903 100644
+--- a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
++++ b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
+@@ -3,9 +3,10 @@ from pathlib import Path
+ import collections
+ import sys
+ import os
+-from typing import Dict, List, Tuple
++from typing import Dict, List, Set, Tuple
+ do_abort: bool = False
+ packages: Dict[str, Dict[str, List[Dict[str, List[str]]]]] = collections.defaultdict(list)
++found_paths: Set[Path] = set()
+ out_path: Path = Path(os.getenv("out"))
+ version: Tuple[int, int] = sys.version_info
+ site_packages_path: str = f'lib/python{version[0]}.{version[1]}/site-packages'
+@@ -46,6 +47,12 @@ def find_packages(store_path: Path, site_packages_path: str, parents: List[str])
+     site_packages: Path = (store_path / site_packages_path)
+     propagated_build_inputs: Path = (store_path / "nix-support/propagated-build-inputs")
+ 
++    # only visit each path once, to avoid exponential complexity with highly
++    # connected dependency graphs
++    if store_path in found_paths:
++        return
++    found_paths.add(store_path)
 +
-+  /*
-+    Transitive conflict with multiple dependency chains leading to the
-+    conflicting package.
-+
-+    Test sets up this dependency tree:
-+
-+      toplevel
-+      ├── dep1
-+      │   └── leaf
-+      ├── dep2
-+      │   └── leaf
-+      └── dep3
-+          └── leaf (customized version -> conflicting)
-+  */
-+  catches-conflict-multiple-chains = let
-+    # package depending on dependency1, dependency2 and dependency3
-+    toplevel = generatePythonPackage {
-+      pname = "catches-conflict-multiple-chains";
-+      propagatedBuildInputs = [ dep1 dep2 dep3 ];
-+    };
-+    # dep1 package depending on leaf
-+    dep1 = generatePythonPackage {
-+      pname = "dependency1";
-+      propagatedBuildInputs = [ leaf ];
-+    };
-+    # dep2 package depending on leaf
-+    dep2 = generatePythonPackage {
-+      pname = "dependency2";
-+      propagatedBuildInputs = [ leaf ];
-+    };
-+    # dep3 package depending on conflicting version of leaf
-+    dep3 = generatePythonPackage {
-+      pname = "dependency3";
-+      propagatedBuildInputs = [ (customize leaf) ];
-+    };
-+    # some leaf package
-+    leaf = generatePythonPackage {
-+      pname = "leaf";
-+    };
-+  in
-+    expectFailure toplevel "Found duplicated packages in closure for dependency 'leaf'";
- }
+     # add the current package to the list
+     if site_packages.exists():
+         for dist_info in site_packages.glob("*.dist-info"):

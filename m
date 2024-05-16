@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ablog: move to by-name, fix build
-Date: Thu, 16 May 2024 16:06:13 +0000
-Message-ID: <312250.patch.4d6e01177317@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ablog: 0.11.8 -> 0.11.10
+Date: Thu, 16 May 2024 16:06:14 +0000
+Message-ID: <312250.patch.1e1685f116d3@nixpkgs.nixlore.dev>
 In-Reply-To: <312250@nixpkgs.nixlore.dev>
 References: <312250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312250/commits/4d6e011773176acead319a9869fc7420a5872349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312250/commits/1e1685f116d30b0dcddc4e022cd2ee87d320493f
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,139 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/applications/misc/ablog/default.nix | 49 ---------------------
- pkgs/by-name/ab/ablog/package.nix        | 55 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 55 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/applications/misc/ablog/default.nix
- create mode 100644 pkgs/by-name/ab/ablog/package.nix
+ pkgs/by-name/ab/ablog/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/ablog/default.nix b/pkgs/applications/misc/ablog/default.nix
-deleted file mode 100644
-index 67b21e5199de..000000000000
---- a/pkgs/applications/misc/ablog/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{ lib
--, python3
--, fetchPypi
--}:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "ablog";
--  version = "0.11.8";
--  format = "pyproject";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-PpNBfa4g14l8gm9+PxOFc2NDey031D7Ohutx2OGUeak=";
--  };
--
--  nativeBuildInputs = with python3.pkgs; [
--    setuptools
--    setuptools-scm
--    wheel
--  ];
--
--  propagatedBuildInputs = with python3.pkgs; [
--    docutils
--    feedgen
--    invoke
--    packaging
--    python-dateutil
--    sphinx
--    watchdog
--  ];
--
--  nativeCheckInputs = with python3.pkgs; [
--    pytestCheckHook
--  ];
--
--  pytestFlagsArray = [
--    "-W" "ignore::sphinx.deprecation.RemovedInSphinx90Warning"
--    "--rootdir" "src/ablog"
--    "-W" "ignore::sphinx.deprecation.RemovedInSphinx90Warning" # Ignore ImportError
--  ];
--
--  meta = with lib; {
--    description = "ABlog for blogging with Sphinx";
--    mainProgram = "ablog";
--    homepage = "https://ablog.readthedocs.io/en/latest/";
--    license = licenses.mit;
--    maintainers = with maintainers; [ rgrinberg ];
--  };
--}
 diff --git a/pkgs/by-name/ab/ablog/package.nix b/pkgs/by-name/ab/ablog/package.nix
-new file mode 100644
-index 000000000000..791c8598868c
---- /dev/null
+index 791c8598868c..3221b16dcfcf 100644
+--- a/pkgs/by-name/ab/ablog/package.nix
 +++ b/pkgs/by-name/ab/ablog/package.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, gitUpdater
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "ablog";
-+  version = "0.11.8";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "sunpy";
-+    repo = "ablog";
-+    rev = "v${version}";
-+    hash = "sha256-t3Vxw1IJoHuGqHv/0S4IoHwjWbtR6knXCBg4d0cM3lw=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+    setuptools-scm
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    docutils
-+    feedgen
-+    invoke
-+    packaging
-+    python-dateutil
-+    sphinx
-+    watchdog
-+  ];
-+
-+  nativeCheckInputs = with python3.pkgs; [
-+    pytestCheckHook
-+    defusedxml
-+  ];
-+
-+  pytestFlagsArray = [
-+    "-W" "ignore::sphinx.deprecation.RemovedInSphinx90Warning"
-+    "--rootdir" "src/ablog"
-+    "-W" "ignore::sphinx.deprecation.RemovedInSphinx90Warning" # Ignore ImportError
-+  ];
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-+  meta = with lib; {
-+    description = "ABlog for blogging with Sphinx";
-+    mainProgram = "ablog";
-+    homepage = "https://ablog.readthedocs.io/en/latest/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rgrinberg ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be39de7832ac..19b6da52820a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1501,8 +1501,6 @@ with pkgs;
+@@ -6,14 +6,14 @@
  
-   abduco = callPackage ../tools/misc/abduco { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "ablog";
+-  version = "0.11.8";
++  version = "0.11.10";
+   format = "pyproject";
  
--  ablog = callPackage ../applications/misc/ablog { };
--
-   acct = callPackage ../tools/system/acct { };
+   src = fetchFromGitHub {
+     owner = "sunpy";
+     repo = "ablog";
+     rev = "v${version}";
+-    hash = "sha256-t3Vxw1IJoHuGqHv/0S4IoHwjWbtR6knXCBg4d0cM3lw=";
++    hash = "sha256-8NyFLGtMJLUkojEhWpWNZz3zlfgGVgSvgk4dDEz1jzs=";
+   };
  
-   accuraterip-checksum = callPackage ../tools/audio/accuraterip-checksum { };
+   nativeBuildInputs = with python3.pkgs; [

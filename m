@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/simplesamlphp: init
-Date: Thu, 16 May 2024 16:56:37 +0000
-Message-ID: <312251.rc1603730370@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 16:57:52 +0000
+Message-ID: <312251.rc1603731892@nixpkgs.nixlore.dev>
 In-Reply-To: <312251.rc1603712783@nixpkgs.nixlore.dev>
 References: <312251@nixpkgs.nixlore.dev> <312251.rc1603712783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312251#discussion_r1603730370
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312251#discussion_r1603731892
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  php = php.buildEnv {
 
-I think you can delete the `php` attribute indeed.
+I deleted it. Thank you!

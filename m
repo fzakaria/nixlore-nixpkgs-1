@@ -1,26 +1,40 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.panasonic-viera: 0.4.0 -> 0.4.2
-Date: Thu, 16 May 2024 16:24:45 +0000
-Message-ID: <311354.c2115679370@nixpkgs.nixlore.dev>
-In-Reply-To: <311354@nixpkgs.nixlore.dev>
-References: <311354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aiocoap: 0.4.7 -> 0.4.8
+Date: Thu, 16 May 2024 16:26:49 +0000
+Message-ID: <311339.c2115683021@nixpkgs.nixlore.dev>
+In-Reply-To: <311339@nixpkgs.nixlore.dev>
+References: <311339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311354#issuecomment-2115679370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311339#issuecomment-2115683021
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 311339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  4 packages marked as broken and skipped:
 
-- home-assistant-component-tests.panasonic_viera
+- python311Packages.pytradfri
+- python311Packages.pytradfri.dist
+- python312Packages.pytradfri
+- python312Packages.pytradfri.dist
 
-  4 packages built:
+  2 packages failed to build:
 
-- python311Packages.panasonic-viera
-- python311Packages.panasonic-viera.dist
-- python312Packages.panasonic-viera
-- python312Packages.panasonic-viera.dist
+- expliot
+- expliot.dist
+
+  10 packages built:
+
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.tradfri
+- python311Packages.aiocoap
+- python311Packages.aiocoap.dist
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist
+- python312Packages.aiocoap
+- python312Packages.aiocoap.dist
+- python312Packages.aiohomekit
+- python312Packages.aiohomekit.dist

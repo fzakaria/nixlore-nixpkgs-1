@@ -1,20 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tijolo: 0.7.4 -> 0.8.1
-Date: Thu, 16 May 2024 10:40:59 +0000
-Message-ID: <305496.c2114862409@nixpkgs.nixlore.dev>
-In-Reply-To: <305496@nixpkgs.nixlore.dev>
-References: <305496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix cross: appstream, wlroots, wlogout
+Date: Thu, 16 May 2024 11:44:51 +0000
+Message-ID: <305241.rc1603192882@nixpkgs.nixlore.dev>
+In-Reply-To: <305241.rc1572171094@nixpkgs.nixlore.dev>
+References: <305241@nixpkgs.nixlore.dev> <305241.rc1572171094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305496#issuecomment-2114862409
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305241#discussion_r1603192882
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do I need to squash a merge commit?
+> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
+> @@ -127,9 +127,11 @@ rec {
+>    wlroots_0_17 = generic {
+>      version = "0.17.2";
+>      hash = "sha256-Of9qykyVnBURc5A2pvCMm7sLbnuuG7OPWLxodQLN2Xg=";
+> +    extraNativeBuildInputs = [
+> +      hwdata
 
-git fetch origin
-git rebase origin/master
-(Resolve conflicts)
-git push -f mygithubremote
+There are some related discussions: https://lists.openembedded.org/g/openembedded-devel/topic/94909525

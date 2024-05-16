@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiobiketrax: 1.1.2 -> 1.3.0
-Date: Thu, 16 May 2024 15:44:54 +0000
-Message-ID: <312246.c2115592824@nixpkgs.nixlore.dev>
-In-Reply-To: <312246@nixpkgs.nixlore.dev>
-References: <312246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] storj-uplink: 1.104.1 -> 1.104.5
+Date: Thu, 16 May 2024 15:47:52 +0000
+Message-ID: <312125.r2061216293@nixpkgs.nixlore.dev>
+In-Reply-To: <312125@nixpkgs.nixlore.dev>
+References: <312125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312246#issuecomment-2115592824
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312125#pullrequestreview-2061216293
+X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.aiobiketrax
-- python311Packages.aiobiketrax.dist
-- python312Packages.aiobiketrax
-- python312Packages.aiobiketrax.dist
+Reviewed-by: felipeqq2 <felipeqq2@users.noreply.github.com>

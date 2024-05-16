@@ -1,48 +1,152 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ablog: move to by-name, fix build and update
-Date: Thu, 16 May 2024 16:06:12 +0000
-Message-ID: <312250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ablog: move to by-name, fix build
+Date: Thu, 16 May 2024 16:06:13 +0000
+Message-ID: <312250.patch.4d6e01177317@nixpkgs.nixlore.dev>
+In-Reply-To: <312250@nixpkgs.nixlore.dev>
+References: <312250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312250/commits/4d6e011773176acead319a9869fc7420a5872349
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-ZHF #312250
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ pkgs/applications/misc/ablog/default.nix | 49 ---------------------
+ pkgs/by-name/ab/ablog/package.nix        | 55 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 55 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/applications/misc/ablog/default.nix
+ create mode 100644 pkgs/by-name/ab/ablog/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312250
-base-commit: 817c3eccc985907e3cf8137232aa9a9715f695c8
+diff --git a/pkgs/applications/misc/ablog/default.nix b/pkgs/applications/misc/ablog/default.nix
+deleted file mode 100644
+index 67b21e5199de..000000000000
+--- a/pkgs/applications/misc/ablog/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, python3
+-, fetchPypi
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "ablog";
+-  version = "0.11.8";
+-  format = "pyproject";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-PpNBfa4g14l8gm9+PxOFc2NDey031D7Ohutx2OGUeak=";
+-  };
+-
+-  nativeBuildInputs = with python3.pkgs; [
+-    setuptools
+-    setuptools-scm
+-    wheel
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    docutils
+-    feedgen
+-    invoke
+-    packaging
+-    python-dateutil
+-    sphinx
+-    watchdog
+-  ];
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-  ];
+-
+-  pytestFlagsArray = [
+-    "-W" "ignore::sphinx.deprecation.RemovedInSphinx90Warning"
+-    "--rootdir" "src/ablog"
+-    "-W" "ignore::sphinx.deprecation.RemovedInSphinx90Warning" # Ignore ImportError
+-  ];
+-
+-  meta = with lib; {
+-    description = "ABlog for blogging with Sphinx";
+-    mainProgram = "ablog";
+-    homepage = "https://ablog.readthedocs.io/en/latest/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ rgrinberg ];
+-  };
+-}
+diff --git a/pkgs/by-name/ab/ablog/package.nix b/pkgs/by-name/ab/ablog/package.nix
+new file mode 100644
+index 000000000000..791c8598868c
+--- /dev/null
++++ b/pkgs/by-name/ab/ablog/package.nix
+@@ -0,0 +1,55 @@
++{ lib
++, python3
++, fetchFromGitHub
++, gitUpdater
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "ablog";
++  version = "0.11.8";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "sunpy";
++    repo = "ablog";
++    rev = "v${version}";
++    hash = "sha256-t3Vxw1IJoHuGqHv/0S4IoHwjWbtR6knXCBg4d0cM3lw=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools
++    setuptools-scm
++    wheel
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    docutils
++    feedgen
++    invoke
++    packaging
++    python-dateutil
++    sphinx
++    watchdog
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++    defusedxml
++  ];
++
++  pytestFlagsArray = [
++    "-W" "ignore::sphinx.deprecation.RemovedInSphinx90Warning"
++    "--rootdir" "src/ablog"
++    "-W" "ignore::sphinx.deprecation.RemovedInSphinx90Warning" # Ignore ImportError
++  ];
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = with lib; {
++    description = "ABlog for blogging with Sphinx";
++    mainProgram = "ablog";
++    homepage = "https://ablog.readthedocs.io/en/latest/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ rgrinberg ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be39de7832ac..19b6da52820a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1501,8 +1501,6 @@ with pkgs;
+ 
+   abduco = callPackage ../tools/misc/abduco { };
+ 
+-  ablog = callPackage ../applications/misc/ablog { };
+-
+   acct = callPackage ../tools/system/acct { };
+ 
+   accuraterip-checksum = callPackage ../tools/audio/accuraterip-checksum { };

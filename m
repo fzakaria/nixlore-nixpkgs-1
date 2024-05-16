@@ -1,15 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
-Date: Thu, 16 May 2024 22:03:12 +0000
-Message-ID: <311912.c2116280501@nixpkgs.nixlore.dev>
-In-Reply-To: <311912@nixpkgs.nixlore.dev>
-References: <311912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.11.10 -> 4.11.12
+Date: Thu, 16 May 2024 22:18:13 +0000
+Message-ID: <312007.merged.1715897893@nixpkgs.nixlore.dev>
+In-Reply-To: <312007@nixpkgs.nixlore.dev>
+References: <312007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2116280501
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312007
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn I have no idea, I don't know the process and don't have commit access :shrug:
+Merged into master as ea77cefecb0ab07e61d6bde3e24c7ae6820b96d5.

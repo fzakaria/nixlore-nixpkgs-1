@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] docker_24: 24.0.5 -> 24.0.9
-Date: Thu, 16 May 2024 11:40:49 +0000
-Message-ID: <311958.c2114998800@nixpkgs.nixlore.dev>
-In-Reply-To: <311958@nixpkgs.nixlore.dev>
-References: <311958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everdo: init at 1.9.0
+Date: Thu, 16 May 2024 11:50:14 +0000
+Message-ID: <311934.c2115019912@nixpkgs.nixlore.dev>
+In-Reply-To: <311934@nixpkgs.nixlore.dev>
+References: <311934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311958#issuecomment-2114998800
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311934#issuecomment-2115019912
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I'm sorry about this. Do you need a PR to revert this?
+That looks great! Just one minor addition, I would change the `--replace` to `--replace-fail` in the `substituteInPlace` just because the former is deprecated and gives the warning:
+
+`WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}.`

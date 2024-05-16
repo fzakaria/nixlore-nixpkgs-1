@@ -1,19 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dosbox-staging: 0.80.1 -> 0.81.1
-Date: Thu, 16 May 2024 02:44:41 +0000
-Message-ID: <310664.rc1602519554@nixpkgs.nixlore.dev>
-In-Reply-To: <310664.rc1599750325@nixpkgs.nixlore.dev>
-References: <310664@nixpkgs.nixlore.dev> <310664.rc1599750325@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 02:47:40 +0000
+Message-ID: <310664.r2059446638@nixpkgs.nixlore.dev>
+In-Reply-To: <310664@nixpkgs.nixlore.dev>
+References: <310664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#discussion_r1602519554
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310664#pullrequestreview-2059446638
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
-> @@ -154,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
->      popd
+Approved.
 
-Resolving this, then.
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

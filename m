@@ -1,96 +1,51 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xemu: use upstream xemu.desktop
-Date: Thu, 16 May 2024 00:02:13 +0000
-Message-ID: <312069.patch.2ffadf765465@nixpkgs.nixlore.dev>
-In-Reply-To: <312069@nixpkgs.nixlore.dev>
-References: <312069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.moltenvk: 1.2.8 -> 1.2.9
+Date: Thu, 16 May 2024 00:09:28 +0000
+Message-ID: <312070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312069/commits/2ffadf765465a69b429d143521d00ab7e7fe71f0
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312070
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xemu/package.nix | 28 +++++++++++-----------------
- 1 file changed, 11 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
-index 54b44a1997ec..47b42d5422c7 100644
---- a/pkgs/by-name/xe/xemu/package.nix
-+++ b/pkgs/by-name/xe/xemu/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   SDL2,
-   SDL2_image,
--  copyDesktopItems,
-   fetchFromGitHub,
-   gettext,
-   glib,
-@@ -13,7 +12,6 @@
-   libpcap,
-   libsamplerate,
-   libslirp,
--  makeDesktopItem,
-   mesa,
-   meson,
-   ninja,
-@@ -41,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs =
-     [
--      copyDesktopItems
-+      SDL2
-       meson
-       ninja
-       perl
-@@ -71,12 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-     vte
-   ];
- 
--  separateDebugInfo = true;
--
--  dontUseMesonConfigure = true;
--
--  setOutputFlags = false;
--
-   configureFlags = [
-     "--disable-strip"
-     "--meson=meson"
-@@ -86,14 +78,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildFlags = [ "qemu-system-i386" ];
- 
--  desktopItems = [
--    (makeDesktopItem {
--      name = "xemu";
--      desktopName = "xemu";
--      exec = "xemu";
--      icon = "xemu";
--    })
--  ];
-+  separateDebugInfo = true;
-+
-+  dontUseMesonConfigure = true;
-+
-+  setOutputFlags = false;
-+
-+  strictDeps = true;
- 
-   postPatch = ''
-     patchShebangs .
-@@ -140,6 +131,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ])
-     + "\n"
-     + ''
-+      install -Dm644 -T ../ui/xemu.desktop $out/share/applications/xemu.desktop
-+
-       runHook postInstall
-     '';
- 
-@@ -158,3 +151,4 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.linux;
-   };
- })
-+# TODO: investigate failure when using __structuredAttrs
+https://github.com/KhronosGroup/MoltenVK/releases/tag/v1.2.9
+
+Targeting staging-next due to https://github.com/NixOS/nixpkgs/pull/311855 targeting staging-next.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312070
+base-commit: 304943b6e05749409be09b2b3c55c4c09c25ffc4

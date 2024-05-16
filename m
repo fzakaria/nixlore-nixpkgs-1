@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils 2.41 -> 2.42
-Date: Thu, 16 May 2024 13:50:55 +0000
-Message-ID: <304035.c2115310268@nixpkgs.nixlore.dev>
-In-Reply-To: <304035@nixpkgs.nixlore.dev>
-References: <304035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby-terminal: init at 1.0.207
+Date: Thu, 16 May 2024 14:59:28 +0000
+Message-ID: <303924.rc1603541497@nixpkgs.nixlore.dev>
+In-Reply-To: <303924.patch.ac249b87aec0@nixpkgs.nixlore.dev>
+References: <303924@nixpkgs.nixlore.dev> <303924.patch.ac249b87aec0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304035#issuecomment-2115310268
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1603541497
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc. @trofi
+> diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    dpkg
+> +    makeWrapper
+> +  ];
+> +
+> +  unpackPhase = ''
+> +    runHook preUnpack
+> +
+> +    dpkg -x $src .
+
+Don't we extract this automatically? I've never seen `dpkg` needed in such a scenario.

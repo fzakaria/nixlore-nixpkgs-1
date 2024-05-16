@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.timm: 0.9.16 -> 1.0.3
-Date: Thu, 16 May 2024 00:27:16 +0000
-Message-ID: <312031.merged.1715819236@nixpkgs.nixlore.dev>
-In-Reply-To: <312031@nixpkgs.nixlore.dev>
-References: <312031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.125.7 -> 0.126.1
+Date: Thu, 16 May 2024 00:28:29 +0000
+Message-ID: <312024.r2059267335@nixpkgs.nixlore.dev>
+In-Reply-To: <312024@nixpkgs.nixlore.dev>
+References: <312024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312024#pullrequestreview-2059267335
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4102f0aeadfb0b99a0098ec513e7199a14e55b41.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

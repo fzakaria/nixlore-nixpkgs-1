@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.91 -> 3.2.92
-Date: Thu, 16 May 2024 14:57:50 +0000
-Message-ID: <312148.merged.1715871470@nixpkgs.nixlore.dev>
-In-Reply-To: <312148@nixpkgs.nixlore.dev>
-References: <312148@nixpkgs.nixlore.dev>
+Subject: Re: webcord-vencord: Hang and segmentation fault on startup.
+Date: Thu, 16 May 2024 14:59:54 +0000
+Message-ID: <312208.c2115489658@nixpkgs.nixlore.dev>
+In-Reply-To: <312208@nixpkgs.nixlore.dev>
+References: <312208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312148
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312208#issuecomment-2115489658
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3edf80d9628c03eeab0a10640f46ef24f7f72d7.
+Seems to be the vencord patch. 
+
+Logs of `nix run nixpkgs#webcord` are as follows, but unlike `webcord-vencord` the app actually starts.
+
+```
+[GPU:133] crashed
+[15829:0516/175755.057485:FATAL:gpu_init.cc(578)] Passthrough is not supported, GL is egl, ANGLE is 
+[GPU:133] crashed
+[15875:0516/175756.953275:FATAL:gpu_init.cc(578)] Passthrough is not supported, GL is egl, ANGLE is 
+[GPU:133] crashed
+```
+
+Perhaps #312114 would help?

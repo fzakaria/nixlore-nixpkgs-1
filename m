@@ -1,34 +1,15 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_058/100]_mesa:_24.0.6_=E2=86=92_24.0.7?=
-Date: Thu, 16 May 2024 05:43:45 +0000
-Message-ID: <312133.patch.f6f3c6944237@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] Merge pull request #310304 from K900/pipewire-1.0.6
+Date: Thu, 16 May 2024 05:43:46 +0000
+Message-ID: <312133.patch.01839472584d@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/f6f3c69442370d5191b1e862dc61a635e2d38ab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/01839472584df7ebe779bb6ab664c971faee39df
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.mesa3d.org/relnotes/24.0.7.html
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index d27707d91e88..c6c00279d59f 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -111,8 +111,8 @@
- # nix build .#mesa .#pkgsi686Linux.mesa .#pkgsCross.aarch64-multiplatform.mesa .#pkgsMusl.mesa
- 
- let
--  version = "24.0.6";
--  hash = "sha256-i3qS2+ZGjBjyODcAE1tf6d6DbN8MyP19uuPHEQI31gQ=";
-+  version = "24.0.7";
-+  hash = "sha256-dFRCXx7UpvG1sQfhZyswyIsi6g7+oACuLH2W25P2wmo=";
- 
-   # Release calendar: https://www.mesa3d.org/release-calendar.html
-   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+[nixlore: commit 01839472584df7ebe779bb6ab664c971faee39df is a merge and has no patch of its own.]

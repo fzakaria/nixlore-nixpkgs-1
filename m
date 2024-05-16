@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bazecor: add wayland support
-Date: Thu, 16 May 2024 08:36:28 +0000
-Message-ID: <295447.rc1602877893@nixpkgs.nixlore.dev>
-In-Reply-To: <295447.patch.8d00345f2b76@nixpkgs.nixlore.dev>
-References: <295447@nixpkgs.nixlore.dev> <295447.patch.8d00345f2b76@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 09:49:57 +0000
+Message-ID: <295447.rc1603019814@nixpkgs.nixlore.dev>
+In-Reply-To: <295447.rc1602877893@nixpkgs.nixlore.dev>
+References: <295447@nixpkgs.nixlore.dev> <295447.rc1602877893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#discussion_r1602877893
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#discussion_r1603019814
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -        --replace \
 > +        $out/usr/lib/${pname}/resources/app/.webpack/main/index.js \
 
-```suggestion
-        $out/usr/lib/bazecor/resources/app/.webpack/main/index.js \
-```
-
-Don't reference `pname` everywhere. It's of no use.
+I see no harm in doing so. Please reference a contributing guideline where this is discouraged if so.

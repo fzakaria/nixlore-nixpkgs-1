@@ -1,37 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.pgspecial: 2.1.1 -> 2.1.2
-Date: Thu, 16 May 2024 08:09:10 +0000
-Message-ID: <312150.patch.2ce3adff883d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.pgspecial: refactor
+Date: Thu, 16 May 2024 08:09:11 +0000
+Message-ID: <312150.patch.a511a273a922@nixpkgs.nixlore.dev>
 In-Reply-To: <312150@nixpkgs.nixlore.dev>
 References: <312150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312150/commits/2ce3adff883d7bb708e11210572eb6c77aa6c986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312150/commits/a511a273a9229c154ba0647d9dc8eb2ab5f39ae7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pgspecial/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pgspecial/default.nix      | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pgspecial/default.nix b/pkgs/development/python-modules/pgspecial/default.nix
-index 5c4e1bf84a2a..21408918e06a 100644
+index 21408918e06a..7655968a7c38 100644
 --- a/pkgs/development/python-modules/pgspecial/default.nix
 +++ b/pkgs/development/python-modules/pgspecial/default.nix
-@@ -10,12 +10,12 @@
+@@ -1,24 +1,32 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, pytestCheckHook
+-, psycopg
+ , click
+ , configobj
++, fetchPypi
++, psycopg
++, pytestCheckHook
++, pythonOlder
++, setuptools
+ , sqlparse
+ }:
  
  buildPythonPackage rec {
    pname = "pgspecial";
--  version = "2.1.1";
-+  version = "2.1.2";
-   format = "setuptools";
+   version = "2.1.2";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-o4I5zZYfrDPObaNcRm11istvlCkBWY19905bgv5vVjY=";
-+    hash = "sha256-8EGeGzt4+zpy/jtUb2eIpxIJFTLVmf51k7X27lWoj4c=";
+     hash = "sha256-8EGeGzt4+zpy/jtUb2eIpxIJFTLVmf51k7X27lWoj4c=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     click
+     sqlparse
+     psycopg
+@@ -30,13 +38,14 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # requires a postgresql server
++    # Test requires a Postgresql server
+     "test_slash_dp_pattern_schema"
+   ];
+ 
+   meta = with lib; {
+     description = "Meta-commands handler for Postgres Database";
+     homepage = "https://github.com/dbcli/pgspecial";
++    changelog = "https://github.com/dbcli/pgspecial/releases/tag/v${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ];
+   };

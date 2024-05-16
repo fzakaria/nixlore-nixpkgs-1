@@ -1,41 +1,42 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: programs.screen's assertion doesn't run, possibly due to confusing semantics around mkIf?
-Date: Thu, 16 May 2024 12:52:10 +0000
-Message-ID: <312194@nixpkgs.nixlore.dev>
+Subject: bwrap: Unexpected capabilities but not setuid, old file caps config? when run in bspwm
+Date: Thu, 16 May 2024 12:53:45 +0000
+Message-ID: <312195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312194
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312195
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Build a machine with:
-
-```
-porgrams.screen.enable = false;
-programs.screen.screenrc = "foobar";
-```
+### Describe the bug
+if i try to run steam or bwrap i get the error : bwrap: Unexpected capabilities but not setuid, old file caps config?.
+it only happen when doing so from bspwm, i guess it may be related to that cap_sys_nice kde patch
 
 ### Expected behavior
-This should fail to build, due to this assertion: https://github.com/NixOS/nixpkgs/blob/005028d7e2725a23cf8f87a830363da6badded27/nixos/modules/programs/screen.nix#L27-L32
+it should just run
 
-But the assertion doesn't assert.
-
-As a means of diagnosis, if I remove "lib.mkIf cfg.enable" from line 33, the assertion asserts.
-
-Very confusing!
+### Screenshots
 
 ### Additional context
-
-I noticed this oddity between lib.mkIf, `//`, and assertions, while addressing a PR review comment in an unrelated PR: https://github.com/NixOS/nixpkgs/pull/312187#issuecomment-2115102842
+Add any other context about the problem here.
 
 ### Notify maintainers
 
-@vrthra 
-
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.9, NixOS, 23.11 (Tapir), 23.11.7122.9ddcaffecdf0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - channels(alkeryn): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -44,4 +45,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/312194
+GitHub: https://github.com/NixOS/nixpkgs/issues/312195

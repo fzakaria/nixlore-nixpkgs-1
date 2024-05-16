@@ -1,15 +1,22 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "samhug" <samhug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler: port all make/native-bignum GHCs to common expr
-Date: Thu, 16 May 2024 13:47:56 +0000
-Message-ID: <308776.merged.1715867276@nixpkgs.nixlore.dev>
-In-Reply-To: <308776@nixpkgs.nixlore.dev>
-References: <308776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: add new implementation
+Date: Thu, 16 May 2024 18:03:38 +0000
+Message-ID: <308801.c2115883237@nixpkgs.nixlore.dev>
+In-Reply-To: <308801@nixpkgs.nixlore.dev>
+References: <308801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308776
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308801#issuecomment-2115883237
+X-GitHub-Login: samhug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 131400c2e2b09a8720fa40a478d3dfbe3ffd78d9.
+> Using `networking.useNetworkd` with this makes the switch hang up on `systemd-networkd-wait-online.service`.
+
+I think the perl implementation also hangs if it has to wait for `systemd-networkd-wait-online.service` to timeout?
+
+I include the following in my config to make the service log which interface it's waiting on:
+```
+systemd.services.systemd-networkd-wait-online.environment.SYSTEMD_LOG_LEVEL = "debug";
+```

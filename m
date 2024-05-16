@@ -1,110 +1,66 @@
-From: "Peter Waller" <p@pwaller.net>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] llvmPackages_*.libcxx: include libcxxabi within libcxx
-Date: Thu, 16 May 2024 05:43:51 +0000
-Message-ID: <312133.patch.3c03811683fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] element-desktop: fix cross build
+Date: Thu, 16 May 2024 05:43:52 +0000
+Message-ID: <312133.patch.e1b9b3e251e6@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/3c03811683fecb816d2b8eb01e918f83956c7220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/e1b9b3e251e61e8c0bb7e2da6b55257b42a34757
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Key test case: nixpkgs#pkgsStatic.pkgsLLVM.ncurses
-
-Prior to this patch, this fails with errors such as:
-
-```
-error: undefined symbol: __cxa_throw
-```
-
-I think this is a reasonable solution because in #292043, libcxxabi was
-'merged into libcxx', however, the commit message suggests that only
-dynamic linking was accounted for, because it says:
-
-```
-* linux/freebsd `libc++.so` is a linker script `LINK(libc++.so.1, -lc++abi)` making `-lc++` sufficient.
-```
-
-Whereas, I found that if I tried linking a "hello world" C++ program
-with a static hostPlatform, it failed unless -lc++abi was passed.
-
-Signed-off-by: Peter Waller <p@pwaller.net>
 ---
- .../compilers/llvm/common/libcxx/default.nix  | 31 +++++++++++++++++++
- pkgs/test/cc-wrapper/default.nix              | 11 +++++++
- 2 files changed, 42 insertions(+)
+ .../instant-messengers/element/keytar/default.nix   | 13 ++++++++++++-
+ .../instant-messengers/element/seshat/default.nix   |  4 ++--
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-index 0e91f50551c5..5b4c2ca56ae1 100644
---- a/pkgs/development/compilers/llvm/common/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-@@ -67,6 +67,12 @@ let
+diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/default.nix b/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
+index 84196371be3a..d43894e08239 100644
+--- a/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
++++ b/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, nodejs, python3, callPackage, removeReferencesTo
++{ lib, stdenv, fetchFromGitHub, nodejs, python3, removeReferencesTo
+ , pkg-config, libsecret, xcbuild, Security, AppKit, fetchNpmDeps, npmHooks }:
  
-   cxxCMakeFlags = [
-     "-DLIBCXX_CXX_ABI=${cxxabiName}"
-+  ] ++ lib.optionals (cxxabi == null && lib.versionAtLeast release_version "16") [
-+    # Note: llvm < 16 doesn't support this flag (or it's broken); handled in postInstall instead.
-+    # Include libc++abi symbols within libc++.a for static linking libc++;
-+    # dynamic linking includes them through libc++.so being a linker script
-+    # which includes both shared objects.
-+    "-DLIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY=ON"
-   ] ++ lib.optionals (cxxabi != null) [
-     "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${lib.getDev cxxabi}/include"
-   ] ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) [
-@@ -126,6 +132,31 @@ stdenv.mkDerivation (rec {
-   postInstall = lib.optionalString (cxxabi != null) ''
-     lndir ${lib.getDev cxxabi}/include $dev/include/c++/v1
-     lndir ${lib.getLib cxxabi}/lib $out/lib
-+    libcxxabi=$out/lib/lib${cxxabi.libName}.a
-+  ''
-+  # LIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY=ON doesn't work for LLVM < 16 or
-+  # external cxxabi libraries so merge libc++abi.a into libc++.a ourselves.
+ let
+@@ -31,6 +31,17 @@ in stdenv.mkDerivation rec {
+ 
+   doCheck = false;
+ 
++  postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++    pkg-config() { "''${PKG_CONFIG}" "$@"; }
++    export -f pkg-config
++  '';
 +
-+  # GNU binutils emits objects in LIFO order in MRI scripts so after the merge
-+  # the objects are in reversed order so a second MRI script is required so the
-+  # objects in the archive are listed in proper order (libc++.a, libc++abi.a)
-+  + lib.optionalString (cxxabi != null || lib.versionOlder release_version "16") ''
-+    libcxxabi=''${libcxxabi-$out/lib/libc++abi.a}
-+    if [[ -f $out/lib/libc++.a && -e $libcxxabi ]]; then
-+      $AR -M <<MRI
-+        create $out/lib/libc++.a
-+        addlib $out/lib/libc++.a
-+        addlib $libcxxabi
-+        save
-+        end
-+    MRI
-+      $AR -M <<MRI
-+        create $out/lib/libc++.a
-+        addlib $out/lib/libc++.a
-+        save
-+        end
-+    MRI
-+    fi
++  # https://nodejs.org/api/os.html#osarch
++  npmFlagsArray = [ "--arch=${if stdenv.hostPlatform.parsed.cpu.name == "i686" then "ia32"
++                             else if stdenv.hostPlatform.parsed.cpu.name == "x86_64" then "x64"
++                             else if stdenv.hostPlatform.parsed.cpu.name == "aarch64" then "arm64"
++                             else stdenv.hostPlatform.parsed.cpu.name}" ];
++
+   installPhase = ''
+     runHook preInstall
+     shopt -s extglob
+diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
+index ed6b5ebe72a6..c1c9a57d4356 100644
+--- a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, callPackage, sqlcipher, nodejs, python3, yarn, fixup-yarn-lock, CoreServices, fetchYarnDeps, removeReferencesTo }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, rust, sqlcipher, nodejs, python3, yarn, fixup-yarn-lock, CoreServices, fetchYarnDeps, removeReferencesTo }:
+ 
+ let
+   pinData = lib.importJSON ./pin.json;
+@@ -36,7 +36,7 @@ in rustPlatform.buildRustPackage rec {
+     fixup-yarn-lock yarn.lock
+     yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+     patchShebangs node_modules/
+-    node_modules/.bin/neon build --release
++    node_modules/.bin/neon build --release -- --target ${rust.toRustTargetSpec stdenv.hostPlatform} -Z unstable-options --out-dir target/release
+     runHook postBuild
    '';
  
-   passthru = {
-diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
-index a0088751d4a2..6a0b11a6cc97 100644
---- a/pkgs/test/cc-wrapper/default.nix
-+++ b/pkgs/test/cc-wrapper/default.nix
-@@ -46,6 +46,17 @@ in stdenv.mkDerivation {
-       $READELF -d ./atomics.so | grep libatomic.so && echo "ok" >&2 || echo "failed" >&2
-     ''}
- 
-+    # Test that linking libc++ works, and statically.
-+    ${lib.optionalString isCxx ''
-+      echo "checking whether can link with libc++... " >&2
-+      NIX_DEBUG=1 $CXX ${./cxx-main.cc} -c -o cxx-main.o
-+      NIX_DEBUG=1 $CC cxx-main.o -lc++ -o cxx-main
-+      NIX_DEBUG=1 $CC cxx-main.o ${lib.getLib stdenv.cc.libcxx}/lib/libc++.a -o cxx-main-static
-+      ${emulator} ./cxx-main
-+      ${emulator} ./cxx-main-static
-+      rm cxx-main{,-static,.o}
-+    ''}
-+
-     ${lib.optionalString (stdenv.isDarwin && stdenv.cc.isClang) ''
-       echo "checking whether compiler can build with CoreFoundation.framework... " >&2
-       mkdir -p foo/lib

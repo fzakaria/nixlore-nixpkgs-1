@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/ipa: Enable sudo, authorized_keys, and netgroups integration
-Date: Thu, 16 May 2024 01:58:09 +0000
-Message-ID: <309612.c2113808463@nixpkgs.nixlore.dev>
-In-Reply-To: <309612@nixpkgs.nixlore.dev>
-References: <309612@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mingw-w64 Packages
+Date: Thu, 16 May 2024 05:04:03 +0000
+Message-ID: <310055.closed.1715835843@nixpkgs.nixlore.dev>
+In-Reply-To: <310055@nixpkgs.nixlore.dev>
+References: <310055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309612#issuecomment-2113808463
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310055
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi it will be a few days before I can get back to this, but I'm going to have a go at adding tests.
+Closed.

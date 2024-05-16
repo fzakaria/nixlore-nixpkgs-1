@@ -1,45 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gplates: fix build with qwt 6.3
-Date: Thu, 16 May 2024 19:14:21 +0000
-Message-ID: <312289.patch.cf893a47d2ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sdr-j-fm: use qwt6_1
+Date: Thu, 16 May 2024 19:14:22 +0000
+Message-ID: <312289.patch.6090dc83d055@nixpkgs.nixlore.dev>
 In-Reply-To: <312289@nixpkgs.nixlore.dev>
 References: <312289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312289/commits/cf893a47d2ae3d2702631353b511101d62a3a292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312289/commits/6090dc83d055606a4f5c01e35304c330f3c76f55
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/gplates/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/applications/radio/sdr-j-fm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/gplates/default.nix b/pkgs/applications/science/misc/gplates/default.nix
-index 5c2c4cabc9f1..ae7681a7a3af 100644
---- a/pkgs/applications/science/misc/gplates/default.nix
-+++ b/pkgs/applications/science/misc/gplates/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , doxygen
- , graphviz
-@@ -42,6 +43,14 @@ in stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-3fEwm5EKK9RcRbnyUejgwfjdsXaujjZjoMbq/BbVMeM=";
-   };
+diff --git a/pkgs/applications/radio/sdr-j-fm/default.nix b/pkgs/applications/radio/sdr-j-fm/default.nix
+index 6c1dd5f4a0a1..e77ce2d88eaa 100644
+--- a/pkgs/applications/radio/sdr-j-fm/default.nix
++++ b/pkgs/applications/radio/sdr-j-fm/default.nix
+@@ -6,7 +6,7 @@
+   wrapQtAppsHook,
+   pkg-config,
+   qtbase,
+-  qwt,
++  qwt6_1,
+   fftwFloat,
+   libsamplerate,
+   portaudio,
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  patches = [
-+    (fetchpatch {
-+      name = "qwt-6.3-compile-error-fix.patch";
-+      url = "https://github.com/GPlates/GPlates/commit/c4680ebe54f4535909085feacecd66410a91ff98.patch";
-+      hash = "sha256-mw5+GLayMrmcSDd1ai+0JTuY3iedHT9u2kx5Dd2wMjg=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     doxygen
+   buildInputs = [
+     qtbase
+-    qwt
++    qwt6_1
+     fftwFloat
+     libsamplerate
+     portaudio

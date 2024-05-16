@@ -1,49 +1,39 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] sirius: split outputs (out,dev) and fix propagatedBuildInputs
-Date: Thu, 16 May 2024 09:44:29 +0000
-Message-ID: <312164.patch.28ef74d293b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] spfft: do not use propagatedBuildInputs for mpi
+Date: Thu, 16 May 2024 09:44:30 +0000
+Message-ID: <312164.patch.ecd2c2a61edd@nixpkgs.nixlore.dev>
 In-Reply-To: <312164@nixpkgs.nixlore.dev>
 References: <312164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312164/commits/28ef74d293b70976e653853efdfcd378fc63dc82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312164/commits/ecd2c2a61eddd31c19c4369591146b91129afb5a
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sirius/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/sp/spfft/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
-index c8e42ff72fc8..c4d4d0506510 100644
---- a/pkgs/by-name/si/sirius/package.nix
-+++ b/pkgs/by-name/si/sirius/package.nix
-@@ -47,6 +47,9 @@ stdenv.mkDerivation rec {
-     hash = "sha256-DYie6ufgZNqg7ohlIed3Bo+sqLKHOxWXTwAkea2guLk=";
-   };
+diff --git a/pkgs/by-name/sp/spfft/package.nix b/pkgs/by-name/sp/spfft/package.nix
+index f7e8b3742581..65e98b92b4f2 100644
+--- a/pkgs/by-name/sp/spfft/package.nix
++++ b/pkgs/by-name/sp/spfft/package.nix
+@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
  
-+
-+  outputs = [ "out" "dev" ];
-+
-   nativeBuildInputs = [
-     cmake
-     gfortran
-@@ -60,6 +63,7 @@ stdenv.mkDerivation rec {
-     libxc
-     hdf5
-     umpire
+   buildInputs = [
+     fftw
 +    mpi
-     spglib
-     spfft
-     spla
-@@ -80,7 +84,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals (gpuBackend == "cuda") [
+     cudaPackages.libcufft
+     cudaPackages.cuda_cudart
+@@ -48,8 +49,6 @@ stdenv.mkDerivation rec {
    ] ++ lib.optional stdenv.isDarwin llvmPackages.openmp
    ;
  
 -  propagatedBuildInputs = [ mpi ];
-+  propagatedBuildInputs = [ (lib.getBin mpi) ];
- 
-   CXXFLAGS = [
-     # GCC 13: error: 'uintptr_t' in namespace 'std' does not name a type
+-
+   cmakeFlags = [
+     "-DSPFFT_OMP=ON"
+     "-DSPFFT_MPI=ON"

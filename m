@@ -1,49 +1,81 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hardware/printers: fix ppdOptions of ensured printers
-Date: Thu, 16 May 2024 17:03:57 +0000
-Message-ID: <312261.patch.d93fb1bd1008@nixpkgs.nixlore.dev>
-In-Reply-To: <312261@nixpkgs.nixlore.dev>
-References: <312261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-typify: add update script, mark as broken
+Date: Thu, 16 May 2024 17:04:03 +0000
+Message-ID: <312262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312261/commits/d93fb1bd1008b376a536a4a82ba189742b47293c
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312262
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit a52e27d4f637854e81dfd51da3b29627f7374513
-changed the `ensurePrinter` mechanism such that it uses
-`lib.cli.toGNUCommandLineShell` to assemble the
-`lpadmin` command line that creates the required printer.
-Before that commit, the command line contained
-single quotes (')to protect certain options from being
-(mis-)interpreted by the shell.
-The new mechanism no longer needs those quotes as
-`lib.cli.toGNUCommandLineShell` takes care of quoting/escaping.
-Unfortunatelly, the commit missed the
-quotes around the `-o` command line part.
-`lib.cli.toGNUCommandLineShell` now properly escapes
-those quotes, thereby including them in the effective
-command line arguments that are passed to `lpadmin`.
-The result is that no option is applied anymore.
+## Description of changes
+ZHF #309482
 
-The commit at hand simply removes the superfluous quotes.
-With this change, options are again properly applied as before.
+Add update script
+
+Didn't update the package because the same test error still happens on both latest commit and latest release
+```
+cargo-typify> failures:                                                                                                                                
+cargo-typify>                                                                                                                                          
+cargo-typify> ---- convert::tests::test_int_nonzerou8 stdout ----                                                                                      
+cargo-typify> thread 'convert::tests::test_int_nonzerou8' panicked at typify-impl/src/convert.rs:1949:5:                                               
+cargo-typify> assertion `left == right` failed                                                                                                         
+cargo-typify>   left: "NonZeroU8"                                                                                                                      
+cargo-typify>  right: "NonZero<u8>"                                                                                                                    
+cargo-typify>                                                                                                                                          
+cargo-typify> ---- convert::tests::test_int_nonzerou64 stdout ----                                                                                     
+cargo-typify> thread 'convert::tests::test_int_nonzerou64' panicked at typify-impl/src/convert.rs:1952:5:                                              
+cargo-typify> assertion `left == right` failed                                                                                                         
+cargo-typify>   left: "NonZeroU64"                                                                                                                     
+cargo-typify>  right: "NonZero<u64>"                                                                                                                   
+cargo-typify>                                                                                                                                          
+cargo-typify> ---- convert::tests::test_int_nonzerou16 stdout ----                                                                                     
+cargo-typify> thread 'convert::tests::test_int_nonzerou16' panicked at typify-impl/src/convert.rs:1950:5:                                              
+cargo-typify> assertion `left == right` failed                                                                                                         
+cargo-typify>   left: "NonZeroU16"                                                                                                                     
+cargo-typify>  right: "NonZero<u16>"                                                                                                                   
+cargo-typify>                                                                                                                                          
+cargo-typify> ---- convert::tests::test_int_nonzerou32 stdout ----                                                                                     
+cargo-typify> thread 'convert::tests::test_int_nonzerou32' panicked at typify-impl/src/convert.rs:1951:5:                                              
+cargo-typify> assertion `left == right` failed                                                                                                         
+cargo-typify>   left: "NonZeroU32"                                                                                                                     
+cargo-typify>  right: "NonZero<u32>"                                                                                                                   
+cargo-typify> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace                                                            
+cargo-typify>                                                                                                                                          
+cargo-typify>  
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/hardware/printers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
-index de2f84d4831b..ace900d88586 100644
---- a/nixos/modules/hardware/printers.nix
-+++ b/nixos/modules/hardware/printers.nix
-@@ -13,7 +13,7 @@ let
-     } // optionalAttrs (p.description != null) {
-       D = p.description;
-     } // optionalAttrs (p.ppdOptions != {}) {
--      o = mapAttrsToList (name: value: "'${name}'='${value}'") p.ppdOptions;
-+      o = mapAttrsToList (name: value: "${name}=${value}") p.ppdOptions;
-     });
-   in ''
-     ${pkgs.cups}/bin/lpadmin ${args} -E
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312262
+base-commit: 007f0f90aa2b65a9cb2fdaeb77ed00c813be9097

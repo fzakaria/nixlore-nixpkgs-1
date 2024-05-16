@@ -1,26 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.types-ujson: 5.9.0.0 -> 5.10.0.20240515
-Date: Thu, 16 May 2024 07:38:02 +0000
-Message-ID: <312025.c2114286328@nixpkgs.nixlore.dev>
-In-Reply-To: <312025@nixpkgs.nixlore.dev>
-References: <312025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.quil: fix build on Darwin
+Date: Thu, 16 May 2024 07:40:10 +0000
+Message-ID: <312021.c2114289829@nixpkgs.nixlore.dev>
+In-Reply-To: <312021@nixpkgs.nixlore.dev>
+References: <312021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312025#issuecomment-2114286328
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312021#issuecomment-2114289829
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312025` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 312021` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+  16 packages failed to build:
 
-- python311Packages.types-ujson
-- python311Packages.types-ujson.dist
-- python311Packages.unstructured-api-tools
-- python311Packages.unstructured-api-tools.dist
-- python312Packages.types-ujson
-- python312Packages.types-ujson.dist
-- python312Packages.unstructured-api-tools
-- python312Packages.unstructured-api-tools.dist
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.cirq-rigetti.dist
+- python311Packages.cirq.dist
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
+- python311Packages.qcs-sdk-python
+- python311Packages.qcs-sdk-python.dist
+- python312Packages.cirq
+- python312Packages.cirq-rigetti
+- python312Packages.cirq-rigetti.dist
+- python312Packages.cirq.dist
+- python312Packages.pyquil
+- python312Packages.pyquil.dist
+- python312Packages.qcs-sdk-python
+- python312Packages.qcs-sdk-python.dist
+
+  4 packages built:
+
+- python311Packages.quil
+- python311Packages.quil.dist
+- python312Packages.quil
+- python312Packages.quil.dist

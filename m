@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/simplesamlphp: init
-Date: Thu, 16 May 2024 16:59:48 +0000
-Message-ID: <312251.rc1603733967@nixpkgs.nixlore.dev>
-In-Reply-To: <312251.patch.3e14c44e21ee@nixpkgs.nixlore.dev>
-References: <312251@nixpkgs.nixlore.dev> <312251.patch.3e14c44e21ee@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 17:01:39 +0000
+Message-ID: <312251.rc1603736393@nixpkgs.nixlore.dev>
+In-Reply-To: <312251.rc1603733967@nixpkgs.nixlore.dev>
+References: <312251@nixpkgs.nixlore.dev> <312251.rc1603733967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312251#discussion_r1603733967
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312251#discussion_r1603736393
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      phpfpmName: opts:
 > +      let
 
-Please remove unneeded `let ... in` clause.
+oops

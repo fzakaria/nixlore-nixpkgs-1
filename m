@@ -1,15 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.9.5 -> 0.10.0
-Date: Thu, 16 May 2024 16:03:48 +0000
-Message-ID: <311047.merged.1715875428@nixpkgs.nixlore.dev>
-In-Reply-To: <311047@nixpkgs.nixlore.dev>
-References: <311047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.arcam-fmj: 1.4.0 -> 1.5.2
+Date: Thu, 16 May 2024 16:22:51 +0000
+Message-ID: <310949.r2061304880@nixpkgs.nixlore.dev>
+In-Reply-To: <310949@nixpkgs.nixlore.dev>
+References: <310949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311047
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310949#pullrequestreview-2061304880
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 817c3eccc985907e3cf8137232aa9a9715f695c8.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

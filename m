@@ -1,56 +1,69 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "Coutinho de Souza" <dev@onemoresuza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haredo: enable cross compilation
-Date: Thu, 16 May 2024 18:21:14 +0000
-Message-ID: <312282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haredo: enable cross compilation
+Date: Thu, 16 May 2024 18:21:15 +0000
+Message-ID: <312282.patch.b0960b5a9793@nixpkgs.nixlore.dev>
+In-Reply-To: <312282@nixpkgs.nixlore.dev>
+References: <312282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312282/commits/b0960b5a9793140217686ad866160a1a1ae9d4d6
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- haredo
-- haredo.man
-- treecat
-- treecat.man
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ha/haredo/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312282
-base-commit: 7a35ba84331efd0bd4a8a760a52cc53c10e7a544
+diff --git a/pkgs/by-name/ha/haredo/package.nix b/pkgs/by-name/ha/haredo/package.nix
+index a6db89149eb8..e722d11eafd5 100644
+--- a/pkgs/by-name/ha/haredo/package.nix
++++ b/pkgs/by-name/ha/haredo/package.nix
+@@ -9,6 +9,9 @@
+   bash,
+   substituteAll,
+ }:
++let
++  arch = stdenv.hostPlatform.uname.processor;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "haredo";
+   version = "1.0.5";
+@@ -41,12 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelChecking = true;
+ 
+-  doCheck = true;
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
+   dontConfigure = true;
+ 
+   preBuild = ''
+-    HARECACHE="$(mktemp -d --tmpdir harecache.XXXXXXXX)"
++    HARECACHE="$(mktemp -d)"
+     export HARECACHE
+     export PREFIX=${builtins.placeholder "out"}
+   '';
+@@ -54,7 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    ./bootstrap.sh
++    hare build -o bin/haredo -qRa${arch} ./src
++    scdoc <doc/haredo.1.scd >doc/haredo.1
+ 
+     runHook postBuild
+   '';
+@@ -70,7 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    ./bootstrap.sh install
++    mkdir -p $out/bin
++    mkdir -p $out/share/man/man1
++    cp ./bin/haredo $out/bin
++    cp ./doc/haredo.1 $out/share/man/man1
+ 
+     runHook postInstall
+   '';

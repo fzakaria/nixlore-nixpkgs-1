@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo,clippy,rustc,rustfmt: 1.77.2 -> 1.78.0
-Date: Wed, 15 May 2024 23:46:09 +0000
-Message-ID: <309580.c2113660329@nixpkgs.nixlore.dev>
-In-Reply-To: <309580@nixpkgs.nixlore.dev>
-References: <309580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/ipa: Enable sudo, authorized_keys, and netgroups integration
+Date: Thu, 16 May 2024 01:58:09 +0000
+Message-ID: <309612.c2113808463@nixpkgs.nixlore.dev>
+In-Reply-To: <309612@nixpkgs.nixlore.dev>
+References: <309612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309580#issuecomment-2113660329
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309612#issuecomment-2113808463
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could somebody please check fd on x86_64-darwin?
-
-Built.
+fyi it will be a few days before I can get back to this, but I'm going to have a go at adding tests.

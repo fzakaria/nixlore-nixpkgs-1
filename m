@@ -1,102 +1,78 @@
 From: "Danilo Reyes" <CaptainJawZ@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] modules/obs-studio: optionally enable v4l2loopback
-Date: Thu, 16 May 2024 03:26:22 +0000
-Message-ID: <312112.patch.58965afbe3d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] add test
+Date: Thu, 16 May 2024 03:26:23 +0000
+Message-ID: <312112.patch.c5149b4993c1@nixpkgs.nixlore.dev>
 In-Reply-To: <312112@nixpkgs.nixlore.dev>
 References: <312112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312112/commits/58965afbe3d5134b2bed73b20c09f45d12d8b220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312112/commits/c5149b4993c15bd5dee28e9805661e136d074551
 X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix         |  1 +
- nixos/modules/programs/obs-studio.nix | 64 +++++++++++++++++++++++++++
- 2 files changed, 65 insertions(+)
- create mode 100644 nixos/modules/programs/obs-studio.nix
+ nixos/tests/all-tests.nix  |  1 +
+ nixos/tests/obs-studio.nix | 40 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 nixos/tests/obs-studio.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 7f6fa1c8e73b..5d80f23dd23b 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -259,6 +259,7 @@
-   ./programs/oblogout.nix
-   ./programs/oddjobd.nix
-   ./programs/openvpn3.nix
-+  ./programs/obs-studio.nix
-   ./programs/partition-manager.nix
-   ./programs/plotinus.nix
-   ./programs/pqos-wrapper.nix
-diff --git a/nixos/modules/programs/obs-studio.nix b/nixos/modules/programs/obs-studio.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ee63fbd9371f..d10efd01113a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -717,6 +717,7 @@ in {
+   nzbhydra2 = handleTest ./nzbhydra2.nix {};
+   ocis = handleTest ./ocis.nix {};
+   oddjobd = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./oddjobd.nix {};
++  obs-studio = handleTest ./obs-studio.nix {};
+   oh-my-zsh = handleTest ./oh-my-zsh.nix {};
+   ollama = runTest ./ollama.nix;
+   ollama-cuda = runTestOn ["x86_64-linux" "aarch64-linux"] ./ollama-cuda.nix;
+diff --git a/nixos/tests/obs-studio.nix b/nixos/tests/obs-studio.nix
 new file mode 100644
-index 000000000000..ee9ec520d1fb
+index 000000000000..a1b5bacf0428
 --- /dev/null
-+++ b/nixos/modules/programs/obs-studio.nix
-@@ -0,0 +1,64 @@
-+{
-+  pkgs,
-+  lib,
-+  config,
-+  ...
-+}:
++++ b/nixos/tests/obs-studio.nix
+@@ -0,0 +1,40 @@
++import ./make-test-python.nix (
++  { ... }:
 +
-+let
-+  cfg = config.programs.obs-studio;
-+in
-+{
-+  options.programs.obs-studio = {
-+    enable = lib.mkEnableOption "Free and open source software for video recording and live streaming";
++  {
++    name = "obs-studio";
 +
-+    package = lib.mkPackageOption pkgs "obs-studio" { example = "obs-studio"; };
++    nodes.machine =
++      { pkgs, ... }:
++      {
++        imports = [
++          ./common/x11.nix
++          ./common/user-account.nix
++        ];
 +
-+    finalPackage = lib.mkOption {
-+      type = lib.types.package;
-+      visible = false;
-+      readOnly = true;
-+      description = "Resulting customized OBS Studio package.";
-+    };
++        programs.obs-studio = {
++          enable = true;
++          plugins = with pkgs.obs-studio-plugins; [
++            wlrobs
++            obs-vkcapture
++          ];
++          enableVirtualCamera = true;
++        };
++      };
 +
-+    plugins = lib.mkOption {
-+      default = [ ];
-+      example = lib.literalExpression "[ pkgs.obs-studio-plugins.wlrobs ]";
-+      description = "Optional OBS plugins.";
-+      type = lib.types.listOf lib.types.package;
-+    };
++    testScript = ''
++      machine.wait_for_x()
++      machine.succeed("obs --version")
 +
-+    enableVirtualCamera = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Installs and sets up the v4l2loopback kernel module, necessary for OBS
-+        to start a virtual camera.
-+      '';
-+    };
-+  };
++      # virtual camera tests
++      machine.succeed("lsmod | grep v4l2loopback")
++      machine.succeed("ls /dev/video1")
++      machine.succeed("obs --startvirtualcam >&2 &")
++      machine.wait_for_window("OBS")
++      machine.sleep(5)
 +
-+  config = lib.mkIf cfg.enable {
-+    programs.obs-studio.finalPackage = pkgs.wrapOBS.override { obs-studio = cfg.package; } {
-+      plugins = cfg.plugins;
-+    };
-+
-+    environment.systemPackages = [ cfg.finalPackage ];
-+
-+    boot = lib.mkIf cfg.enableVirtualCamera {
-+      kernelModules = [ "v4l2loopback" ];
-+      extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
-+
-+      extraModprobeConfig = ''
-+        options v4l2loopback devices=1 video_nr=1 card_label="OBS Cam" exclusive_caps=1
-+      '';
-+    };
-+
-+    security.polkit.enable = lib.mkIf cfg.enableVirtualCamera true;
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [
-+    CaptainJawZ
-+    GaetanLepage
-+  ];
-+}
++      # test plugins
++      machine.succeed("which obs-vkcapture")
++    '';
++  }
++)

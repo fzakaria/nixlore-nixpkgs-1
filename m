@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rodarima" <rodarima@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsStatic: Pass hostPlatform.gcc attribute
-Date: Thu, 16 May 2024 11:50:51 +0000
-Message-ID: <283460.rc1603199835@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 12:11:42 +0000
+Message-ID: <283460.rc1603225758@nixpkgs.nixlore.dev>
 In-Reply-To: <283460.rc1467698839@nixpkgs.nixlore.dev>
 References: <283460@nixpkgs.nixlore.dev> <283460.rc1467698839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283460#discussion_r1603199835
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283460#discussion_r1603225758
+X-GitHub-Login: rodarima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,11 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +          lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") {
 > +            abi = "elfv2";
 
-Yes, this version looks right to me.
-
-You could simplify to
-
-```nix
-gcc = lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") { abi = "elfv2"; } //
-  stdenv.hostPlatform.gcc or {};
-```
+Done

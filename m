@@ -1,49 +1,38 @@
-From: "Samuel Evans-Powell" <mail@sevanspowell.net>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] gnu-config: 2023-09-19 -> 2024-01-01
-Date: Thu, 16 May 2024 05:44:00 +0000
-Message-ID: <312133.patch.533ec49f1f2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] libbpf: 1.4.1 -> 1.4.2
+Date: Thu, 16 May 2024 05:44:01 +0000
+Message-ID: <312133.patch.d450529c1db4@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/533ec49f1f2c7fab771a9f50419c2f453cbeaf6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/d450529c1db479caeb34dc6014831481dabe2da4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gnu-config/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/libbpf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnu-config/default.nix b/pkgs/development/libraries/gnu-config/default.nix
-index 0315f39c6059..9fa5247cb489 100644
---- a/pkgs/development/libraries/gnu-config/default.nix
-+++ b/pkgs/development/libraries/gnu-config/default.nix
-@@ -6,22 +6,22 @@
- # files.
+diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
+index e910835ea0d7..6a0ee908347c 100644
+--- a/pkgs/os-specific/linux/libbpf/default.nix
++++ b/pkgs/os-specific/linux/libbpf/default.nix
+@@ -14,13 +14,13 @@
  
- let
--  rev = "28ea239c53a2d5d8800c472bc2452eaa16e37af2";
-+  rev = "948ae97ca5703224bd3eada06b7a69f40dd15a02";
+ stdenv.mkDerivation rec {
+   pname = "libbpf";
+-  version = "1.4.1";
++  version = "1.4.2";
  
-   # Don't use fetchgit as this is needed during Aarch64 bootstrapping
-   configGuess = fetchurl {
-     name = "config.guess-${builtins.substring 0 7 rev}";
-     url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.guess?id=${rev}";
--    hash = "sha256-7CV3YUJSMm+InfHel7mkV8A6mpSBEEhWPCEaRElti6M=";
-+    hash = "sha256-ZByuPAx0xJNU0+3gCfP+vYD+vhUBp3wdn6yNQsxFtss=";
+   src = fetchFromGitHub {
+     owner = "libbpf";
+     repo = "libbpf";
+     rev = "v${version}";
+-    sha256 = "sha256-dAyUBcOItDZNe2xBWoegCAmOnTugc1C7+k/hj20icJA=";
++    sha256 = "sha256-PlGr/qZbKnaY37wikdmX/iYtP11WHShn1I7vACUgLG0=";
    };
-   configSub = fetchurl {
-     name = "config.sub-${builtins.substring 0 7 rev}";
-     url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.sub?id=${rev}";
--    hash = "sha256-Rlxf5nx9NrcugIgScWRF1NONS5RzTKjTaoY50SMjh4s=";
-+    hash = "sha256-/jovMvuv9XhIcyVJ9I2YP9ZSYCTsLw9ancdcL0NZo6Y=";
-   };
- in stdenv.mkDerivation {
-   pname = "gnu-config";
--  version = "2023-09-19";
-+  version = "2024-01-01";
  
-   unpackPhase = ''
-     runHook preUnpack
+   nativeBuildInputs = [ pkg-config ];

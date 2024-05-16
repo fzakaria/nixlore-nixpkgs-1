@@ -1,92 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] build-support/php: init new builder `php.buildComposerWithPlugin`, refactor `php.packages.composer`, etc
-Date: Thu, 16 May 2024 16:42:59 +0000
-Message-ID: <312231.c2115740862@nixpkgs.nixlore.dev>
-In-Reply-To: <312231@nixpkgs.nixlore.dev>
-References: <312231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/simplesamlphp: init
+Date: Thu, 16 May 2024 16:44:02 +0000
+Message-ID: <312251.rc1603715709@nixpkgs.nixlore.dev>
+In-Reply-To: <312251.rc1603712783@nixpkgs.nixlore.dev>
+References: <312251@nixpkgs.nixlore.dev> <312251.rc1603712783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312231#issuecomment-2115740862
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312251#discussion_r1603715709
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/si/simplesamlphp/package.nix b/pkgs/by-name/si/simplesamlphp/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "simplesamlphp";
+> +    repo = "simplesamlphp";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-Qmy9fuZq8MBqvYV6/u3Dg92pHHicuUhdNeB22u4hwwA=";
+> +  };
+> +
+> +  php = php.buildEnv {
 
-  74 packages built:
-
-- adminer
-- bookstack
-- composer-require-checker
-- davis
-- firefly-iii
-- grocy
-- librenms
-- movim
-- n98-magerun
-- n98-magerun2
-- paratest
-- pdepend
-- pest
-- phel
-- php81Packages.box (php82Packages.box ,php83Packages.box)
-- php81Packages.castor
-- php81Packages.composer
-- php81Packages.composer-local-repo-plugin
-- php81Packages.cyclonedx-php-composer
-- php81Packages.deployer
-- php81Packages.grumphp
-- php81Packages.phan
-- php81Packages.phing
-- php81Packages.phive
-- php81Packages.php-codesniffer
-- php81Packages.php-cs-fixer
-- php81Packages.php-parallel-lint
-- php81Packages.phpinsights
-- php81Packages.phpmd
-- php81Packages.phpstan
-- php81Packages.psalm
-- php81Packages.psysh
-- php82Packages.castor
-- php82Packages.composer
-- php82Packages.composer-local-repo-plugin
-- php82Packages.cyclonedx-php-composer
-- php82Packages.deployer
-- php82Packages.grumphp
-- php82Packages.phan
-- php82Packages.phing
-- php82Packages.phive
-- php82Packages.php-codesniffer
-- php82Packages.php-cs-fixer
-- php82Packages.php-parallel-lint
-- php82Packages.phpinsights
-- php82Packages.phpmd
-- php82Packages.phpstan
-- php82Packages.psalm
-- php82Packages.psysh
-- php83Packages.castor
-- php83Packages.composer
-- php83Packages.composer-local-repo-plugin
-- php83Packages.cyclonedx-php-composer
-- php83Packages.deployer
-- php83Packages.grumphp
-- php83Packages.phan
-- php83Packages.phing
-- php83Packages.phive
-- php83Packages.php-codesniffer
-- php83Packages.php-cs-fixer
-- php83Packages.php-parallel-lint
-- php83Packages.phpinsights
-- php83Packages.phpmd
-- php83Packages.phpstan
-- php83Packages.psalm
-- php83Packages.psysh
-- phpactor
-- phpdocumentor
-- phpunit
-- pixelfed
-- platformsh
-- robo
-- snipe-it
-- vimPlugins.phpactor
+SimpleSAMLphp requires PHP extensions, and as I understand, it requires custom version of PHP.

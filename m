@@ -1,27 +1,27 @@
-From: "bwkam" <bwkam@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Thu, 16 May 2024 18:03:29 +0000
-Message-ID: <310701.rc1603809396@nixpkgs.nixlore.dev>
-In-Reply-To: <310701.rc1603785128@nixpkgs.nixlore.dev>
-References: <310701@nixpkgs.nixlore.dev> <310701.rc1603785128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update to 0.2024.05.07.08.02.stable_02
+Date: Thu, 16 May 2024 18:17:19 +0000
+Message-ID: <310969.c2115913251@nixpkgs.nixlore.dev>
+In-Reply-To: <310969@nixpkgs.nixlore.dev>
+References: <310969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1603809396
-X-GitHub-Login: bwkam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310969#issuecomment-2115913251
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  version = "0.16.13";
-> +
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "zotify-dev";
-> +    repo = "zotify";
-> +    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
+> I just read the guidelines and before I make other commits can you please elaborate on what can be improved on my commits ? do I need to be more precise ?
 
-I didn't find any version tags on their repo.
+Please read this specific section here as well: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+
+```
+(pkg-name): (from -> to | init at version | refactor | etc)
+
+(Motivation for change. Link to release notes. Additional information.)
+```
+
+In your case, you should have had one commit, and it should have been named: `warp-terminal: 0.2024.04.16.08.02.stable_00 -> 0.2024.05.07.08.02.stable_02`
+
+Since #308877 has already been merged, I will close this PR, wishing you luck on future PR's!

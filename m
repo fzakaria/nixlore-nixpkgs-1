@@ -1,15 +1,17 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lx-music-sync-server: init at 2.1.2, nixos/lx-music-sync-server: init module
-Date: Thu, 16 May 2024 16:21:32 +0000
-Message-ID: <311637.r2061280000@nixpkgs.nixlore.dev>
-In-Reply-To: <311637@nixpkgs.nixlore.dev>
-References: <311637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pyefergy: 22.1.1 -> 22.5.0
+Date: Thu, 16 May 2024 16:22:18 +0000
+Message-ID: <311576.r2061302878@nixpkgs.nixlore.dev>
+In-Reply-To: <311576@nixpkgs.nixlore.dev>
+References: <311576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311637#pullrequestreview-2061280000
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311576#pullrequestreview-2061302878
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "YaroKasear" <YaroKasear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjwt: 1.17.0 -> 1.17.1
-Date: Thu, 16 May 2024 13:32:47 +0000
-Message-ID: <312207.patch.9db99554eed2@nixpkgs.nixlore.dev>
-In-Reply-To: <312207@nixpkgs.nixlore.dev>
-References: <312207@nixpkgs.nixlore.dev>
+Subject: webcord-vencord: Hang and segmentation fault on startup.
+Date: Thu, 16 May 2024 13:33:34 +0000
+Message-ID: <312208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312207/commits/9db99554eed2b6bda2a68070351a049e1ff878e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312208
+X-GitHub-Login: YaroKasear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libjwt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Under Wayland on Hyprland, trying to launch Webcord results in a frozen window and then a crash on startup. It doesn't matter if I launch using Ozone flags ```--enable-features=UseOzonePlatform --ozone-platform=wayland``` or not.
 
-diff --git a/pkgs/development/libraries/libjwt/default.nix b/pkgs/development/libraries/libjwt/default.nix
-index 3d26d6a090c6..5643efb7079f 100644
---- a/pkgs/development/libraries/libjwt/default.nix
-+++ b/pkgs/development/libraries/libjwt/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libjwt";
--  version = "1.17.0";
-+  version = "1.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "benmcollins";
-     repo = "libjwt";
-     rev = "v${version}";
--    sha256 = "sha256-ZMmXn/vKARz9Erg3XS2YICSq5u38NZFMDAafXXzE1Ss=";
-+    sha256 = "sha256-yMnk4gfUa5c6Inppz9I1h6it41nuJ4By3eDO0YrdB2Y=";
-   };
- 
-   buildInputs = [ jansson openssl ];
+Vanilla Discord package launches without issue. I did not test if Webcord launches under Xorg.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use launcher or shell to launch Webcord
+2. Watch it crash instead of starting properly.
+
+### Expected behavior
+Webcord launches and works fine. 
+
+### Additional context
+I am using Hyprland's upstream flake. However, I don't see why that might be relevant, but it might be worth mentioning. 
+
+### Notify maintainers
+
+@FlafyDev
+@NotAShelf 
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.9, NixOS, 24.05 (Uakari), 24.05.20240515.b3fcfcf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/3a8654qh4l49ssnzkwmf9iffyks8v7i3-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312208

@@ -1,41 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] postgresql: drop obsolete musl checkPhase fix
-Date: Thu, 16 May 2024 05:44:12 +0000
-Message-ID: <312133.patch.3ad254b1c4cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] ffmpeg_5: add patch for CVE-2024-31585
+Date: Thu, 16 May 2024 05:44:13 +0000
+Message-ID: <312133.patch.4230c04c7449@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/3ad254b1c4cb547740550f1bf7f19232b197db86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/4230c04c74490357bb0af56a833a74e7180100d3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/generic.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/development/libraries/ffmpeg/generic.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 705407a93256..294d9a86305d 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -198,18 +198,6 @@ let
-     # autodetection doesn't seem to able to find this, but it's there.
-     checkTarget = "check";
- 
--    # TODO: Remove after the next set of minor releases on May 9th 2024
--    preCheck =
--      # On musl, comment skip the following tests, because they break due to
--      #     ! ERROR:  could not load library "/build/postgresql-11.5/tmp_install/nix/store/...-postgresql-11.5-lib/lib/libpqwalreceiver.so": Error loading shared library libpq.so.5: No such file or directory (needed by /build/postgresql-11.5/tmp_install/nix/store/...-postgresql-11.5-lib/lib/libpqwalreceiver.so)
--      # See also here:
--      #     https://git.alpinelinux.org/aports/tree/main/postgresql/disable-broken-tests.patch?id=6d7d32c12e073a57a9e5946e55f4c1fbb68bd442
--      if stdenv'.hostPlatform.isMusl then ''
--        substituteInPlace src/test/regress/parallel_schedule \
--          --replace "subscription" "" \
--          --replace "object_address" ""
--      '' else null;
--
-     disallowedReferences = [ stdenv'.cc ];
- 
-     passthru = let
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 92a28d8a7705..85ebd8a56f74 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -427,6 +427,11 @@ stdenv.mkDerivation (finalAttrs: {
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/75b1a555a70c178a9166629e43ec2f6250219eb2";
+         hash = "sha256-+2kzfPJf5piim+DqEgDuVEEX5HLwRsxq0dWONJ4ACrU=";
+       }
++      {
++        name = "5.x-CVE-2024-31585.patch";
++        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/8711cea3841fc385cccb1e7255176479e865cd4d";
++        hash = "sha256-WT+ly/l04yM/tRVbhkESA3sDDjwvtd/Cg2y8tQo4ApI=";
++      }
+     ])
+     ++ (lib.optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
+       { # this can be removed post 6.1

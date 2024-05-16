@@ -1,35 +1,23 @@
-From: "lVentus" <lVentus@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_material-symbols_OLDVERSION_=E2=86=92_NEWVERSIO?= =?utf-8?q?N?=
-Date: Thu, 16 May 2024 14:48:10 +0000
-Message-ID: <312230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] build-support/php: init new builder `php.buildComposerWithPlugin`, refactor `php.packages.composer`, etc
+Date: Thu, 16 May 2024 14:50:01 +0000
+Message-ID: <312231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312230
-X-GitHub-Login: lVentus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312231
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name:material-symbols
-- Latest released version: 2024.05.04
+Refactor `composer` to remove the use of `buildComposerProject` in it, so it doesn't use `composer-local-repo-plugin`, leaving us a total freedom to improve how derivation like `composer-local-repo-plugin` are handled.
 
-- Current version on the unstable channel: 2023.11.17
-- Current version on the stable/release channel: 2023.11.17
+This was a necessary evil to make `php.buildComposerWithPlugin` works correctly, or else we end up in infinite recursion due to the fact that `composer-local-repo-plugin` require `composer` which requires `composer-local-repo-plugin`... We should have done that from the beginning.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+The Composer plugin `composer-local-repo-plugin` is now built using `php.buildComposerWithPlugin`.
 
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+This PR doesn't update the `vendorHash`, it's just some refactoring and cleaning.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/312230
+GitHub: https://github.com/NixOS/nixpkgs/pull/312231
+base-commit: ffffde07176e6559f501c3e444677822f2cc2e71

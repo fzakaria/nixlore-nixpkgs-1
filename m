@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Astavie" <Astavie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] sfml: 2.5.1 -> 2.6.1; csfml: 2.5.2 -> 2.6.1
-Date: Thu, 16 May 2024 10:16:33 +0000
-Message-ID: <312161.r2060286525@nixpkgs.nixlore.dev>
-In-Reply-To: <312161@nixpkgs.nixlore.dev>
-References: <312161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: dev-2024-04a -> dev-2024-05
+Date: Thu, 16 May 2024 10:17:10 +0000
+Message-ID: <312155.r2060291150@nixpkgs.nixlore.dev>
+In-Reply-To: <312155@nixpkgs.nixlore.dev>
+References: <312155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161#pullrequestreview-2060286525
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312155#pullrequestreview-2060291150
+X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: Astavie <Astavie@users.noreply.github.com>

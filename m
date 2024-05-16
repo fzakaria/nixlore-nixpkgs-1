@@ -1,13 +1,13 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goofcord: init at 1.4.2
-Date: Thu, 16 May 2024 20:19:43 +0000
-Message-ID: <310646.rc1603982021@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 20:27:13 +0000
+Message-ID: <310646.rc1603991023@nixpkgs.nixlore.dev>
 In-Reply-To: <310646.rc1603799129@nixpkgs.nixlore.dev>
 References: <310646@nixpkgs.nixlore.dev> <310646.rc1603799129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310646#discussion_r1603982021
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310646#discussion_r1603991023
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace $out/share/applications/goofcord.desktop \
 > +      --replace /opt/goofcord/ $out/bin/
 
-Is this okay?
+Sure!

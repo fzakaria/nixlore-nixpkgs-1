@@ -1,65 +1,34 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] pkgsStatic.libgudev: fix build
-Date: Thu, 16 May 2024 05:43:31 +0000
-Message-ID: <312133.patch.ff8042515983@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] libndp: fix cross compilation to musl
+Date: Thu, 16 May 2024 05:43:32 +0000
+Message-ID: <312133.patch.2b3d191a28dc@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/ff8042515983b75db625af3454f3faa2a5f9ffa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/2b3d191a28dc8ba81adae4ccfa8e2d93c9c89f35
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assume that malloc works properly if cross compiling.
 ---
- pkgs/development/libraries/libgudev/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libndp/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-index 99ca086792fb..0da42d832f05 100644
---- a/pkgs/development/libraries/libgudev/default.nix
-+++ b/pkgs/development/libraries/libgudev/default.nix
-@@ -6,11 +6,13 @@
- , ninja
- , udev
- , glib
-+, glibcLocales
-+, umockdev
- , gnome
- , vala
- , gobject-introspection
--, glibcLocales
--, umockdev
-+, buildPackages
-+, withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
- }:
+diff --git a/pkgs/development/libraries/libndp/default.nix b/pkgs/development/libraries/libndp/default.nix
+index b04b22da1236..436045da89fb 100644
+--- a/pkgs/development/libraries/libndp/default.nix
++++ b/pkgs/development/libraries/libndp/default.nix
+@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -42,9 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     meson
-     ninja
--    vala
-     glib # for glib-mkenums needed during the build
-+  ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-+    vala
-   ];
+   nativeBuildInputs = [ autoreconfHook ];
  
-   buildInputs = [
-@@ -57,8 +60,12 @@ stdenv.mkDerivation (finalAttrs: {
-     umockdev
-   ];
- 
--  doCheck = true;
--  mesonFlags = lib.optional (!finalAttrs.finalPackage.doCheck) "-Dtests=disabled";
-+  doCheck = withIntrospection;
-+  mesonFlags = [
-+    (lib.mesonEnable "introspection" withIntrospection)
-+    (lib.mesonEnable "vapi" withIntrospection)
-+    (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
++  configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "ac_cv_func_malloc_0_nonnull=yes"
 +  ];
- 
-   passthru = {
-     updateScript = gnome.updateScript {
++
+   meta = with lib; {
+     homepage = "http://libndp.org/";
+     description = "Library for Neighbor Discovery Protocol";

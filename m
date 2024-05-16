@@ -1,50 +1,65 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chiaki4deck: 1.6.6 -> 1.7.0
-Date: Thu, 16 May 2024 01:42:56 +0000
-Message-ID: <312093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chiaki4deck: 1.6.6 -> 1.7.0
+Date: Thu, 16 May 2024 01:42:57 +0000
+Message-ID: <312093.patch.b34dbf1924ab@nixpkgs.nixlore.dev>
+In-Reply-To: <312093@nixpkgs.nixlore.dev>
+References: <312093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312093/commits/b34dbf1924ab177bf66aecc6146b13be8fdbe033
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/streetpea/chiaki4deck/compare/v1.6.6...v1.7.0
-- Add new dependencies
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/chiaki4deck/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312093
-base-commit: 3dcacf656d706dbba23422f2428e3a8dad263c04
+diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
+index 83af55da1d01..fad7a26e356f 100644
+--- a/pkgs/games/chiaki4deck/default.nix
++++ b/pkgs/games/chiaki4deck/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , fetchFromGitHub
+-, fetchpatch
+ , stdenv
+ , cmake
+ , pkg-config
+@@ -19,7 +18,9 @@
+ , libevdev
+ , udev
+ , hidapi
++, json_c
+ , fftw
++, miniupnpc
+ , speexdsp
+ , libplacebo
+ , vulkan-loader
+@@ -33,13 +34,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "chiaki4deck";
+-  version = "1.6.6";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "streetpea";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-hai7fIyeNcAURfeQtAIqOLb9j8erPNoy3zHK4rgLjc0=";
++    hash = "sha256-gJafzBryuGDU8ke3JTKkQdSEND+btSZ93Ei7ZRsqchg=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -66,7 +67,9 @@ stdenv.mkDerivation rec {
+     protobuf
+     SDL2
+     hidapi
++    json_c
+     fftw
++    miniupnpc
+     libevdev
+     udev
+     speexdsp

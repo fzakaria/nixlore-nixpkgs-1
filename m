@@ -1,15 +1,46 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] Merge staging-next into staging
-Date: Thu, 16 May 2024 05:44:14 +0000
-Message-ID: <312133.patch.100cd84a0814@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] ffmpeg, ffmpeg_5: add patches for CVE-2024-31582
+Date: Thu, 16 May 2024 05:44:15 +0000
+Message-ID: <312133.patch.ff06e7d5e91d@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/100cd84a0814a4d4a545a0f3d8823d287718b5c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/ff06e7d5e91d9416a1c5147deb53f49992285682
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 100cd84a0814a4d4a545a0f3d8823d287718b5c7 is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/ffmpeg/generic.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 85ebd8a56f74..4209c05ce922 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -432,6 +432,11 @@ stdenv.mkDerivation (finalAttrs: {
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/8711cea3841fc385cccb1e7255176479e865cd4d";
+         hash = "sha256-WT+ly/l04yM/tRVbhkESA3sDDjwvtd/Cg2y8tQo4ApI=";
+       }
++      {
++        name = "CVE-2024-31582.patch";
++        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/99debe5f823f45a482e1dc08de35879aa9c74bd2";
++        hash = "sha256-+CQ9FXR6Vr/AmsbXFiCUXZcxKj1s8nInEdke/Oc/kUA=";
++      }
+     ])
+     ++ (lib.optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
+       { # this can be removed post 6.1
+@@ -444,6 +449,11 @@ stdenv.mkDerivation (finalAttrs: {
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/e06ce6d2b45edac4a2df04f304e18d4727417d24";
+         hash = "sha256-73mlX1rdJrguw7OXaSItfHtI7gflDrFj+7SepVvvUIg=";
+       }
++      {
++        name = "CVE-2024-31582.patch";
++        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/99debe5f823f45a482e1dc08de35879aa9c74bd2";
++        hash = "sha256-+CQ9FXR6Vr/AmsbXFiCUXZcxKj1s8nInEdke/Oc/kUA=";
++      }
+     ])
+     ++ (lib.optionals (lib.versionAtLeast version "7.0") [
+       {

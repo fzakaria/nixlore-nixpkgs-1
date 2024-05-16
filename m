@@ -1,52 +1,223 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alephone: 1.8 -> 1.8.1
-Date: Thu, 16 May 2024 09:53:17 +0000
-Message-ID: <312165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alephone: 1.8 -> 1.8.1
+Date: Thu, 16 May 2024 09:53:18 +0000
+Message-ID: <312165.patch.e8e796df3a79@nixpkgs.nixlore.dev>
+In-Reply-To: <312165@nixpkgs.nixlore.dev>
+References: <312165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312165/commits/e8e796df3a79183abd98554e07ec2f5336ab1ed5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Reformat, add version check.
-
-## Description of changes
-
-Some bufixes.
-Reformat, add version check.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/al/alephone/package.nix | 168 +++++++++++++++------------
+ 1 file changed, 96 insertions(+), 72 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312165
-base-commit: bc8257ce445ca1efe83c042a72166d218318892c
+diff --git a/pkgs/by-name/al/alephone/package.nix b/pkgs/by-name/al/alephone/package.nix
+index bbb56681e87a..d850e77d7b3c 100644
+--- a/pkgs/by-name/al/alephone/package.nix
++++ b/pkgs/by-name/al/alephone/package.nix
+@@ -1,47 +1,57 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, alsa-lib
+-, boost
+-, curl
+-, ffmpeg_4
+-, icoutils
+-, libGLU
+-, libmad
+-, libogg
+-, libpng
+-, libsndfile
+-, libvorbis
+-, lua
+-, makeDesktopItem
+-, makeWrapper
+-, miniupnpc
+-, openal
+-, pkg-config
+-, SDL2
+-, SDL2_image
+-, SDL2_net
+-, SDL2_ttf
+-, speex
+-, unzip
+-, zlib
+-, zziplib
+-, alephone
++{
++  lib,
++  stdenv,
++  fetchurl,
++  alsa-lib,
++  boost,
++  curl,
++  ffmpeg_4,
++  icoutils,
++  libGLU,
++  libmad,
++  libogg,
++  libpng,
++  libsndfile,
++  libvorbis,
++  lua,
++  makeDesktopItem,
++  makeWrapper,
++  miniupnpc,
++  openal,
++  pkg-config,
++  SDL2,
++  SDL2_image,
++  SDL2_net,
++  SDL2_ttf,
++  speex,
++  unzip,
++  zlib,
++  zziplib,
++  alephone,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  outputs = [ "out" "icons" ];
++  outputs = [
++    "out"
++    "icons"
++  ];
+   pname = "alephone";
+-  version = "1.8";
++  version = "1.8.1";
+ 
+   src = fetchurl {
+     url =
+-      let date = "20240510";
+-      in "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-${date}/AlephOne-${date}.tar.bz2";
+-    sha256 = "sha256-3+3lTAVOxTTs13uuVsmq4CKmdNkQv+lY7YV1HkIwvDs=";
++      let
++        date = "20240513";
++      in
++      "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-${date}/AlephOne-${date}.tar.bz2";
++    sha256 = "sha256-IUvMfG4jtN/QXq4DQIDuI0+Bl3MSSwDGKOyjfcRWgvE=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config icoutils ];
++  nativeBuildInputs = [
++    pkg-config
++    icoutils
++  ];
+ 
+   buildInputs = [
+     alsa-lib
+@@ -81,9 +91,12 @@ stdenv.mkDerivation (finalAttrs: {
+     popd
+   '';
+ 
++  passthru.tests.version =
++    # test that the version is correct
++    testers.testVersion { package = alephone; };
++
+   meta = {
+-    description =
+-      "Aleph One is the open source continuation of Bungie’s Marathon 2 game engine";
++    description = "Aleph One is the open source continuation of Bungie’s Marathon 2 game engine";
+     mainProgram = "alephone";
+     homepage = "https://alephone.lhowon.org/";
+     license = [ lib.licenses.gpl3 ];
+@@ -92,45 +105,56 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   passthru.makeWrapper =
+-    { pname
+-    , desktopName
+-    , version
+-    , zip
+-    , meta
+-    , icon ? alephone.icons + "/alephone.png"
+-    , ...
++    {
++      pname,
++      desktopName,
++      version,
++      zip,
++      meta,
++      icon ? alephone.icons + "/alephone.png",
++      ...
+     }@extraArgs:
+-    stdenv.mkDerivation ({
+-      inherit pname version;
++    stdenv.mkDerivation (
++      {
++        inherit pname version;
+ 
+-      desktopItem = makeDesktopItem {
+-        name = desktopName;
+-        exec = pname;
+-        genericName = pname;
+-        categories = [ "Game" ];
+-        comment = meta.description;
+-        inherit desktopName icon;
+-      };
++        desktopItem = makeDesktopItem {
++          name = desktopName;
++          exec = pname;
++          genericName = pname;
++          categories = [ "Game" ];
++          comment = meta.description;
++          inherit desktopName icon;
++        };
+ 
+-      src = zip;
++        src = zip;
+ 
+-      nativeBuildInputs = [ makeWrapper unzip ];
++        nativeBuildInputs = [
++          makeWrapper
++          unzip
++        ];
+ 
+-      dontConfigure = true;
+-      dontBuild = true;
++        dontConfigure = true;
++        dontBuild = true;
+ 
+-      installPhase = ''
+-        mkdir -p $out/bin $out/data/$pname $out/share/applications
+-        cp -a * $out/data/$pname
+-        cp $desktopItem/share/applications/* $out/share/applications
+-        makeWrapper ${alephone}/bin/alephone $out/bin/$pname \
+-          --add-flags $out/data/$pname
+-      '';
+-    } // extraArgs // {
+-      meta = alephone.meta // {
+-        license = lib.licenses.free;
+-        mainProgram = pname;
+-        hydraPlatforms = [ ];
+-      } // meta;
+-    });
++        installPhase = ''
++          mkdir -p $out/bin $out/data/$pname $out/share/applications
++          cp -a * $out/data/$pname
++          cp $desktopItem/share/applications/* $out/share/applications
++          makeWrapper ${alephone}/bin/alephone $out/bin/$pname \
++            --add-flags $out/data/$pname
++        '';
++      }
++      // extraArgs
++      // {
++        meta =
++          alephone.meta
++          // {
++            license = lib.licenses.free;
++            mainProgram = pname;
++            hydraPlatforms = [ ];
++          }
++          // meta;
++      }
++    );
+ })

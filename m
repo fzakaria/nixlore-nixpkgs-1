@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comic-mandown: 1.8.0 -> 1.8.2
-Date: Thu, 16 May 2024 20:40:58 +0000
-Message-ID: <311970.merged.1715892058@nixpkgs.nixlore.dev>
-In-Reply-To: <311970@nixpkgs.nixlore.dev>
-References: <311970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Thu, 16 May 2024 20:42:27 +0000
+Message-ID: <311836.rc1604004936@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.patch.888dee445d72@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.patch.888dee445d72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311970
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1604004936
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e61728d2d0fe22846016b4509969336ae869115c.
+> diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/libc/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/libc/package.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +  env.NIX_CFLAGS_COMPILE = builtins.toString [
+> +    "-B${csu}/lib"
+> +    "-Wno-error"
+> +  ];
+> +
+> +  # Suppress lld >= 16 undefined version errors
+> +  # https://github.com/freebsd/freebsd-src/commit/2ba84b4bcdd6012e8cfbf8a0d060a4438623a638
+> +  env.NIX_LDFLAGS = lib.optionalString (stdenv.targetPlatform.linker == "lld") "--undefined-version";
+
+Apologies if I'm missing something; should this be `hostPlatform`?

@@ -1,57 +1,40 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] at-spi2-core: add flag to disable systemd support
-Date: Thu, 16 May 2024 05:43:09 +0000
-Message-ID: <312133.patch.16c5281a261d@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] directfb: use POSIX basename()
+Date: Thu, 16 May 2024 05:43:10 +0000
+Message-ID: <312133.patch.8b592066f013@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/16c5281a261d2011c4448cd3a1478322f168f9b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/8b592066f0132a4dda9cea3e62b75068fc0c5ad1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of assuming that systemd is desired whenever it is availabe, introduce
-flag that allows disabling systemd. This flag is still defaults to true as long
-as systemd is available on the host platform.
+musl 1.2.5 no longer provides the GNU version.
 
-This is no-rebuild change.
+Upstream is dead so patching is probably our only option, but at least
+that means it's unlikely to break in a future release!
 ---
- pkgs/development/libraries/at-spi2-core/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/directfb/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index c70044308d02..4ca364ad9f8d 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -19,6 +19,7 @@
- , libXext
- , gnome
- , systemd
-+, systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd
- }:
- 
- stdenv.mkDerivation rec {
-@@ -51,7 +52,7 @@ stdenv.mkDerivation rec {
-     libXi
-     # libXext is a transitive dependency of libXi
-     libXext
--  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemd) [
-+  ] ++ lib.optionals systemdSupport [
-     # libsystemd is a needed for dbus-broker support
-     systemd
-   ];
-@@ -72,9 +73,11 @@ stdenv.mkDerivation rec {
-     # including the entire dbus closure in libraries linked with
-     # the at-spi2-core libraries.
-     "-Ddbus_daemon=/run/current-system/sw/bin/dbus-daemon"
--  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+  ] ++ lib.optionals systemdSupport [
-     # Same as the above, but for dbus-broker
-     "-Ddbus_broker=/run/current-system/sw/bin/dbus-broker-launch"
-+  ] ++ lib.optionals (!systemdSupport) [
-+    "-Duse_systemd=false"
+diff --git a/pkgs/development/libraries/directfb/default.nix b/pkgs/development/libraries/directfb/default.nix
+index e7a7996d91f2..be6a2da6566c 100644
+--- a/pkgs/development/libraries/directfb/default.nix
++++ b/pkgs/development/libraries/directfb/default.nix
+@@ -33,6 +33,13 @@ stdenv.mkDerivation rec {
+       url = "https://git.alpinelinux.org/aports/plain/community/directfb/0002-Fix-musl-PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP-comp.patch?id=f8158258493fc0c3eb5de2302e40f4bc44ecfb09";
+       sha256 = "sha256-j3+mcP6hV9LKuba1GOdcM1cZfmXuJtRgx4vE484jIns=";
+     })
++    # This uses POSIX basename() while directfb expects GNU
++    # basename(), but the POSIX behaviour of modifying the input
++    # should be fine since directfb never uses the buffer afterwards.
++    (fetchpatch {
++      url = "https://git.alpinelinux.org/aports/plain/community/directfb/fix-missing-basename.patch?id=bc049ae1bcf9ef3f66cd12a6fbb7ac4e917764b1";
++      hash = "sha256-BX/C8+nh2fovHx8vKXFqKzBtfiTKUcW2BUCsaDIhodc=";
++    })
    ];
  
-   passthru = {
+   postPatch = ''

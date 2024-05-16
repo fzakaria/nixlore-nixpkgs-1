@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zam-plugins: 4.2 -> 4.3
-Date: Thu, 16 May 2024 14:29:24 +0000
-Message-ID: <311097.merged.1715869764@nixpkgs.nixlore.dev>
-In-Reply-To: <311097@nixpkgs.nixlore.dev>
-References: <311097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
+Date: Thu, 16 May 2024 14:32:46 +0000
+Message-ID: <311299.r2060992662@nixpkgs.nixlore.dev>
+In-Reply-To: <311299@nixpkgs.nixlore.dev>
+References: <311299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311097
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#pullrequestreview-2060992662
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3790d79d7e2351f6e55a22d01b04fcb204b74a96.
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

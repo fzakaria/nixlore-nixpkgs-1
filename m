@@ -1,32 +1,46 @@
 From: =?utf-8?q?Cl=C3=A9ment?= <clement2104.boillot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] csfml: replace `prePatch` with `postPatch`
-Date: Thu, 16 May 2024 09:03:06 +0000
-Message-ID: <312161.patch.aac0c39ad098@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] sfml: applied `nixfmt-rfc-style`
+Date: Thu, 16 May 2024 09:03:07 +0000
+Message-ID: <312161.patch.043ce09b3d7e@nixpkgs.nixlore.dev>
 In-Reply-To: <312161@nixpkgs.nixlore.dev>
 References: <312161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161/commits/aac0c39ad098a0106fe736c93c0995ada09b9235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161/commits/043ce09b3d7e0ccd9dae431290cbbaebb4deab7c
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/by-name/cs/csfml/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/sf/sfml/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cs/csfml/package.nix b/pkgs/by-name/cs/csfml/package.nix
-index 4db1d78ba566..1b9b6c5b84ce 100644
---- a/pkgs/by-name/cs/csfml/package.nix
-+++ b/pkgs/by-name/cs/csfml/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [ sfml ];
-   cmakeFlags = [ "-DCMAKE_MODULE_PATH=${sfml}/share/SFML/cmake/Modules/" ];
- 
--  prePatch = ''
-+  postPatch = ''
-     substituteInPlace tools/pkg-config/* \
-       --replace-fail 'libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@' "libdir=@CMAKE_INSTALL_FULL_LIBDIR@"
-   '';
+diff --git a/pkgs/by-name/sf/sfml/package.nix b/pkgs/by-name/sf/sfml/package.nix
+index 8770065041f1..be5719afad97 100644
+--- a/pkgs/by-name/sf/sfml/package.nix
++++ b/pkgs/by-name/sf/sfml/package.nix
+@@ -73,7 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
+     (fetchpatch {
+       url = "https://patch-diff.githubusercontent.com/raw/SFML/SFML/pull/2835.patch";
+       hash = "sha256-kdOAXR9YPQllx64z9dgwCV+vy0cJvIsZZboZKFc4Q8Q=";
+-      excludes = [ "changelog.md" "CMakeLists.txt" ];
++      excludes = [
++        "changelog.md"
++        "CMakeLists.txt"
++      ];
+     })
+     ./CMakeLists.txt-pkgconfig.patch
+   ];
+@@ -87,7 +90,10 @@ stdenv.mkDerivation (finalAttrs: {
+       It is written in C++, and has bindings for various languages such as C, .Net, Ruby, Python.
+     '';
+     license = lib.licenses.zlib;
+-    maintainers = with lib.maintainers; [ drawbu astsmtl ];
++    maintainers = with lib.maintainers; [
++      drawbu
++      astsmtl
++    ];
+     platforms = lib.platforms.unix;
+   };
+ })

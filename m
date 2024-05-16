@@ -1,45 +1,49 @@
-From: "Artem Leshchev" <matshch@avride.ai>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dsniff: unpin stdenv
-Date: Thu, 16 May 2024 23:01:07 +0000
-Message-ID: <312315.patch.43fa2503341e@nixpkgs.nixlore.dev>
-In-Reply-To: <312315@nixpkgs.nixlore.dev>
-References: <312315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/ejabberd: support rfc42 style options
+Date: Thu, 16 May 2024 23:27:23 +0000
+Message-ID: <312316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312315/commits/43fa2503341e4b0e87a8a0a536b36defb1d322cc
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312316
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Old version of GCC was used because of the bug in the new version of GCC
-that is long gone, we can safely use the current version now.
----
- pkgs/tools/networking/dsniff/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/dsniff/default.nix b/pkgs/tools/networking/dsniff/default.nix
-index ae663abb08dc..5f40fa4ea374 100644
---- a/pkgs/tools/networking/dsniff/default.nix
-+++ b/pkgs/tools/networking/dsniff/default.nix
-@@ -1,10 +1,7 @@
--{ gcc9Stdenv, lib, fetchFromGitLab, autoreconfHook, libpcap, db, glib, libnet, libnids, symlinkJoin, openssl
-+{ stdenv, lib, fetchFromGitLab, autoreconfHook, libpcap, db, glib, libnet, libnids, symlinkJoin, openssl
- , rpcsvc-proto, libtirpc, libnsl, libnl
- }:
- 
--# We compile with GCC 9 since GCC 10 segfaults on the code
--# (see https://bugzilla.redhat.com/show_bug.cgi?id=1862809).
--
- let
-   /*
-   dsniff's build system unconditionnaly wants static libraries and does not
-@@ -42,7 +39,7 @@ let
-     inherit (openssl) name;
-     paths = with openssl.override { static = true; }; [ out dev ];
-   };
--in gcc9Stdenv.mkDerivation rec {
-+in stdenv.mkDerivation rec {
-   pname = "dsniff";
-   version = "2.4b1";
-   # upstream is so old that nearly every distribution packages the beta version.
+Add a rfc42 style `settings` option to the ejabberd module.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312316
+base-commit: 4a84ef10162eec4d920e742e20bb276e6845e411

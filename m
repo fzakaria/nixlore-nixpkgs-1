@@ -1,15 +1,24 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] izrss: init at 0.0.5
-Date: Thu, 16 May 2024 02:53:43 +0000
-Message-ID: <311889.merged.1715828023@nixpkgs.nixlore.dev>
-In-Reply-To: <311889@nixpkgs.nixlore.dev>
-References: <311889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] less: add withSecure flag and programs.less.package
+Date: Thu, 16 May 2024 03:02:13 +0000
+Message-ID: <311928.rc1602529130@nixpkgs.nixlore.dev>
+In-Reply-To: <311928.rc1601942691@nixpkgs.nixlore.dev>
+References: <311928@nixpkgs.nixlore.dev> <311928.rc1601942691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311889
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311928#discussion_r1602529130
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78ff3a2807ea2febd0f77480aaf25a834babb907.
+> diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
+> @@ -4,6 +4,7 @@
+>  , fetchpatch
+>  , ncurses
+>  , pcre2
+> +, withSecure ? false
+
+This change will cause a serious hullaballo - starting by ofBorg theemself screaming a whole bunch of mass-rebuild tags.
+
+However I vote for secure-by-default.

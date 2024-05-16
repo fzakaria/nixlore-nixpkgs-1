@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libsForQt5.qwt: 6.2.0 -> 6.3.0
-Date: Thu, 16 May 2024 19:14:20 +0000
-Message-ID: <312289.patch.5dcc1253d4b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gplates: fix build with qwt 6.3
+Date: Thu, 16 May 2024 19:14:21 +0000
+Message-ID: <312289.patch.cf893a47d2ae@nixpkgs.nixlore.dev>
 In-Reply-To: <312289@nixpkgs.nixlore.dev>
 References: <312289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312289/commits/5dcc1253d4b39247ea2560c46de8659f3f06cf32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312289/commits/cf893a47d2ae3d2702631353b511101d62a3a292
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qwt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/misc/gplates/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/qwt/default.nix b/pkgs/development/libraries/qwt/default.nix
-index 9a2a53587e48..dec84c1c4955 100644
---- a/pkgs/development/libraries/qwt/default.nix
-+++ b/pkgs/development/libraries/qwt/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qwt";
--  version = "6.2.0";
-+  version = "6.3.0";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/qwt/qwt-${version}.tar.bz2";
--    sha256 = "sha256-kZT2UTlV0P1zAPZxWBdQZEYBl6urGpL6EnpnpLC3FTA=";
-+    sha256 = "sha256-3LCFiWwoquxVGMvAjA7itOYK2nrJKdgmOfYYmFGmEpo=";
+diff --git a/pkgs/applications/science/misc/gplates/default.nix b/pkgs/applications/science/misc/gplates/default.nix
+index 5c2c4cabc9f1..ae7681a7a3af 100644
+--- a/pkgs/applications/science/misc/gplates/default.nix
++++ b/pkgs/applications/science/misc/gplates/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , doxygen
+ , graphviz
+@@ -42,6 +43,14 @@ in stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-3fEwm5EKK9RcRbnyUejgwfjdsXaujjZjoMbq/BbVMeM=";
    };
  
-   propagatedBuildInputs = [ qtbase qtsvg qttools ];
++  patches = [
++    (fetchpatch {
++      name = "qwt-6.3-compile-error-fix.patch";
++      url = "https://github.com/GPlates/GPlates/commit/c4680ebe54f4535909085feacecd66410a91ff98.patch";
++      hash = "sha256-mw5+GLayMrmcSDd1ai+0JTuY3iedHT9u2kx5Dd2wMjg=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     doxygen

@@ -1,19 +1,26 @@
-From: "Creator54" <Creator54@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pydeck: 0.9.0 -> 0.9.1
-Date: Thu, 16 May 2024 08:24:26 +0000
-Message-ID: <312100.r2059963415@nixpkgs.nixlore.dev>
-In-Reply-To: <312100@nixpkgs.nixlore.dev>
-References: <312100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.pgspecial: 2.1.1 -> 2.1.2
+Date: Thu, 16 May 2024 08:30:10 +0000
+Message-ID: <312150.c2114474415@nixpkgs.nixlore.dev>
+In-Reply-To: <312150@nixpkgs.nixlore.dev>
+References: <312150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312100#pullrequestreview-2059963415
-X-GitHub-Login: Creator54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312150#issuecomment-2114474415
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 312150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  8 packages built:
 
-Reviewed-by: Creator54 <Creator54@users.noreply.github.com>
+- pgcli (python311Packages.pgcli)
+- pgcli.dist (python311Packages.pgcli.dist)
+- python311Packages.pgspecial
+- python311Packages.pgspecial.dist
+- python312Packages.pgcli
+- python312Packages.pgcli.dist
+- python312Packages.pgspecial
+- python312Packages.pgspecial.dist

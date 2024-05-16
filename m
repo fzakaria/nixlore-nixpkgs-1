@@ -1,19 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/simplesamlphp: init
-Date: Thu, 16 May 2024 16:49:36 +0000
-Message-ID: <312251.c2115752741@nixpkgs.nixlore.dev>
-In-Reply-To: <312251@nixpkgs.nixlore.dev>
-References: <312251@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 16:50:42 +0000
+Message-ID: <312251.rc1603723486@nixpkgs.nixlore.dev>
+In-Reply-To: <312251.rc1603712783@nixpkgs.nixlore.dev>
+References: <312251@nixpkgs.nixlore.dev> <312251.rc1603712783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312251#issuecomment-2115752741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312251#discussion_r1603723486
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Could you please pass the new files you're introducing through `nixfmt` (`nixfmt-rfc-style`) ?
-> 
-> Thanks, I didn't know about `nixfmt-rfc-style` :)
+> diff --git a/pkgs/by-name/si/simplesamlphp/package.nix b/pkgs/by-name/si/simplesamlphp/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "simplesamlphp";
+> +    repo = "simplesamlphp";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-Qmy9fuZq8MBqvYV6/u3Dg92pHHicuUhdNeB22u4hwwA=";
+> +  };
+> +
+> +  php = php.buildEnv {
 
-More info in https://github.com/NixOS/rfcs/pull/166
+I'm asking you...

@@ -1,151 +1,29 @@
-From: "l-monninger" <l-monninger@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `include_bytes` does not work as expected with`buildRustPackage` for git dependencies
-Date: Thu, 16 May 2024 04:59:07 +0000
-Message-ID: <312122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yoink: init at 0.5.0
+Date: Thu, 16 May 2024 05:03:39 +0000
+Message-ID: <312119.rc1602622873@nixpkgs.nixlore.dev>
+In-Reply-To: <312119.r2059603594@nixpkgs.nixlore.dev>
+References: <312119@nixpkgs.nixlore.dev> <312119.r2059603594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312122
-X-GitHub-Login: l-monninger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312119#discussion_r1602622873
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using build `buildRustPackage` to build a [crate](https://github.com/movementlabsxyz/movement/blob/nix-issue/rustBuildPackage/nix/m1-da-light-node.nix) that has a git dependency which uses `include_bytes`, the dependency fails to compile.
+> diff --git a/pkgs/applications/networking/p2p/yoink/default.nix b/pkgs/applications/networking/p2p/yoink/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "MrMarble";
+> +    repo = "yoink";
+> +    rev = "v${version}";
+> +    hash = "sha256-9ftlAECywF4khH279h2qcSvKRDQX2I7GDQ7EYcEybL0=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-cnfh2D/k4JP9BNlI+6FVLBFyk5XMIYG/DotUdAZaY0Q=";
 
-Ostensibly, this is a consequence of some setup in `buildRustPackage`.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Clone this [project](https://github.com/movementlabsxyz/movement) and checkout `nix-issue/rustBuildPackage`  (sorry for the naming)
-2. `nix --extra-experimental-features "nix-command flakes" --option filter-syscalls false build '.#m1-da-light-node`
-
-**Note:** I have overwritten`buildPhase` to counteract file writability issues which I was initially under the impression `buildRustPackage` would handle.
+```suggestion
+  vendorHash = "sha256-cnfh2D/k4JP9BNlI+6FVLBFyk5XMIYG/DotUdAZaY0Q=";  
 ```
-buildPhase = ''
-        export HOME=$(mktemp -d)
-        export RUSTFLAGS="${RUSTFLAGS}"
-        cargo clean
-        cargo build --release
-    '';
-```
-### Expected behavior
-I would expect deps using `include_bytes` to compile without error if they would in other environments.
-
-### Notify maintainers
-@dasJ
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-  /nix/store/slh7g2ahqxc969cizlbva4w4yad53fyy-DarwinTools-1
-  /nix/store/ahqm7bbi24kzi9znjvkbaa2c3c564nfz-adv_cmds-119-locale
-  /nix/store/5wgl1kh8klm45pv4g55k5fw9ffdyz070-apple-framework-CoreFoundation-11.0.0
-  /nix/store/5g8x9hsry91a19lvnsq7gvcxira91nf1-bash-interactive-5.2p26
-  /nix/store/mkhbd9zmd5szdgcbziw787954jpq0c72-binutils-2.41
-  /nix/store/z6cdli0clfzab9qf43h2mi604sv72zb8-binutils-2.41-lib
-  /nix/store/c2k1zn42616gmd0ychchkwrbxybgwdrg-bzip2-1.0.8-bin
-  /nix/store/jg7372g913h1r8d2jvi7fpbjim8ws0wq-cctools-binutils-darwin-16.0.6-973.0.1
-  /nix/store/qz21f7s43wbs4g3xz4f2lhwqnkahja0v-cctools-binutils-darwin-wrapper-16.0.6-973.0.1
-  /nix/store/v1v5hh3k07i91yflxyycj385rh64v1c8-cctools-llvm-16.0.6-973.0.1
-  /nix/store/4lwsbgvbrvx1m83w73ygyzxih2q6pijh-cctools-port-973.0.1
-  /nix/store/ww7lviar1xyd5az6y763yp5wigvwn3m8-clang-16.0.6
-  /nix/store/4s2s478cgc19jclm1zg2anjd0kh549nb-clang-16.0.6-lib
-  /nix/store/s7lwib0lr80bqq0k43vd1ihr63yc6yql-clang-wrapper-16.0.6
-  /nix/store/k0f2w8rm0bz5c7bjmfv76j2f11garsgd-compiler-rt-libc-16.0.6
-  /nix/store/nlz9am9p24zxlngxhli5fy41888jgvz9-compiler-rt-libc-16.0.6-dev
-  /nix/store/x07qawlqzqac7mz7cq0k8q9fks6bkpgc-coreutils-9.4
-  /nix/store/j9wgjc9cydqihgkma0ss3g068r9q16x8-diffutils-3.10
-  /nix/store/iyv4s7bkzzmksa3nvdpkdw4wlxa4isa3-ed-1.20.1
-  /nix/store/v9c80jbiljy4ks8bp03wrwmskgpjv8j5-expand-response-params
-  /nix/store/yzac7wx4aa5wn936w9inbjq7804ckrcb-file-5.45
-  /nix/store/a6svx1a2mxil699812p3rpzi18p9zjwg-findutils-4.9.0
-  /nix/store/w5sfbsjxf3hhkwajqyq62n2mng58ap99-gawk-5.2.2
-  /nix/store/6m4k6vg2w6p8mb422g8s0mi3nkirwp09-gnu-config-2023-09-19
-  /nix/store/3xmkcbz15975z0q1nfk45whf95x3fw4w-gnugrep-3.11
-  /nix/store/b8fn7032mmzhyzw4ykbjwd0qfwxwr2ds-gnumake-4.4.1
-  /nix/store/pbgsjg2pqpqlik3pvfdrnwn5k362bwi2-gnused-4.9
-  /nix/store/79jzfdixb8jvl7791y90f8r2ywbk4snq-gnutar-1.35
-  /nix/store/zwkrys0d42rz7mapym3q43q3j5xx7q00-gzip-1.13
-  /nix/store/16kbg4bnbknh30k9jql69gx8b9a910cz-libSystem-11.0.0
-  /nix/store/iv35kw90sl8m882hkc2nwgk6czn30hcf-libcxx-16.0.6-dev
-  /nix/store/s7mqbh4zgjq9y89a79134rpfv1db5zac-libtapi-1100.0.11
-  /nix/store/3slacif3jgwq7wgk64r4pxjhh6f0knd3-lld-16.0.6
-  /nix/store/2mpxplfk2ymnf0zlgdf0ly5qs9qbpqxh-llvm-16.0.6
-  /nix/store/8wc3q4jq5506n88mfcfgvqp1xv7japff-llvm-16.0.6-lib
-  /nix/store/zq8j5a8pskszvpr6hsnbg1in9n2ppcww-llvm-binutils-16.0.6
-  /nix/store/qxqqwhfjyagwdrijlwrpqg4jx9hrlr71-ncurses-6.4
-  /nix/store/kxniwccp3ymygfbzx33gwbyp9823saw0-nix-info
-  /nix/store/v7jfrx1adr5c8mr45iw2y623axjac00g-patch-2.7.6
-  /nix/store/k80nj1xanamk6qilc20zafyz86ggxc1a-pcre2-10.43
-  /nix/store/vim8nh0xiybdapifjz6jsyzl8c1cgy60-post-link-sign-hook
-  /nix/store/x32b5cyz679r42hsv2axjbv7ni70hcvg-readline-8.2p10
-  /nix/store/k1shz0bgk4frqg92x4inzb75i6xx3la1-signing-utils
-  /nix/store/6wj08vpv6qyv1q5zpqakx0kh44bnisks-sigtool-0.1.3
-  /nix/store/9kswmdwjwz05aawgcbxg9krsxq00rgih-stdenv-darwin
-  /nix/store/j2v3p8x54394qvrhxg2dbpvcckvqnay0-update-autotools-gnu-config-scripts-hook
-  /nix/store/4ii5r8v349adjnmw1ldvp1xd2c33ff87-xz-5.4.6-bin
-copying path '/nix/store/slh7g2ahqxc969cizlbva4w4yad53fyy-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/ahqm7bbi24kzi9znjvkbaa2c3c564nfz-adv_cmds-119-locale' from 'https://cache.nixos.org'...
-copying path '/nix/store/b8fn7032mmzhyzw4ykbjwd0qfwxwr2ds-gnumake-4.4.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/pbgsjg2pqpqlik3pvfdrnwn5k362bwi2-gnused-4.9' from 'https://cache.nixos.org'...
-copying path '/nix/store/qxqqwhfjyagwdrijlwrpqg4jx9hrlr71-ncurses-6.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/v9c80jbiljy4ks8bp03wrwmskgpjv8j5-expand-response-params' from 'https://cache.nixos.org'...
-copying path '/nix/store/16kbg4bnbknh30k9jql69gx8b9a910cz-libSystem-11.0.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/k80nj1xanamk6qilc20zafyz86ggxc1a-pcre2-10.43' from 'https://cache.nixos.org'...
-copying path '/nix/store/5wgl1kh8klm45pv4g55k5fw9ffdyz070-apple-framework-CoreFoundation-11.0.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/c2k1zn42616gmd0ychchkwrbxybgwdrg-bzip2-1.0.8-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/k0f2w8rm0bz5c7bjmfv76j2f11garsgd-compiler-rt-libc-16.0.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/x07qawlqzqac7mz7cq0k8q9fks6bkpgc-coreutils-9.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/yzac7wx4aa5wn936w9inbjq7804ckrcb-file-5.45' from 'https://cache.nixos.org'...
-copying path '/nix/store/79jzfdixb8jvl7791y90f8r2ywbk4snq-gnutar-1.35' from 'https://cache.nixos.org'...
-copying path '/nix/store/w5sfbsjxf3hhkwajqyq62n2mng58ap99-gawk-5.2.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/zwkrys0d42rz7mapym3q43q3j5xx7q00-gzip-1.13' from 'https://cache.nixos.org'...
-copying path '/nix/store/z6cdli0clfzab9qf43h2mi604sv72zb8-binutils-2.41-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/iyv4s7bkzzmksa3nvdpkdw4wlxa4isa3-ed-1.20.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/6m4k6vg2w6p8mb422g8s0mi3nkirwp09-gnu-config-2023-09-19' from 'https://cache.nixos.org'...
-copying path '/nix/store/iv35kw90sl8m882hkc2nwgk6czn30hcf-libcxx-16.0.6-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/6wj08vpv6qyv1q5zpqakx0kh44bnisks-sigtool-0.1.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/4ii5r8v349adjnmw1ldvp1xd2c33ff87-xz-5.4.6-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/v7jfrx1adr5c8mr45iw2y623axjac00g-patch-2.7.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/j2v3p8x54394qvrhxg2dbpvcckvqnay0-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
-copying path '/nix/store/3xmkcbz15975z0q1nfk45whf95x3fw4w-gnugrep-3.11' from 'https://cache.nixos.org'...
-copying path '/nix/store/mkhbd9zmd5szdgcbziw787954jpq0c72-binutils-2.41' from 'https://cache.nixos.org'...
-copying path '/nix/store/a6svx1a2mxil699812p3rpzi18p9zjwg-findutils-4.9.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/j9wgjc9cydqihgkma0ss3g068r9q16x8-diffutils-3.10' from 'https://cache.nixos.org'...
-copying path '/nix/store/nlz9am9p24zxlngxhli5fy41888jgvz9-compiler-rt-libc-16.0.6-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/kxniwccp3ymygfbzx33gwbyp9823saw0-nix-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/s7mqbh4zgjq9y89a79134rpfv1db5zac-libtapi-1100.0.11' from 'https://cache.nixos.org'...
-copying path '/nix/store/8wc3q4jq5506n88mfcfgvqp1xv7japff-llvm-16.0.6-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/x32b5cyz679r42hsv2axjbv7ni70hcvg-readline-8.2p10' from 'https://cache.nixos.org'...
-copying path '/nix/store/5g8x9hsry91a19lvnsq7gvcxira91nf1-bash-interactive-5.2p26' from 'https://cache.nixos.org'...
-copying path '/nix/store/4lwsbgvbrvx1m83w73ygyzxih2q6pijh-cctools-port-973.0.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/4s2s478cgc19jclm1zg2anjd0kh549nb-clang-16.0.6-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/3slacif3jgwq7wgk64r4pxjhh6f0knd3-lld-16.0.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/2mpxplfk2ymnf0zlgdf0ly5qs9qbpqxh-llvm-16.0.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/zq8j5a8pskszvpr6hsnbg1in9n2ppcww-llvm-binutils-16.0.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/ww7lviar1xyd5az6y763yp5wigvwn3m8-clang-16.0.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/v1v5hh3k07i91yflxyycj385rh64v1c8-cctools-llvm-16.0.6-973.0.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/jg7372g913h1r8d2jvi7fpbjim8ws0wq-cctools-binutils-darwin-16.0.6-973.0.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/vim8nh0xiybdapifjz6jsyzl8c1cgy60-post-link-sign-hook' from 'https://cache.nixos.org'...
-copying path '/nix/store/k1shz0bgk4frqg92x4inzb75i6xx3la1-signing-utils' from 'https://cache.nixos.org'...
-copying path '/nix/store/qz21f7s43wbs4g3xz4f2lhwqnkahja0v-cctools-binutils-darwin-wrapper-16.0.6-973.0.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/s7lwib0lr80bqq0k43vd1ihr63yc6yql-clang-wrapper-16.0.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/9kswmdwjwz05aawgcbxg9krsxq00rgih-stdenv-darwin' from 'https://cache.nixos.org'...
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.2.0, macOS 14.2.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.20.3`
- - nixpkgs: `/Users/l-monninger/.nix-defexpr/channels/nixpkgs`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/312122

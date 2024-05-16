@@ -1,15 +1,17 @@
-From: "nmittler" <nmittler@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ko: 0.15.2 -> 0.15.3
-Date: Thu, 16 May 2024 22:22:47 +0000
-Message-ID: <312273.c2116301948@nixpkgs.nixlore.dev>
-In-Reply-To: <312273@nixpkgs.nixlore.dev>
-References: <312273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haredo: enable cross compilation
+Date: Thu, 16 May 2024 22:23:30 +0000
+Message-ID: <312282.c2116302584@nixpkgs.nixlore.dev>
+In-Reply-To: <312282@nixpkgs.nixlore.dev>
+References: <312282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312273#issuecomment-2116301948
-X-GitHub-Login: nmittler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312282#issuecomment-2116302584
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated `vendorHash = lib.fakeHash;` to determine what the value should be (as indicated in https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/go.section.md).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3948

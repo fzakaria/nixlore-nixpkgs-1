@@ -1,31 +1,30 @@
-From: "Marc Plano-Lesay" <kernald@enoent.fr>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keyfinder-cli: add darwin as supported platform
-Date: Thu, 16 May 2024 13:24:24 +0000
-Message-ID: <312203.patch.c963dd50c5d4@nixpkgs.nixlore.dev>
-In-Reply-To: <312203@nixpkgs.nixlore.dev>
-References: <312203@nixpkgs.nixlore.dev>
+Subject: Re: programs.screen's assertion doesn't run, possibly due to confusing semantics around mkIf?
+Date: Thu, 16 May 2024 13:24:30 +0000
+Message-ID: <312194.c2115239401@nixpkgs.nixlore.dev>
+In-Reply-To: <312194@nixpkgs.nixlore.dev>
+References: <312194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312203/commits/c963dd50c5d417d9aac6b2602487e6ecb12005e0
-X-GitHub-Login: Kernald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312194#issuecomment-2115239401
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/keyfinder-cli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> There's presumably a way to do this in https://github.com/NixOS/nixpkgs/blob/master/lib/modules.nix that does the right thing.
 
-diff --git a/pkgs/applications/audio/keyfinder-cli/default.nix b/pkgs/applications/audio/keyfinder-cli/default.nix
-index 33adb65f5e8a..9fe910d85769 100644
---- a/pkgs/applications/audio/keyfinder-cli/default.nix
-+++ b/pkgs/applications/audio/keyfinder-cli/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-       used to estimate the musical key of many different audio formats.
-     '';
-     license = licenses.gpl3Plus;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     mainProgram = "keyfinder-cli";
-   };
- }
+I found a way, but it's gross.
+
+Disclaimer: I've never explored the innards of options/module merging, so my understanding/terminology is going to be way off.
+
+The idea is to lift the plain attrset into the NixOS module value space (?) via `lib.mkIf true`, and then use `lib.mkMerge` as an alternative to `//`.
+
+```nix
+config = lib.mkMerge [
+  (lib.mkIf true { assertions = foo; })
+  (lib.mkIf cfg.enable { blah = 2; })
+];
+```
+
+It works!

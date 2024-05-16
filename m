@@ -1,23 +1,58 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] build-support/php: init new builder `php.buildComposerWithPlugin`, refactor `php.packages.composer`, etc
-Date: Thu, 16 May 2024 14:50:01 +0000
-Message-ID: <312231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] build-support/php: add `composerGlobal` variable
+Date: Thu, 16 May 2024 14:50:02 +0000
+Message-ID: <312231.patch.b258b44a5d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <312231@nixpkgs.nixlore.dev>
+References: <312231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312231/commits/b258b44a5d0f2c68838eb631fd142f6ac7513d1e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactor `composer` to remove the use of `buildComposerProject` in it, so it doesn't use `composer-local-repo-plugin`, leaving us a total freedom to improve how derivation like `composer-local-repo-plugin` are handled.
-
-This was a necessary evil to make `php.buildComposerWithPlugin` works correctly, or else we end up in infinite recursion due to the fact that `composer-local-repo-plugin` require `composer` which requires `composer-local-repo-plugin`... We should have done that from the beginning.
-
-The Composer plugin `composer-local-repo-plugin` is now built using `php.buildComposerWithPlugin`.
-
-This PR doesn't update the `vendorHash`, it's just some refactoring and cleaning.
-
+This doesn't change anything to the existing workflow
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/312231
-base-commit: ffffde07176e6559f501c3e444677822f2cc2e71
+ .../php/builders/v1/hooks/php-script-utils.bash   | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash b/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash
+index bba0242e65d1..65c0a3b410f6 100644
+--- a/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash
++++ b/pkgs/build-support/php/builders/v1/hooks/php-script-utils.bash
+@@ -1,5 +1,6 @@
+ declare version
+ declare composerStrictValidation
++declare composerGlobal
+ 
+ setComposeRootVersion() {
+     set +e # Disable exit on error
+@@ -13,7 +14,16 @@ setComposeRootVersion() {
+ }
+ 
+ checkComposerValidate() {
+-    if ! composer validate --strict --no-ansi --no-interaction --quiet --no-check-all --no-check-lock; then
++    setComposeRootVersion
++
++    if [ "1" == "${composerGlobal-}" ]; then
++      global="global";
++    else
++      global="";
++    fi
++
++    command="composer ${global} validate --strict --quiet --no-interaction --no-check-all --no-check-lock"
++    if ! $command; then
+         if [ "1" == "${composerStrictValidation-}" ]; then
+             echo
+             echo -e "\e[31mERROR: composer files validation failed\e[0m"
+@@ -42,7 +52,8 @@ checkComposerValidate() {
+         fi
+     fi
+ 
+-    if ! composer validate --strict --no-ansi --no-interaction --quiet --no-check-all --check-lock; then
++    command="composer ${global} validate --strict --no-ansi --no-interaction --quiet --no-check-all --check-lock"
++    if ! $command; then
+         if [ "1" == "${composerStrictValidation-}" ]; then
+             echo
+             echo -e "\e[31mERROR: composer files validation failed\e[0m"

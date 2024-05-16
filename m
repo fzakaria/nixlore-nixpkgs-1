@@ -1,27 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart-mail: 0.6.0 -> 0.8.0; rocksdb_8_11: init at 8.11.4
-Date: Thu, 16 May 2024 09:42:07 +0000
-Message-ID: <304812.rc1603002452@nixpkgs.nixlore.dev>
-In-Reply-To: <304812.rc1602192451@nixpkgs.nixlore.dev>
-References: <304812@nixpkgs.nixlore.dev> <304812.rc1602192451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove file-wide `with lib;` uses in nixos/modules/programs
+Date: Thu, 16 May 2024 13:08:27 +0000
+Message-ID: <304773.c2115204743@nixpkgs.nixlore.dev>
+In-Reply-To: <304773@nixpkgs.nixlore.dev>
+References: <304773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304812#discussion_r1603002452
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304773#issuecomment-2115204743
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +, stdenv
-> +, darwin
-> +, nix-update-script
-> +, nixosTests
-> +, rocksdb_8_11
-> +}:
-> +
-> +let
-
-good point, fixed it :)
+Sorry I may have missed a bit of context, but how did you handle these changes? Completely rely on visual recognition and manual modification, or scripting nix evaluator? Did you do anything to ensure the correctness of the changes?

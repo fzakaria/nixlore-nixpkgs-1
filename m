@@ -1,17 +1,20 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint: 0.51.0 -> 0.51.1
-Date: Thu, 16 May 2024 11:26:58 +0000
-Message-ID: <312116.r2060453941@nixpkgs.nixlore.dev>
-In-Reply-To: <312116@nixpkgs.nixlore.dev>
-References: <312116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.0.36 -> 0.0.37
+Date: Thu, 16 May 2024 11:27:04 +0000
+Message-ID: <312162.c2114971142@nixpkgs.nixlore.dev>
+In-Reply-To: <312162@nixpkgs.nixlore.dev>
+References: <312162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312116#pullrequestreview-2060453941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312162#issuecomment-2114971142
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 312162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+  2 packages built:
+
+- rio
+- rio.terminfo

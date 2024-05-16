@@ -1,19 +1,15 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neverest: fix darwin build
-Date: Thu, 16 May 2024 11:34:36 +0000
-Message-ID: <311148.c2114985937@nixpkgs.nixlore.dev>
-In-Reply-To: <311148@nixpkgs.nixlore.dev>
-References: <311148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_24: 24.0.5 -> 24.0.9
+Date: Thu, 16 May 2024 11:53:27 +0000
+Message-ID: <311392.c2115025780@nixpkgs.nixlore.dev>
+In-Reply-To: <311392@nixpkgs.nixlore.dev>
+References: <311392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311148#issuecomment-2114985937
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311392#issuecomment-2115025780
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just wanted to say that I will not be available for 3-4 days, so if
-> you want to fix the package, you'll probably want to create a separate
-> PR.
-
-Alright, I may try then. Thank you for initiating this!
+Backport to 23.11 won't just work as is, apparently.

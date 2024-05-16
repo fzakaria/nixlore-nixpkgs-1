@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.gotailwind: 0.2.2 -> 0.2.3
-Date: Thu, 16 May 2024 07:44:19 +0000
-Message-ID: <312062.r2059858918@nixpkgs.nixlore.dev>
-In-Reply-To: <312062@nixpkgs.nixlore.dev>
-References: <312062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 2.11.0 -> 2.12.0
+Date: Thu, 16 May 2024 07:44:56 +0000
+Message-ID: <312058.r2059860128@nixpkgs.nixlore.dev>
+In-Reply-To: <312058@nixpkgs.nixlore.dev>
+References: <312058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312062#pullrequestreview-2059858918
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312058#pullrequestreview-2059860128
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+LGTM 🐯
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

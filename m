@@ -1,41 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.quil: fix build on Darwin
-Date: Thu, 16 May 2024 07:40:10 +0000
-Message-ID: <312021.c2114289829@nixpkgs.nixlore.dev>
-In-Reply-To: <312021@nixpkgs.nixlore.dev>
-References: <312021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datatrove: init at 0.2.0
+Date: Thu, 16 May 2024 07:41:46 +0000
+Message-ID: <311867.c2114292468@nixpkgs.nixlore.dev>
+In-Reply-To: <311867@nixpkgs.nixlore.dev>
+References: <311867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312021#issuecomment-2114289829
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311867#issuecomment-2114292468
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312021` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  16 packages failed to build:
-
-- python311Packages.cirq
-- python311Packages.cirq-rigetti
-- python311Packages.cirq-rigetti.dist
-- python311Packages.cirq.dist
-- python311Packages.pyquil
-- python311Packages.pyquil.dist
-- python311Packages.qcs-sdk-python
-- python311Packages.qcs-sdk-python.dist
-- python312Packages.cirq
-- python312Packages.cirq-rigetti
-- python312Packages.cirq-rigetti.dist
-- python312Packages.cirq.dist
-- python312Packages.pyquil
-- python312Packages.pyquil.dist
-- python312Packages.qcs-sdk-python
-- python312Packages.qcs-sdk-python.dist
-
-  4 packages built:
-
-- python311Packages.quil
-- python311Packages.quil.dist
-- python312Packages.quil
-- python312Packages.quil.dist
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1641

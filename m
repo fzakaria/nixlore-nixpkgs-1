@@ -1,15 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxkb: 0.9.3 -> 0.9.5
-Date: Mon, 13 May 2024 23:07:54 +0000
-Message-ID: <287973.merged.1715641674@nixpkgs.nixlore.dev>
-In-Reply-To: <287973@nixpkgs.nixlore.dev>
-References: <287973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
+Date: Thu, 16 May 2024 16:21:09 +0000
+Message-ID: <287923.rc1603680567@nixpkgs.nixlore.dev>
+In-Reply-To: <287923.patch.84d174e31287@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev> <287923.patch.84d174e31287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287973
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#discussion_r1603680567
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de66049921381cf474ee0ce1a06690f4b6c8f14c.
+> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+> @@ -0,0 +1,183 @@
+> [...]
+> +
+> +    openFirewall = mkOption {
+> +      default = false;
+> +      description = "Opens the default webport and if defined the serverConfig's set ports.";
+> +    };
+> +
+> +    webuiPort = mkOption {
+> +      type = int;
+
+```suggestion
+      type = port;
+```
+
+I think this should also have a default value, following upstream default values.

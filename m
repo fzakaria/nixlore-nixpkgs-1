@@ -1,19 +1,15 @@
-From: "birkb" <birkb@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ko: 0.15.2 -> 0.15.3
-Date: Thu, 16 May 2024 20:10:53 +0000
-Message-ID: <312273.r2061778355@nixpkgs.nixlore.dev>
-In-Reply-To: <312273@nixpkgs.nixlore.dev>
-References: <312273@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_material-symbols_OLDVERSION_=E2=86=92_NEWVE?= =?utf-8?q?RSION?=
+Date: Thu, 16 May 2024 20:11:31 +0000
+Message-ID: <312230.c2116096781@nixpkgs.nixlore.dev>
+In-Reply-To: <312230@nixpkgs.nixlore.dev>
+References: <312230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312273#pullrequestreview-2061778355
-X-GitHub-Login: birkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312230#issuecomment-2116096781
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: birkb <birkb@users.noreply.github.com>
+Are there any relevant changes in the font definition?

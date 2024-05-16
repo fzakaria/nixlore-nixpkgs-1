@@ -1,42 +1,15 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python311Packages.ipython: 8.23.0 -> 8.24.0
-Date: Thu, 16 May 2024 05:44:19 +0000
-Message-ID: <312133.patch.8e36cb36eaa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Merge pull request #298713 from rhelmot/freebsd-minimal2/rhash
+Date: Thu, 16 May 2024 05:44:20 +0000
+Message-ID: <312133.patch.c1761acb0aee@nixpkgs.nixlore.dev>
 In-Reply-To: <312133@nixpkgs.nixlore.dev>
 References: <312133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/8e36cb36eaa3f74f697655c563585fe3b9be9228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312133/commits/c1761acb0aee44a71cca5ae47b3dba983f362dba
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ipython/ipython/compare/8.23.0...8.24.0
-
-Changelog:
-https://github.com/ipython/ipython/blob/8.24.0/docs/source/whatsnew/version8.rst
----
- pkgs/development/python-modules/ipython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index 577b78804907..d9d7fda28c99 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -41,13 +41,13 @@
- 
- buildPythonPackage rec {
-   pname = "ipython";
--  version = "8.23.0";
-+  version = "8.24.0";
-   pyproject = true;
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-dGjtr09t4+G5EuV/ZsJB5v08cJny7CE24jnhQugAJ00=";
-+    hash = "sha256-AQ2z+KcopXi7ZB/dBsBjufuOlqlGTGOuxjEPvLXoBQE=";
-   };
- 
-   build-system = [
+[nixlore: commit c1761acb0aee44a71cca5ae47b3dba983f362dba is a merge and has no patch of its own.]

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: 0.134.4 -> 0.135.2
-Date: Thu, 16 May 2024 08:50:47 +0000
-Message-ID: <312030.merged.1715849447@nixpkgs.nixlore.dev>
+Date: Thu, 16 May 2024 08:55:28 +0000
+Message-ID: <312030.r2060048993@nixpkgs.nixlore.dev>
 In-Reply-To: <312030@nixpkgs.nixlore.dev>
 References: <312030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312030
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312030#pullrequestreview-2060048993
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee7a6f786538bd926d8ecca7eeeafa29aee7cff8.
+Compiles and runs fine here on NixOS.
+
+As a side note, I'm still working on fixing the broken darwin build, but the Livekit Swift package still is the major blocker here... It looks like Zed will move to the pure-Rust Livekit crate soon, which also will enable collaboration on Linux, so it probably makes more sense to wait for that and then fix the darwin build.

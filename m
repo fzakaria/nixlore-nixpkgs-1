@@ -1,29 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openbsd: init at 7.5
-Date: Thu, 16 May 2024 20:37:14 +0000
-Message-ID: <311836.rc1604000076@nixpkgs.nixlore.dev>
-In-Reply-To: <311836.patch.d9c9da5d6596@nixpkgs.nixlore.dev>
-References: <311836@nixpkgs.nixlore.dev> <311836.patch.d9c9da5d6596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mandown: 1.8.0 -> 1.8.2
+Date: Thu, 16 May 2024 20:40:18 +0000
+Message-ID: <311868.merged.1715892018@nixpkgs.nixlore.dev>
+In-Reply-To: <311868@nixpkgs.nixlore.dev>
+References: <311868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1604000076
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311868
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/makeMinimal.nix b/pkgs/os-specific/bsd/netbsd/pkgs/makeMinimal.nix
-> @@ -22,7 +23,9 @@ mkDerivation {
->  
->    postPatch = ''
->      patchShebangs $COMPONENT_PATH/configure
-> -    ${make.postPatch}
-> +
-> +    # make needs this to pick up our sys make files
-> +    export NIX_CFLAGS_COMPILE+=" -D_PATH_DEFSYSPATH=\"$out/share/mk\""
-
-Can we use `appendToVar` here as well, for consistency?
-
-```suggestion
-    appendToVar NIX_CFLAGS_COMPILE -D_PATH_DEFSYSPATH="$out/share/mk"
-```
+Merged into master as 0bc8ec96311846d39e81af42d128219547d82b3d.

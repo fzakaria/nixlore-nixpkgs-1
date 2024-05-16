@@ -1,15 +1,17 @@
-From: "Swipe650" <Swipe650@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: 5.11.0 -> 5.12.0
-Date: Thu, 16 May 2024 18:02:19 +0000
-Message-ID: <311841.c2115880758@nixpkgs.nixlore.dev>
-In-Reply-To: <311841@nixpkgs.nixlore.dev>
-References: <311841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fennel-ls: 0.1.0 -> 0.1.2
+Date: Thu, 16 May 2024 18:43:31 +0000
+Message-ID: <311737.c2115957562@nixpkgs.nixlore.dev>
+In-Reply-To: <311737@nixpkgs.nixlore.dev>
+References: <311737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311841#issuecomment-2115880758
-X-GitHub-Login: Swipe650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311737#issuecomment-2115957562
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the javascript popup error message on 5.12.0
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3946

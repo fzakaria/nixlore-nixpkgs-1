@@ -1,27 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/formats: add generator for PHP config files
-Date: Thu, 16 May 2024 10:00:26 +0000
-Message-ID: <311299.rc1603034597@nixpkgs.nixlore.dev>
-In-Reply-To: <311299.rc1602967468@nixpkgs.nixlore.dev>
-References: <311299@nixpkgs.nixlore.dev> <311299.rc1602967468@nixpkgs.nixlore.dev>
+Subject: Re: NixOS modules should not set environment variables to executable names available in $PATH
+Date: Thu, 16 May 2024 10:01:50 +0000
+Message-ID: <311207.c2114762796@nixpkgs.nixlore.dev>
+In-Reply-To: <311207@nixpkgs.nixlore.dev>
+References: <311207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311299#discussion_r1603034597
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311207#issuecomment-2114762796
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/php/default.nix b/pkgs/pkgs-lib/formats/php/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +        description = "PHP value";
-> +      };
-> +  in {
-> +
-> +    inherit type;
-> +
-> +    lib = {
-> +      mkMixedArray = list: assert list != []; set: {_phpType = "mixed_array"; value = { inherit list set;}; };
+> Are you sure? My experiment shows that `nix-collect-garbage` keeps all store paths referenced by environment variables.
 
-This would be problematic if there's some third-party code making use of this function to just propagate some values, which would have to switch between a set and a mixed list depending on whether the list is empty. Not having an assertion avoids this
+Indeed you can check `sudo nix-store --gc --print-roots` to see which paths have an implicit GC root on them and where it comes from (i.e. a process' env, exe or maps).
+
+Still, such stale references can cause other issues and annoyances like requiring logging out for some changes to actually apply.

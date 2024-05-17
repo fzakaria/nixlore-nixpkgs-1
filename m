@@ -1,27 +1,23 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] top-level/all-packages: misc changes to support native FreeBSD
-Date: Fri, 17 May 2024 22:24:59 +0000
-Message-ID: <311789.rc1605589729@nixpkgs.nixlore.dev>
-In-Reply-To: <311789.rc1601174320@nixpkgs.nixlore.dev>
-References: <311789@nixpkgs.nixlore.dev> <311789.rc1601174320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: add support for native FreeBSD
+Date: Fri, 17 May 2024 22:27:26 +0000
+Message-ID: <311777.rc1605590737@nixpkgs.nixlore.dev>
+In-Reply-To: <311777.rc1600807105@nixpkgs.nixlore.dev>
+References: <311777@nixpkgs.nixlore.dev> <311777.rc1600807105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311789#discussion_r1605589729
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311777#discussion_r1605590737
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22495,7 +22496,13 @@ with pkgs;
-> [...]
-> +          then libcCross
-> +        else if stdenv.cc.nativeLibc
-> +          then {
-> +            pname = "libc-${stdenv.hostPlatform.system}";
-> +            version = "native";
-> +            dev = stdenv.cc.nativePrefix;
-> +          }
->          else stdenv.cc.libc)
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -381,6 +393,8 @@ stdenv.mkDerivation (rec {
+>          nativeInstallFlags
+>        ])
+>      )
+> +  ] ++ optionals (!enableTerminfo) [
+> +    "-DLLVM_ENABLE_TERMINFO=OFF"
 
-This is another nativeLibc case. nativeLibc is where you're using nix on a non-nixos system and you're using the libc from that system. I originally added these lines for the original, impure bootstrap, which used that for the first phase. I can remove everything related to this if you want.
+Oh. Let's just add a comment outside the script in Nix code then. And next `staging` we should move the rest of the comment outside too so we don't get this problem again.

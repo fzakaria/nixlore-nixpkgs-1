@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinnwand: 1.4.0 -> 1.5.0
-Date: Fri, 17 May 2024 10:01:47 +0000
-Message-ID: <312324.merged.1715940107@nixpkgs.nixlore.dev>
-In-Reply-To: <312324@nixpkgs.nixlore.dev>
-References: <312324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ks: init at 0.0.4
+Date: Fri, 17 May 2024 10:02:08 +0000
+Message-ID: <312401.rc1604684307@nixpkgs.nixlore.dev>
+In-Reply-To: <312401@nixpkgs.nixlore.dev>
+References: <312401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312324
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312401#discussion_r1604684307
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ee81ce93bbca2f5924af8217e1efcb5f57edbcd.
+> diff --git a/pkgs/os-specific/darwin/ks/default.nix b/pkgs/os-specific/darwin/ks/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+For a `mkDerivation`, it's preferable to use `finalAttrs` instead of `rec`

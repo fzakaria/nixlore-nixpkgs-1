@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.snitun: 0.36.2 -> 0.39.1, python312Packages.pycognito: 2024.2.0 -> 2024.5.1python312Packages.hass-nabucasa: 0.80.0 -> 0.81.0
-Date: Fri, 17 May 2024 15:58:44 +0000
-Message-ID: <312418.merged.1715961524@nixpkgs.nixlore.dev>
-In-Reply-To: <312418@nixpkgs.nixlore.dev>
-References: <312418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.msgraph-sdk: 1.2.0 -> 1.4.0
+Date: Fri, 17 May 2024 15:59:16 +0000
+Message-ID: <312414.merged.1715961556@nixpkgs.nixlore.dev>
+In-Reply-To: <312414@nixpkgs.nixlore.dev>
+References: <312414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312414
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f919bb627518cc72cd5ad51050c51ab694f3c68.
+Merged into master as 4a6b83b05df1a8bd7d99095ec4b4d271f2956b64.

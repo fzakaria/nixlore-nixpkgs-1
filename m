@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: fix build on native FreeBSD
-Date: Fri, 17 May 2024 18:05:26 +0000
-Message-ID: <311767.c2118136579@nixpkgs.nixlore.dev>
-In-Reply-To: <311767@nixpkgs.nixlore.dev>
-References: <311767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expect: Fix compilation on FreeBSD
+Date: Fri, 17 May 2024 18:07:31 +0000
+Message-ID: <311770.rc1605388832@nixpkgs.nixlore.dev>
+In-Reply-To: <311770.rc1602793137@nixpkgs.nixlore.dev>
+References: <311770@nixpkgs.nixlore.dev> <311770.rc1602793137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311767#issuecomment-2118136579
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311770#discussion_r1605388832
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have never pushed to any of your PRs, as far as I remember.
+> diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
+> @@ -28,13 +24,25 @@ tcl.mkTclDerivation rec {
+> [...]
+> -    ./fix-darwin-clang16.patch
+> +    # Include `termios.h` on FreeBSD for `openpty`
+> +    ./fix-darwin-bsd-clang16.patch
+> +  ] ++ lib.optionals (!stdenv.isFreeBSD) [
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/buildroot/buildroot/c05e6aa361a4049eabd8b21eb64a34899ef83fc7/package/expect/0001-enable-cross-compilation.patch";
+> +      hash = "sha256-yyzE0Jjac5qaj7Svn4VpMiAqSNLYrw7VZbtFqgMVncs=";
+> +    })
+
+Can you or someone else with access to a darwin machine test the native build with this diff before I commit it?

@@ -1,53 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plymouth-matrix-theme: init at 0.1.0-unstable-19-02-2017
-Date: Fri, 17 May 2024 17:27:18 +0000
-Message-ID: <312459.rc1605350538@nixpkgs.nixlore.dev>
-In-Reply-To: <312459.patch.faf799b9d200@nixpkgs.nixlore.dev>
-References: <312459@nixpkgs.nixlore.dev> <312459.patch.faf799b9d200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ares-cli: init at 3.1.1
+Date: Fri, 17 May 2024 17:27:45 +0000
+Message-ID: <312465.c2118073391@nixpkgs.nixlore.dev>
+In-Reply-To: <312465@nixpkgs.nixlore.dev>
+References: <312465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312459#discussion_r1605350538
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312465#issuecomment-2118073391
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plymouth-matrix-theme/package.nix b/pkgs/by-name/pl/plymouth-matrix-theme/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    runHook preInstall
-> +    mkdir -p $out/share/plymouth/themes/matrix
-> +    cp * $out/share/plymouth/themes/matrix
-> +    find $out/share/plymouth/themes/ -name \*.plymouth -exec sed -i "s@\/usr\/@$out\/@" {} \;
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = unstableGitUpdater;
+> However, I wonder if the mkYarnPackage should be fixed?
 
-```
-error:
-       … while calling the 'derivationStrict' builtin
+Hmm I think it uses IFD by default for convenience. So that people using it out of nixpkgs tree don't have to bump the deps hash all the time. By using `offlineCache = fetchYarnDeps`, you avoid IFD at the cost of it being a FOD (thus needing a hash).
 
-         at /builtin/derivation.nix:9:12: (source not available)
+> Your feedback was very appreciated
 
-       … while evaluating derivation 'nixpkgs-update-script'
-         whose name attribute is located at /home/puna/Development/nixpkgs2/pkgs/stdenv/generic/make-derivation.nix:331:7
-
-       … while evaluating attribute 'shellHook' of derivation 'nixpkgs-update-script'
-
-         at /home/puna/Development/nixpkgs2/maintainers/scripts/update.nix:223:3:
-
-          222|   '';
-          223|   shellHook = ''
-             |   ^
-          224|     unset shellHook # do not contaminate nested shells
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: cannot coerce a set to a string
-```
-
-Should be
-```suggestion
-  passthru.updateScript = unstableGitUpdater { };
-```
+I'm glad I could help! :heart:

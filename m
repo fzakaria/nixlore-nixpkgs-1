@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expect: Fix compilation on FreeBSD
-Date: Fri, 17 May 2024 19:24:24 +0000
-Message-ID: <311770.rc1605455237@nixpkgs.nixlore.dev>
-In-Reply-To: <311770.rc1602793137@nixpkgs.nixlore.dev>
-References: <311770@nixpkgs.nixlore.dev> <311770.rc1602793137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: Fix build on FreeBSD native + cross
+Date: Fri, 17 May 2024 19:37:31 +0000
+Message-ID: <311761.c2118258607@nixpkgs.nixlore.dev>
+In-Reply-To: <311761@nixpkgs.nixlore.dev>
+References: <311761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311770#discussion_r1605455237
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311761#issuecomment-2118258607
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
-> @@ -28,13 +24,25 @@ tcl.mkTclDerivation rec {
-> [...]
-> -    ./fix-darwin-clang16.patch
-> +    # Include `termios.h` on FreeBSD for `openpty`
-> +    ./fix-darwin-bsd-clang16.patch
-> +  ] ++ lib.optionals (!stdenv.isFreeBSD) [
-> +    (fetchpatch {
-> +      url = "https://raw.githubusercontent.com/buildroot/buildroot/c05e6aa361a4049eabd8b21eb64a34899ef83fc7/package/expect/0001-enable-cross-compilation.patch";
-> +      hash = "sha256-yyzE0Jjac5qaj7Svn4VpMiAqSNLYrw7VZbtFqgMVncs=";
-> +    })
-
-I don't have easy access.  (I run Linux on a MacBook but Nix does not agree with my macOS installation.)  @Ericson2314 do you?
+I was able to remove one of the configure flags because of #311767 and its libc fix. The remaining hunk has already been litigated, so I think this one is ready to roll.

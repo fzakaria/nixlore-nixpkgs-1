@@ -1,17 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "computerscience-person" <computerscience-person@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blendfarm: init at 1.1.6; nixos/blendfarm: init
-Date: Thu, 16 May 2024 19:47:33 +0000
-Message-ID: <306516.r2061741898@nixpkgs.nixlore.dev>
-In-Reply-To: <306516@nixpkgs.nixlore.dev>
-References: <306516@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pythonPackages.category-encoders
+Date: Fri, 17 May 2024 01:48:12 +0000
+Message-ID: <306451.c2116482210@nixpkgs.nixlore.dev>
+In-Reply-To: <306451@nixpkgs.nixlore.dev>
+References: <306451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306516#pullrequestreview-2061741898
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306451#issuecomment-2116482210
+X-GitHub-Login: computerscience-person
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+I can try to package this one, as this is a relatively simple library, yet I do not have the enough knowledge to make a package, nor am I able to parse through the frankly frustrating documentation regarding the process of becoming a package maintainer.

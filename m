@@ -1,18 +1,15 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ratchet: init at 0.9.2
-Date: Fri, 17 May 2024 02:22:38 +0000
-Message-ID: <311799.c2116510258@nixpkgs.nixlore.dev>
-In-Reply-To: <311799@nixpkgs.nixlore.dev>
-References: <311799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miracode: init at 1.0
+Date: Fri, 17 May 2024 03:17:54 +0000
+Message-ID: <311743.merged.1715915874@nixpkgs.nixlore.dev>
+In-Reply-To: <311743@nixpkgs.nixlore.dev>
+References: <311743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311799#issuecomment-2116510258
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311743
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also squash the commits to match:
-
-maintainers: add cameronraysmith
-ratchet: init at 0.9.2
+Merged into master as 85786b9e252d2214c66f4e78e965454403fe2a02.

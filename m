@@ -1,15 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.soco: 0.30.3 -> 0.30.4
-Date: Fri, 17 May 2024 14:21:53 +0000
-Message-ID: <310922.merged.1715955713@nixpkgs.nixlore.dev>
-In-Reply-To: <310922@nixpkgs.nixlore.dev>
-References: <310922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
+Date: Fri, 17 May 2024 14:41:28 +0000
+Message-ID: <310701.rc1605123935@nixpkgs.nixlore.dev>
+In-Reply-To: <310701.patch.9982056b38f1@nixpkgs.nixlore.dev>
+References: <310701@nixpkgs.nixlore.dev> <310701.patch.9982056b38f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310922
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1605123935
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 80ce5a05b23c403f34e21ac10d1485378b07182b.
+> diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
+> @@ -0,0 +1,58 @@
+> +{
+> +  fetchFromGitHub,
+> +  python3Packages,
+> +  lib,
+> +}:
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "zotify";
+
+```suggestion
+{
+  fetchFromGitHub,
+  python3,
+  lib,
+}:
+
+python3.pkgs.buildPythonApplication rec {
+  pname = "zotify";
+```
+
+Will make the diff in the future significantly smaller if an override is needed.

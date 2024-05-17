@@ -1,32 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: zluda-lshqqytiger
-Date: Fri, 17 May 2024 18:47:59 +0000
-Message-ID: <312502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pypng,python312Packages.pypng: fix test scripts
+Date: Fri, 17 May 2024 18:48:10 +0000
+Message-ID: <312485.c2118194850@nixpkgs.nixlore.dev>
+In-Reply-To: <312485@nixpkgs.nixlore.dev>
+References: <312485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312502
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312485#issuecomment-2118194850
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-An actively-maintained fork of ZLUDA.
-
-**Metadata**
-
-* homepage URL: https://github.com/lshqqytiger/ZLUDA
-* source URL: https://github.com/lshqqytiger/ZLUDA
-* license: apache-2.0
-* platforms: unix, linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/312502
+Looks sane, I don't see any failures that obviously stand out as a result of this - the failed packages are mostly with other dependency issues or their own broken builds/tests

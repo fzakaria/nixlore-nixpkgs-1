@@ -1,98 +1,51 @@
-From: "mevatron" <mevatron@users.noreply.github.com>
+From: "tracteurblinde" <tracteurblinde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: virtualbox-modules 7.0.12-6.9
-Date: Fri, 17 May 2024 02:38:43 +0000
-Message-ID: <312336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] godot_4: Add installPhase hooks
+Date: Fri, 17 May 2024 02:46:11 +0000
+Message-ID: <312337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312336
-X-GitHub-Login: mevatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312337
+X-GitHub-Login: tracteurblinde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. I have `virtualisation.virtualbox.host.enable = true;` set in my system config.
+Add pre/post install hooks to godot_4's `installPhase`
 
-### Build log
-```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/812ni2dg2zgch4997k0zzc47mmcj82ja-virtualbox-7.0.12-modsrc
-source root is virtualbox-7.0.12-modsrc
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: buildPhase
-build flags: -j16 SHELL=/nix/store/57dqrh5d96g2lriyyf81j53vzphfflh9-bash-5.2-p15/bin/bash INSTALL_MOD_PATH=\$\(out\)
-=== Building 'vboxdrv' module ===
-make[1]: Entering directory '/build/virtualbox-7.0.12-modsrc/vboxdrv'
-make V= CONFIG_MODULE_SIG= CONFIG_MODULE_SIG_ALL= -C /nix/store/4k54vmi0mwxbrpkxp1z9x62pbsz64kl7-linux-6.9-dev/lib/modules/6.9.0/build M=/build/virtualbox-7.0.12-modsrc/vboxdrv SRCROOT=/build/virtualbox->
-make[2]: Entering directory '/nix/store/4k54vmi0mwxbrpkxp1z9x62pbsz64kl7-linux-6.9-dev/lib/modules/6.9.0/build'
-make[2]: warning: -j16 forced in submake: resetting jobserver mode.
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/linux/SUPDrv-linux.o
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/SUPDrv.o
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/SUPDrvGip.o
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/SUPDrvSem.o
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/SUPDrvTracer.o
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/SUPLibAll.o
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/common/string/strformatrt.o
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/combined-agnostic1.o
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/combined-agnostic2.o
-  CC [M]  /build/virtualbox-7.0.12-modsrc/vboxdrv/combined-os-specific.o
-In file included from /build/virtualbox-7.0.12-modsrc/vboxdrv/combined-os-specific.c:43:
-/build/virtualbox-7.0.12-modsrc/vboxdrv/r0drv/linux/memobj-r0drv-linux.c: In function 'VBoxHost_rtR0MemObjLinuxVirtToPage':
-/build/virtualbox-7.0.12-modsrc/vboxdrv/r0drv/linux/memobj-r0drv-linux.c:1177:9: error: implicit declaration of function 'p4d_large'; did you mean 'p4d_page'? [-Werror=implicit-function-declaration]
- 1177 |     if (p4d_large(u.Four))
-      |         ^~~~~~~~~
-      |         p4d_page
-/build/virtualbox-7.0.12-modsrc/vboxdrv/r0drv/linux/memobj-r0drv-linux.c:1193:9: error: implicit declaration of function 'pud_large'; did you mean 'pud_page'? [-Werror=implicit-function-declaration]
- 1193 |     if (pud_large(u.Upper))
-      |         ^~~~~~~~~
-      |         pud_page
-/build/virtualbox-7.0.12-modsrc/vboxdrv/r0drv/linux/memobj-r0drv-linux.c:1209:9: error: implicit declaration of function 'pmd_large'; did you mean 'pmd_page'? [-Werror=implicit-function-declaration]
- 1209 |     if (pmd_large(u.Middle))
-      |         ^~~~~~~~~
-      |         pmd_page
-cc1: some warnings being treated as errors
-make[4]: *** [/nix/store/4k54vmi0mwxbrpkxp1z9x62pbsz64kl7-linux-6.9-dev/lib/modules/6.9.0/source/scripts/Makefile.build:244: /build/virtualbox-7.0.12-modsrc/vboxdrv/combined-os-specific.o] Error 1
-make[4]: *** Waiting for unfinished jobs....
-make[3]: *** [/nix/store/4k54vmi0mwxbrpkxp1z9x62pbsz64kl7-linux-6.9-dev/lib/modules/6.9.0/source/Makefile:1919: /build/virtualbox-7.0.12-modsrc/vboxdrv] Error 2
-make[2]: *** [/nix/store/4k54vmi0mwxbrpkxp1z9x62pbsz64kl7-linux-6.9-dev/lib/modules/6.9.0/source/Makefile:240: __sub-make] Error 2
-make[2]: Leaving directory '/nix/store/4k54vmi0mwxbrpkxp1z9x62pbsz64kl7-linux-6.9-dev/lib/modules/6.9.0/build'
-make[1]: *** [/build/virtualbox-7.0.12-modsrc/vboxdrv/Makefile-footer.gmk:133: vboxdrv] Error 2
-make[1]: Leaving directory '/build/virtualbox-7.0.12-modsrc/vboxdrv'
-make: *** [Makefile:78: vboxdrv] Error 2
-```
-### Additional context
+@shiryel @superherointj 
 
-Add any other context about the problem here.
+## Things done
 
-### Notify maintainers
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.9, NixOS, 23.11 (Tapir), 23.11.20240512.44072e2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/312336
+GitHub: https://github.com/NixOS/nixpkgs/pull/312337
+base-commit: baf54cdc1df81f72081e35e82a17fc01bd605aa2

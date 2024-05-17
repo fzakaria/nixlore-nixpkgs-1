@@ -1,52 +1,78 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apgdiff: build from source
-Date: Fri, 17 May 2024 23:31:09 +0000
-Message-ID: <312547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apgdiff: build from source
+Date: Fri, 17 May 2024 23:31:10 +0000
+Message-ID: <312547.patch.b9756872bd1a@nixpkgs.nixlore.dev>
+In-Reply-To: <312547@nixpkgs.nixlore.dev>
+References: <312547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312547/commits/b9756872bd1a0a2431db76d2576d19b24f083ca6
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #309487
 
-## Description of changes
-
-Build apgdiff from source, fix version string.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/309487.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
+ .../tools/database/apgdiff/default.nix        | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312547
-base-commit: 309dffd6d7a60e1982aca7fec6b88cb89055472f
+diff --git a/pkgs/development/tools/database/apgdiff/default.nix b/pkgs/development/tools/database/apgdiff/default.nix
+index 2aa53fbabd29..8ce720efd681 100644
+--- a/pkgs/development/tools/database/apgdiff/default.nix
++++ b/pkgs/development/tools/database/apgdiff/default.nix
+@@ -1,22 +1,33 @@
+ { lib
+-, stdenvNoCC
+-, fetchurl
+-, makeWrapper
++, maven
++, fetchFromGitHub
+ , jre
++, makeWrapper
+ }:
+-stdenvNoCC.mkDerivation (finalAttrs: {
+-  version = "2.7.0";
++maven.buildMavenPackage rec {
+   pname = "apgdiff";
++  version = "2.7.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/fordfrog/apgdiff/raw/release_${finalAttrs.version}/releases/apgdiff-${finalAttrs.version}.jar";
+-    sha256 = "sha256-6OempDmedl6LOwP/s5y0hOIxGDWHd7qM7/opW3UwQ+I=";
++  src = fetchFromGitHub {
++    sparseCheckout = [ "src" ];
++    owner = "fordfrog";
++    repo = "apgdiff";
++    rev = "refs/tags/release_${version}";
++    hash = "sha256-2m+9QNwQV2tJwOabTXE2xjRB5gDrSwyL6zL2op+wmkM=";
+   };
+ 
++  # Fix wrong version string in --help
++  postPatch = ''
++    sed -i 's/VersionNumber=.*/VersionNumber=${version}/' \
++      src/main/resources/cz/startnet/utils/pgdiff/Resources.properties
++  '';
++
++  mvnHash = "sha256-zJQirS8sVqHKZsBukEOf7ox5IeiAVOP6wEHWb4CAyxc=";
++
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  buildCommand = ''
+-    install -Dm644 $src $out/lib/apgdiff.jar
++  installPhase = ''
++    install -Dm644 target/apgdiff-${version}.jar $out/lib/apgdiff.jar
+ 
+     mkdir -p $out/bin
+     makeWrapper ${jre}/bin/java $out/bin/apgdiff \
+@@ -30,7 +41,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://apgdiff.com";
+     license = licenses.mit;
+     inherit (jre.meta) platforms;
+-    sourceProvenance = [ sourceTypes.binaryBytecode ];
+     maintainers = [ maintainers.misterio77 ];
+   };
+-})
++}

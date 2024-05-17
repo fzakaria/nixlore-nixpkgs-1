@@ -1,17 +1,29 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbgate: init at 5.2.8
-Date: Fri, 17 May 2024 16:57:39 +0000
-Message-ID: <311405.r2063983491@nixpkgs.nixlore.dev>
-In-Reply-To: <311405@nixpkgs.nixlore.dev>
-References: <311405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipaste: init at 2.9-Beta2
+Date: Fri, 17 May 2024 16:57:53 +0000
+Message-ID: <311358.rc1605321091@nixpkgs.nixlore.dev>
+In-Reply-To: <311358.rc1605318199@nixpkgs.nixlore.dev>
+References: <311358@nixpkgs.nixlore.dev> <311358.rc1605318199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311405#pullrequestreview-2063983491
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311358#discussion_r1605321091
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sn/snipaste/package.nix b/pkgs/by-name/sn/snipaste/package.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Screenshot tools";
+> +    homepage = "https://www.snipaste.com/";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ luftmensch-luftmensch ];
+> +    mainProgram = "snipaste";
+> +    platforms = [ "x86_64-linux" ];
 
-Reviewed-by: Misterio77 <Misterio77@users.noreply.github.com>
+Didn't know that!
+
+EDIT: Done!

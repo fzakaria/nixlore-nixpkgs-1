@@ -1,19 +1,17 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "xc3z" <xc3z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.65.126 -> 1.65.133
-Date: Fri, 17 May 2024 00:00:48 +0000
-Message-ID: <310262.r2062107385@nixpkgs.nixlore.dev>
-In-Reply-To: <310262@nixpkgs.nixlore.dev>
-References: <310262@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vmware-workstation
+Date: Fri, 17 May 2024 00:19:37 +0000
+Message-ID: <310121.c2116415118@nixpkgs.nixlore.dev>
+In-Reply-To: <310121@nixpkgs.nixlore.dev>
+References: <310121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310262#pullrequestreview-2062107385
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310121#issuecomment-2116415118
+X-GitHub-Login: xc3z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Will replacing download link with this url solve the problem?
 
-Everything still works
-
-Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>
+https://softwareupdate.vmware.com/cds/vmw-desktop/ws/

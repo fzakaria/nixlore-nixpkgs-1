@@ -1,29 +1,19 @@
-From: "coryschwartz" <coryschwartz@users.noreply.github.com>
+From: "mrkline" <mrkline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: dde-grand-search
-Date: Fri, 17 May 2024 23:35:45 +0000
-Message-ID: <312548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] nixos/snapper: Add peristentTimer option to config
+Date: Fri, 17 May 2024 23:39:44 +0000
+Message-ID: <312549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312548
-X-GitHub-Login: coryschwartz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312549
+X-GitHub-Login: mrkline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Defaults to false, but allows users to enable it for machines that aren't on persistently (e.g., laptops, home PCs).
 
-dde-grand-search is the search feature of the deepin desktop. "Grand search" is referenced in deepin settings (e.g. in keyboard shortcut settings), but it turns out that the nixos dde installation doesn't actually include it.
-
-This is the feature that is similar to "spotlight" on OSX, or perhaps to a lesser extent dmenu or rofi. You hit a keyboard combination, and a searchbox/launcher pops up.
-
-I would expect this package to be included when a user installs the deepin desktop environment
-
-**Metadata**
-
-* homepage URL: https://github.com/linuxdeepin/dde-grand-search
-* source URL: https://github.com/linuxdeepin/dde-grand-search
-* license: gpl3
-* platforms: linux
+Backport of 2c55e03 (#306909) but using `lib.mdDoc` to be consistent with the rest of the options on this branch.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/312548
+GitHub: https://github.com/NixOS/nixpkgs/pull/312549
+base-commit: f88df4bf25b729d78712c441fb0910f7085e9395

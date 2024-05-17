@@ -1,23 +1,27 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Ghidra extensions
-Date: Fri, 17 May 2024 12:16:19 +0000
-Message-ID: <310343.rc1604902332@nixpkgs.nixlore.dev>
-In-Reply-To: <310343.rc1604189307@nixpkgs.nixlore.dev>
-References: <310343@nixpkgs.nixlore.dev> <310343.rc1604189307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Update liquidsoap and its dependencies
+Date: Fri, 17 May 2024 12:31:31 +0000
+Message-ID: <310112.rc1604920117@nixpkgs.nixlore.dev>
+In-Reply-To: <310112.patch.b0661e6cf000@nixpkgs.nixlore.dev>
+References: <310112@nixpkgs.nixlore.dev> <310112.patch.b0661e6cf000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#discussion_r1604902332
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310112#discussion_r1604920117
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/extensions.nix b/pkgs/tools/security/ghidra/extensions.nix
-> @@ -0,0 +1,14 @@
-> +{ lib, newScope, callPackage, ghidra }:
-> +
-> +lib.makeScope newScope (self: {
-> +  inherit (callPackage ./build-extension.nix { inherit ghidra; }) buildGhidraExtension buildGhidraScripts;
-> +
+> diff --git a/pkgs/development/ocaml-modules/mad/default.nix b/pkgs/development/ocaml-modules/mad/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  buildDunePackage rec {
+>    pname = "mad";
+> -  version = "0.5.2";
+> +  version = "0.5.3";
 
-Done
+```suggestion
+  version = "0.5.3";
+
+  minimalOCamlVersion = "4.06";
+```

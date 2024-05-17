@@ -1,214 +1,250 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] textlint-rule-no-start-duplicated-conjunction: repackage with fetchYarnDeps
-Date: Fri, 17 May 2024 16:32:30 +0000
-Message-ID: <312471.patch.950ff0df9280@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] textlint-rule-common-misspellings: repackage
+Date: Fri, 17 May 2024 16:32:31 +0000
+Message-ID: <312471.patch.5f58c6a87d8b@nixpkgs.nixlore.dev>
 In-Reply-To: <312471@nixpkgs.nixlore.dev>
 References: <312471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/950ff0df9280eaaf8fd6d2a7cb0f0b300a1ac42d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/5f58c6a87d8b20472d9a4fdfe12b2d09c0c6f575
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There is no lock file in this package, but it is old and stable enough
+so that we handle dependencies manually.
 ---
- .../package.nix                               | 79 +++++++++++++++++++
- .../test.md                                   |  3 +
- pkgs/by-name/te/textlint/package.nix          |  2 +
- pkgs/development/node-packages/aliases.nix    |  1 +
- .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 45 -----------
- 6 files changed, 85 insertions(+), 46 deletions(-)
- create mode 100644 pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/package.nix
- create mode 100644 pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/test.md
+ .../package.nix                               | 135 ++++++++++++++++++
+ .../textlint-rule-common-misspellings/test.md |   1 +
+ pkgs/by-name/te/textlint/package.nix          |   2 +
+ pkgs/development/node-packages/aliases.nix    |   1 +
+ .../node-packages/node-packages.json          |   1 -
+ .../node-packages/node-packages.nix           |  25 ----
+ 6 files changed, 139 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/by-name/te/textlint-rule-common-misspellings/package.nix
+ create mode 100644 pkgs/by-name/te/textlint-rule-common-misspellings/test.md
 
-diff --git a/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/package.nix b/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/package.nix
+diff --git a/pkgs/by-name/te/textlint-rule-common-misspellings/package.nix b/pkgs/by-name/te/textlint-rule-common-misspellings/package.nix
 new file mode 100644
-index 000000000000..1390e9ac54b1
+index 000000000000..ad17e2a91092
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/package.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/by-name/te/textlint-rule-common-misspellings/package.nix
+@@ -0,0 +1,135 @@
 +{
 +  lib,
-+  stdenv,
++  stdenvNoCC,
++  fetchurl,
 +  fetchFromGitHub,
 +  fetchYarnDeps,
 +  fixup-yarn-lock,
 +  nodejs,
 +  yarn,
 +  textlint,
-+  textlint-rule-no-start-duplicated-conjunction,
++  textlint-rule-common-misspellings,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "textlint-rule-no-start-duplicated-conjunction";
-+  version = "2.0.2";
++# there is no lock file in this package, but it is old and stable enough
++# so that we handle dependencies manually
++let
++  misspellings = stdenvNoCC.mkDerivation (finalAttrs: {
++    pname = "misspellings";
++    version = "1.1.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "textlint-rule";
-+    repo = "textlint-rule-no-start-duplicated-conjunction";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-DtuCkHy440j2VI/JDJGrW2M8alQ8pxllfIZfB4+9z3U=";
++    src = fetchurl {
++      url = "https://registry.npmjs.org/misspellings/-/misspellings-${finalAttrs.version}.tgz";
++      hash = "sha256-+4QxmGjoF0mBldN4XQMvoK8YDS4PBV9/c+/BPf4FbkM=";
++    };
++
++    dontBuild = true;
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/lib/node_modules/misspellings
++      cp -r . $out/lib/node_modules/misspellings/
++
++      runHook postInstall
++    '';
++  });
++
++  textlint-rule-helper = stdenvNoCC.mkDerivation (finalAttrs: {
++    pname = "textlint-rule-helper";
++    version = "2.3.1";
++
++    src = fetchFromGitHub {
++      owner = "textlint";
++      repo = "textlint-rule-helper";
++      rev = "refs/tags/v${finalAttrs.version}";
++      hash = "sha256-SVeL/3KC/yazSGsmn5We8fJAuVqfcspzN7i2a4+EOlI=";
++    };
++
++    offlineCache = fetchYarnDeps {
++      yarnLock = "${finalAttrs.src}/yarn.lock";
++      hash = "sha256-UN56VuUHl7aS+QLON8ZROTSCGKKCn/8xuIkR46LyY+U=";
++    };
++
++    nativeBuildInputs = [
++      fixup-yarn-lock
++      nodejs
++      yarn
++    ];
++
++    configurePhase = ''
++      runHook preConfigure
++
++      export HOME=$(mktemp -d)
++      yarn config --offline set yarn-offline-mirror "$offlineCache"
++      fixup-yarn-lock yarn.lock
++      yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
++      patchShebangs node_modules
++
++      runHook postConfigure
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++
++      yarn --offline build
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      yarn --offline --production install
++      rm -r test
++      mkdir -p $out/lib/node_modules/textlint-rule-helper
++      cp -r . $out/lib/node_modules/textlint-rule-helper/
++
++      runHook postInstall
++    '';
++  });
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "textlint-rule-common-misspellings";
++  version = "1.0.1";
++
++  src = fetchurl {
++    url = "https://registry.npmjs.org/textlint-rule-common-misspellings/-/textlint-rule-common-misspellings-${finalAttrs.version}.tgz";
++    hash = "sha256-5QVb5T2yGuunNhRQG5brJQyicRRbO8XewzjO2RzN0bI=";
 +  };
 +
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    hash = "sha256-+3SJQgOG5bYSmNWbxsFNEEtKtCg8V04MIk6FhHwOZMo=";
-+  };
++  dontBuild = true;
 +
-+  nativeBuildInputs = [
-+    fixup-yarn-lock
-+    nodejs
-+    yarn
++  buildInputs = [
++    misspellings
++    textlint-rule-helper
 +  ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    export HOME=$(mktemp -d)
-+    yarn config --offline set yarn-offline-mirror "$offlineCache"
-+    fixup-yarn-lock yarn.lock
-+    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
-+    patchShebangs node_modules
-+
-+    runHook postConfigure
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    yarn --offline build
-+
-+    runHook postBuild
-+  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    yarn --offline --production install
-+    rm -r test
-+    mkdir -p $out/lib/node_modules/textlint-rule-no-start-duplicated-conjunction
-+    cp -r . $out/lib/node_modules/textlint-rule-no-start-duplicated-conjunction/
++    mkdir -p $out/lib/node_modules/textlint-rule-common-misspellings/node_modules/textlint-rule-helper
++    cp -r ${misspellings}/lib/node_modules/misspellings $out/lib/node_modules/textlint-rule-common-misspellings/node_modules/misspellings
++    cp -r ${textlint-rule-helper}/lib/node_modules/textlint-rule-helper/node_modules/* $out/lib/node_modules/textlint-rule-common-misspellings/node_modules
++    cp -r ${textlint-rule-helper}/lib/node_modules/textlint-rule-helper/lib $out/lib/node_modules/textlint-rule-common-misspellings/node_modules/textlint-rule-helper/lib
++    cp -r ${textlint-rule-helper}/lib/node_modules/textlint-rule-helper/package.json $out/lib/node_modules/textlint-rule-common-misspellings/node_modules/textlint-rule-helper/package.json
++
++    cp -r . $out/lib/node_modules/textlint-rule-common-misspellings/
 +
 +    runHook postInstall
 +  '';
 +
 +  passthru.tests = textlint.testPackages {
-+    rule = textlint-rule-no-start-duplicated-conjunction;
++    rule = textlint-rule-common-misspellings;
 +    testFile = ./test.md;
 +  };
 +
 +  meta = {
-+    description = "Textlint rule that check no start with duplicated conjunction";
-+    homepage = "https://github.com/textlint-rule/textlint-rule-no-start-duplicated-conjunction";
-+    changelog = "https://github.com/textlint-rule/textlint-rule-no-start-duplicated-conjunction/releases/tag/${finalAttrs.src.rev}";
-+    license = lib.licenses.mit;
++    description = "Textlint rule to check common misspellings";
++    homepage = "https://github.com/io-monad/textlint-rule-common-misspellings";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ natsukium ];
++    mainProgram = "textlint-rule-common-misspellings";
 +    platforms = textlint.meta.platforms;
 +  };
 +})
-diff --git a/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/test.md b/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/test.md
+diff --git a/pkgs/by-name/te/textlint-rule-common-misspellings/test.md b/pkgs/by-name/te/textlint-rule-common-misspellings/test.md
 new file mode 100644
-index 000000000000..41c8f499942e
+index 000000000000..b0e84d77f2bd
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/test.md
-@@ -0,0 +1,3 @@
-+But, A is ~.
-+So, A is ~.
-+But, A is ~.
++++ b/pkgs/by-name/te/textlint-rule-common-misspellings/test.md
+@@ -0,0 +1 @@
++`textlint-rule-common-misspellings` is an old and mature libary.
 diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
-index b894931fab88..2e683c5d0823 100644
+index 2e683c5d0823..8fea962d8e72 100644
 --- a/pkgs/by-name/te/textlint/package.nix
 +++ b/pkgs/by-name/te/textlint/package.nix
-@@ -13,6 +13,7 @@
+@@ -10,6 +10,7 @@
+   textlint-plugin-latex2e,
+   textlint-rule-abbr-within-parentheses,
+   textlint-rule-alex,
++  textlint-rule-common-misspellings,
    textlint-rule-diacritics,
    textlint-rule-en-max-word-count,
    textlint-rule-max-comma,
-+  textlint-rule-no-start-duplicated-conjunction,
-   textlint-rule-period-in-list-item,
-   textlint-rule-preset-ja-technical-writing,
-   textlint-rule-stop-words,
-@@ -111,6 +112,7 @@ buildNpmPackage rec {
+@@ -109,6 +110,7 @@ buildNpmPackage rec {
+         textlint-plugin-latex2e
+         textlint-rule-abbr-within-parentheses
+         textlint-rule-alex
++        textlint-rule-common-misspellings
          textlint-rule-diacritics
          textlint-rule-en-max-word-count
          textlint-rule-max-comma
-+        textlint-rule-no-start-duplicated-conjunction
-         textlint-rule-period-in-list-item
-         textlint-rule-preset-ja-technical-writing
-         textlint-rule-stop-words
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 2e6b79dbdbbb..e623708d1618 100644
+index e623708d1618..d4588b2ef365 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -143,6 +143,7 @@ mapAliases {
+@@ -140,6 +140,7 @@ mapAliases {
+   textlint-plugin-latex = throw "textlint-plugin-latex was removed because it is unmaintained for years. Please use textlint-plugin-latex2e instead."; # Added 2024-05-17
+   inherit (pkgs) textlint-rule-abbr-within-parentheses; # Added 2024-05-17
+   inherit (pkgs) textlint-rule-alex; # Added 2024-05-16
++  inherit (pkgs) textlint-rule-common-misspellings; # Added 2024-05-25
    inherit (pkgs) textlint-rule-diacritics; # Added 2024-05-16
    inherit (pkgs) textlint-rule-en-max-word-count; # Added 2024-05-17
    inherit (pkgs) textlint-rule-max-comma; # Added 2024-05-15
-+  inherit (pkgs) textlint-rule-no-start-duplicated-conjunction; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-period-in-list-item; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-stop-words; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-terminology; # Added 2024-05-17
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index f210967f0a64..d8563afa47bd 100644
+index d8563afa47bd..8256f094aab7 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -222,7 +222,6 @@
+@@ -221,7 +221,6 @@
+ , "tailwindcss"
  , "teck-programmer"
  , "tern"
- , "textlint-rule-common-misspellings"
--, "textlint-rule-no-start-duplicated-conjunction"
+-, "textlint-rule-common-misspellings"
  , "thelounge-plugin-closepms"
  , "thelounge-plugin-giphy"
  , "thelounge-plugin-shortcuts"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 36bea39739e2..bf9019a762d4 100644
+index bf9019a762d4..8ab3c12b4f69 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -93185,51 +93185,6 @@ in
+@@ -93160,31 +93160,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  textlint-rule-no-start-duplicated-conjunction = nodeEnv.buildNodePackage {
--    name = "textlint-rule-no-start-duplicated-conjunction";
--    packageName = "textlint-rule-no-start-duplicated-conjunction";
--    version = "2.0.2";
+-  textlint-rule-common-misspellings = nodeEnv.buildNodePackage {
+-    name = "textlint-rule-common-misspellings";
+-    packageName = "textlint-rule-common-misspellings";
+-    version = "1.0.1";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/textlint-rule-no-start-duplicated-conjunction/-/textlint-rule-no-start-duplicated-conjunction-2.0.2.tgz";
--      sha512 = "HydBbkWjnMn4KrnlpnusY1BGjIG+64UySxRCvRphUAIiuJL2nbkdrIIiOjwfQhllKUa7Sf33bs6RAcbEWjZVfg==";
+-      url = "https://registry.npmjs.org/textlint-rule-common-misspellings/-/textlint-rule-common-misspellings-1.0.1.tgz";
+-      sha512 = "f5KWhQFJzJBUX3RirAS25aSkAaaOHeSHtBeb7d49O+vxnAX3dZBS5DB/e5M1kR4tifW4qae64oqWZygoGYWkjQ==";
 -    };
 -    dependencies = [
--      sources."@textlint/ast-node-types-4.4.3"
--      sources."@types/unist-2.0.10"
--      sources."boundary-1.0.1"
--      sources."buffer-from-1.1.2"
--      sources."concat-stream-2.0.0"
--      sources."inherits-2.0.4"
--      sources."object-assign-4.1.1"
--      sources."object_values-0.1.2"
--      sources."readable-stream-3.6.2"
--      sources."safe-buffer-5.2.1"
--      sources."sentence-splitter-3.2.3"
--      sources."string_decoder-1.3.0"
--      sources."structured-source-3.0.2"
--      (sources."textlint-rule-helper-2.3.1" // {
--        dependencies = [
--          sources."@textlint/ast-node-types-13.4.1"
--          sources."boundary-2.0.0"
--          sources."structured-source-4.0.0"
--        ];
--      })
--      sources."typedarray-0.0.6"
--      sources."unist-util-is-4.1.0"
--      sources."unist-util-visit-2.0.3"
--      sources."unist-util-visit-parents-3.1.1"
--      sources."util-deprecate-1.0.2"
+-      sources."misspellings-1.1.0"
+-      sources."textlint-rule-helper-1.2.0"
+-      sources."unist-util-is-3.0.0"
+-      sources."unist-util-visit-1.4.1"
+-      sources."unist-util-visit-parents-2.1.2"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "textlint rule that check no start with duplicated conjunction.";
--      homepage = "https://github.com/textlint-rule/textlint-rule-no-start-duplicated-conjunction";
--      license = "MIT";
+-      description = "textlint rule to check common misspellings";
+-      homepage = "https://github.com/io-monad/textlint-rule-common-misspellings";
+-      license = "GPL-3.0";
 -    };
 -    production = true;
 -    bypassCache = true;

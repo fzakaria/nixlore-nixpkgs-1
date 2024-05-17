@@ -1,17 +1,19 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: init at 8.2-unstable-2024-04-30
-Date: Fri, 17 May 2024 07:22:06 +0000
-Message-ID: <312338.c2116915407@nixpkgs.nixlore.dev>
-In-Reply-To: <312338@nixpkgs.nixlore.dev>
-References: <312338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-05-09 -> 2024-05-16
+Date: Fri, 17 May 2024 07:28:05 +0000
+Message-ID: <312378.c2116924069@nixpkgs.nixlore.dev>
+In-Reply-To: <312378@nixpkgs.nixlore.dev>
+References: <312378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#issuecomment-2116915407
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312378#issuecomment-2116924069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1, has been done, please review this PR one last time, as I am not sure whether I used `finalAttrs` and `previousAttrs` correctly.
+Result of `nixpkgs-review pr 312378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks in advance :pray:
+  1 package built:
+
+- exploitdb

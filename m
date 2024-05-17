@@ -1,27 +1,19 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ks: init at 0.0.4
-Date: Fri, 17 May 2024 09:58:02 +0000
-Message-ID: <312401.rc1604678162@nixpkgs.nixlore.dev>
-In-Reply-To: <312401@nixpkgs.nixlore.dev>
-References: <312401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.compiler-nvim: init at 2024-04-25
+Date: Fri, 17 May 2024 09:58:16 +0000
+Message-ID: <312410.c2117193904@nixpkgs.nixlore.dev>
+In-Reply-To: <312410@nixpkgs.nixlore.dev>
+References: <312410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312401#discussion_r1604678162
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312410#issuecomment-2117193904
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/ks/default.nix b/pkgs/os-specific/darwin/ks/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/loteoo/ks";
-> +    description = "Command-line secrets manager powered by macOS keychains";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ivankovnatsky ];
-> +    platform = platforms.darwin;
-> +  };
+Result of `nixpkgs-review pr 312410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-#208242
+  1 package built:
+
+- vimPlugins.compiler-nvim

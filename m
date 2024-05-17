@@ -1,40 +1,344 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.boto3-stubs: 1.34.107 -> 1.34.108
-Date: Fri, 17 May 2024 22:05:46 +0000
-Message-ID: <312529.patch.971285cac607@nixpkgs.nixlore.dev>
-In-Reply-To: <312529@nixpkgs.nixlore.dev>
-References: <312529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.dask: 2024.5.0 -> 2024.5.1
+Date: Fri, 17 May 2024 22:06:40 +0000
+Message-ID: <312515.c2118435713@nixpkgs.nixlore.dev>
+In-Reply-To: <312515@nixpkgs.nixlore.dev>
+References: <312515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312529/commits/971285cac607b2a8d52274c827463e9c0e49d08d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312515#issuecomment-2118435713
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 312515` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index d5666ac03e7c..c4a35e42730f 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -366,7 +366,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.34.107";
-+  version = "1.34.108";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -374,7 +374,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-ii93ArgE69LK2oUXGVSYHrvW++TxfuZManUOsdnVNnY=";
-+    hash = "sha256-4T5VsYHuwOwZD0qpHgxKuZ7KTBxBdOFq7cVLuygOYXk=";
-   };
- 
-   build-system = [ setuptools ];
+  20 packages marked as broken and skipped:
+
+- python311Packages.clifford
+- python311Packages.clifford.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.stytra
+- python311Packages.stytra.dist
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.clifford
+- python312Packages.clifford.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.sunpy
+- python312Packages.sunpy.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  24 packages failed to build:
+
+- deface
+- deface.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.niworkflows
+- python311Packages.niworkflows.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.intake-parquet
+- python312Packages.intake-parquet.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.pyfftw
+- python312Packages.pyfftw.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+
+  276 packages built:
+
+- backgroundremover
+- backgroundremover.dist
+- csvkit
+- csvkit.dist
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- home-assistant-component-tests.dremel_3d_printer
+- home-assistant-component-tests.environment_canada
+- hydrus
+- hydrus.doc
+- minari (python311Packages.minari)
+- minari.dist (python311Packages.minari.dist)
+- napari (python311Packages.napari)
+- napari.dist (python311Packages.napari.dist)
+- ome_zarr (python311Packages.ome-zarr)
+- ome_zarr.dist (python311Packages.ome-zarr.dist)
+- python311Packages.agate-sql
+- python311Packages.agate-sql.dist
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.batchgenerators
+- python311Packages.batchgenerators.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.casa-formats-io
+- python311Packages.casa-formats-io.dist
+- python311Packages.cf-xarray
+- python311Packages.cf-xarray.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.crate
+- python311Packages.crate.dist
+- python311Packages.dask
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.dask-expr
+- python311Packages.dask-expr.dist
+- python311Packages.dask-gateway
+- python311Packages.dask-gateway.dist
+- python311Packages.dask-glm
+- python311Packages.dask-glm.dist
+- python311Packages.dask-histogram
+- python311Packages.dask-histogram.dist
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+- python311Packages.dask-jobqueue
+- python311Packages.dask-jobqueue.dist
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python311Packages.dask-mpi
+- python311Packages.dask-mpi.dist
+- python311Packages.dask-yarn
+- python311Packages.dask-yarn.dist
+- python311Packages.dask.dist
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.devito
+- python311Packages.devito.dist
+- python311Packages.distributed
+- python311Packages.distributed.dist
+- python311Packages.dremel3dpy
+- python311Packages.dremel3dpy.dist
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.glymur
+- python311Packages.glymur.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.handout
+- python311Packages.handout.dist
+- python311Packages.imagecorruptions
+- python311Packages.imagecorruptions.dist
+- python311Packages.imageio
+- python311Packages.imageio.dist
+- python311Packages.intake
+- python311Packages.intake-parquet
+- python311Packages.intake-parquet.dist
+- python311Packages.intake.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.lime
+- python311Packages.lime.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mung
+- python311Packages.mung.dist
+- python311Packages.muscima
+- python311Packages.muscima.dist
+- python311Packages.napari-svg
+- python311Packages.napari-svg.dist
+- python311Packages.omrdatasettools
+- python311Packages.omrdatasettools.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.pims
+- python311Packages.pims.dist
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyfftw
+- python311Packages.pyfftw.dist
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python311Packages.reproject
+- python311Packages.reproject.dist
+- python311Packages.scikit-image
+- python311Packages.scikit-image.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.slicedimage
+- python311Packages.slicedimage.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.sparse
+- python311Packages.sparse.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python311Packages.streamz
+- python311Packages.streamz.dist
+- python311Packages.stumpy
+- python311Packages.stumpy.dist
+- python311Packages.test-tube
+- python311Packages.test-tube.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.tifffile
+- python311Packages.tifffile.dist
+- python311Packages.tsfresh
+- python311Packages.tsfresh.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.webdataset
+- python311Packages.webdataset.dist
+- python312Packages.agate-sql
+- python312Packages.agate-sql.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.aplpy
+- python312Packages.aplpy.dist
+- python312Packages.batchgenerators
+- python312Packages.batchgenerators.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.casa-formats-io
+- python312Packages.casa-formats-io.dist
+- python312Packages.cf-xarray
+- python312Packages.cf-xarray.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.crate
+- python312Packages.crate.dist
+- python312Packages.dask
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-expr
+- python312Packages.dask-expr.dist
+- python312Packages.dask-gateway
+- python312Packages.dask-gateway.dist
+- python312Packages.dask-glm
+- python312Packages.dask-glm.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.dask-image
+- python312Packages.dask-image.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.dask-yarn
+- python312Packages.dask-yarn.dist
+- python312Packages.dask.dist
+- python312Packages.devito
+- python312Packages.devito.dist
+- python312Packages.distributed
+- python312Packages.distributed.dist
+- python312Packages.dremel3dpy
+- python312Packages.dremel3dpy.dist
+- python312Packages.easyocr
+- python312Packages.easyocr.dist
+- python312Packages.env-canada
+- python312Packages.env-canada.dist
+- python312Packages.glymur
+- python312Packages.glymur.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.handout
+- python312Packages.handout.dist
+- python312Packages.imagecorruptions
+- python312Packages.imagecorruptions.dist
+- python312Packages.imageio
+- python312Packages.imageio.dist
+- python312Packages.lime
+- python312Packages.lime.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.moviepy
+- python312Packages.moviepy.dist
+- python312Packages.mung
+- python312Packages.mung.dist
+- python312Packages.muscima
+- python312Packages.muscima.dist
+- python312Packages.napari-svg
+- python312Packages.napari-svg.dist
+- python312Packages.ome-zarr
+- python312Packages.ome-zarr.dist
+- python312Packages.omrdatasettools
+- python312Packages.omrdatasettools.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.pims
+- python312Packages.pims.dist
+- python312Packages.psd-tools
+- python312Packages.psd-tools.dist
+- python312Packages.pyrender
+- python312Packages.pyrender.dist
+- python312Packages.pyvista
+- python312Packages.pyvista.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist
+- python312Packages.reproject
+- python312Packages.reproject.dist
+- python312Packages.scikit-image
+- python312Packages.scikit-image.dist
+- python312Packages.slicedimage
+- python312Packages.slicedimage.dist
+- python312Packages.sparse
+- python312Packages.sparse.dist
+- python312Packages.streamz
+- python312Packages.streamz.dist
+- python312Packages.stumpy
+- python312Packages.stumpy.dist
+- python312Packages.test-tube
+- python312Packages.test-tube.dist
+- python312Packages.tifffile
+- python312Packages.tifffile.dist
+- python312Packages.webdataset
+- python312Packages.webdataset.dist
+- rclip
+- rclip.dist
+- tartube
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tartube.dist

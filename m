@@ -1,17 +1,15 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Wed, 15 May 2024 13:42:57 +0000
-Message-ID: <290715.c2112577712@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 11:27:39 +0000
+Message-ID: <290715.c2117387892@nixpkgs.nixlore.dev>
 In-Reply-To: <290715@nixpkgs.nixlore.dev>
 References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2112577712
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2117387892
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes — you've understood correctly. If the artifacts we create can be compatible with upstream tooling with no ongoing cost, it is worth thinking now.
-
-One use case is development (I typically use nix only for language tools, not dependencies, but here the dependencies are provided as an optimization). Another is to run custom pnpm utilities in CI (though I'm sure there's a straightforward way to do so with the current code).
+I have now added pnpm as a top-level package and moved `fetchPnpmDeps` to `pnpm.fetchDeps`. This means we can now pin pnpm (like I did with `pnpm_8`) and have versioned `fetchDeps` functions. (i.e. `pnpm_8.fetchDeps`)

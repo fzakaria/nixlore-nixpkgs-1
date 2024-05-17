@@ -1,47 +1,100 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] changelog-d: 0.1-git-2816ddb -> 1.0
-Date: Fri, 17 May 2024 13:46:57 +0000
-Message-ID: <312442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] changelog-d: 0.1-git-2816ddb -> 1.0
+Date: Fri, 17 May 2024 13:46:58 +0000
+Message-ID: <312442.patch.31a42541af18@nixpkgs.nixlore.dev>
+In-Reply-To: <312442@nixpkgs.nixlore.dev>
+References: <312442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312442/commits/31a42541af1866336297216b421d7abbc3566018
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/changelog-d/package.nix       |  6 ------
+ pkgs/by-name/ch/changelog-d/updateScript.nix  | 12 -----------
+ .../misc/haskell/changelog-d/default.nix      | 21 ++++++++++---------
+ 3 files changed, 11 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/by-name/ch/changelog-d/updateScript.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312442
-base-commit: 7b1905674befce4e188c8de391e3ecc4328eacd7
+diff --git a/pkgs/by-name/ch/changelog-d/package.nix b/pkgs/by-name/ch/changelog-d/package.nix
+index 380f4a801afa..a5bff1bfe1de 100644
+--- a/pkgs/by-name/ch/changelog-d/package.nix
++++ b/pkgs/by-name/ch/changelog-d/package.nix
+@@ -13,17 +13,11 @@ let
+   haskellModifications =
+     lib.flip lib.pipe [
+       addCompletions
+-      haskell.lib.doJailbreak
+       haskell.lib.justStaticExecutables
+     ];
+ 
+   mkDerivationOverrides = finalAttrs: oldAttrs: {
+ 
+-    version = oldAttrs.version + "-git-${lib.strings.substring 0 7 oldAttrs.src.rev}";
+-
+-    # nix-shell ./maintainers/scripts/update.nix --argstr package changelog-d
+-    passthru.updateScript = lib.getExe (callPackage ./updateScript.nix { });
+-
+     # nix-build -A changelog-d.tests
+     passthru.tests = {
+       basic = callPackage ./tests/basic.nix { changelog-d = finalAttrs.finalPackage; };
+diff --git a/pkgs/by-name/ch/changelog-d/updateScript.nix b/pkgs/by-name/ch/changelog-d/updateScript.nix
+deleted file mode 100644
+index fae22a161b6d..000000000000
+--- a/pkgs/by-name/ch/changelog-d/updateScript.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{ writeShellApplication, cabal2nix }:
+-
+-writeShellApplication {
+-  name = "update-changelog-d";
+-  runtimeInputs = [
+-    cabal2nix
+-  ];
+-  text = ''
+-    cd pkgs/development/misc/haskell/changelog-d
+-    cabal2nix https://codeberg.org/fgaz/changelog-d >default.nix
+-  '';
+-}
+diff --git a/pkgs/development/misc/haskell/changelog-d/default.nix b/pkgs/development/misc/haskell/changelog-d/default.nix
+index 7abc707540ce..8f44ed950067 100644
+--- a/pkgs/development/misc/haskell/changelog-d/default.nix
++++ b/pkgs/development/misc/haskell/changelog-d/default.nix
+@@ -1,23 +1,24 @@
+ { mkDerivation, base, bytestring, cabal-install-parsers
+-, Cabal-syntax, containers, directory, fetchgit, filepath
++, Cabal-syntax, containers, directory, fetchFromGitea, filepath
+ , generic-lens-lite, lib, mtl, optparse-applicative, parsec, pretty
+-, regex-applicative
++, regex-applicative, frontmatter
+ }:
+-mkDerivation {
++mkDerivation rec {
+   pname = "changelog-d";
+-  version = "0.1";
+-  src = fetchgit {
+-    url = "https://codeberg.org/fgaz/changelog-d";
+-    sha256 = "0r0gr3bl88am9jivic3i8lfi9l5v1dj7xx4fvw6hhy3wdx7z50z7";
+-    rev = "2816ddb78cec8b7fa4462c25028437ebfe3ad314";
+-    fetchSubmodules = true;
++  version = "1.0";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "fgaz";
++    repo = "changelog-d";
++    rev = "v${version}";
++    hash = "sha256-cXczIJb5z+Obq13F90oWcgSN1JAVqRWWw4jp2HT5G5Y=";
+   };
+   isLibrary = false;
+   isExecutable = true;
+   libraryHaskellDepends = [
+     base bytestring cabal-install-parsers Cabal-syntax containers
+     directory filepath generic-lens-lite mtl parsec pretty
+-    regex-applicative
++    regex-applicative frontmatter
+   ];
+   executableHaskellDepends = [
+     base bytestring Cabal-syntax directory filepath

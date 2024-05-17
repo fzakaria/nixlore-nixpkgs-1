@@ -1,50 +1,61 @@
 From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] dbeaver-bin: wrap program to find `openjdk17`
-Date: Fri, 17 May 2024 06:24:49 +0000
-Message-ID: <312374.patch.f467be8e15f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] dbeaver-bin: add `.desktop` file
+Date: Fri, 17 May 2024 06:24:50 +0000
+Message-ID: <312374.patch.1d1f1cdb907f@nixpkgs.nixlore.dev>
 In-Reply-To: <312374@nixpkgs.nixlore.dev>
 References: <312374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312374/commits/f467be8e15f8905e2e9d117eb2b21978a6c90e0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312374/commits/1d1f1cdb907fa512a614e2cd99a436e3d4f31ee5
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/db/dbeaver-bin/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/db/dbeaver-bin/package.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-index e72824c7a30c..47a90db11e2b 100644
+index 47a90db11e2b..4af2d9153a99 100644
 --- a/pkgs/by-name/db/dbeaver-bin/package.nix
 +++ b/pkgs/by-name/db/dbeaver-bin/package.nix
-@@ -1,12 +1,16 @@
- { lib
- , stdenvNoCC
+@@ -3,13 +3,17 @@
  , fetchurl
-+, makeWrapper
-+, openjdk17
+ , makeWrapper
+ , openjdk17
++, gnused
  }:
  
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "dbeaver-bin";
    version = "24.0.4";
  
-+  nativeBuildInputs = [ makeWrapper ];
-+
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    gnused
++  ];
+ 
    src =
      let
-       inherit (stdenvNoCC.hostPlatform) system;
-@@ -32,7 +36,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook preInstall
-     mkdir -p $out/opt/dbeaver $out/bin
-     cp -r * $out/opt/dbeaver
--    ln -s $out/opt/dbeaver/dbeaver $out/bin/dbeaver
-+    makeWrapper $out/opt/dbeaver/dbeaver $out/bin/dbeaver \
-+      --prefix PATH : "${openjdk17}/bin" \
-+      --set JAVA_HOME "${openjdk17.home}"
+@@ -39,6 +43,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     makeWrapper $out/opt/dbeaver/dbeaver $out/bin/dbeaver \
+       --prefix PATH : "${openjdk17}/bin" \
+       --set JAVA_HOME "${openjdk17.home}"
++
++    mkdir -p $out/share/icons/hicolor/256x256/apps
++    ln -s $out/opt/dbeaver/dbeaver.png $out/share/icons/hicolor/256x256/apps/dbeaver.png
++
++    mkdir -p $out/share/applications
++    ln -s $out/opt/dbeaver/dbeaver-ce.desktop $out/share/applications/dbeaver.desktop
++
++    substituteInPlace $out/opt/dbeaver/dbeaver-ce.desktop \
++      --replace-fail "/usr/share/dbeaver-ce/dbeaver.png" "dbeaver" \
++      --replace-fail "/usr/share/dbeaver-ce/dbeaver" "$out/bin/dbeaver"
++
++    sed -i '/^Path=/d' $out/share/applications/dbeaver.desktop
++
      runHook postInstall
    '';
  

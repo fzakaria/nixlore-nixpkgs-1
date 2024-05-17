@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksana" <alexander.huang.y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arti: 1.2.2 -> 1.2.3
-Date: Fri, 17 May 2024 08:03:23 +0000
-Message-ID: <312390.patch.02bae3fa47b6@nixpkgs.nixlore.dev>
-In-Reply-To: <312390@nixpkgs.nixlore.dev>
-References: <312390@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] wildcard: add aleksana to maintainers
+Date: Fri, 17 May 2024 08:03:24 +0000
+Message-ID: <312389.patch.9da0212bad67@nixpkgs.nixlore.dev>
+In-Reply-To: <312389@nixpkgs.nixlore.dev>
+References: <312389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312390/commits/02bae3fa47b6211453ba4ea4e066ffebe3c58176
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312389/commits/9da0212bad67d1f83bb7394c65277e6758e566be
+X-GitHub-Login: ASHGOLDOFFICIAL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/arti/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wi/wildcard/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/arti/default.nix b/pkgs/tools/security/arti/default.nix
-index 0ad27f3d08ab..0dfd7c612292 100644
---- a/pkgs/tools/security/arti/default.nix
-+++ b/pkgs/tools/security/arti/default.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "arti";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "core";
-     repo = "arti";
-     rev = "arti-v${version}";
--    hash = "sha256-DicOkh2yv6qbxf1x4fAZq34qtuD/T4twn8JMnI9XGCI=";
-+    hash = "sha256-1+Wt2qhwYrkU50lGuL55UnCpFF+ROV2fzFwFDP1eHjo=";
+diff --git a/pkgs/by-name/wi/wildcard/package.nix b/pkgs/by-name/wi/wildcard/package.nix
+index 764ba79810f9..e263cb721556 100644
+--- a/pkgs/by-name/wi/wildcard/package.nix
++++ b/pkgs/by-name/wi/wildcard/package.nix
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://gitlab.gnome.org/World/Wildcard";
+     downloadPage = "https://gitlab.gnome.org/World/Wildcard/-/releases/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [];
++    maintainers = with lib.maintainers; [ aleksana ];
+     mainProgram = "wildcard";
+     platforms = lib.platforms.linux;
    };
- 
--  cargoHash = "sha256-ICJMcFTIHFLxB5XJeMRi1M6e9p0nKwT3vbqAZT22vmU=";
-+  cargoHash = "sha256-vuEs1mtrn4fXwBpvPsQr3z6hTAlggVsPUK3ZZ2DmhEs=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
- 

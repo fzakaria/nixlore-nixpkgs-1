@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regols: 0.2.2 -> 0.2.3
-Date: Fri, 17 May 2024 17:02:06 +0000
-Message-ID: <311090.r2063990913@nixpkgs.nixlore.dev>
-In-Reply-To: <311090@nixpkgs.nixlore.dev>
-References: <311090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocm{5,6}: use elfutils instead of abandoned libelf
+Date: Fri, 17 May 2024 17:02:19 +0000
+Message-ID: <311442.c2118021284@nixpkgs.nixlore.dev>
+In-Reply-To: <311442@nixpkgs.nixlore.dev>
+References: <311442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311090#pullrequestreview-2063990913
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311442#issuecomment-2118021284
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+I don't currently have the hardware to test it, perhaps @Madouura can help here?

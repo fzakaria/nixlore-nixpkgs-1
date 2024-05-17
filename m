@@ -1,15 +1,23 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Fimport:_1.10.0_=E2=86=92_1.?= =?utf-8?q?11.0?=
-Date: Fri, 17 May 2024 14:02:50 +0000
-Message-ID: <312147.merged.1715954570@nixpkgs.nixlore.dev>
-In-Reply-To: <312147@nixpkgs.nixlore.dev>
-References: <312147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracker-miners: 3.7.2 -> 3.7.3
+Date: Fri, 17 May 2024 14:39:03 +0000
+Message-ID: <312232.rc1605120271@nixpkgs.nixlore.dev>
+In-Reply-To: <312232.rc1603772669@nixpkgs.nixlore.dev>
+References: <312232@nixpkgs.nixlore.dev> <312232.rc1603772669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312147
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312232#discussion_r1605120271
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7fe7b940ad21f74e89cec6026eb80e96f64b85f.
+> diff --git a/pkgs/by-name/tr/tracker-miners/package.nix b/pkgs/by-name/tr/tracker-miners/package.nix
+> @@ -130,15 +130,15 @@ stdenv.mkDerivation rec {
+>  
+>    passthru = {
+>      updateScript = gnome.updateScript {
+> -      packageName = pname;
+> +      packageName = finalAttrs.pname;
+
+Done, thanks!

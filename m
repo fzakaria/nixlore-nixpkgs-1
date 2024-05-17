@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metal-cli: 0.22.0 -> 0.23.0
-Date: Fri, 17 May 2024 02:12:37 +0000
-Message-ID: <312331.patch.72f6c4caf215@nixpkgs.nixlore.dev>
-In-Reply-To: <312331@nixpkgs.nixlore.dev>
-References: <312331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_ttf: use FreeType from nixpkgs
+Date: Fri, 17 May 2024 02:12:49 +0000
+Message-ID: <312300.c2116502468@nixpkgs.nixlore.dev>
+In-Reply-To: <312300@nixpkgs.nixlore.dev>
+References: <312300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312331/commits/72f6c4caf2159ebbbf094f5265776fa400560c89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312300#issuecomment-2116502468
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metal-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Duplicate-incorporated on:
 
-diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
-index e11a580ffb26..e3c95bbb244f 100644
---- a/pkgs/development/tools/metal-cli/default.nix
-+++ b/pkgs/development/tools/metal-cli/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "metal-cli";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "equinix";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-jnBD1MYQ3Tq/YzPEpCu5sifEUAI0cw59/NCbDLisEDo=";
-+    hash = "sha256-6bdDxxY5HwYXer8R1C5b7UIXy0wdBVDYYNtTR6eHv10=";
-   };
- 
--  vendorHash = "sha256-dIZyBhoY6GkkMY4NQrDjVxKaOOPIdxGGRBFlTkyeFdo=";
-+  vendorHash = "sha256-fNpfcBHxjPdWpfM9/OVdZ+ng13+Z/qdZE/MITTCjeC0=";
- 
-   ldflags = [
-     "-s"
+https://github.com/NixOS/nixpkgs/pull/308379
+https://github.com/NixOS/nixpkgs/pull/308379/commits/2275e58d69cf07d4bcc70e1d8e51f0c66e4bc321

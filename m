@@ -1,29 +1,17 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipaste: init at 2.9-Beta2
-Date: Fri, 17 May 2024 16:57:53 +0000
-Message-ID: <311358.rc1605321091@nixpkgs.nixlore.dev>
-In-Reply-To: <311358.rc1605318199@nixpkgs.nixlore.dev>
-References: <311358@nixpkgs.nixlore.dev> <311358.rc1605318199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sam-cli: 1.115.0 -> 1.116.0
+Date: Fri, 17 May 2024 17:01:35 +0000
+Message-ID: <311544.r2063990109@nixpkgs.nixlore.dev>
+In-Reply-To: <311544@nixpkgs.nixlore.dev>
+References: <311544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311358#discussion_r1605321091
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311544#pullrequestreview-2063990109
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snipaste/package.nix b/pkgs/by-name/sn/snipaste/package.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Screenshot tools";
-> +    homepage = "https://www.snipaste.com/";
-> +    license = licenses.unfree;
-> +    maintainers = with maintainers; [ luftmensch-luftmensch ];
-> +    mainProgram = "snipaste";
-> +    platforms = [ "x86_64-linux" ];
+Approved.
 
-Didn't know that!
-
-EDIT: Done!
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

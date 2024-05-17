@@ -1,23 +1,27 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares-cli: init at 3.1.1
-Date: Fri, 17 May 2024 16:08:06 +0000
-Message-ID: <312465.r2063843617@nixpkgs.nixlore.dev>
-In-Reply-To: <312465@nixpkgs.nixlore.dev>
-References: <312465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] greetd: 0.9.0 -> 0.10.0
+Date: Fri, 17 May 2024 16:09:59 +0000
+Message-ID: <312468.rc1605250349@nixpkgs.nixlore.dev>
+In-Reply-To: <312468.patch.0e700c934c5c@nixpkgs.nixlore.dev>
+References: <312468@nixpkgs.nixlore.dev> <312468.patch.0e700c934c5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312465#pullrequestreview-2063843617
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312468#discussion_r1605250349
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/display-managers/greetd/default.nix b/pkgs/applications/display-managers/greetd/default.nix
+> @@ -8,13 +8,13 @@
+> [...]
+>      owner = "~kennylevinsen";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-w68iKabVVIHB+ujCd5q+L4T6+Tfqedou3wXOuMGi6aw=";
+> +    sha256 = "sha256-QFxE5c4XDOBa3rKpUFur6xOG+5m0NSCOWo7960ZWEow=";
+>    };
+>  
+>    cargoHash = "sha256-vn1ih4YXsltR1zdy7BzS3CSJO9Uewx/654lRTSkWV0k=";
 
-Hey, thanks for the PR!
-
-Looks good overall. Some feedback:
-
-- Could you format it with `nixfmt-rfc-style`?
-- ~As this package is not in repology, it would be nice to have a [`updateScript`](https://nixos.org/manual/nixpkgs/unstable/#var-passthru-updateScript) set up.~ See next comment.
-  - ~You can probably steal this from other `mkYarnPackage` drvs: [micropad](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/office/micropad/update.sh), [pomerium](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/http/pomerium/updater.sh), etc.~
+This probably needs to be updated

@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cramjam,python312Packages.cramjam: disable test_variants.py
+Subject: Re: [PATCH 0/2] greetd: 0.9.0 -> 0.10.0
 Date: Fri, 17 May 2024 16:21:55 +0000
-Message-ID: <312445.merged.1715962915@nixpkgs.nixlore.dev>
-In-Reply-To: <312445@nixpkgs.nixlore.dev>
-References: <312445@nixpkgs.nixlore.dev>
+Message-ID: <312468.rc1605264206@nixpkgs.nixlore.dev>
+In-Reply-To: <312468.rc1605250349@nixpkgs.nixlore.dev>
+References: <312468@nixpkgs.nixlore.dev> <312468.rc1605250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312445
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312468#discussion_r1605264206
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31b67eb2d97c0671079458725700300c47d55c9e.
+> diff --git a/pkgs/applications/display-managers/greetd/default.nix b/pkgs/applications/display-managers/greetd/default.nix
+> @@ -8,13 +8,13 @@
+> [...]
+>      owner = "~kennylevinsen";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-w68iKabVVIHB+ujCd5q+L4T6+Tfqedou3wXOuMGi6aw=";
+> +    sha256 = "sha256-QFxE5c4XDOBa3rKpUFur6xOG+5m0NSCOWo7960ZWEow=";
+>    };
+>  
+>    cargoHash = "sha256-vn1ih4YXsltR1zdy7BzS3CSJO9Uewx/654lRTSkWV0k=";
+
+You run `nix-build -A greetd` locally in your copy of the nixpkgs repo to test your changes and bulids.

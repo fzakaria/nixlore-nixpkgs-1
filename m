@@ -1,19 +1,19 @@
-From: "birkb" <birkb@users.noreply.github.com>
+From: "weitzj" <weitzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: 2024.1 -> 2024.3
-Date: Fri, 17 May 2024 19:08:44 +0000
-Message-ID: <312499.r2064200489@nixpkgs.nixlore.dev>
-In-Reply-To: <312499@nixpkgs.nixlore.dev>
-References: <312499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerpipe: 0.2.0 -> 0.3.0
+Date: Fri, 17 May 2024 19:08:47 +0000
+Message-ID: <312504.c2118223383@nixpkgs.nixlore.dev>
+In-Reply-To: <312504@nixpkgs.nixlore.dev>
+References: <312504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312499#pullrequestreview-2064200489
-X-GitHub-Login: birkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312504#issuecomment-2118223383
+X-GitHub-Login: weitzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 312504` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-lgtm
+  1 package built:
 
-Reviewed-by: birkb <birkb@users.noreply.github.com>
+- powerpipe

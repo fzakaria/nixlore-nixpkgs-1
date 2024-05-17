@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.tensorflow-bin: 2.15.0 -> 2.16.1
-Date: Fri, 17 May 2024 08:55:39 +0000
-Message-ID: <311945.c2117074277@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 08:57:26 +0000
+Message-ID: <311945.c2117077348@nixpkgs.nixlore.dev>
 In-Reply-To: <311945@nixpkgs.nixlore.dev>
 References: <311945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311945#issuecomment-2117074277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311945#issuecomment-2117077348
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 311945` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   14 packages marked as broken and skipped:
 

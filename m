@@ -1,49 +1,49 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "stuebinm" <stuebinm@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mattermost:_9.5.4_=E2=86=92_9.5.5?=
-Date: Fri, 17 May 2024 19:23:01 +0000
-Message-ID: <312507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mattermost:_9.5.4_=E2=86=92_9.5.5?=
+Date: Fri, 17 May 2024 19:23:02 +0000
+Message-ID: <312507.patch.33d978ebc069@nixpkgs.nixlore.dev>
+In-Reply-To: <312507@nixpkgs.nixlore.dev>
+References: <312507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312507/commits/33d978ebc069f3d826e52f09b489339996e53688
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-this is a minor release. announcement & changelog by upstream: https://mattermost.com/blog/mattermost-dot-releases-9-7-4-and-9-5-5-esr-released/
-
-## Things done
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- mattermost
-- mmctl
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this is a minor release. announcement & changelog by upstream:
+https://mattermost.com/blog/mattermost-dot-releases-9-7-4-and-9-5-5-esr-released/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/312507
-base-commit: 3e08211f7980959cee900f091f01d6fc1a7d2be3
+ pkgs/servers/mattermost/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
+index 6a2aedc4cbaf..2e4df7b51dc9 100644
+--- a/pkgs/servers/mattermost/default.nix
++++ b/pkgs/servers/mattermost/default.nix
+@@ -12,13 +12,13 @@ buildGoModule rec {
+   # See https://docs.mattermost.com/upgrade/extended-support-release.html
+   # When a new ESR version is available (e.g. 8.1.x -> 9.5.x), update
+   # the version regex in passthru.updateScript as well.
+-  version = "9.5.4";
++  version = "9.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "mattermost";
+     repo = "mattermost";
+     rev = "v${version}";
+-    hash = "sha256-iuUTAdgJJDSvUwVmcggJ4ZMVbQ19ymuIaB0PDIgEIdg=";
++    hash = "sha256-ZaFXuYm9SEE9ARN5PG8vjt9WnNfGiALilGzjfnDP7aA=";
+   };
+ 
+   # Needed because buildGoModule does not support go workspaces yet.
+@@ -34,7 +34,7 @@ buildGoModule rec {
+ 
+   webapp = fetchurl {
+     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
+-    hash = "sha256-OVq+puaXPJGOmW9pcgX24LXBfYLzuczRY7KG2tQBY3Q=";
++    hash = "sha256-tgds8eTBeisuJcLgtx6zOiFUcVL1oU0LLbPqmh4SQUU=";
+   };
+ 
+   vendorHash = "sha256-TJCtgNf56A1U0EbV5gXjTro+YudVBRWiSZoBC3nJxnE=";

@@ -1,15 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-meta: 0.3.0 -> 0.3.1
-Date: Fri, 17 May 2024 07:11:46 +0000
-Message-ID: <312349.merged.1715929906@nixpkgs.nixlore.dev>
-In-Reply-To: <312349@nixpkgs.nixlore.dev>
-References: <312349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-signal: 0.6.0 -> 0.6.1
+Date: Fri, 17 May 2024 07:12:06 +0000
+Message-ID: <312347.merged.1715929926@nixpkgs.nixlore.dev>
+In-Reply-To: <312347@nixpkgs.nixlore.dev>
+References: <312347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312347
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fee04f833e94cb0acb822962acf0fcf2a2730c6a.
+Merged into master as a7f327ad20321096f6b0482428b63d72778bc867.

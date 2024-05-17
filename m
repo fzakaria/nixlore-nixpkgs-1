@@ -1,69 +1,51 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python312Packages.raincloudy [upstream?]
-Date: Fri, 17 May 2024 08:13:05 +0000
-Message-ID: <312391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.goodwe: 0.4.1 -> 0.4.2
+Date: Fri, 17 May 2024 08:13:36 +0000
+Message-ID: <312392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312391
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312392
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/marcelblijleven/goodwe/compare/refs/tags/v0.4.1...v0.4.2
 
-Steps to reproduce the behavior:
-1. build python312Packages.raincloudy
+Changelog: https://github.com/marcelblijleven/goodwe/releases/tag/v0.4.2
 
-### Build log
-```
-============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-8.1.1, pluggy-1.4.0
-rootdir: /build/source
-configfile: setup.cfg
-testpaths: tests
-plugins: asyncio-0.23.6, aiohttp-1.0.5, requests-mock-1.12.1
-asyncio: mode=Mode.STRICT
-collected 13 items / 9 errors / 3 deselected / 10 selected
+## Description of changes
 
-==================================== ERRORS ====================================
-_____________________ ERROR collecting tests/test_base.py ______________________
-ImportError while importing test module '/build/source/tests/test_base.py'.
-Hint: make sure your test modules/packages have valid Python names.
-Traceback:
-/nix/store/73fmjgr5khqi62zmpjhjkmggyra0sxmq-python3-3.12.3/lib/python3.12/importlib/__init__.py:90: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-tests/test_base.py:3: in <module>
-    import imp
-E   ModuleNotFoundError: No module named 'imp'
-....
-```
-It seems it's related to building the test suite of `raincloudy`.
+## Things done
 
-### Additional context
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The package imports `imp` which appears to be deprecated from `python >= 3.12`.
-Building from current `nixos-unstable`.
-
-Appears to be an upstream bug, [issue filed](https://github.com/vanstinator/raincloudy/issues/65).
-
-### Notify maintainers
-
-@fabaff
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/312391
+GitHub: https://github.com/NixOS/nixpkgs/pull/312392
+base-commit: 0b0c9449a5c3726abf8c5a709dce091457ce9d0a

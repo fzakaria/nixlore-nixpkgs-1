@@ -1,50 +1,247 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imgbrd-grabber: 7.10.0 -> 7.12.2
-Date: Fri, 17 May 2024 14:02:29 +0000
-Message-ID: <312447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imgbrd-grabber: 7.10.0 -> 7.12.2
+Date: Fri, 17 May 2024 14:02:30 +0000
+Message-ID: <312447.patch.31c78cbfe6e2@nixpkgs.nixlore.dev>
+In-Reply-To: <312447@nixpkgs.nixlore.dev>
+References: <312447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312447/commits/31c78cbfe6e22864ce1edf47b398ce5b92989c6a
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #312422
-
-Also removed entry from `top-level` package folder and moved it to `pkgs/by-name` folder accordingly to the newer schema
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/imgbrd-grabber/default.nix       | 100 ------------------
+ pkgs/by-name/im/imgbrd-grabber/package.nix    | 100 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 100 insertions(+), 102 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/imgbrd-grabber/default.nix
+ create mode 100644 pkgs/by-name/im/imgbrd-grabber/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312447
-base-commit: 6c75b09691e03459c6b070b1277592d8982d0692
+diff --git a/pkgs/applications/graphics/imgbrd-grabber/default.nix b/pkgs/applications/graphics/imgbrd-grabber/default.nix
+deleted file mode 100644
+index 72d9d9cc1e01..000000000000
+--- a/pkgs/applications/graphics/imgbrd-grabber/default.nix
++++ /dev/null
+@@ -1,100 +0,0 @@
+-{ lib
+-, stdenv
+-, cmake
+-, fetchFromGitHub
+-, wrapQtAppsHook
+-, qtmultimedia
+-, qttools
+-, qtdeclarative
+-, qtnetworkauth
+-, qtbase
+-, makeWrapper
+-, catch2
+-, nodejs
+-, libpulseaudio
+-, openssl
+-, rsync
+-, typescript
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "imgbrd-grabber";
+-  version = "7.10.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "Bionus";
+-    repo = "imgbrd-grabber";
+-    rev = "v${version}";
+-    sha256 = "sha256-AT6pN2do0LlH6xAXKcFQv+oderD88/EiG1JnCw6kOOg=";
+-    fetchSubmodules = true;
+-  };
+-
+-  buildInputs = [
+-    openssl
+-    libpulseaudio
+-    typescript
+-  ];
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    qtmultimedia
+-    qtbase
+-    qtdeclarative
+-    qttools
+-    qtnetworkauth
+-    nodejs
+-    cmake
+-    wrapQtAppsHook
+-  ];
+-
+-  extraOutputsToLink = [ "doc" ];
+-
+-  postPatch = ''
+-    # the package.sh script provides some install helpers
+-    # using this might make it easier to maintain/less likely for the
+-    # install phase to fail across version bumps
+-    patchShebangs ./scripts/package.sh
+-
+-    # ensure the script uses the rsync package from nixpkgs
+-    substituteInPlace ../scripts/package.sh --replace "rsync" "${rsync}/bin/rsync"
+-
+-
+-    # the npm build step only runs typescript
+-    # run this step directly so it doesn't try and fail to download the unnecessary node_modules, etc.
+-    substituteInPlace ./sites/CMakeLists.txt --replace "npm install" "npm run build"
+-
+-    # remove the vendored catch2
+-    rm -rf tests/src/vendor/catch
+-
+-    # link the catch2 sources from nixpkgs
+-    ln -sf ${catch2.src} tests/src/vendor/catch
+-  '';
+-
+-  preBuild = ''
+-    export HOME=$TMPDIR
+-  '';
+-
+-  postInstall = ''
+-    # move the binaries to the share/Grabber folder so
+-    # some relative links can be resolved (e.g. settings.ini)
+-    mv $out/bin/* $out/share/Grabber/
+-
+-    cd ../..
+-    # run the package.sh with $out/share/Grabber as the $APP_DIR
+-    sh ./scripts/package.sh $out/share/Grabber
+-
+-    # add symlinks for the binaries to $out/bin
+-    ln -s $out/share/Grabber/Grabber $out/bin/Grabber
+-    ln -s $out/share/Grabber/Grabber-cli $out/bin/Grabber-cli
+-  '';
+-
+-  sourceRoot = "${src.name}/src";
+-
+-  meta = with lib; {
+-    description = "Very customizable imageboard/booru downloader with powerful filenaming features";
+-    license = licenses.asl20;
+-    homepage = "https://bionus.github.io/imgbrd-grabber/";
+-    mainProgram = "Grabber";
+-    maintainers = [ maintainers.evanjs ];
+-  };
+-}
+diff --git a/pkgs/by-name/im/imgbrd-grabber/package.nix b/pkgs/by-name/im/imgbrd-grabber/package.nix
+new file mode 100644
+index 000000000000..a3f083633bbe
+--- /dev/null
++++ b/pkgs/by-name/im/imgbrd-grabber/package.nix
+@@ -0,0 +1,100 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  fetchFromGitHub,
++  makeWrapper,
++  catch2,
++  nodejs,
++  libpulseaudio,
++  openssl,
++  rsync,
++  typescript,
++  qt6,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "imgbrd-grabber";
++  version = "7.12.2";
++
++  src = fetchFromGitHub {
++    owner = "Bionus";
++    repo = "imgbrd-grabber";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-6XfIaASfbvdPovtdDEJtsk4pEL4Dhmyq8ml4X7KZ4DE=";
++    fetchSubmodules = true;
++  };
++
++  buildInputs =
++    with qt6;
++    [
++      qtbase
++      qtdeclarative
++      qttools
++      qtnetworkauth
++      qtmultimedia
++    ]
++    ++ [
++      openssl
++      libpulseaudio
++      typescript
++      nodejs
++    ];
++
++  nativeBuildInputs = [
++    makeWrapper
++    qt6.wrapQtAppsHook
++    cmake
++  ];
++
++  extraOutputsToLink = [ "doc" ];
++
++  preBuild = ''
++    export HOME=$TMPDIR
++
++    # the package.sh script provides some install helpers
++    # using this might make it easier to maintain/less likely for the
++    # install phase to fail across version bumps
++    patchShebangs ../scripts/package.sh
++  '';
++
++  postPatch = ''
++
++    # ensure the script uses the rsync package from nixpkgs
++    substituteInPlace ../scripts/package.sh --replace-fail "rsync" "${lib.getExe rsync}"
++
++
++    # the npm build step only runs typescript
++    # run this step directly so it doesn't try and fail to download the unnecessary node_modules, etc.
++    substituteInPlace ./sites/CMakeLists.txt --replace-fail "npm install" "npm run build"
++
++    # link the catch2 sources from nixpkgs
++    ln -sf ${catch2.src} tests/src/
++  '';
++
++  postInstall = ''
++    # move the binaries to the share/Grabber folder so
++    # some relative links can be resolved (e.g. settings.ini)
++    mv $out/bin/* $out/share/Grabber/
++
++    cd ../..
++    # run the package.sh with $out/share/Grabber as the $APP_DIR
++    sh ./scripts/package.sh $out/share/Grabber
++
++    # add symlinks for the binaries to $out/bin
++    ln -s $out/share/Grabber/Grabber $out/bin/Grabber
++    ln -s $out/share/Grabber/Grabber-cli $out/bin/Grabber-cli
++  '';
++
++  sourceRoot = "${finalAttrs.src.name}/src";
++
++  meta = {
++    description = "Very customizable imageboard/booru downloader with powerful filenaming features";
++    license = lib.licenses.asl20;
++    homepage = "https://bionus.github.io/imgbrd-grabber/";
++    mainProgram = "Grabber";
++    maintainers = with lib.maintainers; [
++      evanjs
++      luftmensch-luftmensch
++    ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 160b65391fea..1b665ba936db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31925,8 +31925,6 @@ with pkgs;
+ 
+   img2pdf = with python3Packages; toPythonApplication img2pdf;
+ 
+-  imgbrd-grabber = qt5.callPackage ../applications/graphics/imgbrd-grabber { };
+-
+   imgcat = callPackage ../applications/graphics/imgcat { };
+ 
+   img-cat = callPackage ../applications/graphics/img-cat { };

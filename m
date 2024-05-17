@@ -1,34 +1,41 @@
-From: "emilylange" <git@emilylange.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] google-chrome: add jnsgruk as maintainer
-Date: Fri, 17 May 2024 15:54:35 +0000
-Message-ID: <312467.patch.88b2943e4ae9@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] discord: 0.0.51 -> 0.0.52
+Date: Fri, 17 May 2024 15:54:36 +0000
+Message-ID: <312467.patch.dbea95ec6062@nixpkgs.nixlore.dev>
 In-Reply-To: <312467@nixpkgs.nixlore.dev>
 References: <312467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/88b2943e4ae92068b9b46452444da559661f7983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/dbea95ec606293b36e99afa6395842adace9df73
 X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They signaled interest in issue 306010.
-
-(cherry picked from commit 1f88e2fa146c93330846958f95905e3a0d4d9cd3)
+(cherry picked from commit 31b789ce8544f66b1cdce6633648cfce28dd0a7d)
 ---
- pkgs/applications/networking/browsers/google-chrome/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 9105590fcc1e..8abb0f8f3ae8 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -147,7 +147,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.google.com/chrome/browser/";
-     license = licenses.unfree;
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ jnsgruk ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "google-chrome-stable";
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 6abe9c54417a..72af2fc48258 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -2,7 +2,7 @@
+ let
+   versions =
+     if stdenv.isLinux then {
+-      stable = "0.0.51";
++      stable = "0.0.52";
+       ptb = "0.0.81";
+       canary = "0.0.369";
+       development = "0.0.17";
+@@ -17,7 +17,7 @@ let
+     x86_64-linux = {
+       stable = fetchurl {
+         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-        hash = "sha256-w8zLeaqJXdbI67X/UDxSLQxZei5eraa/BkMZa+GDpYk=";
++        hash = "sha256-5cJzedEuxdGizgUenB+DjFf+MwYk8uTH4tjiWzur+q8=";
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";

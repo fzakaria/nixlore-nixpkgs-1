@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: 2024.5.3 -> 2024.5.4
-Date: Fri, 17 May 2024 17:15:56 +0000
-Message-ID: <312454.merged.1715966156@nixpkgs.nixlore.dev>
-In-Reply-To: <312454@nixpkgs.nixlore.dev>
-References: <312454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_typst_0.11.0_=E2=86=92_0.11.1?=
+Date: Fri, 17 May 2024 17:16:08 +0000
+Message-ID: <312482.c2118040983@nixpkgs.nixlore.dev>
+In-Reply-To: <312482@nixpkgs.nixlore.dev>
+References: <312482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312454
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312482#issuecomment-2118040983
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4f2d1af23e5fdba0baf6a8bd88ea6bf0bce8010.
+> Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+No you did not.

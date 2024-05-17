@@ -1,17 +1,27 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-features-manager: init at 0.8.0
-Date: Fri, 17 May 2024 15:47:16 +0000
-Message-ID: <312464.r2063792089@nixpkgs.nixlore.dev>
-In-Reply-To: <312464@nixpkgs.nixlore.dev>
-References: <312464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plymouth-matrix-theme: init at 0.1.0-unstable-19-02-2017
+Date: Fri, 17 May 2024 15:48:24 +0000
+Message-ID: <312459.rc1605221638@nixpkgs.nixlore.dev>
+In-Reply-To: <312459.rc1605216476@nixpkgs.nixlore.dev>
+References: <312459@nixpkgs.nixlore.dev> <312459.rc1605216476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312464#pullrequestreview-2063792089
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312459#discussion_r1605221638
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pl/plymouth-matrix-theme/package.nix b/pkgs/by-name/pl/plymouth-matrix-theme/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    rm README.rst LICENSE Makefile
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/plymouth/themes/matrix
+> +    cp * $out/share/plymouth/themes/matrix
+> +    find $out/share/plymouth/themes/ -name \*.plymouth -exec sed -i "s@\/usr\/@$out\/@" {} \;
+> +  '';
 
-Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>
+Oh thanks!

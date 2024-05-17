@@ -1,19 +1,63 @@
-From: "mrkline" <mrkline@users.noreply.github.com>
+From: "Matt Kline" <mkline@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] nixos/snapper: Add peristentTimer option to config
-Date: Fri, 17 May 2024 23:39:44 +0000
-Message-ID: <312549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/snapper: Add persistentTimer option to config
+Date: Fri, 17 May 2024 23:39:45 +0000
+Message-ID: <312549.patch.81985918248d@nixpkgs.nixlore.dev>
+In-Reply-To: <312549@nixpkgs.nixlore.dev>
+References: <312549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312549/commits/81985918248d631712b5d6bf2c00018fb1136816
 X-GitHub-Login: mrkline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Defaults to false, but allows users to enable it for machines that aren't on persistently (e.g., laptops, home PCs).
+Defaults to false, but allows users to enable it for machines that
+aren't on persistently (e.g., laptops, home PCs).
 
-Backport of 2c55e03 (#306909) but using `lib.mdDoc` to be consistent with the rest of the options on this branch.
+Backport of #306909
 
+(cherry picked from commit ff0f4540c088913db38d9a5006b4a85e768c9ae5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/312549
-base-commit: f88df4bf25b729d78712c441fb0910f7085e9395
+ nixos/modules/services/misc/snapper.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+index 569433c3c71d..4dd6a2d76ee1 100644
+--- a/nixos/modules/services/misc/snapper.nix
++++ b/nixos/modules/services/misc/snapper.nix
+@@ -103,6 +103,18 @@ in
+       '';
+     };
+ 
++    persistentTimer = mkOption {
++      default = false;
++      type = types.bool;
++      example = true;
++      description = ''
++        Set the `persistentTimer` option for the
++        {manpage}`systemd.timer(5)`
++        which triggers the snapshot immediately if the last trigger
++        was missed (e.g. if the system was powered down).
++      '';
++    };
++
+     cleanupInterval = mkOption {
+       type = types.str;
+       default = "1d";
+@@ -198,7 +210,14 @@ in
+       inherit documentation;
+       requires = [ "local-fs.target" ];
+       serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --timeline";
+-      startAt = cfg.snapshotInterval;
++    };
++
++    systemd.timers.snapper-timeline = {
++      wantedBy = [ "timers.target" ];
++      timerConfig = {
++        Persistent = cfg.persistentTimer;
++        OnCalendar = cfg.snapshotInterval;
++      };
+     };
+ 
+     systemd.services.snapper-cleanup = {

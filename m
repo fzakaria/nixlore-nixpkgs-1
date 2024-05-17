@@ -1,49 +1,165 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] blockattack: 2.8.0 -> 2.9.0
-Date: Fri, 17 May 2024 18:21:36 +0000
-Message-ID: <312500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] blockattack: migrate to by-name
+Date: Fri, 17 May 2024 18:21:37 +0000
+Message-ID: <312500.patch.446bb88bb076@nixpkgs.nixlore.dev>
+In-Reply-To: <312500@nixpkgs.nixlore.dev>
+References: <312500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312500/commits/446bb88bb07644bc588dece492b46d5aeb67e573
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/310462
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bl/blockattack/package.nix | 59 +++++++++++++++++++++++++
+ pkgs/games/blockattack/default.nix      | 59 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 59 insertions(+), 61 deletions(-)
+ create mode 100644 pkgs/by-name/bl/blockattack/package.nix
+ delete mode 100644 pkgs/games/blockattack/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312500
-base-commit: d8bf28208e331f929cd2c5a6d133b26181167bb4
+diff --git a/pkgs/by-name/bl/blockattack/package.nix b/pkgs/by-name/bl/blockattack/package.nix
+new file mode 100644
+index 000000000000..d59b93ae600c
+--- /dev/null
++++ b/pkgs/by-name/bl/blockattack/package.nix
+@@ -0,0 +1,59 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, SDL2
++, SDL2_image
++, SDL2_mixer
++, SDL2_ttf
++, boost
++, cmake
++, gettext
++, physfs
++, pkg-config
++, zip
++}:
++
++stdenv.mkDerivation rec {
++  pname = "blockattack";
++  version = "2.8.0";
++
++  src = fetchFromGitHub {
++    owner = "blockattack";
++    repo = "blockattack-game";
++    rev = "v${version}";
++    hash = "sha256-2oKesdr2eNZhDlGrFRiH5/8APFkGJfxPCNvzFoIumdQ=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    gettext
++    zip
++  ];
++
++  buildInputs = [
++    SDL2
++    SDL2_image
++    SDL2_mixer
++    SDL2_ttf
++    SDL2_ttf
++    boost
++    physfs
++  ];
++
++  preConfigure = ''
++    patchShebangs packdata.sh source/misc/translation/*.sh
++    chmod +x ./packdata.sh
++    ./packdata.sh
++  '';
++
++  meta = with lib; {
++    homepage = "https://blockattack.net/";
++    description = "An open source clone of Panel de Pon (aka Tetris Attack)";
++    mainProgram = "blockattack";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.unix;
++    broken = stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/games/blockattack/default.nix b/pkgs/games/blockattack/default.nix
+deleted file mode 100644
+index d59b93ae600c..000000000000
+--- a/pkgs/games/blockattack/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, SDL2
+-, SDL2_image
+-, SDL2_mixer
+-, SDL2_ttf
+-, boost
+-, cmake
+-, gettext
+-, physfs
+-, pkg-config
+-, zip
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "blockattack";
+-  version = "2.8.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "blockattack";
+-    repo = "blockattack-game";
+-    rev = "v${version}";
+-    hash = "sha256-2oKesdr2eNZhDlGrFRiH5/8APFkGJfxPCNvzFoIumdQ=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    gettext
+-    zip
+-  ];
+-
+-  buildInputs = [
+-    SDL2
+-    SDL2_image
+-    SDL2_mixer
+-    SDL2_ttf
+-    SDL2_ttf
+-    boost
+-    physfs
+-  ];
+-
+-  preConfigure = ''
+-    patchShebangs packdata.sh source/misc/translation/*.sh
+-    chmod +x ./packdata.sh
+-    ./packdata.sh
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://blockattack.net/";
+-    description = "An open source clone of Panel de Pon (aka Tetris Attack)";
+-    mainProgram = "blockattack";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.unix;
+-    broken = stdenv.isDarwin;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f6c9407956f..8a3ea78b071e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36254,8 +36254,6 @@ with pkgs;
+ 
+   ballerburg = callPackage ../games/ballerburg { } ;
+ 
+-  blockattack = callPackage ../games/blockattack { } ;
+-
+   colobot = callPackage ../games/colobot { };
+ 
+   corsix-th = callPackage ../games/corsix-th { };

@@ -1,71 +1,49 @@
-From: "PowerUser64" <blake@blakenorth.net>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.compiler-nvim: init at 2024-04-25
-Date: Fri, 17 May 2024 09:49:35 +0000
-Message-ID: <312410.patch.d16d00160044@nixpkgs.nixlore.dev>
-In-Reply-To: <312410@nixpkgs.nixlore.dev>
-References: <312410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libratbag: fix ratbagctl execution
+Date: Fri, 17 May 2024 09:50:09 +0000
+Message-ID: <312411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312410/commits/d16d0016004452d81178f2da7c92686a1e8e48c9
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312411
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gaetan Lepage <gaetan@glepage.com>
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix  |  5 +++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 3 files changed, 18 insertions(+)
+It requires gobject-introspection, don't ask me why a CLI has any need for that.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 1f59cc3e3541..26c3fc823ceb 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -17311,5 +17311,17 @@ final: prev:
-     meta.homepage = "https://github.com/jhradilek/vim-snippets/";
-   };
- 
-+  compiler-nvim = buildVimPlugin {
-+    pname = "compiler-nvim";
-+    version = "2024-04-26";
-+    src = fetchFromGitHub {
-+      owner = "Zeioth";
-+      repo = "compiler.nvim";
-+      rev = "cb14acd32ba9ea09d01bbe3493aefdc59b68965c";
-+      sha256 = "sha256-YZyT5B0nk9LxaEA5ntuKPs7yf/Ix7zs3f6N3UOc9AIU=";
-+    };
-+    meta.homepage = "https://github.com/Zeioth/compiler.nvim/";
-+  };
-+
- 
- }
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index c3711bd412fe..aff8c682e917 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -425,6 +425,11 @@
-     dependencies = with self; [ plenary-nvim ];
-   };
- 
-+  compiler-nvim = super.compiler-nvim.overrideAttrs {
-+    dependencies = [ self.overseer-nvim ];
-+    nvimRequireCheck = "compiler";
-+  };
-+
-   completion-buffers = super.completion-buffers.overrideAttrs {
-     dependencies = with self; [ completion-nvim ];
-   };
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index acdd809e5438..f5c956adc5b3 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -202,6 +202,7 @@ https://github.com/tzachar/compe-tabnine/,,
- https://github.com/tamago324/compe-zsh/,,
- https://github.com/xeluxee/competitest.nvim/,HEAD,
- https://github.com/krady21/compiler-explorer.nvim/,HEAD,
-+https://github.com/Zeioth/compiler.nvim/,HEAD,
- https://github.com/steelsojka/completion-buffers/,,
- https://github.com/nvim-lua/completion-nvim/,,
- https://github.com/aca/completion-tabnine/,,
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312411
+base-commit: a66227934cb19c2eb4698ba762bbc8c2d89b0ef4

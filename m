@@ -1,36 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plymouth-matrix-theme: init at 0.1.0-unstable-19-02-2017
-Date: Fri, 17 May 2024 15:44:24 +0000
-Message-ID: <312459.rc1605216476@nixpkgs.nixlore.dev>
-In-Reply-To: <312459.patch.faf799b9d200@nixpkgs.nixlore.dev>
-References: <312459@nixpkgs.nixlore.dev> <312459.patch.faf799b9d200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] microcodeIntel: 20240312 -> 20240514
+Date: Fri, 17 May 2024 15:45:53 +0000
+Message-ID: <312466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312459#discussion_r1605216476
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312466
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plymouth-matrix-theme/package.nix b/pkgs/by-name/pl/plymouth-matrix-theme/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    rm README.rst LICENSE Makefile
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/plymouth/themes/matrix
-> +    cp * $out/share/plymouth/themes/matrix
-> +    find $out/share/plymouth/themes/ -name \*.plymouth -exec sed -i "s@\/usr\/@$out\/@" {} \;
-> +  '';
+Bot-based backport to `release-23.11`, triggered by a label in #311717.
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-    mkdir -p $out/share/plymouth/themes/matrix
-    cp * $out/share/plymouth/themes/matrix
-    find $out/share/plymouth/themes/ -name \*.plymouth -exec sed -i "s@\/usr\/@$out\/@" {} \;
-    runHook postInstall
-  '';
-```
-Whenever overwriting the `installPhase` directly, install hooks are necessary.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312466
+base-commit: bacb8503d3a51d9e9b52e52a1ba45e2c380ad07d

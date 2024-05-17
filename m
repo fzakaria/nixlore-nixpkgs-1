@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fw-ectool: unstable-2022-12-03 -> 0-unstable-2024-04-23, switch upstream
-Date: Fri, 17 May 2024 22:12:11 +0000
-Message-ID: <312063.merged.1715983931@nixpkgs.nixlore.dev>
-In-Reply-To: <312063@nixpkgs.nixlore.dev>
-References: <312063@nixpkgs.nixlore.dev>
+Subject: Re: samsung-unified-linux-driver hash mismatch
+Date: Fri, 17 May 2024 22:14:02 +0000
+Message-ID: <312209.c2118441294@nixpkgs.nixlore.dev>
+In-Reply-To: <312209@nixpkgs.nixlore.dev>
+References: <312209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312063
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312209#issuecomment-2118441294
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61413b78a545d95bdc08d3143719b7fcb1565572.
+Can you try over https?

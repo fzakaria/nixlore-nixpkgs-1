@@ -1,15 +1,39 @@
-From: "crftbt" <crftbt@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] Merge pull request #308571 from NixOS/backport-290499-to-release-23.11
-Date: Fri, 17 May 2024 15:54:13 +0000
-Message-ID: <312467.patch.7b40057fe86d@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] rectangle: 0.76 -> 0.77
+Date: Fri, 17 May 2024 15:54:14 +0000
+Message-ID: <312467.patch.f9a3752e6d34@nixpkgs.nixlore.dev>
 In-Reply-To: <312467@nixpkgs.nixlore.dev>
 References: <312467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/7b40057fe86d3eb15071febeb593f03686b79c17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/f9a3752e6d34fcbd43e986b8aa7217404406c58f
 X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7b40057fe86d3eb15071febeb593f03686b79c17 is a merge and has no patch of its own.]
+Diff: https://github.com/rxhanson/Rectangle/compare/v0.76..v0.77
+Changelog: https://github.com/rxhanson/Rectangle/releases/tag/v0.77
+(cherry picked from commit c980864f86473d55b5de97b941fa8f4d11eadf1a)
+---
+ pkgs/os-specific/darwin/rectangle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/rectangle/default.nix b/pkgs/os-specific/darwin/rectangle/default.nix
+index 0ada82d0e758..ca83bb7db4c0 100644
+--- a/pkgs/os-specific/darwin/rectangle/default.nix
++++ b/pkgs/os-specific/darwin/rectangle/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "rectangle";
+-  version = "0.76";
++  version = "0.77";
+ 
+   src = fetchurl {
+     url = "https://github.com/rxhanson/Rectangle/releases/download/v${version}/Rectangle${version}.dmg";
+-    hash = "sha256-oHq5mLMWloi6Tf81rjcmUFGwIggtMdyLPqbD/gOzNHU=";
++    hash = "sha256-wViFngw6iwlOG7KsW+zqxjm9ZRJahscX0TYz7/7T5nw=";
+   };
+ 
+   sourceRoot = ".";

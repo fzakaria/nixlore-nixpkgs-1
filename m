@@ -1,16 +1,33 @@
-From: "alexeyabel" <alexeyabel@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jellyfin-web-10.9.1
-Date: Fri, 17 May 2024 12:30:09 +0000
-Message-ID: <312427.c2117493401@nixpkgs.nixlore.dev>
-In-Reply-To: <312427@nixpkgs.nixlore.dev>
-References: <312427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twm: 0.9.0 -> 0.9.1, add updateScript
+Date: Fri, 17 May 2024 12:31:10 +0000
+Message-ID: <312304.rc1604919699@nixpkgs.nixlore.dev>
+In-Reply-To: <312304.patch.73861211016f@nixpkgs.nixlore.dev>
+References: <312304@nixpkgs.nixlore.dev> <312304.patch.73861211016f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312427#issuecomment-2117493401
-X-GitHub-Login: alexeyabel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312304#discussion_r1604919699
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![Screenshot_20240517_142622](https://github.com/NixOS/nixpkgs/assets/17473656/6f6774ac-a291-46ab-b00f-1ac49b0cdd10)
-@eclairevoyant, thank you for the additional information. I don't entirely understand this graph. AFAICS the PR was merged two days ago. Is it still going through the hydra pipeline? What is the difference between _release-23.11_(green already) and _nixos-23.11_(still grey)?  What is the ETA until it is available in a 23.11 system?
+> diff --git a/pkgs/tools/misc/twm/default.nix b/pkgs/tools/misc/twm/default.nix
+> @@ -5,30 +5,33 @@
+> [...]
+> -  meta = with lib; {
+> -    description = "A customizable workspace manager for tmux";
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Customizable workspace manager for tmux";
+>      homepage = "https://github.com/vinnymeller/twm";
+>      changelog = "https://github.com/vinnymeller/twm/releases/tag/v${version}";
+
+Hint:
+```suggestion
+    changelog = "https://github.com/vinnymeller/twm/releases/tag/${src.rev}";
+```
+
+Because sometimes the upstream changes versioning scheme.
+Also it works when we use a release without its git tag.

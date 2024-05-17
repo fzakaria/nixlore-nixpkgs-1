@@ -1,54 +1,54 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] pantheon.xdg-desktop-portal-pantheon: 7.2.0 -> 8.0.0
-Date: Fri, 17 May 2024 14:13:55 +0000
-Message-ID: <312449.patch.35008ef1438b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] pantheon.pantheon-agent-polkit: 8.0.0 -> 8.0.1
+Date: Fri, 17 May 2024 14:13:56 +0000
+Message-ID: <312449.patch.541a663eb46a@nixpkgs.nixlore.dev>
 In-Reply-To: <312449@nixpkgs.nixlore.dev>
 References: <312449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/35008ef1438b1ddb6af26b766ec32be44d97412e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/541a663eb46adccaec5ff51e5393623270bbc0fd
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/portals/compare/7.2.0...8.0.0
+https://github.com/elementary/pantheon-agent-polkit/compare/8.0.0...8.0.1
 ---
- .../services/xdg-desktop-portal-pantheon/default.nix        | 6 ++++--
+ .../pantheon/services/pantheon-agent-polkit/default.nix     | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-index f863d509204d..ce9f84cd88ff 100644
---- a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-@@ -11,19 +11,20 @@
+diff --git a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
+index e427bfc2fea5..a709b79846f1 100644
+--- a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
++++ b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
+@@ -10,19 +10,20 @@
+ , libadwaita
+ , libgee
  , granite7
- , gsettings-desktop-schemas
- , gtk4
 +, pantheon-wayland
- , systemd
- , xorg
+ , polkit
+ , wrapGAppsHook4
  }:
  
  stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-pantheon";
--  version = "7.2.0";
-+  version = "8.0.0";
+   pname = "pantheon-agent-polkit";
+-  version = "8.0.0";
++  version = "8.0.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "portals";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-0pXb4GPUThHfe0mCqoYuQzMgRCeejsEI3fK7PxjrtJM=";
-+    sha256 = "sha256-pf7xQwsBRjjyOMUPe7fJp1vOhhBmuXJ6Uf4YosxbHtw=";
+-    hash = "sha256-Hm4vEubj2VjObD2t7wBHGrjnp6Nza6Ze7AOcJ0n5Dmc=";
++    hash = "sha256-qqeB8SLuES/KoK7ycQ2J1YBA07HITovdnO8kSsrVcfs=";
    };
  
    nativeBuildInputs = [
-@@ -39,6 +40,7 @@ stdenv.mkDerivation rec {
-     granite7
-     gsettings-desktop-schemas
+@@ -38,6 +39,7 @@ stdenv.mkDerivation rec {
      gtk4
+     libadwaita
+     libgee
 +    pantheon-wayland
-     systemd
-     xorg.libX11
+     polkit
    ];
+ 

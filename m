@@ -1,54 +1,74 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "haras-unicorn" <haras-unicorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsa-scarlett-gui: fix path of alsactl
-Date: Fri, 17 May 2024 21:45:59 +0000
-Message-ID: <312526.patch.bec5a224aff6@nixpkgs.nixlore.dev>
-In-Reply-To: <312526@nixpkgs.nixlore.dev>
-References: <312526@nixpkgs.nixlore.dev>
+Subject: Package request: bend
+Date: Fri, 17 May 2024 21:53:43 +0000
+Message-ID: <312527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312526/commits/bec5a224aff6db4b75d6494b6e4e0df5295ba887
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312527
+X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/audio/alsa-scarlett-gui/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/audio/alsa-scarlett-gui/default.nix b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
-index 9504a5e9521b..05c409ed72ea 100644
---- a/pkgs/applications/audio/alsa-scarlett-gui/default.nix
-+++ b/pkgs/applications/audio/alsa-scarlett-gui/default.nix
-@@ -16,22 +16,28 @@ stdenv.mkDerivation rec {
- 
-   src = fetchFromGitHub {
-     owner = "geoffreybennett";
--    repo = pname;
-+    repo = "alsa-scarlett-gui";
-     rev = version;
--    sha256 = "sha256-+74JRQn2xwgPHZSrp5b+uny0+aLnsFvx/cOKIdj4J40=";
-+    hash = "sha256-+74JRQn2xwgPHZSrp5b+uny0+aLnsFvx/cOKIdj4J40=";
-   };
- 
-   NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated-declarations" ];
- 
-   makeFlags = [ "DESTDIR=\${out}" "PREFIX=''" ];
-   sourceRoot = "${src.name}/src";
-+
-+  postPatch = ''
-+    substituteInPlace file.c \
-+      --replace-fail "/usr/sbin/alsactl" "${alsa-utils}/bin/alsactl"
-+  '';
-+
-   nativeBuildInputs = [ pkg-config wrapGAppsHook4 makeWrapper ];
-   buildInputs = [ gtk4 alsa-lib openssl ];
-   postInstall = ''
-     wrapProgram $out/bin/alsa-scarlett-gui --prefix PATH : ${lib.makeBinPath [ alsa-utils ]}
- 
-     substituteInPlace $out/share/applications/vu.b4.alsa-scarlett-gui.desktop \
--      --replace "Exec=/bin/alsa-scarlett-gui" "Exec=$out/bin/alsa-scarlett-gui"
-+      --replace-fail "Exec=/bin/alsa-scarlett-gui" "Exec=$out/bin/alsa-scarlett-gui"
-   '';
- 
-   # causes redefinition of _FORTIFY_SOURCE
+Bend is a massively parallel, high-level programming language.
+
+**Metadata**
+
+* homepage URL: https://github.com/HigherOrderCO/bend
+* source URL: https://github.com/HigherOrderCO/bend
+* license: apache 2.0
+* platforms: unix, linux, darwin
+
+---
+
+was able to get it compiling with this:
+
+```nix
+pkgs.rustPlatform.buildRustPackage rec {
+  pname = "bend";
+  version = "0.2.7";
+
+  src = pkgs.fetchFromGitHub {
+    owner = "higherorderco";
+    repo = pname;
+    rev = version;
+    hash = "sha256-yQI+p3PT1Czruc8+OZ/lZLAkBjkchkRw/OoGCYxHTDY=";
+  };
+
+  # NOTE: broken tests - something with hvm calls
+  doCheck = false;
+
+  cargoHash = "sha256-YPPBtgxqfoKnGb77m/CUYQ7+vVgL5MHhJ8I3TQ1rqK8=";
+
+  buildInputs = [ pkgs.hvm ];
+
+  RUSTC_BOOTSTRAP = true;
+
+  meta = {
+    description = "A massively parallel, high-level programming language";
+    homepage = "https://github.com/HigherOrderCO/bend";
+    license = pkgs.lib.licenses.asl20;
+  };
+};
+```
+
+but when i run it like `bend run tmp.bend` (tmp.bend exists) i get this:
+
+```
+Errors:
+While running hvm: No such file or directory (os error 2)
+```
+
+thought the hvm build input would fix that but no
+
+hopefully im just being stupid somehow
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312527

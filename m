@@ -1,19 +1,17 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] svd2rust: 0.33.2 -> 0.33.3
-Date: Fri, 17 May 2024 06:50:52 +0000
-Message-ID: <312362.c2116872760@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 06:50:56 +0000
+Message-ID: <312362.r2062464055@nixpkgs.nixlore.dev>
 In-Reply-To: <312362@nixpkgs.nixlore.dev>
 References: <312362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312362#issuecomment-2116872760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312362#pullrequestreview-2062464055
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- svd2rust
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

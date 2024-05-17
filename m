@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/screen: fix assertion to actually execute, by moving it outside of mkIf.
-Date: Fri, 17 May 2024 08:26:10 +0000
-Message-ID: <312210.r2062648607@nixpkgs.nixlore.dev>
-In-Reply-To: <312210@nixpkgs.nixlore.dev>
-References: <312210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cp2k, pythonPackages.gpaw: improve closure size
+Date: Fri, 17 May 2024 08:28:50 +0000
+Message-ID: <312164.r2062655789@nixpkgs.nixlore.dev>
+In-Reply-To: <312164@nixpkgs.nixlore.dev>
+References: <312164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312210#pullrequestreview-2062648607
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312164#pullrequestreview-2062655789
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>

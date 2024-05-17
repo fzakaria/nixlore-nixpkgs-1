@@ -1,17 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocm{5,6}: use elfutils instead of abandoned libelf
-Date: Fri, 17 May 2024 16:45:35 +0000
-Message-ID: <311442.c2117989290@nixpkgs.nixlore.dev>
-In-Reply-To: <311442@nixpkgs.nixlore.dev>
-References: <311442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icomoon-feather: init at 0-unstable-2024-05-12
+Date: Fri, 17 May 2024 16:50:02 +0000
+Message-ID: <311170.r2063965251@nixpkgs.nixlore.dev>
+In-Reply-To: <311170@nixpkgs.nixlore.dev>
+References: <311170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311442#issuecomment-2117989290
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311170#pullrequestreview-2063965251
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovesegfault other than build and the check phases of the artifacts, no, as I do not have a Radeon card.
+Approved.
 
-I haven't found a regression in these transformations to date -- see the linked issue for all the previous PRs in the same vein -- giving me a lot of faith that this too will work. But testing the actual product is worth it, and I'm fine delaying until such a test is done.
+LGTM
+
+Reviewed-by: Misterio77 <Misterio77@users.noreply.github.com>

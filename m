@@ -1,52 +1,54 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] pantheon.elementary-notifications: 7.0.1 -> 8.0.0
-Date: Fri, 17 May 2024 14:13:54 +0000
-Message-ID: <312449.patch.1d6cf41b08dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] pantheon.xdg-desktop-portal-pantheon: 7.2.0 -> 8.0.0
+Date: Fri, 17 May 2024 14:13:55 +0000
+Message-ID: <312449.patch.35008ef1438b@nixpkgs.nixlore.dev>
 In-Reply-To: <312449@nixpkgs.nixlore.dev>
 References: <312449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/1d6cf41b08dd03cdc287f201a004197cf0bde87c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/35008ef1438b1ddb6af26b766ec32be44d97412e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/notifications/compare/7.0.1...8.0.0
+https://github.com/elementary/portals/compare/7.2.0...8.0.0
 ---
- .../services/elementary-notifications/default.nix      | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../services/xdg-desktop-portal-pantheon/default.nix        | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-index f21115fd0dab..1de3853020f6 100644
---- a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
+index f863d509204d..ce9f84cd88ff 100644
+--- a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
++++ b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
+@@ -11,19 +11,20 @@
+ , granite7
+ , gsettings-desktop-schemas
+ , gtk4
++, pantheon-wayland
+ , systemd
+ , xorg
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "elementary-notifications";
--  version = "7.0.1";
+   pname = "xdg-desktop-portal-pantheon";
+-  version = "7.2.0";
 +  version = "8.0.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "notifications";
+     repo = "portals";
      rev = version;
--    sha256 = "sha256-of7Tw38yJAhHKICU3XxGwIOwqfUhrL7SGKqFd9Dps/I=";
-+    sha256 = "sha256-40STrDpMx1WFaTriJNrvkkbzAM0DeBaPdc8o8URItQI=";
+-    sha256 = "sha256-0pXb4GPUThHfe0mCqoYuQzMgRCeejsEI3fK7PxjrtJM=";
++    sha256 = "sha256-pf7xQwsBRjjyOMUPe7fJp1vOhhBmuXJ6Uf4YosxbHtw=";
    };
  
    nativeBuildInputs = [
-@@ -44,12 +44,6 @@ stdenv.mkDerivation rec {
-     libhandy
+@@ -39,6 +40,7 @@ stdenv.mkDerivation rec {
+     granite7
+     gsettings-desktop-schemas
+     gtk4
++    pantheon-wayland
+     systemd
+     xorg.libX11
    ];
- 
--  postPatch = ''
--    # https://github.com/elementary/notifications/issues/222
--    substituteInPlace src/FdoActionGroup.vala \
--      --replace-fail "out VariantType" "out unowned VariantType"
--  '';
--
-   passthru = {
-     updateScript = nix-update-script { };
-   };

@@ -1,39 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "crftbt" <crftbt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] rectangle: 0.76 -> 0.77
-Date: Fri, 17 May 2024 15:54:14 +0000
-Message-ID: <312467.patch.f9a3752e6d34@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] Merge pull request #308566 from NixOS/backport-290633-to-release-23.11
+Date: Fri, 17 May 2024 15:54:15 +0000
+Message-ID: <312467.patch.31cf6d1a2deb@nixpkgs.nixlore.dev>
 In-Reply-To: <312467@nixpkgs.nixlore.dev>
 References: <312467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/f9a3752e6d34fcbd43e986b8aa7217404406c58f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/31cf6d1a2debefa1e09ce45bb61e23394ff69ab9
 X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rxhanson/Rectangle/compare/v0.76..v0.77
-Changelog: https://github.com/rxhanson/Rectangle/releases/tag/v0.77
-(cherry picked from commit c980864f86473d55b5de97b941fa8f4d11eadf1a)
----
- pkgs/os-specific/darwin/rectangle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/darwin/rectangle/default.nix b/pkgs/os-specific/darwin/rectangle/default.nix
-index 0ada82d0e758..ca83bb7db4c0 100644
---- a/pkgs/os-specific/darwin/rectangle/default.nix
-+++ b/pkgs/os-specific/darwin/rectangle/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "rectangle";
--  version = "0.76";
-+  version = "0.77";
- 
-   src = fetchurl {
-     url = "https://github.com/rxhanson/Rectangle/releases/download/v${version}/Rectangle${version}.dmg";
--    hash = "sha256-oHq5mLMWloi6Tf81rjcmUFGwIggtMdyLPqbD/gOzNHU=";
-+    hash = "sha256-wViFngw6iwlOG7KsW+zqxjm9ZRJahscX0TYz7/7T5nw=";
-   };
- 
-   sourceRoot = ".";
+[nixlore: commit 31cf6d1a2debefa1e09ce45bb61e23394ff69ab9 is a merge and has no patch of its own.]

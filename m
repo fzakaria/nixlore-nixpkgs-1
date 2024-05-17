@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale-nginx-auth: 1.66.0 -> 1.66.3
-Date: Fri, 17 May 2024 17:03:35 +0000
-Message-ID: <312047.merged.1715965415@nixpkgs.nixlore.dev>
-In-Reply-To: <312047@nixpkgs.nixlore.dev>
-References: <312047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 9.13.0 -> 10.0.1
+Date: Fri, 17 May 2024 17:46:58 +0000
+Message-ID: <312051.r2064070813@nixpkgs.nixlore.dev>
+In-Reply-To: <312051@nixpkgs.nixlore.dev>
+References: <312051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312047
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312051#pullrequestreview-2064070813
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d502eeab026ee46bdea63703f5eff6b8c323314.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

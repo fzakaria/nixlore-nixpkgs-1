@@ -1,23 +1,17 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coreutils: Fix build on native FreeBSD
-Date: Fri, 17 May 2024 15:25:06 +0000
-Message-ID: <311764.rc1605192316@nixpkgs.nixlore.dev>
-In-Reply-To: <311764.rc1601201369@nixpkgs.nixlore.dev>
-References: <311764@nixpkgs.nixlore.dev> <311764.rc1601201369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcodeIntel: 20240312 -> 20240514
+Date: Fri, 17 May 2024 15:45:01 +0000
+Message-ID: <311717.r2063787427@nixpkgs.nixlore.dev>
+In-Reply-To: <311717@nixpkgs.nixlore.dev>
+References: <311717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1605192316
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311717#pullrequestreview-2063787427
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -16,7 +16,7 @@
->  , minimal ? true
->  , withOpenssl ? !minimal, openssl
->  , withPrefix ? false
-> -, singleBinary ? "symlinks" # you can also pass "shebangs" or false
-> +, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
+Approved.
 
-Looks like it does not work. FreeBSD doesn't seem to support using interpreted scripts as interpreters, so anything with coreutils/bin/env as the interpreter will fail. I'm debugging symlinks right now to see what the deal is.
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>

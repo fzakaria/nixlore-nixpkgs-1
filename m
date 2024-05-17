@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incus containers nor VMs have networking
-Date: Thu, 16 May 2024 23:35:33 +0000
-Message-ID: <312229.c2116375721@nixpkgs.nixlore.dev>
-In-Reply-To: <312229@nixpkgs.nixlore.dev>
-References: <312229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chromedriver,{ungoogled-,}chromium: 124.0.6367.207 -> 125.0.6422.60
+Date: Fri, 17 May 2024 00:27:53 +0000
+Message-ID: <312059.r2062126357@nixpkgs.nixlore.dev>
+In-Reply-To: <312059@nixpkgs.nixlore.dev>
+References: <312059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312229#issuecomment-2116375721
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312059#pullrequestreview-2062126357
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you add a network to incus, either manually or through preseed?
+Approved.
+
+Reviewed-by: networkException <networkException@users.noreply.github.com>

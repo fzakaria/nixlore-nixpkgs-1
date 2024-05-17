@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: 2024.1 -> 2024.2
-Date: Fri, 17 May 2024 15:51:50 +0000
-Message-ID: <310441.c2117895005@nixpkgs.nixlore.dev>
-In-Reply-To: <310441@nixpkgs.nixlore.dev>
-References: <310441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Update liquidsoap and its dependencies
+Date: Fri, 17 May 2024 16:24:40 +0000
+Message-ID: <310112.c2117951676@nixpkgs.nixlore.dev>
+In-Reply-To: <310112@nixpkgs.nixlore.dev>
+References: <310112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310441#issuecomment-2117895005
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310112#issuecomment-2117951676
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand, but I don't think we can/should merge this, as is.
+Addressed all valid comments.
 
-Can you rebase this branch and force push it?
+@vbgl how do you test these? just try each ocaml-ng packageset manually? Do you have a script or tooling?

@@ -1,48 +1,45 @@
-From: "networkException" <git@nwex.de>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] ungoogled-chromium: 124.0.6367.91-1 -> 124.0.6367.118-1
-Date: Fri, 17 May 2024 15:55:01 +0000
-Message-ID: <312467.patch.299428d8eca0@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] chromium: remove `--ozone-platform-hint` patch
+Date: Fri, 17 May 2024 15:55:02 +0000
+Message-ID: <312467.patch.42baafa2c9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <312467@nixpkgs.nixlore.dev>
 References: <312467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/299428d8eca0c447333cd50cdc4a9216f40361d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/42baafa2c9b0953f843224ebbfd4be5507775992
 X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_30.html
+ungoogled-chromium, the only remaining consumer of this patch (due to
+the version range), caught up with chromium.
 
-This update includes 2 security fixes.
+Meaning this patch is no longer needed.
 
-CVEs:
-CVE-2024-4331 CVE-2024-4368
-
-(cherry picked from commit a5cc2cb877203396ea3e2caa70ba3d33c2604b35)
+Ref: 85dfe83a86658f3fba80c050a774195f08fb378d
+(cherry picked from commit 6a7a561360b5593e70a8f8ab72393b13fb83dc8a)
 ---
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../applications/networking/browsers/chromium/common.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 345370868d71..f6f435d4aba4 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -28,12 +28,12 @@
-         version = "2024-03-14";
-       };
-       ungoogled-patches = {
--        hash = "sha256-1/J3BhUlef8CH/jZ5P5fWGXnWxTiuB0Ep+AWrMrv9cE=";
--        rev = "124.0.6367.91-1";
-+        hash = "sha256-Oo3+LCQYRRLsCQRLF+2+5tw3vMt0XYHlM4jTiapp9E8=";
-+        rev = "124.0.6367.118-1";
-       };
-     };
--    hash = "sha256-tajZtdiXgs5lRLTmDmgNTM2vD+N+LuWpBS0dYzxUsMA=";
--    hash_deb_amd64 = "sha256-CyCbZQ5ce8WLTt2JVSqbDkLDboE4BloiZ8pJff3dmSY=";
--    version = "124.0.6367.91";
-+    hash = "sha256-+r/48dxipSAo74v1deMuKalW+Hj85hCun63ZcgLYDLk=";
-+    hash_deb_amd64 = "sha256-H3bv6WiVBl4j38ROZ80+SD9UO9ok+xxcKFxDd9yjWNY=";
-+    version = "124.0.6367.118";
-   };
- }
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index b93163e0fc9c..c4133c8d169e 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -248,15 +248,6 @@ let
+       # Partial revert of https://github.com/chromium/chromium/commit/3687976b0c6d36cf4157419a24a39f6770098d61
+       # allowing us to use our rustc and our clang.
+       ./patches/chromium-121-rust.patch
+-    ] ++ lib.optionals (chromiumVersionAtLeast "124" && !chromiumVersionAtLeast "124.0.6367.118") [
+-      # M124 < 124.0.6367.118 shipped with broken --ozone-platform-hint flag handling, which we rely on
+-      # for our NIXOS_OZONE_WL (wayland) environment variable.
+-      # See <https://issues.chromium.org/issues/329678163>.
+-      # This is the commit for the fix that landed in M125, which applies clean on M124.
+-      (githubPatch {
+-        commit = "c7f4c58f896a651eba80ad805ebdb49d19ebdbd4";
+-        hash = "sha256-6nYWT2zN+j73xAIXLdGYT2eC71vGnGfiLCB0OwT0CAI=";
+-      })
+     ];
+ 
+     postPatch = ''

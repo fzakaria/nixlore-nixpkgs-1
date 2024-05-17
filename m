@@ -1,35 +1,49 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moneydance: restrict supported platforms to linux
-Date: Fri, 17 May 2024 09:46:23 +0000
-Message-ID: <312409.patch.1184c6ad949c@nixpkgs.nixlore.dev>
-In-Reply-To: <312409@nixpkgs.nixlore.dev>
-References: <312409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.compiler-nvim: init at 2024-04-25
+Date: Fri, 17 May 2024 09:49:34 +0000
+Message-ID: <312410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312409/commits/1184c6ad949c4726142ffbaa504eecd0a917f732
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312410
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moneydance/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
-index 0c86365380f4..b7929fe7383d 100644
---- a/pkgs/by-name/mo/moneydance/package.nix
-+++ b/pkgs/by-name/mo/moneydance/package.nix
-@@ -53,7 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "An easy to use and full-featured personal finance app that doesn't compromise your privacy";
-     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-     license = lib.licenses.unfree;
--    platforms = jdk.meta.platforms;
-+    # Darwin refers to Zulu Java, which breaks the evaluation of this derivation
-+    # for some reason
-+    #
-+    # https://github.com/NixOS/nixpkgs/pull/306372#issuecomment-2111688236
-+    platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.lucasbergman ];
-   };
- })
+Adds [compiler-nvim](https://github.com/Zeioth/compiler.nvim)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312410
+base-commit: 4ee81ce93bbca2f5924af8217e1efcb5f57edbcd

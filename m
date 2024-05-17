@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] matrix-synapse-unwrapped: 1.106.0 -> 1.107.0
-Date: Fri, 17 May 2024 21:45:19 +0000
-Message-ID: <312438.merged.1715982319@nixpkgs.nixlore.dev>
-In-Reply-To: <312438@nixpkgs.nixlore.dev>
-References: <312438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] powerpipe: init at 0.2.0
+Date: Fri, 17 May 2024 21:45:55 +0000
+Message-ID: <312509.merged.1715982355@nixpkgs.nixlore.dev>
+In-Reply-To: <312509@nixpkgs.nixlore.dev>
+References: <312509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312438
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312509
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as bf0d264ea55f301ba1e504e52c3d6c897cf3e0d2.
+Merged into release-23.11 as 858477e31cf8ea9bf4360ee0d2cce94c99b56de1.

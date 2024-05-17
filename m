@@ -1,52 +1,35 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/forgejo: test `cfg.secrets` using /metrics endpoint
-Date: Fri, 17 May 2024 21:38:38 +0000
-Message-ID: <312523.patch.fd58d2299bd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/rl-2411: add `services.forgejo.secrets`
+Date: Fri, 17 May 2024 21:38:39 +0000
+Message-ID: <312523.patch.ac20219508f6@nixpkgs.nixlore.dev>
 In-Reply-To: <312523@nixpkgs.nixlore.dev>
 References: <312523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312523/commits/fd58d2299bd10ce7e798ce77502c9f117a00f61c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312523/commits/ac20219508f680c45e118b99c5c0787ec9ef3651
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heavily inspired by b59e5a34e782478445b6ea690fd546c8624ed705 (gitea).
+and the accompanying `services.forgejo.mailerPasswordFile` deprecation.
 ---
- nixos/tests/forgejo.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 827fae2790c6..c5bf8e32524c 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -41,6 +41,8 @@ let
-     hash = "sha256-h2/UIp8IjPo3eE4Gzx52Fb7pcgG/Ww7u31w5fdKVMos=";
-   };
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 51904352b3b7..b0176a056e1f 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -18,6 +18,11 @@
+   nvimpager settings: user commands in `-c` and `--cmd` now override the
+   respective default settings because they are executed later.
  
-+  metricSecret = "fakesecret";
++- `services.forgejo.mailerPasswordFile` has been deprecated by the drop-in replacement `services.forgejo.secrets.mailer.PASSWD`,
++  which is part of the new free-form `services.forgejo.secrets` option.
++  `services.forgejo.secrets` is a small wrapper over systemd's `LoadCredential=`. It has the same structure (sections/keys) as
++  `services.forgejo.settings` but takes file paths that will be read before service startup instead of some plaintext value.
 +
-   supportedDbTypes = [ "mysql" "postgres" "sqlite3" ];
-   makeForgejoTest = type: nameValuePair type (makeTest {
-     name = "forgejo-${type}";
-@@ -59,6 +61,8 @@ let
-             ENABLE_PUSH_CREATE_USER = true;
-             DEFAULT_PUSH_CREATE_PRIVATE = false;
-           };
-+          settings.metrics.ENABLED = true;
-+          secrets.metrics.TOKEN = pkgs.writeText "metrics_secret" metricSecret;
-         };
-         environment.systemPackages = [ config.services.forgejo.package pkgs.gnupg pkgs.jq pkgs.file pkgs.htmlq ];
-         services.openssh.enable = true;
-@@ -192,6 +196,10 @@ let
-             timeout=10
-         )
+ - The Invoiceplane module now only accepts the structured `settings` option.
+   `extraConfig` is now removed.
  
-+        with subtest("Testing /metrics endpoint with token from cfg.secrets"):
-+            server.fail("curl --fail http://localhost:3000/metrics")
-+            server.succeed('curl --fail http://localhost:3000/metrics -H "Authorization: Bearer ${metricSecret}"')
-+
-         with subtest("Testing runner registration and action workflow"):
-             server.succeed(
-                 "su -l forgejo -c 'GITEA_WORK_DIR=/var/lib/forgejo gitea actions generate-runner-token' | sed 's/^/TOKEN=/' | tee /var/lib/forgejo/runner_token"

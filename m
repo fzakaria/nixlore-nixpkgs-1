@@ -1,30 +1,17 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mackup: init at 0.8.40
-Date: Fri, 17 May 2024 16:35:54 +0000
-Message-ID: <311340.rc1605286602@nixpkgs.nixlore.dev>
-In-Reply-To: <311340.patch.61d1d59c32e6@nixpkgs.nixlore.dev>
-References: <311340@nixpkgs.nixlore.dev> <311340.patch.61d1d59c32e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Fri, 17 May 2024 16:37:00 +0000
+Message-ID: <311480.c2117973059@nixpkgs.nixlore.dev>
+In-Reply-To: <311480@nixpkgs.nixlore.dev>
+References: <311480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311340#discussion_r1605286602
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311480#issuecomment-2117973059
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mackup/package.nix b/pkgs/by-name/ma/mackup/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = with python3Packages; [
-> +    poetry-core
-> +    pythonRelaxDepsHook
-> +    setuptools
-> +    docopt
-> +  ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    nose
-  ];
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3957

@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares-cli: init at 3.1.1
-Date: Fri, 17 May 2024 15:50:05 +0000
-Message-ID: <312465.c2117889310@nixpkgs.nixlore.dev>
-In-Reply-To: <312465@nixpkgs.nixlore.dev>
-References: <312465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plymouth-matrix-theme: init at 0.1.0-unstable-19-02-2017
+Date: Fri, 17 May 2024 15:51:26 +0000
+Message-ID: <312459.rc1605226008@nixpkgs.nixlore.dev>
+In-Reply-To: <312459.patch.faf799b9d200@nixpkgs.nixlore.dev>
+References: <312459@nixpkgs.nixlore.dev> <312459.patch.faf799b9d200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312465#issuecomment-2117889310
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312459#discussion_r1605226008
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/pl/plymouth-matrix-theme/package.nix b/pkgs/by-name/pl/plymouth-matrix-theme/package.nix
+> @@ -0,0 +1,46 @@
+> +{
+> +  stdenvNoCC,
+> +  fetchFromGitHub,
+> +  lib,
+> +  unstableGitUpdater,
+> +}:
+> +stdenvNoCC.mkDerivation {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3956
+```suggestion
+}:
+
+stdenvNoCC.mkDerivation {
+```
+Skip a line after arguments.

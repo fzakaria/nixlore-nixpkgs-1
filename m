@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] The great python3.8 purge [0] (python < 3.5)
-Date: Fri, 17 May 2024 11:16:08 +0000
-Message-ID: <312281.r2063046288@nixpkgs.nixlore.dev>
-In-Reply-To: <312281@nixpkgs.nixlore.dev>
-References: <312281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Kernel updates for 2024-05-17
+Date: Fri, 17 May 2024 11:17:47 +0000
+Message-ID: <312417.merged.1715944667@nixpkgs.nixlore.dev>
+In-Reply-To: <312417@nixpkgs.nixlore.dev>
+References: <312417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312281#pullrequestreview-2063046288
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312417
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Merged into master as d2732bb3fadb511459c73e89790e883941a06bf3.

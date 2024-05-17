@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cp2k, pythonPackages.gpaw: improve closure size
-Date: Fri, 17 May 2024 18:46:32 +0000
-Message-ID: <312164.merged.1715971592@nixpkgs.nixlore.dev>
-In-Reply-To: <312164@nixpkgs.nixlore.dev>
-References: <312164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] sfml: 2.5.1 -> 2.6.1; csfml: 2.5.2 -> 2.6.1
+Date: Fri, 17 May 2024 19:00:22 +0000
+Message-ID: <312161.r2064189423@nixpkgs.nixlore.dev>
+In-Reply-To: <312161@nixpkgs.nixlore.dev>
+References: <312161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312164
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161#pullrequestreview-2064189423
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7785bc313f8494ca2c52c1ebe369c0c9eaf2d425.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

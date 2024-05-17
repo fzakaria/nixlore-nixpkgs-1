@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: quodlibet-full
-Date: Fri, 17 May 2024 16:37:16 +0000
-Message-ID: <309588.c2117973813@nixpkgs.nixlore.dev>
-In-Reply-To: <309588@nixpkgs.nixlore.dev>
-References: <309588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] platformsh: 4.17.0 -> 5.0.13
+Date: Fri, 17 May 2024 16:43:21 +0000
+Message-ID: <309681.merged.1715964201@nixpkgs.nixlore.dev>
+In-Reply-To: <309681@nixpkgs.nixlore.dev>
+References: <309681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309588#issuecomment-2117973813
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309681
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's included in https://github.com/NixOS/nixpkgs/pull/312133 so it shouldn't be long until the fix hits master (I hope) since it is supposed to be merged before 24.05.
+Merged into master as 11e79abb40e475ea92ec784a49816aa2f3b8e205.

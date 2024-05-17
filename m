@@ -1,208 +1,151 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] textlint-rule-write-good: repackage with fetchYarnDeps
-Date: Fri, 17 May 2024 16:32:20 +0000
-Message-ID: <312471.patch.c28503fd7975@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] textlint-rule-diacritics: repackage with buildNpmPackage
+Date: Fri, 17 May 2024 16:32:21 +0000
+Message-ID: <312471.patch.d47ef02451df@nixpkgs.nixlore.dev>
 In-Reply-To: <312471@nixpkgs.nixlore.dev>
 References: <312471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/c28503fd79755124700ec611adbd6f030f83937b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/d47ef02451dfa3b68261b6c3be189c493d0184d7
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../te/textlint-rule-write-good/package.nix   | 79 +++++++++++++++++++
- .../te/textlint-rule-write-good/test.md       |  1 +
- pkgs/by-name/te/textlint/package.nix          |  2 +
+ .../te/textlint-rule-diacritics/package.nix   | 36 +++++++++++++++++++
+ .../te/textlint-rule-diacritics/test.md       |  1 +
+ pkgs/by-name/te/textlint/package.nix          |  2 ++
  pkgs/development/node-packages/aliases.nix    |  1 +
  .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 36 ---------
- 6 files changed, 83 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/by-name/te/textlint-rule-write-good/package.nix
- create mode 100644 pkgs/by-name/te/textlint-rule-write-good/test.md
+ .../node-packages/node-packages.nix           | 22 ------------
+ 6 files changed, 40 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/by-name/te/textlint-rule-diacritics/package.nix
+ create mode 100644 pkgs/by-name/te/textlint-rule-diacritics/test.md
 
-diff --git a/pkgs/by-name/te/textlint-rule-write-good/package.nix b/pkgs/by-name/te/textlint-rule-write-good/package.nix
+diff --git a/pkgs/by-name/te/textlint-rule-diacritics/package.nix b/pkgs/by-name/te/textlint-rule-diacritics/package.nix
 new file mode 100644
-index 000000000000..feec3ced6ea9
+index 000000000000..95c11c40c30c
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-write-good/package.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/by-name/te/textlint-rule-diacritics/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
-+  stdenv,
 +  fetchFromGitHub,
-+  fetchYarnDeps,
-+  fixup-yarn-lock,
-+  nodejs,
-+  yarn,
++  buildNpmPackage,
 +  textlint,
-+  textlint-rule-write-good,
++  textlint-rule-diacritics,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "textlint-rule-write-good";
-+  version = "2.0.0-unstable-2024-05-02";
++buildNpmPackage rec {
++  pname = "textlint-rule-diacritics";
++  version = "1.0.0-unstable-2023-01-05";
 +
 +  src = fetchFromGitHub {
-+    owner = "textlint-rule";
-+    repo = "textlint-rule-write-good";
-+    rev = "586afa0989ae9ac8a93436f58a24d99afe1cac21";
-+    hash = "sha256-ghEmWkwGVvLMy6Gf7IrariDRNfuNBc9EVOQz5w38g0I=";
++    owner = "sapegin";
++    repo = "textlint-rule-diacritics";
++    rev = "07977d866aa6ce514bc6ed3a1087b2bb5869bfb4";
++    hash = "sha256-Zr+qWvgpLq3pzO4A7c+x4rTKkaSNO4t1gCiyJL3lkws=";
 +  };
 +
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    hash = "sha256-J02MoKPEYtehQMSaOR1Ytfme1ffgHbQcNnEENeTaxaA=";
-+  };
++  npmDepsHash = "sha256-bKA8aPVBYdzRPwCyFdEs3eWStJwswCZPVpsqGWwc42E=";
 +
-+  nativeBuildInputs = [
-+    fixup-yarn-lock
-+    nodejs
-+    yarn
-+  ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    export HOME=$(mktemp -d)
-+    yarn config --offline set yarn-offline-mirror "$offlineCache"
-+    fixup-yarn-lock yarn.lock
-+    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
-+    patchShebangs node_modules
-+
-+    runHook postConfigure
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    yarn --offline build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    yarn --offline --production install
-+    rm -r test
-+    mkdir -p $out/lib/node_modules/textlint-rule-write-good
-+    cp -r . $out/lib/node_modules/textlint-rule-write-good/
-+
-+    runHook postInstall
-+  '';
++  dontNpmBuild = true;
 +
 +  passthru.tests = textlint.testPackages {
-+    rule = textlint-rule-write-good;
++    rule = textlint-rule-diacritics;
 +    testFile = ./test.md;
 +  };
 +
 +  meta = {
-+    description = "Textlint rule to check your English styles with write-good";
-+    homepage = "https://github.com/textlint-rule/textlint-rule-write-good";
-+    changelog = "https://github.com/textlint-rule/textlint-rule-write-good/releases/tag/${finalAttrs.src.rev}";
++    description = "Textlint rule to check correct usage of diacritics";
++    homepage = "https://github.com/sapegin/textlint-rule-diacritics?tab=readme-ov-file";
++    changelog = "https://github.com/sapegin/textlint-rule-diacritics/releases/tag/${src.rev}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
-+    platforms = textlint.meta.platforms;
 +  };
-+})
-diff --git a/pkgs/by-name/te/textlint-rule-write-good/test.md b/pkgs/by-name/te/textlint-rule-write-good/test.md
++}
+diff --git a/pkgs/by-name/te/textlint-rule-diacritics/test.md b/pkgs/by-name/te/textlint-rule-diacritics/test.md
 new file mode 100644
-index 000000000000..6615a6f67a8f
+index 000000000000..84e58d545741
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-write-good/test.md
++++ b/pkgs/by-name/te/textlint-rule-diacritics/test.md
 @@ -0,0 +1 @@
-+So the cat was stolen.
++creme brulee
 diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
-index 8f43803f3494..31ef9a6a499d 100644
+index 31ef9a6a499d..e2bb79a2aef1 100644
 --- a/pkgs/by-name/te/textlint/package.nix
 +++ b/pkgs/by-name/te/textlint/package.nix
-@@ -10,6 +10,7 @@
+@@ -8,6 +8,7 @@
+   runCommand,
+   textlint,
    textlint-rule-alex,
++  textlint-rule-diacritics,
    textlint-rule-max-comma,
    textlint-rule-preset-ja-technical-writing,
-+  textlint-rule-write-good,
- }:
- 
- buildNpmPackage rec {
-@@ -99,6 +100,7 @@ buildNpmPackage rec {
+   textlint-rule-write-good,
+@@ -98,6 +99,7 @@ buildNpmPackage rec {
+     tests = lib.mergeAttrsList (
+       map (package: package.tests) [
          textlint-rule-alex
++        textlint-rule-diacritics
          textlint-rule-max-comma
          textlint-rule-preset-ja-technical-writing
-+        textlint-rule-write-good
-       ]
-     );
-   };
+         textlint-rule-write-good
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index e74265ca30d2..9acf3b1ddcd5 100644
+index 9acf3b1ddcd5..1fdafa76142d 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -139,6 +139,7 @@ mapAliases {
+@@ -138,6 +138,7 @@ mapAliases {
+   inherit (pkgs) terser; # Added 2023-08-31
    inherit (pkgs) textlint; # Added 2024-05-13
    inherit (pkgs) textlint-rule-alex; # Added 2024-05-16
++  inherit (pkgs) textlint-rule-diacritics; # Added 2024-05-16
    inherit (pkgs) textlint-rule-max-comma; # Added 2024-05-15
-+  inherit (pkgs) textlint-rule-write-good; # Added 2024-05-16
+   inherit (pkgs) textlint-rule-write-good; # Added 2024-05-16
    thelounge = pkgs.thelounge; # Added 2023-05-22
-   three = throw "three was removed because it was no longer needed"; # Added 2023-09-08
-   inherit (pkgs) titanium; # added 2023-08-17
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index e0953523fb4c..d18d577db274 100644
+index d18d577db274..85b76fb17b1d 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -231,7 +231,6 @@
- , "textlint-rule-stop-words"
- , "textlint-rule-terminology"
- , "textlint-rule-unexpanded-acronym"
--, "textlint-rule-write-good"
- , "thelounge-plugin-closepms"
- , "thelounge-plugin-giphy"
- , "thelounge-plugin-shortcuts"
+@@ -224,7 +224,6 @@
+ , "textlint-plugin-latex"
+ , "textlint-rule-abbr-within-parentheses"
+ , "textlint-rule-common-misspellings"
+-, "textlint-rule-diacritics"
+ , "textlint-rule-en-max-word-count"
+ , "textlint-rule-no-start-duplicated-conjunction"
+ , "textlint-rule-period-in-list-item"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index dac497d965a0..16732693f2de 100644
+index 16732693f2de..09b1caf3e936 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -93527,42 +93527,6 @@ in
+@@ -93245,28 +93245,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  textlint-rule-write-good = nodeEnv.buildNodePackage {
--    name = "textlint-rule-write-good";
--    packageName = "textlint-rule-write-good";
--    version = "2.0.0";
+-  textlint-rule-diacritics = nodeEnv.buildNodePackage {
+-    name = "textlint-rule-diacritics";
+-    packageName = "textlint-rule-diacritics";
+-    version = "1.0.0";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/textlint-rule-write-good/-/textlint-rule-write-good-2.0.0.tgz";
--      sha512 = "yvOJavJD+PgyUzvsoLDDzDtgCVBva/HNhEvsFnYVugrWz0qy2hr+/4B4wkzjro4wfPbwz20GQe5h13N4DeUEeA==";
+-      url = "https://registry.npmjs.org/textlint-rule-diacritics/-/textlint-rule-diacritics-1.0.0.tgz";
+-      sha512 = "hhJvDZzhV+sKD7walPQ4VmWkBw5o1T/lFLRsoDsAJF+LYhD89R5/L4yFVtxFRUkP9VZ5cvoUIPkYjZvkPEawTA==";
 -    };
 -    dependencies = [
--      sources."@textlint/ast-node-types-13.4.1"
--      sources."@types/unist-2.0.10"
--      sources."adverb-where-0.2.6"
--      sources."boundary-2.0.0"
--      sources."commander-2.20.3"
--      sources."e-prime-0.10.4"
--      sources."no-cliches-0.3.6"
--      sources."passive-voice-0.1.0"
--      sources."structured-source-4.0.0"
--      sources."textlint-rule-helper-2.3.1"
--      sources."too-wordy-0.3.6"
--      sources."unist-util-is-4.1.0"
--      sources."unist-util-visit-2.0.3"
--      sources."unist-util-visit-parents-3.1.1"
--      sources."weasel-words-0.1.1"
--      sources."write-good-1.0.8"
+-      sources."match-casing-1.0.3"
+-      sources."strip-json-comments-3.1.1"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "textlint rule to check your English style with write good";
--      homepage = "https://github.com/textlint-rule/textlint-rule-write-good";
+-      description = "Textlint rule to check correct usage of diacritics";
+-      homepage = "https://github.com/sapegin/textlint-rule-diacritics";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   thelounge-plugin-closepms = nodeEnv.buildNodePackage {
-     name = "thelounge-plugin-closepms";
-     packageName = "thelounge-plugin-closepms";
+   textlint-rule-en-max-word-count = nodeEnv.buildNodePackage {
+     name = "textlint-rule-en-max-word-count";
+     packageName = "textlint-rule-en-max-word-count";

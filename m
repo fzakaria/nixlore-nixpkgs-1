@@ -1,43 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.snitun: 0.36.2 -> 0.39.1
-Date: Fri, 17 May 2024 10:55:54 +0000
-Message-ID: <312418.patch.1724948b0c33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.snitun: refactor
+Date: Fri, 17 May 2024 10:55:55 +0000
+Message-ID: <312418.patch.8bf3203e9030@nixpkgs.nixlore.dev>
 In-Reply-To: <312418@nixpkgs.nixlore.dev>
 References: <312418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312418/commits/1724948b0c33ae4a184fd056b564cb476e33a14f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312418/commits/8bf3203e903089fd56ccbd98666ff3a474062084
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NabuCasa/snitun/compare/refs/tags/0.36.2...0.39.1
-
-Changelog: https://github.com/NabuCasa/snitun/releases/tag/0.39.1
 ---
- pkgs/development/python-modules/snitun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/snitun/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
-index 10df69781826..fc0db45605ff 100644
+index fc0db45605ff..80c27b8d77fd 100644
 --- a/pkgs/development/python-modules/snitun/default.nix
 +++ b/pkgs/development/python-modules/snitun/default.nix
-@@ -14,7 +14,7 @@
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, setuptools
++, aiohttp
+ , async-timeout
+ , attrs
+ , buildPythonPackage
+@@ -10,6 +10,7 @@
+ , pytestCheckHook
+ , pythonAtLeast
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
-   pname = "snitun";
--  version = "0.36.2";
-+  version = "0.39.1";
+@@ -17,7 +18,7 @@ buildPythonPackage rec {
+   version = "0.39.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
      owner = "NabuCasa";
-     repo = "snitun";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ViNsmTq1iLxNujA71b9JZB5AZ79ZbiqdTyDeBGd4gUA=";
-+    hash = "sha256-jewDQqvLUh/066BSEADXkCvjLFRnodKtUPKfvi0KUpI=";
+@@ -26,11 +27,12 @@ buildPythonPackage rec {
+     hash = "sha256-jewDQqvLUh/066BSEADXkCvjLFRnodKtUPKfvi0KUpI=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
++    aiohttp
+     async-timeout
+     attrs
+     cryptography
+@@ -73,9 +75,9 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "snitun" ];
+ 
+   meta = with lib; {
++    description = "SNI proxy with TCP multiplexer";
+     changelog = "https://github.com/NabuCasa/snitun/releases/tag/${version}";
+     homepage = "https://github.com/nabucasa/snitun";
+-    description = "SNI proxy with TCP multiplexer";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ Scriptkiddi ];
+     platforms = platforms.linux;

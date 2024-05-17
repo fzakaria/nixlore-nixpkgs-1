@@ -1,19 +1,23 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add electron-chromedriver
-Date: Fri, 17 May 2024 07:22:40 +0000
-Message-ID: <309387.r2062517272@nixpkgs.nixlore.dev>
-In-Reply-To: <309387@nixpkgs.nixlore.dev>
-References: <309387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/thermald: improve doc and code about configFile and adaptive
+Date: Fri, 17 May 2024 13:15:35 +0000
+Message-ID: <309455.r2063395283@nixpkgs.nixlore.dev>
+In-Reply-To: <309455@nixpkgs.nixlore.dev>
+References: <309455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309387#pullrequestreview-2062517272
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309455#pullrequestreview-2063395283
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution to nixpkgs! :purple_heart: 
+Approved.
 
-Does the version scheme follow the same [release timeline as electron itself](https://www.electronjs.org/docs/latest/tutorial/electron-timelines#timeline)? If so, I would suggest to drop electron-chromedriver_{24,27} for EOL reasons and perhaps v28 as well since it will become EOL in less than a month as well.
+Thanks and welcome to the Nix family!
 
-Will do a more thorough review later.
+> I really am making every mistake I am so sorry
+
+No worries, we all make mistakes.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

@@ -1,34 +1,49 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] linux_4_19: 4.19.313 -> 4.19.314
-Date: Fri, 17 May 2024 11:18:30 +0000
-Message-ID: <312423.patch.8d44dbd679c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] linux-rt_5_10: 5.10.215-rt107 -> 5.10.216-rt108
+Date: Fri, 17 May 2024 11:18:31 +0000
+Message-ID: <312423.patch.0132648b1007@nixpkgs.nixlore.dev>
 In-Reply-To: <312423@nixpkgs.nixlore.dev>
 References: <312423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312423/commits/8d44dbd679c7ddae95d5b1ab40550e329c5f72c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312423/commits/0132648b1007ca7a8a47f738ba0a628fabe5eff7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 44d32d9ed4cc3a8f8b554941c80e6218d84510c9)
+(cherry picked from commit 91a191072e42b484edfbf46f3a53f1125264bddf)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index b162fe36ae8b..ec4e3892fdfc 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:01vfx19n8rv9fgjjzvi78125md71zgn5jrinbarabzr18jyjwwg2"
-     },
-     "4.19": {
--        "version": "4.19.313",
--        "hash": "sha256:1j1r4mrdh1ray468jr5i8d2afiswb653bhq0ck8bcdw4rwp5w558"
-+        "version": "4.19.314",
-+        "hash": "sha256:0nvrpg5aj2q4h2drmczprqaprcc2zhcrijfri77b830ms8rg4y2a"
-     },
-     "6.6": {
-         "version": "6.6.31",
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+index b013c7f1bf18..e19b0699a33f 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+@@ -6,7 +6,7 @@
+ , ... } @ args:
+ 
+ let
+-  version = "5.10.215-rt107"; # updated by ./update-rt.sh
++  version = "5.10.216-rt108"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in buildLinux (args // {
+@@ -17,14 +17,14 @@ in buildLinux (args // {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
+-    sha256 = "1af6h86flx96pszg006agpak2f9dkk2jqaazfykd7aafqdcs3747";
++    sha256 = "0lg1zfb9y4ps86q85mlnyalb3s90zix003z62jb9bw139f65h473";
+   };
+ 
+   kernelPatches = let rt-patch = {
+     name = "rt";
+     patch = fetchurl {
+       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-      sha256 = "0lnnpnfmypafzfzhcmaxqqc18nna4fr236v6hrcyabnxmxam79xj";
++      sha256 = "0p0qmyz3g7fqlz4f638dlcp37az8lpq5yqw2fy5zqqs3qagy018j";
+     };
+   }; in [ rt-patch ] ++ kernelPatches;
+ 

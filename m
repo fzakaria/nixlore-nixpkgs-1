@@ -1,18 +1,27 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart-mail: 0.6.0 -> 0.8.0; rocksdb_8_11: init at 8.11.4
-Date: Thu, 16 May 2024 15:32:11 +0000
-Message-ID: <304812.c2115561528@nixpkgs.nixlore.dev>
-In-Reply-To: <304812@nixpkgs.nixlore.dev>
-References: <304812@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.plugins.addPlugins doesn't seem to work with IntelliJ Idea Ultimate 2024.1
+Date: Fri, 17 May 2024 07:08:09 +0000
+Message-ID: <304951.c2116895627@nixpkgs.nixlore.dev>
+In-Reply-To: <304951@nixpkgs.nixlore.dev>
+References: <304951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304812#issuecomment-2115561528
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304951#issuecomment-2116895627
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the nixos module currently defaults to the `0.6` version, the nixos test also uses `0.6`.
-I think that test should either use the latest version or there should be tests for both versions.
+I was enjoying @GenericNerdyUsername's implementation from #244500 too and now have the same issue with:
 
-Edit: Saw that in another message that a `0.8` is planned to be in a different PR, which is fine with me.
+```nix
+  environment.systemPackages = with pkgs; [
+    (jetbrains.plugins.addPlugins jetbrains.phpstorm [ "github-copilot" ])
+    # jetbrains.clion
+    (jetbrains.plugins.addPlugins jetbrains.clion [ "github-copilot" ])
+    # jetbrains.goland
+    (jetbrains.plugins.addPlugins jetbrains.goland [ "github-copilot" ])
+  ];
+```
+
+I'll test the PR https://github.com/NixOS/nixpkgs/pull/309011!

@@ -1,15 +1,15 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tijolo: 0.7.4 -> 0.8.1
-Date: Thu, 16 May 2024 15:05:10 +0000
-Message-ID: <305496.c2115501581@nixpkgs.nixlore.dev>
-In-Reply-To: <305496@nixpkgs.nixlore.dev>
-References: <305496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_26: 26.0.0 -> 26.0.2
+Date: Fri, 17 May 2024 17:18:04 +0000
+Message-ID: <305229.c2118044056@nixpkgs.nixlore.dev>
+In-Reply-To: <305229@nixpkgs.nixlore.dev>
+References: <305229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305496#issuecomment-2115501581
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305229#issuecomment-2118044056
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you add the response/error when you did the squash maybe someone can figure why it didn't work.
+@ofborg build docker_26 docker_26.passthru.tests

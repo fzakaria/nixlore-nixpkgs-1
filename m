@@ -1,17 +1,35 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typst: add `updateScript`, run tests
-Date: Fri, 17 May 2024 18:04:45 +0000
-Message-ID: <312484.c2118135693@nixpkgs.nixlore.dev>
-In-Reply-To: <312484@nixpkgs.nixlore.dev>
-References: <312484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-generativeai: 0.5.3 -> 0.5.4
+Date: Fri, 17 May 2024 18:04:58 +0000
+Message-ID: <312496.c2118135945@nixpkgs.nixlore.dev>
+In-Reply-To: <312496@nixpkgs.nixlore.dev>
+References: <312496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312484#issuecomment-2118135693
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312496#issuecomment-2118135945
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's a duplicate of #312469, it would be nice to keep the tests and update parts though.
+Result of `nixpkgs-review pr 312496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah my bad! Didn't see it. Will drop the bump commit and rebase, then.
+  17 packages built:
+
+- home-assistant-component-tests.google_generative_ai_conversation
+- python311Packages.google-generativeai
+- python311Packages.google-generativeai.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python312Packages.google-generativeai
+- python312Packages.google-generativeai.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist

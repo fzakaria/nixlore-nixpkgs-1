@@ -1,27 +1,24 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: init at 8.2-unstable-2024-04-30
-Date: Fri, 17 May 2024 06:45:49 +0000
-Message-ID: <312338.rc1604426226@nixpkgs.nixlore.dev>
-In-Reply-To: <312338.rc1604399968@nixpkgs.nixlore.dev>
-References: <312338@nixpkgs.nixlore.dev> <312338.rc1604399968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-symbols: unstable-2023-11-17 -> 4.0.0-unstable-2024-05-17
+Date: Fri, 17 May 2024 06:47:20 +0000
+Message-ID: <312296.rc1604427622@nixpkgs.nixlore.dev>
+In-Reply-To: <312296.patch.33589b279ef1@nixpkgs.nixlore.dev>
+References: <312296@nixpkgs.nixlore.dev> <312296.patch.33589b279ef1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#discussion_r1604426226
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312296#discussion_r1604427622
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/picom-pijulius/package.nix b/pkgs/by-name/pi/picom-pijulius/package.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +    sha256 = "1xi7bk8yicdvpn17cjws9q4xff8dcgl664i6pkdyhfwwg3j6j1b1";
-> +    fetchSubmodules = true;
-> +  };
+> diff --git a/pkgs/data/fonts/material-symbols/default.nix b/pkgs/data/fonts/material-symbols/default.nix
+> @@ -28,12 +29,17 @@ stdenvNoCC.mkDerivation {
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = unstableGitUpdater { };
 > +
-> +  meta = with lib; {
-> +    description = "Pijuliu's picom fork";
-> +    homepage = "https://github.com/pijulius/picom";
-> +    maintainers = with maintainers; oldAttrs.meta.maintainers ++ [ YvesStraten ];
+>    meta = with lib; {
 
-Sorry, I just did what Picom Jonaburg did as I thought its right, will remove
+Remove `with lib;` from here, and add `lib.` to expressions that need it in the subset.

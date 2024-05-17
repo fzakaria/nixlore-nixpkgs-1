@@ -1,15 +1,19 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-symbols: unstable-2023-11-17 -> 4.0.0-unstable-2024-05-17
-Date: Fri, 17 May 2024 08:23:28 +0000
-Message-ID: <312296.c2117012686@nixpkgs.nixlore.dev>
-In-Reply-To: <312296@nixpkgs.nixlore.dev>
-References: <312296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.json-schema-for-humans: 1.0.1 -> 1.0.2
+Date: Fri, 17 May 2024 08:25:14 +0000
+Message-ID: <312363.r2062648578@nixpkgs.nixlore.dev>
+In-Reply-To: <312363@nixpkgs.nixlore.dev>
+References: <312363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312296#issuecomment-2117012686
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312363#pullrequestreview-2062648578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor Should be good to go
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

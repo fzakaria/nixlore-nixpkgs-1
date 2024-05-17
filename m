@@ -1,15 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "alexeyabel" <alexeyabel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] chromedriver,{ungoogled-,}chromium: 124.0.6367.207 -> 125.0.6422.60
-Date: Fri, 17 May 2024 12:28:36 +0000
-Message-ID: <312328.merged.1715948916@nixpkgs.nixlore.dev>
-In-Reply-To: <312328@nixpkgs.nixlore.dev>
-References: <312328@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jellyfin-web-10.9.1
+Date: Fri, 17 May 2024 12:30:09 +0000
+Message-ID: <312427.c2117493401@nixpkgs.nixlore.dev>
+In-Reply-To: <312427@nixpkgs.nixlore.dev>
+References: <312427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312328
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312427#issuecomment-2117493401
+X-GitHub-Login: alexeyabel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as bacb8503d3a51d9e9b52e52a1ba45e2c380ad07d.
+![Screenshot_20240517_142622](https://github.com/NixOS/nixpkgs/assets/17473656/6f6774ac-a291-46ab-b00f-1ac49b0cdd10)
+@eclairevoyant, thank you for the additional information. I don't entirely understand this graph. AFAICS the PR was merged two days ago. Is it still going through the hydra pipeline? What is the difference between _release-23.11_(green already) and _nixos-23.11_(still grey)?  What is the ETA until it is available in a 23.11 system?

@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth-matrix-theme: Fix version & passthru.updateScript
-Date: Fri, 17 May 2024 17:54:03 +0000
-Message-ID: <312494.r2064085719@nixpkgs.nixlore.dev>
-In-Reply-To: <312494@nixpkgs.nixlore.dev>
-References: <312494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sword: 1.8.1 -> 1.9.0
+Date: Fri, 17 May 2024 17:55:24 +0000
+Message-ID: <312310.rc1605377508@nixpkgs.nixlore.dev>
+In-Reply-To: <312310.rc1604251423@nixpkgs.nixlore.dev>
+References: <312310@nixpkgs.nixlore.dev> <312310.rc1604251423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312494#pullrequestreview-2064085719
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310#discussion_r1605377508
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -1,32 +1,53 @@
+> [...]
+>    pname = "sword";
+> -  version = "1.8.1";
+> +  version = "1.9.0";
+>  
+>    src = fetchurl {
+> -    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v1.8/${pname}-${version}.tar.gz";
+> -    sha256 = "14syphc47g6svkbg018nrsgq4z6hid1zydax243g8dx747vsi6nf";
+> +    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v${lib.versions.majorMinor finalAttrs.version}/sword-${finalAttrs.version}.tar.gz";
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Why not to use url = https://crosswire.org/svn/sword and rev=sword-1.9.0?

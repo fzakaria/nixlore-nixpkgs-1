@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.qxlsx: 1.4.7 -> 1.4.8
-Date: Fri, 17 May 2024 13:48:59 +0000
-Message-ID: <312444.patch.fc8c29f9760d@nixpkgs.nixlore.dev>
-In-Reply-To: <312444@nixpkgs.nixlore.dev>
-References: <312444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changelog-d: 0.1-git-2816ddb -> 1.0
+Date: Fri, 17 May 2024 13:50:12 +0000
+Message-ID: <312442.rc1605044339@nixpkgs.nixlore.dev>
+In-Reply-To: <312442.patch.31a42541af18@nixpkgs.nixlore.dev>
+References: <312442@nixpkgs.nixlore.dev> <312442.patch.31a42541af18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312444/commits/fc8c29f9760d1e999279c832761c69b7914d91e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312442#discussion_r1605044339
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qxlsx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ch/changelog-d/package.nix b/pkgs/by-name/ch/changelog-d/package.nix
+> @@ -13,17 +13,11 @@ let
+> [...]
+>      ];
+>  
+>    mkDerivationOverrides = finalAttrs: oldAttrs: {
+>  
+> -    version = oldAttrs.version + "-git-${lib.strings.substring 0 7 oldAttrs.src.rev}";
+> -
+> -    # nix-shell ./maintainers/scripts/update.nix --argstr package changelog-d
+> -    passthru.updateScript = lib.getExe (callPackage ./updateScript.nix { });
 
-diff --git a/pkgs/development/libraries/qxlsx/default.nix b/pkgs/development/libraries/qxlsx/default.nix
-index 2626eefa8cd4..45324d97e5a7 100644
---- a/pkgs/development/libraries/qxlsx/default.nix
-+++ b/pkgs/development/libraries/qxlsx/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qxlsx";
--  version = "1.4.7";
-+  version = "1.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "QtExcel";
-     repo = "QXlsx";
-     rev = "v${version}";
--    hash = "sha256-E3x2IUPMRmPSTRN01sXJ0PZaN7iBzatr2vwan2sZxf0=";
-+    hash = "sha256-mMhe4yztU9I/zJFbj/0GNiIoSy7U4rQ1Y3mDvvHNKXk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Using a stable version breaks ./updateScript.nix. On the other hand, nix-update should now work. It won't update the list of dependencies, but those shouldn't change much.
+
+Since the haskellPackages part of this packages will no longer be overwritten it might make sense to merge the two files. Should I do that?

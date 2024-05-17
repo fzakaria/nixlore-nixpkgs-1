@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-symbols: unstable-2023-11-17 -> 4.0.0-unstable-2024-05-17
-Date: Fri, 17 May 2024 08:39:32 +0000
-Message-ID: <312296.r2062676336@nixpkgs.nixlore.dev>
-In-Reply-To: <312296@nixpkgs.nixlore.dev>
-References: <312296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: Update bundled tree-sitter parsers
+Date: Fri, 17 May 2024 08:39:58 +0000
+Message-ID: <312312.c2117042206@nixpkgs.nixlore.dev>
+In-Reply-To: <312312@nixpkgs.nixlore.dev>
+References: <312312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312296#pullrequestreview-2062676336
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312312#issuecomment-2117042206
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+nixpkgs-review doesn't tell the whole story here. The nix grammars seem to match neovim's. I've built it locally and I was able to open markdown/help files with `nvim -u NONE` just fine. It's a lot of rebuilds for master but since it's a fix, I'll merge.

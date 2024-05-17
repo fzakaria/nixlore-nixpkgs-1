@@ -1,39 +1,34 @@
-From: "bigshaq9999" <97749920+bigshaq9999@users.noreply.github.com>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] sweethome3d.application: 7.2 -> 7.3
-Date: Fri, 17 May 2024 15:55:28 +0000
-Message-ID: <312467.patch.1552982a8e58@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] linux_xanmod: 6.6.29 -> 6.6.30
+Date: Fri, 17 May 2024 15:55:29 +0000
+Message-ID: <312467.patch.f6b3aa16012d@nixpkgs.nixlore.dev>
 In-Reply-To: <312467@nixpkgs.nixlore.dev>
 References: <312467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/1552982a8e5848fe2fec7d669d54ee86aa743101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/f6b3aa16012d42899a2df5cfb6e137761345839c
 X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b3445a066b255d68dab5914ab3764b80cf11083)
+(cherry picked from commit 03efa21fd76ee2049a633dbd4d8fac7aaf7fb3e5)
 ---
- pkgs/applications/misc/sweethome3d/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/sweethome3d/default.nix b/pkgs/applications/misc/sweethome3d/default.nix
-index c78e1246c5c8..bc429817d55a 100644
---- a/pkgs/applications/misc/sweethome3d/default.nix
-+++ b/pkgs/applications/misc/sweethome3d/default.nix
-@@ -108,13 +108,13 @@ in {
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index b7840b554bee..77225f9962b3 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -6,8 +6,8 @@ let
+   # NOTE: When updating these, please also take a look at the changes done to
+   # kernel config in the xanmod version commit
+   ltsVariant = {
+-    version = "6.6.29";
+-    hash = "sha256-Be2VaW0DQDS0FJUwXM627QaNgrn1B3Hbyq+PiKb7b+k=";
++    version = "6.6.30";
++    hash = "sha256-fQATjYekxV/+24mqyel3bYfgUMN4NhOHR9yyL6L5bl0=";
+     variant = "lts";
+   };
  
-   application = mkSweetHome3D rec {
-     pname = lib.toLower module + "-application";
--    version = "7.2";
-+    version = "7.3";
-     module = "SweetHome3D";
-     description = "Design and visualize your future home";
-     license = lib.licenses.gpl2Plus;
-     src = fetchzip {
-       url = "mirror://sourceforge/sweethome3d/${module}-${version}-src.zip";
--      hash = "sha256-RVuwxL/YATqHoQuc25ZaYgZ+o2rMOqnzU8/LLxb5Ra4=";
-+      hash = "sha256-adMQzQE+xAZpMJyQFm01A+AfvcB5YHsJvk+533BUf1Q=";
-     };
-     desktopName = "Sweet Home 3D";
-     icons = {

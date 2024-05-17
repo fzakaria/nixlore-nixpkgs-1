@@ -1,18 +1,26 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "bwkam" <bwkam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: toppler
-Date: Fri, 17 May 2024 07:33:18 +0000
-Message-ID: <311017.c2116932121@nixpkgs.nixlore.dev>
-In-Reply-To: <311017@nixpkgs.nixlore.dev>
-References: <311017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
+Date: Fri, 17 May 2024 08:15:32 +0000
+Message-ID: <310701.rc1604533127@nixpkgs.nixlore.dev>
+In-Reply-To: <310701.rc1604190506@nixpkgs.nixlore.dev>
+References: <310701@nixpkgs.nixlore.dev> <310701.rc1604190506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311017#issuecomment-2116932121
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1604533127
+X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reported upstream
+> diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
+> @@ -0,0 +1,46 @@
+> +{
+> +  fetchFromGitHub,
+> +  python3Packages,
+> +  lib,
+> +}:
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "zotify";
+> +  version = "0.16.13";
 
-* https://github.com/POV-Ray/povray/issues/460
-* https://gitlab.com/roever/toppler/-/issues/9
+Sorry for the typo. Fixed it.

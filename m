@@ -1,49 +1,69 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/28] ffmpeg: small first attempt
-Date: Fri, 17 May 2024 12:01:07 +0000
-Message-ID: <312432.patch.02e810b25175@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/28] mlterm: initial mini-module conversion
+Date: Fri, 17 May 2024 12:01:08 +0000
+Message-ID: <312432.patch.0d3005f5f939@nixpkgs.nixlore.dev>
 In-Reply-To: <312432@nixpkgs.nixlore.dev>
 References: <312432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432/commits/02e810b25175cd3ae04eda2ba3411084f0e07bbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432/commits/0d3005f5f9392df72b541441488fa62034d637f1
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 24 ++++++++++++-----
- pkgs/development/libraries/ffmpeg/options.nix | 27 +++++++++++++++++++
- 2 files changed, 45 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/development/libraries/ffmpeg/options.nix
+ .../terminal-emulators/mlterm/default.nix     | 39 ++++++++-----------
+ .../terminal-emulators/mlterm/options.nix     | 38 ++++++++++++++++++
+ 2 files changed, 54 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/applications/terminal-emulators/mlterm/options.nix
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 92a28d8a7705..2b72c58ea594 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -33,8 +33,6 @@
- , fetchpatch2
- 
-   # Feature flags
--, withAlsa ? withHeadlessDeps && stdenv.isLinux # Alsa in/output supporT
--, withAom ? withFullDeps # AV1 reference encoder
- , withAppKit ? withHeadlessDeps && stdenv.isDarwin # Apple AppKit framework
- , withAribcaption ? withFullDeps && lib.versionAtLeast version "6.1" # ARIB STD-B24 Caption Decoder/Renderer
- , withAss ? withHeadlessDeps && stdenv.hostPlatform == stdenv.buildPlatform # (Advanced) SubStation Alpha subtitle rendering
-@@ -321,6 +319,8 @@
-  *  Testing
-  */
- , testers
+diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+index 28f027401bd7..4d3411950da2 100644
+--- a/pkgs/applications/terminal-emulators/mlterm/default.nix
++++ b/pkgs/applications/terminal-emulators/mlterm/default.nix
+@@ -20,17 +20,6 @@
+ , gtk ? gtk3
+ # List of gui libraries to use. According to `./configure --help` ran on
+ # release 3.9.3, options are: (xlib|win32|fb|quartz|console|wayland|sdl2|beos)
+-, enableGuis ? {
+-  xlib = enableX11;
+-  # From some reason, upstream's ./configure script disables compilation of the
+-  # external tool `mlconfig` if `enableGuis.fb == true`. This behavior is not
+-  # documentd in `./configure --help`, and it is reported here:
+-  # https://github.com/arakiken/mlterm/issues/73
+-  fb = false;
+-  quartz = stdenv.isDarwin;
+-  wayland = stdenv.isLinux;
+-  sdl2 = true;
+-}
+ , libxkbcommon
+ , wayland # for the "wayland" --with-gui option
+ , SDL2 # for the "sdl" --with-gui option
+@@ -74,17 +63,8 @@
+   # Open Type layout support, (substituting glyphs with opentype fonts)
+   otl = true;
+ }
+-# Configure the Exec directive in the generated .desktop file
+-, desktopBinary ? (
+-  if enableGuis.xlib then
+-    "mlterm"
+-  else if enableGuis.wayland then
+-    "mlterm-wl"
+-  else if enableGuis.sdl2 then
+-    "mlterm-sdl2"
+-  else
+-    throw "mlterm: couldn't figure out what desktopBinary to use."
+-  )
 +
 +, configuration ? { }
  }:
  
- /* Maintainer notes:
-@@ -338,6 +338,18 @@
- 
  let
-   inherit (lib) optional optionals optionalString enableFeature versionOlder versionAtLeast;
+@@ -96,6 +76,19 @@ let
+   in
+     lib.withFeatureAs (commaSepList != "") featureName commaSepList
+   ;
 +  eval = lib.evalModules {
 +    modules = [
 +      ./options.nix
@@ -56,37 +76,25 @@ index 92a28d8a7705..2b72c58ea594 100644
 +    ];
 +  };
 +  inherit (eval) config;
- in
++  enableGuis = config.gui;
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "mlterm";
+   version = "3.9.3";
+@@ -193,7 +186,7 @@ in stdenv.mkDerivation (finalAttrs: {
  
- 
-@@ -531,8 +543,8 @@ stdenv.mkDerivation (finalAttrs: {
-     /*
-      *  External libraries
-      */
--    (enableFeature withAlsa "alsa")
--    (enableFeature withAom "libaom")
-+    (enableFeature config.alsa "alsa")
-+    (enableFeature config.aom "libaom")
-     (enableFeature withAppKit "appkit")
-   ] ++ optionals (versionAtLeast version "6.1") [
-     (enableFeature withAribcaption "libaribcaption")
-@@ -682,8 +694,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optionals withCudaLLVM [ clang ];
- 
-   buildInputs = []
--  ++ optionals withAlsa [ alsa-lib ]
--  ++ optionals withAom [ libaom ]
-+  ++ optionals config.alsa [ alsa-lib ]
-+  ++ optionals config.aom [ libaom ]
-   ++ optionals withAppKit [ AppKit ]
-   ++ optionals withAribcaption [ libaribcaption ]
-   ++ optionals withAss [ libass ]
-diff --git a/pkgs/development/libraries/ffmpeg/options.nix b/pkgs/development/libraries/ffmpeg/options.nix
+   desktopItem = makeDesktopItem {
+     name = "mlterm";
+-    exec = "${desktopBinary} %U";
++    exec = "${config.desktopBinary} %U";
+     icon = "mlterm";
+     type = "Application";
+     comment = "Multi Lingual TERMinal emulator";
+diff --git a/pkgs/applications/terminal-emulators/mlterm/options.nix b/pkgs/applications/terminal-emulators/mlterm/options.nix
 new file mode 100644
-index 000000000000..4df0d06addf2
+index 000000000000..8402640dd13c
 --- /dev/null
-+++ b/pkgs/development/libraries/ffmpeg/options.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/applications/terminal-emulators/mlterm/options.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  config,
@@ -96,21 +104,32 @@ index 000000000000..4df0d06addf2
 +
 +{
 +  options = {
-+    headlessDeps = lib.mkOption {
-+      default = true;
-+      description = "";
++    gui = {
++      xlib = lib.mkOption { default = config.x11; };
++      # From some reason, upstream's ./configure script disables compilation of the
++      # external tool `mlconfig` if `config.gui.fb == true`. This behavior is not
++      # documentd in `./configure --help`, and it is reported here:
++      # https://github.com/arakiken/mlterm/issues/73
++      fb = lib.mkOption { default = false; };
++      quartz = lib.mkOption { default = stdenv.isDarwin; };
++      wayland = lib.mkOption { default = stdenv.isLinux; };
++      sdl2 = lib.mkOption { default = true; };
 +    };
-+    fullDeps = lib.mkOption {
-+      default = false;
-+      description = "";
-+    };
-+    alsa = lib.mkOption {
-+      default = config.headlessDeps && stdenv.isLinux;
-+      description = "Alsa in/output support";
-+    };
-+    aom = lib.mkOption {
-+      default = config.fullDeps;
-+      description = "AV1 reference encoder";
++
++    # Whether to enable the X window system
++    x11 = lib.mkOption { default = stdenv.isLinux; };
++
++    desktopBinary = lib.mkOption {
++      default =
++        # Configure the Exec directive in the generated .desktop file
++        if config.gui.xlib then
++          "mlterm"
++        else if config.gui.wayland then
++          "mlterm-wl"
++        else if config.gui.sdl2 then
++          "mlterm-sdl2"
++        else
++          throw "mlterm: couldn't figure out what desktopBinary to use.";
 +    };
 +  };
 +}

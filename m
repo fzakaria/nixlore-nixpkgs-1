@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kavita: restore db migrations
-Date: Tue, 14 May 2024 19:14:52 +0000
-Message-ID: <300228.merged.1715714092@nixpkgs.nixlore.dev>
-In-Reply-To: <300228@nixpkgs.nixlore.dev>
-References: <300228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xivlauncher-rb: init at 1.0.8.2
+Date: Fri, 17 May 2024 15:35:03 +0000
+Message-ID: <300317.closed.1715960103@nixpkgs.nixlore.dev>
+In-Reply-To: <300317@nixpkgs.nixlore.dev>
+References: <300317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300228
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300317
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 831dced72e61dd2c2c7bff83ea347f83fb58c8b4.
+Closed without merging.

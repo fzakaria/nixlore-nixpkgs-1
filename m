@@ -1,45 +1,15 @@
-From: "emilylange" <git@emilylange.de>
+From: "crftbt" <crftbt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] chromium: remove `--ozone-platform-hint` patch
-Date: Fri, 17 May 2024 15:55:02 +0000
-Message-ID: <312467.patch.42baafa2c9b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] Merge pull request #309106 from NixOS/backport-309090-to-release-23.11
+Date: Fri, 17 May 2024 15:55:03 +0000
+Message-ID: <312467.patch.b980b91038fc@nixpkgs.nixlore.dev>
 In-Reply-To: <312467@nixpkgs.nixlore.dev>
 References: <312467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/42baafa2c9b0953f843224ebbfd4be5507775992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/b980b91038fc4b09067ef97bbe5ad07eecca1e76
 X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ungoogled-chromium, the only remaining consumer of this patch (due to
-the version range), caught up with chromium.
-
-Meaning this patch is no longer needed.
-
-Ref: 85dfe83a86658f3fba80c050a774195f08fb378d
-(cherry picked from commit 6a7a561360b5593e70a8f8ab72393b13fb83dc8a)
----
- .../applications/networking/browsers/chromium/common.nix | 9 ---------
- 1 file changed, 9 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index b93163e0fc9c..c4133c8d169e 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -248,15 +248,6 @@ let
-       # Partial revert of https://github.com/chromium/chromium/commit/3687976b0c6d36cf4157419a24a39f6770098d61
-       # allowing us to use our rustc and our clang.
-       ./patches/chromium-121-rust.patch
--    ] ++ lib.optionals (chromiumVersionAtLeast "124" && !chromiumVersionAtLeast "124.0.6367.118") [
--      # M124 < 124.0.6367.118 shipped with broken --ozone-platform-hint flag handling, which we rely on
--      # for our NIXOS_OZONE_WL (wayland) environment variable.
--      # See <https://issues.chromium.org/issues/329678163>.
--      # This is the commit for the fix that landed in M125, which applies clean on M124.
--      (githubPatch {
--        commit = "c7f4c58f896a651eba80ad805ebdb49d19ebdbd4";
--        hash = "sha256-6nYWT2zN+j73xAIXLdGYT2eC71vGnGfiLCB0OwT0CAI=";
--      })
-     ];
- 
-     postPatch = ''
+[nixlore: commit b980b91038fc4b09067ef97bbe5ad07eecca1e76 is a merge and has no patch of its own.]

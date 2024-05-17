@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdk-pixbuf: 2.42.11 -> 2.42.12
-Date: Thu, 16 May 2024 21:01:06 +0000
-Message-ID: <312036.r2061878709@nixpkgs.nixlore.dev>
-In-Reply-To: <312036@nixpkgs.nixlore.dev>
-References: <312036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale-nginx-auth: 1.66.0 -> 1.66.3
+Date: Fri, 17 May 2024 04:16:55 +0000
+Message-ID: <312047.r2062308848@nixpkgs.nixlore.dev>
+In-Reply-To: <312047@nixpkgs.nixlore.dev>
+References: <312047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312036#pullrequestreview-2061878709
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312047#pullrequestreview-2062308848
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The ani thing has been fixed but there might be still more issues lurking so I would keep it disabled (maybe adjust the comment).
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: phaer <phaer@users.noreply.github.com>

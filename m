@@ -1,33 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] signal-desktop: 7.5.1 -> 7.6.0
-Date: Fri, 17 May 2024 15:55:23 +0000
-Message-ID: <312467.patch.36a5f3ee4bb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] sweethome3d: fix libGL startup failure
+Date: Fri, 17 May 2024 15:55:24 +0000
+Message-ID: <312467.patch.fa9f28273b31@nixpkgs.nixlore.dev>
 In-Reply-To: <312467@nixpkgs.nixlore.dev>
 References: <312467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/36a5f3ee4bb39ea7ae55bc05cf6bfc8e480cbd6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/fa9f28273b31f4d3c07b92746852a617ec66ddbc
 X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53d15bd702431d706d5dc3b3f3fec1e0102cadfa)
----
- .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently SweetHome3D cannot run on NixOS. It startups with
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-index 130508f95e30..0b1f3b034cce 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop";
-   dir = "Signal";
--  version = "7.5.1";
-+  version = "7.6.0";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-afKR+P2YPkv4OMIr8LzWeAMZWr0zaJ1R0BQD87gQuSk=";
-+  hash = "sha256-sGOWsFZTO9VQDkCqhsOkW5aY+sh0fLH7kPPe/bAzGvg=";
- }
+    Profiles [GL4bc, GL3bc, GL2, GLES1] not available on device null
+
+error, and the cause is by inability to find libGL/libEGL.
+
+Add libGL to path to fix this. This also allows to remove MESA override.
+
+(cherry picked from commit a35ae3a2d05cbf6dc6ac21a6f3267a7df2e13fdb)
+---
+ pkgs/applications/misc/sweethome3d/default.nix | 8 +++-----
+ pkgs/applications/misc/sweethome3d/editors.nix | 1 +
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/sweethome3d/default.nix b/pkgs/applications/misc/sweethome3d/default.nix
+index 5755c5610281..bc3e1f4b7d25 100644
+--- a/pkgs/applications/misc/sweethome3d/default.nix
++++ b/pkgs/applications/misc/sweethome3d/default.nix
+@@ -13,6 +13,7 @@
+ , autoPatchelfHook
+ , libXxf86vm
+ , unzip
++, libGL
+ }:
+ 
+ let
+@@ -75,13 +76,9 @@ let
+ 
+       cp "${sweethome3dItem}/share/applications/"* $out/share/applications
+ 
+-      # MESA_GL_VERSION_OVERRIDE is needed since the update from MESA 19.3.3 to 20.0.2:
+-      # without it a "Profiles [GL4bc, GL3bc, GL2, GLES1] not available on device null"
+-      # exception is thrown on startup.
+-      # https://discourse.nixos.org/t/glx-not-recognised-after-mesa-update/6753
+       makeWrapper ${jre8}/bin/java $out/bin/$exec \
+-        --set MESA_GL_VERSION_OVERRIDE 2.1 \
+         --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gtk3.out}/share:${gsettings-desktop-schemas}/share:$out/share:$GSETTINGS_SCHEMAS_PATH" \
++        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
+         --add-flags "-Dsun.java2d.opengl=true -jar $out/share/java/${module}-${version}.jar -cp $out/share/java/Furniture.jar:$out/share/java/Textures.jar:$out/share/java/Help.jar -d${toString stdenv.hostPlatform.parsed.cpu.bits}"
+ 
+ 
+@@ -102,6 +99,7 @@ let
+       inherit license;
+       maintainers = [ lib.maintainers.edwtjo ];
+       platforms = lib.platforms.linux;
++      mainProgram = exec;
+     };
+   };
+ 
+diff --git a/pkgs/applications/misc/sweethome3d/editors.nix b/pkgs/applications/misc/sweethome3d/editors.nix
+index 6c737f469c67..f12f059e22af 100644
+--- a/pkgs/applications/misc/sweethome3d/editors.nix
++++ b/pkgs/applications/misc/sweethome3d/editors.nix
+@@ -77,6 +77,7 @@ let
+       inherit license;
+       maintainers = [ lib.maintainers.edwtjo ];
+       platforms = lib.platforms.linux;
++      mainProgram = exec;
+     };
+ 
+   };

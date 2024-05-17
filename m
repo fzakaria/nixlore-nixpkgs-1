@@ -1,69 +1,72 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.dask: 2024.5.0 -> 2024.5.1
-Date: Fri, 17 May 2024 20:41:55 +0000
-Message-ID: <312515.patch.0660e869722f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.dask-expr: 1.1.0 -> 1.1.1
+Date: Fri, 17 May 2024 20:41:56 +0000
+Message-ID: <312515.patch.4dc443067572@nixpkgs.nixlore.dev>
 In-Reply-To: <312515@nixpkgs.nixlore.dev>
 References: <312515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312515/commits/0660e869722f33ac34e075fed9d110fe4cfefdbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312515/commits/4dc443067572c9e4305fd5d9d37f0ea2fcf7cbd9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/dask/compare/refs/tags/2024.5.0...2024.5.1
-
-Changelog: https://docs.dask.org/en/latest/changelog.html
+Diff: https://github.com/dask/dask-expr/compare/refs/tags/v1.1.0...v1.1.1
 ---
- pkgs/development/python-modules/dask/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/dask-expr/default.nix         | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 8de709f446c9..7cbd6be946e0 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -39,7 +39,7 @@
+diff --git a/pkgs/development/python-modules/dask-expr/default.nix b/pkgs/development/python-modules/dask-expr/default.nix
+index 657d588931e7..457a2b5ddf33 100644
+--- a/pkgs/development/python-modules/dask-expr/default.nix
++++ b/pkgs/development/python-modules/dask-expr/default.nix
+@@ -15,7 +15,7 @@
  
- let self = buildPythonPackage rec {
-   pname = "dask";
--  version = "2024.5.0";
-+  version = "2024.5.1";
+ buildPythonPackage rec {
+   pname = "dask-expr";
+-  version = "1.1.0";
++  version = "1.1.1";
    pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -48,15 +48,15 @@ let self = buildPythonPackage rec {
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
      owner = "dask";
-     repo = "dask";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2tkY02Inhpo8upTjhen//EvsZwd93roPCID215NOxwQ=";
-+    hash = "sha256-FzvzmQa9kJAZw67HY+d+3uC6Bd246vp5QsyXepGnKH8=";
+     repo = "dask-expr";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-yVwaOOjxHVxAhFlEENnjpX8LbJs9MW0OOmwAH5RhPgE=";
++    hash = "sha256-ltsRKbb/p+qHeNiX0oeZUKbbjPoPxSM4uFnWUFqoqhc=";
    };
+ 
+   postPatch = ''
+@@ -32,13 +32,13 @@ buildPythonPackage rec {
+       --replace-fail "versioneer[toml]==0.28" "versioneer[toml]"
+   '';
  
 -  nativeBuildInputs = [
 +  build-system = [
      setuptools
+     versioneer
      wheel
    ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     click
-     cloudpickle
-     fsspec
-@@ -185,12 +185,12 @@ let self = buildPythonPackage rec {
-   };
+     dask
+     pandas
+     pyarrow
+@@ -53,10 +53,10 @@ buildPythonPackage rec {
  
+   __darwinAllowLocalNetworking = true;
  
 -  meta = with lib; {
+-    description = "";
 +  meta = {
-     description = "Minimal task scheduling abstraction";
-     mainProgram = "dask";
-     homepage = "https://dask.org/";
-     changelog = "https://docs.dask.org/en/latest/changelog.html";
++    description = "A rewrite of Dask DataFrame that includes query optimization and generally improved organization";
+     homepage = "https://github.com/dask/dask-expr";
 -    license = licenses.bsd3;
 -    maintainers = with maintainers; [ GaetanLepage ];
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
    };
- }; in self
+ }

@@ -1,26 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: add option for driver path
-Date: Fri, 17 May 2024 17:08:37 +0000
-Message-ID: <312253.rc1605331261@nixpkgs.nixlore.dev>
-In-Reply-To: <312253.rc1605330929@nixpkgs.nixlore.dev>
-References: <312253@nixpkgs.nixlore.dev> <312253.rc1605330929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.15.0+20240509git8750f2500 -> 1.15.0+20240515gita6b1d773d
+Date: Fri, 17 May 2024 17:08:52 +0000
+Message-ID: <312143.merged.1715965732@nixpkgs.nixlore.dev>
+In-Reply-To: <312143@nixpkgs.nixlore.dev>
+References: <312143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312253#discussion_r1605331261
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312143
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-> @@ -37,6 +37,16 @@
->          '';
->        };
->  
-> +      nvidia-driver-path = lib.mkOption {
-> +        type = with lib.types; nullOr path;
-> +        default = null;
-> +        description = ''
-> +          Custom NVidia driver path for systems not using NixOS to setup NVidia drivers.
-
-Just to be consistent with current casing.
+Merged into master as 318b0e5d9ea2b0c40c47cef45871bd015402ba41.

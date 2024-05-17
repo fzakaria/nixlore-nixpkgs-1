@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.snitun: 0.36.2 -> 0.39.1, python312Packages.pycognito: 2024.2.0 -> 2024.5.1python312Packages.hass-nabucasa: 0.80.0 -> 0.81.0
-Date: Fri, 17 May 2024 11:37:12 +0000
-Message-ID: <312418.c2117404633@nixpkgs.nixlore.dev>
-In-Reply-To: <312418@nixpkgs.nixlore.dev>
-References: <312418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: pin plugwise at 0.37.3
+Date: Fri, 17 May 2024 11:40:52 +0000
+Message-ID: <312428.c2117409762@nixpkgs.nixlore.dev>
+In-Reply-To: <312428@nixpkgs.nixlore.dev>
+References: <312428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312418#issuecomment-2117404633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312428#issuecomment-2117409762
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`home-assistant-component-tests.plugwise` failure will be addressed with #312428.
+Result of `nixpkgs-review pr 312428` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- home-assistant-component-tests.plugwise

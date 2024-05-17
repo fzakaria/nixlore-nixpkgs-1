@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: 0.11.0 -> 0.11.1
-Date: Fri, 17 May 2024 16:28:18 +0000
-Message-ID: <312469.c2117957533@nixpkgs.nixlore.dev>
-In-Reply-To: <312469@nixpkgs.nixlore.dev>
-References: <312469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: 7.9.0-beta.1 -> 7.10.0-beta.1
+Date: Fri, 17 May 2024 16:28:47 +0000
+Message-ID: <312416.merged.1715963327@nixpkgs.nixlore.dev>
+In-Reply-To: <312416@nixpkgs.nixlore.dev>
+References: <312416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312469#issuecomment-2117957533
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312416
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- typst
-- typst-live
+Merged into master as a58f4d72bbf5f2d1b94b08d3f586a745aea73b39.

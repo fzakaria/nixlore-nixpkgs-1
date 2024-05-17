@@ -1,17 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: add option for driver path
-Date: Fri, 17 May 2024 18:00:26 +0000
-Message-ID: <312253.r2064000622@nixpkgs.nixlore.dev>
-In-Reply-To: <312253@nixpkgs.nixlore.dev>
-References: <312253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cp2k, pythonPackages.gpaw: improve closure size
+Date: Fri, 17 May 2024 18:46:32 +0000
+Message-ID: <312164.merged.1715971592@nixpkgs.nixlore.dev>
+In-Reply-To: <312164@nixpkgs.nixlore.dev>
+References: <312164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312253#pullrequestreview-2064000622
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312164
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @loicreynier, trying to understand a bit here, since I'm not familiar with WSL myself.
-
-We had a related case at https://github.com/nix-community/NixOS-WSL/issues/433; how is it different from this, does enabling `wsl.useWindowsDriver` work for you? Or is this PR needed even in that case?
+Merged into master as 7785bc313f8494ca2c52c1ebe369c0c9eaf2d425.

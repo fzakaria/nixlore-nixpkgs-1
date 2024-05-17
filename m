@@ -1,27 +1,31 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twm: 0.9.0 -> 0.9.1, add updateScript
-Date: Fri, 17 May 2024 12:37:36 +0000
-Message-ID: <312304.rc1604931634@nixpkgs.nixlore.dev>
-In-Reply-To: <312304.rc1604919699@nixpkgs.nixlore.dev>
-References: <312304@nixpkgs.nixlore.dev> <312304.rc1604919699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sword: 1.8.1 -> 1.9.0
+Date: Fri, 17 May 2024 12:39:03 +0000
+Message-ID: <312310.rc1604934170@nixpkgs.nixlore.dev>
+In-Reply-To: <312310.rc1604251423@nixpkgs.nixlore.dev>
+References: <312310@nixpkgs.nixlore.dev> <312310.rc1604251423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312304#discussion_r1604931634
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310#discussion_r1604934170
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/twm/default.nix b/pkgs/tools/misc/twm/default.nix
-> @@ -5,30 +5,33 @@
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -1,32 +1,53 @@
 > [...]
-> -  meta = with lib; {
-> -    description = "A customizable workspace manager for tmux";
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Customizable workspace manager for tmux";
->      homepage = "https://github.com/vinnymeller/twm";
->      changelog = "https://github.com/vinnymeller/twm/releases/tag/v${version}";
+>    pname = "sword";
+> -  version = "1.8.1";
+> +  version = "1.9.0";
+>  
+>    src = fetchurl {
+> -    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v1.8/${pname}-${version}.tar.gz";
+> -    sha256 = "14syphc47g6svkbg018nrsgq4z6hid1zydax243g8dx747vsi6nf";
+> +    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v${lib.versions.majorMinor finalAttrs.version}/sword-${finalAttrs.version}.tar.gz";
 
-I've seen this pattern before and always wondered what the benefits might be. Thanks for adding context on this, @AndersonTorres 👍
+Hum, it looks a bit harder.
+
+http://www.crosswire.org/sword/develop/index.jsp
+
+They use their own SVN repo instead.

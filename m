@@ -1,152 +1,163 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] pantheon.gala: 7.1.3 -> 8.1.0
-Date: Fri, 17 May 2024 14:13:45 +0000
-Message-ID: <312449.patch.b306de526e84@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] pantheon.elementary-dock: reinit at 8.0.1
+Date: Fri, 17 May 2024 14:13:46 +0000
+Message-ID: <312449.patch.0c0404ee06c4@nixpkgs.nixlore.dev>
 In-Reply-To: <312449@nixpkgs.nixlore.dev>
 References: <312449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/b306de526e84fe3bb12b3c269f40d8c8d80e516a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/0c0404ee06c4d37b3fb10a4e414739a8603edf9a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/gala/compare/7.1.3...8.1.0
+This is completely rewritten.
 ---
- .../pantheon/desktop/gala/default.nix         | 87 ++++++++-----------
- 1 file changed, 38 insertions(+), 49 deletions(-)
+ nixos/tests/pantheon.nix                      |  4 +-
+ .../pantheon/apps/elementary-dock/default.nix | 98 +++++++------------
+ 2 files changed, 39 insertions(+), 63 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
-index 6233e3f16790..12b8ca683b28 100644
---- a/pkgs/desktops/pantheon/desktop/gala/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
-@@ -1,60 +1,51 @@
+diff --git a/nixos/tests/pantheon.nix b/nixos/tests/pantheon.nix
+index 0387a0359ab0..8ff20296c482 100644
+--- a/nixos/tests/pantheon.nix
++++ b/nixos/tests/pantheon.nix
+@@ -56,9 +56,9 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+         machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
+ 
+     with subtest("Check if Pantheon components actually start"):
+-        for i in ["gala", "io.elementary.wingpanel", "plank", "gsd-media-keys", "io.elementary.desktop.agent-polkit"]:
++        for i in ["gala", "io.elementary.wingpanel", "io.elementary.dock", "gsd-media-keys", "io.elementary.desktop.agent-polkit"]:
+             machine.wait_until_succeeds(f"pgrep -f {i}")
+-        for i in ["gala", "io.elementary.wingpanel", "plank"]:
++        for i in ["gala", "io.elementary.wingpanel", "io.elementary.dock"]:
+             machine.wait_for_window(i)
+         for i in ["bamfdaemon.service", "io.elementary.files.xdg-desktop-portal.service"]:
+             machine.wait_for_unit(i, "${user.name}")
+diff --git a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+index 17c0e12969eb..ce5a4c1fffda 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+@@ -1,85 +1,61 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
--, fetchpatch
--, nix-update-script
--, pkg-config
--, meson
--, python3
--, ninja
 -, vala
--, desktop-file-utils
--, gettext
--, libxml2
+-, atk
+-, cairo
+-, dconf
+-, glib
 -, gtk3
--, granite
--, libgee
+-, libwnck
+-, libX11
+-, libXfixes
+-, libXi
+-, pango
+-, pkg-config
+-, libxml2
 -, bamf
--, libcanberra-gtk3
--, gnome-desktop
--, mutter
--, gnome-settings-daemon
+-, gdk-pixbuf
+-, libdbusmenu-gtk3
+-, gnome-menus
+-, libgee
 -, wrapGAppsHook3
--, gexiv2
--, systemd
+-, meson
+-, ninja
+-, granite
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  desktop-file-utils,
-+  gettext,
-+  libxml2,
 +  meson,
 +  ninja,
 +  pkg-config,
 +  vala,
 +  wayland-scanner,
-+  wrapGAppsHook3,
-+  at-spi2-core,
-+  gnome-settings-daemon,
-+  gnome-desktop,
-+  granite,
++  wrapGAppsHook4,
++  glib,
 +  granite7,
-+  gtk3,
 +  gtk4,
-+  libcanberra,
-+  libgee,
-+  libhandy,
-+  mutter,
-+  sqlite,
-+  systemd,
-+  nix-update-script,
++  libadwaita,
++  wayland,
  }:
  
- stdenv.mkDerivation rec {
-   pname = "gala";
--  version = "7.1.3";
-+  version = "8.1.0";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "elementary-dock";
+-  version = "unstable-2021-05-07";
++  version = "8.0.1";
+ 
+-  outputs = [ "out" "dev" ];
++  outputs = [
++    "out"
++    "dev"
++  ];
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-0fDbR28gh7F8Bcnofn48BBP1CTsYnfmY5kG72ookOXw=";
-+    hash = "sha256-C0Vct2xuGHd/G5x0Faif0DfpyNyCLJDxki+O9697c2s=";
+     repo = "dock";
+-    rev = "113c3b0bc7744501d2101dd7afc1ef21ba66b326";
+-    sha256 = "sha256-YlvdB02/hUGaDyHIHy21bgloHyVy3vHcanyNKnp3YbM=";
++    rev = finalAttrs.version;
++    hash = "sha256-Q4Y9FVqzPXoz2Nti1qB5SOJQ0tETPcv2fZPOMkJaND8=";
    };
- 
-   patches = [
-     # We look for plugins in `/run/current-system/sw/lib/` because
-     # there are multiple plugin providers (e.g. gala and wingpanel).
-     ./plugins-dir.patch
--
--    # Start gala-daemon internally (needed for systemd managed gnome-session)
--    # https://github.com/elementary/gala/pull/1844
--    (fetchpatch {
--      url = "https://github.com/elementary/gala/commit/351722c5a4fded46992b725e03dc94971c5bd31f.patch";
--      hash = "sha256-RvdVHQjCUNmLrROBZTF+m1vE2XudtQZjk/YW28P/vKc=";
--    })
--
--    # InternalUtils: Fix window placement
--    # https://github.com/elementary/gala/pull/1913
--    (fetchpatch {
--      url = "https://github.com/elementary/gala/commit/2d30bee678788c5a853721d16b5b39c997b23c02.patch";
--      hash = "sha256-vhGFaLpJZFx1VTfjY1BahQiOUvBPi0dBSXLGhYc7r8A=";
--    })
-   ];
  
 +  depsBuildBuild = [ pkg-config ];
 +
    nativeBuildInputs = [
-     desktop-file-utils
-     gettext
-@@ -62,29 +53,27 @@ stdenv.mkDerivation rec {
      meson
      ninja
+-    libxml2 # xmllint
      pkg-config
--    python3
      vala
+-    wrapGAppsHook3
 +    wayland-scanner
-     wrapGAppsHook3
++    wrapGAppsHook4
    ];
  
    buildInputs = [
+-    atk
 -    bamf
-+    at-spi2-core
-     gnome-settings-daemon
--    gexiv2
-     gnome-desktop
-     granite
+-    cairo
+-    gdk-pixbuf
+     glib
+-    gnome-menus
+-    dconf
+-    granite
+-    gtk3
+-    libX11
+-    libXfixes
+-    libXi
+-    libdbusmenu-gtk3
+-    libgee
+-    libwnck
+-    pango
 +    granite7
-     gtk3
--    libcanberra-gtk3
-+    gtk4 # gala-daemon
-+    libcanberra
-     libgee
-+    libhandy
-     mutter
-+    sqlite
-     systemd
++    gtk4
++    libadwaita
++    wayland
    ];
  
--  postPatch = ''
--    chmod +x build-aux/meson/post_install.py
--    patchShebangs build-aux/meson/post_install.py
+-  postInstall = ''
+-    # elementary/dock/master is missing a Meson post
+-    # install script that does this. This has been
+-    # resolved after the dock rewrite (the `main` branch).
+-    # https://github.com/elementary/default-settings/issues/267
+-    glib-compile-schemas $out/share/glib-2.0/schemas
 -  '';
 -
-   passthru = {
-     updateScript = nix-update-script { };
+-  meta = with lib; {
++  meta = {
+     description = "Elegant, simple, clean dock";
+     homepage = "https://github.com/elementary/dock";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ davidak ] ++ teams.pantheon.members;
+-    mainProgram = "plank";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = lib.teams.pantheon.members;
++    mainProgram = "io.elementary.dock";
    };
+-}
++})

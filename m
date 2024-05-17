@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_edge: 24.5.1 -> 24.5.2
-Date: Fri, 17 May 2024 17:00:58 +0000
-Message-ID: <311984.r2063989149@nixpkgs.nixlore.dev>
-In-Reply-To: <311984@nixpkgs.nixlore.dev>
-References: <311984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uncrustify: 0.78.1 -> 0.79.0
+Date: Fri, 17 May 2024 17:01:00 +0000
+Message-ID: <311975.r2063989207@nixpkgs.nixlore.dev>
+In-Reply-To: <311975@nixpkgs.nixlore.dev>
+References: <311975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311984#pullrequestreview-2063989149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311975#pullrequestreview-2063989207
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

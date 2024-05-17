@@ -1,55 +1,30 @@
-From: "CherryKitten" <sammy@cherrykitten.dev>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gungnir: init at 1.0.8
-Date: Fri, 17 May 2024 07:28:40 +0000
-Message-ID: <312382.patch.f46629b5fc66@nixpkgs.nixlore.dev>
-In-Reply-To: <312382@nixpkgs.nixlore.dev>
-References: <312382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-pijulius: init at 8.2-unstable-2024-04-30
+Date: Fri, 17 May 2024 07:29:56 +0000
+Message-ID: <312338.rc1604474099@nixpkgs.nixlore.dev>
+In-Reply-To: <312338.patch.b537d168222d@nixpkgs.nixlore.dev>
+References: <312338@nixpkgs.nixlore.dev> <312338.patch.b537d168222d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312382/commits/f46629b5fc66e5c8704f22d87aef0513c72a4258
-X-GitHub-Login: CherryKitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#discussion_r1604474099
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a80a708afd2cdfc728375d51e8e44ac7cc6cac3f)
----
- pkgs/by-name/gu/gungnir/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/gu/gungnir/package.nix
+> diff --git a/pkgs/by-name/pi/picom-pijulius/package.nix b/pkgs/by-name/pi/picom-pijulius/package.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +picom.overrideAttrs (finalAttrs: previousAttrs: {
+> +  pname = "picom-pijulius";
+> +  version = "2024-05-17-unstable";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pijulius";
+> +    repo = "picom";
+> +    rev = "e7b1488";
 
-diff --git a/pkgs/by-name/gu/gungnir/package.nix b/pkgs/by-name/gu/gungnir/package.nix
-new file mode 100644
-index 000000000000..04f02865c4b9
---- /dev/null
-+++ b/pkgs/by-name/gu/gungnir/package.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "gungnir";
-+  version = "1.0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "g0ldencybersec";
-+    repo = "gungnir";
-+    rev = "v${version}";
-+    hash = "sha256-k6fxAvUBAAcTHzdeGhekYhPpnS05jHq/7EqxafQfMio=";
-+  };
-+
-+  vendorHash = "sha256-r2aU59L0fnSdc/lpR04K/GQ1eZ7ihV+tKlyuS6sPX2o=";
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  meta = with lib; {
-+    description = "A command-line tool that continuously monitors certificate transparency (CT) logs for newly issued SSL/TLS certificates";
-+    homepage = "https://github.com/g0ldencybersec/gungnir";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ cherrykitten ];
-+    mainProgram = "gungnir";
-+  };
-+}
-+
+Please use the full rev hash in this case 
+```suggestion
+    rev = "e7b14886ae644aaa657383f7c4f44be7797fd5f6";
+```

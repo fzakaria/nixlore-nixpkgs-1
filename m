@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: 0.11.0 -> 0.11.1
-Date: Fri, 17 May 2024 17:08:52 +0000
-Message-ID: <312469.c2118030829@nixpkgs.nixlore.dev>
-In-Reply-To: <312469@nixpkgs.nixlore.dev>
-References: <312469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plymouth-matrix-theme: init at 0.1.0-unstable-19-02-2017
+Date: Fri, 17 May 2024 17:09:24 +0000
+Message-ID: <312459.merged.1715965764@nixpkgs.nixlore.dev>
+In-Reply-To: <312459@nixpkgs.nixlore.dev>
+References: <312459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312469#issuecomment-2118030829
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312459
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312469` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- quarto
-- quartoMinimal
-- typst
-- typst-live
+Merged into master as f81c44e8ca540ec7b793c1cc1f9966b146212195.

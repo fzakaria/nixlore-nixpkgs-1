@@ -1,35 +1,15 @@
-From: "kxxt" <kxxt@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracexec: Packaging improvements
-Date: Fri, 17 May 2024 22:07:51 +0000
-Message-ID: <310158.rc1605582323@nixpkgs.nixlore.dev>
-In-Reply-To: <310158.rc1594823879@nixpkgs.nixlore.dev>
-References: <310158@nixpkgs.nixlore.dev> <310158.rc1594823879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n2n: 3.0 -> 3.1.1
+Date: Fri, 17 May 2024 22:23:34 +0000
+Message-ID: <310281.c2118447859@nixpkgs.nixlore.dev>
+In-Reply-To: <310281@nixpkgs.nixlore.dev>
+References: <310281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310158#discussion_r1605582323
-X-GitHub-Login: kxxt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310281#issuecomment-2118447859
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracexec/package.nix b/pkgs/by-name/tr/tracexec/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  cargoHash = "sha256-Ry7dwaoEAVWl04ug3MI1UX92+ynnnuwA3jfmA/6X+L8=";
-> +
-> +  meta = with lib; {
-> +    platforms = platforms.linux;
-> +    description = "A small utility for tracing execve{,at} and pre-exec behavior";
-> +    mainProgram = "tracexec";
-> +    homepage = "https://github.com/kxxt/tracexec";
-> +    license = with licenses; [ gpl2 ];
-
-> @kxxt I think that does not work here, because this field is supposed to be a simple string (or list of strings) to facilitate automatic querying.
-> 
-> See https://nixos.org/manual/nixpkgs/stable/#var-meta-license
-> 
-> If there are multiple licenses I should mention in the list, please let me know.
-> 
-> I added now the copying of the license to `share/` like you do in the AUR.
-
-Thanks for your explanation! LGTM.
+3.1.1 is still a pre-release. This is the third PR opened by r-ryantm, after https://github.com/NixOS/nixpkgs/pull/185337 and https://github.com/NixOS/nixpkgs/pull/184392. This should be marked as a draft and to prevent further PRs.

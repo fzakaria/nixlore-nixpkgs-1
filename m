@@ -1,33 +1,33 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] textlint-rule-unexpanded-acronym: repackage with fetchYarnDeps
-Date: Fri, 17 May 2024 16:32:27 +0000
-Message-ID: <312471.patch.2aaa9011e18c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] textlint-rule-period-in-list-item: repackage with fetchYarnDeps
+Date: Fri, 17 May 2024 16:32:28 +0000
+Message-ID: <312471.patch.e242a02edc42@nixpkgs.nixlore.dev>
 In-Reply-To: <312471@nixpkgs.nixlore.dev>
 References: <312471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/2aaa9011e18c5db23360cff91d6cdc6055dc73ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/e242a02edc425581d9b898914573a28c2b6c2543
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package.nix                               | 79 +++++++++++++++++
- .../textlint-rule-unexpanded-acronym/test.md  |  1 +
+ .../package.nix                               | 79 +++++++++++++++++++
+ .../textlint-rule-period-in-list-item/test.md |  1 +
  pkgs/by-name/te/textlint/package.nix          |  2 +
  pkgs/development/node-packages/aliases.nix    |  1 +
  .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 87 -------------------
- 6 files changed, 83 insertions(+), 88 deletions(-)
- create mode 100644 pkgs/by-name/te/textlint-rule-unexpanded-acronym/package.nix
- create mode 100644 pkgs/by-name/te/textlint-rule-unexpanded-acronym/test.md
+ .../node-packages/node-packages.nix           | 22 ------
+ 6 files changed, 83 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/by-name/te/textlint-rule-period-in-list-item/package.nix
+ create mode 100644 pkgs/by-name/te/textlint-rule-period-in-list-item/test.md
 
-diff --git a/pkgs/by-name/te/textlint-rule-unexpanded-acronym/package.nix b/pkgs/by-name/te/textlint-rule-unexpanded-acronym/package.nix
+diff --git a/pkgs/by-name/te/textlint-rule-period-in-list-item/package.nix b/pkgs/by-name/te/textlint-rule-period-in-list-item/package.nix
 new file mode 100644
-index 000000000000..a0a7cc87bff0
+index 000000000000..22397ccc42ff
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-unexpanded-acronym/package.nix
++++ b/pkgs/by-name/te/textlint-rule-period-in-list-item/package.nix
 @@ -0,0 +1,79 @@
 +{
 +  lib,
@@ -38,23 +38,23 @@ index 000000000000..a0a7cc87bff0
 +  nodejs,
 +  yarn,
 +  textlint,
-+  textlint-rule-unexpanded-acronym,
++  textlint-rule-period-in-list-item,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "textlint-rule-unexpanded-acronym";
-+  version = "1.2.4";
++  pname = "textlint-rule-period-in-list-item";
++  version = "1.0.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "textlint-rule";
-+    repo = "textlint-rule-unexpanded-acronym";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-oUOofYfdENRQnwmBDADQgA1uGtRirqqGg8T+QA0LCXY=";
++    repo = "textlint-rule-period-in-list-item";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-hAkueH5q5s0kmvKZiOrCxtfmoHtHH0U8cVLhQ7eoqT0=";
 +  };
 +
 +  offlineCache = fetchYarnDeps {
 +    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    hash = "sha256-90ZONfn7CnrCsYGliF+c7Ss+SgVmaCYnaVdq3s1HdJU=";
++    hash = "sha256-4tVTR/Wpcr/nJrBhqV3AowwcUiFNiuohyKn6yQvorvc=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -88,166 +88,101 @@ index 000000000000..a0a7cc87bff0
 +
 +    yarn --offline --production install
 +    rm -r test
-+    mkdir -p $out/lib/node_modules/textlint-rule-unexpanded-acronym
-+    cp -r . $out/lib/node_modules/textlint-rule-unexpanded-acronym/
++    mkdir -p $out/lib/node_modules/textlint-rule-period-in-list-item
++    cp -r . $out/lib/node_modules/textlint-rule-period-in-list-item/
 +
 +    runHook postInstall
 +  '';
 +
 +  passthru.tests = textlint.testPackages {
-+    rule = textlint-rule-unexpanded-acronym;
++    rule = textlint-rule-period-in-list-item;
 +    testFile = ./test.md;
 +  };
 +
 +  meta = {
-+    description = "Textlint rule that check unexpanded acronym";
-+    homepage = "https://github.com/textlint-rule/textlint-rule-unexpanded-acronym";
-+    changelog = "https://github.com/textlint-rule/textlint-rule-unexpanded-acronym/releases/tag/${finalAttrs.src.rev}";
++    description = "Textlint rule that check with or without period in list item";
++    homepage = "https://github.com/textlint-rule/textlint-rule-period-in-list-item";
++    changelog = "https://github.com/textlint-rule/textlint-rule-period-in-list-item/releases/tag/${finalAttrs.src.rev}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
 +    platforms = textlint.meta.platforms;
 +  };
 +})
-diff --git a/pkgs/by-name/te/textlint-rule-unexpanded-acronym/test.md b/pkgs/by-name/te/textlint-rule-unexpanded-acronym/test.md
+diff --git a/pkgs/by-name/te/textlint-rule-period-in-list-item/test.md b/pkgs/by-name/te/textlint-rule-period-in-list-item/test.md
 new file mode 100644
-index 000000000000..06b7ca62cea5
+index 000000000000..69e2e7132874
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-unexpanded-acronym/test.md
++++ b/pkgs/by-name/te/textlint-rule-period-in-list-item/test.md
 @@ -0,0 +1 @@
-+Passing an expression `expr` that evaluates to a store path to any built-in function which reads from the filesystem constitutes IFD.
++- item.
 diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
-index a389b5fd4e3f..7087ad4145a5 100644
+index 7087ad4145a5..d6355410b9c2 100644
 --- a/pkgs/by-name/te/textlint/package.nix
 +++ b/pkgs/by-name/te/textlint/package.nix
-@@ -15,6 +15,7 @@
+@@ -12,6 +12,7 @@
+   textlint-rule-diacritics,
+   textlint-rule-en-max-word-count,
+   textlint-rule-max-comma,
++  textlint-rule-period-in-list-item,
    textlint-rule-preset-ja-technical-writing,
    textlint-rule-stop-words,
    textlint-rule-terminology,
-+  textlint-rule-unexpanded-acronym,
-   textlint-rule-write-good,
- }:
- 
-@@ -110,6 +111,7 @@ buildNpmPackage rec {
+@@ -108,6 +109,7 @@ buildNpmPackage rec {
+         textlint-rule-diacritics
+         textlint-rule-en-max-word-count
+         textlint-rule-max-comma
++        textlint-rule-period-in-list-item
          textlint-rule-preset-ja-technical-writing
          textlint-rule-stop-words
          textlint-rule-terminology
-+        textlint-rule-unexpanded-acronym
-         textlint-rule-write-good
-       ]
-     );
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 75e663186225..93b2cb53d4c3 100644
+index 93b2cb53d4c3..3bf0cf7f328c 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -144,6 +144,7 @@ mapAliases {
+@@ -142,6 +142,7 @@ mapAliases {
+   inherit (pkgs) textlint-rule-diacritics; # Added 2024-05-16
+   inherit (pkgs) textlint-rule-en-max-word-count; # Added 2024-05-17
    inherit (pkgs) textlint-rule-max-comma; # Added 2024-05-15
++  inherit (pkgs) textlint-rule-period-in-list-item; # Added 2024-05-17
    inherit (pkgs) textlint-rule-stop-words; # Added 2024-05-17
    inherit (pkgs) textlint-rule-terminology; # Added 2024-05-17
-+  inherit (pkgs) textlint-rule-unexpanded-acronym; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-write-good; # Added 2024-05-16
-   thelounge = pkgs.thelounge; # Added 2023-05-22
-   three = throw "three was removed because it was no longer needed"; # Added 2023-09-08
+   inherit (pkgs) textlint-rule-unexpanded-acronym; # Added 2024-05-17
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index b06e7b2ad950..f79e524ec525 100644
+index f79e524ec525..a68f9c61a5e7 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -225,7 +225,6 @@
+@@ -224,7 +224,6 @@
+ , "textlint-rule-abbr-within-parentheses"
  , "textlint-rule-common-misspellings"
  , "textlint-rule-no-start-duplicated-conjunction"
- , "textlint-rule-period-in-list-item"
--, "textlint-rule-unexpanded-acronym"
+-, "textlint-rule-period-in-list-item"
  , "thelounge-plugin-closepms"
  , "thelounge-plugin-giphy"
  , "thelounge-plugin-shortcuts"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index aa54227896e9..381d0daf8d88 100644
+index 381d0daf8d88..199058416540 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -93290,93 +93290,6 @@ in
+@@ -93268,28 +93268,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  textlint-rule-unexpanded-acronym = nodeEnv.buildNodePackage {
--    name = "textlint-rule-unexpanded-acronym";
--    packageName = "textlint-rule-unexpanded-acronym";
--    version = "1.2.4";
+-  textlint-rule-period-in-list-item = nodeEnv.buildNodePackage {
+-    name = "textlint-rule-period-in-list-item";
+-    packageName = "textlint-rule-period-in-list-item";
+-    version = "1.0.1";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/textlint-rule-unexpanded-acronym/-/textlint-rule-unexpanded-acronym-1.2.4.tgz";
--      sha512 = "F1kV06CdonOM2awtXjCSRYUsRJfDfZIujQQo4zEMqNqD6UwpkapxpZOiwcwbeaQz00+17ljbJEoGqIe2XeiU+w==";
+-      url = "https://registry.npmjs.org/textlint-rule-period-in-list-item/-/textlint-rule-period-in-list-item-1.0.1.tgz";
+-      sha512 = "dNPa4WzePcgsz8A+CxFGQgKNZCEvjjwMCu3DFcpYB4eKuhcSISEiS/mvEO42oGAALJluYdYVZxN3yMD6XzkLBA==";
 -    };
 -    dependencies = [
--      sources."array-buffer-byte-length-1.0.1"
--      sources."array-includes-3.1.7"
--      sources."arraybuffer.prototype.slice-1.0.3"
--      sources."available-typed-arrays-1.0.7"
--      sources."call-bind-1.0.7"
--      sources."data-view-buffer-1.0.1"
--      sources."data-view-byte-length-1.0.1"
--      sources."data-view-byte-offset-1.0.0"
--      sources."define-data-property-1.1.4"
--      sources."define-properties-1.2.1"
--      sources."es-abstract-1.23.2"
--      sources."es-define-property-1.0.0"
--      sources."es-errors-1.3.0"
--      sources."es-object-atoms-1.0.0"
--      sources."es-set-tostringtag-2.0.3"
--      sources."es-to-primitive-1.2.1"
--      sources."for-each-0.3.3"
--      sources."function-bind-1.1.2"
--      sources."function.prototype.name-1.1.6"
--      sources."functions-have-names-1.2.3"
--      sources."get-intrinsic-1.2.4"
--      sources."get-symbol-description-1.0.2"
--      sources."globalthis-1.0.3"
--      sources."gopd-1.0.1"
--      sources."has-bigints-1.0.2"
--      sources."has-property-descriptors-1.0.2"
--      sources."has-proto-1.0.3"
--      sources."has-symbols-1.0.3"
--      sources."has-tostringtag-1.0.2"
--      sources."hasown-2.0.2"
--      sources."internal-slot-1.0.7"
--      sources."is-array-buffer-3.0.4"
--      sources."is-bigint-1.0.4"
--      sources."is-boolean-object-1.1.2"
--      sources."is-callable-1.2.7"
--      sources."is-capitalized-1.0.0"
--      sources."is-data-view-1.0.1"
--      sources."is-date-object-1.0.5"
--      sources."is-negative-zero-2.0.3"
--      sources."is-number-object-1.0.7"
--      sources."is-regex-1.1.4"
--      sources."is-shared-array-buffer-1.0.3"
--      sources."is-string-1.0.7"
--      sources."is-symbol-1.0.4"
--      sources."is-typed-array-1.1.13"
--      sources."is-weakref-1.0.2"
--      sources."isarray-2.0.5"
--      sources."object-inspect-1.13.1"
--      sources."object-keys-1.1.1"
--      sources."object.assign-4.1.5"
--      sources."possible-typed-array-names-1.0.0"
--      sources."regexp.prototype.flags-1.5.2"
--      sources."safe-array-concat-1.1.2"
--      sources."safe-regex-test-1.0.3"
--      sources."set-function-length-1.2.2"
--      sources."set-function-name-2.0.2"
--      sources."side-channel-1.0.6"
--      sources."string.prototype.trim-1.2.9"
--      sources."string.prototype.trimend-1.0.8"
--      sources."string.prototype.trimstart-1.0.7"
--      sources."typed-array-buffer-1.0.2"
--      sources."typed-array-byte-length-1.0.1"
--      sources."typed-array-byte-offset-1.0.2"
--      sources."typed-array-length-1.0.5"
--      sources."unbox-primitive-1.0.2"
--      sources."which-boxed-primitive-1.0.2"
--      sources."which-typed-array-1.1.15"
+-      sources."check-ends-with-period-3.0.2"
+-      sources."emoji-regex-10.3.0"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "textlint rule that check unexpanded acronym word.";
--      homepage = "https://github.com/textlint-rule/textlint-rule-unexpanded-acronym";
+-      description = "textlint rule that check with or without period in list item.";
+-      homepage = "https://github.com/textlint-rule/textlint-rule-period-in-list-item";
 -      license = "MIT";
 -    };
 -    production = true;

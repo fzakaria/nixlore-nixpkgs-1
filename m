@@ -1,19 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth-matrix-theme: Fix version & passthru.updateScript
-Date: Fri, 17 May 2024 17:48:04 +0000
-Message-ID: <312494.r2064072396@nixpkgs.nixlore.dev>
-In-Reply-To: <312494@nixpkgs.nixlore.dev>
-References: <312494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccinifier-cli: init at 8.0.0
+Date: Fri, 17 May 2024 17:48:23 +0000
+Message-ID: <312429.rc1605370040@nixpkgs.nixlore.dev>
+In-Reply-To: <312429.rc1605362371@nixpkgs.nixlore.dev>
+References: <312429@nixpkgs.nixlore.dev> <312429.rc1605362371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312494#pullrequestreview-2064072396
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312429#discussion_r1605370040
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/catppuccinifier-cli/package.nix b/pkgs/by-name/ca/catppuccinifier-cli/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    rev = version;
+> +    hash = "sha256-CEjdCr7QgyQw+1VmeEyt95R0HKE0lAKZHrwahaxgJoU=";
+> +  };
+> +
+> +  sourceRoot = "${src.name}/src/catppuccinifier-cli";
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
 
-Nice! Can be merged once CI is completed
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Fair enough.

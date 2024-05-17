@@ -1,134 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.40.2 -> 4.41.0
-Date: Fri, 17 May 2024 20:44:11 +0000
-Message-ID: <312511.c2118359654@nixpkgs.nixlore.dev>
-In-Reply-To: <312511@nixpkgs.nixlore.dev>
-References: <312511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/swap: prefer 'umask' over 'chmod'
+Date: Fri, 17 May 2024 20:50:53 +0000
+Message-ID: <312516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312511#issuecomment-2118359654
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312516
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312511` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  24 packages marked as broken and skipped:
+part of #121293
 
-- khoj
-- khoj.dist
-- libretranslate
-- libretranslate.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.farm-haystack
-- python311Packages.farm-haystack.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.libretranslate
-- python311Packages.libretranslate.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python312Packages.farm-haystack
-- python312Packages.farm-haystack.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+tested:
+- nixos/tests/swap-file-btrfs.nix
+- nixos/tests/swap-partition.nix
+- nixos/tests/swap-random-encryption.nix
 
-  10 packages failed to build:
+## Things done
 
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  76 packages built:
+---
 
-- private-gpt
-- private-gpt.dist
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python311Packages.gradio.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.manga-ocr
-- python311Packages.manga-ocr.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python311Packages.optimum
-- python311Packages.optimum.dist
-- python311Packages.outlines
-- python311Packages.outlines.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python311Packages.torchinfo
-- python311Packages.torchinfo.dist
-- python311Packages.transformers
-- python311Packages.transformers.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.accelerate
-- python312Packages.accelerate.dist
-- python312Packages.diffusers
-- python312Packages.diffusers.dist
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.optimum
-- python312Packages.optimum.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.peft
-- python312Packages.peft.dist
-- python312Packages.sentence-transformers
-- python312Packages.sentence-transformers.dist
-- python312Packages.stanza
-- python312Packages.stanza.dist
-- python312Packages.torchinfo
-- python312Packages.torchinfo.dist
-- python312Packages.transformers
-- python312Packages.transformers.dist
-- rclip
-- rclip.dist
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312516
+base-commit: 72d09fc9320cc9046f1b83081cbe4bc3387afeb0

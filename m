@@ -1,49 +1,80 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_openjump:_1.15_=E2=86=92_2.2.1?=
-Date: Fri, 17 May 2024 15:20:34 +0000
-Message-ID: <312462@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_openjump:_1.15_=E2=86=92_2.2.1?=
+Date: Fri, 17 May 2024 15:20:35 +0000
+Message-ID: <312462.patch.ddbf20ac6239@nixpkgs.nixlore.dev>
+In-Reply-To: <312462@nixpkgs.nixlore.dev>
+References: <312462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312462/commits/ddbf20ac62396461016acadb9a9abb4e435f9740
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* changelog: https://sourceforge.net/p/jump-pilot/news/
-* add @NixOS/geospatial to maintainers
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/openjump/default.nix | 32 +++++++++++----------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312462
-base-commit: 4a6b83b05df1a8bd7d99095ec4b4d271f2956b64
+diff --git a/pkgs/applications/misc/openjump/default.nix b/pkgs/applications/misc/openjump/default.nix
+index e1eceab49647..003d330cb372 100644
+--- a/pkgs/applications/misc/openjump/default.nix
++++ b/pkgs/applications/misc/openjump/default.nix
+@@ -1,40 +1,42 @@
+ { lib, stdenv, fetchurl, unzip, makeWrapper
+ , coreutils, gawk, which, gnugrep, findutils
+-, jdk
++, jre
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "openjump";
+-  version = "1.15";
++  version = "2.2.1";
++  revision = "r5222%5B94156e5%5D";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/jump-pilot/OpenJUMP/1.15/OpenJUMP-Portable-1.15-r6241-CORE.zip";
+-    sha256 = "12snzkv83w6khcdqzp6xahqapwp82af6c7j2q8n0lj62hk79rfgl";
++    url = "mirror://sourceforge/jump-pilot/OpenJUMP/${version}/OpenJUMP-Portable-${version}-${revision}-PLUS.zip";
++    hash = "sha256-+/AMmD6NDPy+2Gq1Ji5i/QWGU7FOsU+kKsWoNXcx/VI=";
+   };
+ 
+   # TODO: build from source
+   unpackPhase = ''
+-    mkdir -p $out/bin;
+-    cd $out; unzip $src
++    mkdir -p $out/opt
++    unzip $src -d $out/opt
+   '';
+ 
+   nativeBuildInputs = [ makeWrapper unzip ];
+ 
+   installPhase = ''
+-    dir=$(echo $out/OpenJUMP-*)
++    dir=$(echo $out/opt/OpenJUMP-*)
+ 
+-    chmod +x $dir/bin/oj_linux.sh
+-    makeWrapper $dir/bin/oj_linux.sh $out/bin/OpenJump \
+-      --set JAVA_HOME ${jdk.home} \
+-      --set PATH "${coreutils}/bin:${gawk}/bin:${which}/bin:${gnugrep}/bin:${findutils}/bin"
++    chmod +x "$dir/bin/oj_linux.sh"
++    makeWrapper "$dir/bin/oj_linux.sh" $out/bin/OpenJump \
++      --set JAVA_HOME ${jre} \
++      --set PATH ${lib.makeBinPath [ coreutils gawk which gnugrep findutils ]}
+   '';
+ 
+   meta = {
+     description = "Open source Geographic Information System (GIS) written in the Java programming language";
+-    homepage = "http://www.openjump.org/index.html";
++    homepage = "http://www.openjump.org/";
++    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+     license = lib.licenses.gpl2;
+-    maintainers = [lib.maintainers.marcweber];
+-    platforms = lib.platforms.linux;
++    maintainers = lib.teams.geospatial.members ++ [ lib.maintainers.marcweber ];
++    platforms = jre.meta.platforms;
+     mainProgram = "OpenJump";
+   };
+ }

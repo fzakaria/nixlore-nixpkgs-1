@@ -1,27 +1,15 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mackup: init at 0.8.40
-Date: Fri, 17 May 2024 16:38:04 +0000
-Message-ID: <311340.rc1605291595@nixpkgs.nixlore.dev>
-In-Reply-To: <311340.rc1605286185@nixpkgs.nixlore.dev>
-References: <311340@nixpkgs.nixlore.dev> <311340.rc1605286185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocm{5,6}: use elfutils instead of abandoned libelf
+Date: Fri, 17 May 2024 16:41:57 +0000
+Message-ID: <311442.c2117983446@nixpkgs.nixlore.dev>
+In-Reply-To: <311442@nixpkgs.nixlore.dev>
+References: <311442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311340#discussion_r1605291595
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311442#issuecomment-2117983446
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mackup/package.nix b/pkgs/by-name/ma/mackup/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    setuptools
-> +    six
-> +    docopt
-> +  ];
-> +
-> +  # upstream has no tests
-> +  doCheck = false;
-
-Source: https://github.com/lra/mackup/blob/0.8.40/Makefile#L7
+@philiptaron did you test this?

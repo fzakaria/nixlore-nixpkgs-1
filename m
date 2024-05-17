@@ -1,19 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-cli: 18.2.2 -> 18.2.3
-Date: Fri, 17 May 2024 06:51:58 +0000
-Message-ID: <312359.c2116874030@nixpkgs.nixlore.dev>
-In-Reply-To: <312359@nixpkgs.nixlore.dev>
-References: <312359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] collision: fix build, update
+Date: Fri, 17 May 2024 06:53:02 +0000
+Message-ID: <312290.rc1604433454@nixpkgs.nixlore.dev>
+In-Reply-To: <312290.patch.18d8d7757abe@nixpkgs.nixlore.dev>
+References: <312290@nixpkgs.nixlore.dev> <312290.patch.18d8d7757abe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312359#issuecomment-2116874030
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312290#discussion_r1604433454
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+> @@ -10,18 +10,39 @@
+> [...]
+> +  postConfigure = ''
+> +    rm lib/gi-crystal
+> +    cp -rL lib lib-mut
+> +    chmod -R +w lib-mut
+> +    rm -rf lib
+> +    mv lib-mut lib
+> +  '';
+> +
 
-  1 package built:
-
-- balena-cli
+See the [copyShardDeps](https://github.com/NixOS/nixpkgs/pull/289266) flag for that case

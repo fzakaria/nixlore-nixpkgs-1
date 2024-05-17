@@ -1,27 +1,31 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sword: 1.8.1 -> 1.9.0
-Date: Fri, 17 May 2024 02:02:04 +0000
-Message-ID: <312310.rc1604251423@nixpkgs.nixlore.dev>
-In-Reply-To: <312310.patch.f4dc8f8e7994@nixpkgs.nixlore.dev>
-References: <312310@nixpkgs.nixlore.dev> <312310.patch.f4dc8f8e7994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twm: 0.9.0 -> 0.9.1, add updateScript
+Date: Fri, 17 May 2024 02:07:10 +0000
+Message-ID: <312304.rc1604253696@nixpkgs.nixlore.dev>
+In-Reply-To: <312304.patch.73861211016f@nixpkgs.nixlore.dev>
+References: <312304@nixpkgs.nixlore.dev> <312304.patch.73861211016f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310#discussion_r1604251423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312304#discussion_r1604253696
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
-> @@ -1,32 +1,53 @@
+> diff --git a/pkgs/tools/misc/twm/default.nix b/pkgs/tools/misc/twm/default.nix
+> @@ -5,26 +5,29 @@
 > [...]
->    pname = "sword";
-> -  version = "1.8.1";
-> +  version = "1.9.0";
+> +  cargoHash = "sha256-iJB+7+1tFT/tKvXlxaaW3QJHjWNZmCVIEXwtrSei/Do=";
 >  
->    src = fetchurl {
-> -    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v1.8/${pname}-${version}.tar.gz";
-> -    sha256 = "14syphc47g6svkbg018nrsgq4z6hid1zydax243g8dx747vsi6nf";
-> +    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v${lib.versions.majorMinor finalAttrs.version}/sword-${finalAttrs.version}.tar.gz";
+>    nativeBuildInputs = [ pkg-config ];
+>    buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+>  
+> +  passthru.updateScript = nix-update-script { };
+> +
+>    meta = with lib; {
 
-IIRC it has a GitHub repo. I will look at it later
+```suggestion
+  meta = {
+```
+
+https://github.com/NixOS/nixpkgs/issues/208242

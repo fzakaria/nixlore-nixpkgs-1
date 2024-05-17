@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "JustTNE" <JustTNE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SteamVR crashes
-Date: Sun, 12 May 2024 10:40:11 +0000
-Message-ID: <276835.c2106201874@nixpkgs.nixlore.dev>
-In-Reply-To: <276835@nixpkgs.nixlore.dev>
-References: <276835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nat: Match iptables behavior with nftables, add externalIP check
+Date: Fri, 17 May 2024 22:55:30 +0000
+Message-ID: <277016.c2118467630@nixpkgs.nixlore.dev>
+In-Reply-To: <277016@nixpkgs.nixlore.dev>
+References: <277016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276835#issuecomment-2106201874
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277016#issuecomment-2118467630
+X-GitHub-Login: JustTNE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please look at the logs and/or share them with us.
+Is there still any interest in getting this pull request merged?

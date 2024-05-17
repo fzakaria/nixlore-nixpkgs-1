@@ -1,45 +1,39 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] _7zz: remove `meta = with lib;`
-Date: Fri, 17 May 2024 13:46:55 +0000
-Message-ID: <312441.patch.176c7baa9f40@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] _7zz: fix passing package to tests
+Date: Fri, 17 May 2024 13:46:56 +0000
+Message-ID: <312441.patch.169a7d53e415@nixpkgs.nixlore.dev>
 In-Reply-To: <312441@nixpkgs.nixlore.dev>
 References: <312441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312441/commits/176c7baa9f406e3913b5d06c7d05ea3db363944a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312441/commits/169a7d53e4153803cd7f5653cd72b8e8656ff2c2
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/7zz/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/archivers/7zz/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-index 7cd6897837d1..54142be094ae 100644
+index 54142be094ae..f4eb5e9327fe 100644
 --- a/pkgs/tools/archivers/7zz/default.nix
 +++ b/pkgs/tools/archivers/7zz/default.nix
-@@ -120,18 +120,18 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -11,7 +11,6 @@
+ , enableUnfree ? false
+ 
+   # For tests
+-, _7zz
+ , testers
+ }:
+ 
+@@ -115,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     updateScript = ./update.sh;
+     tests.version = testers.testVersion {
+-      package = _7zz;
++      package = finalAttrs.finalPackage;
+       command = "7zz --help";
      };
    };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Command line archiver utility";
-     homepage = "https://7-zip.org";
--    license = with licenses;
-+    license = with lib.licenses;
-       # 7zip code is largely lgpl2Plus
-       # CPP/7zip/Compress/LzfseDecoder.cpp is bsd3
-       [ lgpl2Plus /* and */ bsd3 ] ++
-       # and CPP/7zip/Compress/Rar* are unfree with the unRAR license restriction
-       # the unRAR compression code is disabled by default
-       lib.optionals enableUnfree [ unfree ];
--    maintainers = with maintainers; [ anna328p eclairevoyant jk peterhoeg ];
--    platforms = platforms.unix ++ platforms.windows;
-+    maintainers = with lib.maintainers; [ anna328p eclairevoyant jk peterhoeg ];
-+    platforms = with lib.platforms; unix ++ windows;
-     mainProgram = "7zz";
-   };
- })

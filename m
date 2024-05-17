@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lvm2: 2.03.23 -> 2.03.25
-Date: Fri, 17 May 2024 14:24:12 +0000
-Message-ID: <312314.c2117727819@nixpkgs.nixlore.dev>
-In-Reply-To: <312314@nixpkgs.nixlore.dev>
-References: <312314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-symbols: unstable-2023-11-17 -> 4.0.0-unstable-2024-05-17
+Date: Fri, 17 May 2024 14:26:26 +0000
+Message-ID: <312296.rc1605103115@nixpkgs.nixlore.dev>
+In-Reply-To: <312296.rc1605041902@nixpkgs.nixlore.dev>
+References: <312296@nixpkgs.nixlore.dev> <312296.rc1605041902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312314#issuecomment-2117727819
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312296#discussion_r1605103115
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test lvm2
+> diff --git a/pkgs/data/fonts/material-symbols/default.nix b/pkgs/data/fonts/material-symbols/default.nix
+> @@ -1,18 +1,19 @@
+> [...]
+> +  rename,
+> +  unstableGitUpdater,
+>  }:
+> -
+>  stdenvNoCC.mkDerivation {
+>    pname = "material-symbols";
+> -  version = "unstable-2023-11-17";
+> +  version = "unstable-2024-05-16";
+
+Updated version to reflect the package naming

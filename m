@@ -1,21 +1,19 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] git: 2.44.1 -> 2.45.1
-Date: Fri, 17 May 2024 16:05:27 +0000
-Message-ID: <312211.r2063838736@nixpkgs.nixlore.dev>
-In-Reply-To: <312211@nixpkgs.nixlore.dev>
-References: <312211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ko: 0.15.2 -> 0.15.3
+Date: Fri, 17 May 2024 16:06:24 +0000
+Message-ID: <312273.c2117922196@nixpkgs.nixlore.dev>
+In-Reply-To: <312273@nixpkgs.nixlore.dev>
+References: <312273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312211#pullrequestreview-2063838736
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312273#issuecomment-2117922196
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You can monitor the channels at https://status.nixos.org/
 
-I still get errors when I run the update script, but it does work despite those errors. Considering the fact that this PR fixes security issues, my recommendation is to merge it as is. Once this PR gets merged, I’ll open an issue for the update script errors.
+Looks like the current unstable commit there was yesterday, so this will probably make it into the next or next to next cut.
 
-Edit: [It looks like someone beat me to it.](https://github.com/NixOS/nixpkgs/pull/314234)
-
-Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
+If you need it earlier, you can update the inputs in your nix-channel or flake to point to  [baf54cd](https://github.com/NixOS/nixpkgs/commit/baf54cdc1df81f72081e35e82a17fc01bd605aa2), or any commit after that - even if it hasn't landed on unstable, it will still be usable by almost anything in the nix ecosystem as long as you tell them where to look - the only downside would be some loss of caching, so you might have to build a few more things locally

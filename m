@@ -1,68 +1,80 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] pantheon.elementary-session-settings: Use upstream session files
-Date: Fri, 17 May 2024 14:14:00 +0000
-Message-ID: <312449.patch.1ffd79918c8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] nixos/pantheon: Get rid of bamf
+Date: Fri, 17 May 2024 14:14:01 +0000
+Message-ID: <312449.patch.b1ebe0ae829e@nixpkgs.nixlore.dev>
 In-Reply-To: <312449@nixpkgs.nixlore.dev>
 References: <312449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/1ffd79918c8a39979502a2b21beeb2c1b63dfba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/b1ebe0ae829e8ee78b7f3a586af8a3b5c36ca346
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* "Secure Session" is the wayland session.
-* Even I prefer the original name, upstream prefers to name session this way so :shrug:
+This is not needed with the latest gala and dock.
 ---
- .../elementary-session-settings/default.nix   | 30 ++-----------------
- 1 file changed, 3 insertions(+), 27 deletions(-)
+ nixos/modules/services/desktops/bamf.nix                 | 2 +-
+ nixos/modules/services/x11/desktop-managers/pantheon.nix | 1 -
+ nixos/tests/pantheon.nix                                 | 2 +-
+ pkgs/desktops/pantheon/apps/elementary-files/default.nix | 2 --
+ 4 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-index 9698383abf78..166e47207030 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-@@ -19,31 +19,6 @@
- , ninja
- }:
+diff --git a/nixos/modules/services/desktops/bamf.nix b/nixos/modules/services/desktops/bamf.nix
+index d9c46e94d9e0..dd09a94737a2 100644
+--- a/nixos/modules/services/desktops/bamf.nix
++++ b/nixos/modules/services/desktops/bamf.nix
+@@ -2,7 +2,7 @@
+ { config, lib, pkgs, ... }:
+ {
+   meta = with lib; {
+-    maintainers = with lib.maintainers; [ ] ++ lib.teams.pantheon.members;
++    maintainers = with lib.maintainers; [ ];
+   };
  
--let
--  # Absolute path patched version of the upstream xsession
--  xsession = writeText "pantheon.desktop" ''
--    [Desktop Entry]
--    Name=Pantheon
--    Comment=This session provides elementary experience
--    Exec=${gnome-session}/bin/gnome-session --session=pantheon
--    TryExec=${wingpanel}/bin/io.elementary.wingpanel
--    Icon=
--    DesktopNames=Pantheon
--    Type=Application
--  '';
--
--  wayland-session = writeText "pantheon-wayland.desktop" ''
--    [Desktop Entry]
--    Name=Pantheon (Wayland)
--    Comment=This session provides elementary experience
--    Exec=${gnome-session}/bin/gnome-session --session=pantheon-wayland
--    TryExec=${wingpanel}/bin/io.elementary.wingpanel
--    Icon=
--    DesktopNames=Pantheon
--    Type=Application
--  '';
--in
--
- stdenv.mkDerivation rec {
-   pname = "elementary-session-settings";
-   version = "8.0.1";
-@@ -86,8 +61,9 @@ stdenv.mkDerivation rec {
-     cp -av ${./pantheon-mimeapps.list} $out/share/applications/pantheon-mimeapps.list
+   ###### interface
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index 445a45598f43..01afa5c1debf 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -132,7 +132,6 @@ in
+       hardware.bluetooth.enable = mkDefault true;
+       security.polkit.enable = true;
+       services.accounts-daemon.enable = true;
+-      services.bamf.enable = true;
+       services.colord.enable = mkDefault true;
+       services.fwupd.enable = mkDefault true;
+       # TODO: Enable once #177946 is resolved
+diff --git a/nixos/tests/pantheon.nix b/nixos/tests/pantheon.nix
+index 8ff20296c482..0f2a7af401c6 100644
+--- a/nixos/tests/pantheon.nix
++++ b/nixos/tests/pantheon.nix
+@@ -60,7 +60,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+             machine.wait_until_succeeds(f"pgrep -f {i}")
+         for i in ["gala", "io.elementary.wingpanel", "io.elementary.dock"]:
+             machine.wait_for_window(i)
+-        for i in ["bamfdaemon.service", "io.elementary.files.xdg-desktop-portal.service"]:
++        for i in ["io.elementary.files.xdg-desktop-portal.service"]:
+             machine.wait_for_unit(i, "${user.name}")
  
-     # absolute path patched sessions
--    substitute ${xsession} $out/share/xsessions/pantheon.desktop --subst-var out
--    substitute ${wayland-session} $out/share/wayland-sessions/pantheon-wayland.desktop --subst-var out
-+    substituteInPlace $out/share/{xsessions/pantheon.desktop,wayland-sessions/pantheon-wayland.desktop} \
-+      --replace-fail "Exec=gnome-session" "Exec=${gnome-session}/bin/gnome-session" \
-+      --replace-fail "TryExec=io.elementary.wingpanel" "TryExec=${wingpanel}/bin/io.elementary.wingpanel"
-   '';
+     with subtest("Check if various environment variables are set"):
+diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+index fec9fba9bebd..6783c8cc4f4b 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+@@ -15,7 +15,6 @@
+ , libportal-gtk3
+ , granite
+ , pango
+-, bamf
+ , sqlite
+ , zeitgeist
+ , libcloudproviders
+@@ -47,7 +46,6 @@ stdenv.mkDerivation rec {
+   ];
  
-   passthru = {
+   buildInputs = [
+-    bamf
+     glib
+     granite
+     gtk3

@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins: update on 2024-05-16
-Date: Fri, 17 May 2024 05:48:04 +0000
-Message-ID: <312303.c2116740429@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 05:48:50 +0000
+Message-ID: <312303.c2116742353@nixpkgs.nixlore.dev>
 In-Reply-To: <312303@nixpkgs.nixlore.dev>
 References: <312303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312303#issuecomment-2116740429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312303#issuecomment-2116742353
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 312303` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  35 packages built:
+  33 packages built:
 
 - vimPlugins.LazyVim
 - vimPlugins.aerial-nvim
@@ -30,7 +30,6 @@ Result of `nixpkgs-review pr 312303` run on x86_64-linux [1](https://github.com/
 - vimPlugins.hardhat-nvim
 - vimPlugins.haskell-snippets-nvim
 - vimPlugins.lazy-nvim
-- vimPlugins.luasnip
 - vimPlugins.neoconf-nvim
 - vimPlugins.neogit
 - vimPlugins.noice-nvim
@@ -44,7 +43,6 @@ Result of `nixpkgs-review pr 312303` run on x86_64-linux [1](https://github.com/
 - vimPlugins.oil-nvim
 - vimPlugins.overseer-nvim
 - vimPlugins.persistence-nvim
-- vimPlugins.rustaceanvim
 - vimPlugins.staline-nvim
 - vimPlugins.tokyonight-nvim
 - vimPlugins.unison

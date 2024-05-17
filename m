@@ -1,27 +1,17 @@
-From: "crftbt" <crftbt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] greetd: 0.9.0 -> 0.10.0
-Date: Fri, 17 May 2024 16:11:33 +0000
-Message-ID: <312468.rc1605252214@nixpkgs.nixlore.dev>
-In-Reply-To: <312468.rc1605250349@nixpkgs.nixlore.dev>
-References: <312468@nixpkgs.nixlore.dev> <312468.rc1605250349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.11.0 -> 0.11.1
+Date: Fri, 17 May 2024 16:11:58 +0000
+Message-ID: <312469.r2063853074@nixpkgs.nixlore.dev>
+In-Reply-To: <312469@nixpkgs.nixlore.dev>
+References: <312469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312468#discussion_r1605252214
-X-GitHub-Login: crftbt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312469#pullrequestreview-2063853074
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/greetd/default.nix b/pkgs/applications/display-managers/greetd/default.nix
-> @@ -8,13 +8,13 @@
-> [...]
->      owner = "~kennylevinsen";
->      repo = pname;
->      rev = version;
-> -    sha256 = "sha256-w68iKabVVIHB+ujCd5q+L4T6+Tfqedou3wXOuMGi6aw=";
-> +    sha256 = "sha256-QFxE5c4XDOBa3rKpUFur6xOG+5m0NSCOWo7960ZWEow=";
->    };
->  
->    cargoHash = "sha256-vn1ih4YXsltR1zdy7BzS3CSJO9Uewx/654lRTSkWV0k=";
+Approved.
 
-How do you get the cargoHash?
+Reviewed-by: drupol <drupol@users.noreply.github.com>

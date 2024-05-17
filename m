@@ -1,12 +1,12 @@
-From: "emilylange" <git@emilylange.de>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] chromium: 124.0.6367.207 -> 125.0.6422.60
-Date: Fri, 17 May 2024 01:14:01 +0000
-Message-ID: <312328.patch.ce4668497e85@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ungoogled-chromium: 124.0.6367.207-1 -> 125.0.6422.60-1
+Date: Fri, 17 May 2024 01:14:02 +0000
+Message-ID: <312328.patch.0b0e5cc5c28a@nixpkgs.nixlore.dev>
 In-Reply-To: <312328@nixpkgs.nixlore.dev>
 References: <312328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312328/commits/ce4668497e859a4ed795a9639c190d7807097cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312328/commits/0b0e5cc5c28abfc231f3e731ca91849ea5e4e70a
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,17 +20,17 @@ for CVE-2024-4947 exists in the wild.
 CVEs:
 CVE-2024-4947 CVE-2024-4948 CVE-2024-4949 CVE-2024-4950
 
-(cherry picked from commit 55ed4c20f0afdd66d6914865ba7ec03ce3c7ee35)
+(cherry picked from commit 3809fdf55c2147613bf123d46e0190c7bf3717c9)
 ---
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 51c65ea648f2..ba8ec97ccc07 100644
+index ba8ec97ccc07..db658cdda73a 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -9,14 +9,14 @@
-     };
+@@ -21,17 +21,17 @@
+   ungoogled-chromium = {
      deps = {
        gn = {
 -        hash = "sha256-aEL1kIhgPAFqdb174dG093HoLhCJ07O1Kpqfu7r14wQ=";
@@ -41,11 +41,16 @@ index 51c65ea648f2..ba8ec97ccc07 100644
 -        version = "2024-03-14";
 +        version = "2024-04-10";
        };
+       ungoogled-patches = {
+-        hash = "sha256-7Z9j+meVRZYLmreCzHlJe71E9kj5YJ4rrfpQ/deNTpM=";
+-        rev = "124.0.6367.207-1";
++        hash = "sha256-I3RQBa4LLuOdZQFKHIqePj9Ozw61dsuAOctqN1abij0=";
++        rev = "125.0.6422.60-1";
+       };
      };
 -    hash = "sha256-IeIWk4y1dufEnhxqvZbQlFVD8dsoceysiEHqJ2G4Oz8=";
 -    version = "124.0.6367.207";
 +    hash = "sha256-ewX7oRna7IYCXhAe98HS5HbS1psIEAguhZJ1ymK+dPE=";
 +    version = "125.0.6422.60";
    };
-   ungoogled-chromium = {
-     deps = {
+ }

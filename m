@@ -1,8 +1,8 @@
 From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pybrowserid: Fix on Darwin
-Date: Fri, 17 May 2024 05:22:13 +0000
-Message-ID: <312364.closed.1715923333@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 05:28:58 +0000
+Message-ID: <312364.reopened.1715923738@nixpkgs.nixlore.dev>
 In-Reply-To: <312364@nixpkgs.nixlore.dev>
 References: <312364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

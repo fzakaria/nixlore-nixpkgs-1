@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atlauncher: refactor
-Date: Thu, 16 May 2024 18:10:05 +0000
-Message-ID: <286380.c2115894906@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 06:31:21 +0000
+Message-ID: <286380.c2116848002@nixpkgs.nixlore.dev>
 In-Reply-To: <286380@nixpkgs.nixlore.dev>
 References: <286380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#issuecomment-2115894906
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#issuecomment-2116848002
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The [docs for lists](https://nixos.org/guides/nix-pills/04-basics-of-language.html#lists) doesn't have anything about accessing a specific index in a list either.
+Thanks, that works. But is there an alternative for `src = builtins.elemAt srcs 1;`? This just feels weird.
 
-Try `builtins.elemAt`
+I'm guessing `sourceRoot` but not sure how to use it here.

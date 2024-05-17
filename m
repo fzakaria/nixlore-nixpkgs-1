@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: asusctl: possibly missing dependencies after 6.0.X
-Date: Fri, 17 May 2024 04:58:04 +0000
-Message-ID: <312319.c2116627321@nixpkgs.nixlore.dev>
-In-Reply-To: <312319@nixpkgs.nixlore.dev>
-References: <312319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geomag: init at 0.9.2015
+Date: Fri, 17 May 2024 04:58:50 +0000
+Message-ID: <312367.rc1604351518@nixpkgs.nixlore.dev>
+In-Reply-To: <312367.patch.48b933589651@nixpkgs.nixlore.dev>
+References: <312367@nixpkgs.nixlore.dev> <312367.patch.48b933589651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312319#issuecomment-2116627321
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312367#discussion_r1604351518
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I unfortunately don't have a device to test this on. Can you try running it with `RUST_LOG=debug`? Maybe that will provide more information.
+> diff --git a/pkgs/development/python-modules/geomag/default.nix b/pkgs/development/python-modules/geomag/default.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  lib,
+> +  buildPythonPackage,
+> +  fetchPypi,
+> +  pytestCheckHook,
+> +  pythonOlder,
+
+This doesn't appear to be used

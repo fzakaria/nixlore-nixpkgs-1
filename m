@@ -1,29 +1,17 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbgate: init at 5.2.8
-Date: Fri, 17 May 2024 17:01:40 +0000
-Message-ID: <311405.rc1605324837@nixpkgs.nixlore.dev>
-In-Reply-To: <311405.rc1605320760@nixpkgs.nixlore.dev>
-References: <311405@nixpkgs.nixlore.dev> <311405.rc1605320760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.22.0 -> 5.23.0
+Date: Fri, 17 May 2024 17:01:41 +0000
+Message-ID: <311508.r2063990270@nixpkgs.nixlore.dev>
+In-Reply-To: <311508@nixpkgs.nixlore.dev>
+References: <311508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311405#discussion_r1605324837
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311508#pullrequestreview-2063990270
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/db/dbgate/package.nix b/pkgs/by-name/db/dbgate/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    maintainers = with maintainers; [ luftmensch-luftmensch ];
-> +    changelog = "https://github.com/dbgate/dbgate/blob/master/CHANGELOG.md";
-> +    mainProgram = "dbgate";
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "x86_64-darwin"
-> +      "aarch64-linux"
-> +    ];
+Approved.
 
-Done!
-
-@Misterio77 Did you also have the capability to merge it?
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

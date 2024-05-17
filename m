@@ -1,159 +1,95 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] textlint-rule-stop-words: repackage with buildNpmPackage
-Date: Fri, 17 May 2024 16:32:22 +0000
-Message-ID: <312471.patch.c4db484f1438@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] textlint-plugin-latex2e: init at 1.2.1-unstable-2024-02-05
+Date: Fri, 17 May 2024 16:32:23 +0000
+Message-ID: <312471.patch.dc4a3ade28f0@nixpkgs.nixlore.dev>
 In-Reply-To: <312471@nixpkgs.nixlore.dev>
 References: <312471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/c4db484f1438489334971f1279f6f967ab3ebe31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/dc4a3ade28f0260ccd8b2b0ebf8af7701d6e7145
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../te/textlint-rule-stop-words/package.nix   | 36 +++++++++++++++++++
- .../te/textlint-rule-stop-words/test.md       |  1 +
- pkgs/by-name/te/textlint/package.nix          |  2 ++
- pkgs/development/node-packages/aliases.nix    |  1 +
- .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 30 ----------------
- 6 files changed, 40 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/by-name/te/textlint-rule-stop-words/package.nix
- create mode 100644 pkgs/by-name/te/textlint-rule-stop-words/test.md
+ .../te/textlint-plugin-latex2e/package.nix    | 37 +++++++++++++++++++
+ .../te/textlint-plugin-latex2e/test.tex       |  4 ++
+ pkgs/by-name/te/textlint/package.nix          |  2 +
+ 3 files changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/te/textlint-plugin-latex2e/package.nix
+ create mode 100644 pkgs/by-name/te/textlint-plugin-latex2e/test.tex
 
-diff --git a/pkgs/by-name/te/textlint-rule-stop-words/package.nix b/pkgs/by-name/te/textlint-rule-stop-words/package.nix
+diff --git a/pkgs/by-name/te/textlint-plugin-latex2e/package.nix b/pkgs/by-name/te/textlint-plugin-latex2e/package.nix
 new file mode 100644
-index 000000000000..f2fa8ca901cc
+index 000000000000..5325d880a638
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-stop-words/package.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/by-name/te/textlint-plugin-latex2e/package.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildNpmPackage,
 +  textlint,
-+  textlint-rule-stop-words,
++  textlint-plugin-latex2e,
++  textlint-rule-max-comma,
 +}:
 +
 +buildNpmPackage rec {
-+  pname = "textlint-rule-stop-words";
-+  version = "5.0.0";
++  pname = "textlint-plugin-latex2e";
++  version = "1.2.1-unstable-2024-02-05";
 +
 +  src = fetchFromGitHub {
-+    owner = "sapegin";
-+    repo = "textlint-rule-stop-words";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-e9jTbDULOs0DwtT9UZp7k5+RR5Ab/x/sizIvs1MrmZs=";
++    owner = "textlint";
++    repo = "textlint-plugin-latex2e";
++    rev = "d3ba1be14543aaaf8e52f87d103fafb3ebb7c4b0";
++    hash = "sha256-sCDpyhnznMAkIPWK0BawWZwuR9UO/ipIG2o5hyBkJQ0=";
 +  };
 +
-+  npmDepsHash = "sha256-t9PPHFIiY4vw0ocw6nMuaeYuYWxbc1Pzo0R6bqIsHeI=";
-+
-+  dontNpmBuild = true;
++  npmDepsHash = "sha256-u2cMZC3s4iGCWG6iVMDYfb6XbxfjCdwpzl7opkwtrU8=";
 +
 +  passthru.tests = textlint.testPackages {
-+    rule = textlint-rule-stop-words;
-+    testFile = ./test.md;
++    inherit (textlint-plugin-latex2e) pname;
++    rule = textlint-rule-max-comma;
++    plugin = textlint-plugin-latex2e;
++    testFile = ./test.tex;
 +  };
 +
 +  meta = {
-+    description = "Textlint rule to find filler words, buzzwords and clichés";
-+    homepage = "https://github.com/sapegin/textlint-rule-stop-words";
-+    changelog = "https://github.com/sapegin/textlint-rule-stop-words/releases/tag/${src.rev}";
++    description = "Textlint Plugin LaTeX2ε";
++    homepage = "https://github.com/textlint/textlint-plugin-latex2e";
++    changelog = "https://github.com/textlint/textlint-plugin-latex2e/blob/${src.rev}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
 +  };
 +}
-diff --git a/pkgs/by-name/te/textlint-rule-stop-words/test.md b/pkgs/by-name/te/textlint-rule-stop-words/test.md
+diff --git a/pkgs/by-name/te/textlint-plugin-latex2e/test.tex b/pkgs/by-name/te/textlint-plugin-latex2e/test.tex
 new file mode 100644
-index 000000000000..7cd8fc64f625
+index 000000000000..98ec66816b6d
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-stop-words/test.md
-@@ -0,0 +1 @@
-+and etc.
++++ b/pkgs/by-name/te/textlint-plugin-latex2e/test.tex
+@@ -0,0 +1,4 @@
++\documentclass{article}
++\begin{document}
++Nix, is a tool, that takes a unique approach to package management and system configuration, Learn how to make reproducible, declarative, and reliable systems.
++\end{document}
 diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
-index e2bb79a2aef1..9f438a5f7e81 100644
+index 9f438a5f7e81..432dba68b7d4 100644
 --- a/pkgs/by-name/te/textlint/package.nix
 +++ b/pkgs/by-name/te/textlint/package.nix
-@@ -11,6 +11,7 @@
+@@ -7,6 +7,7 @@
+   makeWrapper,
+   runCommand,
+   textlint,
++  textlint-plugin-latex2e,
+   textlint-rule-alex,
    textlint-rule-diacritics,
    textlint-rule-max-comma,
-   textlint-rule-preset-ja-technical-writing,
-+  textlint-rule-stop-words,
-   textlint-rule-write-good,
- }:
+@@ -99,6 +100,7 @@ buildNpmPackage rec {
  
-@@ -102,6 +103,7 @@ buildNpmPackage rec {
+     tests = lib.mergeAttrsList (
+       map (package: package.tests) [
++        textlint-plugin-latex2e
+         textlint-rule-alex
          textlint-rule-diacritics
          textlint-rule-max-comma
-         textlint-rule-preset-ja-technical-writing
-+        textlint-rule-stop-words
-         textlint-rule-write-good
-       ]
-     );
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 1fdafa76142d..4d62d04f07a4 100644
---- a/pkgs/development/node-packages/aliases.nix
-+++ b/pkgs/development/node-packages/aliases.nix
-@@ -140,6 +140,7 @@ mapAliases {
-   inherit (pkgs) textlint-rule-alex; # Added 2024-05-16
-   inherit (pkgs) textlint-rule-diacritics; # Added 2024-05-16
-   inherit (pkgs) textlint-rule-max-comma; # Added 2024-05-15
-+  inherit (pkgs) textlint-rule-stop-words; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-write-good; # Added 2024-05-16
-   thelounge = pkgs.thelounge; # Added 2023-05-22
-   three = throw "three was removed because it was no longer needed"; # Added 2023-09-08
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 85b76fb17b1d..26edfcd24632 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -227,7 +227,6 @@
- , "textlint-rule-en-max-word-count"
- , "textlint-rule-no-start-duplicated-conjunction"
- , "textlint-rule-period-in-list-item"
--, "textlint-rule-stop-words"
- , "textlint-rule-terminology"
- , "textlint-rule-unexpanded-acronym"
- , "thelounge-plugin-closepms"
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 09b1caf3e936..4e41a7b94008 100644
---- a/pkgs/development/node-packages/node-packages.nix
-+++ b/pkgs/development/node-packages/node-packages.nix
-@@ -93358,36 +93358,6 @@ in
-     bypassCache = true;
-     reconstructLock = true;
-   };
--  textlint-rule-stop-words = nodeEnv.buildNodePackage {
--    name = "textlint-rule-stop-words";
--    packageName = "textlint-rule-stop-words";
--    version = "4.0.0";
--    src = fetchurl {
--      url = "https://registry.npmjs.org/textlint-rule-stop-words/-/textlint-rule-stop-words-4.0.0.tgz";
--      sha512 = "vP99cbTyapn+Hviom2doO3pJtjlhKlZvlHTf21zoB22CxJx2w3S7Ie169neB5U4Xsei+NodHf5tnwT933mO19A==";
--    };
--    dependencies = [
--      sources."@textlint/ast-node-types-13.4.1"
--      sources."@types/unist-2.0.10"
--      sources."boundary-2.0.0"
--      sources."lodash-4.17.21"
--      sources."split-lines-2.1.0"
--      sources."structured-source-4.0.0"
--      sources."textlint-rule-helper-2.3.1"
--      sources."unist-util-is-4.1.0"
--      sources."unist-util-visit-2.0.3"
--      sources."unist-util-visit-parents-3.1.1"
--    ];
--    buildInputs = globalBuildInputs;
--    meta = {
--      description = "Textlint rule to find filler words, buzzwords and chiches";
--      homepage = "https://github.com/sapegin/textlint-rule-stop-words";
--      license = "MIT";
--    };
--    production = true;
--    bypassCache = true;
--    reconstructLock = true;
--  };
-   textlint-rule-terminology = nodeEnv.buildNodePackage {
-     name = "textlint-rule-terminology";
-     packageName = "textlint-rule-terminology";

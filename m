@@ -1,33 +1,33 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] textlint-rule-en-max-word-count: repackage with fetchYarnDeps
-Date: Fri, 17 May 2024 16:32:26 +0000
-Message-ID: <312471.patch.8fc1968cb284@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] textlint-rule-unexpanded-acronym: repackage with fetchYarnDeps
+Date: Fri, 17 May 2024 16:32:27 +0000
+Message-ID: <312471.patch.2aaa9011e18c@nixpkgs.nixlore.dev>
 In-Reply-To: <312471@nixpkgs.nixlore.dev>
 References: <312471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/8fc1968cb284d6d824a468a617de3ff5946f811d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/2aaa9011e18c5db23360cff91d6cdc6055dc73ef
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package.nix                               | 79 +++++++++++++++++++
- .../textlint-rule-en-max-word-count/test.md   |  1 +
+ .../package.nix                               | 79 +++++++++++++++++
+ .../textlint-rule-unexpanded-acronym/test.md  |  1 +
  pkgs/by-name/te/textlint/package.nix          |  2 +
  pkgs/development/node-packages/aliases.nix    |  1 +
  .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 46 -----------
- 6 files changed, 83 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/by-name/te/textlint-rule-en-max-word-count/package.nix
- create mode 100644 pkgs/by-name/te/textlint-rule-en-max-word-count/test.md
+ .../node-packages/node-packages.nix           | 87 -------------------
+ 6 files changed, 83 insertions(+), 88 deletions(-)
+ create mode 100644 pkgs/by-name/te/textlint-rule-unexpanded-acronym/package.nix
+ create mode 100644 pkgs/by-name/te/textlint-rule-unexpanded-acronym/test.md
 
-diff --git a/pkgs/by-name/te/textlint-rule-en-max-word-count/package.nix b/pkgs/by-name/te/textlint-rule-en-max-word-count/package.nix
+diff --git a/pkgs/by-name/te/textlint-rule-unexpanded-acronym/package.nix b/pkgs/by-name/te/textlint-rule-unexpanded-acronym/package.nix
 new file mode 100644
-index 000000000000..893ed385dabb
+index 000000000000..a0a7cc87bff0
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-en-max-word-count/package.nix
++++ b/pkgs/by-name/te/textlint-rule-unexpanded-acronym/package.nix
 @@ -0,0 +1,79 @@
 +{
 +  lib,
@@ -38,23 +38,23 @@ index 000000000000..893ed385dabb
 +  nodejs,
 +  yarn,
 +  textlint,
-+  textlint-rule-en-max-word-count,
++  textlint-rule-unexpanded-acronym,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "textlint-rule-en-max-word-count";
-+  version = "2.0.1";
++  pname = "textlint-rule-unexpanded-acronym";
++  version = "1.2.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "textlint-rule";
-+    repo = "textlint-rule-en-max-word-count";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-ZZWN0PVHQBHcvJ53jDtD/6wLxBYmSHO7OXb5UQQAmyc=";
++    repo = "textlint-rule-unexpanded-acronym";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-oUOofYfdENRQnwmBDADQgA1uGtRirqqGg8T+QA0LCXY=";
 +  };
 +
 +  offlineCache = fetchYarnDeps {
 +    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    hash = "sha256-3sEbvIfSaMz9pJalEKs7y05OVh+cKDg9jfLYmVyS53M=";
++    hash = "sha256-90ZONfn7CnrCsYGliF+c7Ss+SgVmaCYnaVdq3s1HdJU=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -88,131 +88,172 @@ index 000000000000..893ed385dabb
 +
 +    yarn --offline --production install
 +    rm -r test
-+    mkdir -p $out/lib/node_modules/textlint-rule-en-max-word-count
-+    cp -r . $out/lib/node_modules/textlint-rule-en-max-word-count/
++    mkdir -p $out/lib/node_modules/textlint-rule-unexpanded-acronym
++    cp -r . $out/lib/node_modules/textlint-rule-unexpanded-acronym/
 +
 +    runHook postInstall
 +  '';
 +
 +  passthru.tests = textlint.testPackages {
-+    rule = textlint-rule-en-max-word-count;
++    rule = textlint-rule-unexpanded-acronym;
 +    testFile = ./test.md;
 +  };
 +
 +  meta = {
-+    description = "Textlint rule that specify the maximum word count of a sentence";
-+    homepage = "https://github.com/textlint-rule/textlint-rule-en-max-word-count";
-+    changelog = "https://github.com/textlint-rule/textlint-rule-en-max-word-count/releases/tag/${finalAttrs.src.rev}";
++    description = "Textlint rule that check unexpanded acronym";
++    homepage = "https://github.com/textlint-rule/textlint-rule-unexpanded-acronym";
++    changelog = "https://github.com/textlint-rule/textlint-rule-unexpanded-acronym/releases/tag/${finalAttrs.src.rev}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
 +    platforms = textlint.meta.platforms;
 +  };
 +})
-diff --git a/pkgs/by-name/te/textlint-rule-en-max-word-count/test.md b/pkgs/by-name/te/textlint-rule-en-max-word-count/test.md
+diff --git a/pkgs/by-name/te/textlint-rule-unexpanded-acronym/test.md b/pkgs/by-name/te/textlint-rule-unexpanded-acronym/test.md
 new file mode 100644
-index 000000000000..717096b6f333
+index 000000000000..06b7ca62cea5
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-en-max-word-count/test.md
++++ b/pkgs/by-name/te/textlint-rule-unexpanded-acronym/test.md
 @@ -0,0 +1 @@
-+Nix is a tool that takes a unique approach to package management and system configuration, learn how to make reproducible declarative and reliable systems, Nix builds packages in isolation from each other, this ensures that they are reproducible and don’t have undeclared dependencies, so if a package works on one machine, it will also work on another.
++Passing an expression `expr` that evaluates to a store path to any built-in function which reads from the filesystem constitutes IFD.
 diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
-index 892976116f65..a389b5fd4e3f 100644
+index a389b5fd4e3f..7087ad4145a5 100644
 --- a/pkgs/by-name/te/textlint/package.nix
 +++ b/pkgs/by-name/te/textlint/package.nix
-@@ -10,6 +10,7 @@
-   textlint-plugin-latex2e,
-   textlint-rule-alex,
-   textlint-rule-diacritics,
-+  textlint-rule-en-max-word-count,
-   textlint-rule-max-comma,
+@@ -15,6 +15,7 @@
    textlint-rule-preset-ja-technical-writing,
    textlint-rule-stop-words,
-@@ -104,6 +105,7 @@ buildNpmPackage rec {
-         textlint-plugin-latex2e
-         textlint-rule-alex
-         textlint-rule-diacritics
-+        textlint-rule-en-max-word-count
-         textlint-rule-max-comma
+   textlint-rule-terminology,
++  textlint-rule-unexpanded-acronym,
+   textlint-rule-write-good,
+ }:
+ 
+@@ -110,6 +111,7 @@ buildNpmPackage rec {
          textlint-rule-preset-ja-technical-writing
          textlint-rule-stop-words
+         textlint-rule-terminology
++        textlint-rule-unexpanded-acronym
+         textlint-rule-write-good
+       ]
+     );
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 4a753a886ff3..75e663186225 100644
+index 75e663186225..93b2cb53d4c3 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -140,6 +140,7 @@ mapAliases {
-   textlint-plugin-latex = throw "textlint-plugin-latex was removed because it is unmaintained for years. Please use textlint-plugin-latex2e instead."; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-alex; # Added 2024-05-16
-   inherit (pkgs) textlint-rule-diacritics; # Added 2024-05-16
-+  inherit (pkgs) textlint-rule-en-max-word-count; # Added 2024-05-17
+@@ -144,6 +144,7 @@ mapAliases {
    inherit (pkgs) textlint-rule-max-comma; # Added 2024-05-15
    inherit (pkgs) textlint-rule-stop-words; # Added 2024-05-17
    inherit (pkgs) textlint-rule-terminology; # Added 2024-05-17
++  inherit (pkgs) textlint-rule-unexpanded-acronym; # Added 2024-05-17
+   inherit (pkgs) textlint-rule-write-good; # Added 2024-05-16
+   thelounge = pkgs.thelounge; # Added 2023-05-22
+   three = throw "three was removed because it was no longer needed"; # Added 2023-09-08
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 31d217c81cdf..b06e7b2ad950 100644
+index b06e7b2ad950..f79e524ec525 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -223,7 +223,6 @@
- , "tern"
- , "textlint-rule-abbr-within-parentheses"
+@@ -225,7 +225,6 @@
  , "textlint-rule-common-misspellings"
--, "textlint-rule-en-max-word-count"
  , "textlint-rule-no-start-duplicated-conjunction"
  , "textlint-rule-period-in-list-item"
- , "textlint-rule-unexpanded-acronym"
+-, "textlint-rule-unexpanded-acronym"
+ , "thelounge-plugin-closepms"
+ , "thelounge-plugin-giphy"
+ , "thelounge-plugin-shortcuts"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 1b17797ebf4e..aa54227896e9 100644
+index aa54227896e9..381d0daf8d88 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -93223,52 +93223,6 @@ in
+@@ -93290,93 +93290,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  textlint-rule-en-max-word-count = nodeEnv.buildNodePackage {
--    name = "textlint-rule-en-max-word-count";
--    packageName = "textlint-rule-en-max-word-count";
--    version = "2.0.1";
+-  textlint-rule-unexpanded-acronym = nodeEnv.buildNodePackage {
+-    name = "textlint-rule-unexpanded-acronym";
+-    packageName = "textlint-rule-unexpanded-acronym";
+-    version = "1.2.4";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/textlint-rule-en-max-word-count/-/textlint-rule-en-max-word-count-2.0.1.tgz";
--      sha512 = "gZMxUU+/O8QIchBQoo50QryknmMKahb2vBj89wVvk+Dhvp70nAJKSkpt2vjZVYBWCxpIKysQlwheBjrFZWpkfg==";
+-      url = "https://registry.npmjs.org/textlint-rule-unexpanded-acronym/-/textlint-rule-unexpanded-acronym-1.2.4.tgz";
+-      sha512 = "F1kV06CdonOM2awtXjCSRYUsRJfDfZIujQQo4zEMqNqD6UwpkapxpZOiwcwbeaQz00+17ljbJEoGqIe2XeiU+w==";
 -    };
 -    dependencies = [
--      sources."@textlint/ast-node-types-13.4.1"
--      sources."@types/unist-2.0.10"
--      sources."bail-1.0.5"
--      sources."boundary-2.0.0"
--      sources."ccount-1.1.0"
--      sources."comma-separated-tokens-1.0.8"
--      sources."extend-3.0.2"
--      sources."hast-util-from-parse5-5.0.3"
--      sources."hast-util-parse-selector-2.2.5"
--      sources."hastscript-5.1.2"
--      sources."is-buffer-2.0.5"
--      sources."is-plain-obj-2.1.0"
--      sources."parse5-5.1.1"
--      sources."property-information-5.6.0"
--      sources."rehype-parse-6.0.2"
--      sources."sentence-splitter-4.4.1"
--      sources."space-separated-tokens-1.1.5"
--      sources."structured-source-4.0.0"
--      sources."textlint-util-to-string-3.3.4"
--      sources."trough-1.0.5"
--      sources."unified-8.4.2"
--      sources."unist-util-stringify-position-2.0.3"
--      sources."vfile-4.2.1"
--      sources."vfile-message-2.0.4"
--      sources."web-namespaces-1.1.4"
--      sources."xtend-4.0.2"
+-      sources."array-buffer-byte-length-1.0.1"
+-      sources."array-includes-3.1.7"
+-      sources."arraybuffer.prototype.slice-1.0.3"
+-      sources."available-typed-arrays-1.0.7"
+-      sources."call-bind-1.0.7"
+-      sources."data-view-buffer-1.0.1"
+-      sources."data-view-byte-length-1.0.1"
+-      sources."data-view-byte-offset-1.0.0"
+-      sources."define-data-property-1.1.4"
+-      sources."define-properties-1.2.1"
+-      sources."es-abstract-1.23.2"
+-      sources."es-define-property-1.0.0"
+-      sources."es-errors-1.3.0"
+-      sources."es-object-atoms-1.0.0"
+-      sources."es-set-tostringtag-2.0.3"
+-      sources."es-to-primitive-1.2.1"
+-      sources."for-each-0.3.3"
+-      sources."function-bind-1.1.2"
+-      sources."function.prototype.name-1.1.6"
+-      sources."functions-have-names-1.2.3"
+-      sources."get-intrinsic-1.2.4"
+-      sources."get-symbol-description-1.0.2"
+-      sources."globalthis-1.0.3"
+-      sources."gopd-1.0.1"
+-      sources."has-bigints-1.0.2"
+-      sources."has-property-descriptors-1.0.2"
+-      sources."has-proto-1.0.3"
+-      sources."has-symbols-1.0.3"
+-      sources."has-tostringtag-1.0.2"
+-      sources."hasown-2.0.2"
+-      sources."internal-slot-1.0.7"
+-      sources."is-array-buffer-3.0.4"
+-      sources."is-bigint-1.0.4"
+-      sources."is-boolean-object-1.1.2"
+-      sources."is-callable-1.2.7"
+-      sources."is-capitalized-1.0.0"
+-      sources."is-data-view-1.0.1"
+-      sources."is-date-object-1.0.5"
+-      sources."is-negative-zero-2.0.3"
+-      sources."is-number-object-1.0.7"
+-      sources."is-regex-1.1.4"
+-      sources."is-shared-array-buffer-1.0.3"
+-      sources."is-string-1.0.7"
+-      sources."is-symbol-1.0.4"
+-      sources."is-typed-array-1.1.13"
+-      sources."is-weakref-1.0.2"
+-      sources."isarray-2.0.5"
+-      sources."object-inspect-1.13.1"
+-      sources."object-keys-1.1.1"
+-      sources."object.assign-4.1.5"
+-      sources."possible-typed-array-names-1.0.0"
+-      sources."regexp.prototype.flags-1.5.2"
+-      sources."safe-array-concat-1.1.2"
+-      sources."safe-regex-test-1.0.3"
+-      sources."set-function-length-1.2.2"
+-      sources."set-function-name-2.0.2"
+-      sources."side-channel-1.0.6"
+-      sources."string.prototype.trim-1.2.9"
+-      sources."string.prototype.trimend-1.0.8"
+-      sources."string.prototype.trimstart-1.0.7"
+-      sources."typed-array-buffer-1.0.2"
+-      sources."typed-array-byte-length-1.0.1"
+-      sources."typed-array-byte-offset-1.0.2"
+-      sources."typed-array-length-1.0.5"
+-      sources."unbox-primitive-1.0.2"
+-      sources."which-boxed-primitive-1.0.2"
+-      sources."which-typed-array-1.1.15"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "textlint rule that specify the maximum word count of a sentence.";
--      homepage = "https://github.com/textlint-rule/textlint-rule-en-max-word-count";
+-      description = "textlint rule that check unexpanded acronym word.";
+-      homepage = "https://github.com/textlint-rule/textlint-rule-unexpanded-acronym";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   textlint-rule-no-start-duplicated-conjunction = nodeEnv.buildNodePackage {
-     name = "textlint-rule-no-start-duplicated-conjunction";
-     packageName = "textlint-rule-no-start-duplicated-conjunction";
+   thelounge-plugin-closepms = nodeEnv.buildNodePackage {
+     name = "thelounge-plugin-closepms";
+     packageName = "thelounge-plugin-closepms";

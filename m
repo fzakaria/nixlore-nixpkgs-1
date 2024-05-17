@@ -1,44 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] mdbook-pagetoc: 0.1.9 -> 0.2.0
-Date: Fri, 17 May 2024 15:53:53 +0000
-Message-ID: <312467.patch.490c921eb62a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] build-support/php: prevent the creation of symlinks of `bin` ending with `.bat`
+Date: Fri, 17 May 2024 15:53:54 +0000
+Message-ID: <312467.patch.095af042d00d@nixpkgs.nixlore.dev>
 In-Reply-To: <312467@nixpkgs.nixlore.dev>
 References: <312467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/490c921eb62a6a25756ba4affec08001ccb9deaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/095af042d00dcdfb4b57f2237dd7bf9f61c565b9
 X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4c97fdfc13a11145cd2e9813526b08b31cc50323)
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+(cherry picked from commit f59d1cf6d6494900826bf80fa6dd7547d51e75d3)
 ---
- pkgs/tools/text/mdbook-pagetoc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/php/hooks/composer-install-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/mdbook-pagetoc/default.nix b/pkgs/tools/text/mdbook-pagetoc/default.nix
-index 7c400e4c0b38..4942913dce3e 100644
---- a/pkgs/tools/text/mdbook-pagetoc/default.nix
-+++ b/pkgs/tools/text/mdbook-pagetoc/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
+index e865ae116be2..edba0e5eec4e 100644
+--- a/pkgs/build-support/php/hooks/composer-install-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
+@@ -116,7 +116,7 @@ composerInstallInstallHook() {
+     cp -r . "$out"/share/php/"${pname}"/
  
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-pagetoc";
--  version = "0.1.9";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "slowsage";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-g7UaQZzIdpv4hZgEtoJ6fyPgA9yQPw3LiATwngjHnWE=";
-+    hash = "sha256-A8J3cKSA//NGIVK3uE43YH3ph9DHGFlg7uOo10j2Kh8=";
-   };
- 
--  cargoHash = "sha256-qSsZaXneGW6zspgy8wHFZvRyTexy6VdySleZv0ieBsI=";
-+  cargoHash = "sha256-FvDvPXA4/dxVOIt1LwesBrWEsjdYcrhHescQVAiggBA=";
- 
-   meta = with lib; {
-     description = "Table of contents for mdbook (in sidebar)";
+     # Create symlinks for the binaries.
+-    jq -r -c 'try .bin[]' composer.json | while read -r bin; do
++    jq -r -c 'try (.bin[] | select(test(".bat$")? | not) )' composer.json | while read -r bin; do
+         mkdir -p "$out"/share/php/"${pname}" "$out"/bin
+         makeWrapper "$out"/share/php/"${pname}"/"$bin" "$out"/bin/"$(basename "$bin")"
+     done

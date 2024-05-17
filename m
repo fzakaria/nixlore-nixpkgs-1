@@ -1,15 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.8.1 -> 1.11.4
-Date: Fri, 17 May 2024 15:13:51 +0000
-Message-ID: <311748.merged.1715958831@nixpkgs.nixlore.dev>
-In-Reply-To: <311748@nixpkgs.nixlore.dev>
-References: <311748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreutils: Fix build on native FreeBSD
+Date: Fri, 17 May 2024 15:25:06 +0000
+Message-ID: <311764.rc1605192316@nixpkgs.nixlore.dev>
+In-Reply-To: <311764.rc1601201369@nixpkgs.nixlore.dev>
+References: <311764@nixpkgs.nixlore.dev> <311764.rc1601201369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311748
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1605192316
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfd5fad7433c6c7816c04ba429b69776ec49e224.
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -16,7 +16,7 @@
+>  , minimal ? true
+>  , withOpenssl ? !minimal, openssl
+>  , withPrefix ? false
+> -, singleBinary ? "symlinks" # you can also pass "shebangs" or false
+> +, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
+
+Looks like it does not work. FreeBSD doesn't seem to support using interpreted scripts as interpreters, so anything with coreutils/bin/env as the interpreter will fail. I'm debugging symlinks right now to see what the deal is.

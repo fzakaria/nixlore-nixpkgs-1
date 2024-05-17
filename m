@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.7.2 -> 2.8.5
-Date: Fri, 17 May 2024 16:00:44 +0000
-Message-ID: <311451.c2117912177@nixpkgs.nixlore.dev>
-In-Reply-To: <311451@nixpkgs.nixlore.dev>
-References: <311451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocm{5,6}: use elfutils instead of abandoned libelf
+Date: Fri, 17 May 2024 16:29:49 +0000
+Message-ID: <311442.r2063893088@nixpkgs.nixlore.dev>
+In-Reply-To: <311442@nixpkgs.nixlore.dev>
+References: <311442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311451#issuecomment-2117912177
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311442#pullrequestreview-2063893088
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, thanks! (cannot approve my own PR)
+Approved.
+
+Sounds good to me (I didn’t test it myself).
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>

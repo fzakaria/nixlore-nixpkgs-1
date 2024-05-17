@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "HannahMR" <HannahMR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml-ppx_deriving_json: 5.7.1 -> 5.8.1
-Date: Fri, 17 May 2024 05:26:41 +0000
-Message-ID: <302774.closed.1715923601@nixpkgs.nixlore.dev>
-In-Reply-To: <302774@nixpkgs.nixlore.dev>
-References: <302774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightning-terminal: init at 0.12.4-alpha
+Date: Fri, 17 May 2024 21:37:21 +0000
+Message-ID: <302886.c2118411944@nixpkgs.nixlore.dev>
+In-Reply-To: <302886@nixpkgs.nixlore.dev>
+References: <302886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302774
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302886#issuecomment-2118411944
+X-GitHub-Login: HannahMR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Okay, I made some updates. How are we looking now?

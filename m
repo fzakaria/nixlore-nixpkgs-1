@@ -1,12 +1,12 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] textlint-rule-period-in-list-item: repackage with fetchYarnDeps
-Date: Fri, 17 May 2024 16:32:28 +0000
-Message-ID: <312471.patch.e242a02edc42@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] textlint-rule-abbr-within-parentheses: repackage with fetchYarnDeps
+Date: Fri, 17 May 2024 16:32:29 +0000
+Message-ID: <312471.patch.1e8132663768@nixpkgs.nixlore.dev>
 In-Reply-To: <312471@nixpkgs.nixlore.dev>
 References: <312471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/e242a02edc425581d9b898914573a28c2b6c2543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/1e8132663768e0381499469251e2eadc5b1d3a20
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../package.nix                               | 79 +++++++++++++++++++
- .../textlint-rule-period-in-list-item/test.md |  1 +
+ .../test.md                                   |  1 +
  pkgs/by-name/te/textlint/package.nix          |  2 +
  pkgs/development/node-packages/aliases.nix    |  1 +
  .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 22 ------
- 6 files changed, 83 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/by-name/te/textlint-rule-period-in-list-item/package.nix
- create mode 100644 pkgs/by-name/te/textlint-rule-period-in-list-item/test.md
+ .../node-packages/node-packages.nix           | 38 ---------
+ 6 files changed, 83 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/te/textlint-rule-abbr-within-parentheses/package.nix
+ create mode 100644 pkgs/by-name/te/textlint-rule-abbr-within-parentheses/test.md
 
-diff --git a/pkgs/by-name/te/textlint-rule-period-in-list-item/package.nix b/pkgs/by-name/te/textlint-rule-period-in-list-item/package.nix
+diff --git a/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/package.nix b/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/package.nix
 new file mode 100644
-index 000000000000..22397ccc42ff
+index 000000000000..96e3906930e2
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-period-in-list-item/package.nix
++++ b/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/package.nix
 @@ -0,0 +1,79 @@
 +{
 +  lib,
@@ -38,23 +38,23 @@ index 000000000000..22397ccc42ff
 +  nodejs,
 +  yarn,
 +  textlint,
-+  textlint-rule-period-in-list-item,
++  textlint-rule-abbr-within-parentheses,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "textlint-rule-period-in-list-item";
-+  version = "1.0.1";
++  pname = "textlint-rule-abbr-within-parentheses";
++  version = "1.0.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "textlint-rule";
-+    repo = "textlint-rule-period-in-list-item";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-hAkueH5q5s0kmvKZiOrCxtfmoHtHH0U8cVLhQ7eoqT0=";
++    owner = "azu";
++    repo = "textlint-rule-abbr-within-parentheses";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-CBrf7WtvywDmtuSyxkDtAyjmrj7KS3TQLSsNfMxeWXw=";
 +  };
 +
 +  offlineCache = fetchYarnDeps {
 +    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    hash = "sha256-4tVTR/Wpcr/nJrBhqV3AowwcUiFNiuohyKn6yQvorvc=";
++    hash = "sha256-N4tnja6qTo7jtn7Dh4TwBUCUKfbIbHvdZ7aeJcE+NlU=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -88,107 +88,123 @@ index 000000000000..22397ccc42ff
 +
 +    yarn --offline --production install
 +    rm -r test
-+    mkdir -p $out/lib/node_modules/textlint-rule-period-in-list-item
-+    cp -r . $out/lib/node_modules/textlint-rule-period-in-list-item/
++    mkdir -p $out/lib/node_modules/textlint-rule-abbr-within-parentheses
++    cp -r . $out/lib/node_modules/textlint-rule-abbr-within-parentheses/
 +
 +    runHook postInstall
 +  '';
 +
 +  passthru.tests = textlint.testPackages {
-+    rule = textlint-rule-period-in-list-item;
++    rule = textlint-rule-abbr-within-parentheses;
 +    testFile = ./test.md;
 +  };
 +
 +  meta = {
-+    description = "Textlint rule that check with or without period in list item";
-+    homepage = "https://github.com/textlint-rule/textlint-rule-period-in-list-item";
-+    changelog = "https://github.com/textlint-rule/textlint-rule-period-in-list-item/releases/tag/${finalAttrs.src.rev}";
++    description = "Textlint rule check if write abbreviations within parentheses";
++    homepage = "https://github.com/azu/textlint-rule-abbr-within-parentheses";
++    changelog = "https://github.com/azu/textlint-rule-abbr-within-parentheses/releases/tag/${finalAttrs.src.rev}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
 +    platforms = textlint.meta.platforms;
 +  };
 +})
-diff --git a/pkgs/by-name/te/textlint-rule-period-in-list-item/test.md b/pkgs/by-name/te/textlint-rule-period-in-list-item/test.md
+diff --git a/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/test.md b/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/test.md
 new file mode 100644
-index 000000000000..69e2e7132874
+index 000000000000..224b1703098b
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-period-in-list-item/test.md
++++ b/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/test.md
 @@ -0,0 +1 @@
-+- item.
++Passing an expression `expr` that evaluates to a store path to any built-in function which reads from the filesystem constitutes IFD(Import From Derivation).
 diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
-index 7087ad4145a5..d6355410b9c2 100644
+index d6355410b9c2..b894931fab88 100644
 --- a/pkgs/by-name/te/textlint/package.nix
 +++ b/pkgs/by-name/te/textlint/package.nix
-@@ -12,6 +12,7 @@
+@@ -8,6 +8,7 @@
+   runCommand,
+   textlint,
+   textlint-plugin-latex2e,
++  textlint-rule-abbr-within-parentheses,
+   textlint-rule-alex,
    textlint-rule-diacritics,
    textlint-rule-en-max-word-count,
-   textlint-rule-max-comma,
-+  textlint-rule-period-in-list-item,
-   textlint-rule-preset-ja-technical-writing,
-   textlint-rule-stop-words,
-   textlint-rule-terminology,
-@@ -108,6 +109,7 @@ buildNpmPackage rec {
+@@ -105,6 +106,7 @@ buildNpmPackage rec {
+     tests = lib.mergeAttrsList (
+       map (package: package.tests) [
+         textlint-plugin-latex2e
++        textlint-rule-abbr-within-parentheses
+         textlint-rule-alex
          textlint-rule-diacritics
          textlint-rule-en-max-word-count
-         textlint-rule-max-comma
-+        textlint-rule-period-in-list-item
-         textlint-rule-preset-ja-technical-writing
-         textlint-rule-stop-words
-         textlint-rule-terminology
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 93b2cb53d4c3..3bf0cf7f328c 100644
+index 3bf0cf7f328c..2e6b79dbdbbb 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -142,6 +142,7 @@ mapAliases {
+@@ -138,6 +138,7 @@ mapAliases {
+   inherit (pkgs) terser; # Added 2023-08-31
+   inherit (pkgs) textlint; # Added 2024-05-13
+   textlint-plugin-latex = throw "textlint-plugin-latex was removed because it is unmaintained for years. Please use textlint-plugin-latex2e instead."; # Added 2024-05-17
++  inherit (pkgs) textlint-rule-abbr-within-parentheses; # Added 2024-05-17
+   inherit (pkgs) textlint-rule-alex; # Added 2024-05-16
    inherit (pkgs) textlint-rule-diacritics; # Added 2024-05-16
    inherit (pkgs) textlint-rule-en-max-word-count; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-max-comma; # Added 2024-05-15
-+  inherit (pkgs) textlint-rule-period-in-list-item; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-stop-words; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-terminology; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-unexpanded-acronym; # Added 2024-05-17
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index f79e524ec525..a68f9c61a5e7 100644
+index a68f9c61a5e7..f210967f0a64 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -224,7 +224,6 @@
- , "textlint-rule-abbr-within-parentheses"
+@@ -221,7 +221,6 @@
+ , "tailwindcss"
+ , "teck-programmer"
+ , "tern"
+-, "textlint-rule-abbr-within-parentheses"
  , "textlint-rule-common-misspellings"
  , "textlint-rule-no-start-duplicated-conjunction"
--, "textlint-rule-period-in-list-item"
  , "thelounge-plugin-closepms"
- , "thelounge-plugin-giphy"
- , "thelounge-plugin-shortcuts"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 381d0daf8d88..199058416540 100644
+index 199058416540..36bea39739e2 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -93268,28 +93268,6 @@ in
+@@ -93160,44 +93160,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  textlint-rule-period-in-list-item = nodeEnv.buildNodePackage {
--    name = "textlint-rule-period-in-list-item";
--    packageName = "textlint-rule-period-in-list-item";
--    version = "1.0.1";
+-  textlint-rule-abbr-within-parentheses = nodeEnv.buildNodePackage {
+-    name = "textlint-rule-abbr-within-parentheses";
+-    packageName = "textlint-rule-abbr-within-parentheses";
+-    version = "1.0.2";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/textlint-rule-period-in-list-item/-/textlint-rule-period-in-list-item-1.0.1.tgz";
--      sha512 = "dNPa4WzePcgsz8A+CxFGQgKNZCEvjjwMCu3DFcpYB4eKuhcSISEiS/mvEO42oGAALJluYdYVZxN3yMD6XzkLBA==";
+-      url = "https://registry.npmjs.org/textlint-rule-abbr-within-parentheses/-/textlint-rule-abbr-within-parentheses-1.0.2.tgz";
+-      sha512 = "GcAtxXttLsZfN75tSCo3V8/RTlglvhnn7McNTgI0uS4ADr67RoD64bSVIs4p/nY3sMNsf1taPjKnhZIQLuVjZg==";
 -    };
 -    dependencies = [
--      sources."check-ends-with-period-3.0.2"
--      sources."emoji-regex-10.3.0"
+-      sources."call-bind-1.0.7"
+-      sources."define-data-property-1.1.4"
+-      sources."define-properties-1.2.1"
+-      sources."es-define-property-1.0.0"
+-      sources."es-errors-1.3.0"
+-      sources."function-bind-1.1.2"
+-      sources."functions-have-names-1.2.3"
+-      sources."get-intrinsic-1.2.4"
+-      sources."gopd-1.0.1"
+-      sources."has-property-descriptors-1.0.2"
+-      sources."has-proto-1.0.3"
+-      sources."has-symbols-1.0.3"
+-      sources."hasown-2.0.2"
+-      sources."match-index-1.0.3"
+-      sources."object-keys-1.1.1"
+-      sources."regexp.prototype.flags-1.5.2"
+-      sources."set-function-length-1.2.2"
+-      sources."set-function-name-2.0.2"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "textlint rule that check with or without period in list item.";
--      homepage = "https://github.com/textlint-rule/textlint-rule-period-in-list-item";
+-      description = "textlint rule check that abbreviations within parentheses.";
+-      homepage = "https://github.com/azu/textlint-rule-abbr-within-parentheses";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   thelounge-plugin-closepms = nodeEnv.buildNodePackage {
-     name = "thelounge-plugin-closepms";
-     packageName = "thelounge-plugin-closepms";
+   textlint-rule-common-misspellings = nodeEnv.buildNodePackage {
+     name = "textlint-rule-common-misspellings";
+     packageName = "textlint-rule-common-misspellings";

@@ -1,29 +1,35 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "gcleroux" <gcleroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] hareHook: init
-Date: Thu, 16 May 2024 23:43:11 +0000
-Message-ID: <295155.c2116382176@nixpkgs.nixlore.dev>
-In-Reply-To: <295155@nixpkgs.nixlore.dev>
-References: <295155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazecor: add wayland support
+Date: Fri, 17 May 2024 02:16:31 +0000
+Message-ID: <295447.rc1604258145@nixpkgs.nixlore.dev>
+In-Reply-To: <295447.rc1602877893@nixpkgs.nixlore.dev>
+References: <295447@nixpkgs.nixlore.dev> <295447.rc1602877893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155#issuecomment-2116382176
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#discussion_r1604258145
+X-GitHub-Login: gcleroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uninsane, @starzation, I've been testing a `hareHook` package on [this fork](https://github.com/onemoresuza/nixpkgs/tree/hareHookPkg).
+> diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
+> @@ -17,12 +17,15 @@ appimageTools.wrapAppImage rec {
+>      # Workaround for https://github.com/Dygmalab/Bazecor/issues/370
+>      postExtract = ''
+>        substituteInPlace \
+> -        $out/usr/lib/bazecor/resources/app/.webpack/main/index.js \
+> -        --replace \
+> +        $out/usr/lib/${pname}/resources/app/.webpack/main/index.js \
 
-It uses @uninsane's suggestion of having a hare wrapper, which passes the value of `NIX_HAREFLAGS` to the hare binary, while also allowing passing any other arguments to it. Moreover, as also suggested by @uninsane, it implements a `hareBuildType`, which can either be `release` (the default when not set or empty) or `debug` (which compiles the binary with the debug module enabled).
+> Don't reference `pname` everywhere. It's of no use.
 
-I've also patched `haredoc`, `treecat`, `bonsai`, `hare-compress` and `hare-png` to make use of it and tested both its native (x86_64) and cross compilation (aarch64 and riscv64) and they both work. I've chosen those packages since they seem to be representative of the current Hare ecosystem on nixpkgs:
+This is a bit overzealous and opinionated for no valid reason other than personal preference as far as I can tell. 
+I'm happy to adjust the PR to fit the contributing guidelines, but I don't think this is discouraged.
 
-1. `haredoc` is built using the `hare` command directly;
-2. `treecat` uses `haredo`;
-3. `bonsai` uses `make`;
-4. `hare-compress` is a library; and
-5. `hare-png` is a library with propagated build inputs.
+I can find many example in `nixpkgs` where exactly this approach is used:
 
-If you're okay with its implementation, I could drop the current commits of this PR and bring the ones from the aforementioned fork to it.
+https://github.com/NixOS/nixpkgs/blob/33d1e753c82ffc557b4a585c77de43d4c922ebb5/pkgs/os-specific/linux/uhk-agent/default.nix#L14-L19
+https://github.com/NixOS/nixpkgs/blob/33d1e753c82ffc557b4a585c77de43d4c922ebb5/pkgs/by-name/co/codux/package.nix#L18-L25
+https://github.com/NixOS/nixpkgs/blob/33d1e753c82ffc557b4a585c77de43d4c922ebb5/pkgs/tools/networking/requestly/default.nix#L17-L23
 
-What do you think?
+All of this to say, it's just a matter of where I took inspiration from and what you personally prefer and I don't feel like this debate is of any value.

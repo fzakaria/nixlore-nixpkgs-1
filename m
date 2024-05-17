@@ -1,276 +1,49 @@
-From: "Palmer Cox" <p@lmercox.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pybrowserid: Fix on Darwin
-Date: Fri, 17 May 2024 04:17:27 +0000
-Message-ID: <312364.patch.4c7be300526d@nixpkgs.nixlore.dev>
-In-Reply-To: <312364@nixpkgs.nixlore.dev>
-References: <312364@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocsigen-i18n:_3.7.0_=E2=86=92_4.0.0?=
+Date: Fri, 17 May 2024 04:17:30 +0000
+Message-ID: <312365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312364/commits/4c7be300526d13313f26c7a6435c740c317ea6d0
-X-GitHub-Login: DaGenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312365
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't currently work on Darwin because Darwin defaults to using
-multiprocessing's "spawn" start method which breaks various things. We
-can fix that with a patch. The patch contains a lot more details on the
-changes at the top of the patch file.
----
- .../pybrowserid/darwin_fix.patch              | 231 ++++++++++++++++++
- .../python-modules/pybrowserid/default.nix    |   4 +
- 2 files changed, 235 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybrowserid/darwin_fix.patch
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pybrowserid/darwin_fix.patch b/pkgs/development/python-modules/pybrowserid/darwin_fix.patch
-new file mode 100644
-index 000000000000..7e85c08d810e
---- /dev/null
-+++ b/pkgs/development/python-modules/pybrowserid/darwin_fix.patch
-@@ -0,0 +1,231 @@
-+commit 4e68d9bfd12de51d8e6dc8ac622317f7755f1080
-+Author: Palmer Cox <p@lmercox.com>
-+Date:   Tue May 14 23:07:48 2024 -0400
-+
-+    python312Packages.pybrowserid: Fix on Darwin
-+    
-+    The WorkerPoolVerifier works by spawning one or more child processes in
-+    order to run the verification process. This is fine on Linux when using
-+    the default "fork" method of the multiprocessing module. However, this
-+    breaks when using the "spawn" or "forkserver" method since those methods
-+    require that the arguments passed into the Process object be pickleable.
-+    Specifically we're passing threading.Lock objects to the child process
-+    which are not pickleable.
-+    
-+    Passing a Lock to a child process spawned via fork mostly does nothing -
-+    the child process ends up with its own copy of the Lock which its free
-+    to lock or unlock as it pleases and it has no effect on the parent
-+    process. So, we don't actually need to pass the Lock to the child
-+    process since it has never done anything. All we need to do is _not_
-+    pass it since it causes errors when its passed because its not
-+    pickleable. We don't need to re-create its functionality.
-+    
-+    Anyway, there are two places where we are passing locks to the child
-+    process. The first is the WorkerPoolVerifier class. This lock isn't
-+    actually being used - its just passed because we're passing the "self"
-+    object to the worker thread. So, we can fix this by making the target
-+    method to run in the worker thread a free-function and only passing the
-+    object we need - thus avoiding passing the unused Lock that triggers the
-+    pickle error.
-+    
-+    The other place that a Lock is passed ia via the FIFOCache. We can work
-+    around this by making the Lock a global variable instead of an instance
-+    variable. This shouldn't cause any significant performance issues
-+    because the FIFOCache only holds this lock for brief periods when its
-+    updating itself - its not doing any network call or long running
-+    operations. Anyway, because its a global variable now, its not passed to
-+    the process and we avoid the pickle error.
-+    
-+    The other problem we have to fix are the tests on Darwin. There are two
-+    problems - both due to Darwin defaulting to the "spawn" start method
-+    for child Processes:
-+    
-+    1. When we spawn a new Python process, it inherits the same __main__
-+       module as its parent. When running tests, this __main__ module is the
-+       unittest module. And, it start trying to run tests when its loaded.
-+       This spawns more processes which also try to run tests, and so on.
-+    
-+    2. The test code tries to mock out the network access. However, when we
-+       spawn a new Python process these mocks are lost.
-+    
-+    Anyway, we fix this issues by creating a temporary replacement for the
-+    __main__ module which we install before running the WorkerPoolVerifier
-+    tests. This module avoids trying to run the unit tests and also applies
-+    the necessary mock to avoid network access.
-+
-+diff --git a/browserid/supportdoc.py b/browserid/supportdoc.py
-+index d995fed..249b37e 100644
-+--- a/browserid/supportdoc.py
-++++ b/browserid/supportdoc.py
-+@@ -26,6 +26,9 @@ DEFAULT_TRUSTED_SECONDARIES = ("browserid.org", "diresworb.org",
-+                                "login.persona.org")
-+ 
-+ 
-++FIFO_CACHE_LOCK = threading.Lock()
-++
-++
-+ class SupportDocumentManager(object):
-+     """Manager for mapping hostnames to their BrowserID support documents.
-+ 
-+@@ -131,7 +134,6 @@ class FIFOCache(object):
-+         self.max_size = max_size
-+         self.items_map = {}
-+         self.items_queue = collections.deque()
-+-        self._lock = threading.Lock()
-+ 
-+     def __getitem__(self, key):
-+         """Lookup the given key in the cache.
-+@@ -147,7 +149,7 @@ class FIFOCache(object):
-+                 # it hasn't been updated by another thread in the meantime.
-+                 # This is a little more work during eviction, but it means we
-+                 # can avoid locking in the common case of non-expired items.
-+-                self._lock.acquire()
-++                FIFO_CACHE_LOCK.acquire()
-+                 try:
-+                     if self.items_map[key][0] == timestamp:
-+                         # Just delete it from items_map.  Trying to find
-+@@ -157,7 +159,7 @@ class FIFOCache(object):
-+                 except KeyError:
-+                     pass
-+                 finally:
-+-                    self._lock.release()
-++                    FIFO_CACHE_LOCK.release()
-+                     raise KeyError
-+         return value
-+ 
-+@@ -168,7 +170,7 @@ class FIFOCache(object):
-+         there's enough room in the cache and evicting items if necessary.
-+         """
-+         now = time.time()
-+-        with self._lock:
-++        with FIFO_CACHE_LOCK:
-+             # First we need to make sure there's enough room.
-+             # This is a great opportunity to evict any expired items,
-+             # helping to keep memory small for sparse caches.
-+diff --git a/browserid/tests/dummy_main_module_for_unit_test_worker_processes.py b/browserid/tests/dummy_main_module_for_unit_test_worker_processes.py
-+new file mode 100644
-+index 0000000..388f86f
-+--- /dev/null
-++++ b/browserid/tests/dummy_main_module_for_unit_test_worker_processes.py
-+@@ -0,0 +1,29 @@
-++"""
-++This module is necessary as a hack to get tests to pass on Darwin.
-++
-++The reason is that the tests attempt to start up a multiprocessing.Process.
-++Doing that spawns a new Python process with the same __main__ module as the
-++parent process. The first problem is that the default start mode for Processes
-++on Darwin with "spawn" as opposed to "fork" as on Linux. This means that a
-++fully new Python interpretter is started with the same __main__ module. When
-++running tests, that __main__ module is the standard library unittest module.
-++Unfortunately, that module unconditionally runs unit tests without checking
-++that __name__ == "__main__". The end result is that every time a worker process
-++is spawned it immediately attemps to run the tests which spawn more processes
-++and so on.
-++
-++So, we work around that by replacing the __main__ module with this one before
-++any processes are spawned. This prevents the infinite spawning of processes
-++since this module doesn't try to run any unit tests.
-++
-++Additionally, this also patches the supportdoc fetching methods - which is
-++necessary to actually get the tests to pass.
-++"""
-++
-++import multiprocessing
-++
-++from browserid.tests.support import patched_supportdoc_fetching
-++
-++if multiprocessing.current_process().name != "MainProcess":
-++    patched_supportdoc_fetching().__enter__()
-++
-+diff --git a/browserid/tests/test_verifiers.py b/browserid/tests/test_verifiers.py
-+index d95ff8f..e8b867f 100644
-+--- a/browserid/tests/test_verifiers.py
-++++ b/browserid/tests/test_verifiers.py
-+@@ -454,15 +454,27 @@ class TestDummyVerifier(unittest.TestCase, VerifierTestCases):
-+ class TestWorkerPoolVerifier(TestDummyVerifier):
-+ 
-+     def setUp(self):
-++        from browserid.tests import dummy_main_module_for_unit_test_worker_processes
-++        import sys
-++
-+         super(TestWorkerPoolVerifier, self).setUp()
-++
-++        self.__old_main = sys.modules["__main__"]
-++        sys.modules["__main__"] = dummy_main_module_for_unit_test_worker_processes
-++
-+         self.verifier = WorkerPoolVerifier(
-+                 verifier=LocalVerifier(["*"])
-+         )
-+ 
-+     def tearDown(self):
-++        import sys
-++
-+         super(TestWorkerPoolVerifier, self).tearDown()
-++
-+         self.verifier.close()
-+ 
-++        sys.modules["__main__"] = self.__old_main
-++
-+ 
-+ class TestShortcutFunction(unittest.TestCase):
-+ 
-+diff --git a/browserid/verifiers/workerpool.py b/browserid/verifiers/workerpool.py
-+index c669107..d250222 100644
-+--- a/browserid/verifiers/workerpool.py
-++++ b/browserid/verifiers/workerpool.py
-+@@ -32,7 +32,6 @@ class WorkerPoolVerifier(object):
-+         if verifier is None:
-+             verifier = LocalVerifier()
-+         self.num_procs = num_procs
-+-        self.verifier = verifier
-+         # Create the various communication channels.
-+         # Yes, this duplicates a lot of the logic from multprocessing.Pool.
-+         # I don't want to have to constantly pickle the verifier object
-+@@ -53,7 +52,7 @@ class WorkerPoolVerifier(object):
-+         self._result_thread.start()
-+         self._processes = []
-+         for n in range(num_procs):
-+-            proc = multiprocessing.Process(target=self._run_worker)
-++            proc = multiprocessing.Process(target=_run_worker, args=(self._work_queue, verifier, self._result_queue))
-+             self._processes.append(proc)
-+             proc.start()
-+ 
-+@@ -128,21 +127,21 @@ class WorkerPoolVerifier(object):
-+                 self._waiting_conds[job_id] = (ok, result)
-+                 cond.notify()
-+ 
-+-    def _run_worker(self):
-+-        """Method to run for the background worker processes.
-++def _run_worker(work_queue, verifier, result_queue):
-++    """Method to run for the background worker processes.
-+ 
-+-        This method loops through jobs from the work queue, executing them
-+-        with the verifier object and pushing the result back via the result
-+-        queue.
-+-        """
-+-        while True:
-+-            job_id, args, kwds = self._work_queue.get()
-+-            if job_id is None:
-+-                break
-+-            try:
-+-                result = self.verifier.verify(*args, **kwds)
-+-                ok = True
-+-            except Exception as e:
-+-                result = e
-+-                ok = False
-+-            self._result_queue.put((job_id, ok, result))
-++    This method loops through jobs from the work queue, executing them
-++    with the verifier object and pushing the result back via the result
-++    queue.
-++    """
-++    while True:
-++        job_id, args, kwds = work_queue.get()
-++        if job_id is None:
-++            break
-++        try:
-++            result = verifier.verify(*args, **kwds)
-++            ok = True
-++        except Exception as e:
-++            result = e
-++            ok = False
-++        result_queue.put((job_id, ok, result))
-diff --git a/pkgs/development/python-modules/pybrowserid/default.nix b/pkgs/development/python-modules/pybrowserid/default.nix
-index 10346ee04cc3..e8acb9b4c0bd 100644
---- a/pkgs/development/python-modules/pybrowserid/default.nix
-+++ b/pkgs/development/python-modules/pybrowserid/default.nix
-@@ -19,6 +19,10 @@ buildPythonPackage rec {
-     hash = "sha256-bCJ2aeh8wleWrnb2oO9lAlUoyK2C01Jnn6mj5WY6ceM=";
-   };
- 
-+  patches = [
-+    ./darwin_fix.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace browserid/tests/* \
-         --replace-warn 'assertEquals' 'assertEqual'
+Use `ppxlib` instead of legacy `ppx_tools`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312365
+base-commit: 85786b9e252d2214c66f4e78e965454403fe2a02

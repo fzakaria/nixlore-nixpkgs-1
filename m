@@ -1,62 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: 2024.5.3 -> 2024.5.4
-Date: Fri, 17 May 2024 14:34:47 +0000
-Message-ID: <312454.patch.d4327778fd2e@nixpkgs.nixlore.dev>
-In-Reply-To: <312454@nixpkgs.nixlore.dev>
-References: <312454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-symbols: unstable-2023-11-17 -> 4.0.0-unstable-2024-05-17
+Date: Fri, 17 May 2024 14:35:19 +0000
+Message-ID: <312296.rc1605115636@nixpkgs.nixlore.dev>
+In-Reply-To: <312296.rc1605041902@nixpkgs.nixlore.dev>
+References: <312296@nixpkgs.nixlore.dev> <312296.rc1605041902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312454/commits/d4327778fd2e2ea63c03be41b0d2f3fe63a21764
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312296#discussion_r1605115636
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2024.5.4
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/data/fonts/material-symbols/default.nix b/pkgs/data/fonts/material-symbols/default.nix
+> @@ -1,18 +1,19 @@
+> [...]
+> +  rename,
+> +  unstableGitUpdater,
+>  }:
+> -
+>  stdenvNoCC.mkDerivation {
+>    pname = "material-symbols";
+> -  version = "unstable-2023-11-17";
+> +  version = "unstable-2024-05-16";
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 546f1bb9020d..9824cc333314 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2024.5.3";
-+  version = "2024.5.4";
-   components = {
-     "3_day_blinds" = ps: with ps; [
-     ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index f35972e1b615..bb2de0881bf6 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -550,7 +550,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
- 
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2024.5.3";
-+  hassVersion = "2024.5.4";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -568,13 +568,13 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = "refs/tags/${version}";
--    hash = "sha256-KNuBv3BSEkIBEN9rC4vqJcd8TE4ik/BlF3IB+ZTu4Pk=";
-+    hash = "sha256-YJluhc1MCRxeDtn8R9tF2QYA6qCiYpjOpRJaQeay3lk=";
-   };
- 
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0asL9TAzAASPq8ytA8HhyaOUgfVUzQPsZJCz1TUygf4=";
-+    hash = "sha256-e2evRFP/l2HHcDgMUWQEM7xvvAfLRwdFtz+u2mwXepI=";
-   };
- 
-   build-system = with python.pkgs; [
+~There are both updated. Am I missing something?~ 
+
+Sorry didn't realize
+
+EDIT: Done!

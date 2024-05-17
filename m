@@ -1,43 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.pyipp: 0.15.0 -> 0.16.0
-Date: Fri, 17 May 2024 11:10:22 +0000
-Message-ID: <312421.patch.f2fbd4b41109@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.pyipp: refactor
+Date: Fri, 17 May 2024 11:10:23 +0000
+Message-ID: <312421.patch.46faca711b9e@nixpkgs.nixlore.dev>
 In-Reply-To: <312421@nixpkgs.nixlore.dev>
 References: <312421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312421/commits/f2fbd4b4110937b0d24cba294d94816f925cd3a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312421/commits/46faca711b9e1565d0388bb1f295748053ec92f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ctalkington/python-ipp/compare/refs/tags/0.15.0...0.16.0
-
-Changelog: https://github.com/ctalkington/python-ipp/releases/tag/0.16.0
 ---
- pkgs/development/python-modules/pyipp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyipp/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyipp/default.nix b/pkgs/development/python-modules/pyipp/default.nix
-index bfeb5e4a5eee..54552b94b211 100644
+index 54552b94b211..a01a56a9c624 100644
 --- a/pkgs/development/python-modules/pyipp/default.nix
 +++ b/pkgs/development/python-modules/pyipp/default.nix
-@@ -15,7 +15,7 @@
- 
+@@ -1,6 +1,7 @@
+ { lib
+ , aiohttp
+ , aresponses
++, async-timeout
+ , awesomeversion
+ , backoff
+ , buildPythonPackage
+@@ -16,7 +17,7 @@
  buildPythonPackage rec {
    pname = "pyipp";
--  version = "0.15.0";
-+  version = "0.16.0";
-   format = "pyproject";
+   version = "0.16.0";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-    owner = "ctalkington";
-    repo = "python-ipp";
-    rev = "refs/tags/${version}";
--   hash = "sha256-k7NSCmugGov+lJXWeopUwKkGKL/EGhvxSSiby4CcmFM=";
-+   hash = "sha256-ddI9K0lJDZbVgO+hptP4I+EH//5vOoFDYXWxGALF8Ik=";
-   };
+ 
+@@ -29,20 +30,22 @@ buildPythonPackage rec {
  
    postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'version = "0.0.0"' 'version = "${version}"' \
+-      --replace "--cov" ""
++      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
++      --replace-fail "--cov" ""
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     awesomeversion
+     backoff
+     deepmerge
+     yarl
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    async-timeout
+   ];
+ 
+   nativeCheckInputs = [

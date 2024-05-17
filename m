@@ -1,12 +1,12 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tracexec: Packaging improvements
-Date: Fri, 17 May 2024 19:01:19 +0000
-Message-ID: <310158.rc1605436435@nixpkgs.nixlore.dev>
-In-Reply-To: <310158.rc1594822510@nixpkgs.nixlore.dev>
-References: <310158@nixpkgs.nixlore.dev> <310158.rc1594822510@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 19:01:20 +0000
+Message-ID: <310158.rc1605436448@nixpkgs.nixlore.dev>
+In-Reply-To: <310158.rc1594823879@nixpkgs.nixlore.dev>
+References: <310158@nixpkgs.nixlore.dev> <310158.rc1594823879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310158#discussion_r1605436435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310158#discussion_r1605436448
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/tr/tracexec/package.nix b/pkgs/by-name/tr/tracexec/package.nix
 > @@ -0,0 +1,33 @@
 > [...]
-> +    owner = "kxxt";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-HQTNYReJkfiqS05APtLAUf9dnnPYTzF0ratd5QKv+8w=";
-> +  };
+> +  cargoHash = "sha256-Ry7dwaoEAVWl04ug3MI1UX92+ynnnuwA3jfmA/6X+L8=";
 > +
-> +  checkFlags = [
-> +    "--skip=cli::test::log_mode_without_args_works" # `Permission denied` (maybe needs root?)
+> +  meta = with lib; {
+> +    platforms = platforms.linux;
+> +    description = "A small utility for tracing execve{,at} and pre-exec behavior";
+> +    mainProgram = "tracexec";
+> +    homepage = "https://github.com/kxxt/tracexec";
+> +    license = with licenses; [ gpl2 ];
 
-I would be surprised if `CAP_SYS_PTRACE` was available in the build sandbox.
+@kxxt I think that does not work here, because this field is supposed to be a simple string (or list of strings) to facilitate automatic querying.
 
-Because `CAP_SYS_PTRACE` allows tracing arbitrary processes; I expect that tracing your own children would be allowed.
+See https://nixos.org/manual/nixpkgs/stable/#var-meta-license
+
+If there are multiple licenses I should mention in the list, please let me know.
+
+I added now the copying of the license to `share/` like you do in the AUR.

@@ -1,54 +1,52 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] pantheon.pantheon-agent-polkit: 8.0.0 -> 8.0.1
-Date: Fri, 17 May 2024 14:13:56 +0000
-Message-ID: <312449.patch.541a663eb46a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] pantheon.elementary-onboarding: 8.0.2 -> 8.0.3
+Date: Fri, 17 May 2024 14:13:57 +0000
+Message-ID: <312449.patch.f2f2eb9b775c@nixpkgs.nixlore.dev>
 In-Reply-To: <312449@nixpkgs.nixlore.dev>
 References: <312449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/541a663eb46adccaec5ff51e5393623270bbc0fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312449/commits/f2f2eb9b775c8e5efe9c69fbae04a296d1338148
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/pantheon-agent-polkit/compare/8.0.0...8.0.1
+https://github.com/elementary/onboarding/compare/8.0.2...8.0.3
 ---
- .../pantheon/services/pantheon-agent-polkit/default.nix     | 6 ++++--
+ .../pantheon/desktop/elementary-onboarding/default.nix      | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
-index e427bfc2fea5..a709b79846f1 100644
---- a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
-+++ b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
-@@ -10,19 +10,20 @@
- , libadwaita
- , libgee
- , granite7
-+, pantheon-wayland
- , polkit
- , wrapGAppsHook4
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
+index cac0298c6048..d2749bfa5471 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
+@@ -16,17 +16,18 @@
+   gtk4,
+   libadwaita,
+   libgee,
++  pantheon-wayland,
  }:
  
  stdenv.mkDerivation rec {
-   pname = "pantheon-agent-polkit";
--  version = "8.0.0";
-+  version = "8.0.1";
+   pname = "elementary-onboarding";
+-  version = "8.0.2";
++  version = "8.0.3";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = pname;
+     repo = "onboarding";
      rev = version;
--    hash = "sha256-Hm4vEubj2VjObD2t7wBHGrjnp6Nza6Ze7AOcJ0n5Dmc=";
-+    hash = "sha256-qqeB8SLuES/KoK7ycQ2J1YBA07HITovdnO8kSsrVcfs=";
+-    sha256 = "sha256-tLqLGkcryXGe1wsupgwtnNtFj5aXXUPrwkpxUQmyJFM=";
++    sha256 = "sha256-e8eYBGQ+qTXsp+E3l0g5UI1nYD75z0ibTtzm0WbqlU4=";
    };
  
    nativeBuildInputs = [
-@@ -38,6 +39,7 @@ stdenv.mkDerivation rec {
+@@ -46,6 +47,7 @@ stdenv.mkDerivation rec {
      gtk4
      libadwaita
      libgee
 +    pantheon-wayland
-     polkit
    ];
  
+   passthru = {

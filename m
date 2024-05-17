@@ -1,37 +1,225 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc_cli: 1.63.0 -> 1.64.0
-Date: Fri, 17 May 2024 14:49:05 +0000
-Message-ID: <312456.patch.70abdc8e207d@nixpkgs.nixlore.dev>
-In-Reply-To: <312456@nixpkgs.nixlore.dev>
-References: <312456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cramjam,python312Packages.cramjam: disable test_variants.py
+Date: Fri, 17 May 2024 14:49:09 +0000
+Message-ID: <312445.c2117774824@nixpkgs.nixlore.dev>
+In-Reply-To: <312445@nixpkgs.nixlore.dev>
+References: <312445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312456/commits/70abdc8e207d88d4bddd6275d3bac7b4542bbefb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312445#issuecomment-2117774824
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/grpc_cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 312445` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/grpc_cli/default.nix b/pkgs/tools/networking/grpc_cli/default.nix
-index 9fac34f18bb0..84f498b0a1fa 100644
---- a/pkgs/tools/networking/grpc_cli/default.nix
-+++ b/pkgs/tools/networking/grpc_cli/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "grpc_cli";
--  version = "1.63.0";
-+  version = "1.64.0";
-   src = fetchFromGitHub {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    hash = "sha256-xTDHd1VA7xjAnGNNwtk3vZuljVHZsjAzLc/uWdt+2Fs=";
-+    hash = "sha256-5mTyXA7jxos+PclImuFDyLTEVkqxm4Kxnorm8R12i9U=";
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [ automake cmake autoconf ];
+  6 packages marked as broken and skipped:
+
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+
+  8 packages failed to build:
+
+- baserow
+- baserow.dist
+- python312Packages.fastparquet
+- python312Packages.fastparquet.dist
+- python312Packages.intake-parquet
+- python312Packages.intake-parquet.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+
+  187 packages built:
+
+- acquire (python311Packages.acquire)
+- acquire.dist (python311Packages.acquire.dist)
+- authentik
+- barman
+- barman.dist
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- paperless-ngx
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python311Packages.bytewax
+- python311Packages.bytewax.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.confluent-kafka
+- python311Packages.confluent-kafka.dist
+- python311Packages.cramjam
+- python311Packages.cramjam.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.dissect
+- python311Packages.dissect-cobaltstrike
+- python311Packages.dissect-cobaltstrike.dist
+- python311Packages.dissect-target
+- python311Packages.dissect-target.dist
+- python311Packages.dissect.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-google-analytics-app
+- python311Packages.django-google-analytics-app.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.fastavro
+- python311Packages.fastavro.dist
+- python311Packages.fastparquet
+- python311Packages.fastparquet.dist
+- python311Packages.flow-record
+- python311Packages.flow-record.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.flowlogs-reader
+- python311Packages.flowlogs-reader.dist
+- python311Packages.hdfs
+- python311Packages.hdfs.dist
+- python311Packages.intake
+- python311Packages.intake-parquet
+- python311Packages.intake-parquet.dist
+- python311Packages.intake.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.nameko
+- python311Packages.nameko.dist
+- python311Packages.parquet
+- python311Packages.parquet.dist
+- python311Packages.pins
+- python311Packages.pins.dist
+- python311Packages.python-snappy
+- python311Packages.python-snappy.dist
+- python311Packages.streamz
+- python311Packages.streamz.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python312Packages.acquire
+- python312Packages.acquire.dist
+- python312Packages.bytewax
+- python312Packages.bytewax.dist
+- python312Packages.celery
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.celery-singleton
+- python312Packages.celery-singleton.dist
+- python312Packages.celery.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.confluent-kafka
+- python312Packages.confluent-kafka.dist
+- python312Packages.cramjam
+- python312Packages.cramjam.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dissect
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.dissect-target
+- python312Packages.dissect-target.dist
+- python312Packages.dissect.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python312Packages.django-celery-email
+- python312Packages.django-celery-email.dist
+- python312Packages.django-celery-results
+- python312Packages.django-celery-results.dist
+- python312Packages.django-google-analytics-app
+- python312Packages.django-google-analytics-app.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-raster
+- python312Packages.django-raster.dist
+- python312Packages.djmail
+- python312Packages.djmail.dist
+- python312Packages.dvc
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc-task
+- python312Packages.dvc-task.dist
+- python312Packages.dvc.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.fastavro
+- python312Packages.fastavro.dist
+- python312Packages.flow-record
+- python312Packages.flow-record.dist
+- python312Packages.flower
+- python312Packages.flower.dist
+- python312Packages.flowlogs-reader
+- python312Packages.flowlogs-reader.dist
+- python312Packages.kombu
+- python312Packages.kombu.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.nameko
+- python312Packages.nameko.dist
+- python312Packages.parquet
+- python312Packages.parquet.dist
+- python312Packages.python-snappy
+- python312Packages.python-snappy.dist
+- python312Packages.streamz
+- python312Packages.streamz.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist

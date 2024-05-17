@@ -1,15 +1,30 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "LennyLizowzskiy" <LennyLizowzskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: init at 8.2-unstable-2024-04-30
-Date: Fri, 17 May 2024 09:41:53 +0000
-Message-ID: <312338.c2117158602@nixpkgs.nixlore.dev>
-In-Reply-To: <312338@nixpkgs.nixlore.dev>
-References: <312338@nixpkgs.nixlore.dev>
+Subject: Package request: cargo-features-manager
+Date: Fri, 17 May 2024 09:43:18 +0000
+Message-ID: <312408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#issuecomment-2117158602
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312408
+X-GitHub-Login: LennyLizowzskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird has been done, I will check next week regarding my formatter setup as I was a 100% sure that I had the rfc-style nixfmt installed. But as it seems, it does not work.
+a TUI-like CLI tool to manage the features of a Rust project
+
+**Metadata**
+
+* homepage URL: https://github.com/ToBinio/cargo-features-manager
+* source URL: https://github.com/ToBinio/cargo-features-manager
+* license: mit
+* platforms: everything that Rust supports
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312408

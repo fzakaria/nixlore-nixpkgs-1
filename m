@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.chromadb
-Date: Fri, 17 May 2024 07:07:29 +0000
-Message-ID: <312068.c2116894647@nixpkgs.nixlore.dev>
-In-Reply-To: <312068@nixpkgs.nixlore.dev>
-References: <312068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] git: 2.44.1 -> 2.45.1
+Date: Fri, 17 May 2024 07:42:40 +0000
+Message-ID: <312211.c2116946008@nixpkgs.nixlore.dev>
+In-Reply-To: <312211@nixpkgs.nixlore.dev>
+References: <312211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312068#issuecomment-2116894647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312211#issuecomment-2116946008
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have unrestricted access to an aarch64 build system other than the community builder, thus making chromadb work on other platforms than x86_64 will depend on support from a person which can get their hand on an aarch64 system.
+Result of `nixpkgs-review pr 312211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- git
+- git.debug (git.debug.debug ,git.debug.doc)
+- git.doc (git.doc.debug ,git.doc.doc)

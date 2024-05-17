@@ -1,49 +1,116 @@
-From: "ToasterUwU" <Aki@ToasterUwU.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ledger-udev-rules: 2021-09-10 -> 2024-02-12
-Date: Fri, 17 May 2024 20:37:31 +0000
-Message-ID: <312514.patch.1b9fd59f3971@nixpkgs.nixlore.dev>
-In-Reply-To: <312514@nixpkgs.nixlore.dev>
-References: <312514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.40.2 -> 4.41.0
+Date: Fri, 17 May 2024 20:38:09 +0000
+Message-ID: <312511.c2118353406@nixpkgs.nixlore.dev>
+In-Reply-To: <312511@nixpkgs.nixlore.dev>
+References: <312511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312514/commits/1b9fd59f39719fd512e2e784161770f00398d255
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312511#issuecomment-2118353406
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4c2409263f30eeeeb07b337a22da447bb2edf48)
----
- pkgs/os-specific/linux/ledger-udev-rules/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 312511` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/ledger-udev-rules/default.nix b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
-index 3a6bf9e5d51c..8201f12480c3 100644
---- a/pkgs/os-specific/linux/ledger-udev-rules/default.nix
-+++ b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "ledger-udev-rules";
--  version = "unstable-2021-09-10";
-+  version = "0-unstable-2024-02-12";
- 
-   src = fetchFromGitHub {
-     owner = "LedgerHQ";
-     repo = "udev-rules";
--    rev = "2776324af6df36c2af4d2e8e92a1c98c281117c9";
--    sha256 = "sha256-yTYI81PXMc32lMfI5uhD14nP20zAI7ZF33V1LRDWg2Y=";
-+    rev = "f474382e370c9fa2a2207e6e675b9b364441aed7";
-+    sha256 = "sha256-5jN9xy3+kk540PAyfsxIqck9hdI3t2CNpgqKxLbAsDg=";
-   };
- 
-   dontBuild = true;
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "udev rules for Ledger devices";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ asymmetric ];
-+    maintainers = with maintainers; [ asymmetric toasteruwu ];
-     platforms = platforms.linux;
-     homepage = "https://github.com/LedgerHQ/udev-rules";
-   };
+  6 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python312Packages.farm-haystack
+- python312Packages.farm-haystack.dist
+
+  26 packages failed to build:
+
+- private-gpt
+- private-gpt.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- rclip
+- rclip.dist
+
+  60 packages built:
+
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.manga-ocr
+- python311Packages.manga-ocr.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist

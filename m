@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openscad-unstable: update to 2024-03-10 and enabled tests
-Date: Thu, 16 May 2024 21:07:11 +0000
-Message-ID: <294911.c2116184969@nixpkgs.nixlore.dev>
-In-Reply-To: <294911@nixpkgs.nixlore.dev>
-References: <294911@nixpkgs.nixlore.dev>
+Subject: Re: `libreoffice-qt` requires SAL_USE_VCLPLUGIN to be set to kf5 for KDE Plasma 6
+Date: Fri, 17 May 2024 09:07:22 +0000
+Message-ID: <295015.c2117094393@nixpkgs.nixlore.dev>
+In-Reply-To: <295015@nixpkgs.nixlore.dev>
+References: <295015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294911#issuecomment-2116184969
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295015#issuecomment-2117094393
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess you could downgrade `doCheck = true;` to `doCheck = ! stdenv.isDarwin;` if pure software rendering is harder to get on Darwin.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/libreoffice-standard-gtk-installing-instead-of-libreoffice-qt-on-nixos-unstable/45573/4

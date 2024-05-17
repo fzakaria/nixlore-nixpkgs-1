@@ -1,13 +1,13 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] expect: Fix compilation on FreeBSD
-Date: Fri, 17 May 2024 17:38:21 +0000
-Message-ID: <311770.rc1605360247@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 18:05:02 +0000
+Message-ID: <311770.rc1605385777@nixpkgs.nixlore.dev>
 In-Reply-To: <311770.rc1602793137@nixpkgs.nixlore.dev>
 References: <311770@nixpkgs.nixlore.dev> <311770.rc1602793137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311770#discussion_r1605360247
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311770#discussion_r1605385777
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-yyzE0Jjac5qaj7Svn4VpMiAqSNLYrw7VZbtFqgMVncs=";
 > +    })
 
-I doubt this is tenable - the patch hardcodes some linux defaults. It can probably be replaced by moving those defaults into the nix code, but we would need separate defaults for each target system we're cross compiling for.
+Got it.  I wonder if it should be stdenv.isLinux, then.  (I don't think Darwin->Darwin cross works anyway, but it sounds like this would not be helpful in that situation either…)

@@ -1,33 +1,44 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] mdbook-pagetoc: Add myself as maintainer
-Date: Fri, 17 May 2024 15:53:52 +0000
-Message-ID: <312467.patch.e8a8dd37f951@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] mdbook-pagetoc: 0.1.9 -> 0.2.0
+Date: Fri, 17 May 2024 15:53:53 +0000
+Message-ID: <312467.patch.490c921eb62a@nixpkgs.nixlore.dev>
 In-Reply-To: <312467@nixpkgs.nixlore.dev>
 References: <312467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/e8a8dd37f95156a4e559007c8e546dd5446792e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312467/commits/490c921eb62a6a25756ba4affec08001ccb9deaf
 X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-(cherry picked from commit dee865434d45e5c5cd09ce8198b6049beda52845)
+(cherry picked from commit 4c97fdfc13a11145cd2e9813526b08b31cc50323)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/tools/text/mdbook-pagetoc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/text/mdbook-pagetoc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/text/mdbook-pagetoc/default.nix b/pkgs/tools/text/mdbook-pagetoc/default.nix
-index acfec960829a..7c400e4c0b38 100644
+index 7c400e4c0b38..4942913dce3e 100644
 --- a/pkgs/tools/text/mdbook-pagetoc/default.nix
 +++ b/pkgs/tools/text/mdbook-pagetoc/default.nix
-@@ -17,6 +17,6 @@ rustPlatform.buildRustPackage rec {
-     description = "Table of contents for mdbook (in sidebar)";
-     homepage = "https://github.com/slowsage/mdbook-pagetoc";
-     license = licenses.mit;
--    maintainers = with maintainers; [ blaggacao ];
-+    maintainers = with maintainers; [ blaggacao matthiasbeyer ];
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook-pagetoc";
+-  version = "0.1.9";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "slowsage";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-g7UaQZzIdpv4hZgEtoJ6fyPgA9yQPw3LiATwngjHnWE=";
++    hash = "sha256-A8J3cKSA//NGIVK3uE43YH3ph9DHGFlg7uOo10j2Kh8=";
    };
- }
+ 
+-  cargoHash = "sha256-qSsZaXneGW6zspgy8wHFZvRyTexy6VdySleZv0ieBsI=";
++  cargoHash = "sha256-FvDvPXA4/dxVOIt1LwesBrWEsjdYcrhHescQVAiggBA=";
+ 
+   meta = with lib; {
+     description = "Table of contents for mdbook (in sidebar)";

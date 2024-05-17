@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bodyclose: 2023-04-21 -> 0-unstable-2024-01-26, add update script
-Date: Fri, 17 May 2024 11:51:02 +0000
-Message-ID: <312252.merged.1715946662@nixpkgs.nixlore.dev>
-In-Reply-To: <312252@nixpkgs.nixlore.dev>
-References: <312252@nixpkgs.nixlore.dev>
+Subject: Re: NixOS modules should not set environment variables to nix store paths
+Date: Fri, 17 May 2024 12:14:53 +0000
+Message-ID: <312224.c2117465232@nixpkgs.nixlore.dev>
+In-Reply-To: <312224@nixpkgs.nixlore.dev>
+References: <312224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312252
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312224#issuecomment-2117465232
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f69f80004cda24338535641bc5286dd0e49a3d60.
+Note that this only concerns sessions variables; env vars that are part of some long-running "session" that keeps its initial set of environment variables such as the user session.
+
+Using nix store paths in env vars of i.e. systemd system services however is fine as they are restarted automatically upon activation when anything has changed.
+
+Note again that the same is not true for user services however; they are not restarted upon activation.

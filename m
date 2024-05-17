@@ -1,58 +1,62 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pypng,python312Packages.pypng: fix test scripts
-Date: Fri, 17 May 2024 17:09:57 +0000
-Message-ID: <312485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pypng,python312Packages.pypng: fix test imports and PATH
+Date: Fri, 17 May 2024 17:09:58 +0000
+Message-ID: <312485.patch.34273406beb9@nixpkgs.nixlore.dev>
+In-Reply-To: <312485@nixpkgs.nixlore.dev>
+References: <312485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312485/commits/34273406beb9f4d7b26c12aaaf72bbfed5538d2c
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-pypng is one of the last remaining dependencies in on https://zh.fail with 10+ packages waiting for it to be fixed.
-
-It seems fine on linux, but tests on macos fail due to:
-
-1. A missing pngsuite import (available in the same package, but missing from setup.cfg)
-2. Unpatched paths referencing the executable outputs of this module in the test scripts
-
-This PR resolves both.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pypng/default.nix   | 13 ++++++++++++-
+ .../python-modules/pypng/setup-cfg-pngsuite.patch   | 12 ++++++++++++
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/pypng/setup-cfg-pngsuite.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312485
-base-commit: 27851edc9dde0393e2275068365e6d0f5655bde4
+diff --git a/pkgs/development/python-modules/pypng/default.nix b/pkgs/development/python-modules/pypng/default.nix
+index ca47266e9dfc..71882ee1f2eb 100644
+--- a/pkgs/development/python-modules/pypng/default.nix
++++ b/pkgs/development/python-modules/pypng/default.nix
+@@ -21,7 +21,18 @@ buildPythonPackage rec {
+     setuptools
+   ];
+ 
+-  pythonImportsCheck = [ "png" ];
++  patches = [
++    # pngsuite is imported by code/test_png.py but is not defined in
++    # setup.cfg, so it isn't built - this adds it to py_modules
++    ./setup-cfg-pngsuite.patch
++  ];
++
++  # allow tests to use the binaries produced by this package
++  preCheck = ''
++    export PATH="$out/bin:$PATH"
++  '';
++
++  pythonImportsCheck = [ "png" "pngsuite" ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+diff --git a/pkgs/development/python-modules/pypng/setup-cfg-pngsuite.patch b/pkgs/development/python-modules/pypng/setup-cfg-pngsuite.patch
+new file mode 100644
+index 000000000000..085aa47f7f46
+--- /dev/null
++++ b/pkgs/development/python-modules/pypng/setup-cfg-pngsuite.patch
+@@ -0,0 +1,12 @@
++diff --git a/setup.cfg b/setup.cfg
++index 04bba8a..db159d2 100644
++--- a/setup.cfg
+++++ b/setup.cfg
++@@ -28,6 +28,7 @@ package_dir =
++        = code
++ py_modules =
++     png
+++    pngsuite
++ scripts =
++     code/prichunkpng
++     code/pricolpng

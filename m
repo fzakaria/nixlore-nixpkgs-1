@@ -1,12 +1,12 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] textlint-rule-abbr-within-parentheses: repackage with fetchYarnDeps
-Date: Fri, 17 May 2024 16:32:29 +0000
-Message-ID: <312471.patch.1e8132663768@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] textlint-rule-no-start-duplicated-conjunction: repackage with fetchYarnDeps
+Date: Fri, 17 May 2024 16:32:30 +0000
+Message-ID: <312471.patch.950ff0df9280@nixpkgs.nixlore.dev>
 In-Reply-To: <312471@nixpkgs.nixlore.dev>
 References: <312471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/1e8132663768e0381499469251e2eadc5b1d3a20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312471/commits/950ff0df9280eaaf8fd6d2a7cb0f0b300a1ac42d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../package.nix                               | 79 +++++++++++++++++++
- .../test.md                                   |  1 +
+ .../test.md                                   |  3 +
  pkgs/by-name/te/textlint/package.nix          |  2 +
  pkgs/development/node-packages/aliases.nix    |  1 +
  .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 38 ---------
- 6 files changed, 83 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/te/textlint-rule-abbr-within-parentheses/package.nix
- create mode 100644 pkgs/by-name/te/textlint-rule-abbr-within-parentheses/test.md
+ .../node-packages/node-packages.nix           | 45 -----------
+ 6 files changed, 85 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/package.nix
+ create mode 100644 pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/test.md
 
-diff --git a/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/package.nix b/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/package.nix
+diff --git a/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/package.nix b/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/package.nix
 new file mode 100644
-index 000000000000..96e3906930e2
+index 000000000000..1390e9ac54b1
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/package.nix
++++ b/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/package.nix
 @@ -0,0 +1,79 @@
 +{
 +  lib,
@@ -38,23 +38,23 @@ index 000000000000..96e3906930e2
 +  nodejs,
 +  yarn,
 +  textlint,
-+  textlint-rule-abbr-within-parentheses,
++  textlint-rule-no-start-duplicated-conjunction,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "textlint-rule-abbr-within-parentheses";
-+  version = "1.0.2";
++  pname = "textlint-rule-no-start-duplicated-conjunction";
++  version = "2.0.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "azu";
-+    repo = "textlint-rule-abbr-within-parentheses";
++    owner = "textlint-rule";
++    repo = "textlint-rule-no-start-duplicated-conjunction";
 +    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-CBrf7WtvywDmtuSyxkDtAyjmrj7KS3TQLSsNfMxeWXw=";
++    hash = "sha256-DtuCkHy440j2VI/JDJGrW2M8alQ8pxllfIZfB4+9z3U=";
 +  };
 +
 +  offlineCache = fetchYarnDeps {
 +    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    hash = "sha256-N4tnja6qTo7jtn7Dh4TwBUCUKfbIbHvdZ7aeJcE+NlU=";
++    hash = "sha256-+3SJQgOG5bYSmNWbxsFNEEtKtCg8V04MIk6FhHwOZMo=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -88,123 +88,132 @@ index 000000000000..96e3906930e2
 +
 +    yarn --offline --production install
 +    rm -r test
-+    mkdir -p $out/lib/node_modules/textlint-rule-abbr-within-parentheses
-+    cp -r . $out/lib/node_modules/textlint-rule-abbr-within-parentheses/
++    mkdir -p $out/lib/node_modules/textlint-rule-no-start-duplicated-conjunction
++    cp -r . $out/lib/node_modules/textlint-rule-no-start-duplicated-conjunction/
 +
 +    runHook postInstall
 +  '';
 +
 +  passthru.tests = textlint.testPackages {
-+    rule = textlint-rule-abbr-within-parentheses;
++    rule = textlint-rule-no-start-duplicated-conjunction;
 +    testFile = ./test.md;
 +  };
 +
 +  meta = {
-+    description = "Textlint rule check if write abbreviations within parentheses";
-+    homepage = "https://github.com/azu/textlint-rule-abbr-within-parentheses";
-+    changelog = "https://github.com/azu/textlint-rule-abbr-within-parentheses/releases/tag/${finalAttrs.src.rev}";
++    description = "Textlint rule that check no start with duplicated conjunction";
++    homepage = "https://github.com/textlint-rule/textlint-rule-no-start-duplicated-conjunction";
++    changelog = "https://github.com/textlint-rule/textlint-rule-no-start-duplicated-conjunction/releases/tag/${finalAttrs.src.rev}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
 +    platforms = textlint.meta.platforms;
 +  };
 +})
-diff --git a/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/test.md b/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/test.md
+diff --git a/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/test.md b/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/test.md
 new file mode 100644
-index 000000000000..224b1703098b
+index 000000000000..41c8f499942e
 --- /dev/null
-+++ b/pkgs/by-name/te/textlint-rule-abbr-within-parentheses/test.md
-@@ -0,0 +1 @@
-+Passing an expression `expr` that evaluates to a store path to any built-in function which reads from the filesystem constitutes IFD(Import From Derivation).
++++ b/pkgs/by-name/te/textlint-rule-no-start-duplicated-conjunction/test.md
+@@ -0,0 +1,3 @@
++But, A is ~.
++So, A is ~.
++But, A is ~.
 diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
-index d6355410b9c2..b894931fab88 100644
+index b894931fab88..2e683c5d0823 100644
 --- a/pkgs/by-name/te/textlint/package.nix
 +++ b/pkgs/by-name/te/textlint/package.nix
-@@ -8,6 +8,7 @@
-   runCommand,
-   textlint,
-   textlint-plugin-latex2e,
-+  textlint-rule-abbr-within-parentheses,
-   textlint-rule-alex,
+@@ -13,6 +13,7 @@
    textlint-rule-diacritics,
    textlint-rule-en-max-word-count,
-@@ -105,6 +106,7 @@ buildNpmPackage rec {
-     tests = lib.mergeAttrsList (
-       map (package: package.tests) [
-         textlint-plugin-latex2e
-+        textlint-rule-abbr-within-parentheses
-         textlint-rule-alex
+   textlint-rule-max-comma,
++  textlint-rule-no-start-duplicated-conjunction,
+   textlint-rule-period-in-list-item,
+   textlint-rule-preset-ja-technical-writing,
+   textlint-rule-stop-words,
+@@ -111,6 +112,7 @@ buildNpmPackage rec {
          textlint-rule-diacritics
          textlint-rule-en-max-word-count
+         textlint-rule-max-comma
++        textlint-rule-no-start-duplicated-conjunction
+         textlint-rule-period-in-list-item
+         textlint-rule-preset-ja-technical-writing
+         textlint-rule-stop-words
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 3bf0cf7f328c..2e6b79dbdbbb 100644
+index 2e6b79dbdbbb..e623708d1618 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -138,6 +138,7 @@ mapAliases {
-   inherit (pkgs) terser; # Added 2023-08-31
-   inherit (pkgs) textlint; # Added 2024-05-13
-   textlint-plugin-latex = throw "textlint-plugin-latex was removed because it is unmaintained for years. Please use textlint-plugin-latex2e instead."; # Added 2024-05-17
-+  inherit (pkgs) textlint-rule-abbr-within-parentheses; # Added 2024-05-17
-   inherit (pkgs) textlint-rule-alex; # Added 2024-05-16
+@@ -143,6 +143,7 @@ mapAliases {
    inherit (pkgs) textlint-rule-diacritics; # Added 2024-05-16
    inherit (pkgs) textlint-rule-en-max-word-count; # Added 2024-05-17
+   inherit (pkgs) textlint-rule-max-comma; # Added 2024-05-15
++  inherit (pkgs) textlint-rule-no-start-duplicated-conjunction; # Added 2024-05-17
+   inherit (pkgs) textlint-rule-period-in-list-item; # Added 2024-05-17
+   inherit (pkgs) textlint-rule-stop-words; # Added 2024-05-17
+   inherit (pkgs) textlint-rule-terminology; # Added 2024-05-17
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index a68f9c61a5e7..f210967f0a64 100644
+index f210967f0a64..d8563afa47bd 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -221,7 +221,6 @@
- , "tailwindcss"
+@@ -222,7 +222,6 @@
  , "teck-programmer"
  , "tern"
--, "textlint-rule-abbr-within-parentheses"
  , "textlint-rule-common-misspellings"
- , "textlint-rule-no-start-duplicated-conjunction"
+-, "textlint-rule-no-start-duplicated-conjunction"
  , "thelounge-plugin-closepms"
+ , "thelounge-plugin-giphy"
+ , "thelounge-plugin-shortcuts"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 199058416540..36bea39739e2 100644
+index 36bea39739e2..bf9019a762d4 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -93160,44 +93160,6 @@ in
+@@ -93185,51 +93185,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  textlint-rule-abbr-within-parentheses = nodeEnv.buildNodePackage {
--    name = "textlint-rule-abbr-within-parentheses";
--    packageName = "textlint-rule-abbr-within-parentheses";
--    version = "1.0.2";
+-  textlint-rule-no-start-duplicated-conjunction = nodeEnv.buildNodePackage {
+-    name = "textlint-rule-no-start-duplicated-conjunction";
+-    packageName = "textlint-rule-no-start-duplicated-conjunction";
+-    version = "2.0.2";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/textlint-rule-abbr-within-parentheses/-/textlint-rule-abbr-within-parentheses-1.0.2.tgz";
--      sha512 = "GcAtxXttLsZfN75tSCo3V8/RTlglvhnn7McNTgI0uS4ADr67RoD64bSVIs4p/nY3sMNsf1taPjKnhZIQLuVjZg==";
+-      url = "https://registry.npmjs.org/textlint-rule-no-start-duplicated-conjunction/-/textlint-rule-no-start-duplicated-conjunction-2.0.2.tgz";
+-      sha512 = "HydBbkWjnMn4KrnlpnusY1BGjIG+64UySxRCvRphUAIiuJL2nbkdrIIiOjwfQhllKUa7Sf33bs6RAcbEWjZVfg==";
 -    };
 -    dependencies = [
--      sources."call-bind-1.0.7"
--      sources."define-data-property-1.1.4"
--      sources."define-properties-1.2.1"
--      sources."es-define-property-1.0.0"
--      sources."es-errors-1.3.0"
--      sources."function-bind-1.1.2"
--      sources."functions-have-names-1.2.3"
--      sources."get-intrinsic-1.2.4"
--      sources."gopd-1.0.1"
--      sources."has-property-descriptors-1.0.2"
--      sources."has-proto-1.0.3"
--      sources."has-symbols-1.0.3"
--      sources."hasown-2.0.2"
--      sources."match-index-1.0.3"
--      sources."object-keys-1.1.1"
--      sources."regexp.prototype.flags-1.5.2"
--      sources."set-function-length-1.2.2"
--      sources."set-function-name-2.0.2"
+-      sources."@textlint/ast-node-types-4.4.3"
+-      sources."@types/unist-2.0.10"
+-      sources."boundary-1.0.1"
+-      sources."buffer-from-1.1.2"
+-      sources."concat-stream-2.0.0"
+-      sources."inherits-2.0.4"
+-      sources."object-assign-4.1.1"
+-      sources."object_values-0.1.2"
+-      sources."readable-stream-3.6.2"
+-      sources."safe-buffer-5.2.1"
+-      sources."sentence-splitter-3.2.3"
+-      sources."string_decoder-1.3.0"
+-      sources."structured-source-3.0.2"
+-      (sources."textlint-rule-helper-2.3.1" // {
+-        dependencies = [
+-          sources."@textlint/ast-node-types-13.4.1"
+-          sources."boundary-2.0.0"
+-          sources."structured-source-4.0.0"
+-        ];
+-      })
+-      sources."typedarray-0.0.6"
+-      sources."unist-util-is-4.1.0"
+-      sources."unist-util-visit-2.0.3"
+-      sources."unist-util-visit-parents-3.1.1"
+-      sources."util-deprecate-1.0.2"
 -    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "textlint rule check that abbreviations within parentheses.";
--      homepage = "https://github.com/azu/textlint-rule-abbr-within-parentheses";
+-      description = "textlint rule that check no start with duplicated conjunction.";
+-      homepage = "https://github.com/textlint-rule/textlint-rule-no-start-duplicated-conjunction";
 -      license = "MIT";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   textlint-rule-common-misspellings = nodeEnv.buildNodePackage {
-     name = "textlint-rule-common-misspellings";
-     packageName = "textlint-rule-common-misspellings";
+   thelounge-plugin-closepms = nodeEnv.buildNodePackage {
+     name = "thelounge-plugin-closepms";
+     packageName = "thelounge-plugin-closepms";

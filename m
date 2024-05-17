@@ -1,85 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python312Packages.pycognito: format with nixfmt
-Date: Fri, 17 May 2024 10:55:59 +0000
-Message-ID: <312418.patch.08f4097b66ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python312Packages.hass-nabucasa: 0.80.0 -> 0.81.0
+Date: Fri, 17 May 2024 10:56:00 +0000
+Message-ID: <312418.patch.f0884ae46608@nixpkgs.nixlore.dev>
 In-Reply-To: <312418@nixpkgs.nixlore.dev>
 References: <312418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312418/commits/08f4097b66ce60fe6df2ed7cafdc097113d0d274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312418/commits/f0884ae466088fa5d5cc1e4e10318063104d1006
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.81.0
 ---
- .../python-modules/pycognito/default.nix      | 39 +++++++++----------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycognito/default.nix b/pkgs/development/python-modules/pycognito/default.nix
-index 650a5be7d213..fc601fca868d 100644
---- a/pkgs/development/python-modules/pycognito/default.nix
-+++ b/pkgs/development/python-modules/pycognito/default.nix
-@@ -1,17 +1,18 @@
--{ lib
--, boto3
--, buildPythonPackage
--, envs
--, fetchFromGitHub
--, freezegun
--, mock
--, moto
--, pyjwt
--, pytestCheckHook
--, pythonOlder
--, requests
--, requests-mock
--, setuptools
-+{
-+  lib,
-+  boto3,
-+  buildPythonPackage,
-+  envs,
-+  fetchFromGitHub,
-+  freezegun,
-+  mock,
-+  moto,
-+  pyjwt,
-+  pytestCheckHook,
-+  pythonOlder,
-+  requests,
-+  requests-mock,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index ac32e43cf932..ecaa475906d6 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-@@ -28,17 +29,14 @@ buildPythonPackage rec {
-     hash = "sha256-U23fFLru4j6GnWMcYtsCW9BVJkVcCoefPH6oMijYGew=";
+   pname = "hass-nabucasa";
+-  version = "0.80.0";
++  version = "0.81.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "nabucasa";
+     repo = "hass-nabucasa";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-8KxnS6LTK077/hr81JOiOj8GaNWBXO8XlvpYBm/sZbI=";
++    hash = "sha256-61pdl9bjtvC9Fa7jCtSPEz/5PJiANmKqOSSHjK7is2s=";
    };
  
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     boto3
-     envs
-     pyjwt
-     requests
--  ]
--  ++ pyjwt.optional-dependencies.crypto;
-+  ] ++ pyjwt.optional-dependencies.crypto;
- 
-   nativeCheckInputs = [
-     freezegun
-@@ -46,8 +44,7 @@ buildPythonPackage rec {
-     moto
-     pytestCheckHook
-     requests-mock
--  ]
--  ++ moto.optional-dependencies.cognitoidp;
-+  ] ++ moto.optional-dependencies.cognitoidp;
- 
-   pytestFlagsArray = [ "tests.py" ];
- 
+   pythonRelaxDeps = [ "acme" ];

@@ -1,19 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plymouth-matrix-theme: init at 0.1.0-unstable-19-02-2017
-Date: Fri, 17 May 2024 16:35:55 +0000
-Message-ID: <312459.r2063908229@nixpkgs.nixlore.dev>
-In-Reply-To: <312459@nixpkgs.nixlore.dev>
-References: <312459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] greetd: 0.9.0 -> 0.10.0
+Date: Fri, 17 May 2024 16:36:35 +0000
+Message-ID: <312468.rc1605287777@nixpkgs.nixlore.dev>
+In-Reply-To: <312468.rc1605250349@nixpkgs.nixlore.dev>
+References: <312468@nixpkgs.nixlore.dev> <312468.rc1605250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312459#pullrequestreview-2063908229
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312468#discussion_r1605287777
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/display-managers/greetd/default.nix b/pkgs/applications/display-managers/greetd/default.nix
+> @@ -8,13 +8,13 @@
+> [...]
+>      owner = "~kennylevinsen";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-w68iKabVVIHB+ujCd5q+L4T6+Tfqedou3wXOuMGi6aw=";
+> +    sha256 = "sha256-QFxE5c4XDOBa3rKpUFur6xOG+5m0NSCOWo7960ZWEow=";
+>    };
+>  
+>    cargoHash = "sha256-vn1ih4YXsltR1zdy7BzS3CSJO9Uewx/654lRTSkWV0k=";
 
-  1 package built:
+It has to be inside your `nixpkgs` repo, you can't run it from an arbitrary point
 
-- plymouth-matrix-theme
+I would suggest reading a guide on contributing to nixpkgs first - you can start with pkgs/README.md and CONTRIBUTING.md

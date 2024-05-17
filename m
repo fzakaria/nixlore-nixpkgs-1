@@ -1,13 +1,13 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Ghidra extensions
-Date: Fri, 17 May 2024 23:57:00 +0000
-Message-ID: <310343.rc1605619486@nixpkgs.nixlore.dev>
-In-Reply-To: <310343.patch.204a20a512c2@nixpkgs.nixlore.dev>
-References: <310343@nixpkgs.nixlore.dev> <310343.patch.204a20a512c2@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 23:58:56 +0000
+Message-ID: <310343.rc1605619915@nixpkgs.nixlore.dev>
+In-Reply-To: <310343.rc1605619486@nixpkgs.nixlore.dev>
+References: <310343@nixpkgs.nixlore.dev> <310343.rc1605619486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#discussion_r1605619486
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#discussion_r1605619915
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  ghidra-extensions = recurseIntoAttrs (callPackage ../tools/security/ghidra/extensions.nix { });
 
-@lf- since we are callPackaging `ghidra-extensions` in `with-extensions.nix` anyway, should this still be exposed here?
+this ensures that the extensions will be indexed in the package list and eg. on search.nixos.org

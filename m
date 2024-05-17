@@ -1,13 +1,13 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "crftbt" <crftbt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] greetd: 0.9.0 -> 0.10.0
-Date: Fri, 17 May 2024 16:09:59 +0000
-Message-ID: <312468.rc1605250349@nixpkgs.nixlore.dev>
-In-Reply-To: <312468.patch.0e700c934c5c@nixpkgs.nixlore.dev>
-References: <312468@nixpkgs.nixlore.dev> <312468.patch.0e700c934c5c@nixpkgs.nixlore.dev>
+Date: Fri, 17 May 2024 16:11:33 +0000
+Message-ID: <312468.rc1605252214@nixpkgs.nixlore.dev>
+In-Reply-To: <312468.rc1605250349@nixpkgs.nixlore.dev>
+References: <312468@nixpkgs.nixlore.dev> <312468.rc1605250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312468#discussion_r1605250349
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312468#discussion_r1605252214
+X-GitHub-Login: crftbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    cargoHash = "sha256-vn1ih4YXsltR1zdy7BzS3CSJO9Uewx/654lRTSkWV0k=";
 
-This probably needs to be updated
+How do you get the cargoHash?

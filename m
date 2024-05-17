@@ -1,17 +1,22 @@
-From: "Anillc" <Anillc@users.noreply.github.com>
+From: "YvesStraten" <YvesStraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-bot-api: 5.7 -> 7.3
-Date: Fri, 17 May 2024 06:43:58 +0000
-Message-ID: <312355.r2062453377@nixpkgs.nixlore.dev>
-In-Reply-To: <312355@nixpkgs.nixlore.dev>
-References: <312355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-pijulius: init at 8.2-unstable-2024-04-30
+Date: Fri, 17 May 2024 06:45:28 +0000
+Message-ID: <312338.rc1604425954@nixpkgs.nixlore.dev>
+In-Reply-To: <312338.rc1604398584@nixpkgs.nixlore.dev>
+References: <312338@nixpkgs.nixlore.dev> <312338.rc1604398584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312355#pullrequestreview-2062453377
-X-GitHub-Login: Anillc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#discussion_r1604425954
+X-GitHub-Login: YvesStraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/picom-pijulius/package.nix b/pkgs/by-name/pi/picom-pijulius/package.nix
+> @@ -0,0 +1,19 @@
+> +{ picom, lib, fetchFromGitHub }:
+> +picom.overrideAttrs (oldAttrs: rec {
+> +  pname = "picom-pijulius";
+> +  version = "e7b1488";
 
-Reviewed-by: Anillc <Anillc@users.noreply.github.com>
+Will do

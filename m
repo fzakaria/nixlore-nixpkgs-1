@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calico-cni-plugin: 3.27.3 -> 3.28.0
-Date: Fri, 17 May 2024 17:02:25 +0000
-Message-ID: <310863.r2063991407@nixpkgs.nixlore.dev>
-In-Reply-To: <310863@nixpkgs.nixlore.dev>
-References: <310863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calicoctl: 3.27.3 -> 3.28.0
+Date: Fri, 17 May 2024 17:02:27 +0000
+Message-ID: <310853.r2063991486@nixpkgs.nixlore.dev>
+In-Reply-To: <310853@nixpkgs.nixlore.dev>
+References: <310853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310863#pullrequestreview-2063991407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310853#pullrequestreview-2063991486
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

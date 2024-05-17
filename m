@@ -1,31 +1,44 @@
-From: "Andrey Shaat" <104313094+ASHGOLDOFFICIAL@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] wildcard: fixed cargo hash
+Subject: [PATCH 1/1] arti: 1.2.2 -> 1.2.3
 Date: Fri, 17 May 2024 08:03:23 +0000
-Message-ID: <312389.patch.f86e2866553e@nixpkgs.nixlore.dev>
-In-Reply-To: <312389@nixpkgs.nixlore.dev>
-References: <312389@nixpkgs.nixlore.dev>
+Message-ID: <312390.patch.02bae3fa47b6@nixpkgs.nixlore.dev>
+In-Reply-To: <312390@nixpkgs.nixlore.dev>
+References: <312390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312389/commits/f86e2866553ea3f8654bf0a68e4d7c280413686d
-X-GitHub-Login: ASHGOLDOFFICIAL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312390/commits/02bae3fa47b6211453ba4ea4e066ffebe3c58176
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wi/wildcard/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/security/arti/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wi/wildcard/package.nix b/pkgs/by-name/wi/wildcard/package.nix
-index 533e754a39cb..764ba79810f9 100644
---- a/pkgs/by-name/wi/wildcard/package.nix
-+++ b/pkgs/by-name/wi/wildcard/package.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/tools/security/arti/default.nix b/pkgs/tools/security/arti/default.nix
+index 0ad27f3d08ab..0dfd7c612292 100644
+--- a/pkgs/tools/security/arti/default.nix
++++ b/pkgs/tools/security/arti/default.nix
+@@ -10,7 +10,7 @@
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) src;
--    hash = "sha256-RWEUS7WA/mKCjHLUvkdzsHGg9xQrEVGnvqncBTy1U8c=";
-+    hash = "sha256-8jNNCcZRoLyOHdaWmYTOGD7Nf7NkmJ1MIxBXLJGrm5Y=";
-     name = "wildcard-${finalAttrs.version}";
+ rustPlatform.buildRustPackage rec {
+   pname = "arti";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.torproject.org";
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "core";
+     repo = "arti";
+     rev = "arti-v${version}";
+-    hash = "sha256-DicOkh2yv6qbxf1x4fAZq34qtuD/T4twn8JMnI9XGCI=";
++    hash = "sha256-1+Wt2qhwYrkU50lGuL55UnCpFF+ROV2fzFwFDP1eHjo=";
    };
+ 
+-  cargoHash = "sha256-ICJMcFTIHFLxB5XJeMRi1M6e9p0nKwT3vbqAZT22vmU=";
++  cargoHash = "sha256-vuEs1mtrn4fXwBpvPsQr3z6hTAlggVsPUK3ZZ2DmhEs=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
  

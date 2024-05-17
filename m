@@ -1,45 +1,15 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "YvesStraten" <YvesStraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: add arguments for toKeyValue
-Date: Fri, 17 May 2024 09:36:29 +0000
-Message-ID: <312407.patch.793ed729f2cf@nixpkgs.nixlore.dev>
-In-Reply-To: <312407@nixpkgs.nixlore.dev>
-References: <312407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-pijulius: init at 8.2-unstable-2024-04-30
+Date: Fri, 17 May 2024 09:37:52 +0000
+Message-ID: <312338.c2117151685@nixpkgs.nixlore.dev>
+In-Reply-To: <312338@nixpkgs.nixlore.dev>
+References: <312338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312407/commits/793ed729f2cfe0e387e1237d6aacd8770ce16509
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#issuecomment-2117151685
+X-GitHub-Login: YvesStraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/generators.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/lib/generators.nix b/lib/generators.nix
-index 36891f9caedf..4317e49c2538 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -155,8 +155,20 @@ in rec {
- 
-   /**
-     Generate a key-value-style config file from an attrset.
--    *
--    * mkKeyValue is the same as in toINI.
-+
-+    # Inputs
-+
-+    Structured function argument
-+
-+    : mkKeyValue (optional, default: `mkKeyValueDefault {} "="`)
-+      : format a setting line from key and value
-+
-+    : listsAsDuplicateKeys (optional, default: `false`)
-+      : allow lists as values for duplicate keys
-+
-+    : indent (optional, default: `""`)
-+      : Initial indentation level
-+
-   */
-   toKeyValue = {
-     mkKeyValue ? mkKeyValueDefault {} "=",
+Interesting, I thought I did cause I ran nixfmt in my Emacs with nix-mode. I'll do it manually

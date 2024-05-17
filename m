@@ -1,67 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-ironicclient: fix dependencies after #310075
-Date: Fri, 17 May 2024 18:03:44 +0000
-Message-ID: <312497.patch.fd374e94e971@nixpkgs.nixlore.dev>
-In-Reply-To: <312497@nixpkgs.nixlore.dev>
-References: <312497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typst: add `updateScript`, run tests
+Date: Fri, 17 May 2024 18:03:59 +0000
+Message-ID: <312484.c2118134740@nixpkgs.nixlore.dev>
+In-Reply-To: <312484@nixpkgs.nixlore.dev>
+References: <312484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312497/commits/fd374e94e971ed243840c4425fd715e67eb8561c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312484#issuecomment-2118134740
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-ironicclient/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-ironicclient/default.nix b/pkgs/development/python-modules/python-ironicclient/default.nix
-index 703be62e3051..5fc6e9365ad7 100644
---- a/pkgs/development/python-modules/python-ironicclient/default.nix
-+++ b/pkgs/development/python-modules/python-ironicclient/default.nix
-@@ -2,8 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  pbr,
--  appdirs,
-   cliff,
-   dogpile-cache,
-   jsonschema,
-@@ -11,12 +9,14 @@
-   openstacksdk,
-   osc-lib,
-   oslo-utils,
-+  oslotest,
-+  pbr,
-+  platformdirs,
-   pyyaml,
-   requests,
--  stevedore,
--  stestr,
-   requests-mock,
--  oslotest,
-+  stestr,
-+  stevedore,
- }:
- 
- buildPythonPackage rec {
-@@ -30,8 +30,6 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [
--    pbr
--    appdirs
-     cliff
-     dogpile-cache
-     jsonschema
-@@ -39,6 +37,8 @@ buildPythonPackage rec {
-     openstacksdk
-     osc-lib
-     oslo-utils
-+    pbr
-+    platformdirs
-     pyyaml
-     requests
-     stevedore
+Upstream integration tests capture the CLI args, and defines [`--num-threads`](pkgs/build-support/rust/hooks/cargo-check-hook.sh). So I added a `postPatch` step to replace it with `--test-threads`, as passed by [`cargo-check-hook.sh`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/hooks/cargo-check-hook.sh#L39)

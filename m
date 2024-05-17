@@ -1,40 +1,34 @@
 From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] lsd: re-enable tests
-Date: Fri, 17 May 2024 18:52:33 +0000
-Message-ID: <312505.patch.a188a1f44093@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] navi: re-enable tests
+Date: Fri, 17 May 2024 18:52:34 +0000
+Message-ID: <312505.patch.0ed20a19e675@nixpkgs.nixlore.dev>
 In-Reply-To: <312505@nixpkgs.nixlore.dev>
 References: <312505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312505/commits/a188a1f440934a29de6678651e1374f0bf6d4088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312505/commits/0ed20a19e675fcfaca86ab01f88a39541f9a47d7
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/navi/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
-index f89467af643a..0ee1295443e6 100644
---- a/pkgs/tools/misc/lsd/default.nix
-+++ b/pkgs/tools/misc/lsd/default.nix
-@@ -8,6 +8,7 @@
- , pandoc
- , testers
- , lsd
-+, git
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -45,8 +46,7 @@ rustPlatform.buildRustPackage rec {
-       --zsh $releaseDir/build/lsd-*/out/_lsd
+diff --git a/pkgs/applications/misc/navi/default.nix b/pkgs/applications/misc/navi/default.nix
+index 3ea19ebd0209..69816ef7d2c5 100644
+--- a/pkgs/applications/misc/navi/default.nix
++++ b/pkgs/applications/misc/navi/default.nix
+@@ -23,11 +23,6 @@ rustPlatform.buildRustPackage rec {
+       --prefix PATH : ${lib.makeBinPath([ wget ] ++ lib.optionals withFzf [ fzf ])}
    '';
  
--  # Found argument '--test-threads' which wasn't expected, or isn't valid in this context
--  doCheck = false;
-+  nativeCheckInputs = [ git ];
- 
-   passthru.tests.version = testers.testVersion {
-     package = lsd;
+-  checkFlags = [
+-    # error: Found argument '--test-threads' which wasn't expected, or isn't valid in this context
+-    "--skip=test_parse_variable_line"
+-   ];
+-
+   meta = with lib; {
+     description = "An interactive cheatsheet tool for the command-line and application launchers";
+     homepage = "https://github.com/denisidoro/navi";

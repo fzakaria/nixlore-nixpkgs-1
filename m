@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aespipe: 2.4g -> 2.4h
-Date: Fri, 17 May 2024 07:00:01 +0000
-Message-ID: <312325.r2062477550@nixpkgs.nixlore.dev>
-In-Reply-To: <312325@nixpkgs.nixlore.dev>
-References: <312325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mendeley: 2.114.0 -> 2.114.1
+Date: Fri, 17 May 2024 07:00:05 +0000
+Message-ID: <312309.r2062477590@nixpkgs.nixlore.dev>
+In-Reply-To: <312309@nixpkgs.nixlore.dev>
+References: <312309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312325#pullrequestreview-2062477550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312309#pullrequestreview-2062477590
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qxmpp: 1.6.0 -> 1.6.1
-Date: Fri, 17 May 2024 01:53:52 +0000
-Message-ID: <312330.patch.ce81dc275b07@nixpkgs.nixlore.dev>
-In-Reply-To: <312330@nixpkgs.nixlore.dev>
-References: <312330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sword: 1.8.1 -> 1.9.0
+Date: Fri, 17 May 2024 02:00:41 +0000
+Message-ID: <312310.rc1604250763@nixpkgs.nixlore.dev>
+In-Reply-To: <312310.patch.f4dc8f8e7994@nixpkgs.nixlore.dev>
+References: <312310@nixpkgs.nixlore.dev> <312310.patch.f4dc8f8e7994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312330/commits/ce81dc275b07645edb478b54a90eea1877a90448
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310#discussion_r1604250763
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qxmpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -1,32 +1,53 @@
+> [...]
+>    prePatch = ''
+>      patchShebangs .;
+>    '';
+>  
+> -  configureFlags = [ "--without-conf" "--enable-tests=no" ];
+> +  configureFlags = [
+> +    "--without-conf"
+> +    "--enable-tests=no"
 
-diff --git a/pkgs/development/libraries/qxmpp/default.nix b/pkgs/development/libraries/qxmpp/default.nix
-index a2e80d415d18..f22f9860d9cd 100644
---- a/pkgs/development/libraries/qxmpp/default.nix
-+++ b/pkgs/development/libraries/qxmpp/default.nix
-@@ -12,13 +12,13 @@
- 
- mkDerivation rec {
-   pname = "qxmpp";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "qxmpp-project";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5NPqNQuVuRz9GfrJULSmTiYHUMe6VxoaQZDHhYCguWQ=";
-+    sha256 = "sha256-y27rTJc2taFGOjDmy0KKQQxSdXOwteLunHwICh5pSEc=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    (lib.withFeature true "conf")
+    (lib.enableFeature false "tests")
+```

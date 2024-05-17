@@ -1,21 +1,47 @@
-From: "birkb" <birkb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ko: 0.15.2 -> 0.15.3
-Date: Fri, 17 May 2024 05:59:50 +0000
-Message-ID: <312273.c2116771181@nixpkgs.nixlore.dev>
-In-Reply-To: <312273@nixpkgs.nixlore.dev>
-References: <312273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fakeredis: 2.23.0 -> 2.23.1
+Date: Fri, 17 May 2024 06:45:40 +0000
+Message-ID: <312256.c2116865237@nixpkgs.nixlore.dev>
+In-Reply-To: <312256@nixpkgs.nixlore.dev>
+References: <312256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312273#issuecomment-2116771181
-X-GitHub-Login: birkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312256#issuecomment-2116865237
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @birkb is there an easy way to determine the `vendorHash` value locally?
+Result of `nixpkgs-review pr 312256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I haven't worked with the `vendorHash` as of now and the two examples that i have found do not look very user friendly. 
-- https://github.com/colemickens/nixpkgs-wayland/blob/c9c4a80715557caf57f403038a267f3c20859424/update.sh#L87
-- https://github.com/NixOS/nixpkgs/blob/ff8aa8b9ec0300ce770c7eb0e62a8f95a0d47f13/pkgs/by-name/in/incus/update.nu#L16
+  2 packages failed to build:
 
-I would also opt for a `nix-build -A ko` as described by [RaghavSood](https://github.com/NixOS/nixpkgs/pull/312273#issuecomment-2116498260).
+- baserow
+- baserow.dist
+
+  24 packages built:
+
+- pretix
+- pretix.dist
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.fakeredis
+- python311Packages.fakeredis.dist
+- python311Packages.fastapi-mail
+- python311Packages.fastapi-mail.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.fakeredis
+- python312Packages.fakeredis.dist
+- python312Packages.fastapi-mail
+- python312Packages.fastapi-mail.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist

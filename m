@@ -1,36 +1,38 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] povray: use NixOS as vendor id
-Date: Fri, 17 May 2024 07:07:12 +0000
-Message-ID: <312377.patch.16e85a30990c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] povray: add fgaz to maintainers
+Date: Fri, 17 May 2024 07:07:13 +0000
+Message-ID: <312377.patch.dccd670e505d@nixpkgs.nixlore.dev>
 In-Reply-To: <312377@nixpkgs.nixlore.dev>
 References: <312377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312377/commits/16e85a30990cd03471fb2ff75294ce69fb335ece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312377/commits/dccd670e505de6569edb3997502bb2216f6adf80
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's less ambiguous than "nix"
 ---
- pkgs/tools/graphics/povray/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/tools/graphics/povray/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/graphics/povray/default.nix b/pkgs/tools/graphics/povray/default.nix
-index 931d6c28dc08..10a8ecf3a6c2 100644
+index 10a8ecf3a6c2..71a8fbdd7fed 100644
 --- a/pkgs/tools/graphics/povray/default.nix
 +++ b/pkgs/tools/graphics/povray/default.nix
-@@ -55,7 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
-                  sed -i -e 's/^povgroup.*/povgroup=nogroup/' Makefile.{am,in}
-                '';
+@@ -72,11 +72,12 @@ stdenv.mkDerivation (finalAttrs: {
+     done
+   '';
  
--  configureFlags = [ "COMPILED_BY='nix'" "--with-boost-thread=boost_thread" "--with-x" ];
-+  configureFlags = [
-+    "COMPILED_BY=NixOS"
-+    "--with-boost-thread=boost_thread"
-+    "--with-x"
-+  ];
- 
-   enableParallelBuilding = true;
- 
+-  meta = with lib; {
++  meta = {
+     homepage = "http://www.povray.org/";
+     description = "Persistence of Vision Raytracer";
+-    license = licenses.free;
+-    platforms = platforms.linux;
++    license = lib.licenses.free;
++    platforms = lib.platforms.linux;
+     mainProgram = "povray";
++    maintainers = with lib.maintainers; [ fgaz ];
+   };
+ })

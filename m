@@ -1,15 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sslh: 2.1.1 -> 2.1.2
-Date: Fri, 17 May 2024 11:03:56 +0000
-Message-ID: <312340.merged.1715943836@nixpkgs.nixlore.dev>
-In-Reply-To: <312340@nixpkgs.nixlore.dev>
-References: <312340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] The great python3.8 purge [0] (python < 3.5)
+Date: Fri, 17 May 2024 11:06:51 +0000
+Message-ID: <312281.rc1604782493@nixpkgs.nixlore.dev>
+In-Reply-To: <312281.rc1604533835@nixpkgs.nixlore.dev>
+References: <312281@nixpkgs.nixlore.dev> <312281.rc1604533835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312340
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312281#discussion_r1604782493
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1d1cc2c9fc87b76c3ec0cd233911a8a574292af.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -184,6 +184,7 @@ mapAliases ({
+>    foundationdb60 = throw "foundationdb60 is no longer maintained, use foundationdb71 instead"; # added 2023-06-06
+>    foundationdb61 = throw "foundationdb61 is no longer maintained, use foundationdb71 instead"; # added 2023-06-06
+>    functorch = throw "functorch is now part of the torch package and has therefore been removed. See https://github.com/pytorch/functorch/releases/tag/v1.13.0 for more info."; # added 2022-12-01
+> +  functools32 = throw "functool32 was removed from nixpkgs, because python 3.2 has reach end of life in early 2016"; # added 2024-05-16
+
+done!

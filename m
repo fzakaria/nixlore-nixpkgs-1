@@ -1,51 +1,63 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] rust/cargo-check-hook: set RUST_TEST_THREADS
-Date: Fri, 17 May 2024 18:52:28 +0000
-Message-ID: <312505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] rust/cargo-check-hook: set RUST_TEST_THREADS
+Date: Fri, 17 May 2024 18:52:29 +0000
+Message-ID: <312505.patch.d27ab8605c42@nixpkgs.nixlore.dev>
+In-Reply-To: <312505@nixpkgs.nixlore.dev>
+References: <312505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312505/commits/d27ab8605c428bf0335dbd583040e5de59906132
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Some integration tests capture CLI arguments, and thus fail with our current approach of setting `--test-threads`. This commit changes cargo-check-hook implementation to use `RUST_TEST_THREADS` environment variable instead.
-
-Also re-enable tests that were previously disabled due to that issue.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Some integration tests capture CLI arguments, and thus fail with our
+current approach of setting `--test-threads`. This commit changes
+cargo-check-hook implementation to use `RUST_TEST_THREADS` environment
+variable instead.
 ---
+ doc/languages-frameworks/rust.section.md          | 5 +++--
+ pkgs/build-support/rust/hooks/cargo-check-hook.sh | 5 ++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312505
-base-commit: 622cf216d31193836a25a7e4cf1527baf1da3ff9
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 8a1007b7bb8a..7fa7c111d1e0 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -380,8 +380,9 @@ rustPlatform.buildRustPackage {
+ 
+ #### Setting `test-threads` {#setting-test-threads}
+ 
+-`buildRustPackage` will use parallel test threads by default,
+-sometimes it may be necessary to disable this so the tests run consecutively.
++`buildRustPackage` will use parallel test threads by default (by setting
++`RUST_TEST_THREADS`), sometimes it may be necessary to disable this so the
++tests run consecutively.
+ 
+ ```nix
+ rustPlatform.buildRustPackage {
+diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+index 971a140ec178..10880a218ba3 100644
+--- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+@@ -11,9 +11,9 @@ cargoCheckHook() {
+     fi
+ 
+     if [[ -z ${dontUseCargoParallelTests-} ]]; then
+-        threads=$NIX_BUILD_CORES
++        export RUST_TEST_THREADS=$NIX_BUILD_CORES
+     else
+-        threads=1
++        export RUST_TEST_THREADS=1
+     fi
+ 
+     if [ "${cargoCheckType}" != "debug" ]; then
+@@ -36,7 +36,6 @@ cargoCheckHook() {
+         cargo test \
+               -j $NIX_BUILD_CORES \
+               ${argstr} -- \
+-              --test-threads=${threads} \
+               ${checkFlags} \
+               ${checkFlagsArray+"${checkFlagsArray[@]}"}
+     )

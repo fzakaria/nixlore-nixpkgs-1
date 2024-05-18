@@ -1,44 +1,60 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.ihp-hsx: unbroken
-Date: Sat, 18 May 2024 13:02:18 +0000
-Message-ID: <312653.patch.fc7a7dd2f760@nixpkgs.nixlore.dev>
-In-Reply-To: <312653@nixpkgs.nixlore.dev>
-References: <312653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] treewide: fix darwin build errors due to missing `IOKit` framework
+Date: Sat, 18 May 2024 13:02:58 +0000
+Message-ID: <312654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312653/commits/fc7a7dd2f7606d745dc0e7778ff98010957b73c4
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312654
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With v1.3 ihp-hsx should work now
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 -
- 2 files changed, 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index b32bd0d79d25..95180d13e16b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3031,7 +3031,6 @@ broken-packages:
-   - ihaskell-hvega # failure in job https://hydra.nixos.org/build/241514418 at 2023-11-20
-   - ihaskell-parsec # failure in job https://hydra.nixos.org/build/233244271 at 2023-09-02
-   - ihaskell-plot # failure in job https://hydra.nixos.org/build/233255936 at 2023-09-02
--  - ihp-hsx # failure in job https://hydra.nixos.org/build/233211401 at 2023-09-02
-   - illuminate # failure in job https://hydra.nixos.org/build/233219478 at 2023-09-02
-   - imagemagick # failure in job https://hydra.nixos.org/build/233598237 at 2023-09-02
-   - imagepaste # failure in job https://hydra.nixos.org/build/233211716 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 573d17b2bf6c..9f5a33dfe2f5 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -170183,7 +170183,6 @@ self: {
-        description = "JSX-like but for Haskell";
-        license = lib.licenses.mit;
-        hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "ihs" = callPackage
+Solves packages failing due to:
+```
+  = note: ld: framework not found IOKit
+```
+All modified packages should build just fine, except `rcp` which fails (and thus marked as broken) due to:
+```
+       >   = note: Undefined symbols for architecture x86_64:
+       >             "_utimensat", referenced from:
+       >                 nix::sys::stat::utimensat::hcbcd556c98a2ad7f in rcp-3d56da0b226b7fd3.common-0e282218e2519163.common.efff97c1573bd2a8-cgu.3.rcgu.o.rcgu.o
+       >                 nix::with_nix_path_allocating::h8d4a1aa59714ebfc (.llvm.13116499662928166544) in rcp-3d56da0b226b7fd3.common-0e282218e2519163.common.efff97c1573bd2a8-cgu.4.rcgu.o.rcgu.o
+       >           ld: symbol(s) not found for architecture x86_64
+       >           clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312654
+base-commit: 23a5dc1cf2dbb0a27239f7a43ccb5d73b63229da

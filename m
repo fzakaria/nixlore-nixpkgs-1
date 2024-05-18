@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.genesis-plus-gx: unstable-2024-05-10 -> unstable-2024-05-17
-Date: Sat, 18 May 2024 02:20:48 +0000
-Message-ID: <312576.patch.60404a85f7b5@nixpkgs.nixlore.dev>
-In-Reply-To: <312576@nixpkgs.nixlore.dev>
-References: <312576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] arc-browser: 1.42.1-49918 -> 1.43.0-50018
+Date: Sat, 18 May 2024 02:23:29 +0000
+Message-ID: <312577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312576/commits/60404a85f7b5afa4e9d5dc03198f7d152beee77b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312577
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #312278.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index d1ea92493c1c..d9021bdd7702 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -358,10 +358,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "Genesis-Plus-GX",
--            "rev": "ba9fc37cfa4930311a9c77b1d8a23df0cae95e9a",
--            "hash": "sha256-Smw0MoUfewlz0zYQmtFLB0n8l0KyyoInohXZ7d9Xrwk="
-+            "rev": "58cf8471e3aa09ac4cb4c4b2dc5fdf3d1d54d626",
-+            "hash": "sha256-y1pVoKrIV5n2wKoUIkUEor2CKTx9CyvkDagkByuFeiE="
-         },
--        "version": "unstable-2024-05-10"
-+        "version": "unstable-2024-05-17"
-     },
-     "gpsp": {
-         "fetcher": "fetchFromGitHub",
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312577
+base-commit: 4ee692eace12dc82f7c4a0df9009fd352dd26665

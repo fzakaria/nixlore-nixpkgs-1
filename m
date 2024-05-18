@@ -1,17 +1,196 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libratbag: fix ratbagctl execution
-Date: Sat, 18 May 2024 11:44:20 +0000
-Message-ID: <312411.r2064737806@nixpkgs.nixlore.dev>
-In-Reply-To: <312411@nixpkgs.nixlore.dev>
-References: <312411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pypng,python312Packages.pypng: fix test scripts
+Date: Sat, 18 May 2024 11:48:24 +0000
+Message-ID: <312485.c2118796513@nixpkgs.nixlore.dev>
+In-Reply-To: <312485@nixpkgs.nixlore.dev>
+References: <312485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312411#pullrequestreview-2064737806
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312485#issuecomment-2118796513
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 312485` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is fallout from `gobject-introspection` moving `glib` typelibs to glib package, see https://github.com/NixOS/nixpkgs/pull/306080#issuecomment-2081520383
+  6 packages marked as broken and skipped:
+
+- freeipa
+- netbox_3_6
+- odoo
+- odoo.dist
+- odoo15
+- odoo15.dist
+
+  8 packages failed to build:
+
+- baserow
+- baserow.dist
+- python312Packages.blocksat-cli
+- python312Packages.blocksat-cli.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+
+  158 packages built:
+
+- ark-pixel-font
+- arubaotp-seed-extractor
+- authentik
+- blocksat-cli (python311Packages.blocksat-cli)
+- blocksat-cli.dist (python311Packages.blocksat-cli.dist)
+- cinnamon.warpinator
+- electron-cash
+- electron-cash.dist
+- electrum
+- electrum-grs
+- electrum-grs.dist
+- electrum-ltc
+- electrum-ltc.dist
+- electrum.dist
+- fdroidserver
+- fdroidserver.dist
+- gajim
+- gajim.dist
+- gigalixir
+- gigalixir.dist
+- gnome-keysign
+- gnome-keysign.dist
+- healthchecks
+- home-assistant-component-tests.devolo_home_network
+- home-assistant-component-tests.fritz
+- home-assistant-component-tests.fritzbox_callmonitor
+- home-assistant-component-tests.unifi
+- maigret
+- maigret.dist
+- mailman-web
+- mailman-web.dist
+- mautrix-telegram
+- mautrix-telegram.dist
+- netbox (netbox_3_7)
+- onionshare
+- onionshare-gui
+- onionshare-gui.dist
+- onionshare.dist
+- pacu
+- pacu.dist
+- paperless-asn-qr-codes
+- paperless-asn-qr-codes.dist
+- paperless-ngx
+- peering-manager
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- posteid-seed-extractor
+- powerdns-admin
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python311Packages.accupy
+- python311Packages.accupy.dist
+- python311Packages.aiounifi
+- python311Packages.aiounifi.dist
+- python311Packages.borb
+- python311Packages.borb.dist
+- python311Packages.cypherpunkpay
+- python311Packages.cypherpunkpay.dist
+- python311Packages.devolo-plc-api
+- python311Packages.devolo-plc-api.dist
+- python311Packages.dj-rest-auth
+- python311Packages.dj-rest-auth.dist
+- python311Packages.django-allauth
+- python311Packages.django-allauth-2fa
+- python311Packages.django-allauth-2fa.dist
+- python311Packages.django-allauth.dist
+- python311Packages.django-mailman3
+- python311Packages.django-mailman3.dist
+- python311Packages.django-otp
+- python311Packages.django-otp.dist
+- python311Packages.django-two-factor-auth
+- python311Packages.django-two-factor-auth.dist
+- python311Packages.drf-spectacular
+- python311Packages.drf-spectacular.dist
+- python311Packages.flask-security-too
+- python311Packages.flask-security-too.dist
+- python311Packages.flet
+- python311Packages.flet.dist
+- python311Packages.fpdf2
+- python311Packages.fpdf2.dist
+- python311Packages.matplotx
+- python311Packages.matplotx.dist
+- python311Packages.nomadnet
+- python311Packages.nomadnet.dist
+- python311Packages.perfplot
+- python311Packages.perfplot.dist
+- python311Packages.pixel-font-builder
+- python311Packages.pixel-font-builder.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pypng
+- python311Packages.pypng.dist
+- python311Packages.qrcode
+- python311Packages.qrcode.dist
+- python311Packages.reportlab-qrcode
+- python311Packages.reportlab-qrcode.dist
+- python311Packages.segno
+- python311Packages.segno.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.accupy
+- python312Packages.accupy.dist
+- python312Packages.aiounifi
+- python312Packages.aiounifi.dist
+- python312Packages.borb
+- python312Packages.borb.dist
+- python312Packages.cypherpunkpay
+- python312Packages.cypherpunkpay.dist
+- python312Packages.devolo-plc-api
+- python312Packages.devolo-plc-api.dist
+- python312Packages.dj-rest-auth
+- python312Packages.dj-rest-auth.dist
+- python312Packages.django-allauth
+- python312Packages.django-allauth-2fa
+- python312Packages.django-allauth-2fa.dist
+- python312Packages.django-allauth.dist
+- python312Packages.django-mailman3
+- python312Packages.django-mailman3.dist
+- python312Packages.django-otp
+- python312Packages.django-otp.dist
+- python312Packages.django-two-factor-auth
+- python312Packages.django-two-factor-auth.dist
+- python312Packages.drf-spectacular
+- python312Packages.drf-spectacular.dist
+- python312Packages.flet
+- python312Packages.flet.dist
+- python312Packages.fpdf2
+- python312Packages.fpdf2.dist
+- python312Packages.matplotx
+- python312Packages.matplotx.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- python312Packages.perfplot
+- python312Packages.perfplot.dist
+- python312Packages.pixel-font-builder
+- python312Packages.pixel-font-builder.dist
+- python312Packages.pypng
+- python312Packages.pypng.dist
+- python312Packages.qrcode
+- python312Packages.qrcode.dist
+- python312Packages.reportlab-qrcode
+- python312Packages.reportlab-qrcode.dist
+- python312Packages.segno
+- python312Packages.segno.dist
+- sasview
+- sasview.dist
+- seahub
+- social-engineer-toolkit
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- tandoor-recipes
+- visidata
+- visidata.dist

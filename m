@@ -1,30 +1,15 @@
-From: "LDprg" <LDprg@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: mqtt-explorer
-Date: Sat, 18 May 2024 18:24:09 +0000
-Message-ID: <312716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pefile: fetch from pypi
+Date: Sat, 18 May 2024 18:24:14 +0000
+Message-ID: <312697.merged.1716056654@nixpkgs.nixlore.dev>
+In-Reply-To: <312697@nixpkgs.nixlore.dev>
+References: <312697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312716
-X-GitHub-Login: LDprg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312697
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-**Metadata**
-
-* homepage URL: https://mqtt-explorer.com/
-* source URL: https://github.com/thomasnordquist/MQTT-Explorer
-* license: creative commons
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/312716
+Merged into master as 23fbf162fdcebf12976ca0c32229fb8c8f26c578.

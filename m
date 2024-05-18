@@ -1,27 +1,19 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
-Date: Sat, 18 May 2024 22:25:21 +0000
-Message-ID: <311763.rc1605905495@nixpkgs.nixlore.dev>
-In-Reply-To: <311763.rc1605904210@nixpkgs.nixlore.dev>
-References: <311763@nixpkgs.nixlore.dev> <311763.rc1605904210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dropbox: 11.36.2 -> 12.0.0
+Date: Sat, 18 May 2024 22:34:47 +0000
+Message-ID: <311742.r2064956907@nixpkgs.nixlore.dev>
+In-Reply-To: <311742@nixpkgs.nixlore.dev>
+References: <311742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#discussion_r1605905495
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311742#pullrequestreview-2064956907
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-> @@ -66,7 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    # On Darwin, always set CMAKE_SHARED_LIBRARY_RUNTIME_C_FLAG.
-> -  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff;
-> +  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff
-> +  # On platforms where ps is not part of stdenv, patch the invocation of ps to use an absolute path.
-> +  ++ lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) (
-> +    substituteAll {
-> +      src = ./007-darwin-bsd-ps-abspath.diff;
-> +      ps = "${lib.getBin ps}/bin/ps";
+Approved.
 
-looks good, committed.
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

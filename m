@@ -1,23 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shibboleth-sp: fix build on darwin
-Date: Sat, 18 May 2024 23:27:24 +0000
-Message-ID: <312686.rc1605911288@nixpkgs.nixlore.dev>
-In-Reply-To: <312686.patch.5ddb74a319a4@nixpkgs.nixlore.dev>
-References: <312686@nixpkgs.nixlore.dev> <312686.patch.5ddb74a319a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pywal16: init at 3.5.3
+Date: Sat, 18 May 2024 23:27:46 +0000
+Message-ID: <312684.r2064960020@nixpkgs.nixlore.dev>
+In-Reply-To: <312684@nixpkgs.nixlore.dev>
+References: <312684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312686#discussion_r1605911288
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312684#pullrequestreview-2064960020
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/shibboleth-sp/default.nix b/pkgs/development/libraries/shibboleth-sp/default.nix
-> @@ -20,7 +24,7 @@ stdenv.mkDerivation rec {
->      "--with-fastcgi"
->    ];
->  
-> -  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.isDarwin) "-std=c++14";
-> +  env.NIX_CFLAGS_COMPILE = if stdenv.isDarwin then "-D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" else "-std=c++14";
+Changes requested.
 
-Looks like `"-std=c++14"` might work too? Or are there other problems?
+This also has to be added to [pkgs/top-level/python-packages.nix](pkgs/top-level/python-packages.nix) or it won't actually be accessible in Nixpkgs. i.e., checking out this PR as is, `nix-build -A python3Packages.pywal16` does not work.

@@ -1,15 +1,15 @@
-From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_7zz_23.01_=E2=86=92_24.05?=
-Date: Sat, 18 May 2024 10:03:12 +0000
-Message-ID: <312625.closed.1716026592@nixpkgs.nixlore.dev>
-In-Reply-To: <312625@nixpkgs.nixlore.dev>
-References: <312625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox-pure: unstable-2023-12-29 -> unstable-2024-05-15
+Date: Sat, 18 May 2024 10:03:19 +0000
+Message-ID: <312580.merged.1716026599@nixpkgs.nixlore.dev>
+In-Reply-To: <312580@nixpkgs.nixlore.dev>
+References: <312580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312625
-X-GitHub-Login: MarkRijckenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312580
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b8f95ef030bf02e7379ee66da29cdcd161f95d03.

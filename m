@@ -1,49 +1,59 @@
-From: "JustTNE" <JustTNE@users.noreply.github.com>
+From: "TNE" <tne@garudalinux.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pgadmin: Use systemd's LoadCredential for password files
-Date: Sat, 18 May 2024 01:26:36 +0000
-Message-ID: <312569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pgadmin: Use systemd's LoadCredential for password files
+Date: Sat, 18 May 2024 01:26:37 +0000
+Message-ID: <312569.patch.263341c1ad26@nixpkgs.nixlore.dev>
+In-Reply-To: <312569@nixpkgs.nixlore.dev>
+References: <312569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312569/commits/263341c1ad26e01b75430d60e2e6f456969dc1ce
 X-GitHub-Login: JustTNE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Use systemd's LoadCredential for password files on the pgadmin systemd service. This allows credential files to be used that the `pgadmin` user account does not have access to. See the systemd man page for more information, but this is used in quite a number of other modules in nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/admin/pgadmin.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312569
-base-commit: 4d91d168651ed0cd665d80d449c80bf012077d33
+diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
+index ead0c3c6c9a3..913c6217edc1 100644
+--- a/nixos/modules/services/admin/pgadmin.nix
++++ b/nixos/modules/services/admin/pgadmin.nix
+@@ -152,7 +152,8 @@ in
+         # Check here for password length to prevent pgadmin from starting
+         # and presenting a hard to find error message
+         # see https://github.com/NixOS/nixpkgs/issues/270624
+-        PW_LENGTH=$(wc -m < ${escapeShellArg cfg.initialPasswordFile})
++        PW_FILE="$CREDENTIALS_DIRECTORY/initial_password"
++        PW_LENGTH=$(wc -m < "$PW_FILE")
+         if [ $PW_LENGTH -lt ${toString cfg.minimumPasswordLength} ]; then
+             echo "Password must be at least ${toString cfg.minimumPasswordLength} characters long"
+             exit 1
+@@ -162,7 +163,7 @@ in
+           echo ${escapeShellArg cfg.initialEmail}
+ 
+           # file might not contain newline. echo hack fixes that.
+-          PW=$(cat ${escapeShellArg cfg.initialPasswordFile})
++          PW=$(cat "$PW_FILE")
+ 
+           # Password:
+           echo "$PW"
+@@ -181,6 +182,7 @@ in
+         LogsDirectory = "pgadmin";
+         StateDirectory = "pgadmin";
+         ExecStart = "${cfg.package}/bin/pgadmin4";
++        LoadCredential = [ "initial_password:${cfg.initialPasswordFile}" ] ++ optional cfg.emailServer.enable "email_password:${cfg.emailServer.passwordFile}";
+       };
+     };
+ 
+@@ -193,7 +195,8 @@ in
+ 
+     environment.etc."pgadmin/config_system.py" = {
+       text = lib.optionalString cfg.emailServer.enable ''
+-        with open("${cfg.emailServer.passwordFile}") as f:
++        import os
++        with open(os.path.join(os.environ['CREDENTIALS_DIRECTORY'], 'email_password')) as f:
+           pw = f.read()
+         MAIL_PASSWORD = pw
+       '' + formatPy cfg.settings;

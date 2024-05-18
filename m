@@ -1,29 +1,29 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.rioxarray: init at 0.15.5
-Date: Sat, 18 May 2024 17:55:07 +0000
-Message-ID: <312708.patch.55f6adc1b162@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.color-operations: init at 0.1.3
+Date: Sat, 18 May 2024 17:55:08 +0000
+Message-ID: <312708.patch.6f0396177b65@nixpkgs.nixlore.dev>
 In-Reply-To: <312708@nixpkgs.nixlore.dev>
 References: <312708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708/commits/55f6adc1b1623a21ac55b65d0e42dbea45562419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708/commits/6f0396177b65f4ac09c39d4186b241cffaad6d21
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rioxarray/default.nix      | 57 +++++++++++++++++++
+ .../color-operations/default.nix              | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/rioxarray/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/color-operations/default.nix
 
-diff --git a/pkgs/development/python-modules/rioxarray/default.nix b/pkgs/development/python-modules/rioxarray/default.nix
+diff --git a/pkgs/development/python-modules/color-operations/default.nix b/pkgs/development/python-modules/color-operations/default.nix
 new file mode 100644
-index 000000000000..5394906148c2
+index 000000000000..e4189e06809a
 --- /dev/null
-+++ b/pkgs/development/python-modules/rioxarray/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/color-operations/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,66 +31,60 @@ index 000000000000..5394906148c2
 +  pytestCheckHook,
 +  pythonOlder,
 +
-+  dask,
-+  netcdf4,
-+  numpy,
-+  packaging,
-+  pyproj,
-+  rasterio,
++  colormath,
++  cython,
++  oldest-supported-numpy,
 +  setuptools,
-+  xarray,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rioxarray";
-+  version = "0.15.5";
++  pname = "color-operations";
++  version = "0.1.3";
 +  pyproject = true;
-+  disabled = pythonOlder "3.10";
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "corteva";
-+    repo = "rioxarray";
++    owner = "vincentsarago";
++    repo = "color-operations";
 +    rev = version;
-+    hash = "sha256-bumFZQktgUqo2lyoLtDXkh6Vv5oS/wobqYpvNYy7La0=";
++    hash = "sha256-KsrgilcNK2ufPKrhtGdf8mdlFzhsHB2jHN+WDlZqabc=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    packaging
-+    pyproj
-+    rasterio
-+    xarray
++  nativeBuildInputs = [
++    cython
++    setuptools
 +  ];
 +
++  propagatedBuildInputs = [ oldest-supported-numpy ];
++
 +  nativeCheckInputs = [
-+    dask
-+    netcdf4
++    colormath
 +    pytestCheckHook
 +  ];
 +
-+  disabledTests = [ "test_clip_geojson__no_drop" ];
++  preCheck = ''
++    python setup.py build_ext --inplace
++  '';
 +
-+  pythonImportsCheck = [ "rioxarray" ];
++  pythonImportsCheck = [ "color_operations" ];
 +
 +  meta = {
-+    description = "geospatial xarray extension powered by rasterio";
-+    homepage = "https://corteva.github.io/rioxarray/";
-+    license = lib.licenses.asl20;
++    description = "Apply basic color-oriented image operations. Fork of rio-color";
++    homepage = "https://github.com/vincentsarago/color-operations";
++    license = lib.licenses.mit;
 +    maintainers = lib.teams.geospatial.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f18b0beb21da..2017434f100c 100644
+index 2017434f100c..8bb100c51185 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13285,6 +13285,8 @@ self: super: with self; {
+@@ -2358,6 +2358,8 @@ self: super: with self; {
  
-   ring-doorbell = callPackage ../development/python-modules/ring-doorbell { };
+   collidoscope = callPackage ../development/python-modules/collidoscope { };
  
-+  rioxarray = callPackage ../development/python-modules/rioxarray { };
++  color-operations = callPackage ../development/python-modules/color-operations { };
 +
-   ripe-atlas-cousteau = callPackage ../development/python-modules/ripe-atlas-cousteau { };
+   colorama = callPackage ../development/python-modules/colorama { };
  
-   ripe-atlas-sagan = callPackage ../development/python-modules/ripe-atlas-sagan { };
+   colorcet = callPackage ../development/python-modules/colorcet { };

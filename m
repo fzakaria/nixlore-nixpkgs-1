@@ -1,56 +1,35 @@
-From: "Elian Doran" <contact@eliandoran.me>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] netcdffortran: fix darwin build
-Date: Sat, 18 May 2024 14:43:29 +0000
-Message-ID: <312683.patch.bc89d4c513c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] netcdffortran: refactor to use env.XXX
+Date: Sat, 18 May 2024 14:43:30 +0000
+Message-ID: <312683.patch.d3e038ca912b@nixpkgs.nixlore.dev>
 In-Reply-To: <312683@nixpkgs.nixlore.dev>
 References: <312683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312683/commits/bc89d4c513c73a980c6c21f59df24f0541427b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312683/commits/d3e038ca912b7c57b8e361ce42b8d3c34f2b8186
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
- pkgs/development/libraries/netcdf-fortran/default.nix | 9 +++++++--
- pkgs/top-level/all-packages.nix                       | 2 +-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/netcdf-fortran/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/netcdf-fortran/default.nix b/pkgs/development/libraries/netcdf-fortran/default.nix
-index 978f906b7adc..1b9c8835df92 100644
+index 1b9c8835df92..0edc956eee60 100644
 --- a/pkgs/development/libraries/netcdf-fortran/default.nix
 +++ b/pkgs/development/libraries/netcdf-fortran/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, netcdf, hdf5, curl, gfortran, CoreFoundation }:
-+{ lib, stdenv, fetchFromGitHub, netcdf, hdf5, curl, gfortran, CoreFoundation, CoreServices, SystemConfiguration }:
- stdenv.mkDerivation rec {
-   pname = "netcdf-fortran";
-   version = "4.4.5";
-@@ -12,7 +12,12 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ gfortran ];
-   buildInputs = [ netcdf hdf5 curl ]
--    ++ lib.optional stdenv.isDarwin CoreFoundation;
-+    ++ lib.optionals stdenv.isDarwin [
-+      CoreFoundation
-+      CoreServices
-+      SystemConfiguration
-+    ];
-+  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin ("-F${CoreServices}/Library/Frameworks -F${SystemConfiguration}/Library/Frameworks");
+@@ -17,7 +17,10 @@ stdenv.mkDerivation rec {
+       CoreServices
+       SystemConfiguration
+     ];
+-  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin ("-F${CoreServices}/Library/Frameworks -F${SystemConfiguration}/Library/Frameworks");
++  env.NIX_LDFLAGS = toString (lib.optionals stdenv.isDarwin [
++    "-F${CoreServices}/Library/Frameworks"
++    "-F${SystemConfiguration}/Library/Frameworks"
++  ]);
    doCheck = true;
  
    FFLAGS = [ "-std=legacy" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 32999844a62b..bc9b414762b7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10841,7 +10841,7 @@ with pkgs;
-   netcdfcxx4 = callPackage ../development/libraries/netcdf-cxx4 { };
- 
-   netcdffortran = callPackage ../development/libraries/netcdf-fortran {
--    inherit (darwin.apple_sdk.frameworks) CoreFoundation;
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices SystemConfiguration;
-   };
- 
-   networking-ts-cxx = callPackage ../development/libraries/networking-ts-cxx { };

@@ -1,13 +1,13 @@
-From: "gcleroux" <gcleroux@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bazecor: add wayland support
-Date: Fri, 17 May 2024 17:18:34 +0000
-Message-ID: <295447.rc1605341492@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 05:31:17 +0000
+Message-ID: <295447.rc1605678728@nixpkgs.nixlore.dev>
 In-Reply-To: <295447.rc1602877893@nixpkgs.nixlore.dev>
 References: <295447@nixpkgs.nixlore.dev> <295447.rc1602877893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#discussion_r1605341492
-X-GitHub-Login: gcleroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#discussion_r1605678728
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -        --replace \
 > +        $out/usr/lib/${pname}/resources/app/.webpack/main/index.js \
 
-That's ok, no hard feelings! ;)
+This is raised in this issue: https://github.com/NixOS/nixpkgs/issues/277994

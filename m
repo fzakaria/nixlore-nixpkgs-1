@@ -1,16 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: try to fix parallel build failures
-Date: Sat, 18 May 2024 18:03:47 +0000
-Message-ID: <311988.c2118903596@nixpkgs.nixlore.dev>
-In-Reply-To: <311988@nixpkgs.nixlore.dev>
-References: <311988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/loki: Implement configuration verification
+Date: Sat, 18 May 2024 18:16:44 +0000
+Message-ID: <311999.c2118907456@nixpkgs.nixlore.dev>
+In-Reply-To: <311999@nixpkgs.nixlore.dev>
+References: <311999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311988#issuecomment-2118903596
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311999#issuecomment-2118907456
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I didn't mess up something, this (i686) build used the patches and failed apparently in the same way again:
-https://hydra.nixos.org/build/260133082
+Can we make this optional? If you use `-config.expand-env=true` to expand environment variables in your config, the validation may end up failing even though it will be fine at runtime:
+
+```
+failed parsing config: /nix/store/85dzsqn3qjhzqfjmaiz95xgr4x9jag4c-loki-config.json: parse "http://${AWS_ACCESS_KEY_ID}:${AWS_SECRET_ACCESS_KEY}@garage.service.consul:3902": net/url: invalid userinfo. Use `-config.expand-env=true` flag if you want to expand environment variables in your config file
+```

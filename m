@@ -1,18 +1,17 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-keepassxc: fix build on darwin
-Date: Sat, 18 May 2024 12:08:38 +0000
-Message-ID: <312508.c2118802734@nixpkgs.nixlore.dev>
-In-Reply-To: <312508@nixpkgs.nixlore.dev>
-References: <312508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: unstable-2024-05-03 -> unstable-2024-05-14
+Date: Sat, 18 May 2024 12:17:39 +0000
+Message-ID: <312554.r2064749352@nixpkgs.nixlore.dev>
+In-Reply-To: <312554@nixpkgs.nixlore.dev>
+References: <312554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312508#issuecomment-2118802734
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312554#pullrequestreview-2064749352
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i believe that using overrideSDK is the preferred method rather than trying to pin to some version.
+Approved.
 
-@annaleeleaves , thank you for the feedback, I'll look into it.
-@wegank , what is your opinion?
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

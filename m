@@ -1,15 +1,35 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-compose: 1.5.0 -> 1.6.1
-Date: Sat, 18 May 2024 19:38:56 +0000
-Message-ID: <312571.merged.1716061136@nixpkgs.nixlore.dev>
-In-Reply-To: <312571@nixpkgs.nixlore.dev>
-References: <312571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.msgraph-core: 1.0.0 -> 1.1.0
+Date: Sat, 18 May 2024 19:39:18 +0000
+Message-ID: <312730.c2118986221@nixpkgs.nixlore.dev>
+In-Reply-To: <312730@nixpkgs.nixlore.dev>
+References: <312730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312571
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312730#issuecomment-2118986221
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba836e54005a415a419258e72e1607b23b8dc5dc.
+Result of `nixpkgs-review pr 312730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+
+  12 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- prowler
+- prowler.dist
+- python311Packages.msgraph-core
+- python311Packages.msgraph-core.dist
+- python311Packages.msgraph-sdk
+- python311Packages.msgraph-sdk.dist
+- python312Packages.msgraph-core
+- python312Packages.msgraph-core.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist

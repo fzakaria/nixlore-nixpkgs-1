@@ -1,17 +1,17 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jikken: fix darwin build
-Date: Sat, 18 May 2024 09:48:11 +0000
-Message-ID: <312622.c2118744891@nixpkgs.nixlore.dev>
-In-Reply-To: <312622@nixpkgs.nixlore.dev>
-References: <312622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rar: 7.00 -> 7.01
+Date: Sat, 18 May 2024 10:01:28 +0000
+Message-ID: <312604.r2064691206@nixpkgs.nixlore.dev>
+In-Reply-To: <312604@nixpkgs.nixlore.dev>
+References: <312604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312622#issuecomment-2118744891
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312604#pullrequestreview-2064691206
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Result of `nixpkgs-review pr 312622` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)~~
+Approved.
 
-Not sure why it doesn't want to build anything
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

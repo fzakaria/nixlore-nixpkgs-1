@@ -1,20 +1,23 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] collision: fix build, update
-Date: Sat, 18 May 2024 13:40:37 +0000
-Message-ID: <312290.c2118829135@nixpkgs.nixlore.dev>
-In-Reply-To: <312290@nixpkgs.nixlore.dev>
-References: <312290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcdreforged: init at 2.12.3
+Date: Sat, 18 May 2024 13:46:42 +0000
+Message-ID: <312413.rc1605792706@nixpkgs.nixlore.dev>
+In-Reply-To: <312413.rc1605761788@nixpkgs.nixlore.dev>
+References: <312413@nixpkgs.nixlore.dev> <312413.rc1605761788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312290#issuecomment-2118829135
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312413#discussion_r1605792706
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/mc/mcdreforged/package.nix b/pkgs/by-name/mc/mcdreforged/package.nix
+> @@ -0,0 +1,44 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  python312Packages,
 
-  2 packages built:
-
-- collision
-- gi-crystal
+Ah…yeah
+Actually yesterday…

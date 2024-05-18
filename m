@@ -1,17 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Fri, 10 May 2024 22:38:08 +0000
-Message-ID: <294504.c2105350009@nixpkgs.nixlore.dev>
-In-Reply-To: <294504@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 13:42:48 +0000
+Message-ID: <294504.rc1605792320@nixpkgs.nixlore.dev>
+In-Reply-To: <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev> <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2105350009
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1605792320
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That said, this seems to be the riskiest part and even if I'd finish before 15th May, I strongly prefer to let it cook on nixos-unstable for a bit (i.e. this will be part of 24.11).
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -44,7 +45,13 @@ let
+>  
+>      pname = "postgresql";
+>  
+> -    stdenv' = if jitSupport then llvmPackages.stdenv else stdenv;
+> +    stdenv' =
+> +      if jitSupport then
+> +        overrideCC llvmPackages.stdenv (llvmPackages.stdenv.cc.override {
+> +          bintools = llvmPackages.bintools;
 
-Same here, actually. We also need to figure out how to make this work on darwin first.
+An explanatory comment that llvm bintools is not used by default here may be good.

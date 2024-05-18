@@ -1,19 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.1.31 -> 0.1.38
-Date: Sat, 18 May 2024 11:32:15 +0000
-Message-ID: <312608.r2064733819@nixpkgs.nixlore.dev>
-In-Reply-To: <312608@nixpkgs.nixlore.dev>
-References: <312608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rl-2405: fix typo in chromium DRM change entry
+Date: Sat, 18 May 2024 11:32:36 +0000
+Message-ID: <312618.c2118789203@nixpkgs.nixlore.dev>
+In-Reply-To: <312618@nixpkgs.nixlore.dev>
+References: <312618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312608#pullrequestreview-2064733819
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312618#issuecomment-2118789203
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works for me with rocm, thanks!
-
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+Thanks :)

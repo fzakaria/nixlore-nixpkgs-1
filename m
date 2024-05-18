@@ -1,15 +1,23 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: Fix build on FreeBSD native + cross
-Date: Sat, 18 May 2024 08:04:17 +0000
-Message-ID: <311761.merged.1716019457@nixpkgs.nixlore.dev>
-In-Reply-To: <311761@nixpkgs.nixlore.dev>
-References: <311761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreutils: Fix build on native FreeBSD
+Date: Sat, 18 May 2024 08:05:36 +0000
+Message-ID: <311764.rc1605698892@nixpkgs.nixlore.dev>
+In-Reply-To: <311764.rc1605690570@nixpkgs.nixlore.dev>
+References: <311764@nixpkgs.nixlore.dev> <311764.rc1605690570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1605698892
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fc246ead19bebd1c42eba3e1f0b82398b8852faa.
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -16,7 +16,7 @@
+>  , minimal ? true
+>  , withOpenssl ? !minimal, openssl
+>  , withPrefix ? false
+> -, singleBinary ? "symlinks" # you can also pass "shebangs" or false
+> +, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
+
+To bug-coreutils@gnu.org?  Did you send it in plain text?

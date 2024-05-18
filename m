@@ -1,19 +1,19 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: 2024.3.1 -> 2024.5.0
-Date: Sat, 18 May 2024 21:32:53 +0000
-Message-ID: <312743.r2064952126@nixpkgs.nixlore.dev>
-In-Reply-To: <312743@nixpkgs.nixlore.dev>
-References: <312743@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] WIP: Many xtensor stack updates
+Date: Sat, 18 May 2024 21:33:03 +0000
+Message-ID: <312745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312743#pullrequestreview-2064952126
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312745
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-LGTM, and also builds on aarch64-darwin
+Updates for `xsimd`, `xtensor`, and `python3Packages.xtensor-python`. All of these packages had patches that disabled tests that failed on Darwin and other platforms. This PR is dedicated to use ofborg to test these updates. Eventually a different PR will be opened against `staging`, with the WIP commits removed.
 
-Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312745
+base-commit: 8ee3dcb13c44ec3d72c338a504b08669a0e832f4

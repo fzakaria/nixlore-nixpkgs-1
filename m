@@ -1,50 +1,62 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulsar: 1.114.0 -> 1.117.0
-Date: Sat, 18 May 2024 18:55:11 +0000
-Message-ID: <312720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pulsar: 1.114.0 -> 1.117.0 cleanup
+Date: Sat, 18 May 2024 18:55:12 +0000
+Message-ID: <312720.patch.5aae3a45cb6e@nixpkgs.nixlore.dev>
+In-Reply-To: <312720@nixpkgs.nixlore.dev>
+References: <312720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312720/commits/5aae3a45cb6ec45fa9c7f6bb3a9036ccd13aa152
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Moves to `pkgs/by-name`
-- Closes #312702
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/pulsar/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312720
-base-commit: 23fbf162fdcebf12976ca0c32229fb8c8f26c578
+diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+index 6cd8e423ad52..443ac74c32db 100644
+--- a/pkgs/applications/editors/pulsar/default.nix
++++ b/pkgs/applications/editors/pulsar/default.nix
+@@ -34,13 +34,13 @@
+ 
+ let
+   pname = "pulsar";
+-  version = "1.114.0";
++  version = "1.117.0";
+ 
+   sourcesPath = {
+     x86_64-linux.tarname = "Linux.${pname}-${version}.tar.gz";
+-    x86_64-linux.hash = "sha256-O//dowoMgQfS3hq088IKr5aJd5St9zpT/ypfuswnyv0=";
++    x86_64-linux.hash = "sha256-iDQV4wcb+TY5qv8X6UW6PumK9+i5cn705ZzCSx5VgMs=";
+     aarch64-linux.tarname = "ARM.Linux.${pname}-${version}-arm64.tar.gz";
+-    aarch64-linux.hash = "sha256-EzCTB1Ib9cTbslEdXPsS5gehHr1qd5v4iZgOqpxhUmA=";
++    aarch64-linux.hash = "sha256-NJc6CQA7ZCX70ui+QcVcLW2qxM05A93yqpiiW+YosGc=";
+   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   newLibpath = lib.makeLibraryPath [
+@@ -219,17 +219,17 @@ stdenv.mkDerivation rec {
+ 
+   passthru.updateScript = ./update.mjs;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A Community-led Hyper-Hackable Text Editor";
+     longDescription = ''
+       A Community-led Hyper-Hackable Text Editor, Forked from Atom, built on Electron.
+       Designed to be deeply customizable, but still approachable using the default configuration.
+     '';
+     homepage = "https://github.com/pulsar-edit/pulsar";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ bryango ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ bryango ];
+     knownVulnerabilities = [
+       "CVE-2023-5217"
+       "CVE-2022-21718"

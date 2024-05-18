@@ -1,51 +1,73 @@
-From: "Winston R. Milling" <Winston@Milli.ng>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubefetch: init at 0.7.2
-Date: Sat, 18 May 2024 20:19:04 +0000
-Message-ID: <312735.patch.5eb5d610c429@nixpkgs.nixlore.dev>
-In-Reply-To: <312735@nixpkgs.nixlore.dev>
-References: <312735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.moviepy: refactor
+Date: Sat, 18 May 2024 20:20:09 +0000
+Message-ID: <312733.c2118994254@nixpkgs.nixlore.dev>
+In-Reply-To: <312733@nixpkgs.nixlore.dev>
+References: <312733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312735/commits/5eb5d610c4291fdb097124170770908261668ef0
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312733#issuecomment-2118994254
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubefetch/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/ku/kubefetch/package.nix
+Result of `nixpkgs-review pr 312733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ku/kubefetch/package.nix b/pkgs/by-name/ku/kubefetch/package.nix
-new file mode 100644
-index 000000000000..94db5128593d
---- /dev/null
-+++ b/pkgs/by-name/ku/kubefetch/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+}:
-+buildGoModule rec {
-+  pname = "kubefetch";
-+  version = "0.7.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "jkulzer";
-+    repo = "kubefetch";
-+    rev = "${version}";
-+    hash = "sha256-ksnqlfm++Np5I7ZUXvVPgm3T2hHM6x9sAWdmK0Whn5k=";
-+  };
-+
-+  vendorHash = "sha256-qsncOsCxepySJI+rJnzbIGxSWlxMzqShtzcEoJD2UPw=";
-+
-+  meta = {
-+    description = "A neofetch-like tool to show info about your Kubernetes Cluster.";
-+    homepage = "https://github.com/jkulzer/kubefetch";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ wrmilling ];
-+    mainProgram = "kubefetch";
-+  };
-+}
+  6 packages marked as broken and skipped:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- tts
+- tts.dist
+
+  46 packages built:
+
+- backgroundremover
+- backgroundremover.dist
+- minari (python311Packages.minari)
+- minari.dist (python311Packages.minari.dist)
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.moviepy
+- python312Packages.moviepy.dist
+- tartube
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tartube.dist

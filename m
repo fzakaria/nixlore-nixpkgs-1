@@ -1,31 +1,23 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] espanso: 2.1.8 -> 2.2-unstable-2024-05-14
-Date: Sat, 18 May 2024 20:22:13 +0000
-Message-ID: <311724.rc1605892111@nixpkgs.nixlore.dev>
-In-Reply-To: <311724.rc1605693861@nixpkgs.nixlore.dev>
-References: <311724@nixpkgs.nixlore.dev> <311724.rc1605693861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tensorflow-bin: 2.15.0 -> 2.16.1
+Date: Sat, 18 May 2024 21:18:58 +0000
+Message-ID: <311945.rc1605898276@nixpkgs.nixlore.dev>
+In-Reply-To: <311945.rc1604615917@nixpkgs.nixlore.dev>
+References: <311945@nixpkgs.nixlore.dev> <311945.rc1604615917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311724#discussion_r1605892111
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311945#discussion_r1605898276
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
-> @@ -108,47 +106,47 @@ rustPlatform.buildRustPackage rec {
-> [...]
->    meta = with lib; {
->      description = "Cross-platform Text Expander written in Rust";
->      mainProgram = "espanso";
->      homepage = "https://espanso.org";
->      license = licenses.gpl3Plus;
-> -    maintainers = with maintainers; [ kimat pyrox0 ];
-> +    maintainers = with maintainers; [ kimat pyrox0 n8henrie ];
->      platforms = platforms.unix;
+> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+> @@ -113,7 +117,6 @@ in buildPythonPackage {
+>          -e "s/Requires-Dist: numpy (.*)/Requires-Dist: numpy/"
+>      )
+>      wheel pack ./unpacked/tensorflow*
+> -    mv *.whl $orig_name # avoid changes to the _os_arch.whl suffix
 
-I'm also seeing the error trying to compile sys-locale for x86_64-darwin.
-
-I found [this issue](https://github.com/NixOS/nixpkgs/issues/214872) with a similar error fixed in [this PR](https://github.com/NixOS/nixpkgs/pull/215782) by @wegank . Unfortunately a similar change here (dropping `Foundation`, using `callPackage` from the 11.0 SDK, and explicitly inheriting frameworks from the 11.0 SDK) also fails.
-
-Here's another open issue with a similar error: https://github.com/NixOS/nixpkgs/issues/210558 -- again @wegank comes to the rescue (with the suggestion to take dependencies from the 11.0 SDK).
+Well, as it was introduced as a "fix" for darwin (which it probably was at the time), I assume than we can remove it now... as it is the cause of this new failure.
+What is your take on this @veprbl ?

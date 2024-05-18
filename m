@@ -1,47 +1,42 @@
 From: "Elian Doran" <contact@eliandoran.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pystatgrab: fix build on darwin
-Date: Sat, 18 May 2024 13:03:00 +0000
-Message-ID: <312654.patch.499418387cd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rcp: add missing framework on darwin
+Date: Sat, 18 May 2024 13:03:01 +0000
+Message-ID: <312654.patch.8f153fdae698@nixpkgs.nixlore.dev>
 In-Reply-To: <312654@nixpkgs.nixlore.dev>
 References: <312654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312654/commits/499418387cd19f3279c054a96ef636b7399f278e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312654/commits/8f153fdae698b667da5e8d2938866760e3d4d758
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pystatgrab/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/rc/rcp/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pystatgrab/default.nix b/pkgs/development/python-modules/pystatgrab/default.nix
-index 9ba3fb7b3785..574cc349d5de 100644
---- a/pkgs/development/python-modules/pystatgrab/default.nix
-+++ b/pkgs/development/python-modules/pystatgrab/default.nix
-@@ -1,4 +1,5 @@
+diff --git a/pkgs/by-name/rc/rcp/package.nix b/pkgs/by-name/rc/rcp/package.nix
+index b5b64741ac0a..fa44bf9b670c 100644
+--- a/pkgs/by-name/rc/rcp/package.nix
++++ b/pkgs/by-name/rc/rcp/package.nix
+@@ -1,6 +1,8 @@
  { lib
 +, stdenv
- , buildPythonPackage
- , cython
  , fetchFromGitHub
-@@ -8,6 +9,7 @@
- , setuptools
- , unittestCheckHook
- , wheel
+ , rustPlatform
 +, darwin
  }:
  
- buildPythonPackage rec {
-@@ -33,7 +35,9 @@ buildPythonPackage rec {
+ rustPlatform.buildRustPackage rec {
+@@ -14,6 +16,10 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-kVO2WMwB/Lv4fCcdXaWL/Gfmenky6uMNVrUwhWU9y7A=";
+   };
  
-   buildInputs = [
-     libstatgrab
--  ];
-+  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
 +    IOKit
 +  ]);
++
+   cargoHash = "sha256-Pa8YgFAT9nue/QLhHQm6PlTJU/myK60UcND5TthMOxc=";
  
-   nativeCheckInputs = [
-     unittestCheckHook
+   RUSTFLAGS = "--cfg tokio_unstable";

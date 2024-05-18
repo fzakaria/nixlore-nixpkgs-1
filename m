@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimpPlugins.gmic: 3.3.5 -> 3.3.6
-Date: Sat, 18 May 2024 12:20:44 +0000
-Message-ID: <311734.c2118806496@nixpkgs.nixlore.dev>
-In-Reply-To: <311734@nixpkgs.nixlore.dev>
-References: <311734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.esper: init at 3.2
+Date: Sat, 18 May 2024 12:31:12 +0000
+Message-ID: <311759.rc1605783008@nixpkgs.nixlore.dev>
+In-Reply-To: <311759.rc1605759108@nixpkgs.nixlore.dev>
+References: <311759@nixpkgs.nixlore.dev> <311759.rc1605759108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311734#issuecomment-2118806496
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311759#discussion_r1605783008
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems like the most probable explanation, as both r-ryantm and ofBorg did succeed.
+> diff --git a/pkgs/development/python-modules/esper/default.nix b/pkgs/development/python-modules/esper/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  pname = "esper";
+> +  version = "3.2";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "benmoran56";
+> +    repo = "esper";
+> +    rev = "refs/tag/v${version}";
+
+tag -> tags

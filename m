@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cachix: 1.7 -> 1.7.3
-Date: Sat, 18 May 2024 21:55:34 +0000
-Message-ID: <312433.c2119012464@nixpkgs.nixlore.dev>
-In-Reply-To: <312433@nixpkgs.nixlore.dev>
-References: <312433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] package overrides using a mini module system
+Date: Sat, 18 May 2024 21:57:23 +0000
+Message-ID: <312432.r2064953919@nixpkgs.nixlore.dev>
+In-Reply-To: <312432@nixpkgs.nixlore.dev>
+References: <312432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312433#issuecomment-2119012464
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432#pullrequestreview-2064953919
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Revert the PR.
-
-OK, I'll ask it differently. Is there anything I can do to fix the issue and avoid reverting?
+I like this! Not because I'm hopeful about the performance improvement (in fact I'm skeptic about this detail), but mostly  because finally options have a description written with Nix and not in a comment.

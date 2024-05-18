@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hickle: remove disabled tests
-Date: Sat, 18 May 2024 20:34:54 +0000
-Message-ID: <312731.r2064947655@nixpkgs.nixlore.dev>
-In-Reply-To: <312731@nixpkgs.nixlore.dev>
-References: <312731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrs: 0.10.1 -> 0.10.5
+Date: Sat, 18 May 2024 20:39:06 +0000
+Message-ID: <312628.merged.1716064746@nixpkgs.nixlore.dev>
+In-Reply-To: <312628@nixpkgs.nixlore.dev>
+References: <312628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312731#pullrequestreview-2064947655
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312628
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Merged into master as 840eb636b814039ac9aec765b9ae7a0f94851f1d.

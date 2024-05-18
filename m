@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.esper: init at 3.2
-Date: Sat, 18 May 2024 12:31:12 +0000
-Message-ID: <311759.rc1605783008@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 13:21:50 +0000
+Message-ID: <311759.rc1605789661@nixpkgs.nixlore.dev>
 In-Reply-To: <311759.rc1605759108@nixpkgs.nixlore.dev>
 References: <311759@nixpkgs.nixlore.dev> <311759.rc1605759108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311759#discussion_r1605783008
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311759#discussion_r1605789661
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "esper";
 > +    rev = "refs/tag/v${version}";
 
-tag -> tags
+one day i'll finally not do stupid mistakes :sweat_smile:

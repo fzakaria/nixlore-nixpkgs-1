@@ -1,105 +1,65 @@
-From: "Gabriel Fontes" <hi@m7.rs>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdos: init at 8
-Date: Sat, 18 May 2024 17:59:20 +0000
-Message-ID: <312710.patch.6022f4ef5740@nixpkgs.nixlore.dev>
-In-Reply-To: <312710@nixpkgs.nixlore.dev>
-References: <312710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] treewide: fix build errors on darwin due to incorrect SDK
+Date: Sat, 18 May 2024 18:03:36 +0000
+Message-ID: <312711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312710/commits/6022f4ef5740a0e8fc9de4514592942a9ee42064
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312711
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #307154
----
- pkgs/by-name/hd/hdos/package.nix | 64 ++++++++++++++++++++++++++++++++
- pkgs/by-name/hd/hdos/update.sh   |  7 ++++
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/hd/hdos/package.nix
- create mode 100755 pkgs/by-name/hd/hdos/update.sh
+## Description of changes
 
-diff --git a/pkgs/by-name/hd/hdos/package.nix b/pkgs/by-name/hd/hdos/package.nix
-new file mode 100644
-index 000000000000..9737d12d273d
---- /dev/null
-+++ b/pkgs/by-name/hd/hdos/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeWrapper,
-+  # TODO: for jre 17+, we'll need a workaroud:
-+  # https://gitlab.com/hdos/issues/-/issues/2004
-+  openjdk11,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  libGL,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "hdos";
-+  version = "8";
-+
-+  src = fetchurl {
-+    url = "https://cdn.hdos.dev/launcher/v${finalAttrs.version}/hdos-launcher.jar";
-+    hash = "sha256-00ddeR+ov6Tjrn+pscXoao4C0ek/iP9Hdlgq946pL8A=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  desktop = makeDesktopItem {
-+    name = "HDOS";
-+    type = "Application";
-+    exec = "hdos";
-+    icon = fetchurl {
-+      url = "https://raw.githubusercontent.com/flathub/dev.hdos.HDOS/8e17cbecb06548fde2c023032e89ddf30befeabc/dev.hdos.HDOS.png";
-+      hash = "sha256-pqLNJ0g7GCPotgEPfw2ZZOqapaCRAsJxB09INp6Y6gM=";
-+    };
-+    comment = "HDOS is a client for Old School RuneScape that emulates the era of 2008-2011 RuneScape HD";
-+    desktopName = "HDOS";
-+    genericName = "Oldschool Runescape";
-+    categories = [ "Game" ];
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    copyDesktopItems
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    makeWrapper ${lib.getExe openjdk11} $out/bin/hdos \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
-+      --add-flags "-jar $src"
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [ finalAttrs.desktop ];
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = {
-+    description = "High Detail Old School Runescape Client";
-+    homepage = "https://hdos.dev";
-+    changelog = "https://hdos.dev/changelog";
-+    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-+    license = lib.licenses.unfree;
-+    platforms = openjdk11.meta.platforms;
-+    maintainers = [ lib.maintainers.misterio77 ];
-+  };
-+})
-diff --git a/pkgs/by-name/hd/hdos/update.sh b/pkgs/by-name/hd/hdos/update.sh
-new file mode 100755
-index 000000000000..e2effc6d0d9e
---- /dev/null
-+++ b/pkgs/by-name/hd/hdos/update.sh
-@@ -0,0 +1,7 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i bash -p common-updater-scripts findutils
-+
-+set -euo pipefail
-+
-+version="$(curl -s https://cdn.hdos.dev/client/getdown.txt | grep 'launcher.version = ' | cut -d '=' -f2 | xargs)"
-+update-source-version hdos "$version"
+Fixes the error caused by using an older SDK version:
+```
+error: linking with `/nix/store/f3a8vfppqr4p31cxmngp541rhf5a86ds-clang-wrapper-16.0.6/bin/cc` failed: exit status: 1
+  |
+  = ... = note: Undefined symbols for architecture x86_64:
+            "_kCFURLVolumeAvailableCapacityForImportantUsageKey", referenced from:
+                _$LT$sysinfo..apple..disk..Disk$u20$as$u20$sysinfo..traits..DiskExt$GT$::refresh::hb774e156a47bb8ab in libsysinfo-775a0e38904b7704.rlib(sysinfo-775a0e38904b7704.sysinfo.312ef2a27622aac8-cgu.12.rcgu.o)
+                sysinfo::apple::disk::get_disks::hcbdbab54ad71b5cd in libsysinfo-775a0e38904b7704.rlib(sysinfo-775a0e38904b7704.sysinfo.312ef2a27622aac8-cgu.12.rcgu.o)
+          ld: symbol(s) not found for architecture x86_64
+          clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+According to the documentation `doc/stdenv/platform-notes.chapter.md`:
+```md
+- x86_64-darwin uses the 10.12 SDK by default, but some software is not compatible with that version of the SDK. In that case,
+  the 11.0 SDK used by aarch64-darwin is available for use on x86_64-darwin. To use it, reference `apple_sdk_11_0` instead of
+  `apple_sdk` in your derivation and use `pkgs.darwin.apple_sdk_11_0.callPackage` instead of `pkgs.callPackage`. On Linux, this will
+  have the same effect as `pkgs.callPackage`, so you can use `pkgs.darwin.apple_sdk_11_0.callPackage` regardless of platform.
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312711
+base-commit: f15be70b710a8acf451f3e11ac812b62c75bc7ac

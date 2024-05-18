@@ -1,15 +1,15 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdos: init at 8
-Date: Sat, 18 May 2024 19:37:43 +0000
-Message-ID: <312710.c2118985873@nixpkgs.nixlore.dev>
-In-Reply-To: <312710@nixpkgs.nixlore.dev>
-References: <312710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sickgear: 3.30.18 -> 3.30.19
+Date: Sat, 18 May 2024 19:37:48 +0000
+Message-ID: <312581.merged.1716061068@nixpkgs.nixlore.dev>
+In-Reply-To: <312581@nixpkgs.nixlore.dev>
+References: <312581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312710#issuecomment-2118985873
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312581
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Really dumb question, but if I wanted to test this for myself without changing my whole nixpkgs input in my `flake.nix` how would I do that? Also, if I did that I am pretty sure I wouldn't get binary cache so I would have to build 2523 packages or so if Neofetch is to be trusted
+Merged into master as d617bba852ef5f1aaf4175b841fe0e773790aa38.

@@ -1,41 +1,54 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "hzfsls" <hzfsls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.homeassistant-stubs: 2024.5.3 -> 2024.5.4
-Date: Sat, 18 May 2024 14:28:35 +0000
-Message-ID: <312678.patch.8082d3c3f164@nixpkgs.nixlore.dev>
-In-Reply-To: <312678@nixpkgs.nixlore.dev>
-References: <312678@nixpkgs.nixlore.dev>
+Subject: Groovy scripts failed to execute after switched to unstable channel.
+Date: Sat, 18 May 2024 14:35:44 +0000
+Message-ID: <312679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312678/commits/8082d3c3f1648a820023e6a56e7a746668b30225
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312679
+X-GitHub-Login: hzfsls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.5.4
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The Groovy package in unstable channel use jdk21, leading to scripts failed to execute.
+Maybe the package version is too old.
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index f09d06370eaf..6587cda515dc 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.5.3";
-+  version = "2024.5.4";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-cWt5hOLnri+m7WXAjCA3z1k5ctDia2sAoZiyGe8zadI=";
-+    hash = "sha256-wW3qRXdT3FmAj5bOBzBmrD97o/pONowi7F0Cbj6ndLg=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add channel with `nix-channel --add https://nixos.org/channels/nixos-23.11 nixpkgs` and `nix-channel --update`.
+2. Create a Groovy script called `test.groovy`, with content: `new File("foo.txt").text = "foo"`.
+3. Run `nix-shell -p groovy`, the `groovy --version`, should report `Groovy Version: 3.0.11 JVM: 19.0.2 Vendor: Oracle Corporation OS: Linux`.
+4. Run `groovy test.groovy`, now the script can be executed successfully.
+5. Switch channel with `nix-channel --add https://nixos.org/channels/nixos-unstable nixpkgs` and `nix-channel --update`.
+6. Run `nix-shell -p groovy`, the `groovy --version`, should report `Groovy Version: 3.0.11 JVM: 21 Vendor: Oracle Corporation OS: Linux`.
+7. Run `groovy test.groovy`, execution failed and return:
+```
+Caught: BUG! exception in phase 'semantic analysis' in source unit '/mnt/sda/ytr/Generation/test.groovy' Unsupported class file major version 65
+BUG! exception in phase 'semantic analysis' in source unit '/mnt/sda/ytr/Generation/test.groovy' Unsupported class file major version 65
+        at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
+        at groovyjarjarasm.asm.ClassReader.<init>(ClassReader.java:199)
+        at groovyjarjarasm.asm.ClassReader.<init>(ClassReader.java:180)
+        at groovyjarjarasm.asm.ClassReader.<init>(ClassReader.java:166)
+        at groovyjarjarasm.asm.ClassReader.<init>(ClassReader.java:287)
+        ... 1 more
+```
+### Expected behavior
+Should execute successfully as before switching to unstable channel.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.0-26-generic, Ubuntu, 23.10 (Mantic Minotaur), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.20.4`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312679

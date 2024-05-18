@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pytest-httpbin: disable failing test
-Date: Sat, 18 May 2024 22:54:11 +0000
-Message-ID: <312642.c2119022759@nixpkgs.nixlore.dev>
-In-Reply-To: <312642@nixpkgs.nixlore.dev>
-References: <312642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftop: 0.4.2 -> 0.5.1
+Date: Sat, 18 May 2024 22:54:38 +0000
+Message-ID: <312682.c2119022817@nixpkgs.nixlore.dev>
+In-Reply-To: <312682@nixpkgs.nixlore.dev>
+References: <312682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312642#issuecomment-2119022759
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312682#issuecomment-2119022817
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Too many rebuilds on master, please target staging (and not staging-next).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3964

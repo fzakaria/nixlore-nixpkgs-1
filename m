@@ -1,43 +1,75 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Kraust" <Kraust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treefmt2: 2.0.0-rc1 -> 2.0.0-rc2
-Date: Sat, 18 May 2024 00:34:12 +0000
-Message-ID: <312559.patch.c7eaa46ba647@nixpkgs.nixlore.dev>
-In-Reply-To: <312559@nixpkgs.nixlore.dev>
-References: <312559@nixpkgs.nixlore.dev>
+Subject: 80211au fails to compile on linuxPackages_latest
+Date: Sat, 18 May 2024 00:48:06 +0000
+Message-ID: <312560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312559/commits/c7eaa46ba647fee8d534bdff23a7d253068a8223
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312560
+X-GitHub-Login: Kraust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/numtide/treefmt/compare/v2.0.0-rc1...v2.0.0-rc2
----
- pkgs/by-name/tr/treefmt2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/tr/treefmt2/package.nix b/pkgs/by-name/tr/treefmt2/package.nix
-index defe9100906a..e6919ad15ad4 100644
---- a/pkgs/by-name/tr/treefmt2/package.nix
-+++ b/pkgs/by-name/tr/treefmt2/package.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "treefmt";
--  version = "2.0.0-rc1";
-+  version = "2.0.0-rc2";
- 
-   src = fetchFromGitHub {
-     owner = "numtide";
-     repo = "treefmt";
-     rev = "v${version}";
--    hash = "sha256-iRjd7iYd3617XZrGD6Bi6d1SoE8dgATMbT4AMXklfgM=";
-+    hash = "sha256-qFSZLndhxC/RJdlA5fzgDxx/onFEy0wEz7XJLnmKmDo=";
-   };
- 
--  vendorHash = "sha256-xbXy5Csl2JD5/F5mtvh8J36VZqrUIfO3OBV/LE+KzWA=";
-+  vendorHash = "sha256-rjdGNfR2DpLZCzL/+3xiZ7gGDd4bPyBT5qMCO+NyWbg=";
- 
-   subPackages = [ "." ];
- 
+When compiling unstable with 8812au and linuxPackages_latest
+
+```
+/build/source/os_dep/linux/ioctl_cfg80211.c: In function 'rtw_cfg80211_ch_switch_notify':
+/build/source/os_dep/linux/ioctl_cfg80211.c:469:17: error: too many arguments to function 'cfg80211_ch_switch_started_notify'
+  469 |                 cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0, 0, false, 0);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /build/source/include/osdep_service_linux.h:98,
+                 from /build/source/include/osdep_service.h:54,
+                 from /build/source/include/drv_types.h:27,
+                 from /build/source/os_dep/linux/ioctl_cfg80211.c:17:
+/nix/store/7j5krfzkiw31vkkv1jy13lpfzkiryn5s-linux-6.9-dev/lib/modules/6.9.0/source/include/net/cfg80211.h:8811:6: note: declared here
+ 8811 | void cfg80211_ch_switch_started_notify(struct net_device *dev,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/build/source/os_dep/linux/ioctl_cfg80211.c:488:9: error: too many arguments to function 'cfg80211_ch_switch_notify'
+  488 |         cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0, 0);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/7j5krfzkiw31vkkv1jy13lpfzkiryn5s-linux-6.9-dev/lib/modules/6.9.0/source/include/net/cfg80211.h:8795:6: note: declared here
+ 8795 | void cfg80211_ch_switch_notify(struct net_device *dev,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable 8812au and the latest kernel:
+```
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.initrd.kernelModules = [
+    "8812au"
+  ];
+```
+3. Update
+4. The error above should appear.
+
+### Expected behavior
+There should be no error.
+
+### Screenshots
+
+
+### Additional context
+The 8812au driver we currently use https://github.com/morrownr/8812au-20210629 is no longer maintained. Should probably switch to https://github.com/morrownr/8812au-20210820.
+
+I'm not a maintainer but could probably provide the necessary changes if switching to 20210820 is an acceptable solution.
+
+### Notify maintainers
+
+@moni
+
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312560

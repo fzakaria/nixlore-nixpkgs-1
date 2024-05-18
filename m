@@ -1,47 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.orderedmultidict: refactor
-Date: Sat, 18 May 2024 09:25:14 +0000
-Message-ID: <312619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.orderedmultidict: refactor
+Date: Sat, 18 May 2024 09:25:15 +0000
+Message-ID: <312619.patch.28b24bce8ff4@nixpkgs.nixlore.dev>
+In-Reply-To: <312619@nixpkgs.nixlore.dev>
+References: <312619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312619/commits/28b24bce8ff40e0d7b03a26aafa1c51bdc1af4f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- switch to pytestCheckHook
+- add pythonImportsCheck
 ---
+ .../orderedmultidict/default.nix              | 42 ++++++++++++++-----
+ 1 file changed, 31 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312619
-base-commit: 9dd634b59ac5c170789c15c20b3b436ad36759e1
+diff --git a/pkgs/development/python-modules/orderedmultidict/default.nix b/pkgs/development/python-modules/orderedmultidict/default.nix
+index fb7c4395e56c..abb6064db287 100644
+--- a/pkgs/development/python-modules/orderedmultidict/default.nix
++++ b/pkgs/development/python-modules/orderedmultidict/default.nix
+@@ -1,24 +1,44 @@
+-{ lib, buildPythonPackage, fetchPypi, flake8, six, pythonOlder, importlib-metadata }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, six
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "orderedmultidict";
+   version = "1.0.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1bc2v0yflsxjyyjx4q9wqx0j3bvzcw9z87d5pz4iqac7bsxhn1q4";
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "gruns";
++    repo = "orderedmultidict";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ESuv/8p3DOlREDkem3B3uPh6pPMVetsiWb2ZoH7U+k4=";
+   };
+ 
+-  nativeCheckInputs = [ flake8 ];
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    six
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+-  propagatedBuildInputs = [ six ]
+-    ++ lib.optionals (pythonOlder "3.8") [
+-      importlib-metadata
+-    ];
++  pythonImportsCheck = [
++    "orderedmultidict"
++  ];
+ 
+   meta = with lib; {
+-    description = "Ordered Multivalue Dictionary.";
++    description = "Module for ordered multivalue dictionaries";
+     homepage = "https://github.com/gruns/orderedmultidict";
+     license = licenses.publicDomain;
+     maintainers = with maintainers; [ vanzef ];

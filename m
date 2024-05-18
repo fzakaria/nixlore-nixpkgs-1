@@ -1,20 +1,23 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: darwin: use architecture-native SDK
-Date: Sat, 18 May 2024 18:00:05 +0000
-Message-ID: <308432.c2118902517@nixpkgs.nixlore.dev>
-In-Reply-To: <308432@nixpkgs.nixlore.dev>
-References: <308432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glm: 0.9.9.8 -> 1.0.1, opensplat: 1.1.2 -> 1.1.3, fix frogatto's engine's build
+Date: Sat, 18 May 2024 20:45:52 +0000
+Message-ID: <308253.c2118999019@nixpkgs.nixlore.dev>
+In-Reply-To: <308253@nixpkgs.nixlore.dev>
+References: <308253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308432#issuecomment-2118902517
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308253#issuecomment-2118999019
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308432` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> > Or is there any other reason this should be on staging?
+> 
+> This PR causes quite a few large rebuilds. I am not sure what the threshold for moving a change to staging usually is, but this one is probably on the edge :D
 
-  2 packages built:
+From the CONTRIBUTING docs:
 
-- emacs-macport (emacs29-macport)
-- emacs28-macport
+> As a rule of thumb, if the number of rebuilds is over 500, it can be considered a mass rebuild.
+
+If you agree, I think we can go ahead and merge this.

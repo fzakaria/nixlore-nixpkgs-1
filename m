@@ -1,29 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filterpath: init at 1.0.1
-Date: Sat, 18 May 2024 12:08:21 +0000
-Message-ID: <311898.rc1605778000@nixpkgs.nixlore.dev>
-In-Reply-To: <311898.rc1605314778@nixpkgs.nixlore.dev>
-References: <311898@nixpkgs.nixlore.dev> <311898.rc1605314778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: Fix build on native FreeBSD
+Date: Sat, 18 May 2024 12:15:12 +0000
+Message-ID: <311788.rc1605779178@nixpkgs.nixlore.dev>
+In-Reply-To: <311788.patch.f31f33987b20@nixpkgs.nixlore.dev>
+References: <311788@nixpkgs.nixlore.dev> <311788.patch.f31f33987b20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311898#discussion_r1605778000
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311788#discussion_r1605779178
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/filterpath/package.nix b/pkgs/by-name/fi/filterpath/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    owner = "Sigmanificient";
-> +    repo = "filterpath";
-> +    rev = finalAttrs.version;
-> +    hash = "sha256-vagIImWQQRigMYW12lw+Eg37JJ2yO/V5jq4wD3q4yy8=";
-> +  };
-> +
-> +  makeFlags = [
-> +    "CC=${stdenv.cc}/bin/cc"
+> diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+> @@ -63,7 +63,8 @@ stdenv.mkDerivation {
+>    installFlags = [ "TEXMF=$(out)/texmf-dist" ];
+>    installTargets = [ "install" "install-tex" ];
+>  
+> -  nativeCheckInputs = [ procps ];
+> +  nativeCheckInputs = [ procps ]
+> +    ++ optional stdenv.buildPlatform.isFreeBSD [ freebsd.locale ];
 
-> I think it may be better to use `lib.getExe`
-
-No. It's `stdenv.buildPlatform.cc`, which should already be provided in stdenv.
+this looks like it should use `optionals` not `optional`

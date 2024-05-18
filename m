@@ -1,32 +1,33 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] WIP xtensor: always compile with xsimd - use ofborg to test
-Date: Sat, 18 May 2024 21:33:11 +0000
-Message-ID: <312745.patch.5f237d4b8f9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] xtensor: always build tests
+Date: Sat, 18 May 2024 21:33:12 +0000
+Message-ID: <312745.patch.d17ac4036c41@nixpkgs.nixlore.dev>
 In-Reply-To: <312745@nixpkgs.nixlore.dev>
 References: <312745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312745/commits/5f237d4b8f9b298f62a6d65846fbcff1eacb4029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312745/commits/d17ac4036c41deae2812264aa08f70dd0f77cab7
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/xtensor/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/libraries/xtensor/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/xtensor/default.nix b/pkgs/development/libraries/xtensor/default.nix
-index 974fb822a592..0757341fc42e 100644
+index 0757341fc42e..03ac85418710 100644
 --- a/pkgs/development/libraries/xtensor/default.nix
 +++ b/pkgs/development/libraries/xtensor/default.nix
-@@ -27,9 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
-   propagatedBuildInputs = [
-     nlohmann_json
-     xtl
--  ] ++ lib.optionals (!(stdenv.isAarch64 && stdenv.isLinux)) [
--    # xsimd support is broken on aarch64-linux, see:
--    # https://github.com/xtensor-stack/xsimd/issues/945
-     xsimd
+@@ -31,7 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
+   cmakeFlags = [
+-    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck )
++    # Always build the tests, even if not running them, because testing whether
++    # they can be built is a test in itself.
++    (lib.cmakeBool "BUILD_TESTS" true)
+     (lib.cmakeBool "XTENSOR_ENABLE_ASSERT" enableAssertions)
+     (lib.cmakeBool "XTENSOR_CHECK_DIMENSION" enableBoundChecks)
+   ];

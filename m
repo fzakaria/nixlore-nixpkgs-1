@@ -1,78 +1,51 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] WIP xsimd: bring back gamma test disabling patch
-Date: Sat, 18 May 2024 21:33:15 +0000
-Message-ID: <312745.patch.b97d187f2e76@nixpkgs.nixlore.dev>
-In-Reply-To: <312745@nixpkgs.nixlore.dev>
-References: <312745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] niri: 0.1.5 -> 0.1.6
+Date: Sat, 18 May 2024 21:37:52 +0000
+Message-ID: <312746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312745/commits/b97d187f2e7652c375009cbb8c6b2f9b4bdebf65
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312746
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xsimd/default.nix  |  5 +++
- .../xsimd/disable-test_error_gamma-test.patch | 36 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/libraries/xsimd/disable-test_error_gamma-test.patch
+## Description of changes
 
-diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
-index fc3be040da75..cd15281344b7 100644
---- a/pkgs/development/libraries/xsimd/default.nix
-+++ b/pkgs/development/libraries/xsimd/default.nix
-@@ -14,6 +14,11 @@ stdenv.mkDerivation (finalAttrs: {
-     rev = finalAttrs.version;
-     hash = "sha256-qElJYW5QDj3s59L3NgZj5zkhnUMzIP2mBa1sPks3/CE=";
-   };
-+  patches = [
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # https://github.com/xtensor-stack/xsimd/issues/807
-+    ./disable-test_error_gamma-test.patch
-+  ];
- 
-   nativeBuildInputs = [
-     cmake
-diff --git a/pkgs/development/libraries/xsimd/disable-test_error_gamma-test.patch b/pkgs/development/libraries/xsimd/disable-test_error_gamma-test.patch
-new file mode 100644
-index 000000000000..a7344d231b8d
---- /dev/null
-+++ b/pkgs/development/libraries/xsimd/disable-test_error_gamma-test.patch
-@@ -0,0 +1,36 @@
-+commit 3f751cef6b27ec13418a92c5b5f36b22bb5ffd55
-+Author: Doron Behar <doron.behar@gmail.com>
-+Date:   Tue Aug 1 13:24:34 2023 +0300
-+
-+    Darwin: Disable failing test from test_error_gamma.cpp
-+
-+diff --git a/test/test_error_gamma.cpp b/test/test_error_gamma.cpp
-+index 214cbb5..299e5b8 100644
-+--- a/test/test_error_gamma.cpp
-++++ b/test/test_error_gamma.cpp
-+@@ -131,25 +131,6 @@ struct error_gamma_test
-+             INFO("lgamma");
-+             CHECK_EQ(diff, 0);
-+         }
-+-#if !(XSIMD_WITH_AVX && !XSIMD_WITH_AVX2)
-+-
-+-        // tgamma (negative input)
-+-        {
-+-            std::transform(gamma_neg_input.cbegin(), gamma_neg_input.cend(), expected.begin(),
-+-                           [](const value_type& v)
-+-                           { return std::lgamma(v); });
-+-            batch_type in, out;
-+-            for (size_t i = 0; i < nb_input; i += size)
-+-            {
-+-                detail::load_batch(in, gamma_neg_input, i);
-+-                out = lgamma(in);
-+-                detail::store_batch(out, res, i);
-+-            }
-+-            size_t diff = detail::get_nb_diff(res, expected);
-+-            INFO("lgamma (negative input)");
-+-            CHECK_EQ(diff, 0);
-+-        }
-+-#endif
-+     }
-+ };
-+ 
+https://github.com/YaLTeR/niri/releases/tag/v0.1.6
+
+I also removed the `libclang` parameter from the closure, since it was unused.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312746
+base-commit: 8ee3dcb13c44ec3d72c338a504b08669a0e832f4

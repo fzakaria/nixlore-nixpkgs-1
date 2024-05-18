@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libreoffice-still: 7.5.9.2 -> 7.6.5.2, libreoffice-fresh: 7.6.4.1 -> 24.2.0.3, libreoffice-bin: 7.6.4 -> 7.6.5
-Date: Mon, 13 May 2024 04:54:36 +0000
-Message-ID: <292204.c2106653830@nixpkgs.nixlore.dev>
-In-Reply-To: <292204@nixpkgs.nixlore.dev>
-References: <292204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: allow selecting qt5 or 6 and gtk3 or 4
+Date: Sat, 18 May 2024 10:06:16 +0000
+Message-ID: <292148.closed.1716026776@nixpkgs.nixlore.dev>
+In-Reply-To: <292148@nixpkgs.nixlore.dev>
+References: <292148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292204#issuecomment-2106653830
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148
+X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping this, we probably don't want to ship 24.05 with an ancient Libreoffice...
+Closed without merging.

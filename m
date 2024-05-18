@@ -1,23 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coreutils: Fix build on native FreeBSD
-Date: Sat, 18 May 2024 09:05:20 +0000
-Message-ID: <311764.rc1605724154@nixpkgs.nixlore.dev>
-In-Reply-To: <311764.rc1605690570@nixpkgs.nixlore.dev>
-References: <311764@nixpkgs.nixlore.dev> <311764.rc1605690570@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
+Date: Sat, 18 May 2024 09:28:39 +0000
+Message-ID: <311912.c2118734966@nixpkgs.nixlore.dev>
+In-Reply-To: <311912@nixpkgs.nixlore.dev>
+References: <311912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1605724154
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2118734966
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -16,7 +16,7 @@
->  , minimal ? true
->  , withOpenssl ? !minimal, openssl
->  , withPrefix ? false
-> -, singleBinary ? "symlinks" # you can also pass "shebangs" or false
-> +, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
+This fix, just like what I have in mind, requires a full rebuild of all Haskell packages. Given how close 24.05 is, we shouldn't unnecessarily cause these multi-day rebuilds to avoid delays.
 
-I guess it probably got held for moderation/spam review then?  You could mention the message ID and date of the message, and then if it ever does show up it'll be findable.
+I'm currently in the process of confirming that my change idea is sound. The quickest way for any of these changes to land is to batch it with the rebuild #312133 will cause either way (Hydra is kinda busy at the moment), so it won't necessarily go any quicker.
+
+The problem is easy to work around, so I don't think it's too urgent.

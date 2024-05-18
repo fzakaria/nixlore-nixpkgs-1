@@ -1,19 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Elian Doran" <contact@eliandoran.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.summarytools: 0.2.3 -> 0.3.0
+Subject: [PATCH 1/4] nym: fix build on darwin
 Date: Sat, 18 May 2024 18:03:37 +0000
-Message-ID: <312594.r2064825960@nixpkgs.nixlore.dev>
-In-Reply-To: <312594@nixpkgs.nixlore.dev>
-References: <312594@nixpkgs.nixlore.dev>
+Message-ID: <312711.patch.1fe5e14323dc@nixpkgs.nixlore.dev>
+In-Reply-To: <312711@nixpkgs.nixlore.dev>
+References: <312711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312594#pullrequestreview-2064825960
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312711/commits/1fe5e14323dcdcf67d79cb57fc2f3f8e408af35b
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32999844a62b..baf859c834d0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11187,7 +11187,7 @@ with pkgs;
+ 
+   nylon = callPackage ../tools/networking/nylon { };
+ 
+-  nym = callPackage ../applications/networking/nym {
++  nym = darwin.apple_sdk_11_0.callPackage ../applications/networking/nym {
+     inherit (darwin.apple_sdk.frameworks) Security CoreServices;
+   };
+ 

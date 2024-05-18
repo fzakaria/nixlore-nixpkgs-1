@@ -1,15 +1,19 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: init at 8.2-unstable-2024-04-30
-Date: Sat, 18 May 2024 02:38:27 +0000
-Message-ID: <312338.c2118607509@nixpkgs.nixlore.dev>
-In-Reply-To: <312338@nixpkgs.nixlore.dev>
-References: <312338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apgdiff: build from source
+Date: Sat, 18 May 2024 02:55:02 +0000
+Message-ID: <312547.c2118611409@nixpkgs.nixlore.dev>
+In-Reply-To: <312547@nixpkgs.nixlore.dev>
+References: <312547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#issuecomment-2118607509
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312547#issuecomment-2118611409
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant, has been done, please check if I did the inherit part correctly, thank you very much in advance :pray:
+Result of `nixpkgs-review pr 312547` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- apgdiff

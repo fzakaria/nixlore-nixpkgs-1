@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Darkflicker" <Darkflicker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `services.rsyncd.port` doesn't change the port
-Date: Sat, 18 May 2024 14:30:59 +0000
-Message-ID: <304293.c2118841988@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 17:50:13 +0000
+Message-ID: <304293.c2118900064@nixpkgs.nixlore.dev>
 In-Reply-To: <304293@nixpkgs.nixlore.dev>
 References: <304293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304293#issuecomment-2118841988
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304293#issuecomment-2118900064
+X-GitHub-Login: Darkflicker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry thanks for the info
-
-i guess we should be taking this issue upstream
-
-@Darkflicker are you still interested in this? are you able to take this upstream?
+Ok, I can confirm that it works as expected when `[global]` is omitted as mentioned by @xzfc. @aanderse this is not an upstream bug, rather, the manpage quoted by @ehmry is wrong. The ini file generation needs fixing. Maybe we could implement @xzfc's fix?

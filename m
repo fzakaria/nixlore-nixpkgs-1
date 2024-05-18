@@ -1,19 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.6.8 -> 0.6.9
-Date: Sat, 18 May 2024 22:03:24 +0000
-Message-ID: <312645.r2064954332@nixpkgs.nixlore.dev>
-In-Reply-To: <312645@nixpkgs.nixlore.dev>
-References: <312645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] WIP: Many xtensor stack updates
+Date: Sat, 18 May 2024 22:10:57 +0000
+Message-ID: <312745.c2119015570@nixpkgs.nixlore.dev>
+In-Reply-To: <312745@nixpkgs.nixlore.dev>
+References: <312745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312645#pullrequestreview-2064954332
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312745#issuecomment-2119015570
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ofborg build xsimd
 
-Build and passthru.tests work on aarch64-darwin and x86_64-linux :+1: .
-
-Reviewed-by: tricktron <tricktron@users.noreply.github.com>
+@ofborg build xtensor

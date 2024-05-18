@@ -1,83 +1,54 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpftop: 0.4.2 -> 0.5.1
-Date: Sat, 18 May 2024 14:43:08 +0000
-Message-ID: <312682.patch.050424e840d7@nixpkgs.nixlore.dev>
-In-Reply-To: <312682@nixpkgs.nixlore.dev>
-References: <312682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] netcdffortran: fix darwin build
+Date: Sat, 18 May 2024 14:43:28 +0000
+Message-ID: <312683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312682/commits/050424e840d7b640101283d5e554bf87ef114570
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312683
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bp/bpftop/package.nix | 36 ++++++++++++++++--------------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/bp/bpftop/package.nix b/pkgs/by-name/bp/bpftop/package.nix
-index 9dc4f4df1971..dd8168868efb 100644
---- a/pkgs/by-name/bp/bpftop/package.nix
-+++ b/pkgs/by-name/bp/bpftop/package.nix
-@@ -1,24 +1,27 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, pkg-config
--, elfutils
--, zlib
--, libbpf
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  elfutils,
-+  zlib,
-+  libbpf,
-+  clangStdenv,
- }:
--
--rustPlatform.buildRustPackage rec {
-+let
-   pname = "bpftop";
--  version = "0.4.2";
--
-+  version = "0.5.1";
-+in
-+rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } {
-+  inherit pname version;
-   src = fetchFromGitHub {
-     owner = "Netflix";
-     repo = "bpftop";
--    rev = "v${version}";
--    hash = "sha256-zYCv3L+xDFAJ4Wo9xwfHJrqPQUv5KiFDbhCdC1Z6qNo=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-CSQfg0JuWm0CFyC4eXxn7eSyKIu0gKAqgiQT64tgnDI=";
-   };
- 
--  cargoHash = "sha256-6uPfMxjSrSGrAgJcvzTY/i1ckoW/wIi7D5noOafCvZE=";
-+  cargoHash = "sha256-Hg763Zy5KRZqEDoasoDScZGAPb1ABRp+LI1c7IYJNf0=";
- 
-   buildInputs = [
-     elfutils
-@@ -26,9 +29,7 @@ rustPlatform.buildRustPackage rec {
-     zlib
-   ];
- 
--  nativeBuildInputs = [
--    pkg-config
--  ];
-+  nativeBuildInputs = [ pkg-config ];
- 
-   meta = {
-     description = "A dynamic real-time view of running eBPF programs";
-@@ -36,6 +37,7 @@ rustPlatform.buildRustPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       _0x4A6F
-+      luftmensch-luftmensch
-       mfrw
-     ];
-     mainProgram = "bpftop";
+Package would fail initially with:
+```
+ld: framework not found CoreServices
+collect2: error: ld returned 1 exit status
+```
+`NIX_LGFLAGS` is needed as per https://github.com/NixOS/nixpkgs/pull/41914.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312683
+base-commit: 04496f014fcf27fdcede464d5de8558e12b5710c

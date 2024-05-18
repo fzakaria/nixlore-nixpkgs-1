@@ -1,15 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.raincloudy [upstream?]
-Date: Sat, 18 May 2024 19:10:02 +0000
-Message-ID: <312391.closed.1716059402@nixpkgs.nixlore.dev>
-In-Reply-To: <312391@nixpkgs.nixlore.dev>
-References: <312391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] The great python3.8 purge [1] (python == 3.5)
+Date: Sat, 18 May 2024 20:00:51 +0000
+Message-ID: <312552.rc1605889751@nixpkgs.nixlore.dev>
+In-Reply-To: <312552.patch.1c430ea915e7@nixpkgs.nixlore.dev>
+References: <312552@nixpkgs.nixlore.dev> <312552.patch.1c430ea915e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312552#discussion_r1605889751
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/lz4/default.nix b/pkgs/development/python-modules/lz4/default.nix
+> @@ -15,8 +14,6 @@ buildPythonPackage rec {
+>    version = "4.3.3";
+>    pyproject = true;
+>  
+> -  disabled = pythonOlder "3.5";
+
+https://github.com/python-lz4/python-lz4/blob/v4.3.3/setup.py#L174

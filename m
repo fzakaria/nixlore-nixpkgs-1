@@ -1,19 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python312Packages.jupyterlab No module named ipykernel_launcher with nix shell
-Date: Fri, 17 May 2024 23:53:29 +0000
-Message-ID: <312487.c2118501018@nixpkgs.nixlore.dev>
-In-Reply-To: <312487@nixpkgs.nixlore.dev>
-References: <312487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-pijulius: init at 8.2-unstable-2024-04-30
+Date: Sat, 18 May 2024 00:01:50 +0000
+Message-ID: <312338.rc1605620531@nixpkgs.nixlore.dev>
+In-Reply-To: <312338.rc1605105218@nixpkgs.nixlore.dev>
+References: <312338@nixpkgs.nixlore.dev> <312338.rc1605105218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312487#issuecomment-2118501018
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#discussion_r1605620531
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for your report!
+> diff --git a/pkgs/by-name/pi/picom-pijulius/package.nix b/pkgs/by-name/pi/picom-pijulius/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +      repo = "picom";
+> +      rev = "e7b14886ae644aaa657383f7c4f44be7797fd5f6";
+> +      hash = "sha256-YQVp5HicO+jbvCYSY+hjDTnXCU6aS3aCvbux6NFcJ/Y=";
+> +    };
+> +
+> +    buildInputs = previousAttrs.buildInputs ++ [ pcre ];
+> +
+> +    meta = with lib; {
 
-Since `jupyterlab` is a Python library/application, you need to create an environment like `nix-shell -p 'python312.withPackages (ps: with ps; [ jupyterlab ])' --run 'jupyter lab'`.
-See the following section for more information.
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#user-guide-user-guide
+`previousAttrs.meta` would be wrong, as `meta.position` for example would point at the original package. better to `inherit` only the specific attrs that are needed.

@@ -1,29 +1,17 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] picom-pijulius: init at 8.2-unstable-2024-04-30
-Date: Sat, 18 May 2024 00:07:14 +0000
-Message-ID: <312338.rc1605621781@nixpkgs.nixlore.dev>
-In-Reply-To: <312338.patch.b537d168222d@nixpkgs.nixlore.dev>
-References: <312338@nixpkgs.nixlore.dev> <312338.patch.b537d168222d@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 00:07:47 +0000
+Message-ID: <312338.r2064499674@nixpkgs.nixlore.dev>
+In-Reply-To: <312338@nixpkgs.nixlore.dev>
+References: <312338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#discussion_r1605621781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312338#pullrequestreview-2064499674
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/picom-pijulius/package.nix b/pkgs/by-name/pi/picom-pijulius/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +      rev = "e7b14886ae644aaa657383f7c4f44be7797fd5f6";
-> +      hash = "sha256-YQVp5HicO+jbvCYSY+hjDTnXCU6aS3aCvbux6NFcJ/Y=";
-> +    };
-> +
-> +    buildInputs = previousAttrs.buildInputs ++ [ pcre ];
-> +
-> +    meta = with lib; {
-> +      description = "Pijuliu's picom fork";
+Changes requested.
 
-```suggestion
-      description = "Pijulius's picom fork with extensive animation support";
-```
+Thank you for the contribution! Some feedback below:

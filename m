@@ -1,61 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.google-nest-sdm: 3.0.4 -> 4.0.0
-Date: Sat, 18 May 2024 20:28:53 +0000
-Message-ID: <312737.patch.56164815432b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.google-nest-sdm: format with nixfmt
+Date: Sat, 18 May 2024 20:28:54 +0000
+Message-ID: <312737.patch.2e61d5f43a54@nixpkgs.nixlore.dev>
 In-Reply-To: <312737@nixpkgs.nixlore.dev>
 References: <312737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312737/commits/56164815432be1e6eacff20e66da646566af142d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312737/commits/2e61d5f43a549607ca0e10c3922d9e1c76914ade
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/allenporter/python-google-nest-sdm/releases/tag/4.0.0
 ---
- .../python-modules/google-nest-sdm/default.nix         | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../google-nest-sdm/default.nix               | 39 +++++++++----------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
-index 2fb82e23543f..1974db920c50 100644
+index 1974db920c50..9aa90dc79d74 100644
 --- a/pkgs/development/python-modules/google-nest-sdm/default.nix
 +++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
-@@ -6,7 +6,7 @@
- , google-auth
- , google-auth-oauthlib
- , google-cloud-pubsub
--, pydantic
-+, mashumaro
- , pytest-aiohttp
- , pytest-asyncio
- , pytestCheckHook
-@@ -17,16 +17,16 @@
+@@ -1,18 +1,19 @@
+-{ lib
+-, aiohttp
+-, buildPythonPackage
+-, coreutils
+-, fetchFromGitHub
+-, google-auth
+-, google-auth-oauthlib
+-, google-cloud-pubsub
+-, mashumaro
+-, pytest-aiohttp
+-, pytest-asyncio
+-, pytestCheckHook
+-, pythonOlder
+-, requests-oauthlib
+-, setuptools
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  coreutils,
++  fetchFromGitHub,
++  google-auth,
++  google-auth-oauthlib,
++  google-cloud-pubsub,
++  mashumaro,
++  pytest-aiohttp,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  requests-oauthlib,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "google-nest-sdm";
--  version = "3.0.4";
-+  version = "4.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.10";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "allenporter";
-     repo = "python-google-nest-sdm";
-     rev = "refs/tags/${version}";
--    hash = "sha256-zYHrS9y15dcyDhOoky7sB2BYkpTL3PoyNbNewKKl19E=";
-+    hash = "sha256-6I1iMu3YbWtBk/PwrX29lY7avCFq4VTwUTC23mcHtw4=";
+@@ -29,9 +30,7 @@ buildPythonPackage rec {
+     hash = "sha256-6I1iMu3YbWtBk/PwrX29lY7avCFq4VTwUTC23mcHtw4=";
    };
  
-   build-system = [
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     google-auth
-     google-auth-oauthlib
-     google-cloud-pubsub
--    pydantic
-+    mashumaro
-     requests-oauthlib
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     aiohttp
+@@ -51,9 +50,7 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
+-  pythonImportsCheck = [
+-    "google_nest_sdm"
+-  ];
++  pythonImportsCheck = [ "google_nest_sdm" ];
+ 
+   disabledTests = [
+     "test_clip_preview_transcode"

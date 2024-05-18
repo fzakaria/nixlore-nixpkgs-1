@@ -1,15 +1,2138 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] mesa: default to Apple libGL on Darwin
-Date: Sat, 18 May 2024 11:41:42 +0000
-Message-ID: <290421.c2118794192@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 16:57:40 +0000
+Message-ID: <290421.c2118879758@nixpkgs.nixlore.dev>
 In-Reply-To: <290421@nixpkgs.nixlore.dev>
 References: <290421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421#issuecomment-2118794192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290421#issuecomment-2118879758
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, update on this: whatever happened in Qt in the meantime fixed the lrelease crashes, so we should be _largely_ unblocked here. I'm running nixpkgs-review on the community builder and will post results here, but right now I'm looking at ~100-200 projected total failures, and most of them seem unrelated to this change.
+Result of `nixpkgs-review pr 290421` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  903 packages marked as broken and skipped:
+
+- _64gram
+- adwaita-qt6
+- adwaita-qt6.dev
+- airshipper
+- ajour
+- almanah
+- anilibria-winmaclinux
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- anyrun
+- arcan
+- ares
+- avogadro2
+- balsa
+- baresip
+- blender-hip
+- bluefish
+- blur-effect
+- boatswain
+- caffe
+- caffe.bin
+- caffeWithCuda
+- caffeWithCuda.bin
+- calibre
+- cambalache
+- cardboard
+- cardboard.dev
+- cardboard.lib
+- cardboard.man
+- cardinal
+- cdogs-sdl
+- chipmunk
+- chromium-bsu
+- clipqr
+- colloid-gtk-theme
+- colloid-kde
+- colloid-kde.sddm
+- connman_dmenu
+- contrast
+- coq_8_10
+- cpupower-gui
+- cudaPackages_10.saxpy
+- curv
+- cutterPlugins.rz-ghidra
+- dasher
+- dbmonster
+- dbus-test-runner
+- delayarchitect
+- desmume
+- dino
+- distccStdenv
+- dolphin-emu-primehack
+- dumb
+- dwl
+- dwl.man
+- electron-fiddle
+- emacsPackages.ac-mozc
+- emacsPackages.mozc
+- emacsPackages.mozc-cand-posframe
+- emacsPackages.mozc-im
+- emacsPackages.mozc-popup
+- emacsPackages.mozc-temp
+- entangle
+- equilux-theme
+- esshader
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- eww
+- exaile
+- experienced-pixel-dungeon
+- faba-icon-theme
+- farge
+- febio-studio
+- fff
+- fgallery
+- firefoxpwa
+- flent
+- flent.dist
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- fluent-gtk-theme
+- folks
+- folks.dev
+- folks.devdoc
+- font-config-info
+- font-manager
+- fontpreview
+- fooyin
+- fox_1_6
+- free42
+- fsearch
+- g2o
+- g2o.dev
+- gcr_4
+- gcr_4.bin
+- gcr_4.dev
+- gcr_4.devdoc
+- gcstar
+- gdtoolkit
+- gdtoolkit.dist
+- gedit
+- gedit.devdoc
+- geoclue2-with-demo-agent
+- geoclue2-with-demo-agent.dev
+- geoclue2-with-demo-agent.devdoc
+- gimp-with-plugins
+- gjs
+- gjs.dev
+- gjs.installedTests
+- glade
+- glslviewer
+- gmetronome
+- gnome-hexgl
+- gnome-online-accounts
+- gnome-online-accounts.dev
+- gnome-podcasts
+- gnome-recipes
+- gnome.evolution-data-server
+- gnome.evolution-data-server.dev
+- gnome.gnome-calendar
+- gnome.gnome-maps
+- gnome.gnome-music
+- gnome.gnome-weather
+- gnome.gvfs
+- gnome.nautilus-python
+- gnome.nautilus-python.dev
+- gnome.nautilus-python.devdoc
+- gnome.nautilus-python.doc
+- gnomecast
+- gnomecast.dist
+- gnonograms
+- gnucash
+- gnumeric
+- gnunet-gtk
+- goldendict
+- gplates
+- gpxsee-qt6
+- graphia
+- graphite-gtk-theme
+- graphite-kde-theme
+- grilo-plugins
+- grimblast
+- gruvbox-dark-icons-gtk
+- gruvbox-gtk-theme
+- gscan2pdf
+- gscan2pdf.man
+- gspeech
+- gspeech.dist
+- gssdp-tools
+- gst123
+- gthree
+- gthree.dev
+- gthree.devdoc
+- gtk-frdp
+- gtkradiant
+- gtksheet
+- gupnp-tools
+- handbrake
+- havoc
+- hivelytracker
+- hyprpaper
+- hyprpicker
+- i3
+- i3-balance-workspace
+- i3-balance-workspace.dist
+- i3-rounded
+- i3a
+- i3a.dist
+- i3lock-blur
+- i3lock-color
+- ibus-engines.libthai
+- ifcopenshell
+- indi-full
+- inkscape-extensions.silhouette
+- inkscape-extensions.silhouette.dist
+- inochi-creator
+- inochi-session
+- javaPackages.openjfx17
+- javaPackages.openjfx19
+- javaPackages.openjfx20
+- javaPackages.openjfx21
+- javaPackages.openjfx22
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jfsw
+- kaffeine
+- kanagawa-gtk-theme
+- kdePackages.packagekit-qt
+- kdePackages.qscintilla
+- kdePackages.qtwayland
+- kdePackages.qtwayland.dev
+- keepass
+- kemai
+- keylight-controller-mschneider82
+- ki
+- ki.dist
+- kicad
+- kicad-small
+- kicad-testing
+- kicad-testing-small
+- kicad-unstable
+- kicad-unstable-small
+- kitti3
+- kitti3.dist
+- kiwitalk
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.joystick
+- kodiPackages.libretro
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.pvr-vdr-vnsi
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-rar
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-fishbmc
+- kodiPackages.visualization-goom
+- kodiPackages.visualization-matrix
+- kodiPackages.visualization-pictureit
+- kodiPackages.visualization-projectm
+- kodiPackages.visualization-shadertoy
+- kodiPackages.visualization-spectrum
+- kodiPackages.visualization-starburst
+- kodiPackages.visualization-waveform
+- komikku
+- kotatogram-desktop
+- kphotoalbum
+- krunner-pass
+- krunner-translator
+- ktailctl
+- labelle
+- labelle.dist
+- labplot
+- labwc
+- labwc-tweaks
+- labwc.man
+- latte-dock
+- layan-kde
+- ledfx
+- ledfx.dist
+- libav
+- libav.bin
+- libav.dev
+- libav_0_8
+- libav_0_8.bin
+- libav_0_8.dev
+- libav_11
+- libav_11.bin
+- libav_11.dev
+- libav_12
+- libav_12.bin
+- libav_12.dev
+- libpeas2
+- libpeas2.dev
+- libpeas2.devdoc
+- libqtdbusmock
+- libqtdbustest
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-supafaust
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.bsnes-mercury-balanced
+- libretro.bsnes-mercury-performance
+- libretro.citra
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.dosbox-pure
+- libretro.easyrpg
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.fceumm
+- libretro.fmsx
+- libretro.freeintv
+- libretro.fuse
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.melonds
+- libretro.mesen
+- libretro.mesen-s
+- libretro.meteor
+- libretro.mgba
+- libretro.mrboom
+- libretro.mupen64plus
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.nxengine
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx-rearmed
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.puae
+- libretro.quicknes
+- libretro.same_cdi
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2005-plus
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.swanstation
+- libretro.tgbdual
+- libretro.thepowdertoy
+- libretro.tic80
+- libretro.twenty-fortyeight
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- libsForQt5.alkimia
+- libsForQt5.arianna
+- libsForQt5.bismuth
+- libsForQt5.falkon
+- libsForQt5.kdelibs4support
+- libsForQt5.kdelibs4support.dev
+- libsForQt5.kpurpose
+- libsForQt5.kpurpose.bin
+- libsForQt5.kpurpose.dev
+- libsForQt5.krohnkite
+- libsForQt5.krunner
+- libsForQt5.krunner.bin
+- libsForQt5.krunner.dev
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kzones
+- libsForQt5.lightly
+- libsForQt5.packagekit-qt
+- libsForQt5.parachute
+- libsForQt5.plasma-applet-caffeine-plus
+- libsForQt5.plasma-framework
+- libsForQt5.plasma-framework.bin
+- libsForQt5.plasma-framework.dev
+- libsForQt5.polonium
+- libsForQt5.tokodon
+- libva
+- libva-utils
+- libva.dev
+- libva1
+- libva1.dev
+- lightly-boehs
+- lightly-qt
+- linux-wifi-hotspot
+- liquidsoap
+- litebrowser
+- lomiri.gmenuharness
+- lomiri.suru-icon-theme
+- lorien
+- lounge-gtk-theme
+- loupe
+- lua52Packages.nfd
+- lua53Packages.nfd
+- lua54Packages.nfd
+- luaPackages.nfd
+- luakit
+- ludusavi
+- lumina.lumina
+- lxqt.libdbusmenu-lxqt
+- lxqt.libfm-qt
+- lxqt.libfm-qt_1_4
+- lxqt.libsysstat
+- lxqt.lximage-qt
+- lxqt.lxqt-archiver
+- lxqt.obconf-qt
+- lxqt.pcmanfm-qt
+- maia-icon-theme
+- maim
+- malcontent-ui
+- malcontent-ui.dev
+- malcontent-ui.lib
+- mame
+- mame-tools
+- mame-tools.tools
+- mame.tools
+- manim
+- manim-slides
+- manim-slides.dist
+- manim.dist
+- master_me
+- mate.atril
+- mate.caja
+- mate.caja-extensions
+- mate.engrampa
+- mate.eom
+- mate.marco
+- mate.mate-control-center
+- mate.mate-icon-theme-faenza
+- mate.mate-indicator-applet
+- mate.mate-media
+- mate.mate-netbook
+- mate.mate-notification-daemon
+- mate.mate-panel
+- mate.mate-polkit
+- mate.mate-power-manager
+- mate.mate-screensaver
+- mate.mate-session-manager
+- mate.mate-settings-daemon
+- mate.mate-settings-daemon-wrapped
+- mate.mate-system-monitor
+- mate.mate-terminal
+- mate.mate-themes
+- mate.mate-user-guide
+- mate.mate-user-share
+- mate.mate-utils
+- mate.mate-wayland-session
+- mate.mozo
+- mate.pluma
+- mate.python-caja
+- materia-theme
+- mcrl2
+- mesa-demos
+- microdnf
+- miniaudicle
+- mnemosyne
+- mnemosyne.dist
+- mojave-gtk-theme
+- mpc-qt
+- mpvScripts.convert
+- mupdf_1_17
+- mupdf_1_17.bin
+- mupdf_1_17.dev
+- mupdf_1_17.doc
+- mupdf_1_17.man
+- muso
+- napari
+- napari.dist
+- networkmanager_dmenu
+- newsflash
+- nheko
+- nightfox-gtk-theme
+- nordic
+- nordic.sddm
+- normcap
+- normcap.dist
+- ns-3
+- nulloy
+- nwg-wrapper
+- nwg-wrapper.dist
+- nyxt
+- oculante
+- olive-editor
+- onboard
+- onboard.dist
+- one-click-backup
+- onioncircuits
+- onioncircuits.dist
+- openjfx
+- openjfx17
+- openjfx19
+- openjfx20
+- openjfx21
+- openjfx22
+- openmsx
+- openscad-unstable
+- openspades
+- openvr
+- organicmaps
+- ostinato
+- ostree-rs-ext
+- oversteer
+- owncloud-client
+- pablodraw
+- packagekit
+- packagekit.dev
+- packagekit.devdoc
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- pass-wayland
+- passes
+- pcmanfm-qt
+- pcsxr
+- pdfpc
+- perl536Packages.Gtk3ImageView
+- perl536Packages.Gtk3ImageView.devdoc
+- perl536Packages.OpenGL
+- perl536Packages.OpenGL.devdoc
+- perl538Packages.Gtk3ImageView
+- perl538Packages.Gtk3ImageView.devdoc
+- perl538Packages.OpenGL
+- perl538Packages.OpenGL.devdoc
+- peruse
+- picard
+- picard.dist
+- piglit
+- pinentry-rofi
+- pithos
+- plasma-hud
+- plasma-pass
+- plasma5Packages.alkimia
+- plasma5Packages.arianna
+- plasma5Packages.bismuth
+- plasma5Packages.falkon
+- plasma5Packages.kdelibs4support
+- plasma5Packages.kdelibs4support.dev
+- plasma5Packages.kpurpose
+- plasma5Packages.kpurpose.bin
+- plasma5Packages.kpurpose.dev
+- plasma5Packages.krohnkite
+- plasma5Packages.krunner
+- plasma5Packages.krunner.bin
+- plasma5Packages.krunner.dev
+- plasma5Packages.kwin-dynamic-workspaces
+- plasma5Packages.kwin-tiling
+- plasma5Packages.kzones
+- plasma5Packages.lightly
+- plasma5Packages.packagekit-qt
+- plasma5Packages.parachute
+- plasma5Packages.plasma-applet-caffeine-plus
+- plasma5Packages.plasma-framework
+- plasma5Packages.plasma-framework.bin
+- plasma5Packages.plasma-framework.dev
+- plasma5Packages.polonium
+- plasma5Packages.tokodon
+- poedit
+- pomodoro-gtk
+- portablemc
+- portablemc.dist
+- portmod
+- portmod.dist
+- pragha
+- prismlauncher
+- prismlauncher-unwrapped
+- pspp
+- psst
+- pulseaudioFull
+- pulseaudioFull.dev
+- python311Packages.caffe
+- python311Packages.caffe.bin
+- python311Packages.caffeWithCuda
+- python311Packages.caffeWithCuda.bin
+- python311Packages.dogtail
+- python311Packages.dogtail.dev
+- python311Packages.dogtail.dist
+- python311Packages.dragonfly
+- python311Packages.dragonfly.dist
+- python311Packages.flet
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python311Packages.flet.dist
+- python311Packages.gbulb
+- python311Packages.gbulb.dist
+- python311Packages.i3ipc
+- python311Packages.i3ipc.dist
+- python311Packages.ifcopenshell
+- python311Packages.manim
+- python311Packages.manim-slides
+- python311Packages.manim-slides.dist
+- python311Packages.manim.dist
+- python311Packages.mkdocs-drawio-exporter
+- python311Packages.mkdocs-drawio-exporter.dist
+- python311Packages.moderngl-window
+- python311Packages.moderngl-window.dist
+- python311Packages.napari
+- python311Packages.napari.dist
+- python311Packages.paperwork-backend
+- python311Packages.paperwork-backend.dist
+- python311Packages.paperwork-shell
+- python311Packages.paperwork-shell.dist
+- python311Packages.pivy
+- python311Packages.pivy.dist
+- python311Packages.proton-vpn-killswitch-network-manager
+- python311Packages.proton-vpn-killswitch-network-manager.dist
+- python311Packages.proton-vpn-network-manager
+- python311Packages.proton-vpn-network-manager-openvpn
+- python311Packages.proton-vpn-network-manager-openvpn.dist
+- python311Packages.proton-vpn-network-manager.dist
+- python311Packages.py3status
+- python311Packages.py3status.dist
+- python311Packages.pyautogui
+- python311Packages.pyautogui.dist
+- python311Packages.pyglet
+- python311Packages.pyglet.dist
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.pyscreeze
+- python311Packages.pyscreeze.dist
+- python311Packages.python-vlc
+- python311Packages.python-vlc.dist
+- python311Packages.pytmx
+- python311Packages.pytmx.dist
+- python311Packages.pywebview
+- python311Packages.pywebview.dist
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python311Packages.shazamio
+- python311Packages.shazamio.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.xdot
+- python311Packages.xdot.dist
+- python312Packages.dogtail
+- python312Packages.dogtail.dev
+- python312Packages.dogtail.dist
+- python312Packages.dragonfly
+- python312Packages.dragonfly.dist
+- python312Packages.enamlx
+- python312Packages.enamlx.dist
+- python312Packages.flet
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist
+- python312Packages.flet.dist
+- python312Packages.gbulb
+- python312Packages.gbulb.dist
+- python312Packages.i3ipc
+- python312Packages.i3ipc.dist
+- python312Packages.ifcopenshell
+- python312Packages.manim
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.manim.dist
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+- python312Packages.pivy
+- python312Packages.pivy.dist
+- python312Packages.proton-vpn-killswitch-network-manager
+- python312Packages.proton-vpn-killswitch-network-manager.dist
+- python312Packages.proton-vpn-network-manager
+- python312Packages.proton-vpn-network-manager-openvpn
+- python312Packages.proton-vpn-network-manager-openvpn.dist
+- python312Packages.proton-vpn-network-manager.dist
+- python312Packages.py3status
+- python312Packages.py3status.dist
+- python312Packages.pyautogui
+- python312Packages.pyautogui.dist
+- python312Packages.pyglet
+- python312Packages.pyglet.dist
+- python312Packages.pyrender
+- python312Packages.pyrender.dist
+- python312Packages.pyscreeze
+- python312Packages.pyscreeze.dist
+- python312Packages.python-vlc
+- python312Packages.python-vlc.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- python312Packages.pywebview
+- python312Packages.pywebview.dist
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
+- python312Packages.shazamio
+- python312Packages.shazamio.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.xdot
+- python312Packages.xdot.dist
+- qMasterPassword
+- qMasterPassword-wayland
+- qogir-kde
+- qogir-theme
+- qownnotes
+- qt6.qtwayland
+- qt6.qtwayland.dev
+- qt6Packages.packagekit-qt
+- qt6Packages.qscintilla
+- qt6Packages.qtwayland
+- qt6Packages.qtwayland.dev
+- quodlibet
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-without-gst-plugins
+- quodlibet-without-gst-plugins.dist
+- quodlibet-without-gst-plugins.doc
+- quodlibet-xine
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- quodlibet-xine.dist
+- quodlibet-xine.doc
+- quodlibet.dist
+- quodlibet.doc
+- qv2ray
+- qxmledit
+- qxmledit.doc
+- rat-king-adventure
+- read-it-later
+- recapp
+- rednotebook
+- rednotebook.dist
+- retro-gtk
+- retroarch
+- retroarchBare
+- retroarchFull
+- reversal-icon-theme
+- rivercarro
+- rkpd2
+- rofi-menugen
+- rofi-screenshot
+- rootbar
+- rpiplay
+- rtfm
+- run-scaled
+- rustdesk
+- scenefx
+- setzer
+- sfxr
+- shaq
+- shaq.dist
+- shattered-pixel-dungeon
+- shorter-pixel-dungeon
+- shutter
+- skytemple
+- skytemple.dist
+- snapshot
+- snes9x-gtk
+- snixembed
+- sonobus
+- space-orbit
+- squirreldisk
+- streamdeck-ui
+- streamdeck-ui.dist
+- strongswanNM
+- sublime-music
+- sublime-music.dist
+- summoning-pixel-dungeon
+- surf
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-contrib.inactive-windows-transparency
+- sway-easyfocus
+- symbolic-preview
+- synapse
+- syncthing-tray
+- sysprof
+- sysprof.dev
+- sysprof.lib
+- systrayhelper
+- tailscale-systray
+- tauon
+- tests.cuda.cudaPackages_10.saxpy
+- tests.cuda.cudaPackages_10_0.saxpy
+- tests.cuda.cudaPackages_10_1.saxpy
+- tests.cuda.cudaPackages_10_2.saxpy
+- tests.cuda.cudaPackages_11_0.saxpy
+- tests.cuda.cudaPackages_11_1.saxpy
+- tests.cuda.cudaPackages_11_2.saxpy
+- tests.cuda.cudaPackages_11_3.saxpy
+- tev
+- tvheadend
+- tvheadend.man
+- udiskie
+- udiskie.dist
+- uget
+- uim
+- unbook
+- upnp-router-control
+- utterly-nord-plasma
+- variety
+- variety.dist
+- vimPlugins.stylish-nvim
+- vimix-gtk-themes
+- virt-manager-qt
+- virtscreen
+- virtscreen.dist
+- waffle
+- warp
+- waybox
+- wayfire
+- wayfirePlugins.firedecor
+- wayfirePlugins.focus-request
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wayfire-shadows
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- wayfirePlugins.wwp-switcher
+- webkitgtk
+- webkitgtk.dev
+- webkitgtk.devdoc
+- webkitgtk_4_1
+- webkitgtk_4_1.dev
+- webkitgtk_4_1.devdoc
+- webkitgtk_6_0
+- webkitgtk_6_0.dev
+- webkitgtk_6_0.devdoc
+- whitesur-gtk-theme
+- whitesur-kde
+- wio
+- wlogout
+- wlogout.man
+- wofi-emoji
+- xarcan
+- xarchiver
+- xdot
+- xdot.dist
+- xfce.xfce4-i3-workspaces-plugin
+- xfce.xfce4-sensors-plugin
+- xfce.xfce4-weather-plugin
+- xnec2c
+- xorg.xf86inputevdev
+- xorg.xf86inputevdev.dev
+- xorg.xf86inputjoystick
+- xorg.xf86inputlibinput
+- xorg.xf86inputlibinput.dev
+- xorg.xf86inputmouse
+- xorg.xf86inputsynaptics
+- xorg.xf86inputsynaptics.dev
+- xorg.xf86inputvoid
+- xorg.xf86videoamdgpu
+- xorg.xf86videoapm
+- xorg.xf86videoark
+- xorg.xf86videoast
+- xorg.xf86videoati
+- xorg.xf86videochips
+- xorg.xf86videocirrus
+- xorg.xf86videodummy
+- xorg.xf86videofbdev
+- xorg.xf86videogeode
+- xorg.xf86videoglide
+- xorg.xf86videoglint
+- xorg.xf86videoi128
+- xorg.xf86videoi740
+- xorg.xf86videomga
+- xorg.xf86videoneomagic
+- xorg.xf86videonewport
+- xorg.xf86videonouveau
+- xorg.xf86videonv
+- xorg.xf86videoomap
+- xorg.xf86videoopenchrome
+- xorg.xf86videoqxl
+- xorg.xf86videor128
+- xorg.xf86videorendition
+- xorg.xf86videos3virge
+- xorg.xf86videosavage
+- xorg.xf86videosis
+- xorg.xf86videosisusb
+- xorg.xf86videosuncg6
+- xorg.xf86videosunffb
+- xorg.xf86videosunleo
+- xorg.xf86videotdfx
+- xorg.xf86videotga
+- xorg.xf86videotrident
+- xorg.xf86videov4l
+- xorg.xf86videovboxvideo
+- xorg.xf86videovesa
+- xorg.xf86videovoodoo
+- xorg.xf86videowsfb
+- xorg.xf86videoxgi
+- xplorer
+- xscreensaver
+- xscreensaver.man
+- xsecurelock
+- yaup
+- yaxg
+- zapzap
+- zapzap.dist
+- zim
+- zim.dist
+- zluda
+- zrythm
+- zynaddsubfx
+- zynaddsubfx.doc
+
+  305 packages failed to build:
+
+- MIDIVisualizer
+- aegisub
+- aranym
+- aravis
+- aravis.bin
+- aravis.dev
+- aravis.lib
+- auto-multiple-choice
+- avisynthplus
+- aw-qt
+- aw-qt.dist
+- bambootracker-qt6
+- blender
+- bustle
+- buzztrax
+- bzflag
+- celeste
+- cinny-desktop
+- codeblocks
+- codeblocksFull
+- collision
+- colloid-icon-theme
+- controku
+- controku.dist
+- cutter
+- degate
+- dia
+- electrum
+- electrum.dist
+- elmerfem
+- emblem
+- ffmpeg-full (ffmpeg_6-full)
+- ffmpeg-full.bin (ffmpeg_6-full.bin)
+- ffmpeg-full.data (ffmpeg_6-full.data)
+- ffmpeg-full.dev (ffmpeg_6-full.dev)
+- ffmpeg-full.doc (ffmpeg_6-full.doc)
+- ffmpeg-full.lib (ffmpeg_6-full.lib)
+- ffmpeg-full.man (ffmpeg_6-full.man)
+- ffmpeg_4-full
+- ffmpeg_4-full.bin
+- ffmpeg_4-full.data
+- ffmpeg_4-full.dev
+- ffmpeg_4-full.doc
+- ffmpeg_4-full.lib
+- ffmpeg_4-full.man
+- ffmpeg_5-full
+- ffmpeg_5-full.bin
+- ffmpeg_5-full.data
+- ffmpeg_5-full.dev
+- ffmpeg_5-full.doc
+- ffmpeg_5-full.lib
+- ffmpeg_5-full.man
+- ffmpeg_7-full
+- ffmpeg_7-full.bin
+- ffmpeg_7-full.data
+- ffmpeg_7-full.dev
+- ffmpeg_7-full.doc
+- ffmpeg_7-full.lib
+- ffmpeg_7-full.man
+- ffsubsync
+- ffsubsync.dist
+- fox
+- foxtrotgps
+- framac
+- fretboard
+- gnome-obfuscate
+- gnome.gnome-font-viewer
+- gnome.vinagre
+- gnudatalanguage
+- gnuradio
+- gnuradio3_8
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.grnet
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.osmosdr.dev
+- gnuradio3_8Packages.rds
+- gnuradio3_9
+- gnuradio3_9Packages.grnet
+- gnuradio3_9Packages.osmosdr
+- gnuradio3_9Packages.osmosdr.dev
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- gobby
+- gonic
+- gossip
+- gpodder
+- gpsd
+- gramps
+- gramps.dist
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- gtkmm4
+- gtkmm4.dev
+- hackneyed
+- halloy
+- haskellPackages.gi-gdkx11
+- haskellPackages.gi-gdkx11.doc
+- haskellPackages.gi-gtkosxapplication
+- haskellPackages.gi-gtkosxapplication.doc
+- haskellPackages.gtk-traymanager
+- haskellPackages.gtk-traymanager.doc
+- haskellPackages.gtk3-mac-integration
+- haskellPackages.gtk3-mac-integration.data
+- haskellPackages.gtk3-mac-integration.doc
+- health
+- hikounomizu
+- homebank
+- hydrus
+- hydrus.doc
+- icon-library
+- image-roll
+- inkcut
+- inkcut.dist
+- inkscape-extensions.applytransforms
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- jellyfin
+- kdePackages.qtpbfimageplugin (qt6Packages.qtpbfimageplugin)
+- qt6.qtwebengine (kdePackages.qtwebengine ,qt6Packages.qtwebengine)
+- qt6.qtwebengine.dev (kdePackages.qtwebengine.dev ,qt6Packages.qtwebengine.dev)
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- lavalauncher
+- libdevil
+- libdevil.dev
+- librealsense-gui
+- librealsense-gui.dev
+- libsForQt5.libqglviewer (plasma5Packages.libqglviewer)
+- lsd2dsl
+- mikutter
+- minetest
+- minetest-touch
+- minetestclient
+- netsurf-browser (netsurf.browser)
+- notifymuch
+- notifymuch.dist
+- onionshare
+- onionshare-gui
+- onionshare-gui.dist
+- onionshare.dist
+- open-scq30
+- openusd
+- papers
+- papers.dev
+- papers.devdoc
+- pcsc-tools
+- perl536Packages.GooCanvas2
+- perl536Packages.GooCanvas2.devdoc
+- perl536Packages.GooCanvas2CairoTypes
+- perl536Packages.GooCanvas2CairoTypes.devdoc
+- perl536Packages.Gtk3
+- perl536Packages.Gtk3.devdoc
+- perl536Packages.Gtk3SimpleList
+- perl536Packages.Gtk3SimpleList.devdoc
+- perl538Packages.GooCanvas2
+- perl538Packages.GooCanvas2.devdoc
+- perl538Packages.GooCanvas2CairoTypes
+- perl538Packages.GooCanvas2CairoTypes.devdoc
+- perl538Packages.Gtk3
+- perl538Packages.Gtk3.devdoc
+- perl538Packages.Gtk3SimpleList
+- perl538Packages.Gtk3SimpleList.devdoc
+- plots
+- plots.dist
+- private-gpt
+- private-gpt.dist
+- profanity
+- prs
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.auditok
+- python311Packages.auditok.dist
+- python311Packages.enamlx
+- python311Packages.enamlx.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.goocalendar
+- python311Packages.goocalendar.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python311Packages.graph-tool
+- python311Packages.heudiconv
+- python311Packages.heudiconv.dist
+- python311Packages.inkex
+- python311Packages.inkex.dist
+- python311Packages.kicad
+- python311Packages.napari-svg
+- python311Packages.napari-svg.dist
+- python311Packages.niworkflows
+- python311Packages.niworkflows.dist
+- python311Packages.openusd
+- python311Packages.pcbnewtransition
+- python311Packages.pcbnewtransition.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pydub
+- python311Packages.pydub.dist
+- python311Packages.pygtkspellcheck
+- python311Packages.pygtkspellcheck.dist
+- python311Packages.pyqt6-webengine
+- python311Packages.pyqt6-webengine.dev
+- python311Packages.pyqt6-webengine.dist
+- python311Packages.pythonocc-core
+- python311Packages.speechbrain
+- python311Packages.speechbrain.dist
+- svg2tikz (python311Packages.svg2tikz)
+- svg2tikz.dist (python311Packages.svg2tikz.dist)
+- python311Packages.torch-audiomentations
+- python311Packages.torch-audiomentations.dist
+- python311Packages.torch-pitch-shift
+- python311Packages.torch-pitch-shift.dist
+- python311Packages.torchaudio
+- python311Packages.torchaudio.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.auditok
+- python312Packages.auditok.dist
+- python312Packages.goocalendar
+- python312Packages.goocalendar.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.graph-tool
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python312Packages.inkex
+- python312Packages.inkex.dist
+- python312Packages.napari-svg
+- python312Packages.napari-svg.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.pydub
+- python312Packages.pydub.dist
+- python312Packages.pygtkspellcheck
+- python312Packages.pygtkspellcheck.dist
+- python312Packages.pyqt6-webengine
+- python312Packages.pyqt6-webengine.dev
+- python312Packages.pyqt6-webengine.dist
+- python312Packages.pythonocc-core
+- python312Packages.speechbrain
+- python312Packages.speechbrain.dist
+- python312Packages.sphinxcontrib-wavedrom
+- python312Packages.sphinxcontrib-wavedrom.dist
+- python312Packages.svg2tikz
+- python312Packages.svg2tikz.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torch-pitch-shift
+- python312Packages.torch-pitch-shift.dist
+- python312Packages.torchaudio
+- python312Packages.torchaudio.dist
+- python312Packages.xcffib
+- python312Packages.xcffib.dist
+- python312Packages.xpybutil
+- python312Packages.xpybutil.dist
+- qlog
+- quassel
+- quasselClient
+- quaternion (quaternion-qt6)
+- qutebrowser
+- qutebrowser.dist
+- retext
+- retext.dist
+- rnnoise-plugin
+- rnote
+- slurp
+- spacenav-cube-example
+- stellarium
+- syncthingtray
+- szyszka
+- tests.pkg-config.defaultPkgConfigPackages.IL
+- tidal-dl
+- tidal-dl.dist
+- tracker-miners
+- transmission_4-gtk
+- transmission_4-gtk.apparmor
+- transmission_4-qt6
+- transmission_4-qt6.apparmor
+- tryton
+- tryton.dist
+- ucblogo
+- unixbench
+- vipsdisp
+- volantes-cursors
+- xca
+- xmoto
+- xorg.xdriinfo
+- xquartz
+- zeal (zeal-qt5)
+- zeal-qt6
+
+  906 packages built:
+
+- SDL_compat
+- aaphoto
+- alice-tools-qt6
+- allegro5
+- alttab
+- ani-cli
+- ao (libfive ,python311Packages.libfive)
+- appstream-glib
+- appstream-glib.dev
+- appstream-glib.installedTests
+- appstream-glib.man
+- appvm
+- arandr
+- arandr.dist
+- archi
+- ario
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- asn1editor
+- asn1editor.dist
+- audacity
+- awf
+- bada-bib
+- banking
+- baobab (gnome.baobab)
+- beamerpresenter (beamerpresenter-mupdf)
+- beamerpresenter-poppler
+- bicgl
+- biglybt
+- bite
+- bleachbit
+- blueprint-compiler
+- box2d
+- buttermanager
+- buttermanager.dist
+- caerbannog
+- cardpeek
+- caroline
+- castor
+- catnip-gtk4
+- chatterino2
+- cherrytree
+- chickenPackages_5.chickenEggs.allegro
+- citations
+- clutter
+- clutter-gst
+- clutter-gst.dev
+- clutter-gtk
+- clutter-gtk.dev
+- clutter.dev
+- cm-rgb
+- cm-rgb.dist
+- comic-mandown
+- comic-mandown.dist
+- conjure
+- contour
+- contour.terminfo
+- coqPackages.coqide
+- coqPackages.vscoq-language-server
+- coq_8_11
+- coq_8_12
+- coq_8_13
+- cplay-ng
+- cplay-ng.dist
+- crawlTiles
+- crosswords
+- crowbar
+- crowbar.dist
+- cryptor
+- crystfel
+- curseradio
+- curseradio.dist
+- curtail
+- cutemaze
+- czkawka
+- darktable
+- davmail
+- dbeaver
+- dblatexFull
+- deluge (deluge-2_x ,deluge-gtk)
+- deluge.dist (deluge-2_x.dist)
+- devede
+- devede.dist
+- diffuse
+- dissent
+- dmlive
+- dolphin-emu
+- dopewars
+- dosbox-staging
+- dotool
+- dra-cla
+- dsview
+- eartag
+- ecwolf
+- effitask
+- elastic
+- emacs29-pgtk
+- emulsion
+- errands
+- ettercap
+- evince (gnome.evince)
+- evince.dev (gnome.evince.dev)
+- evince.devdoc (gnome.evince.devdoc)
+- farstream
+- farstream.dev
+- fclones-gui
+- ff2mpv-go
+- flashgbx
+- flashgbx.dist
+- fm
+- folio
+- fontforge-gtk
+- freeglut
+- freeglut.dev
+- freenect
+- freerdp (freerdpUnstable)
+- freerdp3
+- fritzing
+- gabutdm
+- gammastep
+- gcolor3
+- gcr
+- gcr.dev
+- gcr.devdoc
+- gcs
+- gdl
+- geant4
+- geany
+- geany.dev
+- geany.doc
+- geany.man
+- genxword
+- genxword.dist
+- geoclue2
+- geoclue2.dev
+- geoclue2.devdoc
+- germinal
+- girara
+- girara.dev
+- gl3w
+- glabels
+- glpng
+- glsurf
+- gnome-console
+- gnome-desktop
+- gnome-desktop.dev
+- gnome-desktop.devdoc
+- gnome-tecla
+- gnome-text-editor
+- gnome-themes-extra (gnome.gnome-themes-extra)
+- gnome.adwaita-icon-theme
+- gnome.atomix
+- gnome.dconf-editor
+- gnome.eog
+- gnome.eog.dev
+- gnome.eog.devdoc
+- gnome.five-or-more
+- gnome.four-in-a-row
+- gnome.gnome-calculator
+- gnome.gnome-chess
+- gnome.gnome-clocks
+- gnome.gnome-dictionary
+- gnome.gnome-klotski
+- gnome.gnome-mahjongg
+- gnome.gnome-mines
+- gnome.gnome-robots
+- gnome.gnome-sudoku
+- gnome.gnome-taquin
+- gnome.gnome-tetravex
+- gnome.hitori
+- gnome.iagno
+- libchamplain (gnome.libchamplain)
+- libchamplain.dev (gnome.libchamplain.dev)
+- libchamplain.devdoc (gnome.libchamplain.devdoc)
+- gnome.lightsoff
+- gnome.tali
+- gnome.zenity
+- gnunet
+- gnvim
+- gnvim-unwrapped
+- goffice
+- goffice.dev
+- goffice.devdoc
+- goocanvas2
+- goocanvas2.dev
+- goocanvas2.devdoc
+- goocanvas3
+- goocanvas3.dev
+- goocanvas3.devdoc
+- goocanvasmm2
+- goocanvasmm2.dev
+- gopro
+- gource
+- gp-saml-gui
+- gp-saml-gui.dist
+- gpg-tui
+- gpscorrelate
+- gradience
+- grass
+- gretl
+- grilo
+- grilo.dev
+- grilo.devdoc
+- grilo.man
+- gspell
+- gspell.dev
+- gst_all_1.gst-devtools
+- gst_all_1.gst-devtools.dev
+- gst_all_1.gst-editing-services
+- gst_all_1.gst-editing-services.dev
+- gst_all_1.gst-plugins-bad
+- gst_all_1.gst-plugins-bad.dev
+- gst_all_1.gst-plugins-rs
+- gst_all_1.gst-plugins-rs.dev
+- gst_all_1.gst-rtsp-server
+- gst_all_1.gst-rtsp-server.dev
+- gtimelog
+- gtimelog.dist
+- gtk-mac-integration (gtk-mac-integration-gtk3)
+- gtk-vnc
+- gtk-vnc.bin
+- gtk-vnc.dev
+- gtk-vnc.man
+- gtk3
+- gtk3-x11
+- gtk3-x11.dev
+- gtk3-x11.devdoc
+- gtk3.dev
+- gtk3.devdoc
+- gtk4
+- gtk4.dev
+- gtkd
+- gtkdatabox
+- gtkhash
+- gtkmm3
+- gtkmm3.dev
+- gtksourceview (gtksourceview3)
+- gtksourceview.dev (gtksourceview3.dev)
+- gtksourceview4
+- gtksourceview4.dev
+- gtksourceview5
+- gtksourceview5.dev
+- gtksourceview5.devdoc
+- gtksourceviewmm
+- gtkspell3
+- gtkspell3.dev
+- gtkwave
+- gvfs
+- hamster
+- haskellPackages.Chart-gtk3
+- haskellPackages.Chart-gtk3.doc
+- haskellPackages.ghc-vis
+- haskellPackages.ghc-vis.data
+- haskellPackages.ghc-vis.doc
+- haskellPackages.ghcprofview
+- haskellPackages.ghcprofview.doc
+- haskellPackages.gi-gdk
+- haskellPackages.gi-gdk.doc
+- haskellPackages.gi-gdk_4 (haskellPackages.gi-gdk_4_0_7)
+- haskellPackages.gi-gdk_4.doc (haskellPackages.gi-gdk_4_0_7.doc)
+- haskellPackages.gi-gsk
+- haskellPackages.gi-gsk.doc
+- haskellPackages.gi-gtk
+- haskellPackages.gi-gtk-hs
+- haskellPackages.gi-gtk-hs.doc
+- haskellPackages.gi-gtk.doc
+- haskellPackages.gi-gtk_4 (haskellPackages.gi-gtk_4_0_8)
+- haskellPackages.gi-gtk_4.doc (haskellPackages.gi-gtk_4_0_8.doc)
+- haskellPackages.gi-handy
+- haskellPackages.gi-handy.doc
+- haskellPackages.gtk-largeTreeStore
+- haskellPackages.gtk-largeTreeStore.doc
+- haskellPackages.gtk-strut
+- haskellPackages.gtk-strut.doc
+- haskellPackages.gtk3
+- haskellPackages.gtk3.data
+- haskellPackages.gtk3.doc
+- haskellPackages.hXmixer
+- haskellPackages.hXmixer.doc
+- haskellPackages.isiz
+- haskellPackages.isiz.doc
+- haskellPackages.screenshot-to-clipboard
+- haskellPackages.screenshot-to-clipboard.doc
+- haskellPackages.xdot
+- haskellPackages.xdot.doc
+- hieroglyphic
+- hifiscan
+- hifiscan.dist
+- humanity-icon-theme
+- hypr
+- i3lock
+- igv
+- imagej
+- imaginer
+- inkscape
+- inkscape-with-extensions
+- invidtui
+- jasper
+- jasper.dev
+- jasper.doc
+- jasper.lib
+- jasper.man
+- jugglinglab
+- jumpnbump
+- k40-whisperer
+- rep (kakounePlugins.rep)
+- kana
+- kanagawa-icon-theme
+- kdePackages.appstream-qt (qt6Packages.appstream-qt)
+- kdePackages.appstream-qt.dev (qt6Packages.appstream-qt.dev)
+- kdePackages.appstream-qt.installedTests (qt6Packages.appstream-qt.installedTests)
+- kdePackages.mlt (qt6Packages.mlt)
+- kdePackages.mlt.dev (qt6Packages.mlt.dev)
+- kdePackages.poppler (qt6Packages.poppler)
+- kdePackages.poppler.dev (qt6Packages.poppler.dev)
+- kdePackages.qca (qt6Packages.qca)
+- kdePackages.qgpgme (qt6Packages.qgpgme)
+- kdePackages.qgpgme.dev (qt6Packages.qgpgme.dev)
+- kdePackages.qgpgme.info (qt6Packages.qgpgme.info)
+- qt6.qt3d (kdePackages.qt3d ,qt6Packages.qt3d)
+- qt6.qt3d.dev (kdePackages.qt3d.dev ,qt6Packages.qt3d.dev)
+- qt6.qt5compat (kdePackages.qt5compat ,qt6Packages.qt5compat)
+- qt6.qt5compat.dev (kdePackages.qt5compat.dev ,qt6Packages.qt5compat.dev)
+- qt6.qtbase (kdePackages.qtbase ,qt6Packages.qtbase)
+- qt6.qtbase.dev (kdePackages.qtbase.dev ,qt6Packages.qtbase.dev)
+- qt6.qtcharts (kdePackages.qtcharts ,qt6Packages.qtcharts)
+- qt6.qtcharts.dev (kdePackages.qtcharts.dev ,qt6Packages.qtcharts.dev)
+- qt6.qtconnectivity (kdePackages.qtconnectivity ,qt6Packages.qtconnectivity)
+- qt6.qtconnectivity.dev (kdePackages.qtconnectivity.dev ,qt6Packages.qtconnectivity.dev)
+- qt6.qtdatavis3d (kdePackages.qtdatavis3d ,qt6Packages.qtdatavis3d)
+- qt6.qtdatavis3d.dev (kdePackages.qtdatavis3d.dev ,qt6Packages.qtdatavis3d.dev)
+- qt6.qtdeclarative (kdePackages.qtdeclarative ,qt6Packages.qtdeclarative)
+- qt6.qtdeclarative.dev (kdePackages.qtdeclarative.dev ,qt6Packages.qtdeclarative.dev)
+- qt6.qtdoc (kdePackages.qtdoc ,qt6Packages.qtdoc)
+- kdePackages.qtforkawesome (qt6Packages.qtforkawesome)
+- qt6.qtgraphs (kdePackages.qtgraphs ,qt6Packages.qtgraphs)
+- qt6.qtgraphs.dev (kdePackages.qtgraphs.dev ,qt6Packages.qtgraphs.dev)
+- qt6.qtgrpc (kdePackages.qtgrpc ,qt6Packages.qtgrpc)
+- qt6.qtgrpc.dev (kdePackages.qtgrpc.dev ,qt6Packages.qtgrpc.dev)
+- qt6.qthttpserver (kdePackages.qthttpserver ,qt6Packages.qthttpserver)
+- qt6.qthttpserver.dev (kdePackages.qthttpserver.dev ,qt6Packages.qthttpserver.dev)
+- qt6.qtimageformats (kdePackages.qtimageformats ,qt6Packages.qtimageformats)
+- qt6.qtimageformats.dev (kdePackages.qtimageformats.dev ,qt6Packages.qtimageformats.dev)
+- kdePackages.qtkeychain (qt6Packages.qtkeychain)
+- qt6.qtlanguageserver (kdePackages.qtlanguageserver ,qt6Packages.qtlanguageserver)
+- qt6.qtlanguageserver.dev (kdePackages.qtlanguageserver.dev ,qt6Packages.qtlanguageserver.dev)
+- qt6.qtlocation (kdePackages.qtlocation ,qt6Packages.qtlocation)
+- qt6.qtlocation.dev (kdePackages.qtlocation.dev ,qt6Packages.qtlocation.dev)
+- qt6.qtlottie (kdePackages.qtlottie ,qt6Packages.qtlottie)
+- qt6.qtlottie.dev (kdePackages.qtlottie.dev ,qt6Packages.qtlottie.dev)
+- qt6.qtmqtt (kdePackages.qtmqtt ,qt6Packages.qtmqtt)
+- qt6.qtmqtt.dev (kdePackages.qtmqtt.dev ,qt6Packages.qtmqtt.dev)
+- qt6.qtmultimedia (kdePackages.qtmultimedia ,qt6Packages.qtmultimedia)
+- qt6.qtmultimedia.dev (kdePackages.qtmultimedia.dev ,qt6Packages.qtmultimedia.dev)
+- qt6.qtnetworkauth (kdePackages.qtnetworkauth ,qt6Packages.qtnetworkauth)
+- qt6.qtnetworkauth.dev (kdePackages.qtnetworkauth.dev ,qt6Packages.qtnetworkauth.dev)
+- qt6.qtpositioning (kdePackages.qtpositioning ,qt6Packages.qtpositioning)
+- qt6.qtpositioning.dev (kdePackages.qtpositioning.dev ,qt6Packages.qtpositioning.dev)
+- qt6.qtquick3d (kdePackages.qtquick3d ,qt6Packages.qtquick3d)
+- qt6.qtquick3d.dev (kdePackages.qtquick3d.dev ,qt6Packages.qtquick3d.dev)
+- qt6.qtquick3dphysics (kdePackages.qtquick3dphysics ,qt6Packages.qtquick3dphysics)
+- qt6.qtquick3dphysics.dev (kdePackages.qtquick3dphysics.dev ,qt6Packages.qtquick3dphysics.dev)
+- qt6.qtquickeffectmaker (kdePackages.qtquickeffectmaker ,qt6Packages.qtquickeffectmaker)
+- qt6.qtquickeffectmaker.dev (kdePackages.qtquickeffectmaker.dev ,qt6Packages.qtquickeffectmaker.dev)
+- qt6.qtquicktimeline (kdePackages.qtquicktimeline ,qt6Packages.qtquicktimeline)
+- qt6.qtquicktimeline.dev (kdePackages.qtquicktimeline.dev ,qt6Packages.qtquicktimeline.dev)
+- qt6.qtremoteobjects (kdePackages.qtremoteobjects ,qt6Packages.qtremoteobjects)
+- qt6.qtremoteobjects.dev (kdePackages.qtremoteobjects.dev ,qt6Packages.qtremoteobjects.dev)
+- qt6.qtscxml (kdePackages.qtscxml ,qt6Packages.qtscxml)
+- qt6.qtscxml.dev (kdePackages.qtscxml.dev ,qt6Packages.qtscxml.dev)
+- qt6.qtsensors (kdePackages.qtsensors ,qt6Packages.qtsensors)
+- qt6.qtsensors.dev (kdePackages.qtsensors.dev ,qt6Packages.qtsensors.dev)
+- qt6.qtserialbus (kdePackages.qtserialbus ,qt6Packages.qtserialbus)
+- qt6.qtserialbus.dev (kdePackages.qtserialbus.dev ,qt6Packages.qtserialbus.dev)
+- qt6.qtserialport (kdePackages.qtserialport ,qt6Packages.qtserialport)
+- qt6.qtserialport.dev (kdePackages.qtserialport.dev ,qt6Packages.qtserialport.dev)
+- qt6.qtshadertools (kdePackages.qtshadertools ,qt6Packages.qtshadertools)
+- qt6.qtshadertools.dev (kdePackages.qtshadertools.dev ,qt6Packages.qtshadertools.dev)
+- qt6.qtspeech (kdePackages.qtspeech ,qt6Packages.qtspeech)
+- qt6.qtspeech.dev (kdePackages.qtspeech.dev ,qt6Packages.qtspeech.dev)
+- qt6.qtsvg (kdePackages.qtsvg ,qt6Packages.qtsvg)
+- qt6.qtsvg.dev (kdePackages.qtsvg.dev ,qt6Packages.qtsvg.dev)
+- qt6.qttools (kdePackages.qttools ,qt6Packages.qttools)
+- qt6.qttools.dev (kdePackages.qttools.dev ,qt6Packages.qttools.dev)
+- qt6.qttranslations (kdePackages.qttranslations ,qt6Packages.qttranslations)
+- kdePackages.qtutilities (qt6Packages.qtutilities)
+- qt6.qtvirtualkeyboard (kdePackages.qtvirtualkeyboard ,qt6Packages.qtvirtualkeyboard)
+- qt6.qtvirtualkeyboard.dev (kdePackages.qtvirtualkeyboard.dev ,qt6Packages.qtvirtualkeyboard.dev)
+- qt6.qtwebchannel (kdePackages.qtwebchannel ,qt6Packages.qtwebchannel)
+- qt6.qtwebchannel.dev (kdePackages.qtwebchannel.dev ,qt6Packages.qtwebchannel.dev)
+- qt6.qtwebsockets (kdePackages.qtwebsockets ,qt6Packages.qtwebsockets)
+- qt6.qtwebsockets.dev (kdePackages.qtwebsockets.dev ,qt6Packages.qtwebsockets.dev)
+- qt6.qtwebview (kdePackages.qtwebview ,qt6Packages.qtwebview)
+- qt6.qtwebview.dev (kdePackages.qtwebview.dev ,qt6Packages.qtwebview.dev)
+- kdePackages.quazip (qt6Packages.quazip)
+- kdePackages.quazip.dev (qt6Packages.quazip.dev)
+- kdePackages.qzxing (qt6Packages.qzxing)
+- kdiff3
+- kdsingleapplication
+- kermit-terminal
+- kermit-terminal.man
+- keybinder3
+- keystore-explorer
+- klipperscreen
+- kodi-cli
+- krename
+- labwc-gtktheme
+- labwc-tweaks-gtk
+- ladybird
+- lan-mouse
+- lapce
+- libGL
+- libGL.dev
+- libGLU (mesa_glu)
+- libGLU.dev (mesa_glu.dev)
+- libadwaita
+- libadwaita.dev
+- libadwaita.devdoc
+- libation
+- libcanberra-gtk3
+- libcanberra-gtk3.dev
+- libchamplain_libsoup3
+- libchamplain_libsoup3.dev
+- libchamplain_libsoup3.devdoc
+- libcryptui
+- libdazzle
+- libdazzle.dev
+- libdazzle.devdoc
+- libextractor
+- libgda
+- libgda6
+- libgflow
+- libgflow.dev
+- libgflow.devdoc
+- libgnome-games-support
+- libgnome-games-support_2_0
+- libgtkflow3
+- libgtkflow3.dev
+- libgtkflow3.devdoc
+- libgtkflow4
+- libgtkflow4.dev
+- libgtkflow4.devdoc
+- libhandy
+- libhandy.dev
+- libhandy.devdoc
+- libhandy_0
+- libhandy_0.dev
+- libhandy_0.devdoc
+- libpanel
+- libpanel.dev
+- libpanel.devdoc
+- libpeas
+- libpeas.dev
+- libpeas.devdoc
+- libplacebo
+- libplacebo_5
+- libportal-gtk3
+- libportal-gtk3.dev
+- libportal-gtk3.devdoc
+- libportal-gtk4
+- libportal-gtk4.dev
+- libportal-gtk4.devdoc
+- libre-graph-api-cpp-qt-client
+- libremines
+- librum
+- libsForQt5.breeze-icons (plasma5Packages.breeze-icons)
+- libsForQt5.frameworkintegration (plasma5Packages.frameworkintegration)
+- libsForQt5.frameworkintegration.bin (plasma5Packages.frameworkintegration.bin)
+- libsForQt5.frameworkintegration.dev (plasma5Packages.frameworkintegration.dev)
+- libsForQt5.kactivities (plasma5Packages.kactivities)
+- libsForQt5.kactivities.bin (plasma5Packages.kactivities.bin)
+- libsForQt5.kactivities.dev (plasma5Packages.kactivities.dev)
+- libsForQt5.kbookmarks (plasma5Packages.kbookmarks)
+- libsForQt5.kbookmarks.dev (plasma5Packages.kbookmarks.dev)
+- libsForQt5.kcmutils (plasma5Packages.kcmutils)
+- libsForQt5.kcmutils.bin (plasma5Packages.kcmutils.bin)
+- libsForQt5.kcmutils.dev (plasma5Packages.kcmutils.dev)
+- libsForQt5.kdav (plasma5Packages.kdav)
+- libsForQt5.kdav.dev (plasma5Packages.kdav.dev)
+- libsForQt5.kdeclarative (plasma5Packages.kdeclarative)
+- libsForQt5.kdeclarative.bin (plasma5Packages.kdeclarative.bin)
+- libsForQt5.kdeclarative.dev (plasma5Packages.kdeclarative.dev)
+- libsForQt5.kdesignerplugin (plasma5Packages.kdesignerplugin)
+- libsForQt5.kdesignerplugin.bin (plasma5Packages.kdesignerplugin.bin)
+- libsForQt5.kdesignerplugin.dev (plasma5Packages.kdesignerplugin.dev)
+- libsForQt5.khtml (plasma5Packages.khtml)
+- libsForQt5.khtml.bin (plasma5Packages.khtml.bin)
+- libsForQt5.khtml.dev (plasma5Packages.khtml.dev)
+- libsForQt5.kiconthemes (plasma5Packages.kiconthemes)
+- libsForQt5.kiconthemes.bin (plasma5Packages.kiconthemes.bin)
+- libsForQt5.kiconthemes.dev (plasma5Packages.kiconthemes.dev)
+- libsForQt5.kinit (plasma5Packages.kinit)
+- libsForQt5.kinit.dev (plasma5Packages.kinit.dev)
+- libsForQt5.kio (plasma5Packages.kio)
+- libsForQt5.kio.dev (plasma5Packages.kio.dev)
+- libsForQt5.kmediaplayer (plasma5Packages.kmediaplayer)
+- libsForQt5.kmediaplayer.bin (plasma5Packages.kmediaplayer.bin)
+- libsForQt5.kmediaplayer.dev (plasma5Packages.kmediaplayer.dev)
+- libsForQt5.knewstuff (plasma5Packages.knewstuff)
+- libsForQt5.knewstuff.bin (plasma5Packages.knewstuff.bin)
+- libsForQt5.knewstuff.dev (plasma5Packages.knewstuff.dev)
+- libsForQt5.knotifications (plasma5Packages.knotifications)
+- libsForQt5.knotifications.bin (plasma5Packages.knotifications.bin)
+- libsForQt5.knotifications.dev (plasma5Packages.knotifications.dev)
+- libsForQt5.knotifyconfig (plasma5Packages.knotifyconfig)
+- libsForQt5.knotifyconfig.dev (plasma5Packages.knotifyconfig.dev)
+- libsForQt5.kparts (plasma5Packages.kparts)
+- libsForQt5.kparts.bin (plasma5Packages.kparts.bin)
+- libsForQt5.kparts.dev (plasma5Packages.kparts.dev)
+- libsForQt5.kross (plasma5Packages.kross)
+- libsForQt5.kross.bin (plasma5Packages.kross.bin)
+- libsForQt5.kross.dev (plasma5Packages.kross.dev)
+- libsForQt5.ktexteditor (plasma5Packages.ktexteditor)
+- libsForQt5.ktexteditor.bin (plasma5Packages.ktexteditor.bin)
+- libsForQt5.ktexteditor.dev (plasma5Packages.ktexteditor.dev)
+- libsForQt5.ktextwidgets (plasma5Packages.ktextwidgets)
+- libsForQt5.ktextwidgets.bin (plasma5Packages.ktextwidgets.bin)
+- libsForQt5.ktextwidgets.dev (plasma5Packages.ktextwidgets.dev)
+- libsForQt5.kwallet (plasma5Packages.kwallet)
+- libsForQt5.kwallet.bin (plasma5Packages.kwallet.bin)
+- libsForQt5.kwallet.dev (plasma5Packages.kwallet.dev)
+- libsForQt5.kxmlgui (plasma5Packages.kxmlgui)
+- libsForQt5.kxmlgui.bin (plasma5Packages.kxmlgui.bin)
+- libsForQt5.kxmlgui.dev (plasma5Packages.kxmlgui.dev)
+- libsForQt5.kxmlrpcclient (plasma5Packages.kxmlrpcclient)
+- libsForQt5.kxmlrpcclient.dev (plasma5Packages.kxmlrpcclient.dev)
+- libsForQt5.phonon (plasma5Packages.phonon)
+- libsForQt5.phonon.dev (plasma5Packages.phonon.dev)
+- libsForQt5.qqc2-desktop-style (plasma5Packages.qqc2-desktop-style)
+- libsForQt5.qqc2-desktop-style.bin (plasma5Packages.qqc2-desktop-style.bin)
+- libsForQt5.qqc2-desktop-style.dev (plasma5Packages.qqc2-desktop-style.dev)
+- qt5.qtimageformats (libsForQt5.qtimageformats)
+- qt5.qtimageformats.dev (libsForQt5.qtimageformats.dev)
+- libsForQt5.telepathy (plasma5Packages.telepathy)
+- libshumate
+- libshumate.dev
+- libshumate.devdoc
+- libxkbcommon (libxkbcommon_8)
+- libxkbcommon.dev (libxkbcommon_8.dev)
+- libxkbcommon.doc (libxkbcommon_8.doc)
+- ligo
+- lomiri.geonames
+- lomiri.geonames.bin
+- lomiri.geonames.dev
+- lomiri.geonames.devdoc
+- lua51Packages.nfd
+- luajitPackages.nfd
+- lxtask (lxde.lxtask)
+- lxi-tools-gui
+- lxqt.lxqt-build-tools
+- mar1d
+- mat2 (python311Packages.mat2)
+- mat2.dist (python311Packages.mat2.dist)
+- mate.libmatekbd
+- mate.libmateweather
+- mavproxy
+- mavproxy.dist
+- mcomix
+- mcomix.dist
+- mednafen
+- mednafen.doc
+- mednaffe
+- meerk40t
+- meerk40t.dist
+- meld
+- metadata-cleaner
+- metronome
+- mindforger
+- minetestserver
+- minimacy
+- minizincide
+- mkvtoolnix
+- mkvtoolnix-cli
+- mlterm (mlterm-wayland)
+- mmex
+- mopidy-bandcamp
+- mopidy-bandcamp.dist
+- mopidy-iris
+- mopidy-iris.dist
+- mopidy-jellyfin
+- mopidy-jellyfin.dist
+- mopidy-local
+- mopidy-local.dist
+- mopidy-mopify
+- mopidy-mopify.dist
+- mopidy-mpd
+- mopidy-mpd.dist
+- mopidy-mpris
+- mopidy-mpris.dist
+- mopidy-muse
+- mopidy-muse.dist
+- mopidy-musicbox-webclient
+- mopidy-musicbox-webclient.dist
+- mopidy-notify
+- mopidy-notify.dist
+- mopidy-podcast
+- mopidy-podcast.dist
+- mopidy-scrobbler
+- mopidy-scrobbler.dist
+- mopidy-somafm
+- mopidy-somafm.dist
+- mopidy-soundcloud
+- mopidy-soundcloud.dist
+- mopidy-spotify
+- mopidy-spotify.dist
+- mopidy-subidy
+- mopidy-subidy.dist
+- mopidy-tidal
+- mopidy-tidal.dist
+- mopidy-tunein
+- mopidy-tunein.dist
+- mopidy-youtube
+- mopidy-youtube.dist
+- mopidy-ytmusic
+- mopidy-ytmusic.dist
+- mousam
+- mov-cli
+- mov-cli.dist
+- mpdris2
+- mplayer
+- mpv-unwrapped
+- mpv-unwrapped.dev
+- mpv-unwrapped.doc
+- mpv-unwrapped.man
+- mtr-gui
+- mudlet
+- mymcplus
+- mymcplus.dist
+- nanovna-saver
+- nanovna-saver.dist
+- neovide
+- neovim-gtk
+- nicotine-plus
+- nicotine-plus.dist
+- nip2
+- nitrokey-app2
+- nitrokey-app2.dist
+- nix-query-tree-viewer
+- noaa-apt
+- nomacs
+- notes
+- nsz (python311Packages.nsz)
+- nsz.dist (python311Packages.nsz.dist)
+- numberstation
+- numix-cursor-theme
+- ocaml-top
+- openboardview
+- opencascade-occt
+- opencascade-occt_7_6
+- openconnect
+- openconnect.dev
+- openconnect_openssl
+- openconnect_openssl.dev
+- opencpn
+- openexrid-unstable
+- openexrid-unstable.dev
+- openexrid-unstable.lib
+- openhmd
+- openmw
+- openorienteering-mapper
+- openrw
+- openscad
+- openshot-qt
+- openshot-qt.dist
+- opensubdiv
+- opensubdiv.dev
+- opensubdiv.static
+- openswitcher
+- openswitcher.man
+- orbiton
+- osm-gps-map
+- osm-gps-map.dev
+- osm-gps-map.doc
+- owl-compositor
+- pangolin
+- paper-plane
+- pattypan
+- pdfchain
+- pdfmm
+- pdftag
+- perl536Packages.AlienWxWidgets
+- perl536Packages.AlienWxWidgets.devdoc
+- perl536Packages.Wx
+- perl536Packages.Wx.devdoc
+- perl536Packages.WxGLCanvas
+- perl536Packages.WxGLCanvas.devdoc
+- perl538Packages.AlienWxWidgets
+- perl538Packages.AlienWxWidgets.devdoc
+- perl538Packages.Wx
+- perl538Packages.Wx.devdoc
+- perl538Packages.WxGLCanvas
+- perl538Packages.WxGLCanvas.devdoc
+- pgmodeler
+- photoqt
+- pipe-viewer
+- pipe-viewer.devdoc
+- pizarra
+- planner
+- pokefinder
+- process-viewer
+- prusa-slicer
+- putty
+- pympress
+- pympress.dist
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- python311Packages.echo
+- python311Packages.echo.dist
+- python311Packages.gaphas
+- python311Packages.gaphas.dist
+- python311Packages.geant4
+- python311Packages.humblewx
+- python311Packages.humblewx.dist
+- python311Packages.kivy
+- python311Packages.kivy.dist
+- python311Packages.mpv
+- python311Packages.mpv.dist
+- python311Packages.nipype
+- python311Packages.nipype.dist
+- python311Packages.osc-diagram
+- python311Packages.osc-diagram.dist
+- python311Packages.pyftgl
+- python311Packages.pyftgl.dist
+- python311Packages.pyqt6
+- python311Packages.pyqt6-charts
+- python311Packages.pyqt6-charts.dist
+- python311Packages.pyqt6.dev
+- python311Packages.pyqt6.dist
+- python311Packages.pyside6
+- python311Packages.shiboken6
+- python311Packages.sphinxcontrib-wavedrom
+- python311Packages.sphinxcontrib-wavedrom.dist
+- python311Packages.vispy
+- python311Packages.vispy.dist
+- python311Packages.wxpython
+- python311Packages.xcffib
+- python311Packages.xcffib.dist
+- python311Packages.xkbcommon
+- python311Packages.xkbcommon.dist
+- python311Packages.xpybutil
+- python311Packages.xpybutil.dist
+- python311Packages.xvfbwrapper
+- python311Packages.xvfbwrapper.dist
+- python312Packages.diagrams
+- python312Packages.diagrams.dist
+- python312Packages.echo
+- python312Packages.echo.dist
+- python312Packages.gaphas
+- python312Packages.gaphas.dist
+- python312Packages.geant4
+- python312Packages.kivy
+- python312Packages.kivy.dist
+- python312Packages.libfive
+- python312Packages.mat2
+- python312Packages.mat2.dist
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- python312Packages.nipype
+- python312Packages.nipype.dist
+- python312Packages.nsz
+- python312Packages.nsz.dist
+- python312Packages.osc-diagram
+- python312Packages.osc-diagram.dist
+- python312Packages.pyftgl
+- python312Packages.pyftgl.dist
+- python312Packages.pyqt6
+- python312Packages.pyqt6-charts
+- python312Packages.pyqt6-charts.dist
+- python312Packages.pyqt6.dev
+- python312Packages.pyqt6.dist
+- python312Packages.pyside6
+- python312Packages.shiboken6
+- python312Packages.vispy
+- python312Packages.vispy.dist
+- python312Packages.xkbcommon
+- python312Packages.xkbcommon.dist
+- python312Packages.xvfbwrapper
+- python312Packages.xvfbwrapper.dist
+- qalculate-gtk
+- qalculate-qt
+- qbittorrent
+- qbittorrent-nox
+- qbittorrent-qt5
+- qcad
+- quark-goldleaf
+- qview
+- racket
+- racket-minimal
+- raider
+- rawtherapee
+- rbdoom-3-bfg
+- recastnavigation
+- redshift
+- remmina
+- rerun
+- retool
+- retool.dist
+- ripdrag
+- ripes
+- rott
+- rott-shareware
+- rubyPackages.atk (rubyPackages_3_1.atk)
+- rubyPackages.gdk3 (rubyPackages_3_1.gdk3)
+- rubyPackages.gdk_pixbuf2 (rubyPackages_3_1.gdk_pixbuf2)
+- rubyPackages.gio2 (rubyPackages_3_1.gio2)
+- rubyPackages.gobject-introspection (rubyPackages_3_1.gobject-introspection)
+- rubyPackages.gtk3 (rubyPackages_3_1.gtk3)
+- rubyPackages.pango (rubyPackages_3_1.pango)
+- rubyPackages_3_2.atk
+- rubyPackages_3_2.gdk3
+- rubyPackages_3_2.gdk_pixbuf2
+- rubyPackages_3_2.gio2
+- rubyPackages_3_2.gobject-introspection
+- rubyPackages_3_2.gtk3
+- rubyPackages_3_2.pango
+- rubyPackages_3_3.atk
+- rubyPackages_3_3.gdk3
+- rubyPackages_3_3.gdk_pixbuf2
+- rubyPackages_3_3.gio2
+- rubyPackages_3_3.gobject-introspection
+- rubyPackages_3_3.gtk3
+- rubyPackages_3_3.pango
+- sayonara
+- screen-message
+- seabird
+- shotcut
+- simavr
+- slint-lsp
+- smb3-foundry
+- smile
+- somafm-cli
+- sopwith
+- spek
+- spice-gtk
+- spice-gtk.dev
+- spice-gtk.devdoc
+- spice-gtk.man
+- sqlitebrowser
+- stoken
+- subtitleedit
+- supersonic
+- survex
+- switcheroo
+- syncplay
+- syncthingtray-minimal
+- telegram-desktop
+- telepathy-farstream
+- termite (termite-unwrapped)
+- termite.terminfo (termite-unwrapped.terminfo)
+- termplay
+- tests.pkg-config.defaultPkgConfigPackages.gl
+- tests.pkg-config.defaultPkgConfigPackages.glu
+- tests.pkg-config.defaultPkgConfigPackages.glut
+- tests.pkg-config.defaultPkgConfigPackages.xkbcommon
+- texstudio
+- tijolo
+- time-decode
+- time-decode.dist
+- timelens
+- timeline
+- tipp10
+- tomato-c
+- transmission-gtk
+- transmission-gtk.apparmor
+- treesheets
+- untrunc-anthwlock
+- uxplay
+- vassal
+- vcs
+- viking
+- vimPlugins.openscad-nvim
+- virt-manager
+- virt-manager.dist
+- virt-viewer
+- vte
+- vte-gtk4
+- vte-gtk4.dev
+- vte-gtk4.devdoc
+- vte.dev
+- vte.devdoc
+- webfontkitgenerator
+- why3
+- why3.dev
+- wireshark (wireshark-qt)
+- wireshark.dev (wireshark-qt.dev)
+- wtwitch
+- xkbvalidate
+- xmedcon
+- xorg.xinit
+- xorg.xorgserver
+- xournalpp
+- xsnow
+- xsser
+- xsser.dist
+- ymuse
+- youtube-tui
+- yquake2
+- yt-dlg
+- yt-dlg.dist
+- ytfzf
+- ytui-music
+- zathura
+- zint
+- zint.dev

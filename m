@@ -1,15 +1,31 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (pkgsStatic.perl): Patch Perl to avoid duplicate symbols with musl
-Date: Sat, 18 May 2024 16:04:40 +0000
-Message-ID: <299623.c2118867500@nixpkgs.nixlore.dev>
-In-Reply-To: <299623@nixpkgs.nixlore.dev>
-References: <299623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hydrogram: init at 0.1.4
+Date: Sat, 18 May 2024 21:56:38 +0000
+Message-ID: <299966.rc1605902345@nixpkgs.nixlore.dev>
+In-Reply-To: <299966.patch.5bd3eeba769d@nixpkgs.nixlore.dev>
+References: <299966@nixpkgs.nixlore.dev> <299966.patch.5bd3eeba769d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299623#issuecomment-2118867500
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299966#discussion_r1605902345
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That command does segfault on my machine, but ~~if I launch a shell `nix shell -ivL github:NixOS/nixpkgs/63d7ba59d7d67d07b60729c2fb3b2f6653ebc345#pkgsStatic.perl` then it's fine~~ nevermind that's from `/run/current-system`. To eliminate variables (literally): `env -i /nix/store/41nylr1jx656aki1xhw5x44fp4c36l8s-perl-static-x86_64-unknown-linux-musl-5.38.2/bin/perl -V` segfaults, `env -i .../perl -v` does not. It seems to function as an interpreter though.
+> diff --git a/pkgs/development/python-modules/hydrogram/default.nix b/pkgs/development/python-modules/hydrogram/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "hydrogram"
+> +    "hydrogram.errors"
+> +    "hydrogram.types"
+> +  ];
+> +
+
+Add a update script so r-ryantm can try to update the package. It's easier to maintain later and updates can be deployed much faster.
+
+`passthru.updateScript = gitUpdater { rev-prefix = "v"; };`
+
+should do the trick.

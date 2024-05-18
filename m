@@ -1,24 +1,15 @@
-From: "slavachertanovo" <slavachertanovo@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_pulsar-edit_1.114.0_=E2=86=92_1.117?=
-Date: Sat, 18 May 2024 17:28:48 +0000
-Message-ID: <312702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.3.0 -> 0.3.1
+Date: Sat, 18 May 2024 17:30:20 +0000
+Message-ID: <312698.merged.1716053420@nixpkgs.nixlore.dev>
+In-Reply-To: <312698@nixpkgs.nixlore.dev>
+References: <312698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312702
-X-GitHub-Login: slavachertanovo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312698
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: pulsar
-- Latest released version: 1.117.0
-- Current version on the unstable channel: 1.114.0
-- Current version on the stable/release channel: 1.117.0
-- [v] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
- @bryango
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/312702
+Merged into master as f56b5bf0b6d6de7b1119934b1a8f5b266aceca3b.

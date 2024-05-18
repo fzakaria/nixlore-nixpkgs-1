@@ -1,15 +1,22 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
-Date: Sat, 18 May 2024 18:41:01 +0000
-Message-ID: <311763.c2118934747@nixpkgs.nixlore.dev>
-In-Reply-To: <311763@nixpkgs.nixlore.dev>
-References: <311763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tensorflow-bin: 2.15.0 -> 2.16.1
+Date: Sat, 18 May 2024 19:10:13 +0000
+Message-ID: <311945.rc1605883870@nixpkgs.nixlore.dev>
+In-Reply-To: <311945.patch.9a6fd43a41a2@nixpkgs.nixlore.dev>
+References: <311945@nixpkgs.nixlore.dev> <311945.patch.9a6fd43a41a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#issuecomment-2118934747
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311945#discussion_r1605883870
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh never mind. It looks like that triggers infinite recursion on linux.
+> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+> @@ -168,6 +171,7 @@ in buildPythonPackage {
+>          "$out/${python.sitePackages}/tensorflow/python/saved_model"
+>          "$out/${python.sitePackages}/tensorflow/python/util"
+>          "$out/${python.sitePackages}/tensorflow/tsl/python/lib/core"
+> +        "$out/${python.sitePackages}/tensorflow.libs/"
+
+A note for later: I think it's best that we get rid of the custom fixup logic. There are many other places in nixpkgs where implement a similar logic, which was the motivation for the now-abandoned https://github.com/NixOS/nixpkgs/pull/297590

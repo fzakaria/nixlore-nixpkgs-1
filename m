@@ -1,23 +1,20 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcdreforged: init at 2.12.3
-Date: Sat, 18 May 2024 13:46:42 +0000
-Message-ID: <312413.rc1605792706@nixpkgs.nixlore.dev>
-In-Reply-To: <312413.rc1605761788@nixpkgs.nixlore.dev>
-References: <312413@nixpkgs.nixlore.dev> <312413.rc1605761788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] collision: fix build, update
+Date: Sat, 18 May 2024 13:49:54 +0000
+Message-ID: <312290.rc1605793186@nixpkgs.nixlore.dev>
+In-Reply-To: <312290.patch.18d8d7757abe@nixpkgs.nixlore.dev>
+References: <312290@nixpkgs.nixlore.dev> <312290.patch.18d8d7757abe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312413#discussion_r1605792706
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312290#discussion_r1605793186
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcdreforged/package.nix b/pkgs/by-name/mc/mcdreforged/package.nix
-> @@ -0,0 +1,44 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  python312Packages,
+> diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+> @@ -6,6 +6,8 @@
+>  , desktopToDarwinBundle
+>  , gi-crystal
 
-Ah…yeah
-Actually yesterday…
+You can delete gi-crystal cause we don't need this anymore

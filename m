@@ -1,71 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.msgraph-core: 1.0.0 -> 1.1.0
-Date: Sat, 18 May 2024 19:32:21 +0000
-Message-ID: <312730.patch.8438ebc4eddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.msgraph-core: refactor
+Date: Sat, 18 May 2024 19:32:22 +0000
+Message-ID: <312730.patch.2cbd830c4394@nixpkgs.nixlore.dev>
 In-Reply-To: <312730@nixpkgs.nixlore.dev>
 References: <312730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312730/commits/8438ebc4eddbcf89bbda45f6a9b7000e5d2e6a87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312730/commits/2cbd830c439435665c73af6da3d0c45bb8cd949c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoftgraph/msgraph-sdk-python-core/compare/refs/tags/v1.0.0...v1.1.0
 ---
- .../python-modules/msgraph-core/default.nix         | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/msgraph-core/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/msgraph-core/default.nix b/pkgs/development/python-modules/msgraph-core/default.nix
-index f8ee81afbac2..19779e82180c 100644
+index 19779e82180c..ee01fdc1e7c7 100644
 --- a/pkgs/development/python-modules/msgraph-core/default.nix
 +++ b/pkgs/development/python-modules/msgraph-core/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, python-dotenv
- , pythonOlder
- , fetchFromGitHub
- , setuptools
-@@ -15,17 +16,17 @@
- 
- buildPythonPackage rec {
-   pname = "msgraph-core";
--  version = "1.0.0";
-+  version = "1.1.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.8";
- 
- 
-   src = fetchFromGitHub {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python-core";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VizjN7sXqPvo9VOSaaUnogTlUDJ1OA2COYNTcVRqhJA=";
-+    hash = "sha256-bQW1piSypfj3YAfzuEk/AkrB1x0lrHoIDyZv+KeCYgE=";
+@@ -29,11 +29,11 @@ buildPythonPackage rec {
+     hash = "sha256-bQW1piSypfj3YAfzuEk/AkrB1x0lrHoIDyZv+KeCYgE=";
    };
  
-   nativeBuildInputs = [
-@@ -44,6 +45,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     azure-identity
-     pytestCheckHook
-+    python-dotenv
-     responses
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
    ];
  
-@@ -51,6 +53,11 @@ buildPythonPackage rec {
-     "msgraph_core"
-   ];
- 
-+  disabledTestPaths = [
-+    # client_id should be the id of a Microsoft Entra application
-+    "tests/tasks/test_page_iterator.py"
-+  ];
-+
+-  propagatedBuildInputs = [
++  dependencies = [
+     httpx
+     microsoft-kiota-abstractions
+     microsoft-kiota-authentication-azure
+@@ -61,6 +61,7 @@ buildPythonPackage rec {
    meta = {
      description = "Core component of the Microsoft Graph Python SDK";
      homepage = "https://github.com/microsoftgraph/msgraph-sdk-python-core";
++    changelog = "https://github.com/microsoftgraph/msgraph-sdk-python-core/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };

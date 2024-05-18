@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] icomoon-feather: init at 0-unstable-2024-05-12
-Date: Sat, 18 May 2024 09:38:52 +0000
-Message-ID: <311170.c2118741928@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 09:42:43 +0000
+Message-ID: <311170.c2118743311@nixpkgs.nixlore.dev>
 In-Reply-To: <311170@nixpkgs.nixlore.dev>
 References: <311170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311170#issuecomment-2118741928
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311170#issuecomment-2118743311
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a typo in your commit message, which makes ofborg build skipped.
+> There's a typo in your commit message, which makes ofborg build skipped.
+
+Where?

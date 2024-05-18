@@ -1,29 +1,29 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.morecantile: init at 5.3.0
-Date: Sat, 18 May 2024 17:55:06 +0000
-Message-ID: <312708.patch.167be2d7714c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.rioxarray: init at 0.15.5
+Date: Sat, 18 May 2024 17:55:07 +0000
+Message-ID: <312708.patch.55f6adc1b162@nixpkgs.nixlore.dev>
 In-Reply-To: <312708@nixpkgs.nixlore.dev>
 References: <312708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708/commits/167be2d7714c45860e947db28a40b8923ef749fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708/commits/55f6adc1b1623a21ac55b65d0e42dbea45562419
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/morecantile/default.nix    | 54 +++++++++++++++++++
+ .../python-modules/rioxarray/default.nix      | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/morecantile/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rioxarray/default.nix
 
-diff --git a/pkgs/development/python-modules/morecantile/default.nix b/pkgs/development/python-modules/morecantile/default.nix
+diff --git a/pkgs/development/python-modules/rioxarray/default.nix b/pkgs/development/python-modules/rioxarray/default.nix
 new file mode 100644
-index 000000000000..00a6a7c533b4
+index 000000000000..5394906148c2
 --- /dev/null
-+++ b/pkgs/development/python-modules/morecantile/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/rioxarray/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,63 +31,66 @@ index 000000000000..00a6a7c533b4
 +  pytestCheckHook,
 +  pythonOlder,
 +
-+  attrs,
-+  click,
-+  flit,
-+  mercantile,
-+  pydantic,
++  dask,
++  netcdf4,
++  numpy,
++  packaging,
 +  pyproj,
 +  rasterio,
++  setuptools,
++  xarray,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "morecantile";
-+  version = "5.3.0";
++  pname = "rioxarray";
++  version = "0.15.5";
 +  pyproject = true;
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
 +
 +  src = fetchFromGitHub {
-+    owner = "developmentseed";
-+    repo = "morecantile";
++    owner = "corteva";
++    repo = "rioxarray";
 +    rev = version;
-+    hash = "sha256-F7xYQrOngoRsZjmS6ZHRGN0/GD53AYcMQzyY1LZ1O7I=";
++    hash = "sha256-bumFZQktgUqo2lyoLtDXkh6Vv5oS/wobqYpvNYy7La0=";
 +  };
 +
-+  nativeBuildInputs = [ flit ];
++  build-system = [ setuptools ];
 +
 +  propagatedBuildInputs = [
-+    attrs
-+    click
-+    pydantic
++    numpy
++    packaging
 +    pyproj
++    rasterio
++    xarray
 +  ];
 +
 +  nativeCheckInputs = [
-+    mercantile
++    dask
++    netcdf4
 +    pytestCheckHook
-+    rasterio
 +  ];
 +
-+  pythonImportsCheck = [ "morecantile" ];
++  disabledTests = [ "test_clip_geojson__no_drop" ];
++
++  pythonImportsCheck = [ "rioxarray" ];
 +
 +  meta = {
-+    description = "Construct and use map tile grids in different projection";
-+    homepage = "https://developmentseed.org/morecantile/";
-+    license = lib.licenses.mit;
++    description = "geospatial xarray extension powered by rasterio";
++    homepage = "https://corteva.github.io/rioxarray/";
++    license = lib.licenses.asl20;
 +    maintainers = lib.teams.geospatial.members;
-+    mainProgram = "morecantile";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 73bf650c68c3..f18b0beb21da 100644
+index f18b0beb21da..2017434f100c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7671,6 +7671,8 @@ self: super: with self; {
+@@ -13285,6 +13285,8 @@ self: super: with self; {
  
-   more-properties = callPackage ../development/python-modules/more-properties { };
+   ring-doorbell = callPackage ../development/python-modules/ring-doorbell { };
  
-+  morecantile = callPackage ../development/python-modules/morecantile { };
++  rioxarray = callPackage ../development/python-modules/rioxarray { };
 +
-   moreorless = callPackage ../development/python-modules/moreorless { };
+   ripe-atlas-cousteau = callPackage ../development/python-modules/ripe-atlas-cousteau { };
  
-   moretools = callPackage ../development/python-modules/moretools { };
+   ripe-atlas-sagan = callPackage ../development/python-modules/ripe-atlas-sagan { };

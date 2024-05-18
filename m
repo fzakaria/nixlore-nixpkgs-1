@@ -1,62 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.summarytools: refactor
-Date: Sat, 18 May 2024 05:14:49 +0000
-Message-ID: <312594.patch.07ef71ef0b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.summarytools: format with nixfmt
+Date: Sat, 18 May 2024 05:14:50 +0000
+Message-ID: <312594.patch.2423109d7fdd@nixpkgs.nixlore.dev>
 In-Reply-To: <312594@nixpkgs.nixlore.dev>
 References: <312594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312594/commits/07ef71ef0b5607a6e2e84b167486b8186f01f330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312594/commits/2423109d7fdd31ec4ce093e1c56eb81c9c610d9f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/summarytools/default.nix     | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../python-modules/summarytools/default.nix   | 33 ++++++++-----------
+ 1 file changed, 14 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/development/python-modules/summarytools/default.nix b/pkgs/development/python-modules/summarytools/default.nix
-index b9ae6876c945..32d4f2d1f6eb 100644
+index 32d4f2d1f6eb..58457768fe0e 100644
 --- a/pkgs/development/python-modules/summarytools/default.nix
 +++ b/pkgs/development/python-modules/summarytools/default.nix
-@@ -17,27 +17,34 @@ buildPythonPackage rec {
+@@ -1,13 +1,14 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, pythonOlder
+-, setuptools
+-, ipython
+-, matplotlib
+-, numpy
+-, pandas
+-, pytestCheckHook
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pythonOlder,
++  setuptools,
++  ipython,
++  matplotlib,
++  numpy,
++  pandas,
++  pytestCheckHook,
+ }:
  
-   disabled = pythonOlder "3.7";
- 
--  # no version tags in GitHub repo
-   src = fetchPypi {
-     inherit pname version;
+ buildPythonPackage rec {
+@@ -22,9 +23,7 @@ buildPythonPackage rec {
      hash = "sha256-m29ug+JZC4HgMIVopovA/dyR40Z1IcADOiDWKg9mzdc=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [
-+    setuptools
-+  ];
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
+   dependencies = [
      ipython
-     matplotlib
-     numpy
+@@ -33,13 +32,9 @@ buildPythonPackage rec {
      pandas
    ];
  
--  nativeCheckImports = [ pytestCheckHook ];
--  pythonImportsCheck = [ "summarytools" ];
-+  nativeCheckImports = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "summarytools"
-+  ];
+-  nativeCheckImports = [
+-    pytestCheckHook
+-  ];
++  nativeCheckImports = [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "summarytools"
+-  ];
++  pythonImportsCheck = [ "summarytools" ];
  
    meta = with lib; {
      description = "Python port of the R summarytools package for summarizing dataframes";
-     homepage = "https://github.com/6chaoran/jupyter-summarytools";
-+    changelog = "https://github.com/6chaoran/jupyter-summarytools/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ bcdarwin ];
-   };

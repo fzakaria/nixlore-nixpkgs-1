@@ -1,24 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: fix darwin build errors due to missing `IOKit` framework
-Date: Sat, 18 May 2024 14:08:46 +0000
-Message-ID: <312654.c2118836331@nixpkgs.nixlore.dev>
-In-Reply-To: <312654@nixpkgs.nixlore.dev>
-References: <312654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccinifier-gui: init at 8.0.0
+Date: Sat, 18 May 2024 14:09:02 +0000
+Message-ID: <312665.c2118836425@nixpkgs.nixlore.dev>
+In-Reply-To: <312665@nixpkgs.nixlore.dev>
+References: <312665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312654#issuecomment-2118836331
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312665#issuecomment-2118836425
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312654` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> just gui here.
 
-  6 packages built:
-
-- nufmt
-- python311Packages.pystatgrab
-- python311Packages.pystatgrab.dist
-- python312Packages.pystatgrab
-- python312Packages.pystatgrab.dist
-- rcp
+Then let's just call it catppuccinifier-gui, so it's easier to distinguish.

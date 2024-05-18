@@ -1,21 +1,20 @@
 From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] collision: fix build, update
-Date: Sat, 18 May 2024 13:50:26 +0000
-Message-ID: <312290.rc1605793241@nixpkgs.nixlore.dev>
-In-Reply-To: <312290.rc1605793186@nixpkgs.nixlore.dev>
-References: <312290@nixpkgs.nixlore.dev> <312290.rc1605793186@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 13:50:58 +0000
+Message-ID: <312290.rc1605793312@nixpkgs.nixlore.dev>
+In-Reply-To: <312290.patch.18d8d7757abe@nixpkgs.nixlore.dev>
+References: <312290@nixpkgs.nixlore.dev> <312290.patch.18d8d7757abe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312290#discussion_r1605793241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312290#discussion_r1605793312
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
-> @@ -6,6 +6,8 @@
->  , desktopToDarwinBundle
->  , gi-crystal
+> @@ -36,7 +49,14 @@ crystal.buildCrystalPackage rec {
+>  
+>    nativeBuildInputs = [ wrapGAppsHook4 pkg-config gobject-introspection gi-crystal ]
 
-```suggestion
-```
+Same here

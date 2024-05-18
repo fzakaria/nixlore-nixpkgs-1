@@ -1,49 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.raincloudy: disable on Python 3.12
-Date: Sat, 18 May 2024 11:11:39 +0000
-Message-ID: <312637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.raincloudy: refactor
+Date: Sat, 18 May 2024 11:11:40 +0000
+Message-ID: <312637.patch.595501a3a198@nixpkgs.nixlore.dev>
+In-Reply-To: <312637@nixpkgs.nixlore.dev>
+References: <312637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312637/commits/595501a3a1982fe8cdcc1122eabc3e0d695cd66c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixes #312391
-ZHF: #309482
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/raincloudy/default.nix     | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312637
-base-commit: 9a50b221e403694b0cc824fc4600ab5930f3090c
+diff --git a/pkgs/development/python-modules/raincloudy/default.nix b/pkgs/development/python-modules/raincloudy/default.nix
+index 3a247bc6a81e..16d6f39b13ee 100644
+--- a/pkgs/development/python-modules/raincloudy/default.nix
++++ b/pkgs/development/python-modules/raincloudy/default.nix
+@@ -19,33 +19,33 @@
+ buildPythonPackage rec {
+   pname = "raincloudy";
+   version = "1.2.0";
+-  format = "setuptools";
++  pypriject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "vanstinator";
+-    repo = pname;
++    repo = "raincloudy";
+     rev = "refs/tags/${version}";
+     hash = "sha256-qCkBVirM09iA1sXiOB9FJns8bHjQq7rRk8XbRWrtBDI=";
+   };
+ 
+-  nativeBuildInputs = [
+-    setuptools
+-    setuptools-scm
+-  ];
+-
+   postPatch = ''
+     # https://github.com/vanstinator/raincloudy/pull/60
+     substituteInPlace setup.py \
+-      --replace "bs4" "beautifulsoup4" \
++      --replace-fail "bs4" "beautifulsoup4" \
+ 
+     # fix raincloudy.aio package discovery, by relying on
+     # autodiscovery instead.
+     sed -i '/packages=/d' setup.py
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
+     aiohttp
+     requests
+     beautifulsoup4
+@@ -74,7 +74,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Module to interact with Melnor RainCloud Smart Garden Watering Irrigation Timer";
+     homepage = "https://github.com/vanstinator/raincloudy";
+-    license = with licenses; [ asl20 ];
++    changelog = "https://github.com/vanstinator/raincloudy/releases/tag/${version}";
++    license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

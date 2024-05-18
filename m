@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add initrd support
-Date: Thu, 16 May 2024 14:40:42 +0000
-Message-ID: <307528.c2115438079@nixpkgs.nixlore.dev>
-In-Reply-To: <307528@nixpkgs.nixlore.dev>
-References: <307528@nixpkgs.nixlore.dev>
+Subject: Re: Package request: HDOS
+Date: Sat, 18 May 2024 18:19:28 +0000
+Message-ID: <307154.c2118908473@nixpkgs.nixlore.dev>
+In-Reply-To: <307154@nixpkgs.nixlore.dev>
+References: <307154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307528#issuecomment-2115438079
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307154#issuecomment-2118908473
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@msanft Now I think the best approach would be to create a new unit from scratch because we'd still need to override the upstream unit even if we renamed it. I'll update the PR later
+Should be good to go: https://github.com/NixOS/nixpkgs/pull/312710

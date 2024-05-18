@@ -1,25 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: Fix build on FreeBSD native + cross
-Date: Sat, 18 May 2024 07:09:13 +0000
-Message-ID: <311761.rc1605691040@nixpkgs.nixlore.dev>
-In-Reply-To: <311761.rc1601209226@nixpkgs.nixlore.dev>
-References: <311761@nixpkgs.nixlore.dev> <311761.rc1601209226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreutils: Fix build on native FreeBSD
+Date: Sat, 18 May 2024 07:10:39 +0000
+Message-ID: <311764.rc1605691308@nixpkgs.nixlore.dev>
+In-Reply-To: <311764.rc1605690570@nixpkgs.nixlore.dev>
+References: <311764@nixpkgs.nixlore.dev> <311764.rc1605690570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311761#discussion_r1605691040
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1605691308
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
-> @@ -88,6 +88,10 @@ stdenv.mkDerivation rec {
->      "bash_cv_termcap_lib=libncurses"
->    ] ++ lib.optionals (stdenv.hostPlatform.libc == "musl") [
->      "--disable-nls"
-> +  ] ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-> +    "bash_cv_getenv_redef=no"
-> +  ] ++ lib.optionals (stdenv.hostPlatform.isFreeBSD && stdenv.buildPlatform != stdenv.hostPlatform) [
-> +    "bash_cv_dev_fd=absent"
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -16,7 +16,7 @@
+>  , minimal ? true
+>  , withOpenssl ? !minimal, openssl
+>  , withPrefix ? false
+> -, singleBinary ? "symlinks" # you can also pass "shebangs" or false
+> +, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
 
-Shouldn't we be setting this always on FreeBSD?  Even on a non-cross build, we wouldn't want the mountedness of this filesystem on the build machine to impurely affect how bash is built.
+Is there a coreutils bug tracker other than the mailing list? I emailed them like 12h ago and it still hasn't shown up in their archives for a link.

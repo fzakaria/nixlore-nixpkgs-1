@@ -1,15 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] collision: fix build, update
-Date: Sat, 18 May 2024 13:52:16 +0000
-Message-ID: <312290.r2064763972@nixpkgs.nixlore.dev>
-In-Reply-To: <312290@nixpkgs.nixlore.dev>
-References: <312290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.walrus: fix python 3.12 build
+Date: Sat, 18 May 2024 13:53:05 +0000
+Message-ID: <312546.c2118832269@nixpkgs.nixlore.dev>
+In-Reply-To: <312546@nixpkgs.nixlore.dev>
+References: <312546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312290#pullrequestreview-2064763972
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312546#issuecomment-2118832269
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, great work!
+@GrahamcOfBorg build python311Packages.walrus python312Packages.walrus

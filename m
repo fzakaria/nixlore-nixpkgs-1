@@ -1,12 +1,12 @@
 From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jikken: fix darwin build
-Date: Sat, 18 May 2024 12:12:41 +0000
-Message-ID: <312622.c2118803971@nixpkgs.nixlore.dev>
-In-Reply-To: <312622@nixpkgs.nixlore.dev>
-References: <312622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nym: fix darwin build
+Date: Sat, 18 May 2024 12:12:51 +0000
+Message-ID: <312635.c2118804026@nixpkgs.nixlore.dev>
+In-Reply-To: <312635@nixpkgs.nixlore.dev>
+References: <312635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312622#issuecomment-2118803971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312635#issuecomment-2118804026
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

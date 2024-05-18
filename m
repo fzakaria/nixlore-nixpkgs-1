@@ -1,20 +1,42 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud28 notify_push requires restart
-Date: Sat, 18 May 2024 23:23:46 +0000
-Message-ID: <312633.c2119027952@nixpkgs.nixlore.dev>
-In-Reply-To: <312633@nixpkgs.nixlore.dev>
-References: <312633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pywal16: init at 3.5.3
+Date: Sat, 18 May 2024 23:25:42 +0000
+Message-ID: <312684.rc1605911111@nixpkgs.nixlore.dev>
+In-Reply-To: <312684.patch.6f718b9259da@nixpkgs.nixlore.dev>
+References: <312684@nixpkgs.nixlore.dev> <312684.patch.6f718b9259da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312633#issuecomment-2119027952
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312684#discussion_r1605911111
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't have the program call sd_notify for that to work? I did not find something like that on the code base.
-https://www.freedesktop.org/software/systemd/man/255/systemd.service.html#Type= here the notify section claims something like that.
+> diff --git a/pkgs/development/python-modules/pywal16/default.nix b/pkgs/development/python-modules/pywal16/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  swww, #feh
+> +  ...
+> +}:
+> +
+> +python3.pkgs.buildPythonPackage rec {
+> +  pname = "pywal16";
+> +  version = "3.5.3";
+> +  format = "setuptools";
 
-Tho I fully agree that the socket is likely not a good idea when notify_push nukes the socket file.
+```suggestion
+{ lib,
+  buildPythonPackage,
+  fetchPypi,
+  imagemagick,
+  swww, #feh
+  ...
+}:
 
-Edit: NVM you mentioned a upstream pr for such a function , which I seem to have over read when reading my mail notification.
+buildPythonPackage rec {
+  pname = "pywal16";
+  version = "3.5.3";
+  format = "setuptools";
+```
+
+Packages in `python-modules` should get called as `pkgs.python3.pkgs.callPackage`, and thus should take anything from the `python3.pkgs` scope as arguments directly. You can look at the other pywal package for an example: https://github.com/NixOS/nixpkgs/blob/b7d845292c304e026d86097e6d07409070e80dcc/pkgs/development/python-modules/pywal/default.nix

@@ -1,29 +1,29 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.color-operations: init at 0.1.3
-Date: Sat, 18 May 2024 17:55:08 +0000
-Message-ID: <312708.patch.6f0396177b65@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.pystac: init at 1.10.1
+Date: Sat, 18 May 2024 17:55:09 +0000
+Message-ID: <312708.patch.05233494a5d6@nixpkgs.nixlore.dev>
 In-Reply-To: <312708@nixpkgs.nixlore.dev>
 References: <312708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708/commits/6f0396177b65f4ac09c39d4186b241cffaad6d21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708/commits/05233494a5d6bb42567b143da0e50ec7e28795e7
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../color-operations/default.nix              | 51 +++++++++++++++++++
+ .../python-modules/pystac/default.nix         | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/color-operations/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pystac/default.nix
 
-diff --git a/pkgs/development/python-modules/color-operations/default.nix b/pkgs/development/python-modules/color-operations/default.nix
+diff --git a/pkgs/development/python-modules/pystac/default.nix b/pkgs/development/python-modules/pystac/default.nix
 new file mode 100644
-index 000000000000..e4189e06809a
+index 000000000000..eb7f653db9de
 --- /dev/null
-+++ b/pkgs/development/python-modules/color-operations/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pystac/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,60 +31,62 @@ index 000000000000..e4189e06809a
 +  pytestCheckHook,
 +  pythonOlder,
 +
-+  colormath,
-+  cython,
-+  oldest-supported-numpy,
++  html5lib,
++  jsonschema,
++  pytest-cov,
++  pytest-mock,
++  pytest-recording,
++  python-dateutil,
++  requests-mock,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "color-operations";
-+  version = "0.1.3";
++  pname = "pystac";
++  version = "1.10.1";
 +  pyproject = true;
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "vincentsarago";
-+    repo = "color-operations";
-+    rev = version;
-+    hash = "sha256-KsrgilcNK2ufPKrhtGdf8mdlFzhsHB2jHN+WDlZqabc=";
++    owner = "stac-utils";
++    repo = "pystac";
++    rev = "v${version}";
++    hash = "sha256-zJGDhKRX50Muo1YDEzfwypMLISnYBYKkPvUULYkUf68=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cython
-+    setuptools
-+  ];
++  build-system = [ setuptools ];
 +
-+  propagatedBuildInputs = [ oldest-supported-numpy ];
++  propagatedBuildInputs = [ python-dateutil ];
 +
 +  nativeCheckInputs = [
-+    colormath
++    html5lib
++    jsonschema
 +    pytestCheckHook
++    pytest-cov
++    pytest-mock
++    pytest-recording
++    requests-mock
 +  ];
 +
-+  preCheck = ''
-+    python setup.py build_ext --inplace
-+  '';
-+
-+  pythonImportsCheck = [ "color_operations" ];
++  pythonImportsCheck = [ "pystac" ];
 +
 +  meta = {
-+    description = "Apply basic color-oriented image operations. Fork of rio-color";
-+    homepage = "https://github.com/vincentsarago/color-operations";
-+    license = lib.licenses.mit;
++    description = "Python library for working with any SpatioTemporal Asset Catalog (STAC)";
++    homepage = "https://github.com/stac-utils/pystac";
++    license = lib.licenses.asl20;
 +    maintainers = lib.teams.geospatial.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2017434f100c..8bb100c51185 100644
+index 8bb100c51185..021ce4df98ea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2358,6 +2358,8 @@ self: super: with self; {
+@@ -10052,6 +10052,8 @@ self: super: with self; {
  
-   collidoscope = callPackage ../development/python-modules/collidoscope { };
+   pysolcast = callPackage ../development/python-modules/pysolcast { };
  
-+  color-operations = callPackage ../development/python-modules/color-operations { };
++  pystac = callPackage ../development/python-modules/pystac { };
 +
-   colorama = callPackage ../development/python-modules/colorama { };
+   pysubs2 = callPackage ../development/python-modules/pysubs2 { };
  
-   colorcet = callPackage ../development/python-modules/colorcet { };
+   pysuez = callPackage ../development/python-modules/pysuez { };

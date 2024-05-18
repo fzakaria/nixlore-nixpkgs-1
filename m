@@ -1,15 +1,23 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Swift target (x86_64-pc-linux-gnu) and compiled output (x86_64-unknown-linux-gnu) does not align
-Date: Sat, 18 May 2024 09:01:52 +0000
-Message-ID: <311565.c2118720707@nixpkgs.nixlore.dev>
-In-Reply-To: <311565@nixpkgs.nixlore.dev>
-References: <311565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreutils: Fix build on native FreeBSD
+Date: Sat, 18 May 2024 09:05:20 +0000
+Message-ID: <311764.rc1605724154@nixpkgs.nixlore.dev>
+In-Reply-To: <311764.rc1605690570@nixpkgs.nixlore.dev>
+References: <311764@nixpkgs.nixlore.dev> <311764.rc1605690570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311565#issuecomment-2118720707
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1605724154
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @Samasaur1 @annalee @Ma27 @trofi for the recent changes in swiftc
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -16,7 +16,7 @@
+>  , minimal ? true
+>  , withOpenssl ? !minimal, openssl
+>  , withPrefix ? false
+> -, singleBinary ? "symlinks" # you can also pass "shebangs" or false
+> +, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
+
+I guess it probably got held for moderation/spam review then?  You could mention the message ID and date of the message, and then if it ever does show up it'll be findable.

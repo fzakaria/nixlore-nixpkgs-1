@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.google-nest-sdm: 3.0.4 -> 4.0.0
-Date: Sat, 18 May 2024 20:48:12 +0000
-Message-ID: <312737.c2118999475@nixpkgs.nixlore.dev>
-In-Reply-To: <312737@nixpkgs.nixlore.dev>
-References: <312737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: drop workarounds for cargo --frozen
+Date: Sat, 18 May 2024 20:49:38 +0000
+Message-ID: <312639.c2118999698@nixpkgs.nixlore.dev>
+In-Reply-To: <312639@nixpkgs.nixlore.dev>
+References: <312639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312737#issuecomment-2118999475
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312639#issuecomment-2118999698
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I noticed that `pkgs/development/compilers/rust/cargo-auditable.nix` was the only change causing a massive rebuild. So I ran nixpkgs-review on the change with that reverted. Everything seemed good overall. The long tail is still running but it seems that all of the directly affected packages are fine.
 
-  1 package failed to build:
-
-- home-assistant-component-tests.nest
-
-  4 packages built:
-
-- python311Packages.google-nest-sdm
-- python311Packages.google-nest-sdm.dist
-- python312Packages.google-nest-sdm
-- python312Packages.google-nest-sdm.dist
+- `python3Packages.cirq-rigetti` still failing

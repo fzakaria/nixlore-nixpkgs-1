@@ -1,15 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pynitrokey: unpin cryptography, nitrokey-app2: 2.1.5 -> 2.2.2, fix qt somewhat
-Date: Sat, 18 May 2024 05:28:00 +0000
-Message-ID: <304110.merged.1716010080@nixpkgs.nixlore.dev>
-In-Reply-To: <304110@nixpkgs.nixlore.dev>
-References: <304110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] justStaticExecutables: Forbid references to GHC
+Date: Sat, 18 May 2024 09:42:20 +0000
+Message-ID: <304352.rc1605735343@nixpkgs.nixlore.dev>
+In-Reply-To: <304352.patch.9e9a2f26b4d5@nixpkgs.nixlore.dev>
+References: <304352@nixpkgs.nixlore.dev> <304352.patch.9e9a2f26b4d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304110
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304352#discussion_r1605735343
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac1861c879a489db803c26abfbb7fd1edbe687a2.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -20,6 +21,11 @@ in
+>  , version, revision ? null
+>  , sha256 ? null
+>  , src ? fetchurl { url = "mirror://hackage/${pname}-${version}.tar.gz"; inherit sha256; }
+> +  # The GHC to build this package with.
+> +  #
+> +  # `haskell.lib.justStaticExecutables` will add this to `disallowedRequisites`
+> +  # unless `needsGHCAtRuntime` is set.
+> +, ghc ? originalGHC
+
+Why are you threading it through in this way? It doesn't really make sense that you can freely pass `ghc = …` to `haskellPackages.mkDerivation` as that already has a predetermined GHC and no other would work. You can simply rely on `ghc` as it is already in scope, can't you?

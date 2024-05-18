@@ -1,23 +1,24 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Sat, 18 May 2024 20:46:34 +0000
-Message-ID: <290715.rc1605894813@nixpkgs.nixlore.dev>
-In-Reply-To: <290715.patch.b69250022976@nixpkgs.nixlore.dev>
-References: <290715@nixpkgs.nixlore.dev> <290715.patch.b69250022976@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 20:47:07 +0000
+Message-ID: <290715.rc1605894922@nixpkgs.nixlore.dev>
+In-Reply-To: <290715.patch.53af969d621c@nixpkgs.nixlore.dev>
+References: <290715@nixpkgs.nixlore.dev> <290715.patch.53af969d621c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#discussion_r1605894813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#discussion_r1605894922
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10080,6 +10080,9 @@ with pkgs;
->  
->    importNpmLock = callPackages ../build-support/node/import-npm-lock { };
->  
-> +  inherit (callPackages ../build-support/node/fetch-pnpm-deps { })
-> +    mkFetchPnpmDeps;
+> diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+> @@ -1,7 +1,8 @@
+>  { lib
+> +, stdenvNoCC
+>  , fetchurl
+> +, mkFetchPnpmDeps
+>  , nodejs
+> -, stdenvNoCC
 
-This seems a bit weird.. Why not `fetchPnpmDeps = pnpm.fetchDeps`? and/or `pnpmConfigureHook = pnpm.configHook`?
+Unnecessary change in the `fetchPnpmDeps: init` commit.

@@ -1,176 +1,93 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] lib.types.attrTag: Take options instead of types
-Date: Sat, 18 May 2024 15:52:32 +0000
-Message-ID: <312693.patch.8fa21856215c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] lib.types.attrTag: Support type merging
+Date: Sat, 18 May 2024 15:52:33 +0000
+Message-ID: <312693.patch.a6dbedae4a95@nixpkgs.nixlore.dev>
 In-Reply-To: <312693@nixpkgs.nixlore.dev>
 References: <312693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312693/commits/8fa21856215c1f61cb47765546fd95b9573c1ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312693/commits/a6dbedae4a95cb87d7dd5b96a74bf22224e31bd4
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/modules/types-attrTag.nix | 49 ++++++++++++++++++++---------
- lib/types.nix                       | 27 ++++++++++++----
- 2 files changed, 55 insertions(+), 21 deletions(-)
+ lib/tests/modules/types-attrTag.nix | 10 ++++++++++
+ lib/types.nix                       | 23 ++++++++++++++++++++++-
+ 2 files changed, 32 insertions(+), 1 deletion(-)
 
 diff --git a/lib/tests/modules/types-attrTag.nix b/lib/tests/modules/types-attrTag.nix
-index 1a0a0f7ba01e..b105d01512dc 100644
+index b105d01512dc..b8b1dff21e19 100644
 --- a/lib/tests/modules/types-attrTag.nix
 +++ b/lib/tests/modules/types-attrTag.nix
-@@ -8,37 +8,55 @@ in
-     intStrings = mkOption {
-       type = types.attrsOf
-         (types.attrTag {
--          left = types.int;
--          right = types.str;
-+          left = mkOption {
-+            type = types.int;
-+          };
-+          right = mkOption {
-+            type = types.str;
-+          };
-         });
-     };
-     nested = mkOption {
-       type = types.attrTag {
--        left = types.int;
--        right = types.attrTag {
--          left = types.int;
--          right = types.str;
-+        left = mkOption {
-+          type = types.int;
-+        };
-+        right = mkOption {
-+          type = types.attrTag {
-+            left = mkOption {
-+              type = types.int;
-+            };
-+            right = mkOption {
-+              type = types.str;
-+            };
-+          };
-         };
-       };
-     };
-     merged = mkOption {
-       type = types.attrsOf (
-         types.attrTag {
--          yay = types.int;
-+          yay = mkOption {
-+            type = types.int;
-+          };
-         }
-       );
-     };
-     submodules = mkOption {
-       type = types.attrsOf (
-         types.attrTag {
--          foo = types.submodule {
--            options = {
--              bar = mkOption {
--                type = types.int;
-+          foo = mkOption {
-+            type = types.submodule {
-+              options = {
-+                bar = mkOption {
-+                  type = types.int;
-+                };
-               };
-             };
+@@ -39,6 +39,9 @@ in
+           yay = mkOption {
+             type = types.int;
            };
--          qux = types.str;
-+          qux = mkOption {
-+            type = types.str;
++          extensible = mkOption {
++            type = types.enum [ "foo" ];
 +          };
          }
        );
      };
-@@ -50,7 +68,9 @@ in
-       options.merged = mkOption {
-         type = types.attrsOf (
-           types.attrTag {
--            nay = types.bool;
-+            nay = mkOption {
-+              type = types.bool;
+@@ -71,6 +74,9 @@ in
+             nay = mkOption {
+               type = types.bool;
+             };
++            extensible = mkOption {
++              type = types.enum [ "bar" ];
 +            };
            }
          );
        };
-@@ -76,8 +96,7 @@ in
+@@ -89,11 +95,15 @@ in
+     nested.right.left = "not a number";
+     merged.negative.nay = false;
+     merged.positive.yay = 100;
++    merged.extensi-foo.extensible = "foo";
++    merged.extensi-bar.extensible = "bar";
+     okChecks =
+       assert config.intStrings.hello.right == "hello world";
+       assert config.intStrings.numberOne.left == 1;
+       assert config.merged.negative.nay == false;
        assert config.merged.positive.yay == 100;
++      assert config.merged.extensi-foo.extensible == "foo";
++      assert config.merged.extensi-bar.extensible == "bar";
        # assert lib.foldl' (a: b: builtins.trace b a) true (lib.attrNames config.docs);
        assert config.docs."submodules.<name>.foo.bar".type == "signed integer";
--      # It's not an option, so we can't render it as such. Something would be nice though.
--      assert ! (config.docs?"submodules.<name>.qux");
-+      assert config.docs."submodules.<name>.qux".type == "string";
-       true;
-   };
- }
+       assert config.docs."submodules.<name>.qux".type == "string";
 diff --git a/lib/types.nix b/lib/types.nix
-index 5abc834b7686..33779c1c8f92 100644
+index 33779c1c8f92..53c6c07f7378 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -65,6 +65,11 @@ let
-     fixupOptionType
-     mergeOptionDecls
-     ;
-+
-+  inAttrPosSuffix = v: name:
-+    let pos = builtins.unsafeGetAttrPos name v; in
-+    if pos == null then "" else " at ${pos.file}:${toString pos.line}:${toString pos.column}";
-+
-   outer_types =
- rec {
-   isType = type: x: (x._type or "") == type;
-@@ -604,8 +609,16 @@ rec {
- 
-     attrTag = tags: attrTagWith { inherit tags; };
- 
--    attrTagWith = { tags }:
-+    attrTagWith = args@{ tags }:
-       let
-+        tags =
-+          mapAttrs
-+            (n: opt:
-+              builtins.addErrorContext "while checking that attrTag tag ${lib.strings.escapeNixIdentifier n} is an option with a type${inAttrPosSuffix args.tags n}" (
-+                assert opt._type == "option";
-+                opt
-+              ))
-+            args.tags;
-         choicesStr = concatMapStringsSep ", " lib.strings.escapeNixIdentifier (attrNames tags);
-       in
-       mkOptionType {
-@@ -613,10 +626,12 @@ rec {
-         description = "attribute-tagged union of ${choicesStr}";
-         getSubOptions = prefix:
-           mapAttrs
--            (tagName: tagType:
--              tagType.getSubOptions (prefix ++ [ tagName ]))
-+            (tagName: tagOption: {
-+              "${lib.showOption prefix}" =
-+                tagOption // { loc = prefix ++ [ tagName ]; };
-+            })
-             tags;
--        substSubModules = m: attrTagWith { tags = mapAttrs (n: v: v.substSubModules m) tags; };
-+        substSubModules = m: attrTagWith { tags = mapAttrs (n: opt: opt // { type = (opt.type or types.unspecified).substSubModules m; }) tags; };
-         check = v: isAttrs v && length (attrNames v) == 1 && tags?${head (attrNames v)};
-         merge = loc: defs:
-           let
-@@ -632,11 +647,11 @@ rec {
-             if tags?${choice}
-             then
-               { ${choice} =
--                  (mergeDefinitions
-+                  (lib.modules.evalOptionValue
-                     (loc ++ [choice])
-                     tags.${choice}
-                     checkedValueDefs
--                  ).mergedValue;
-+                  ).value;
+@@ -655,7 +655,28 @@ rec {
                }
              else throw "The option `${showOption loc}` is defined as ${lib.strings.escapeNixIdentifier choice}, but ${lib.strings.escapeNixIdentifier choice} is not among the valid choices (${choicesStr}). Value ${choice} was defined in ${showFiles (getFiles defs)}.";
          nestedTypes = tags;
+-        functor = (defaultFunctor "attrTagWith") // { payload = { inherit tags; }; binOp = a: b: { tags = a.tags // b.tags; }; };
++        functor = (defaultFunctor "attrTagWith") // {
++          payload = { inherit tags; };
++          binOp =
++            let
++              # Add metadata in the format that submodules work with
++              wrapOptionDecl =
++                option: { options = option; _file = "<attrTag {...}>"; pos = null; };
++            in
++            a: b: {
++              tags = a.tags // b.tags //
++                mapAttrs
++                  (tagName: bOpt:
++                    lib.mergeOptionDecls
++                      # FIXME: loc is not accurate; should include prefix
++                      #        Fortunately, it's only used for error messages, where a "relative" location is kinda ok.
++                      #        It is also returned though, but use of the attribute seems rare?
++                      [tagName]
++                      [ (wrapOptionDecl a.tags.${tagName}) (wrapOptionDecl bOpt) ]
++                  )
++                  (builtins.intersectAttrs a.tags b.tags);
++          };
++        };
+       };
+ 
+     # Value of given type but with no merging (i.e. `uniq list`s are not concatenated).

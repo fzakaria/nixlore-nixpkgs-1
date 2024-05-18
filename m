@@ -1,21 +1,31 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] nixos/snapper: Add peristentTimer option to config
-Date: Sat, 18 May 2024 12:40:01 +0000
-Message-ID: <312549.c2118811745@nixpkgs.nixlore.dev>
-In-Reply-To: <312549@nixpkgs.nixlore.dev>
-References: <312549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pypng,python312Packages.pypng: fix test scripts
+Date: Sat, 18 May 2024 12:44:26 +0000
+Message-ID: <312485.rc1605784919@nixpkgs.nixlore.dev>
+In-Reply-To: <312485.patch.34273406beb9@nixpkgs.nixlore.dev>
+References: <312485@nixpkgs.nixlore.dev> <312485.patch.34273406beb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312549#issuecomment-2118811745
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312485#discussion_r1605784919
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution.
+> diff --git a/pkgs/development/python-modules/pypng/default.nix b/pkgs/development/python-modules/pypng/default.nix
+> @@ -21,7 +22,35 @@ buildPythonPackage rec {
+> [...]
+> +      substituteInPlace $file --replace-quiet "pripamtopng" "$out/bin/pripamtopng"
+> +      substituteInPlace $file --replace-quiet "priplan9topng" "$out/bin/priplan9topng"
+> +      substituteInPlace $file --replace-quiet "pripnglsch" "$out/bin/pripnglsch"
+> +      substituteInPlace $file --replace-quiet "pripngtopam" "$out/bin/pripngtopam"
+> +      substituteInPlace $file --replace-quiet "prirowpng" "$out/bin/prirowpng"
+> +      substituteInPlace $file --replace-quiet "priweavepng" "$out/bin/priweavepng"
+> +    done
+> +  '';
 
-Here is some doc for manual backport: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes.  Could you make some changes such as PR title and `git cherry-pick -x` according to that?
-
-> using lib.mdDoc to be consistent with the rest of the options on this branch
-
-This is indeed an disadvantage of [auto backport](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automatically-backporting-changes), which I think is acceptable.  If you want an auto backport, I can help with that.
+```suggestion
+  preCheck = ''
+    export PATH="$out/bin:$PATH"
+  '';
+```

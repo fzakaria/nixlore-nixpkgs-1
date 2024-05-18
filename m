@@ -1,50 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pynetdicom: add patches to use setup_method
-Date: Sat, 18 May 2024 14:25:21 +0000
-Message-ID: <312676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pynetdicom: add patches to use setup_method
+Date: Sat, 18 May 2024 14:25:22 +0000
+Message-ID: <312676.patch.b9c7eb096dd4@nixpkgs.nixlore.dev>
+In-Reply-To: <312676@nixpkgs.nixlore.dev>
+References: <312676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312676/commits/b9c7eb096dd43ae936d55a170c2f2d8244d06488
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/258495378)
-
-ZHF: #309482
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pynetdicom/default.nix        | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312676
-base-commit: 04496f014fcf27fdcede464d5de8558e12b5710c
+diff --git a/pkgs/development/python-modules/pynetdicom/default.nix b/pkgs/development/python-modules/pynetdicom/default.nix
+index 6f0407aacdff..c8e11897c727 100644
+--- a/pkgs/development/python-modules/pynetdicom/default.nix
++++ b/pkgs/development/python-modules/pynetdicom/default.nix
+@@ -29,10 +29,22 @@ buildPythonPackage rec {
+ 
+   patches = [
+     (fetchpatch {
+-      name = "fix-python-3.11-test-attribute-errors";
++      name = "fix-python-3.11-test-attribute-errors.patch";
+       url = "https://github.com/pydicom/pynetdicom/pull/754/commits/2126bd932d6dfb3f07045eb9400acb7eaa1b3069.patch";
+       hash = "sha256-t6Lg0sTZSWIE5q5pkBvEoHDQ+cklDn8SgNBcFk1myp4=";
+     })
++    (fetchpatch {
++      # https://github.com/pydicom/pynetdicom/pull/848
++      name = "replace-setup-with-setup_method1.patch";
++      url = "https://github.com/pydicom/pynetdicom/commit/09b4e0901445d46868668bc69a7b4f7f00cf6cbb.patch";
++      hash = "sha256-1ea1A/LU6qY+hd23b6H4OkKHQ0hI2/MYgBgZUZE0kRU=";
++    })
++    (fetchpatch {
++      # https://github.com/pydicom/pynetdicom/pull/848
++      name = "replace-setup-with-setup_method2.patch";
++      url = "https://github.com/pydicom/pynetdicom/commit/3966c2d749eeda718caccf9a88a0495d1823825d.patch";
++      hash = "sha256-C4MSfwwxDgr5T0XQMlR5j2wElPu83TqPhjyNDvfBjJs=";
++    })
+   ];
+ 
+   build-system = [ setuptools ];
+@@ -86,7 +98,7 @@ buildPythonPackage rec {
+   pytestFlagsArray = [
+     # https://github.com/pydicom/pynetdicom/issues/923
+     "-W"
+-    "ignore::pytest.PytestRemovedIn8Warning"
++    "ignore::pytest.PytestRemovedIn9Warning"
+   ];
+ 
+   meta = with lib; {

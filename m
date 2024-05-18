@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftop: 0.4.2 -> 0.5.1
-Date: Sat, 18 May 2024 22:54:38 +0000
-Message-ID: <312682.c2119022817@nixpkgs.nixlore.dev>
-In-Reply-To: <312682@nixpkgs.nixlore.dev>
-References: <312682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: 0.1.5 -> 0.1.6
+Date: Sat, 18 May 2024 22:56:04 +0000
+Message-ID: <312746.r2064958280@nixpkgs.nixlore.dev>
+In-Reply-To: <312746@nixpkgs.nixlore.dev>
+References: <312746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312682#issuecomment-2119022817
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312746#pullrequestreview-2064958280
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3964
+LGTM, and builds on aarch64-linux
+
+Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>

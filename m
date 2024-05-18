@@ -1,15 +1,21 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.13.41 -> 2.13.49
-Date: Sat, 18 May 2024 16:29:51 +0000
-Message-ID: <312621.c2118873451@nixpkgs.nixlore.dev>
-In-Reply-To: <312621@nixpkgs.nixlore.dev>
-References: <312621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.3.0 -> 0.3.1
+Date: Sat, 18 May 2024 16:30:11 +0000
+Message-ID: <312698.c2118873530@nixpkgs.nixlore.dev>
+In-Reply-To: <312698@nixpkgs.nixlore.dev>
+References: <312698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312621#issuecomment-2118873451
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312698#issuecomment-2118873530
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Result of `nixpkgs-review pr 312698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- river
+- river.man
+- rivercarro

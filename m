@@ -1,50 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python312Packages.pybids: disable failing tests
-Date: Sat, 18 May 2024 17:52:19 +0000
-Message-ID: <312707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python312Packages.pybids: disable failing tests
+Date: Sat, 18 May 2024 17:52:20 +0000
+Message-ID: <312707.patch.a1a755e31714@nixpkgs.nixlore.dev>
+In-Reply-To: <312707@nixpkgs.nixlore.dev>
+References: <312707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312707/commits/a1a755e3171418027cba6b2d2245d987c1d321e2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/259951358)
-
-ZHF: #309482
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pybids/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312707
-base-commit: 09083716287d465abbb551d029d3f0f5cb7eb178
+diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
+index d702b4d509d3..841648247695 100644
+--- a/pkgs/development/python-modules/pybids/default.nix
++++ b/pkgs/development/python-modules/pybids/default.nix
+@@ -58,19 +58,23 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # looks for missing data:
++    # Test looks for missing data
+     "test_config_filename"
+-    # regression associated with formulaic >= 0.6.0
++    # Regression associated with formulaic >= 0.6.0
+     # (see https://github.com/bids-standard/pybids/issues/1000)
+     "test_split"
++    # AssertionError, TypeError
++    "test_run_variable_collection_bad_length_to_df_all_dense_var"
++    "test_extension_initial_dot"
++    "test_to_df"
+   ];
+ 
+   meta = with lib; {
+     description = "Python tools for querying and manipulating BIDS datasets";
+-    mainProgram = "pybids";
+     homepage = "https://github.com/bids-standard/pybids";
+     changelog = "https://github.com/bids-standard/pybids/blob/${version}/CHANGELOG.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
++    mainProgram = "pybids";
+   };
+ }

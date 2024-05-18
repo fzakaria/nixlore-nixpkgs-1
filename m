@@ -1,49 +1,56 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubelet: allow specifying multiple clusterDns entries
-Date: Sat, 18 May 2024 05:50:43 +0000
-Message-ID: <312601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubelet: allow specifying multiple clusterDns entries
+Date: Sat, 18 May 2024 05:50:44 +0000
+Message-ID: <312601.patch.6ea7d0c4769a@nixpkgs.nixlore.dev>
+In-Reply-To: <312601@nixpkgs.nixlore.dev>
+References: <312601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312601/commits/6ea7d0c4769a6b7b6eb3fae8f88ba75644e5d909
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This commit enhances the configurability of Kubernetes' kubelet module by allowing the specification of multiple `clusterDns` entries instead of just a single entry. This is especially useful for scenarios where a fallback or secondary DNS is needed.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/cluster/kubernetes/addons/dns.nix | 2 +-
+ nixos/modules/services/cluster/kubernetes/kubelet.nix    | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312601
-base-commit: ac1861c879a489db803c26abfbb7fd1edbe687a2
+diff --git a/nixos/modules/services/cluster/kubernetes/addons/dns.nix b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
+index f18003527064..a03aa7329a32 100644
+--- a/nixos/modules/services/cluster/kubernetes/addons/dns.nix
++++ b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
+@@ -366,7 +366,7 @@ in {
+       };
+     };
+ 
+-    services.kubernetes.kubelet.clusterDns = mkDefault cfg.clusterIp;
++    services.kubernetes.kubelet.clusterDns = mkDefault [ cfg.clusterIp ];
+   };
+ 
+   meta.buildDocsInSandbox = false;
+diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+index c841f4e5f186..8f30b27755f1 100644
+--- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
++++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+@@ -64,7 +64,7 @@ let
+   } // lib.optionalAttrs (cfg.tlsCertFile != null)  { tlsCertFile = cfg.tlsCertFile; }
+     // lib.optionalAttrs (cfg.tlsKeyFile != null)   { tlsPrivateKeyFile = cfg.tlsKeyFile; }
+     // lib.optionalAttrs (cfg.clusterDomain != "")  { clusterDomain = cfg.clusterDomain; }
+-    // lib.optionalAttrs (cfg.clusterDns != "")     { clusterDNS = [ cfg.clusterDns ] ; }
++    // lib.optionalAttrs (cfg.clusterDns != [])     { clusterDNS = cfg.clusterDns ; }
+     // lib.optionalAttrs (cfg.featureGates != [])   { featureGates = cfg.featureGates; }
+   ));
+ 
+@@ -112,8 +112,8 @@ in
+ 
+     clusterDns = mkOption {
+       description = "Use alternative DNS.";
+-      default = "10.1.0.1";
+-      type = str;
++      default = [ "10.1.0.1" ];
++      type = listOf str;
+     };
+ 
+     clusterDomain = mkOption {

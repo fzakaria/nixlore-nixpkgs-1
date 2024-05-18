@@ -1,49 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.pybids: disable failing tests
-Date: Sat, 18 May 2024 17:52:20 +0000
-Message-ID: <312707.patch.a1a755e31714@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.pybids: format with nixfmt
+Date: Sat, 18 May 2024 17:52:21 +0000
+Message-ID: <312707.patch.fb19b3d72360@nixpkgs.nixlore.dev>
 In-Reply-To: <312707@nixpkgs.nixlore.dev>
 References: <312707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312707/commits/a1a755e3171418027cba6b2d2245d987c1d321e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312707/commits/fb19b3d723604032ae4ab7cc986e97641ad1035d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybids/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/pybids/default.nix         | 41 +++++++++----------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
-index d702b4d509d3..841648247695 100644
+index 841648247695..33a00bac9284 100644
 --- a/pkgs/development/python-modules/pybids/default.nix
 +++ b/pkgs/development/python-modules/pybids/default.nix
-@@ -58,19 +58,23 @@ buildPythonPackage rec {
+@@ -1,19 +1,20 @@
+-{ buildPythonPackage
+-, lib
+-, fetchPypi
+-, setuptools
+-, formulaic
+-, click
+-, num2words
+-, numpy
+-, scipy
+-, pandas
+-, nibabel
+-, bids-validator
+-, sqlalchemy
+-, pytestCheckHook
+-, versioneer
+-, pythonRelaxDepsHook
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  formulaic,
++  click,
++  num2words,
++  numpy,
++  scipy,
++  pandas,
++  nibabel,
++  bids-validator,
++  sqlalchemy,
++  pytestCheckHook,
++  versioneer,
++  pythonRelaxDepsHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -49,13 +50,9 @@ buildPythonPackage rec {
+     sqlalchemy
    ];
+ 
+-  pythonImportsCheck = [
+-    "bids"
+-  ];
++  pythonImportsCheck = [ "bids" ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
  
    disabledTests = [
--    # looks for missing data:
-+    # Test looks for missing data
-     "test_config_filename"
--    # regression associated with formulaic >= 0.6.0
-+    # Regression associated with formulaic >= 0.6.0
-     # (see https://github.com/bids-standard/pybids/issues/1000)
-     "test_split"
-+    # AssertionError, TypeError
-+    "test_run_variable_collection_bad_length_to_df_all_dense_var"
-+    "test_extension_initial_dot"
-+    "test_to_df"
-   ];
- 
-   meta = with lib; {
-     description = "Python tools for querying and manipulating BIDS datasets";
--    mainProgram = "pybids";
-     homepage = "https://github.com/bids-standard/pybids";
-     changelog = "https://github.com/bids-standard/pybids/blob/${version}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jonringer ];
-+    mainProgram = "pybids";
-   };
- }
+     # Test looks for missing data

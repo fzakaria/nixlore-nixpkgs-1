@@ -1,24 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo: Fix build on native FreeBSD
-Date: Sat, 18 May 2024 12:15:12 +0000
-Message-ID: <311788.rc1605779178@nixpkgs.nixlore.dev>
-In-Reply-To: <311788.patch.f31f33987b20@nixpkgs.nixlore.dev>
-References: <311788@nixpkgs.nixlore.dev> <311788.patch.f31f33987b20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimpPlugins.gmic: 3.3.5 -> 3.3.6
+Date: Sat, 18 May 2024 12:18:17 +0000
+Message-ID: <311734.c2118805854@nixpkgs.nixlore.dev>
+In-Reply-To: <311734@nixpkgs.nixlore.dev>
+References: <311734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311788#discussion_r1605779178
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311734#issuecomment-2118805854
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-> @@ -63,7 +63,8 @@ stdenv.mkDerivation {
->    installFlags = [ "TEXMF=$(out)/texmf-dist" ];
->    installTargets = [ "install" "install-tex" ];
->  
-> -  nativeCheckInputs = [ procps ];
-> +  nativeCheckInputs = [ procps ]
-> +    ++ optional stdenv.buildPlatform.isFreeBSD [ freebsd.locale ];
-
-this looks like it should use `optionals` not `optional`
+Potentially upstream changed the release?

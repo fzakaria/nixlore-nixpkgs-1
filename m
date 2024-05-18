@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pytransportnswv2: 0.2.4 -> 0.3.0
-Date: Sat, 18 May 2024 08:13:01 +0000
-Message-ID: <312611.c2118688937@nixpkgs.nixlore.dev>
-In-Reply-To: <312611@nixpkgs.nixlore.dev>
-References: <312611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: 0.1.31 -> 0.1.38
+Date: Sat, 18 May 2024 08:24:36 +0000
+Message-ID: <312608.r2064639885@nixpkgs.nixlore.dev>
+In-Reply-To: <312608@nixpkgs.nixlore.dev>
+References: <312608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312611#issuecomment-2118688937
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312608#pullrequestreview-2064639885
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312611` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM ! Feel free to merge when CI is done.
 
-- python311Packages.pytransportnswv2
-- python311Packages.pytransportnswv2.dist
-- python312Packages.pytransportnswv2
-- python312Packages.pytransportnswv2.dist
+Reviewed-by: drupol <drupol@users.noreply.github.com>

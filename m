@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksana" <alexander.huang.y@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go-musicfox: 4.4.0 -> 4.4.1
-Date: Sat, 18 May 2024 23:16:18 +0000
-Message-ID: <312756.patch.0cebfcea11ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go-musicfox: unbreak on darwin
+Date: Sat, 18 May 2024 23:16:19 +0000
+Message-ID: <312756.patch.e18412f72b53@nixpkgs.nixlore.dev>
 In-Reply-To: <312756@nixpkgs.nixlore.dev>
 References: <312756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312756/commits/0cebfcea11ab82a6ae9cc72d05f910e8c4166029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312756/commits/e18412f72b536db6199c78a919eade353bd84194
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/go-musicfox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/go-musicfox/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/audio/go-musicfox/default.nix b/pkgs/applications/audio/go-musicfox/default.nix
-index 4a51ab050314..f8cfd0a498b1 100644
+index f8cfd0a498b1..613756ffaeeb 100644
 --- a/pkgs/applications/audio/go-musicfox/default.nix
 +++ b/pkgs/applications/audio/go-musicfox/default.nix
-@@ -9,13 +9,13 @@
+@@ -2,8 +2,9 @@
+ , buildGoModule
+ , fetchFromGitHub
+ , pkg-config
+-, alsa-lib
+ , flac
++, stdenv
++, alsa-lib
+ , nix-update-script
+ }:
  
- buildGoModule rec {
-   pname = "go-musicfox";
--  version = "4.4.0";
-+  version = "4.4.1";
+@@ -35,8 +36,9 @@ buildGoModule rec {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "go-musicfox";
-     repo = "go-musicfox";
-     rev = "v${version}";
--    hash = "sha256-11N3dykuEDKAryieNVaPfb3G7E/a4A7Znx9rBvFTHC4=";
-+    hash = "sha256-pIfQ0ufn8W0opm+N6IPFBPWNxNWMOU7FudPtIFop51c=";
-   };
+   buildInputs = [
+-    alsa-lib
+     flac
++  ] ++ lib.optionals stdenv.isLinux [
++    alsa-lib
+   ];
  
-   deleteVendor = true;
+   passthru.updateScript = nix-update-script { };

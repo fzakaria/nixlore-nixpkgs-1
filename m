@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] coreutils: Fix build on native FreeBSD
-Date: Sat, 18 May 2024 08:05:36 +0000
-Message-ID: <311764.rc1605698892@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 08:59:11 +0000
+Message-ID: <311764.rc1605720568@nixpkgs.nixlore.dev>
 In-Reply-To: <311764.rc1605690570@nixpkgs.nixlore.dev>
 References: <311764@nixpkgs.nixlore.dev> <311764.rc1605690570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1605698892
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1605720568
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -, singleBinary ? "symlinks" # you can also pass "shebangs" or false
 > +, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
 
-To bug-coreutils@gnu.org?  Did you send it in plain text?
+I did

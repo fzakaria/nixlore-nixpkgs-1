@@ -1,27 +1,28 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Sat, 18 May 2024 14:36:09 +0000
-Message-ID: <294504.rc1605799485@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 14:37:03 +0000
+Message-ID: <294504.rc1605799565@nixpkgs.nixlore.dev>
 In-Reply-To: <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
 References: <294504@nixpkgs.nixlore.dev> <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1605799485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1605799565
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -131,62 +163,45 @@ let
+> @@ -79,25 +105,32 @@ let
 > [...]
-> +        touch "$out/bin/pg_config" && chmod +x "$out/bin/pg_config"
-> +        wrapProgram "$dev/bin/pg_config" --argv0 "$out/bin/pg_config"
-> +
-> +        # postgres shows all the configured paths in the pg_config view.
-> +        # To prevent reference cycles between outputs, the paths to the
-> +        # dev, doc and man outputs will be removed from that view.
-> +        # References to the lib output are kept, because that output is linked
-> +        # to from allmost all other binaries anyway.
+> -    env.NIX_CFLAGS_COMPILE = lib.optionalString (olderThan "13") "-I${libxml2.dev}/include/libxml2";
+> +    # libpgcommon.a and libpgport.a contain all paths returned by pg_config and are linked
+> +    # into all binaries. However, almost no binaries actually use those paths. The following
+> +    # flags will remove unused sections from all shared libraries and binaries - including
+> +    # those paths. This avoids a lot of circular dependency problems with different outputs,
+> +    # and allows splitting them cleanly.
+> +    env.CFLAGS = "-fdata-sections -ffunction-sections"
+> +      + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections")
 
-Hmm, what was in these references again?
+Is this covered by LTO already on llvm-binutils or is there a different reason for not using --gc-sections?
+Seen that it's causing issues on Darwin, but you can also build with clang on Linux.

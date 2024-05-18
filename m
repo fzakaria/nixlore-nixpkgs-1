@@ -1,27 +1,29 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wildcard: init at 0.3.3
-Date: Sat, 18 May 2024 10:57:36 +0000
-Message-ID: <312389.rc1605760234@nixpkgs.nixlore.dev>
-In-Reply-To: <312389.rc1605673897@nixpkgs.nixlore.dev>
-References: <312389@nixpkgs.nixlore.dev> <312389.rc1605673897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcdreforged: init at 2.12.3
+Date: Sat, 18 May 2024 11:05:54 +0000
+Message-ID: <312413.rc1605761535@nixpkgs.nixlore.dev>
+In-Reply-To: <312413.patch.1bef9c7f26d8@nixpkgs.nixlore.dev>
+References: <312413@nixpkgs.nixlore.dev> <312413.patch.1bef9c7f26d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312389#discussion_r1605760234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312413#discussion_r1605761535
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wildcard/package.nix b/pkgs/by-name/wi/wildcard/package.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/by-name/mc/mcdreforged/package.nix b/pkgs/by-name/mc/mcdreforged/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    description = "Test your regular expressions";
-> +    longDescription = ''
-> +      Wildcard gives you a nice and simple to use interface to test/practice regular expressions.
-> +    '';
-> +    homepage = "https://gitlab.gnome.org/World/Wildcard";
-> +    downloadPage = "https://gitlab.gnome.org/World/Wildcard/-/releases/v${finalAttrs.version}";
-> +    license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [];
+> +
+> +  passthru.tests = {
+> +    version = testers.testVersion { package = mcdreforged; };
+> +  };
+> +
+> +  meta = with lib; {
+> +    homepage = "https://mcdreforged.com";
+> +    description = "A rewritten version of MCDaemon, a python tool to control your Minecraft server.";
 
-But you are still submitting it, how do you think you cannot maintain it?
+```suggestion
+    description = "A rewritten version of MCDaemon, a python tool to control your Minecraft server";
+```

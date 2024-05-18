@@ -1,15 +1,19 @@
-From: "ngysling" <ngysling@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yoink: init at 0.5.0
-Date: Sat, 18 May 2024 00:29:04 +0000
-Message-ID: <312119.c2118525957@nixpkgs.nixlore.dev>
-In-Reply-To: <312119@nixpkgs.nixlore.dev>
-References: <312119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.05.07.08.02.stable_02 -> 0.2024.05.14.08.01.stable_04
+Date: Sat, 18 May 2024 02:23:14 +0000
+Message-ID: <312279.r2064593302@nixpkgs.nixlore.dev>
+In-Reply-To: <312279@nixpkgs.nixlore.dev>
+References: <312279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312119#issuecomment-2118525957
-X-GitHub-Login: ngysling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312279#pullrequestreview-2064593302
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much. I was under the impression that every commit needed to be squashed, that seems to be where my troubles came from.
+Approved.
+
+LGTM!
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

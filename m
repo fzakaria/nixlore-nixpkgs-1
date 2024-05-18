@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.pypng,python312Packages.pypng: fix test scripts
-Date: Sat, 18 May 2024 12:44:26 +0000
-Message-ID: <312485.rc1605784919@nixpkgs.nixlore.dev>
-In-Reply-To: <312485.patch.34273406beb9@nixpkgs.nixlore.dev>
-References: <312485@nixpkgs.nixlore.dev> <312485.patch.34273406beb9@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 12:46:47 +0000
+Message-ID: <312485.rc1605785309@nixpkgs.nixlore.dev>
+In-Reply-To: <312485.rc1605784919@nixpkgs.nixlore.dev>
+References: <312485@nixpkgs.nixlore.dev> <312485.rc1605784919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312485#discussion_r1605784919
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312485#discussion_r1605785309
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    done
 > +  '';
 
-```suggestion
-  preCheck = ''
-    export PATH="$out/bin:$PATH"
-  '';
-```
+Yeah, fair enough - I did think of that first, wasn't sure if messing with the path was a idiomatic way - updating

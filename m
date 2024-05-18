@@ -1,23 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: fix darwin build errors due to missing `IOKit` framework
-Date: Sat, 18 May 2024 13:09:23 +0000
-Message-ID: <312654.rc1605788224@nixpkgs.nixlore.dev>
-In-Reply-To: <312654.patch.c08e006d36b3@nixpkgs.nixlore.dev>
-References: <312654@nixpkgs.nixlore.dev> <312654.patch.c08e006d36b3@nixpkgs.nixlore.dev>
+Subject: Package request: Gnome Commander File Manager
+Date: Sat, 18 May 2024 13:09:31 +0000
+Message-ID: <312657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312654#discussion_r1605788224
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312657
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rc/rcp/package.nix b/pkgs/by-name/rc/rcp/package.nix
-> @@ -30,5 +36,7 @@ rustPlatform.buildRustPackage rec {
->      license = with licenses; [ mit ];
->      mainProgram = "rcp";
->      maintainers = with maintainers; [ wykurz ];
-> +    # = note: Undefined symbols for architecture x86_64: "_utimensat"
-> +    broken = stdenv.isDarwin && stdenv.isx86_64;
+`Gnome Commander` is a fast and powerful twin-panel file manager for the Linux desktop.
+Gnome Commander is released under the `GNU General Public License (GPL) version 2`.
 
-Perhaps using `darwin.apple_sdk_11_0.{frameworks,rustPlatform}` might help?
+Official website: https://gcmd.github.io/
+
+Source: https://gitlab.gnome.org/GNOME/gnome-commander
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312657

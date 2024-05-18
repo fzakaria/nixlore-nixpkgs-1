@@ -1,22 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alexeyabel" <alexeyabel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcdreforged: init at 2.12.3
-Date: Sat, 18 May 2024 13:15:45 +0000
-Message-ID: <312413.rc1605788973@nixpkgs.nixlore.dev>
-In-Reply-To: <312413.rc1605761788@nixpkgs.nixlore.dev>
-References: <312413@nixpkgs.nixlore.dev> <312413.rc1605761788@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jellyfin-web-10.9.1
+Date: Sat, 18 May 2024 13:22:48 +0000
+Message-ID: <312427.c2118824568@nixpkgs.nixlore.dev>
+In-Reply-To: <312427@nixpkgs.nixlore.dev>
+References: <312427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312413#discussion_r1605788973
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312427#issuecomment-2118824568
+X-GitHub-Login: alexeyabel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcdreforged/package.nix b/pkgs/by-name/mc/mcdreforged/package.nix
-> @@ -0,0 +1,44 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  python312Packages,
-
-There is. How long has it been since you updated your local nixpkgs checkout 🙃
+The issue seems to be resolved now. jellyfin-web builds again.

@@ -1,44 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.msgraph-core: refactor
-Date: Sat, 18 May 2024 19:32:22 +0000
-Message-ID: <312730.patch.2cbd830c4394@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.msgraph-core: format with nixfmt
+Date: Sat, 18 May 2024 19:32:23 +0000
+Message-ID: <312730.patch.61acf32683b2@nixpkgs.nixlore.dev>
 In-Reply-To: <312730@nixpkgs.nixlore.dev>
 References: <312730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312730/commits/2cbd830c439435665c73af6da3d0c45bb8cd949c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312730/commits/61acf32683b20077a110712bc5732e94be836877
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msgraph-core/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/msgraph-core/default.nix   | 39 ++++++++-----------
+ 1 file changed, 17 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/development/python-modules/msgraph-core/default.nix b/pkgs/development/python-modules/msgraph-core/default.nix
-index 19779e82180c..ee01fdc1e7c7 100644
+index ee01fdc1e7c7..8bc1b7489301 100644
 --- a/pkgs/development/python-modules/msgraph-core/default.nix
 +++ b/pkgs/development/python-modules/msgraph-core/default.nix
-@@ -29,11 +29,11 @@ buildPythonPackage rec {
+@@ -1,17 +1,18 @@
+-{ lib
+-, buildPythonPackage
+-, python-dotenv
+-, pythonOlder
+-, fetchFromGitHub
+-, setuptools
+-, httpx
+-, microsoft-kiota-abstractions
+-, microsoft-kiota-authentication-azure
+- ,microsoft-kiota-http
+-, requests
+-, azure-identity
+-, pytestCheckHook
+-, responses
++{
++  lib,
++  buildPythonPackage,
++  python-dotenv,
++  pythonOlder,
++  fetchFromGitHub,
++  setuptools,
++  httpx,
++  microsoft-kiota-abstractions,
++  microsoft-kiota-authentication-azure,
++  microsoft-kiota-http,
++  requests,
++  azure-identity,
++  pytestCheckHook,
++  responses,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,7 +22,6 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.8";
+ 
+-
+   src = fetchFromGitHub {
+     owner = "microsoftgraph";
+     repo = "msgraph-sdk-python-core";
+@@ -29,9 +29,7 @@ buildPythonPackage rec {
      hash = "sha256-bQW1piSypfj3YAfzuEk/AkrB1x0lrHoIDyZv+KeCYgE=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     httpx
+@@ -39,7 +37,6 @@ buildPythonPackage rec {
+     microsoft-kiota-authentication-azure
+     microsoft-kiota-http
+     requests
+-
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     httpx
-     microsoft-kiota-abstractions
-     microsoft-kiota-authentication-azure
-@@ -61,6 +61,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Core component of the Microsoft Graph Python SDK";
-     homepage = "https://github.com/microsoftgraph/msgraph-sdk-python-core";
-+    changelog = "https://github.com/microsoftgraph/msgraph-sdk-python-core/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
+   nativeCheckInputs = [
+@@ -49,9 +46,7 @@ buildPythonPackage rec {
+     responses
+   ];
+ 
+-  pythonImportsCheck = [
+-    "msgraph_core"
+-  ];
++  pythonImportsCheck = [ "msgraph_core" ];
+ 
+   disabledTestPaths = [
+     # client_id should be the id of a Microsoft Entra application

@@ -1,40 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.pybids: disable failing tests
-Date: Sat, 18 May 2024 18:22:31 +0000
-Message-ID: <312707.c2118909768@nixpkgs.nixlore.dev>
-In-Reply-To: <312707@nixpkgs.nixlore.dev>
-References: <312707@nixpkgs.nixlore.dev>
+Subject: Package request: mqtt-explorer
+Date: Sat, 18 May 2024 18:24:09 +0000
+Message-ID: <312716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312707#issuecomment-2118909768
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312716
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312707` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  22 packages built:
+**Metadata**
 
-- python311Packages.dcmstack
-- python311Packages.dcmstack.dist
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python311Packages.nipype
-- python311Packages.nipype.dist
-- python311Packages.niworkflows
-- python311Packages.niworkflows.dist
-- python311Packages.pybids
-- python311Packages.pybids.dist
-- python311Packages.templateflow
-- python311Packages.templateflow.dist
-- python312Packages.dcmstack
-- python312Packages.dcmstack.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-- python312Packages.nipype
-- python312Packages.nipype.dist
-- python312Packages.pybids
-- python312Packages.pybids.dist
-- python312Packages.templateflow
-- python312Packages.templateflow.dist
+* homepage URL: https://mqtt-explorer.com/
+* source URL: https://github.com/thomasnordquist/MQTT-Explorer
+* license: creative commons
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312716

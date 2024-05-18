@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pynmea2: add patch to remove imp
-Date: Sat, 18 May 2024 18:42:19 +0000
-Message-ID: <312718.c2118939844@nixpkgs.nixlore.dev>
-In-Reply-To: <312718@nixpkgs.nixlore.dev>
-References: <312718@nixpkgs.nixlore.dev>
+Subject: Re: deluge fails to start with python error "pyasn1 0.6.0 ... requirement 'pyasn1<0.6.0,>=0.4.6'"
+Date: Sat, 18 May 2024 18:44:25 +0000
+Message-ID: <312717.c2118948342@nixpkgs.nixlore.dev>
+In-Reply-To: <312717@nixpkgs.nixlore.dev>
+References: <312717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312718#issuecomment-2118939844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312717#issuecomment-2118948342
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312718` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python311Packages.pynmea2
-- python311Packages.pynmea2.dist
-- python312Packages.pynmea2
-- python312Packages.pynmea2.dist
-- satellite
-- satellite.dist
+The error was surely not introduced by this commit in particular.  I'd guess some a bit earlier commit (probably f9e5f5d9d6e0), but I don't expect it makes that much difference.

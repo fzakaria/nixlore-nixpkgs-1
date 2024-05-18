@@ -1,15 +1,26 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jikken: fix darwin build
-Date: Sat, 18 May 2024 18:09:36 +0000
-Message-ID: <312622.closed.1716055776@nixpkgs.nixlore.dev>
-In-Reply-To: <312622@nixpkgs.nixlore.dev>
-References: <312622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pillow-jpls: refactor
+Date: Sat, 18 May 2024 18:10:34 +0000
+Message-ID: <312713.c2118905447@nixpkgs.nixlore.dev>
+In-Reply-To: <312713@nixpkgs.nixlore.dev>
+References: <312713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312622
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312713#issuecomment-2118905447
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 312713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.highdicom
+- python311Packages.highdicom.dist
+- python311Packages.pillow-jpls
+- python311Packages.pillow-jpls.dist
+- python312Packages.highdicom
+- python312Packages.highdicom.dist
+- python312Packages.pillow-jpls
+- python312Packages.pillow-jpls.dist

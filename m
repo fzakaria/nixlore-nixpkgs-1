@@ -1,74 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.summarytools: format with nixfmt
-Date: Sat, 18 May 2024 05:14:50 +0000
-Message-ID: <312594.patch.2423109d7fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <312594@nixpkgs.nixlore.dev>
-References: <312594@nixpkgs.nixlore.dev>
+Subject: Installing spell check of corresponding user locale by default
+Date: Sat, 18 May 2024 05:17:51 +0000
+Message-ID: <312595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312594/commits/2423109d7fdd31ec4ce093e1c56eb81c9c610d9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312595
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/summarytools/default.nix   | 33 ++++++++-----------
- 1 file changed, 14 insertions(+), 19 deletions(-)
+# Problem
 
-diff --git a/pkgs/development/python-modules/summarytools/default.nix b/pkgs/development/python-modules/summarytools/default.nix
-index 32d4f2d1f6eb..58457768fe0e 100644
---- a/pkgs/development/python-modules/summarytools/default.nix
-+++ b/pkgs/development/python-modules/summarytools/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, pythonOlder
--, setuptools
--, ipython
--, matplotlib
--, numpy
--, pandas
--, pytestCheckHook
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pythonOlder,
-+  setuptools,
-+  ipython,
-+  matplotlib,
-+  numpy,
-+  pandas,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -22,9 +23,7 @@ buildPythonPackage rec {
-     hash = "sha256-m29ug+JZC4HgMIVopovA/dyR40Z1IcADOiDWKg9mzdc=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     ipython
-@@ -33,13 +32,9 @@ buildPythonPackage rec {
-     pandas
-   ];
- 
--  nativeCheckImports = [
--    pytestCheckHook
--  ];
-+  nativeCheckImports = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "summarytools"
--  ];
-+  pythonImportsCheck = [ "summarytools" ];
- 
-   meta = with lib; {
-     description = "Python port of the R summarytools package for summarizing dataframes";
+Currently users will find that spell checking is broken on a lot of apps, but if they don't know how the spell checking ecosystem works on Linux, they may not be able to find a solution quickly.
+
+See https://github.com/NixOS/nixpkgs/issues/295026, and I've explained a bit how spell checking works currently in it.
+
+# Proposed solution
+
+1. Let the locale (such as `en_US`) and the packages in the spell checking package sets form a one-to-one correspondence as much as possible.
+2. Add a nixos module to install spell checking packages according to `i18n.supportedLocales`, probably in `i18n`, which should be enabled by default in desktop environments.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312595

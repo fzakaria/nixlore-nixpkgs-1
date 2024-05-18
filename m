@@ -1,28 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sword: 1.8.1 -> 1.9.0
-Date: Sat, 18 May 2024 17:04:19 +0000
-Message-ID: <312310.rc1605818664@nixpkgs.nixlore.dev>
-In-Reply-To: <312310.rc1604251423@nixpkgs.nixlore.dev>
-References: <312310@nixpkgs.nixlore.dev> <312310.rc1604251423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apgdiff: build from source
+Date: Sat, 18 May 2024 17:10:36 +0000
+Message-ID: <312547.rc1605820063@nixpkgs.nixlore.dev>
+In-Reply-To: <312547.rc1605637398@nixpkgs.nixlore.dev>
+References: <312547@nixpkgs.nixlore.dev> <312547.rc1605637398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310#discussion_r1605818664
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312547#discussion_r1605820063
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
-> @@ -1,32 +1,53 @@
+> diff --git a/pkgs/development/tools/database/apgdiff/default.nix b/pkgs/development/tools/database/apgdiff/default.nix
+> @@ -1,22 +1,33 @@
 > [...]
->    pname = "sword";
-> -  version = "1.8.1";
-> +  version = "1.9.0";
->  
->    src = fetchurl {
-> -    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v1.8/${pname}-${version}.tar.gz";
-> -    sha256 = "14syphc47g6svkbg018nrsgq4z6hid1zydax243g8dx747vsi6nf";
-> +    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v${lib.versions.majorMinor finalAttrs.version}/sword-${finalAttrs.version}.tar.gz";
+> +, fetchFromGitHub
+>  , jre
+> +, makeWrapper
+>  }:
+> -stdenvNoCC.mkDerivation (finalAttrs: {
+> +maven.buildMavenPackage rec {
+>    version = "2.7.0";
+>    pname = "apgdiff";
 
-Because it fails with:
-> svn: E205000: Syntax error in revision argument 'sword-1.9.0'
+Thanks!

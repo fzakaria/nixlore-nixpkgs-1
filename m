@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 1.18.1 -> 1.18.2
-Date: Sat, 18 May 2024 00:21:43 +0000
-Message-ID: <312525.merged.1715991703@nixpkgs.nixlore.dev>
-In-Reply-To: <312525@nixpkgs.nixlore.dev>
-References: <312525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ares-cli: init at 3.1.1
+Date: Sat, 18 May 2024 00:23:12 +0000
+Message-ID: <312465.c2118522792@nixpkgs.nixlore.dev>
+In-Reply-To: <312465@nixpkgs.nixlore.dev>
+References: <312465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312525
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312465#issuecomment-2118522792
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d91d168651ed0cd665d80d449c80bf012077d33.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1647

@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ablog: move to by-name, fix build and update
-Date: Sat, 18 May 2024 19:00:21 +0000
-Message-ID: <312250.c2118969337@nixpkgs.nixlore.dev>
-In-Reply-To: <312250@nixpkgs.nixlore.dev>
-References: <312250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/shadow: introduce security.shadow.enable
+Date: Sat, 18 May 2024 20:25:28 +0000
+Message-ID: <312187.rc1605892516@nixpkgs.nixlore.dev>
+In-Reply-To: <312187.rc1605793916@nixpkgs.nixlore.dev>
+References: <312187@nixpkgs.nixlore.dev> <312187.rc1605793916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312250#issuecomment-2118969337
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312187#discussion_r1605892516
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/programs/shadow.nix b/nixos/modules/programs/shadow.nix
+> @@ -5,6 +5,18 @@ let
+>  in
+>  {
+>    options = with lib.types; {
+> +
+> +    security.shadow.enable = lib.mkOption {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3963
+SGTM, done.

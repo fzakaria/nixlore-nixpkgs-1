@@ -1,27 +1,23 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pypng,python312Packages.pypng: fix test scripts
-Date: Sat, 18 May 2024 12:46:47 +0000
-Message-ID: <312485.rc1605785309@nixpkgs.nixlore.dev>
-In-Reply-To: <312485.rc1605784919@nixpkgs.nixlore.dev>
-References: <312485@nixpkgs.nixlore.dev> <312485.rc1605784919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcdreforged: init at 2.12.3
+Date: Sat, 18 May 2024 12:53:40 +0000
+Message-ID: <312413.rc1605786264@nixpkgs.nixlore.dev>
+In-Reply-To: <312413.rc1605761788@nixpkgs.nixlore.dev>
+References: <312413@nixpkgs.nixlore.dev> <312413.rc1605761788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312485#discussion_r1605785309
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312413#discussion_r1605786264
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypng/default.nix b/pkgs/development/python-modules/pypng/default.nix
-> @@ -21,7 +22,35 @@ buildPythonPackage rec {
-> [...]
-> +      substituteInPlace $file --replace-quiet "pripamtopng" "$out/bin/pripamtopng"
-> +      substituteInPlace $file --replace-quiet "priplan9topng" "$out/bin/priplan9topng"
-> +      substituteInPlace $file --replace-quiet "pripnglsch" "$out/bin/pripnglsch"
-> +      substituteInPlace $file --replace-quiet "pripngtopam" "$out/bin/pripngtopam"
-> +      substituteInPlace $file --replace-quiet "prirowpng" "$out/bin/prirowpng"
-> +      substituteInPlace $file --replace-quiet "priweavepng" "$out/bin/priweavepng"
-> +    done
-> +  '';
+> diff --git a/pkgs/by-name/mc/mcdreforged/package.nix b/pkgs/by-name/mc/mcdreforged/package.nix
+> @@ -0,0 +1,44 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  python312Packages,
 
-Yeah, fair enough - I did think of that first, wasn't sure if messing with the path was a idiomatic way - updating
+there’s no `typing-extensions` in `python3Packages` yet
+I find it in `python311Packages` and `python312Packages`

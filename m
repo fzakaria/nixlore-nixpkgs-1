@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seqkit: 2.8.1 -> 2.8.2
-Date: Sat, 18 May 2024 19:40:25 +0000
-Message-ID: <312565.merged.1716061225@nixpkgs.nixlore.dev>
-In-Reply-To: <312565@nixpkgs.nixlore.dev>
-References: <312565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: fix build errors on darwin due to incorrect SDK
+Date: Sat, 18 May 2024 19:41:49 +0000
+Message-ID: <312711.c2118986653@nixpkgs.nixlore.dev>
+In-Reply-To: <312711@nixpkgs.nixlore.dev>
+References: <312711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312565
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312711#issuecomment-2118986653
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7619a8dcfe0dbc075149952fe317f2c630616088.
+Result of `nixpkgs-review pr 312711` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- git-credential-keepassxc
+- jikken
+- nym
+- veilid
+- veilid.dev
+- veilid.lib

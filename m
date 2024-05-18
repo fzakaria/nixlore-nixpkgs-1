@@ -1,41 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.pytransportnswv2: 0.2.4 -> 0.3.0
-Date: Sat, 18 May 2024 07:54:49 +0000
-Message-ID: <312611.patch.cfa2ca888d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.pytransportnswv2: refactor
+Date: Sat, 18 May 2024 07:54:50 +0000
+Message-ID: <312611.patch.cfc8c3afcde9@nixpkgs.nixlore.dev>
 In-Reply-To: <312611@nixpkgs.nixlore.dev>
 References: <312611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312611/commits/cfa2ca888d02bfb784362512c235177953c466e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312611/commits/cfc8c3afcde9e34ca31dfef9a24a116026f30c81
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytransportnswv2/default.nix            | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python-modules/pytransportnswv2/default.nix   | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytransportnswv2/default.nix b/pkgs/development/python-modules/pytransportnswv2/default.nix
-index a2cf2afb7087..b211c271ce20 100644
+index b211c271ce20..6d3e6d8a59ec 100644
 --- a/pkgs/development/python-modules/pytransportnswv2/default.nix
 +++ b/pkgs/development/python-modules/pytransportnswv2/default.nix
-@@ -8,15 +8,14 @@
+@@ -1,24 +1,29 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pythonOlder
+ , gtfs-realtime-bindings
++, pythonOlder
+ , requests
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "pytransportnswv2";
--  version = "0.2.4";
-+  version = "0.3.0";
-   format = "setuptools";
+   version = "0.3.0";
+-  format = "setuptools";
++  pyproject = true;
  
-   disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
--    pname = "PyTransportNSWv2";
--    inherit version;
--    sha256 = "129rrqckqgfrwdx0b83dqphcv55cxs5i8jl1ascia7rpzjn109ah";
-+    inherit pname version;
-+    hash = "sha256-9bpIu+Uc6eFSEGeEfpVwfrhvLekR8qOd571qMnLTpVg=";
+     inherit pname version;
+     hash = "sha256-9bpIu+Uc6eFSEGeEfpVwfrhvLekR8qOd571qMnLTpVg=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     gtfs-realtime-bindings
+     requests
+   ];
+@@ -31,7 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module to access Transport NSW information";
+     homepage = "https://github.com/andystewart999/TransportNSW";
+-    license = with licenses; [ gpl3Only ];
++    license = licenses.gpl3Only;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

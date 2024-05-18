@@ -1,40 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-ai-generativelanguage: 0.6.3 -> 0.6.4
-Date: Sat, 18 May 2024 13:56:07 +0000
-Message-ID: <312668.patch.4253630492f8@nixpkgs.nixlore.dev>
-In-Reply-To: <312668@nixpkgs.nixlore.dev>
-References: <312668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: fix darwin build errors due to missing `IOKit` framework
+Date: Sat, 18 May 2024 14:01:56 +0000
+Message-ID: <312654.rc1605794718@nixpkgs.nixlore.dev>
+In-Reply-To: <312654.rc1605788224@nixpkgs.nixlore.dev>
+References: <312654@nixpkgs.nixlore.dev> <312654.rc1605788224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312668/commits/4253630492f8e5954673651da3f7d31dfe13a594
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312654#discussion_r1605794718
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-ai-generativelanguage-v0.6.4/packages/google-ai-generativelanguage/CHANGELOG.md
----
- .../python-modules/google-ai-generativelanguage/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/rc/rcp/package.nix b/pkgs/by-name/rc/rcp/package.nix
+> @@ -30,5 +36,7 @@ rustPlatform.buildRustPackage rec {
+>      license = with licenses; [ mit ];
+>      mainProgram = "rcp";
+>      maintainers = with maintainers; [ wykurz ];
+> +    # = note: Undefined symbols for architecture x86_64: "_utimensat"
+> +    broken = stdenv.isDarwin && stdenv.isx86_64;
 
-diff --git a/pkgs/development/python-modules/google-ai-generativelanguage/default.nix b/pkgs/development/python-modules/google-ai-generativelanguage/default.nix
-index 37194dc41b01..9de834fab5d7 100644
---- a/pkgs/development/python-modules/google-ai-generativelanguage/default.nix
-+++ b/pkgs/development/python-modules/google-ai-generativelanguage/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-ai-generativelanguage";
--  version = "0.6.3";
-+  version = "0.6.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EKEfHhu4Rw/1ADDBrNcps6unopreLDDPHRyRcpE2bGc=";
-+    hash = "sha256-F1CEjBKvlsskrhw90F5L/iSGfcRXcAntA+EELYQh6HQ=";
-   };
- 
-   build-system = [ setuptools ];
+@wegank , unfortunately that does not seem to solve it.
+
+There are two packages marked as broken due to `_utimensat`:
+- rustpython
+- rubyfmt
+
+Interestingly enough, a patch in `qemu` from some time ago says it should have been fixed in SDK 11:
+
+```nix
+# QEMU upstream does not demand compatibility to pre-10.13, so 9p-darwin
+# support on nix requires utimensat fallback. The patch adding this fallback
+# set was removed during the process of upstreaming this functionality, and
+# will still be needed in nix until the macOS SDK reaches 10.13+.
+```

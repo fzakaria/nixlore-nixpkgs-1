@@ -1,45 +1,77 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] lib/tests/modules/types-attrTag.nix: Test other option doc attrs
-Date: Sat, 18 May 2024 15:52:43 +0000
-Message-ID: <312693.patch.4c7877b3e433@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] lib.types.attrTag: Fix declarationPositions after merge
+Date: Sat, 18 May 2024 15:52:44 +0000
+Message-ID: <312693.patch.be91302d7e66@nixpkgs.nixlore.dev>
 In-Reply-To: <312693@nixpkgs.nixlore.dev>
 References: <312693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312693/commits/4c7877b3e433cc4c919b5aea79a046ef936f4de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312693/commits/be91302d7e66b589439becb2b33fc651d4abcb44
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/modules/types-attrTag.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ lib/tests/modules/types-attrTag.nix | 20 +++++++++++++++++---
+ lib/types.nix                       |  2 +-
+ 2 files changed, 18 insertions(+), 4 deletions(-)
 
 diff --git a/lib/tests/modules/types-attrTag.nix b/lib/tests/modules/types-attrTag.nix
-index 277d4cc4cc0b..ae676e347136 100644
+index ae676e347136..b2e5158bb44b 100644
 --- a/lib/tests/modules/types-attrTag.nix
 +++ b/lib/tests/modules/types-attrTag.nix
-@@ -59,6 +59,7 @@ in
-           };
-           qux = mkOption {
-             type = types.str;
-+            description = "A qux for when you don't want a foo";
-           };
-         }
-       );
-@@ -106,6 +107,14 @@ in
-       assert config.merged.extensi-bar == { extensible = "bar"; };
-       assert config.docs."submodules.<name>.foo.bar".type == "signed integer";
-       assert config.docs."submodules.<name>.qux".type == "string";
-+      assert config.docs."submodules.<name>.qux".declarations == [ __curPos.file ];
-+      assert config.docs."submodules.<name>.qux".loc == [ "submodules" "<name>" "qux" ];
-+      assert config.docs."submodules.<name>.qux".name == "submodules.<name>.qux";
-+      assert config.docs."submodules.<name>.qux".description == "A qux for when you don't want a foo";
-+      assert config.docs."submodules.<name>.qux".readOnly == false;
-+      assert config.docs."submodules.<name>.qux".visible == true;
-+      # Not available (yet?)
-+      # assert config.docs."submodules.<name>.qux".declarationsWithPositions == [ ... ];
+@@ -1,7 +1,8 @@
+-{ lib, config, ... }:
++{ lib, config, options, ... }:
+ let
+   inherit (lib) mkOption types;
+   forceDeep = x: builtins.deepSeq x x;
++  mergedSubOption = (options.merged.type.getSubOptions options.merged.loc).extensible."merged.<name>";
+ in
+ {
+   options = {
+@@ -98,7 +99,7 @@ in
+     merged.positive.yay = 100;
+     merged.extensi-foo.extensible = "foo";
+     merged.extensi-bar.extensible = "bar";
+-    okChecks =
++    okChecks = builtins.addErrorContext "while evaluating the assertions" (
+       assert config.intStrings.hello == { right = "hello world"; };
+       assert config.intStrings.numberOne == { left = 1; };
+       assert config.merged.negative == { nay = false; };
+@@ -115,7 +116,20 @@ in
+       assert config.docs."submodules.<name>.qux".visible == true;
+       # Not available (yet?)
+       # assert config.docs."submodules.<name>.qux".declarationsWithPositions == [ ... ];
++      assert options.submodules.declarations == [ __curPos.file ];
++      assert lib.length options.submodules.declarationPositions == 1;
++      assert (lib.head options.submodules.declarationPositions).file == __curPos.file;
++      assert options.merged.declarations == [ __curPos.file __curPos.file ];
++      assert lib.length options.merged.declarationPositions == 2;
++      assert (lib.elemAt options.merged.declarationPositions 0).file == __curPos.file;
++      assert (lib.elemAt options.merged.declarationPositions 1).file == __curPos.file;
++      assert (lib.elemAt options.merged.declarationPositions 0).line != (lib.elemAt options.merged.declarationPositions 1).line;
++      assert mergedSubOption.declarations == [ __curPos.file __curPos.file ];
++      assert lib.length mergedSubOption.declarationPositions == 2;
++      assert (lib.elemAt mergedSubOption.declarationPositions 0).file == __curPos.file;
++      assert (lib.elemAt mergedSubOption.declarationPositions 1).file == __curPos.file;
++      assert (lib.elemAt mergedSubOption.declarationPositions 0).line != (lib.elemAt mergedSubOption.declarationPositions 1).line;
        assert lib.length config.docs."merged.<name>.extensible".declarations == 2;
-       true;
+-      true;
++      true);
    };
+ }
+diff --git a/lib/types.nix b/lib/types.nix
+index d428ea7c7d8f..e259653caf7c 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -695,7 +695,7 @@ rec {
+                     // {
+                       # mergeOptionDecls is not idempotent in these attrs:
+                       declarations = a.tags.${tagName}.declarations ++ bOpt.declarations;
+-                      declarationPositions = a.tags.${tagName}.declarations ++ bOpt.declarations;
++                      declarationPositions = a.tags.${tagName}.declarationPositions ++ bOpt.declarationPositions;
+                     }
+                   )
+                   (builtins.intersectAttrs a.tags b.tags);

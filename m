@@ -1,51 +1,93 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.rio-tiler: init at 6.6.1
-Date: Sat, 18 May 2024 17:55:05 +0000
-Message-ID: <312708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.morecantile: init at 5.3.0
+Date: Sat, 18 May 2024 17:55:06 +0000
+Message-ID: <312708.patch.167be2d7714c@nixpkgs.nixlore.dev>
+In-Reply-To: <312708@nixpkgs.nixlore.dev>
+References: <312708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708/commits/167be2d7714c45860e947db28a40b8923ef749fc
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-[**rio-tiler**](https://github.com/cogeotiff/rio-tiler) - user friendly Rasterio plugin to read raster datasets.
-
-Added missed dependencies: morecantile, rioxarray, color-operations, pystac.
-
-Closes #287477 (@frafra)
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/morecantile/default.nix    | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/morecantile/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312708
-base-commit: a2ab4d5ae9cbda096b021273eb9faefbf0065e5e
+diff --git a/pkgs/development/python-modules/morecantile/default.nix b/pkgs/development/python-modules/morecantile/default.nix
+new file mode 100644
+index 000000000000..00a6a7c533b4
+--- /dev/null
++++ b/pkgs/development/python-modules/morecantile/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  pythonOlder,
++
++  attrs,
++  click,
++  flit,
++  mercantile,
++  pydantic,
++  pyproj,
++  rasterio,
++}:
++
++buildPythonPackage rec {
++  pname = "morecantile";
++  version = "5.3.0";
++  pyproject = true;
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "developmentseed";
++    repo = "morecantile";
++    rev = version;
++    hash = "sha256-F7xYQrOngoRsZjmS6ZHRGN0/GD53AYcMQzyY1LZ1O7I=";
++  };
++
++  nativeBuildInputs = [ flit ];
++
++  propagatedBuildInputs = [
++    attrs
++    click
++    pydantic
++    pyproj
++  ];
++
++  nativeCheckInputs = [
++    mercantile
++    pytestCheckHook
++    rasterio
++  ];
++
++  pythonImportsCheck = [ "morecantile" ];
++
++  meta = {
++    description = "Construct and use map tile grids in different projection";
++    homepage = "https://developmentseed.org/morecantile/";
++    license = lib.licenses.mit;
++    maintainers = lib.teams.geospatial.members;
++    mainProgram = "morecantile";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 73bf650c68c3..f18b0beb21da 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7671,6 +7671,8 @@ self: super: with self; {
+ 
+   more-properties = callPackage ../development/python-modules/more-properties { };
+ 
++  morecantile = callPackage ../development/python-modules/morecantile { };
++
+   moreorless = callPackage ../development/python-modules/moreorless { };
+ 
+   moretools = callPackage ../development/python-modules/moretools { };

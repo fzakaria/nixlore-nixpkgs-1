@@ -1,53 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.django-import-export: 3.3.8 -> 4.0.3
-Date: Sat, 18 May 2024 12:58:35 +0000
-Message-ID: <312650.patch.a4405f833498@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.django-import-export: add optional-dependencies
+Date: Sat, 18 May 2024 12:58:36 +0000
+Message-ID: <312650.patch.63e1bf13d579@nixpkgs.nixlore.dev>
 In-Reply-To: <312650@nixpkgs.nixlore.dev>
 References: <312650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312650/commits/a4405f833498ed995cc72761878525d7d7c9c30c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312650/commits/63e1bf13d579e441b4d6d6b7e715f7b1837a6cf4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/django-import-export/django-import-export/blob/4.0.3/docs/changelog.rst
 ---
- .../python-modules/django-import-export/default.nix      | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../django-import-export/default.nix          | 28 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-import-export/default.nix b/pkgs/development/python-modules/django-import-export/default.nix
-index 50e60202dc97..92e5daf6fd29 100644
+index 92e5daf6fd29..b0e89e389274 100644
 --- a/pkgs/development/python-modules/django-import-export/default.nix
 +++ b/pkgs/development/python-modules/django-import-export/default.nix
-@@ -8,12 +8,13 @@
- , python
- , pythonOlder
- , pytz
-+, setuptools-scm
- , tablib
- }:
- 
- buildPythonPackage rec {
-   pname = "django-import-export";
--  version = "3.3.8";
-+  version = "4.0.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,9 +23,13 @@ buildPythonPackage rec {
-     owner = "django-import-export";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-9BsaYLAkd6UvQxMtwk+pI7HyOWNU4rUmingkyemRCz4=";
-+    hash = "sha256-ItJx9yJSy88/OvkpjGDWGBOMk5YlSquicSWi0tbKeWE=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-   propagatedBuildInputs = [
+@@ -34,13 +34,37 @@ buildPythonPackage rec {
      diff-match-patch
      django
+     tablib
+-  ] ++ (with tablib.optional-dependencies; html ++ ods ++ xls ++ xlsx ++ yaml);
++  ];
++
++  passthru.optional-dependencies = {
++    all = [
++      tablib
++    ] ++ tablib.optional-dependencies.all;
++    cli = [
++      tablib
++    ] ++ tablib.optional-dependencies.cli;
++    ods = [
++      tablib
++    ] ++ tablib.optional-dependencies.ods;
++    pandas = [
++      tablib
++    ] ++ tablib.optional-dependencies.pandas;
++    xls = [
++      tablib
++    ] ++ tablib.optional-dependencies.xls;
++    xlsx = [
++      tablib
++    ] ++ tablib.optional-dependencies.xlsx;
++    yaml = [
++      tablib
++    ] ++ tablib.optional-dependencies.yaml;
++  };
+ 
+   nativeCheckInputs = [
+     chardet
+     psycopg2
+     pytz
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   checkPhase = ''
+     runHook preCheck

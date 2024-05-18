@@ -1,15 +1,16 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.reflex-dom: platform fixes
-Date: Sat, 18 May 2024 11:17:01 +0000
-Message-ID: <312541.merged.1716031021@nixpkgs.nixlore.dev>
-In-Reply-To: <312541@nixpkgs.nixlore.dev>
-References: <312541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] ledger-udev-rules: 2021-09-10 -> 2024-02-12
+Date: Sat, 18 May 2024 11:23:08 +0000
+Message-ID: <312514.c2118786068@nixpkgs.nixlore.dev>
+In-Reply-To: <312514@nixpkgs.nixlore.dev>
+References: <312514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312541
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312514#issuecomment-2118786068
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as b21e7b31b316b2f191502135aebbc088b8a3d49f.
+@Scrumplex Anything you or me should do for the back port?
+I assume. Test if possible, write down results and wait for someone with merge rights to do their thing, but better make sure with an expert that said this can be backported.

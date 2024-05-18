@@ -1,15 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperrogue: 13.0d -> 13.0i
-Date: Sat, 18 May 2024 07:26:11 +0000
-Message-ID: <310717.merged.1716017171@nixpkgs.nixlore.dev>
-In-Reply-To: <310717@nixpkgs.nixlore.dev>
-References: <310717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monetdb: 11.49.7 -> 11.49.9
+Date: Sat, 18 May 2024 07:27:45 +0000
+Message-ID: <310713.c2118676892@nixpkgs.nixlore.dev>
+In-Reply-To: <310713@nixpkgs.nixlore.dev>
+References: <310713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310713#issuecomment-2118676892
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c522af8231a5a3e7ca200a6fd18c61b551bb0bd3.
+Result of `nixpkgs-review pr 310713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- monetdb

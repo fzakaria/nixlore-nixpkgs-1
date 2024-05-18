@@ -1,34 +1,29 @@
-From: "kxxt" <kxxt@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tracexec: Packaging improvements
-Date: Sat, 18 May 2024 14:47:17 +0000
-Message-ID: <310158.rc1605800913@nixpkgs.nixlore.dev>
-In-Reply-To: <310158.rc1594822510@nixpkgs.nixlore.dev>
-References: <310158@nixpkgs.nixlore.dev> <310158.rc1594822510@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 15:05:16 +0000
+Message-ID: <310158.c2118851417@nixpkgs.nixlore.dev>
+In-Reply-To: <310158@nixpkgs.nixlore.dev>
+References: <310158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310158#discussion_r1605800913
-X-GitHub-Login: kxxt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310158#issuecomment-2118851417
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracexec/package.nix b/pkgs/by-name/tr/tracexec/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    owner = "kxxt";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-HQTNYReJkfiqS05APtLAUf9dnnPYTzF0ratd5QKv+8w=";
-> +  };
-> +
-> +  checkFlags = [
-> +    "--skip=cli::test::log_mode_without_args_works" # `Permission denied` (maybe needs root?)
+> passthru.updateScript = gitUpdater { url = "https://github.com/kxxt/tracexec"; rev-prefix = "v"; };
 
->  I expect that tracing your own children would be allowed.
+@DontEatOreo I used the more generic
 
-Ah, I didn't read too much about `CAP_SYS_PTRACE`.
+```
+passthru.updateScript = nix-update-script { };
+```
 
->  I expect that tracing your own children would be allowed.
+mentioned in the `Tip` of https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript which works for this package and does not copy-pasting the Github URL.
 
+Tested with:
 
-Yes, that's enough for this test.
+```sh
+NIX_PATH=nixpkgs=. nix-shell maintainers/scripts/update.nix --argstr package tracexec
+```

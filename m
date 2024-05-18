@@ -1,21 +1,21 @@
 From: "andrewbaxter" <andrewbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: JACK applications can no longer connect to pipewire with JACK support
-Date: Sat, 18 May 2024 17:34:02 +0000
-Message-ID: <265128.c2118895465@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 17:37:46 +0000
+Message-ID: <265128.c2118896484@nixpkgs.nixlore.dev>
 In-Reply-To: <265128@nixpkgs.nixlore.dev>
 References: <265128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265128#issuecomment-2118895465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265128#issuecomment-2118896484
 X-GitHub-Login: andrewbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast! And ah, sorry, I just realized I was setting `LD_LIBRARY_PATH` to jack2 since it's loaded at runtime - I was going to edit when you replied.  Anyway, I don't know if that's typical.
+I was just looking at `pw-jack` and it says
 
-But to answer directly, it doesn't. But if it loads the actual libjack2 libraries it'll look for a jack server connection in `/dev/shm/jack_default_0_0` or whatever instead of loading the pipewire library and connecting the pipewire way right? Looking at `jack_lsp` on my non-nix system with ldd it's linked to `libpipewire-0.3.so.0` and `/usr/lib/libjack.so.0` from the `pipewire-jack` package, not libjack2's libraries.
+> If PipeWire's reimplementation of the JACK client libraries has been installed as a system-wide replacement for JACK's own libraries, then the whole system already behaves in that way, in which case pw-jack has no practical effect.
 
-My runtime-loading app is currently doing just that, and failing to initiate the pipewire jack connection.
+I didn't find another quote, but that kind of feels to me like `pw-jack` is a last resort when the pipewire jack libraries haven't been installed system wide (ex: during a gradual migration).
 
-For background, I don't think pipewire jack does the `/dev/shm` thing, I think it's a higher-level shim and it goes via the `/run/user/1000/pipewire-0` socket which does the socket-activated pipewire startup.
+I'll say though, I'm probably way out of my depth here.

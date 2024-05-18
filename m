@@ -1,15 +1,28 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] canon-capt: init at 0.1.4.2-GxB
-Date: Sat, 18 May 2024 16:21:31 +0000
-Message-ID: <312291.c2118871659@nixpkgs.nixlore.dev>
-In-Reply-To: <312291@nixpkgs.nixlore.dev>
-References: <312291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sword: 1.8.1 -> 1.9.0
+Date: Sat, 18 May 2024 17:04:19 +0000
+Message-ID: <312310.rc1605818664@nixpkgs.nixlore.dev>
+In-Reply-To: <312310.rc1604251423@nixpkgs.nixlore.dev>
+References: <312310@nixpkgs.nixlore.dev> <312310.rc1604251423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312291#issuecomment-2118871659
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310#discussion_r1605818664
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please rebase away your merge commit and switch sha256 -> hash? Otherwise lgtm.
+> diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
+> @@ -1,32 +1,53 @@
+> [...]
+>    pname = "sword";
+> -  version = "1.8.1";
+> +  version = "1.9.0";
+>  
+>    src = fetchurl {
+> -    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v1.8/${pname}-${version}.tar.gz";
+> -    sha256 = "14syphc47g6svkbg018nrsgq4z6hid1zydax243g8dx747vsi6nf";
+> +    url = "https://www.crosswire.org/ftpmirror/pub/sword/source/v${lib.versions.majorMinor finalAttrs.version}/sword-${finalAttrs.version}.tar.gz";
+
+Because it fails with:
+> svn: E205000: Syntax error in revision argument 'sword-1.9.0'

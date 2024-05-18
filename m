@@ -1,17 +1,22 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.pybids: disable failing tests
-Date: Sat, 18 May 2024 19:58:48 +0000
-Message-ID: <312707.r2064944391@nixpkgs.nixlore.dev>
-In-Reply-To: <312707@nixpkgs.nixlore.dev>
-References: <312707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytest-postgresql: 5.0.0 -> 6.0.0
+Date: Sat, 18 May 2024 20:06:24 +0000
+Message-ID: <312732.c2118991300@nixpkgs.nixlore.dev>
+In-Reply-To: <312732@nixpkgs.nixlore.dev>
+References: <312732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312707#pullrequestreview-2064944391
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312732#issuecomment-2118991300
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 312732` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+  4 packages built:
+
+- python311Packages.pytest-postgresql
+- python311Packages.pytest-postgresql.dist
+- python312Packages.pytest-postgresql
+- python312Packages.pytest-postgresql.dist

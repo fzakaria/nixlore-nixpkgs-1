@@ -1,18 +1,17 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama 0.1.31 -> 0.1.33
-Date: Sat, 18 May 2024 07:34:02 +0000
-Message-ID: <309330.c2118678635@nixpkgs.nixlore.dev>
-In-Reply-To: <309330@nixpkgs.nixlore.dev>
-References: <309330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dtv-scan-tables: update and migrate to by-name and finalAttrs
+Date: Sat, 18 May 2024 07:38:04 +0000
+Message-ID: <309331.c2118679687@nixpkgs.nixlore.dev>
+In-Reply-To: <309331@nixpkgs.nixlore.dev>
+References: <309331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309330#issuecomment-2118678635
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309331#issuecomment-2118679687
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've finally managed to figure out how to get the rocm build to work for me, all thanks to you @volfyd!
-I couldn't have done it without your help; I was stuck, and had entirely given up on getting ollama to work right with rocm.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I've created pr #312608 for further testing and discussion. If all goes well (rocm works correctly for others and no further issues are found), I want to merge it as soon as the next stable nixos version is released.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3959

@@ -1,15 +1,15 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "lodi" <lodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: fix build errors on darwin due to incorrect SDK
-Date: Sat, 18 May 2024 18:53:09 +0000
-Message-ID: <312711.c2118959576@nixpkgs.nixlore.dev>
-In-Reply-To: <312711@nixpkgs.nixlore.dev>
-References: <312711@nixpkgs.nixlore.dev>
+Subject: Re: deluge fails to start with python error "pyasn1 0.6.0 ... requirement 'pyasn1<0.6.0,>=0.4.6'"
+Date: Sat, 18 May 2024 18:54:45 +0000
+Message-ID: <312717.c2118961347@nixpkgs.nixlore.dev>
+In-Reply-To: <312717@nixpkgs.nixlore.dev>
+References: <312717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312711#issuecomment-2118959576
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312717#issuecomment-2118961347
+X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently this approach is not good because it breaks linux_x86_64
+Thanks @vcunat, yes f9e5f5d9d6e079b133ba8ae810eeb08438e0e16b looks very suspicious given the error message.  I don't know enough about python packaging to determine what needs to be updated for deluge specifically though; @domenkozar, @ebzzry, could you please take a look?

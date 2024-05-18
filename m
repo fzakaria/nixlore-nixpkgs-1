@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin: Use systemd's LoadCredential for password files
-Date: Sat, 18 May 2024 12:16:11 +0000
-Message-ID: <312569.c2118804958@nixpkgs.nixlore.dev>
-In-Reply-To: <312569@nixpkgs.nixlore.dev>
-References: <312569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.bsnes: unstable-2024-05-03 -> unstable-2024-05-17
+Date: Sat, 18 May 2024 12:16:12 +0000
+Message-ID: <312574.merged.1716034572@nixpkgs.nixlore.dev>
+In-Reply-To: <312574@nixpkgs.nixlore.dev>
+References: <312574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312569#issuecomment-2118804958
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312574
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pgadmin4
+Merged into master as 780c921892aee6fcd240a2396c75ef1c82a17647.

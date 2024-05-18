@@ -1,21 +1,34 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/navidrome: fix settings type
-Date: Sat, 18 May 2024 23:42:58 +0000
-Message-ID: <312757.r2064961083@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 23:50:44 +0000
+Message-ID: <312757.c2119032762@nixpkgs.nixlore.dev>
 In-Reply-To: <312757@nixpkgs.nixlore.dev>
 References: <312757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312757#pullrequestreview-2064961083
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312757#issuecomment-2119032762
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tested this on a config which has the following:
 
-seems a better fix than what I had suggested I was going to do.
-thank you! :heart:
-(assuming you've tested this of course) sorry I'm unable to atm.
+```nix
+  services.navidrome = {
+    enable = true;
+    openFirewall = true;
 
-Reviewed-by: fsnkty <fsnkty@users.noreply.github.com>
+    settings = {
+      Address = "0.0.0.0";
+      MusicFolder = "/run/navidrome/media/music";
+    };
+  };
+```
+
+and verified that the default port is in fact preserved, while the user-set settings are merged in:
+
+```
+$ nix eval .#nixosConfigurations.$(hostname).config.services.navidrome.settings
+{ Address = "0.0.0.0"; MusicFolder = "/run/navidrome/media/music"; Port = 4533; }
+```

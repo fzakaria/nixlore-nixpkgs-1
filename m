@@ -1,22 +1,15 @@
-From: "ChocolateLoverRaj" <ChocolateLoverRaj@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabby-terminal: init at 1.0.207
-Date: Fri, 17 May 2024 23:33:48 +0000
-Message-ID: <303924.rc1605613538@nixpkgs.nixlore.dev>
-In-Reply-To: <303924.rc1605410379@nixpkgs.nixlore.dev>
-References: <303924@nixpkgs.nixlore.dev> <303924.rc1605410379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapyrtlsdr: change dependency rtl-sdr -> rtl-sdr-osmocom
+Date: Sat, 18 May 2024 05:05:19 +0000
+Message-ID: <304002.c2118642990@nixpkgs.nixlore.dev>
+In-Reply-To: <304002@nixpkgs.nixlore.dev>
+References: <304002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1605613538
-X-GitHub-Login: ChocolateLoverRaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304002#issuecomment-2118642990
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
-> @@ -0,0 +1,64 @@
-> +{ stdenv, fetchurl, pkgs, lib, alsa-lib }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "tabby-terminal";
-
-Fixed
+Not needed for now

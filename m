@@ -1,31 +1,22 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.hydrogram: init at 0.1.4
-Date: Sat, 18 May 2024 21:56:38 +0000
-Message-ID: <299966.rc1605902345@nixpkgs.nixlore.dev>
-In-Reply-To: <299966.patch.5bd3eeba769d@nixpkgs.nixlore.dev>
-References: <299966@nixpkgs.nixlore.dev> <299966.patch.5bd3eeba769d@nixpkgs.nixlore.dev>
+Date: Sat, 18 May 2024 21:59:29 +0000
+Message-ID: <299966.c2119013154@nixpkgs.nixlore.dev>
+In-Reply-To: <299966@nixpkgs.nixlore.dev>
+References: <299966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299966#discussion_r1605902345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299966#issuecomment-2119013154
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hydrogram/default.nix b/pkgs/development/python-modules/hydrogram/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "hydrogram"
-> +    "hydrogram.errors"
-> +    "hydrogram.types"
-> +  ];
-> +
+Result of `nixpkgs-review pr 299966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Add a update script so r-ryantm can try to update the package. It's easier to maintain later and updates can be deployed much faster.
+  4 packages built:
 
-`passthru.updateScript = gitUpdater { rev-prefix = "v"; };`
-
-should do the trick.
+- python311Packages.hydrogram
+- python311Packages.hydrogram.dist
+- python312Packages.hydrogram
+- python312Packages.hydrogram.dist

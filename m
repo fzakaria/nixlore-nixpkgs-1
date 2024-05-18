@@ -1,17 +1,23 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uhdm 1.82 -> 1.83; surelog 1.82 -> 1.83
-Date: Sat, 18 May 2024 16:07:03 +0000
-Message-ID: <311846.c2118868364@nixpkgs.nixlore.dev>
-In-Reply-To: <311846@nixpkgs.nixlore.dev>
-References: <311846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreutils: Fix build on native FreeBSD
+Date: Sat, 18 May 2024 17:15:21 +0000
+Message-ID: <311764.rc1605820585@nixpkgs.nixlore.dev>
+In-Reply-To: <311764.rc1605690570@nixpkgs.nixlore.dev>
+References: <311764@nixpkgs.nixlore.dev> <311764.rc1605690570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311846#issuecomment-2118868364
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311764#discussion_r1605820585
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding @thoughtpolice to reviewer list.
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -16,7 +16,7 @@
+>  , minimal ? true
+>  , withOpenssl ? !minimal, openssl
+>  , withPrefix ? false
+> -, singleBinary ? "symlinks" # you can also pass "shebangs" or false
+> +, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
 
-(I am also considering adding me as maintainer to these packages next time as I haven't heard from the original maintainer for some pull requests in a while)
+Looks like it got approved overnight. It's in the commit message now.

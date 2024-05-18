@@ -1,29 +1,15 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ratchet: init at 0.9.2
-Date: Sat, 18 May 2024 02:33:38 +0000
-Message-ID: <311799.rc1605657877@nixpkgs.nixlore.dev>
-In-Reply-To: <311799.patch.59921e79a26b@nixpkgs.nixlore.dev>
-References: <311799@nixpkgs.nixlore.dev> <311799.patch.59921e79a26b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: disable tests on FreeBSD
+Date: Sat, 18 May 2024 04:51:40 +0000
+Message-ID: <311783.c2118640014@nixpkgs.nixlore.dev>
+In-Reply-To: <311783@nixpkgs.nixlore.dev>
+References: <311783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311799#discussion_r1605657877
-X-GitHub-Login: ryanccn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311783#issuecomment-2118640014
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ratchet/package.nix b/pkgs/by-name/ra/ratchet/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  '';
-> +
-> +  passthru.tests = {
-> +    execution = callPackage ./tests.nix { };
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Ratchet: A tool for securing CI/CD workflows with version pinning.";
-
-```suggestion
-    description = "A tool for securing CI/CD workflows with version pinning.";
-```
+Well... I ran the build in a loop for fifteen minutes and observed no failures. Who knows where the bug went? I sure don't.

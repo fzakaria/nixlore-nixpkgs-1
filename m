@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimpPlugins.gmic: 3.3.5 -> 3.3.6
-Date: Sun, 19 May 2024 16:40:08 +0000
-Message-ID: <311734.c2119295746@nixpkgs.nixlore.dev>
-In-Reply-To: <311734@nixpkgs.nixlore.dev>
-References: <311734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] haskellPackages: update stackage and hackage
+Date: Sun, 19 May 2024 16:46:23 +0000
+Message-ID: <311940.merged.1716137183@nixpkgs.nixlore.dev>
+In-Reply-To: <311940@nixpkgs.nixlore.dev>
+References: <311940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311734#issuecomment-2119295746
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311940
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream doesn't actually use git properly, so I am not surprised about this breakage at all: https://github.com/GreycLab/gmic/commits/master/
+Merged into master as 356dc711b17bc5bf69a9e9741b5a4e20d049e573.

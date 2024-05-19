@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.borb: 2.1.22 -> 2.1.23
-Date: Sun, 19 May 2024 18:27:04 +0000
-Message-ID: <312801.merged.1716143224@nixpkgs.nixlore.dev>
-In-Reply-To: <312801@nixpkgs.nixlore.dev>
-References: <312801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
+Date: Sun, 19 May 2024 18:28:53 +0000
+Message-ID: <312900.r2065125753@nixpkgs.nixlore.dev>
+In-Reply-To: <312900@nixpkgs.nixlore.dev>
+References: <312900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312801
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#pullrequestreview-2065125753
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f99356e0942f9d9023d9f288cef39739d5afb35c.
+Approved.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>

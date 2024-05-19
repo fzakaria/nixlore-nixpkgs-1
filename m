@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.llama-index-llms-ollama: 0.1.3 -> 0.1.4
-Date: Sun, 19 May 2024 18:17:36 +0000
-Message-ID: <312651.merged.1716142656@nixpkgs.nixlore.dev>
-In-Reply-To: <312651@nixpkgs.nixlore.dev>
-References: <312651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartender: 5.0.49 -> 5.0.52
+Date: Sun, 19 May 2024 19:18:39 +0000
+Message-ID: <312734.c2119334345@nixpkgs.nixlore.dev>
+In-Reply-To: <312734@nixpkgs.nixlore.dev>
+References: <312734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312651
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312734#issuecomment-2119334345
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbaec8f480c9686bd36cf0315fad5638d4514c57.
+Thanks for reviewing and merging, @stepbrobd and @fabianhjr, much appreciated!

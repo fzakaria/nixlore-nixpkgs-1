@@ -1,104 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager: add withSystemd option
-Date: Sun, 19 May 2024 14:27:11 +0000
-Message-ID: <312908.patch.ea30d331e4cd@nixpkgs.nixlore.dev>
-In-Reply-To: <312908@nixpkgs.nixlore.dev>
-References: <312908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] icoextract: use thumbnailer from upstream
+Date: Sun, 19 May 2024 14:28:44 +0000
+Message-ID: <312909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312908/commits/ea30d331e4cdb1cc24682fc84f06ee524fd79de4
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312909
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/networkmanager/default.nix  | 15 +++++++++++----
- .../networking/networkmanager/fix-paths.patch     | 13 -------------
- 2 files changed, 11 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index e0d1b5946059..3c338ddc10cb 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -6,7 +6,6 @@
- , pkg-config
- , dbus
- , gnome
--, systemd
- , libuuid
- , polkit
- , gnutls
-@@ -51,6 +50,9 @@
- , runtimeShell
- , buildPackages
- , nixosTests
-+, systemd
-+, udev
-+, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
- }:
- 
- let
-@@ -74,7 +76,8 @@ stdenv.mkDerivation rec {
-     # System paths
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
--    "-Dsystemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
-+    (lib.mesonOption "systemdsystemunitdir"
-+      (if withSystemd then "${placeholder "out"}/etc/systemd/system" else "no"))
-     # to enable link-local connections
-     "-Dudev_dir=${placeholder "out"}/lib/udev"
-     "-Ddbus_conf_dir=${placeholder "out"}/share/dbus-1/system.d"
-@@ -82,7 +85,8 @@ stdenv.mkDerivation rec {
- 
-     # Platform
-     "-Dmodprobe=${kmod}/bin/modprobe"
--    "-Dsession_tracking=systemd"
-+    (lib.mesonOption "session_tracking" (if withSystemd then "systemd" else "no"))
-+    (lib.mesonBool "systemd_journal" withSystemd)
-     "-Dlibaudit=yes-disabled-by-default"
-     "-Dpolkit_agent_helper_1=/run/wrappers/bin/polkit-agent-helper-1"
- 
-@@ -130,7 +134,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    systemd
-+    (if withSystemd then systemd else udev)
-     libselinux
-     audit
-     libpsl
-@@ -182,6 +186,9 @@ stdenv.mkDerivation rec {
-     # TODO: submit upstream
-     substituteInPlace meson.build \
-       --replace "'vala', req" "'vala', native: false, req"
-+  '' + lib.optionalString withSystemd ''
-+    substituteInPlace data/NetworkManager.service.in \
-+      --replace-fail /usr/bin/busctl ${systemd}/bin/busctl
-   '';
- 
-   preBuild = ''
-diff --git a/pkgs/tools/networking/networkmanager/fix-paths.patch b/pkgs/tools/networking/networkmanager/fix-paths.patch
-index 2a1cc23e3079..e2010d8e64eb 100644
---- a/pkgs/tools/networking/networkmanager/fix-paths.patch
-+++ b/pkgs/tools/networking/networkmanager/fix-paths.patch
-@@ -10,19 +10,6 @@ index 148acade5c..6395fbfbe5 100644
- +PROGRAM="@runtimeShell@ -c '@ethtool@/bin/ethtool -i $$1 |@gnused@/bin/sed -n s/^driver:\ //p' -- $env{INTERFACE}", ENV{ID_NET_DRIVER}="%c"
-  
-  LABEL="nm_drivers_end"
--diff --git a/data/NetworkManager.service.in b/data/NetworkManager.service.in
--index f09ae86ceb..b2ecb405ef 100644
----- a/data/NetworkManager.service.in
--+++ b/data/NetworkManager.service.in
--@@ -9,7 +9,7 @@ BindsTo=dbus.service
-- [Service]
-- Type=dbus
-- BusName=org.freedesktop.NetworkManager
---ExecReload=/usr/bin/busctl call org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager Reload u 0
--+ExecReload=@systemd@/bin/busctl call org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager Reload u 0
-- #ExecReload=/bin/kill -HUP $MAINPID
-- ExecStart=@sbindir@/NetworkManager --no-daemon
-- Restart=on-failure
- diff --git a/src/core/devices/nm-device.c b/src/core/devices/nm-device.c
- index a9e8c08508..875d6cc2cd 100644
- --- a/src/core/devices/nm-device.c
+Fixes an issue where upstream updated the thumbnailer by fetching from GitHub instead of PyPI.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312909
+base-commit: 53c7e0f1741f41820bff627fb14eb37c618de354

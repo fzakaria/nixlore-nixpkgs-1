@@ -1,49 +1,47 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "Stanislav Asunkin" <1353637+stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luajit_2_1: 2.1.1693350652 -> 2.1.1713773202
-Date: Sun, 19 May 2024 18:54:18 +0000
-Message-ID: <312963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luajit_2_0: 2.0.1693340858 -> 2.0.1713483859
+Date: Sun, 19 May 2024 18:54:19 +0000
+Message-ID: <312963.patch.3e05406f80dc@nixpkgs.nixlore.dev>
+In-Reply-To: <312963@nixpkgs.nixlore.dev>
+References: <312963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312963/commits/3e05406f80dce17c5339be98173a11da18b5c786
 X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I wanted to update luajit because neovim was updated to 0.10.0. Tested basic functionality of neovim.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/luajit/2.0.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312963
-base-commit: 52b1c047a63e7caeb4c9c1178962b62907dba69c
+diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
+index 29ad88f0ec16..9ad3099143c8 100644
+--- a/pkgs/development/interpreters/luajit/2.0.nix
++++ b/pkgs/development/interpreters/luajit/2.0.nix
+@@ -1,18 +1,19 @@
+ { self, callPackage, fetchFromGitHub, lib, passthruFun }:
+ 
+-callPackage ./default.nix rec {
++callPackage ./default.nix {
+   # The patch version is the timestamp of the git commit,
+   # obtain via `cat $(nix-build -A luajit_2_0.src)/.relver`
+-  version = "2.0.1693340858";
++  version = "2.0.1713483859";
+ 
+   src = fetchFromGitHub {
+     owner = "LuaJIT";
+     repo = "LuaJIT";
+-    rev = "c6ee7e19d107b4f9a140bb2ccf99162e26318c69";
+-    hash = "sha256-3/7ASZRniytw5RkOy0F9arHkZevq6dxmya+Ba3A5IIA=";
++    rev = "9b5e837ac2dfdc0638830c048a47ca9378c504d3";
++    hash = "sha256-GflF/sELSNanc9G4WMzoOadUBOFSs6OwqhAXa4sudWA=";
+   };
+ 
+-  extraMeta = { # this isn't precise but it at least stops the useless Hydra build
++  extraMeta = {
++    # this isn't precise but it at least stops the useless Hydra build
+     platforms = with lib; filter (p: !hasPrefix "aarch64-" p)
+       (platforms.linux ++ platforms.darwin);
+   };

@@ -1,23 +1,26 @@
-From: "zimeg" <zimeg@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-wd: init at 0.7.0
-Date: Sun, 19 May 2024 02:52:14 +0000
-Message-ID: <312784.rc1605933357@nixpkgs.nixlore.dev>
-In-Reply-To: <312784@nixpkgs.nixlore.dev>
-References: <312784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/loki: skip config validation when it's impossible to validate
+Date: Sun, 19 May 2024 02:57:29 +0000
+Message-ID: <312785.rc1605933902@nixpkgs.nixlore.dev>
+In-Reply-To: <312785.patch.100c1501e12b@nixpkgs.nixlore.dev>
+References: <312785@nixpkgs.nixlore.dev> <312785.patch.100c1501e12b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312784#discussion_r1605933357
-X-GitHub-Login: zimeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312785#discussion_r1605933902
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14981,6 +14981,8 @@ with pkgs;
+> diff --git a/nixos/modules/services/monitoring/loki.nix b/nixos/modules/services/monitoring/loki.nix
+> @@ -97,7 +97,12 @@ in {
 >  
->    zsh-vi-mode = callPackage ../shells/zsh/zsh-vi-mode { };
->  
-> +  zsh-wd = callPackage ../shells/zsh/zsh-wd { };
-> +
+>        serviceConfig = let
+>          conf = if cfg.configFile == null
+> -               then prettyJSON cfg.configuration
+> +               then
+> +                 # Config validation may fail when using extraFlag = [ "-config.expand-env=true" ].
+> +                 # To work around this, we simply skip it when extraFlags is not empty.
+> +                 if cfg.extraFlag == []
 
-This fails the `pkgs/by-name` check but is grouping this plugin with other zsh plugins. Let me know if it should be moved though!
+This doesn't eval, I think it should be `extraFlags`

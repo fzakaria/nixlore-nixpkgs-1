@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clight-gui: init at 0-unstable-2023-02-21
-Date: Wed, 15 May 2024 13:04:06 +0000
-Message-ID: <299208.c2112463599@nixpkgs.nixlore.dev>
-In-Reply-To: <299208@nixpkgs.nixlore.dev>
-References: <299208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: preload pcsclite lib
+Date: Sun, 19 May 2024 05:41:57 +0000
+Message-ID: <299095.merged.1716097317@nixpkgs.nixlore.dev>
+In-Reply-To: <299095@nixpkgs.nixlore.dev>
+References: <299095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299208#issuecomment-2112463599
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299095
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3935
+Merged into master as 8535fb92661f37ff9f0da3007fbc942f7d134b41.

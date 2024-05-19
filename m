@@ -1,47 +1,42 @@
 From: "Stanislav Asunkin" <1353637+stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luajit_2_0: 2.0.1693340858 -> 2.0.1713483859
-Date: Sun, 19 May 2024 18:54:19 +0000
-Message-ID: <312963.patch.3e05406f80dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] luajit_2_1: 2.1.1693350652 -> 2.1.1713773202
+Date: Sun, 19 May 2024 18:54:20 +0000
+Message-ID: <312963.patch.425743831896@nixpkgs.nixlore.dev>
 In-Reply-To: <312963@nixpkgs.nixlore.dev>
 References: <312963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312963/commits/3e05406f80dce17c5339be98173a11da18b5c786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312963/commits/4257438318965115e911141fd92536f05bc3b838
 X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/luajit/2.0.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/interpreters/luajit/2.1.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
-index 29ad88f0ec16..9ad3099143c8 100644
---- a/pkgs/development/interpreters/luajit/2.0.nix
-+++ b/pkgs/development/interpreters/luajit/2.0.nix
-@@ -1,18 +1,19 @@
- { self, callPackage, fetchFromGitHub, lib, passthruFun }:
+diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
+index cf8531b7352d..90d7769e1d57 100644
+--- a/pkgs/development/interpreters/luajit/2.1.nix
++++ b/pkgs/development/interpreters/luajit/2.1.nix
+@@ -1,15 +1,15 @@
+ { self, callPackage, fetchFromGitHub, passthruFun }:
  
 -callPackage ./default.nix rec {
 +callPackage ./default.nix {
    # The patch version is the timestamp of the git commit,
-   # obtain via `cat $(nix-build -A luajit_2_0.src)/.relver`
--  version = "2.0.1693340858";
-+  version = "2.0.1713483859";
+   # obtain via `cat $(nix-build -A luajit_2_1.src)/.relver`
+-  version = "2.1.1693350652";
++  version = "2.1.1713773202";
  
    src = fetchFromGitHub {
      owner = "LuaJIT";
      repo = "LuaJIT";
--    rev = "c6ee7e19d107b4f9a140bb2ccf99162e26318c69";
--    hash = "sha256-3/7ASZRniytw5RkOy0F9arHkZevq6dxmya+Ba3A5IIA=";
-+    rev = "9b5e837ac2dfdc0638830c048a47ca9378c504d3";
-+    hash = "sha256-GflF/sELSNanc9G4WMzoOadUBOFSs6OwqhAXa4sudWA=";
+-    rev = "41fb94defa8f830ce69a8122b03f6ac3216d392a";
+-    hash = "sha256-iY80CA97RqJ9gF1Kl7ms/lC6m6KScjxWmljh5Gy7Brg=";
++    rev = "5790d253972c9d78a0c2aece527eda5b134bbbf7";
++    hash = "sha256-WG8AWDI182/9O7NrZlQ6ZH/esyYE2pWXMuSzWUuntSA=";
    };
  
--  extraMeta = { # this isn't precise but it at least stops the useless Hydra build
-+  extraMeta = {
-+    # this isn't precise but it at least stops the useless Hydra build
-     platforms = with lib; filter (p: !hasPrefix "aarch64-" p)
-       (platforms.linux ++ platforms.darwin);
-   };
+   inherit self passthruFun;

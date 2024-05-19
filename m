@@ -1,25 +1,15 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages: 17.0.6 -> 18.1.5 on Linux
-Date: Sun, 19 May 2024 23:41:29 +0000
-Message-ID: <312981.rc1606126003@nixpkgs.nixlore.dev>
-In-Reply-To: <312981.rc1606123715@nixpkgs.nixlore.dev>
-References: <312981@nixpkgs.nixlore.dev> <312981.rc1606123715@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 23:43:41 +0000
+Message-ID: <312981.r2065169701@nixpkgs.nixlore.dev>
+In-Reply-To: <312981@nixpkgs.nixlore.dev>
+References: <312981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312981#discussion_r1606126003
-X-GitHub-Login: Smaug123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312981#pullrequestreview-2065169701
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16269,7 +16269,7 @@ with pkgs;
->        /**/ if platform.isDarwin then 16
->        else if platform.isFreeBSD then 16
->        else if platform.isAndroid then 12
-> -      else if platform.isLinux then 17
-> +      else if platform.isLinux then 18
->        else if platform.isWasm then 16
->        # For unknown systems, assume the latest version is required.
-
-The comment says "assume the latest version", and then uses version 17 which is not the latest version. This PR upgrades one of the cases to 18, which (being greater than 17) makes the mismatch between stated intent and actual fact much more obvious.
+I see we use `else 17`, is there a reason why we don't change it to 18 or are we only sticking to updating Linux to 18?

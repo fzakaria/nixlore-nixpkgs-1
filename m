@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.tensorflow-bin: 2.15.0 -> 2.16.1
-Date: Sun, 19 May 2024 16:09:54 +0000
-Message-ID: <311945.merged.1716134994@nixpkgs.nixlore.dev>
-In-Reply-To: <311945@nixpkgs.nixlore.dev>
-References: <311945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dive: patch fix scrolling
+Date: Sun, 19 May 2024 16:18:42 +0000
+Message-ID: <311901.r2065109347@nixpkgs.nixlore.dev>
+In-Reply-To: <311901@nixpkgs.nixlore.dev>
+References: <311901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311945
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311901#pullrequestreview-2065109347
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56a8cf44a470a419c261d66b831d23cd2451851b.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

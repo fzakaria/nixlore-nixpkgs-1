@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] racket: 8.12 -> 8.13
-Date: Sun, 19 May 2024 10:04:22 +0000
-Message-ID: <312773.r2065040662@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 10:05:39 +0000
+Message-ID: <312773.merged.1716113139@nixpkgs.nixlore.dev>
 In-Reply-To: <312773@nixpkgs.nixlore.dev>
 References: <312773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312773#pullrequestreview-2065040662
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312773
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Unblocking this.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 9b453d8e5b34598a5fa5a194bd6f8d4b45968d32.

@@ -1,48 +1,79 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] libertine-g: init at 2012-01-16
-Date: Sun, 19 May 2024 22:11:09 +0000
-Message-ID: <312998.patch.b1f998f5c770@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] libetonyek: init at 0.1.10
+Date: Sun, 19 May 2024 22:11:10 +0000
+Message-ID: <312998.patch.da4abb904acc@nixpkgs.nixlore.dev>
 In-Reply-To: <312998@nixpkgs.nixlore.dev>
 References: <312998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998/commits/b1f998f5c7704ec0f88586d4f77a012ee3c9c444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998/commits/da4abb904acc2e90be93fee7d08c8fe5c7e66606
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libertine-g/package.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/li/libertine-g/package.nix
+ pkgs/by-name/li/libetonyek/package.nix | 54 ++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/li/libetonyek/package.nix
 
-diff --git a/pkgs/by-name/li/libertine-g/package.nix b/pkgs/by-name/li/libertine-g/package.nix
+diff --git a/pkgs/by-name/li/libetonyek/package.nix b/pkgs/by-name/li/libetonyek/package.nix
 new file mode 100644
-index 000000000000..6265f3e7df47
+index 000000000000..4d0811ace7ba
 --- /dev/null
-+++ b/pkgs/by-name/li/libertine-g/package.nix
-@@ -0,0 +1,23 @@
-+{ lib, stdenv, fetchzip }:
++++ b/pkgs/by-name/li/libetonyek/package.nix
+@@ -0,0 +1,54 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++# fails on older Boost due to https://github.com/boostorg/phoenix/issues/111
++, boost184
++, cppunit
++, glm
++, gperf
++, liblangtag
++, librevenge
++, libxml2
++, mdds
++}:
 +
-+stdenv.mkDerivation {
-+  pname = "linux-libertine-g";
-+  version = "2012-01-16";
++stdenv.mkDerivation rec {
++  pname = "libetonyek";
++  version = "0.1.10";
 +
-+  src = fetchzip {
-+    url = "http://www.numbertext.org/linux/e7a384790b13c29113e22e596ade9687-LinLibertineG-20120116.zip";
-+    hash = "sha256-UGTB7jsI6peivCtEt96RCSi5XHCrnjCSs0Ud5bF7uxk=";
++  src = fetchFromGitHub {
++    owner = "LibreOffice";
++    repo = "libetonyek";
++    rev = "libetonyek-${version}";
++    hash = "sha256-wgyeQj1sY78sbbZT+NZuq9HEKB+ta7wwipbfN3JkyyU=";
 +  };
 +
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/truetype
-+    cp -r *.ttf $out/share/fonts/truetype
-+  '';
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
 +
-+  meta = {
-+    description = "Graphite versions of Linux Libertine and Linux Biolinum font families for LibreOffice and OpenOffice.org";
-+    homepage = "https://numbertext.org/linux/";
-+    maintainers = [];
-+    license = lib.licenses.ofl;
++  buildInputs = [
++    boost184
++    cppunit
++    glm
++    gperf
++    liblangtag
++    librevenge
++    libxml2
++    mdds
++  ];
++
++  configureFlags = ["--with-mdds=2.1"];
++
++  meta = with lib; {
++    description = "A library and a set of tools for reading and converting Apple iWork documents (Keynote, Pages and Numbers).";
++    homepage = "https://github.com/LibreOffice/libetonyek";
++    changelog = "https://github.com/LibreOffice/libetonyek/blob/${src.rev}/NEWS";
++    license = licenses.mpl20;
++    maintainers = [ ];
++    platforms = platforms.all;
 +  };
 +}

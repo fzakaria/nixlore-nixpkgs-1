@@ -1,31 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.garth: refactor
-Date: Sun, 19 May 2024 09:28:22 +0000
-Message-ID: <312843.patch.0e34b4f7b50b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.garth: format with nixfmt
+Date: Sun, 19 May 2024 09:28:23 +0000
+Message-ID: <312843.patch.9b078778daa9@nixpkgs.nixlore.dev>
 In-Reply-To: <312843@nixpkgs.nixlore.dev>
 References: <312843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312843/commits/0e34b4f7b50b98b0718f969b5c47211f030abb51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312843/commits/9b078778daa971f587d032d78624e6227bd6bb97
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/garth/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/garth/default.nix          | 29 +++++++++----------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/development/python-modules/garth/default.nix b/pkgs/development/python-modules/garth/default.nix
-index cfa7cb95ecf6..af2c4e514a55 100644
+index af2c4e514a55..16bd5bb9085d 100644
 --- a/pkgs/development/python-modules/garth/default.nix
 +++ b/pkgs/development/python-modules/garth/default.nix
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -1,13 +1,14 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, pdm-backend
+-, pydantic
+-, pytest-vcr
+-, pytestCheckHook
+-, pythonOlder
+-, requests
+-, requests-oauthlib
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pdm-backend,
++  pydantic,
++  pytest-vcr,
++  pytestCheckHook,
++  pythonOlder,
++  requests,
++  requests-oauthlib,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,9 +23,7 @@ buildPythonPackage rec {
      hash = "sha256-WuGeZ2EggyhbEDIbjg4ffIFaj2DyHi8Tvowhoi5k2Os=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     pdm-backend
+-  build-system = [
+-    pdm-backend
+-  ];
++  build-system = [ pdm-backend ];
+ 
+   dependencies = [
+     pydantic
+@@ -37,9 +36,7 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
+-  pythonImportsCheck = [
+-    "garth"
+-  ];
++  pythonImportsCheck = [ "garth" ];
+ 
+   disabledTests = [
+     # Tests require network access

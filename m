@@ -1,47 +1,66 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] libreoffice-bin: 7.6.4 -> 7.6.7
-Date: Sun, 19 May 2024 22:11:05 +0000
-Message-ID: <312998.patch.13678d2dd23b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] libixion: init at 0.19.0
+Date: Sun, 19 May 2024 22:11:06 +0000
+Message-ID: <312998.patch.03d505df0c3c@nixpkgs.nixlore.dev>
 In-Reply-To: <312998@nixpkgs.nixlore.dev>
 References: <312998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998/commits/13678d2dd23bfc229c07572b9f1b67b2a2e9eced
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998/commits/03d505df0c3c7ea719a4c1586bc5be358f5607f9
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/libreoffice/darwin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libixion/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/li/libixion/package.nix
 
-diff --git a/pkgs/applications/office/libreoffice/darwin/default.nix b/pkgs/applications/office/libreoffice/darwin/default.nix
-index 0cec562106ab..a8060a183d9c 100644
---- a/pkgs/applications/office/libreoffice/darwin/default.nix
-+++ b/pkgs/applications/office/libreoffice/darwin/default.nix
-@@ -9,21 +9,21 @@
- let
-   appName = "LibreOffice.app";
-   scriptName = "soffice";
--  version = "7.6.4";
-+  version = "7.6.7";
- 
-   dist = {
-     aarch64-darwin = rec {
-       arch = "aarch64";
-       archSuffix = arch;
-       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
--      sha256 = "44d141603010771b720fb047a760cb1c184e767528d7c4933b5456c64ebaddb2";
-+      sha256 = "17686aff42734ea4feef08e1189bab3011220000f7784061314c1ae9e5942531";
-     };
- 
-     x86_64-darwin = rec {
-       arch = "x86_64";
-       archSuffix = "x86-64";
-       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
--      sha256 = "58ecd09fd4b57805d03207f0daf2d3549ceeb774e54bd4a2f339dc6c7b15dbc9";
-+      sha256 = "42d2eeaeee7bcb0e76e9decdcb8f5a4beebf133ad31f7d42a5e96ea770860110";
-     };
-   };
- in
+diff --git a/pkgs/by-name/li/libixion/package.nix b/pkgs/by-name/li/libixion/package.nix
+new file mode 100644
+index 000000000000..f47cf289b0c0
+--- /dev/null
++++ b/pkgs/by-name/li/libixion/package.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, autoreconfHook
++, pkg-config
++, boost
++, mdds
++, python3
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libixion";
++  version = "0.19.0";
++
++  src = fetchFromGitLab {
++    owner = "ixion";
++    repo = "ixion";
++    rev = version;
++    hash = "sha256-BrexWRaxrLTWuoU62kqws3tlSqVOHecSV5MXc4ZezFs=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    boost
++    mdds
++    python3
++  ];
++
++  meta = with lib; {
++    description = "A general purpose formula parser, interpreter, formula cell dependency tracker and spreadsheet document model backend all in one package.";
++    homepage = "https://gitlab.com/ixion/ixion";
++    changelog = "https://gitlab.com/ixion/ixion/-/blob/${src.rev}/CHANGELOG";
++    license = licenses.mpl20;
++    maintainers = [ ];
++    platforms = platforms.all;
++  };
++}

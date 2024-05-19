@@ -1,15 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osu-lazer{,-bin}: 2024.412.1 -> 2024.521.2
-Date: Sun, 19 May 2024 09:07:13 +0000
-Message-ID: <312839.c2119162355@nixpkgs.nixlore.dev>
-In-Reply-To: <312839@nixpkgs.nixlore.dev>
-References: <312839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.griffe: 0.45.0 -> 0.45.1
+Date: Sun, 19 May 2024 09:17:22 +0000
+Message-ID: <312793.r2065033141@nixpkgs.nixlore.dev>
+In-Reply-To: <312793@nixpkgs.nixlore.dev>
+References: <312793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312839#issuecomment-2119162355
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312793#pullrequestreview-2065033141
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hotfix https://github.com/ppy/osu/releases/tag/2024.519.1
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

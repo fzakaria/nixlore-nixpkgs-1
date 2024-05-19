@@ -1,15 +1,17 @@
-From: "inexcode" <inexcode@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-dcpt310: init at 1.0.1
-Date: Sun, 19 May 2024 11:45:41 +0000
-Message-ID: <309096.c2119206394@nixpkgs.nixlore.dev>
-In-Reply-To: <309096@nixpkgs.nixlore.dev>
-References: <309096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: disable tests on aarch64-linux
+Date: Sun, 19 May 2024 12:45:42 +0000
+Message-ID: <309418.c2119225693@nixpkgs.nixlore.dev>
+In-Reply-To: <309418@nixpkgs.nixlore.dev>
+References: <309418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309096#issuecomment-2119206394
-X-GitHub-Login: inexcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309418#issuecomment-2119225693
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luna-1024 thanks a lot, it helped!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1655

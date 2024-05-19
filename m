@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-dock-hyprland: 0.1.8 -> 0.1.9
-Date: Sun, 19 May 2024 01:40:52 +0000
-Message-ID: <312777.patch.882b9fc0ce29@nixpkgs.nixlore.dev>
-In-Reply-To: <312777@nixpkgs.nixlore.dev>
-References: <312777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-agent: 0.16.7 -> 0.16.8
+Date: Sun, 19 May 2024 01:41:57 +0000
+Message-ID: <312774.c2119056771@nixpkgs.nixlore.dev>
+In-Reply-To: <312774@nixpkgs.nixlore.dev>
+References: <312774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312777/commits/882b9fc0ce29a0d84a8063fb6ca4aad412150f79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312774#issuecomment-2119056771
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-dock-hyprland/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 312774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/nwg-dock-hyprland/default.nix b/pkgs/applications/misc/nwg-dock-hyprland/default.nix
-index ff0a57b07555..b1ee4c546ec2 100644
---- a/pkgs/applications/misc/nwg-dock-hyprland/default.nix
-+++ b/pkgs/applications/misc/nwg-dock-hyprland/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "nwg-dock-hyprland";
--  version = "0.1.8";
-+  version = "0.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-cdNxaOnm98RcPG2o0GaBETpd+Zo2nlgrFv+2PiHOwUI=";
-+    sha256 = "sha256-pzOdWv98tHZg6Xn58z5DlM1H0IOQ+ohfXEZRLZr8mz0=";
-   };
- 
--  vendorHash = "sha256-JEzc950c4EGOYMLgpL8PXENkGlWSX8Z4A4jCx1B99X8=";
-+  vendorHash = "sha256-bK3SpydIO943e7zti6yWQ+JqmdF4NkAAtelNBt4Q/+s=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+  1 package built:
+
+- nezha-agent

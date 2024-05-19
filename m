@@ -1,75 +1,121 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python311Packages.namex: init at 0.0.8
-Date: Sun, 19 May 2024 20:14:23 +0000
-Message-ID: <312985.patch.28d7b2a8a9ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python311Packages.keras: 3.2.1 -> 3.3.3
+Date: Sun, 19 May 2024 20:14:24 +0000
+Message-ID: <312985.patch.90c3ce8c5d06@nixpkgs.nixlore.dev>
 In-Reply-To: <312985@nixpkgs.nixlore.dev>
 References: <312985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985/commits/28d7b2a8a9ad7219abcfbc42278d51c717c99b1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985/commits/90c3ce8c5d067066e00e8a51d87817499173c74d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/keras-team/keras/releases/tag/v3.3.3
 ---
- .../python-modules/namex/default.nix          | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/namex/default.nix
+ .../python-modules/keras/default.nix          | 75 +++++++++++--------
+ 1 file changed, 42 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/development/python-modules/namex/default.nix b/pkgs/development/python-modules/namex/default.nix
-new file mode 100644
-index 000000000000..a2dfaf890432
---- /dev/null
-+++ b/pkgs/development/python-modules/namex/default.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index 89e0fdbe3923..4882b45aa4c9 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -1,55 +1,64 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
+-  pytest,
+-  pytest-cov,
+-  pytest-xdist,
+-  six,
+-  numpy,
+-  scipy,
+-  pyyaml,
++  pythonOlder,
++  fetchFromGitHub,
 +  setuptools,
-+  wheel,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "namex";
-+  version = "0.0.8";
++  absl-py,
++  dm-tree,
+   h5py,
++  markdown-it-py,
++  ml-dtypes,
++  namex,
++  numpy,
+   optree,
+-  keras-applications,
+-  keras-preprocessing,
++  rich,
++  tensorflow,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "keras";
+-  version = "3.2.1";
+-  format = "wheel";
+-
+-  src = fetchPypi {
+-    inherit format pname version;
+-    hash = "sha256-C+HomwQeaXvlYthCLsuVjuVIGs/AiZEyAJJsVh0ligM=";
+-    python = "py3";
+-    dist = "py3";
++  version = "3.3.3";
 +  pyproject = true;
 +
-+  # Not using fetchFromGitHub because the repo does not have any tag/release.
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-MqUPbFZcC7EKp2KYyVlQer3A6FDv4IXcOPNED8s6qQs=";
-+  };
++  disabled = pythonOlder "3.9";
 +
++  src = fetchFromGitHub {
++    owner = "keras-team";
++    repo = "keras";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-hhY28Ocv4zacZiwFflJtufKpeKfH1MD1PZJ+NTJfpH0=";
+   };
+ 
+-  nativeCheckInputs = [
+-    pytest
+-    pytest-cov
+-    pytest-xdist
 +  build-system = [
 +    setuptools
-+    wheel
+   ];
+ 
+-  propagatedBuildInputs = [
+-    six
+-    pyyaml
+-    numpy
+-    scipy
++  dependencies = [
++    absl-py
++    dm-tree
+     h5py
+-    keras-applications
+-    keras-preprocessing
++    markdown-it-py
++    ml-dtypes
++    namex
++    numpy
++    optree
++    rich
++    tensorflow
 +  ];
 +
-+  pythonImportsCheck = [ "namex" ];
-+
-+  # This packages has no tests.
-+  doCheck = false;
-+
++  pythonImportsCheck = [
++    "keras"
++    "keras._tf_keras"
+   ];
+ 
+   # Couldn't get tests working
+   doCheck = false;
+ 
+-  meta = with lib; {
+-    description = "Deep Learning library for Theano and TensorFlow";
 +  meta = {
-+    description = "A simple utility to separate the implementation of your Python package and its public API surface";
-+    homepage = "https://github.com/fchollet/namex";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d20910a5302c..4dbbc3dfefbc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8597,6 +8597,8 @@ self: super: with self; {
- 
-   names = callPackage ../development/python-modules/names { };
- 
-+  namex = callPackage ../development/python-modules/namex { };
-+
-   name-that-hash = callPackage ../development/python-modules/name-that-hash { };
- 
-   nameko = callPackage ../development/python-modules/nameko { };
++    description = "Multi-backend implementation of the Keras API, with support for TensorFlow, JAX, and PyTorch";
+     homepage = "https://keras.io";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ NikolaMandic ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ NikolaMandic ];
+   };
+ }

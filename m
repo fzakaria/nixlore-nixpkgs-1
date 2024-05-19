@@ -1,95 +1,388 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] texlive.withPackages: refactor pkgList for easier handling
-Date: Sun, 19 May 2024 17:40:35 +0000
-Message-ID: <312945.patch.bd7f12dfc757@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] texlive.withPackages: use simplified copy of buildEnv
+Date: Sun, 19 May 2024 17:40:36 +0000
+Message-ID: <312945.patch.30b8c6307469@nixpkgs.nixlore.dev>
 In-Reply-To: <312945@nixpkgs.nixlore.dev>
 References: <312945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312945/commits/bd7f12dfc757d779a465765379e575fa56dd54a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312945/commits/30b8c630746978ff21b01e261b844f82692062e4
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../typesetting/tex/texlive/build-tex-env.nix | 60 +++++++++----------
- 1 file changed, 30 insertions(+), 30 deletions(-)
+ .../typesetting/tex/texlive/build-tex-env.nix |  27 +-
+ .../typesetting/tex/texlive/build-tex-env.pl  | 283 ++++++++++++++++++
+ .../tools/typesetting/tex/texlive/default.nix |   7 +-
+ 3 files changed, 307 insertions(+), 10 deletions(-)
+ create mode 100755 pkgs/tools/typesetting/tex/texlive/build-tex-env.pl
 
 diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-index 59577a2b3f6e..37b333df3d11 100644
+index 37b333df3d11..676fe35e215c 100644
 --- a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-@@ -54,42 +54,42 @@ let
-       in oldPkgLists.wrong ++ lib.concatMap toTLPkgSets oldPkgLists.right
-     else ps;
+@@ -3,6 +3,7 @@
+   tl
+ , bin
  
-+  ### resolve TeX dependencies
-+  resolveTeXDeps = reqs:
-+    let
-+      # order of packages is irrelevant
-+      packages = builtins.sort (a: b: a.pname < b.pname) (ensurePkgSets (reqs tl));
-+      # resolve dependencies of the packages that affect the runtime
-+      runtime = builtins.partition
-+        (p: p.outputSpecified or false -> builtins.elem (p.tlOutputName or p.outputName) [ "out" "tex" "tlpkg" ])
-+        packages;
-+      keySet = p: {
-+        key = ((p.name or "${p.pname}-${p.version}") + "-" + p.tlOutputName or p.outputName or "");
-+        inherit p;
-+        tlDeps = if p ? tlDeps then ensurePkgSets p.tlDeps else (p.requiredTeXPackages or (_: [ ]) tl);
-+      };
-+    in
-+      builtins.catAttrs "p" (builtins.genericClosure {
-+        startSet = map keySet runtime.right;
-+        operator = p: map keySet p.tlDeps;
-+      }) ++ runtime.wrong;
++, stdenvNoCC
+ , lib
+ , buildEnv
+ , libfaketime
+@@ -10,9 +11,7 @@
+ , makeWrapper
+ , runCommand
+ , writeShellScript
+-, writeText
+ , toTLPkgSets
+-, bash
+ , perl
+ 
+   # common runtime dependencies
+@@ -40,11 +39,25 @@ lib.fix (self: {
+ }@args:
+ 
+ let
+-  ### buildEnv with custom attributes
+-  buildEnv' = args: (buildEnv
+-    ({ inherit (args) name paths; })
+-      // lib.optionalAttrs (args ? extraOutputsToInstall) { inherit (args) extraOutputsToInstall; })
+-    .overrideAttrs (removeAttrs args [ "extraOutputsToInstall" "name" "paths" "pkgs" ]);
 +
-+  uniqueStrings = strings: builtins.catAttrs "key" (builtins.genericClosure {
-+    startSet = map (key: { inherit key; }) strings;
-+    operator = _: [ ];
++  ### simplified buildEnv with custom attributes and no outputSpecified logic
++  buildEnvCommand = (buildEnv { name = ""; paths = [ ]; }).buildCommand;
++
++  buildEnv' = { paths, pathsToLink ? [ "/" ], extraPrefix ? "", ... }@args: stdenvNoCC.mkDerivation (args // rec {
++    ignoreCollisions = false;
++    checkCollisionContents = true;
++    inherit pathsToLink extraPrefix;
++    nativeBuildInputs = [ perl ] ++ args.nativeBuildInputs or [ ];
++    pkgs = builtins.toJSON (
++      map (drv: {
++        paths = [ drv ];
++        priority = drv.meta.priority or 5;
++      }) paths
++    );
++    # XXX: The size is somewhat arbitrary
++    passAsFile = if builtins.stringLength pkgs >= 128 * 1024 then [ "pkgs" ] else [ ];
++    buildCommand = buildEnvCommand;
 +  });
+ 
+   ### texlive.combine backward compatibility
+   # if necessary, convert old style { pkgs = [ ... ]; } packages to attribute sets
+diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.pl b/pkgs/tools/typesetting/tex/texlive/build-tex-env.pl
+new file mode 100755
+index 000000000000..c08db9e6ee23
+--- /dev/null
++++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.pl
+@@ -0,0 +1,283 @@
++#!/usr/bin/env perl
 +
-   pkgList = rec {
--    # resolve dependencies of the packages that affect the runtime
--    all =
--      let
--        # order of packages is irrelevant
--        packages = builtins.sort (a: b: a.pname < b.pname) (ensurePkgSets (requiredTeXPackages tl));
--        runtime = builtins.partition
--          (p: p.outputSpecified or false -> builtins.elem (p.tlOutputName or p.outputName) [ "out" "tex" "tlpkg" ])
--          packages;
--        keySet = p: {
--          key = ((p.name or "${p.pname}-${p.version}") + "-" + p.tlOutputName or p.outputName or "");
--          inherit p;
--          tlDeps = if p ? tlDeps then ensurePkgSets p.tlDeps else (p.requiredTeXPackages or (_: [ ]) tl);
--        };
--      in
--      # texlive.combine: the wrapper already resolves all dependencies
--      if __fromCombineWrapper then requiredTeXPackages null else
--        builtins.catAttrs "p" (builtins.genericClosure {
--          startSet = map keySet runtime.right;
--          operator = p: map keySet p.tlDeps;
--        }) ++ runtime.wrong;
-+    # texlive.combine: the wrapper already resolves all dependencies
-+    all = if __fromCombineWrapper then requiredTeXPackages null else resolveTeXDeps requiredTeXPackages;
++use strict;
++use warnings;
++use Cwd 'abs_path';
++use IO::Handle;
++use File::Path;
++use File::Basename;
++use File::Compare;
++use JSON::PP;
++
++STDOUT->autoflush(1);
++
++$SIG{__WARN__} = sub { warn "warning: ", @_ };
++$SIG{__DIE__}  = sub { die "error: ", @_ };
++
++my $out = $ENV{"out"};
++my $extraPrefix = $ENV{"extraPrefix"};
++my $storePath = $ENV{"NIX_STORE"};
++
++my @pathsToLink = split ' ', $ENV{"pathsToLink"};
++
++sub isInPathsToLink {
++    my $path = shift;
++    $path = "/" if $path eq "";
++    foreach my $elem (@pathsToLink) {
++        return 1 if
++            $elem eq "/" ||
++            (substr($path, 0, length($elem)) eq $elem
++             && (($path eq $elem) || (substr($path, length($elem), 1) eq "/")));
++    }
++    return 0;
++}
++
++# Returns whether a path in one of the linked packages may contain
++# files in one of the elements of pathsToLink.
++sub hasPathsToLink {
++    my $path = shift;
++    foreach my $elem (@pathsToLink) {
++        return 1 if
++            $path eq "" ||
++            (substr($elem, 0, length($path)) eq $path
++             && (($path eq $elem) || (substr($elem, length($path), 1) eq "/")));
++    }
++    return 0;
++}
++
++# Similar to `lib.isStorePath`
++sub isStorePath {
++    my $path = shift;
++    return substr($path, 0, 1) eq "/" && dirname($path) eq $storePath;
++}
++
++# For each activated package, determine what symlinks to create.
++
++my %symlinks;
++
++# Add all pathsToLink and all parent directories.
++#
++# For "/a/b/c" that will include
++# [ "", "/a", "/a/b", "/a/b/c" ]
++#
++# That ensures the whole directory tree needed by pathsToLink is
++# created as directories and not symlinks.
++$symlinks{""} = ["", 0];
++for my $p (@pathsToLink) {
++    my @parts = split '/', $p;
++
++    my $cur = "";
++    for my $x (@parts) {
++        $cur = $cur . "/$x";
++        $cur = "" if $cur eq "/";
++        $symlinks{$cur} = ["", 0];
++    }
++}
++
++sub findFiles;
++
++sub findFilesInDir {
++    my ($relName, $target, $ignoreCollisions, $checkCollisionContents, $priority) = @_;
++
++    opendir DIR, "$target" or die "cannot open `$target': $!";
++    my @names = readdir DIR or die;
++    closedir DIR;
++
++    foreach my $name (@names) {
++        next if $name eq "." || $name eq "..";
++        findFiles("$relName/$name", "$target/$name", $name, $ignoreCollisions, $checkCollisionContents, $priority);
++    }
++}
++
++sub checkCollision {
++    my ($path1, $path2) = @_;
++
++    if (! -e $path1 || ! -e $path2) {
++        return 0;
++    }
++
++    my $stat1 = (stat($path1))[2];
++    my $stat2 = (stat($path2))[2];
++
++    if ($stat1 != $stat2) {
++        warn "different permissions in `$path1' and `$path2': "
++           . sprintf("%04o", $stat1 & 07777) . " <-> "
++           . sprintf("%04o", $stat2 & 07777);
++        return 0;
++    }
++
++    return compare($path1, $path2) == 0;
++}
++
++sub prependDangling {
++    my $path = shift;
++    return (-l $path && ! -e $path ? "dangling symlink " : "") . "`$path'";
++}
++
++sub findFiles {
++    my ($relName, $target, $baseName, $ignoreCollisions, $checkCollisionContents, $priority) = @_;
++
++    # The store path must not be a file
++    if (-f $target && isStorePath $target) {
++        die "The store path $target is a file and can't be merged into an environment using pkgs.buildEnv!";
++    }
++
++    # Urgh, hacky...
++    return if
++        $relName eq "/propagated-build-inputs" ||
++        $relName eq "/nix-support" ||
++        $relName =~ /info\/dir$/ ||
++        ( $relName =~ /^\/share\/mime\// && !( $relName =~ /^\/share\/mime\/packages/ ) ) ||
++        $baseName eq "perllocal.pod" ||
++        $baseName eq "log" ||
++        ! (hasPathsToLink($relName) || isInPathsToLink($relName));
++
++    my ($oldTarget, $oldPriority) = @{$symlinks{$relName} // [undef, undef]};
++
++    # If target doesn't exist, create it. If it already exists as a
++    # symlink to a file (not a directory) in a lower-priority package,
++    # overwrite it.
++    if (!defined $oldTarget || ($priority < $oldPriority && ($oldTarget ne "" && ! -d $oldTarget))) {
++        # If target is a dangling symlink, emit a warning.
++        if (-l $target && ! -e $target) {
++            my $link = readlink $target;
++            warn "creating dangling symlink `$out$extraPrefix/$relName' -> `$target' -> `$link'\n";
++        }
++        $symlinks{$relName} = [$target, $priority];
++        return;
++    }
++
++    # If target already exists and both targets resolves to the same path, skip
++    if (
++        defined $oldTarget && $oldTarget ne "" &&
++        defined abs_path($target) && defined abs_path($oldTarget) &&
++        abs_path($target) eq abs_path($oldTarget)
++    ) {
++        # Prefer the target that is not a symlink, if any
++        if (-l $oldTarget && ! -l $target) {
++            $symlinks{$relName} = [$target, $priority];
++        }
++        return;
++    }
++
++    # If target already exists as a symlink to a file (not a
++    # directory) in a higher-priority package, skip.
++    if (defined $oldTarget && $priority > $oldPriority && $oldTarget ne "" && ! -d $oldTarget) {
++        return;
++    }
++
++    # If target is supposed to be a directory but it isn't, die with an error message
++    # instead of attempting to recurse into it, only to fail then.
++    # This happens e.g. when pathsToLink contains a non-directory path.
++    if ($oldTarget eq "" && ! -d $target) {
++        die "not a directory: `$target'\n";
++    }
++
++    unless (-d $target && ($oldTarget eq "" || -d $oldTarget)) {
++        # Prepend "dangling symlink" to paths if applicable.
++        my $targetRef = prependDangling($target);
++        my $oldTargetRef = prependDangling($oldTarget);
++
++        if ($ignoreCollisions) {
++            warn "collision between $targetRef and $oldTargetRef\n" if $ignoreCollisions == 1;
++            return;
++        } elsif ($checkCollisionContents && checkCollision($oldTarget, $target)) {
++            return;
++        } else {
++            die "collision between $targetRef and $oldTargetRef\n";
++        }
++    }
++
++    findFilesInDir($relName, $oldTarget, $ignoreCollisions, $checkCollisionContents, $oldPriority) unless $oldTarget eq "";
++    findFilesInDir($relName, $target, $ignoreCollisions, $checkCollisionContents, $priority);
++
++    $symlinks{$relName} = ["", $priority]; # denotes directory
++}
++
++
++my %done;
++my %postponed;
++
++sub addPkg {
++    my ($pkgDir, $ignoreCollisions, $checkCollisionContents, $priority)  = @_;
++
++    return if (defined $done{$pkgDir});
++    $done{$pkgDir} = 1;
++
++    findFiles("", $pkgDir, "", $ignoreCollisions, $checkCollisionContents, $priority);
++
++    my $propagatedFN = "$pkgDir/nix-support/propagated-user-env-packages";
++    if (-e $propagatedFN) {
++        open PROP, "<$propagatedFN" or die;
++        my $propagated = <PROP>;
++        close PROP;
++        my @propagated = split ' ', $propagated;
++        foreach my $p (@propagated) {
++            $postponed{$p} = 1 unless defined $done{$p};
++        }
++    }
++}
++
++# Read packages list.
++my $pkgs;
++
++if (exists $ENV{"pkgsPath"}) {
++    open FILE, $ENV{"pkgsPath"};
++    $pkgs = <FILE>;
++    close FILE;
++} else {
++    $pkgs = $ENV{"pkgs"}
++}
++
++# Symlink to the packages that have been installed explicitly by the
++# user.
++for my $pkg (@{decode_json $pkgs}) {
++    for my $path (@{$pkg->{paths}}) {
++        addPkg($path,
++               $ENV{"ignoreCollisions"} eq "1",
++               $ENV{"checkCollisionContents"} eq "1",
++               $pkg->{priority})
++           if -e $path;
++    }
++}
++
++
++# Symlink to the packages that have been "propagated" by packages
++# installed by the user (i.e., package X declares that it wants Y
++# installed as well).  We do these later because they have a lower
++# priority in case of collisions.
++my $priorityCounter = 1000; # don't care about collisions
++while (scalar(keys %postponed) > 0) {
++    my @pkgDirs = keys %postponed;
++    %postponed = ();
++    foreach my $pkgDir (sort @pkgDirs) {
++        addPkg($pkgDir, 2, $ENV{"checkCollisionContents"} eq "1", $priorityCounter++);
++    }
++}
++
++
++# Create the symlinks.
++my $nrLinks = 0;
++foreach my $relName (sort keys %symlinks) {
++    my ($target, $priority) = @{$symlinks{$relName}};
++    my $abs = "$out" . "$extraPrefix" . "/$relName";
++    next unless isInPathsToLink $relName;
++    if ($target eq "") {
++        #print "creating directory $relName\n";
++        mkpath $abs or die "cannot create directory `$abs': $!";
++    } else {
++        #print "creating symlink $relName to $target\n";
++        symlink $target, $abs ||
++            die "error creating link `$abs': $!";
++        $nrLinks++;
++    }
++}
++
++
++print STDERR "created $nrLinks symlinks in user environment\n";
++
++
++my $manifest = $ENV{"manifest"};
++if ($manifest) {
++    symlink($manifest, "$out/manifest") or die "cannot create manifest";
++}
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index e84f89cdd6af..d208ee4cab9f 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -5,7 +5,8 @@
+ { lib
+ #, stdenv
+ , gcc12Stdenv
+-, fetchurl, runCommand, writeShellScript, writeText, buildEnv
++, stdenvNoCC
++, fetchurl, runCommand, writeShellScript, buildEnv
+ , callPackage, ghostscript_headless, harfbuzz
+ , makeWrapper, installShellFiles
+ , python3, ruby, perl, tk, jdk, bash, snobol4
+@@ -109,8 +110,8 @@ let
+   buildTeXEnv = import ./build-tex-env.nix {
+     inherit bin tl;
+     ghostscript = ghostscript_headless;
+-    inherit lib buildEnv libfaketime makeFontsConf makeWrapper runCommand
+-      writeShellScript writeText toTLPkgSets bash perl coreutils gawk gnugrep gnused;
++    inherit stdenvNoCC lib buildEnv libfaketime makeFontsConf makeWrapper runCommand
++      toTLPkgSets perl coreutils gawk gnugrep gnused;
+   };
  
-     # group the specified outputs
-     specified = builtins.partition (p: p.outputSpecified or false) all;
-     specifiedOutputs = lib.groupBy (p: p.tlOutputName or p.outputName) specified.right;
--    otherOutputNames = builtins.catAttrs "key" (builtins.genericClosure {
--      startSet = map (key: { inherit key; }) (lib.concatLists (builtins.catAttrs "outputs" specified.wrong));
--      operator = _: [ ];
--    });
-+    otherOutputNames = uniqueStrings (lib.concatLists (builtins.catAttrs "outputs" specified.wrong));
-     otherOutputs = lib.genAttrs otherOutputNames (n: builtins.catAttrs n specified.wrong);
--    outputsToInstall = builtins.catAttrs "key" (builtins.genericClosure {
--      startSet = map (key: { inherit key; })
--        ([ "out" ] ++ lib.optional (otherOutputs ? man) "man"
--          ++ lib.concatLists (builtins.catAttrs "outputsToInstall" (builtins.catAttrs "meta" specified.wrong)));
--      operator = _: [ ];
--    });
-+    outputsToInstall = uniqueStrings ([ "out" ] ++ lib.optional (otherOutputs ? man) "man"
-+      ++ lib.concatLists (builtins.catAttrs "outputsToInstall" (builtins.catAttrs "meta" specified.wrong)));
- 
-     # split binary and tlpkg from tex, texdoc, texsource
-     bin = if __fromCombineWrapper
+   ### texlive.combine compatibility layer:

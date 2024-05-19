@@ -1,21 +1,31 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/navidrome: fix settings type
-Date: Sun, 19 May 2024 07:50:07 +0000
-Message-ID: <312757.r2065015282@nixpkgs.nixlore.dev>
-In-Reply-To: <312757@nixpkgs.nixlore.dev>
-References: <312757@nixpkgs.nixlore.dev>
+Subject: Package request: fluentui-emoji
+Date: Sun, 19 May 2024 07:50:15 +0000
+Message-ID: <312826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312757#pullrequestreview-2065015282
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312826
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Thank you both for your quick response, ideas and work! I have also tested it and the code LGTM.
+Default emoji set used in Windows 11 and up, it's open source apparently (news to me tbh). So there is no reason they can't be packaged in theory
 
-A tiny nit: 18e089be7feb381d5fb7defb1648706d64c5c7c4 contains a formatting change that should be in a74fd69291a5c3b82a363ff5a1625ba6b0ff9935.
+**Metadata**
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+* homepage URL: https://github.com/microsoft/fluentui-emoji
+* source URL: https://github.com/microsoft/fluentui-emoji
+* license: MIT
+* platforms: Should work on anything that can parse a .tff
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312826

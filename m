@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapyrtlsdr: change dependency rtl-sdr -> rtl-sdr-osmocom
-Date: Sat, 18 May 2024 05:05:19 +0000
-Message-ID: <304002.closed.1716008719@nixpkgs.nixlore.dev>
-In-Reply-To: <304002@nixpkgs.nixlore.dev>
-References: <304002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] imgui: ship vcpkg' (cmake) distribution info
+Date: Sun, 19 May 2024 16:13:01 +0000
+Message-ID: <303682.rc1606061918@nixpkgs.nixlore.dev>
+In-Reply-To: <303682.rc1573382456@nixpkgs.nixlore.dev>
+References: <303682@nixpkgs.nixlore.dev> <303682.rc1573382456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304002
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#discussion_r1606061918
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/im/implot/demos/default.nix b/pkgs/by-name/im/implot/demos/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    [
+> +      imgui
+> +      imnodes
+> +      implot
+> +      (lib.getDev fmt)
+> +      iir1
+> +      (lib.getDev openssl)
+> +      (lib.getDev curl)
+
+Yes, there is

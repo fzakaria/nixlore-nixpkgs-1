@@ -1,55 +1,49 @@
-From: "yu64n" <yu64n@users.noreply.github.com>
+From: "yuqy" <shooting.star4242@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libressl: backport to replace expiring certs
-Date: Sun, 19 May 2024 10:14:12 +0000
-Message-ID: <312851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libressl: backport to replace expiring certs
+Date: Sun, 19 May 2024 10:14:13 +0000
+Message-ID: <312851.patch.ae9e4dd850b7@nixpkgs.nixlore.dev>
+In-Reply-To: <312851@nixpkgs.nixlore.dev>
+References: <312851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312851/commits/ae9e4dd850b7b7074826914260a0221369efc089
 X-GitHub-Login: yu64n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes tlstest failure. Failed build is below:
-
-- https://hydra.nixos.org/build/259344254
-- https://hydra.nixos.org/build/259347139
-
-ref: https://github.com/libressl/portable/issues/1018
-ZHF: #309482
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes tlstest failure
 ---
+ pkgs/development/libraries/libressl/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312851
-base-commit: 9b453d8e5b34598a5fa5a194bd6f8d4b45968d32
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index b2617cb77444..f8350f7c4a53 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -103,11 +103,25 @@ in {
+   libressl_3_6 = generic {
+     version = "3.6.3";
+     hash = "sha256-h7G7426e7I0K5fBMg9NrLFsOWBeEx+sIFwJe0p6t6jc=";
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/libressl/portable/commit/86e4965d7f20c3a6afc41d95590c9f6abb4fe788.patch";
++        includes = [ "tests/tlstest.sh" ];
++        hash = "sha256-XmmKTvP6+QaWxyGFCX6/gDfME9GqBWSx4X8RH8QbDXA=";
++      })
++    ];
+   };
+ 
+   libressl_3_7 = generic {
+     version = "3.7.3";
+     hash = "sha256-eUjIVqkMglvXJotvhWdKjc0lS65C4iF4GyTj+NwzXbM=";
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/libressl/portable/commit/86e4965d7f20c3a6afc41d95590c9f6abb4fe788.patch";
++        includes = [ "tests/tlstest.sh" ];
++        hash = "sha256-XmmKTvP6+QaWxyGFCX6/gDfME9GqBWSx4X8RH8QbDXA=";
++      })
++    ];
+   };
+ 
+   libressl_3_8 = generic {

@@ -1,15 +1,44 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Packages.phpstan: 1.11.0 -> 1.11.1
-Date: Sun, 19 May 2024 12:59:03 +0000
-Message-ID: <312862.merged.1716123543@nixpkgs.nixlore.dev>
-In-Reply-To: <312862@nixpkgs.nixlore.dev>
-References: <312862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboot: drop syslinux and grub (10% savings for nixos-anywhere images)
+Date: Sun, 19 May 2024 12:59:14 +0000
+Message-ID: <312863.c2119230011@nixpkgs.nixlore.dev>
+In-Reply-To: <312863@nixpkgs.nixlore.dev>
+References: <312863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312862
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312863#issuecomment-2119230011
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4b65c49c784c7abd1766484dfaa64f81e8151c0.
+Saving for a standard netboot image:
+```
+ let
+   system = (
+     import <nixpkgs/nixos/lib/eval-config.nix> {
+       system = builtins.currentSystem;
+       modules = [
+         (
+           { modulesPath, ... }:
+           {
+             imports = [
+               (modulesPath + "/installer/netboot/netboot.nix")
+               (modulesPath + "/testing/test-instrumentation.nix")
+             ];
+           }
+         )
+       ];
+     }
+   );
+ in
+ system.pkgs.symlinkJoin {
+   name = "ipxeBootDir";
+   paths = [
+     system.config.system.build.netbootRamdisk
+     system.config.system.build.kernel
+     system.config.system.build.netbootIpxeScript
+   ];
+ }
+```
+290M -> 277M for the "initrd" 13MB or 5% saving

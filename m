@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python311Packages.borb: 2.1.22 -> 2.1.23
-Date: Sun, 19 May 2024 18:26:58 +0000
-Message-ID: <312801.r2065125556@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 18:27:04 +0000
+Message-ID: <312801.merged.1716143224@nixpkgs.nixlore.dev>
 In-Reply-To: <312801@nixpkgs.nixlore.dev>
 References: <312801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312801#pullrequestreview-2065125556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312801
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as f99356e0942f9d9023d9f288cef39739d5afb35c.

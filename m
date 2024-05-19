@@ -1,47 +1,337 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] freeplane: minor refactor, 1.11.8 -> 1.11.14
-Date: Sun, 19 May 2024 17:15:22 +0000
-Message-ID: <312940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] freeplane: move to `pkgs/by-name`
+Date: Sun, 19 May 2024 17:15:23 +0000
+Message-ID: <312940.patch.fcc896ba3547@nixpkgs.nixlore.dev>
+In-Reply-To: <312940@nixpkgs.nixlore.dev>
+References: <312940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312940/commits/fcc896ba354752d9d55925cfc273fa29c6fa969e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/freeplane/default.nix | 152 -------------------
+ pkgs/by-name/fr/freeplane/package.nix        | 152 +++++++++++++++++++
+ 2 files changed, 152 insertions(+), 152 deletions(-)
+ delete mode 100644 pkgs/applications/misc/freeplane/default.nix
+ create mode 100644 pkgs/by-name/fr/freeplane/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312940
-base-commit: 8036f1ffa7c94d49d40523e14bce8ceb70a20fed
+diff --git a/pkgs/applications/misc/freeplane/default.nix b/pkgs/applications/misc/freeplane/default.nix
+deleted file mode 100644
+index 77918baff376..000000000000
+--- a/pkgs/applications/misc/freeplane/default.nix
++++ /dev/null
+@@ -1,152 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchpatch
+-, fetchFromGitHub
+-, makeWrapper
+-, makeDesktopItem
+-, writeText
+-, runtimeShell
+-, jdk17
+-, perl
+-, gradle_7
+-, which
+-}:
+-
+-let
+-  pname = "freeplane";
+-  version = "1.11.8";
+-
+-  src_hash = "sha256-Qh2V265FvQpqGKmPsiswnC5yECwIcNwMI3/Ka9sBqXE=";
+-  deps_outputHash = "sha256-2Zaw4FW12dThdr082dEB1EYkGwNiayz501wIPGXUfBw=";
+-
+-  jdk = jdk17;
+-  gradle = gradle_7;
+-
+-  src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = "release-${version}";
+-    hash = src_hash;
+-  };
+-
+-  deps = stdenv.mkDerivation {
+-    pname = "${pname}-deps";
+-    inherit src version;
+-
+-    nativeBuildInputs = [
+-      jdk
+-      perl
+-      gradle
+-    ];
+-
+-    buildPhase = ''
+-      GRADLE_USER_HOME=$PWD gradle -Dorg.gradle.java.home=${jdk} --no-daemon build
+-    '';
+-
+-    # Mavenize dependency paths
+-    # e.g. org.codehaus.groovy/groovy/2.4.0/{hash}/groovy-2.4.0.jar -> org/codehaus/groovy/groovy/2.4.0/groovy-2.4.0.jar
+-    installPhase = ''
+-      find ./caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
+-        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
+-        | sh
+-      # com/squareup/okio/okio/2.10.0/okio-jvm-2.10.0.jar expected to exist under name okio-2.10.0.jar
+-      while IFS="" read -r -d "" path; do
+-        dir=''${path%/*}; file=''${path##*/}; dest=''${file//-jvm-/-}
+-        [[ -e $dir/$dest ]] && continue
+-        ln -s "$dir/$file" "$dir/$dest"
+-      done < <(find "$out" -type f -name 'okio-jvm-*.jar' -print0)
+-    '';
+-    # otherwise the package with a namespace starting with info/... gets moved to share/info/...
+-    forceShare = [ "dummy" ];
+-
+-    outputHashAlgo = "sha256";
+-    outputHashMode = "recursive";
+-    outputHash = deps_outputHash;
+-  };
+-
+-  # Point to our local deps repo
+-  gradleInit = writeText "init.gradle" ''
+-    settingsEvaluated { settings ->
+-      settings.pluginManagement {
+-        repositories {
+-          clear()
+-          maven { url '${deps}' }
+-        }
+-      }
+-    }
+-    gradle.projectsLoaded {
+-      rootProject.allprojects {
+-        repositories {
+-          clear()
+-          maven { url '${deps}' }
+-        }
+-      }
+-    }
+-  '';
+-
+-in stdenv.mkDerivation rec {
+-  inherit pname version src;
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    jdk
+-    gradle
+-  ];
+-
+-  buildPhase = ''
+-    mkdir -p freeplane/build
+-
+-    GRADLE_USER_HOME=$PWD \
+-      gradle -Dorg.gradle.java.home=${jdk} \
+-      --no-daemon --offline --init-script ${gradleInit} \
+-      -x test \
+-      build
+-  '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "freeplane";
+-      desktopName = "freeplane";
+-      genericName = "Mind-mapper";
+-      exec = "freeplane";
+-      icon = "freeplane";
+-      comment = meta.description;
+-      mimeTypes = [
+-        "application/x-freemind"
+-        "application/x-freeplane"
+-        "text/x-troff-mm"
+-      ];
+-      categories = [
+-        "2DGraphics"
+-        "Chart"
+-        "Graphics"
+-        "Office"
+-      ];
+-    })
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin $out/share
+-    cp -a ./BIN/. $out/share/freeplane
+-
+-    makeWrapper $out/share/freeplane/freeplane.sh $out/bin/freeplane \
+-      --set FREEPLANE_BASE_DIR $out/share/freeplane \
+-      --set JAVA_HOME ${jdk} \
+-      --prefix PATH : ${lib.makeBinPath [ jdk which ]} \
+-      --prefix _JAVA_AWT_WM_NONREPARENTING : 1 \
+-      --prefix _JAVA_OPTIONS : "-Dawt.useSystemAAFontSettings=on"
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Mind-mapping software";
+-    homepage = "https://freeplane.org/";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ chaduffy ];
+-    mainProgram = "freeplane";
+-  };
+-}
+diff --git a/pkgs/by-name/fr/freeplane/package.nix b/pkgs/by-name/fr/freeplane/package.nix
+new file mode 100644
+index 000000000000..77918baff376
+--- /dev/null
++++ b/pkgs/by-name/fr/freeplane/package.nix
+@@ -0,0 +1,152 @@
++{ stdenv
++, lib
++, fetchpatch
++, fetchFromGitHub
++, makeWrapper
++, makeDesktopItem
++, writeText
++, runtimeShell
++, jdk17
++, perl
++, gradle_7
++, which
++}:
++
++let
++  pname = "freeplane";
++  version = "1.11.8";
++
++  src_hash = "sha256-Qh2V265FvQpqGKmPsiswnC5yECwIcNwMI3/Ka9sBqXE=";
++  deps_outputHash = "sha256-2Zaw4FW12dThdr082dEB1EYkGwNiayz501wIPGXUfBw=";
++
++  jdk = jdk17;
++  gradle = gradle_7;
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "release-${version}";
++    hash = src_hash;
++  };
++
++  deps = stdenv.mkDerivation {
++    pname = "${pname}-deps";
++    inherit src version;
++
++    nativeBuildInputs = [
++      jdk
++      perl
++      gradle
++    ];
++
++    buildPhase = ''
++      GRADLE_USER_HOME=$PWD gradle -Dorg.gradle.java.home=${jdk} --no-daemon build
++    '';
++
++    # Mavenize dependency paths
++    # e.g. org.codehaus.groovy/groovy/2.4.0/{hash}/groovy-2.4.0.jar -> org/codehaus/groovy/groovy/2.4.0/groovy-2.4.0.jar
++    installPhase = ''
++      find ./caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
++        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
++        | sh
++      # com/squareup/okio/okio/2.10.0/okio-jvm-2.10.0.jar expected to exist under name okio-2.10.0.jar
++      while IFS="" read -r -d "" path; do
++        dir=''${path%/*}; file=''${path##*/}; dest=''${file//-jvm-/-}
++        [[ -e $dir/$dest ]] && continue
++        ln -s "$dir/$file" "$dir/$dest"
++      done < <(find "$out" -type f -name 'okio-jvm-*.jar' -print0)
++    '';
++    # otherwise the package with a namespace starting with info/... gets moved to share/info/...
++    forceShare = [ "dummy" ];
++
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = deps_outputHash;
++  };
++
++  # Point to our local deps repo
++  gradleInit = writeText "init.gradle" ''
++    settingsEvaluated { settings ->
++      settings.pluginManagement {
++        repositories {
++          clear()
++          maven { url '${deps}' }
++        }
++      }
++    }
++    gradle.projectsLoaded {
++      rootProject.allprojects {
++        repositories {
++          clear()
++          maven { url '${deps}' }
++        }
++      }
++    }
++  '';
++
++in stdenv.mkDerivation rec {
++  inherit pname version src;
++
++  nativeBuildInputs = [
++    makeWrapper
++    jdk
++    gradle
++  ];
++
++  buildPhase = ''
++    mkdir -p freeplane/build
++
++    GRADLE_USER_HOME=$PWD \
++      gradle -Dorg.gradle.java.home=${jdk} \
++      --no-daemon --offline --init-script ${gradleInit} \
++      -x test \
++      build
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "freeplane";
++      desktopName = "freeplane";
++      genericName = "Mind-mapper";
++      exec = "freeplane";
++      icon = "freeplane";
++      comment = meta.description;
++      mimeTypes = [
++        "application/x-freemind"
++        "application/x-freeplane"
++        "text/x-troff-mm"
++      ];
++      categories = [
++        "2DGraphics"
++        "Chart"
++        "Graphics"
++        "Office"
++      ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share
++    cp -a ./BIN/. $out/share/freeplane
++
++    makeWrapper $out/share/freeplane/freeplane.sh $out/bin/freeplane \
++      --set FREEPLANE_BASE_DIR $out/share/freeplane \
++      --set JAVA_HOME ${jdk} \
++      --prefix PATH : ${lib.makeBinPath [ jdk which ]} \
++      --prefix _JAVA_AWT_WM_NONREPARENTING : 1 \
++      --prefix _JAVA_OPTIONS : "-Dawt.useSystemAAFontSettings=on"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Mind-mapping software";
++    homepage = "https://freeplane.org/";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ chaduffy ];
++    mainProgram = "freeplane";
++  };
++}

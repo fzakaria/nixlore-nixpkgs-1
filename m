@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoraxy: init at 3.0.5
-Date: Sun, 19 May 2024 10:37:05 +0000
-Message-ID: <312849.c2119186109@nixpkgs.nixlore.dev>
-In-Reply-To: <312849@nixpkgs.nixlore.dev>
-References: <312849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: 0.5.6 -> 0.5.7
+Date: Sun, 19 May 2024 10:41:14 +0000
+Message-ID: <312852.c2119187515@nixpkgs.nixlore.dev>
+In-Reply-To: <312852@nixpkgs.nixlore.dev>
+References: <312852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312849#issuecomment-2119186109
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312852#issuecomment-2119187515
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 312852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3965
+  2 packages built:
+
+- normcap
+- normcap.dist

@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.google-cloud-compute: 1.18.0 -> 1.19.0
-Date: Sun, 19 May 2024 07:25:15 +0000
-Message-ID: <312820.patch.4d2be36e38a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.google-cloud-compute: refactor
+Date: Sun, 19 May 2024 07:25:16 +0000
+Message-ID: <312820.patch.2c83705191a5@nixpkgs.nixlore.dev>
 In-Reply-To: <312820@nixpkgs.nixlore.dev>
 References: <312820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312820/commits/4d2be36e38a543b0322060f9bab8fe1be374e423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312820/commits/2c83705191a57395c3eb9d4f2c6aeded3bebc4f5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-compute/default.nix b/pkgs/development/python-modules/google-cloud-compute/default.nix
-index e3f504e50093..0c14f7511757 100644
+index 0c14f7511757..939ae185f196 100644
 --- a/pkgs/development/python-modules/google-cloud-compute/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-compute/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-compute";
--  version = "1.18.0";
-+  version = "1.19.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QSI3GDh36yg4qm4Izaps8X85lFGhZuOpqjOuiUzBWh0=";
-+    hash = "sha256-oHs0CLP3d4bcsZZmn/N2e8UQgHGKfC0/13ne/I2Be00=";
+@@ -23,11 +23,11 @@ buildPythonPackage rec {
+     hash = "sha256-oHs0CLP3d4bcsZZmn/N2e8UQgHGKfC0/13ne/I2Be00=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     google-api-core
+     proto-plus
+     protobuf

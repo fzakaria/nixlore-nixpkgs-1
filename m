@@ -1,19 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbeans: 20 -> 21
-Date: Sun, 19 May 2024 15:26:24 +0000
-Message-ID: <312867.r2065101720@nixpkgs.nixlore.dev>
-In-Reply-To: <312867@nixpkgs.nixlore.dev>
-References: <312867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.24.4 -> 1.24.5
+Date: Sun, 19 May 2024 15:26:28 +0000
+Message-ID: <312893.r2065101728@nixpkgs.nixlore.dev>
+In-Reply-To: <312893@nixpkgs.nixlore.dev>
+References: <312893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312867#pullrequestreview-2065101720
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312893#pullrequestreview-2065101728
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-WFM x86_64-linux
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

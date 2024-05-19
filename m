@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/sysctl: Harden default options
-Date: Sun, 19 May 2024 08:53:08 +0000
-Message-ID: <312056.rc1605983831@nixpkgs.nixlore.dev>
-In-Reply-To: <312056.patch.0b5e99486f9f@nixpkgs.nixlore.dev>
-References: <312056@nixpkgs.nixlore.dev> <312056.patch.0b5e99486f9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tappy: refactor, add optional dependencies
+Date: Sun, 19 May 2024 09:33:21 +0000
+Message-ID: <312274.c2119169284@nixpkgs.nixlore.dev>
+In-Reply-To: <312274@nixpkgs.nixlore.dev>
+References: <312274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312056#discussion_r1605983831
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312274#issuecomment-2119169284
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-> @@ -34,14 +33,373 @@ in
-> [...]
-> +            default = 0;
-> +          };
-> +
-> +          "kernel.ctrl-alt-del" = mkOption {
-> +            type = types.nullOr types.bool;
-> +            description = "Enable the Ctrl-Alt-Del key combination to trigger a kernel reboot.";
-> +            # This is a security risk, as it allows users to reboot the system without authentication
-> +            default = false;
-
-But `services.logind.powerKey` still defaults to `poweroff`, leaving a possibility for the unprivileged user to shut down the system. Is there a need for this one?
+That's a lot more rebuilds than I expected, retargeted to staging.

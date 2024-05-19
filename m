@@ -1,76 +1,101 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeplane: minor refactor, 1.11.8 -> 1.11.14
-Date: Sun, 19 May 2024 17:30:18 +0000
-Message-ID: <312940.c2119308043@nixpkgs.nixlore.dev>
-In-Reply-To: <312940@nixpkgs.nixlore.dev>
-References: <312940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] labwc-tweaks-gtk: 0-unstable-2024-04-07 -> 0-unstable-2024-05-19
+Date: Sun, 19 May 2024 17:39:50 +0000
+Message-ID: <312944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312940#issuecomment-2119308043
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312944
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to update to 1.11.14, but I was blocked with:
-```
-❯ nix build .#freeplane -L
-freeplane> Running phase: unpackPhase
-freeplane> unpacking source archive /nix/store/p2i15dr6mhl383x2flnak56m3lmrcd71-source
-freeplane> source root is source
-freeplane> Running phase: patchPhase
-freeplane> Running phase: updateAutotoolsGnuConfigScriptsPhase
-freeplane> Running phase: configurePhase
-freeplane> no configure script, doing nothing
-freeplane> Running phase: buildPhase
-freeplane> Welcome to Gradle 7.6.4!
-freeplane> Here are the highlights of this release:
-freeplane>  - Added support for Java 19.
-freeplane>  - Introduced `--rerun` flag for individual task rerun.
-freeplane>  - Improved dependency block for test suites to be strongly typed.
-freeplane>  - Added a pluggable system for Java toolchains provisioning.
-freeplane> For more details see https://docs.gradle.org/7.6.4/release-notes.html
-freeplane> To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/7.6.4/userguide/gradle_daemon.html#sec:disabling_the_daemon.
-freeplane> > Starting Daemon> IDLEDaemon will be stopped at the end of the build
-freeplane> 
-freeplane> > IDLE<-------------> 0% INITIALIZING [18ms]<-------------> 0% INITIALIZING [118ms]<-------------> 0% INITIALIZING [218ms]<-------------> 0% INITIALIZING [318ms]<-------------> 0% INITIALIZING [418ms]> Running init scripts<-------------> 0% INITIALIZING [518ms]<-------------> 0% INITIALIZING [618ms]<-------------> 0% INITIALIZING [718ms]> Running init scripts > Compiling initialization script '/nix/store/8b0c777h7z<-------------> 0% INITIALIZING [818ms]<-------------> 0% INITIALIZING [918ms]<-------------> 0% INITIALIZING [1s]> Running init scripts> Evaluating settings > Compiling settings file 'settings.gradle'> Evaluating settings<-------------> 0% CONFIGURING [1s]> Loading projects<-------------> 0% CONFIGURING [2s]> root project> root project > Compiling build file 'build.gradle'> root project> root project > Resolve dependencies of detachedConfiguration1<-------------> 0% CONFIGURING [3s]> root project > Resolve dependencies of detachedConfiguration4> root project > Resolve dependencies of :classpath<-------------> 0% CONFIGURING [4s]
-freeplane> FAILURE: Build failed with an exception.
-freeplane> * What went wrong:
-freeplane> A problem occurred configuring root project 'freeplane_root'.
-freeplane> > Could not resolve all files for configuration ':classpath'.
-freeplane>    > Could not find okio-3.2.0.jar (com.squareup.okio:okio:3.2.0).
-freeplane>      Searched in the following locations:
-freeplane>          file:/nix/store/p807lyf0harakc2m8hpgxcvr03ahb1yr-freeplane-deps-1.11.13/com/squareup/okio/okio/3.2.0/okio-3.2.0.jar
-freeplane> * Try:
-freeplane> > Run with --stacktrace option to get the stack trace.
-freeplane> > Run with --info or --debug option to get more log output.
-freeplane> > Run with --scan to get full insights.
-freeplane> * Get more help at https://help.gradle.org
-freeplane> BUILD FAILED in 5s
-freeplane> 
-freeplane> 
-freeplane> <-------------> 0% WAITING> Deleting unused version-specific caches in /build/source/.gradle
-error: builder for '/nix/store/jfm493iwf8vldag8yaih2lxjw3p7i6m5-freeplane-1.11.13.drv' failed with exit code 1;
-       last 25 log lines:
-       > Daemon will be stopped at the end of the build
-       > 
-       > FAILURE: Build failed with an exception.
-       > 
-       > * What went wrong:
-       > A problem occurred configuring root project 'freeplane_root'.
-       > > Could not resolve all files for configuration ':classpath'.
-       >    > Could not find okio-3.2.0.jar (com.squareup.okio:okio:3.2.0).
-       >      Searched in the following locations:
-       >          file:/nix/store/p807lyf0harakc2m8hpgxcvr03ahb1yr-freeplane-deps-1.11.13/com/squareup/okio/okio/3.2.0/okio-3.2.0.jar
-       >
-       > * Try:
-       > > Run with --stacktrace option to get the stack trace.
-       > > Run with --info or --debug option to get more log output.
-       > > Run with --scan to get full insights.
-       >
-       > * Get more help at https://help.gradle.org
-       >
-       > BUILD FAILED in 5s
+Automatic update generated by [nixpkgs-update](https://github.com/ryantm/nixpkgs-update) tools. This update was made based on information from passthru.updateScript.
 
-       For full logs, run 'nix log /nix/store/jfm493iwf8vldag8yaih2lxjw3p7i6m5-freeplane-1.11.13.drv'.
+meta.description for labwc-tweaks-gtk is: Configuration gui app for labwc; gtk fork
+
+meta.homepage for labwc-tweaks-gtk is: https://github.com/labwc/labwc-tweaks-gtk
+
+###### Updates performed
+- Ran passthru.UpdateScript
+
+###### To inspect upstream changes
+
+- [Compare changes on GitHub](https://github.com/labwc/labwc-tweaks-gtk/compare/67adbedd610a1b44e7ba667ae72a5c9b07105119...6f251c525a89bbe3dc3fd1bc8cd7cad4950b348a)
+
+###### Impact
+
+**Checks done**
+
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 0-unstable-2024-05-19 in filename of file in /nix/store/hgmxxjav21nh2df8jjyc52hp0n0vfzjy-labwc-tweaks-gtk-0-unstable-2024-05-19
+
+---
+
+**Rebuild report** (if merged into master) (click to expand)
 ```
+2 total rebuild path(s)
+
+2 package rebuild(s)
+
+First fifty rebuilds by attrpath
+
+labwc-tweaks-gtk
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from Cachix**:
+```
+nix-store -r /nix/store/hgmxxjav21nh2df8jjyc52hp0n0vfzjy-labwc-tweaks-gtk-0-unstable-2024-05-19 \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
+  --option trusted-public-keys '
+  nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The Cachix cache is only trusted for this store-path realization.)
+For the Cachix download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A labwc-tweaks-gtk https://github.com/r-ryantm/nixpkgs/archive/a5e9231f144c7088ffbc8e2fc688663ef62aae62.tar.gz
+```
+Or:
+```
+nix build github:r-ryantm/nixpkgs/a5e9231f144c7088ffbc8e2fc688663ef62aae62#labwc-tweaks-gtk
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/hgmxxjav21nh2df8jjyc52hp0n0vfzjy-labwc-tweaks-gtk-0-unstable-2024-05-19
+ls -la /nix/store/hgmxxjav21nh2df8jjyc52hp0n0vfzjy-labwc-tweaks-gtk-0-unstable-2024-05-19/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+Result of `nixpkgs-review --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- labwc-tweaks-gtk
+
+---
+
+###### Maintainer pings
+
+cc @AndersonTorres @romildo for [testing](https://github.com/ryantm/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312944
+base-commit: 8036f1ffa7c94d49d40523e14bce8ceb70a20fed

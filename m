@@ -1,31 +1,55 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/27] haskell.packages.ghc98.attoparsec-aeson: 2.2.0.1 -> 2.2.2.0
-Date: Sun, 19 May 2024 16:48:28 +0000
-Message-ID: <312934.patch.a6bb510c7065@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/27] haskell.packages.ghc98.ghc-exactprint: pin at 1.8.*
+Date: Sun, 19 May 2024 16:48:29 +0000
+Message-ID: <312934.patch.b5169354ffde@nixpkgs.nixlore.dev>
 In-Reply-To: <312934@nixpkgs.nixlore.dev>
 References: <312934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312934/commits/a6bb510c706563f541583f094ad8729c659c19fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312934/commits/b5169354ffde77b9211fd4ffe5a512ab1ce5b269
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../configuration-hackage2nix/main.yaml             |  1 +
+ .../haskell-modules/hackage-packages.nix            | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index d3367a158e82..5248e2d3ab91 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -60,7 +60,7 @@ self: super: {
-   # TODO: remove when aeson updates or launches a revision
-   # see https://github.com/haskell/aeson/issues/1089 and https://github.com/haskell/aeson/pulls/1088
-   aeson = doJailbreak (doDistribute self.aeson_2_2_2_0);
--  attoparsec-aeson = doDistribute self.attoparsec-aeson_2_2_0_1;
-+  attoparsec-aeson = doDistribute self.attoparsec-aeson_2_2_2_0;
-   xmonad = doDistribute self.xmonad_0_18_0;
-   apply-refact = self.apply-refact_0_14_0_0;
-   ormolu = self.ormolu_0_7_4_0;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 2e34bb560adb..65ffeba0ae9c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -64,6 +64,7 @@ extra-packages:
+   - ghc-exactprint == 0.6.*             # 2022-12-12: needed for GHC < 9.2
+   - ghc-exactprint == 1.5.*             # 2023-03-30: needed for GHC == 9.2
+   - ghc-exactprint == 1.6.*             # 2023-03-30: needed for GHC == 9.4
++  - ghc-exactprint == 1.8.*             # 2024-05-20: needed for GHC == 9.8
+   - ghc-lib == 9.2.*                    # 2022-02-17: preserve for GHC 9.2
+   - ghc-lib-parser == 9.2.*             # 2022-02-17: preserve for GHC 9.2
+   - ghc-lib-parser == 9.8.*             # 2024-05-19: preserve for GHC 9.8
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index dfe05c6b6e1c..ea6e08c197e6 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -119579,6 +119579,19 @@ self: {
+        license = lib.licenses.bsd3;
+      }) {};
+ 
++  "ghc-exactprint_1_8_0_0" = callPackage
++    ({ mkDerivation }:
++     mkDerivation {
++       pname = "ghc-exactprint";
++       version = "1.8.0.0";
++       sha256 = "10j98rnn69wig6xks1x5xq19730225ksz3il93x8zniddsn40v8v";
++       isLibrary = true;
++       isExecutable = true;
++       description = "ExactPrint for GHC";
++       license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++     }) {};
++
+   "ghc-exactprint_1_9_0_0" = callPackage
+     ({ mkDerivation }:
+      mkDerivation {

@@ -1,17 +1,23 @@
-From: "MyGitHubBlueberry" <MyGitHubBlueberry@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pywal16: init at 3.5.3
-Date: Sun, 19 May 2024 07:19:14 +0000
-Message-ID: <312684.c2119131801@nixpkgs.nixlore.dev>
-In-Reply-To: <312684@nixpkgs.nixlore.dev>
-References: <312684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shibboleth-sp: fix build on darwin
+Date: Sun, 19 May 2024 07:20:00 +0000
+Message-ID: <312686.rc1605965425@nixpkgs.nixlore.dev>
+In-Reply-To: <312686.rc1605911288@nixpkgs.nixlore.dev>
+References: <312686@nixpkgs.nixlore.dev> <312686.rc1605911288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312684#issuecomment-2119131801
-X-GitHub-Login: MyGitHubBlueberry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312686#discussion_r1605965425
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for this, @MyGitHubBlueberry — could you change the commit message and PR title to match the [convention for new packages](https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions)? ofborg is very picky and only understands commits of a specific format.
+> diff --git a/pkgs/development/libraries/shibboleth-sp/default.nix b/pkgs/development/libraries/shibboleth-sp/default.nix
+> @@ -20,7 +24,7 @@ stdenv.mkDerivation rec {
+>      "--with-fastcgi"
+>    ];
+>  
+> -  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.isDarwin) "-std=c++14";
+> +  env.NIX_CFLAGS_COMPILE = if stdenv.isDarwin then "-D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" else "-std=c++14";
 
-On it.
+@annaleeleaves , thank you, works like a charm.

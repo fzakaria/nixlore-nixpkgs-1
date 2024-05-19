@@ -1,50 +1,82 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.netbox-bgp: init at 0.14.0
-Date: Sun, 19 May 2024 11:17:30 +0000
-Message-ID: <312861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.netbox-bgp: init at 0.14.0
+Date: Sun, 19 May 2024 11:17:31 +0000
+Message-ID: <312861.patch.7fe0d237bf9a@nixpkgs.nixlore.dev>
+In-Reply-To: <312861@nixpkgs.nixlore.dev>
+References: <312861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312861/commits/7fe0d237bf9a62c34c740f8be8bfa3972cb02e1f
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-NetBox plugin for BGP related objects documentation
-https://github.com/netbox-community/netbox-bgp
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
+ .../python-modules/netbox-bgp/default.nix     | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/netbox-bgp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312861
-base-commit: c3db199ef6f9717ab1a1c62c161aa424c10cc1d6
+diff --git a/pkgs/development/python-modules/netbox-bgp/default.nix b/pkgs/development/python-modules/netbox-bgp/default.nix
+new file mode 100644
+index 000000000000..0cc1d41fcc5f
+--- /dev/null
++++ b/pkgs/development/python-modules/netbox-bgp/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  netbox,
++  pytestCheckHook,
++  python,
++}:
++
++buildPythonPackage rec {
++  pname = "netbox-bgp";
++  version = "0.14.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "netbox-community";
++    repo = "netbox-bgp";
++    rev = "v${version}";
++    hash = "sha256-O/kvohyQRhAkDKN5smygyrldINkTQX6yY4eTHn7zSPU";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ netbox ];
++
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++
++  pythonImportsCheck = [ "netbox_bgp" ];
++
++  meta = {
++    description = "NetBox plugin for BGP related objects documentation";
++    homepage = "https://github.com/netbox-community/netbox-bgp";
++    changelog = "https://github.com/netbox-community/netbox-bgp/releases/tag/${src.rev}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ felbinger ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 17ea69f96013..6f00c2699f64 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8889,6 +8889,8 @@ self: super: with self; {
+ 
+   netapp-ontap = callPackage ../development/python-modules/netapp-ontap { };
+ 
++  netbox-bgp = callPackage ../development/python-modules/netbox-bgp { };
++
+   netbox-documents = callPackage ../development/python-modules/netbox-documents { };
+ 
+   netbox-reorder-rack = callPackage ../development/python-modules/netbox-reorder-rack { };

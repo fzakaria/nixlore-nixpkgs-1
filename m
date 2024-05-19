@@ -1,46 +1,34 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "Tom Vincent" <github@tlvince.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] signal-desktop: remove tray icon fix
-Date: Sun, 19 May 2024 14:21:59 +0000
-Message-ID: <312905.patch.69700b9c0f10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] signal-desktop: fix app icon (#310587)
+Date: Sun, 19 May 2024 14:22:00 +0000
+Message-ID: <312905.patch.046b3ad4233e@nixpkgs.nixlore.dev>
 In-Reply-To: <312905@nixpkgs.nixlore.dev>
 References: <312905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312905/commits/69700b9c0f10979324285a741cbed7b514af856b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312905/commits/046b3ad4233ec3deb8441d11e97f34ee69268afc
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5db34e876c2178cd58f99892b438d405f1743f2)
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
+(cherry picked from commit 339d6c5137298dac511ea6d56f4a259014f4931b)
 ---
- .../instant-messengers/signal-desktop/generic.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/instant-messengers/signal-desktop/generic.nix   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index b29d4d3c9c64..4c0edcde7b52 100644
+index 4c0edcde7b52..d96fc3ad2527 100644
 --- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
 +++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -57,7 +57,8 @@
- let
-   inherit (stdenv) targetPlatform;
-   ARCH = if targetPlatform.isAarch64 then "arm64" else "x64";
--in stdenv.mkDerivation rec {
-+in
-+stdenv.mkDerivation rec {
-   inherit pname version;
+@@ -166,7 +166,8 @@ stdenv.mkDerivation rec {
  
-   # Please backport all updates to the stable channel.
-@@ -163,10 +164,9 @@ in stdenv.mkDerivation rec {
-       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
-     )
- 
--    # Fix the desktop link and fix showing application icon in tray
-+    # Fix the desktop link
+     # Fix the desktop link
      substituteInPlace $out/share/applications/${pname}.desktop \
--      --replace "/opt/${dir}/${pname}" $out/bin/${pname} \
--      ${if pname == "signal-desktop" then "--replace \"bin/signal-desktop\" \"bin/signal-desktop --use-tray-icon\"" else ""}
-+      --replace "/opt/${dir}/${pname}" $out/bin/${pname}
+-      --replace "/opt/${dir}/${pname}" $out/bin/${pname}
++      --replace "/opt/${dir}/${pname}" $out/bin/${pname} \
++      --replace-fail "StartupWMClass=Signal" "StartupWMClass=signal"
  
      autoPatchelf --no-recurse -- "$out/lib/${dir}/"
      patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/@signalapp/ringrtc/build/linux/libringrtc-${ARCH}.node"

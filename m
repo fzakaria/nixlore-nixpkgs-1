@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-scarlett-gui: fix path of alsactl
-Date: Sun, 19 May 2024 23:28:17 +0000
-Message-ID: <312526.merged.1716161297@nixpkgs.nixlore.dev>
-In-Reply-To: <312526@nixpkgs.nixlore.dev>
-References: <312526@nixpkgs.nixlore.dev>
+Subject: Re: alsa-scarlett-gui can't save configuration state
+Date: Sun, 19 May 2024 23:28:18 +0000
+Message-ID: <312436.closed.1716161298@nixpkgs.nixlore.dev>
+In-Reply-To: <312436@nixpkgs.nixlore.dev>
+References: <312436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312436
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43598839ff447fc2e37cdb15a304f7aee7d3bd56.
+Closed.

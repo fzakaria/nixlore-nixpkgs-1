@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: 0.1.5 -> 0.1.6
-Date: Sun, 19 May 2024 15:04:12 +0000
-Message-ID: <312746.merged.1716131052@nixpkgs.nixlore.dev>
-In-Reply-To: <312746@nixpkgs.nixlore.dev>
-References: <312746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.gflanguages: 0.6.0 -> 0.6.1
+Date: Sun, 19 May 2024 15:04:46 +0000
+Message-ID: <312739.r2065098046@nixpkgs.nixlore.dev>
+In-Reply-To: <312739@nixpkgs.nixlore.dev>
+References: <312739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312739#pullrequestreview-2065098046
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4af8a2617d27f91c2eff9052707f00c9ca531220.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

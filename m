@@ -1,15 +1,17 @@
-From: "weitzj" <weitzj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steampipePackages.steampipe-plugins-aws: init at 0.132.0
-Date: Fri, 17 May 2024 19:22:49 +0000
-Message-ID: <299274.c2118240746@nixpkgs.nixlore.dev>
-In-Reply-To: <299274@nixpkgs.nixlore.dev>
-References: <299274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] duplicity: 0.8.23 -> 2.2.3
+Date: Sun, 19 May 2024 13:02:32 +0000
+Message-ID: <299405.c2119231042@nixpkgs.nixlore.dev>
+In-Reply-To: <299405@nixpkgs.nixlore.dev>
+References: <299405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299274#issuecomment-2118240746
-X-GitHub-Login: weitzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299405#issuecomment-2119231042
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anthonyroussel  I would love to help you approve this. Can I do anything? Add myself to maintainers?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/backup-solution-deja-dup-is-not-reliable/45593/22

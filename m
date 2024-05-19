@@ -1,46 +1,49 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.karton-core: 5.3.4 -> 5.4.0
-Date: Sun, 19 May 2024 09:35:48 +0000
-Message-ID: <312802.c2119170122@nixpkgs.nixlore.dev>
-In-Reply-To: <312802@nixpkgs.nixlore.dev>
-References: <312802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.google-cloud-compute: 1.18.0 -> 1.19.0
+Date: Sun, 19 May 2024 09:36:50 +0000
+Message-ID: <312820.c2119170374@nixpkgs.nixlore.dev>
+In-Reply-To: <312820@nixpkgs.nixlore.dev>
+References: <312820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312802#issuecomment-2119170122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312820#issuecomment-2119170374
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 312820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  28 packages built:
+  2 packages marked as broken and skipped:
 
-- python311Packages.karton-asciimagic
-- python311Packages.karton-asciimagic.dist
-- python311Packages.karton-autoit-ripper
-- python311Packages.karton-autoit-ripper.dist
-- python311Packages.karton-classifier
-- python311Packages.karton-classifier.dist
-- python311Packages.karton-config-extractor
-- python311Packages.karton-config-extractor.dist
-- python311Packages.karton-core
-- python311Packages.karton-core.dist
-- python311Packages.karton-dashboard
-- python311Packages.karton-dashboard.dist
-- python311Packages.karton-mwdb-reporter
-- python311Packages.karton-mwdb-reporter.dist
-- python311Packages.karton-yaramatcher
-- python311Packages.karton-yaramatcher.dist
-- python312Packages.karton-asciimagic
-- python312Packages.karton-asciimagic.dist
-- python312Packages.karton-classifier
-- python312Packages.karton-classifier.dist
-- python312Packages.karton-core
-- python312Packages.karton-core.dist
-- python312Packages.karton-dashboard
-- python312Packages.karton-dashboard.dist
-- python312Packages.karton-mwdb-reporter
-- python312Packages.karton-mwdb-reporter.dist
-- python312Packages.karton-yaramatcher
-- python312Packages.karton-yaramatcher.dist
+- tts
+- tts.dist
+
+  26 packages built:
+
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.google-cloud-compute
+- python311Packages.google-cloud-compute.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python312Packages.google-cloud-compute
+- python312Packages.google-cloud-compute.dist

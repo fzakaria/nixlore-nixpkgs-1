@@ -1,40 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.karton-core: 5.3.4 -> 5.4.0
-Date: Sun, 19 May 2024 04:45:08 +0000
-Message-ID: <312802.patch.eb1496e7c9ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.karton-core: format with nixfmt
+Date: Sun, 19 May 2024 04:45:09 +0000
+Message-ID: <312802.patch.ee3eb65c1bea@nixpkgs.nixlore.dev>
 In-Reply-To: <312802@nixpkgs.nixlore.dev>
 References: <312802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312802/commits/eb1496e7c9ba0c1a46a26766139cbdda0d752169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312802/commits/ee3eb65c1beae086265a2616861b3d5e74c7a4c5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/karton-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/karton-core/default.nix    | 38 +++++++++----------
+ 1 file changed, 18 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/development/python-modules/karton-core/default.nix b/pkgs/development/python-modules/karton-core/default.nix
-index e9c0b9cb07c4..2680f86e1201 100644
+index 2680f86e1201..00796239d341 100644
 --- a/pkgs/development/python-modules/karton-core/default.nix
 +++ b/pkgs/development/python-modules/karton-core/default.nix
-@@ -11,7 +11,7 @@
+@@ -1,12 +1,13 @@
+-{ lib
+-, boto3
+-, buildPythonPackage
+-, fetchFromGitHub
+-, orjson
+-, pythonOlder
+-, redis
+-, setuptools
+-, unittestCheckHook
++{
++  lib,
++  boto3,
++  buildPythonPackage,
++  fetchFromGitHub,
++  orjson,
++  pythonOlder,
++  redis,
++  setuptools,
++  unittestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "karton-core";
--  version = "5.3.4";
-+  version = "5.4.0";
+@@ -14,7 +15,7 @@ buildPythonPackage rec {
+   version = "5.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "CERT-Polska";
-     repo = "karton";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-q12S80GZFyh7zU6iMeCkyIesMK8qXtZ1B69w8H5LpOU=";
-+    hash = "sha256-4IU4ttJdh5BU79076kbQOtzqzeQ3/Xb9Qd6Bh9iNXrA=";
+@@ -23,9 +24,7 @@ buildPythonPackage rec {
+     hash = "sha256-4IU4ttJdh5BU79076kbQOtzqzeQ3/Xb9Qd6Bh9iNXrA=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     boto3
+@@ -33,19 +32,18 @@ buildPythonPackage rec {
+     redis
+   ];
+ 
+-  nativeCheckInputs = [
+-    unittestCheckHook
+-  ];
++  nativeCheckInputs = [ unittestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "karton.core"
+-  ];
++  pythonImportsCheck = [ "karton.core" ];
+ 
+   meta = with lib; {
+     description = "Distributed malware processing framework";
+     homepage = "https://karton-core.readthedocs.io/";
+     changelog = "https://github.com/CERT-Polska/karton/releases/tag/v${version}";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ chivay fab ];
++    maintainers = with maintainers; [
++      chivay
++      fab
++    ];
+   };
+ }

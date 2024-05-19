@@ -1,52 +1,54 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Maxime Brunet" <max@brnt.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] regclient: 0.5.7 -> 0.6.1
-Date: Sun, 19 May 2024 19:13:04 +0000
-Message-ID: <312966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] regclient: 0.5.7 -> 0.6.1
+Date: Sun, 19 May 2024 19:13:05 +0000
+Message-ID: <312966.patch.4db7a776d26a@nixpkgs.nixlore.dev>
+In-Reply-To: <312966@nixpkgs.nixlore.dev>
+References: <312966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312966/commits/4db7a776d26a22a343eb09e6c40d7dc804439e4d
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/regclient/regclient/releases/tag/v0.6.1
-https://github.com/regclient/regclient/releases/tag/v0.6.0
-
-The auto-update has been broken due to the new [`ExampleNew` example](https://github.com/regclient/regclient/blob/v0.6.1/example_test.go#L12): https://nixpkgs-update-logs.nix-community.org/regclient/2024-05-15.log
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/regclient/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312966
-base-commit: bd9b1718a99d6d67ad71b69c6d33f7cbf6a90665
+diff --git a/pkgs/development/tools/regclient/default.nix b/pkgs/development/tools/regclient/default.nix
+index 9016f4704bc5..207060f1ffa8 100644
+--- a/pkgs/development/tools/regclient/default.nix
++++ b/pkgs/development/tools/regclient/default.nix
+@@ -12,16 +12,16 @@ let bins = [ "regbot" "regctl" "regsync" ]; in
+ 
+ buildGoModule rec {
+   pname = "regclient";
+-  version = "0.5.7";
++  version = "0.6.1";
+   tag = "v${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "regclient";
+     repo = "regclient";
+     rev = tag;
+-    sha256 = "sha256-GT8SJg24uneEbV8WY8Wl2w3lxqLJ7pFCa+654ksBfG4=";
++    sha256 = "sha256-0TeqZeW2HTjHyHyO8EhmOUCaLTq/XpWTPQMKh58VH8M=";
+   };
+-  vendorHash = "sha256-cxydurN45ovb4XngG4L/K6L+QMfsaRBZhfLYzKohFNY=";
++  vendorHash = "sha256-cKpsgT/YOyNEV8OQdclZnDmGKCrUjNeZCOd0zQ/bvL8=";
+ 
+   outputs = [ "out" ] ++ bins;
+ 
+@@ -52,6 +52,11 @@ buildGoModule rec {
+     '')
+     bins;
+ 
++  checkFlags = [
++    # touches network
++    "-skip=^ExampleNew$"
++  ];
++
+   passthru.tests = lib.mergeAttrsList (
+     map
+       (bin: {

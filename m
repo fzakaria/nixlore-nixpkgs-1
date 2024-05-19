@@ -1,17 +1,15 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexus: 3.52.0-01 -> 3.68.1-02
-Date: Sun, 19 May 2024 06:59:45 +0000
-Message-ID: <312510.r2065006910@nixpkgs.nixlore.dev>
-In-Reply-To: <312510@nixpkgs.nixlore.dev>
-References: <312510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cachix: 1.7 -> 1.7.3
+Date: Sun, 19 May 2024 07:51:27 +0000
+Message-ID: <312433.c2119139947@nixpkgs.nixlore.dev>
+In-Reply-To: <312433@nixpkgs.nixlore.dev>
+References: <312433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312510#pullrequestreview-2065006910
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312433#issuecomment-2119139947
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+Uhh, my bad. I'll add hercules-ci to the release notes for testing and make a patch tomorrow morning.

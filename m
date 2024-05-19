@@ -1,69 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.azure-storage-file-share: format with nixfmt
-Date: Sun, 19 May 2024 20:53:03 +0000
-Message-ID: <312988.patch.8c656077f844@nixpkgs.nixlore.dev>
-In-Reply-To: <312988@nixpkgs.nixlore.dev>
-References: <312988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: remove unsupported x86_64-darwin
+Date: Sun, 19 May 2024 20:54:20 +0000
+Message-ID: <312936.rc1606100961@nixpkgs.nixlore.dev>
+In-Reply-To: <312936.patch.62a02b41d455@nixpkgs.nixlore.dev>
+References: <312936@nixpkgs.nixlore.dev> <312936.patch.62a02b41d455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312988/commits/8c656077f84449470b9a415c6eef5f06a60c4dc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312936#discussion_r1606100961
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-storage-file-share/default.nix      | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+> diff --git a/pkgs/by-name/ne/neovide/package.nix b/pkgs/by-name/ne/neovide/package.nix
+> @@ -114,6 +114,6 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+>      changelog = "https://github.com/neovide/neovide/releases/tag/${version}";
+>      license = with licenses; [ mit ];
+>      maintainers = with maintainers; [ ck3d ];
+> -    platforms = platforms.all;
+> +    platforms = platforms.linux ++ [ "aarch64-darwin" ];
 
-diff --git a/pkgs/development/python-modules/azure-storage-file-share/default.nix b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-index 40976f70c791..1f47df6c9e73 100644
---- a/pkgs/development/python-modules/azure-storage-file-share/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, azure-core
--, buildPythonPackage
--, cryptography
--, fetchPypi
--, isodate
--, msrest
--, pythonOlder
--, setuptools
--, typing-extensions
-+{
-+  lib,
-+  azure-core,
-+  buildPythonPackage,
-+  cryptography,
-+  fetchPypi,
-+  isodate,
-+  msrest,
-+  pythonOlder,
-+  setuptools,
-+  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-@@ -22,9 +23,7 @@ buildPythonPackage rec {
-     hash = "sha256-QS+35sPCj29yKvmBlapZQHqqMjI6+hOkoB9i0Lh3TrM=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     azure-core
-@@ -34,9 +33,7 @@ buildPythonPackage rec {
-   ];
- 
-   passthru.optional-dependencies = {
--    aio = [
--      azure-core
--    ] ++ azure-core.optional-dependencies.aio;
-+    aio = [ azure-core ] ++ azure-core.optional-dependencies.aio;
-   };
- 
-   # Tests require checkout from monorepo
+```suggestion
+    platforms = platforms.all;
+    broken = stdenv.isDarwin && stdenv.isx86_64;
+```
+
+If upstream supports x86_64-darwin.

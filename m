@@ -1,32 +1,24 @@
-From: "multivac61" <multivac61@users.noreply.github.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nvim-snippets
-Date: Sun, 19 May 2024 19:48:46 +0000
-Message-ID: <312980@nixpkgs.nixlore.dev>
+Subject: Re: Getting Things Gnome synchronisation methods can't be added
+Date: Sun, 19 May 2024 19:48:58 +0000
+Message-ID: <312977.c2119341470@nixpkgs.nixlore.dev>
+In-Reply-To: <312977@nixpkgs.nixlore.dev>
+References: <312977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312980
-X-GitHub-Login: multivac61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312977#issuecomment-2119341470
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+It seems to be a known issue upstream. There seem to be an issue opened, but the url 404 at least for me:
+* https://github.com/getting-things-gnome/gtg/issues/846
 
-Snippet support using native neovim snippets
+Closed as duplicates:
+* https://github.com/getting-things-gnome/gtg/issues/947
+* https://github.com/getting-things-gnome/gtg/issues/934
+* https://github.com/getting-things-gnome/gtg/issues/896
+* https://github.com/getting-things-gnome/gtg/issues/879
 
-**Metadata**
-
-* homepage URL: https://github.com/garymjr/nvim-snippets
-* source URL: https://github.com/garymjr/nvim-snippets
-* license: mit
-* platforms: vimPlugin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/312980
+I just asked there https://github.com/getting-things-gnome/gtg/issues/934#issuecomment-2119341349 for more info.

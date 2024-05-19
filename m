@@ -1,44 +1,49 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] openjump: use `finalAttrs` pattern
-Date: Sun, 19 May 2024 08:15:47 +0000
-Message-ID: <312832.patch.c3ccab0b92ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] openjump: add missing phase hooks
+Date: Sun, 19 May 2024 08:15:48 +0000
+Message-ID: <312832.patch.1c82c619e6de@nixpkgs.nixlore.dev>
 In-Reply-To: <312832@nixpkgs.nixlore.dev>
 References: <312832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312832/commits/c3ccab0b92eec5962449c5469271f5966009d459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312832/commits/1c82c619e6def18f456a31892d24cdf027c26790
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openjump/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/openjump/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/op/openjump/package.nix b/pkgs/by-name/op/openjump/package.nix
-index 19e79b33ac1b..76faf889df3f 100644
+index 76faf889df3f..08fc4c8c6678 100644
 --- a/pkgs/by-name/op/openjump/package.nix
 +++ b/pkgs/by-name/op/openjump/package.nix
-@@ -12,13 +12,13 @@
-   jre,
- }:
+@@ -24,8 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "openjump";
-   version = "2.2.1";
-   revision = "r5222%5B94156e5%5D";
+   # TODO: build from source
+   unpackPhase = ''
++    runHook preUnpack
+     mkdir -p $out/opt
+     unzip $src -d $out/opt
++    runHook postUnpack
+   '';
  
-   src = fetchurl {
--    url = "mirror://sourceforge/jump-pilot/OpenJUMP/${version}/OpenJUMP-Portable-${version}-${revision}-PLUS.zip";
-+    url = "mirror://sourceforge/jump-pilot/OpenJUMP/${finalAttrs.version}/OpenJUMP-Portable-${finalAttrs.version}-${finalAttrs.revision}-PLUS.zip";
-     hash = "sha256-+/AMmD6NDPy+2Gq1Ji5i/QWGU7FOsU+kKsWoNXcx/VI=";
-   };
+   nativeBuildInputs = [
+@@ -34,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-@@ -59,4 +59,4 @@ stdenv.mkDerivation rec {
-     platforms = jre.meta.platforms;
-     mainProgram = "OpenJump";
-   };
--}
-+})
+   installPhase = ''
++    runHook preInstall
+     dir=$(echo $out/opt/OpenJUMP-*)
+ 
+     chmod +x "$dir/bin/oj_linux.sh"
+@@ -48,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+           findutils
+         ]
+       }
++    runHook postInstall
+   '';
+ 
+   meta = {

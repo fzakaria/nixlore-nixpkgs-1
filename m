@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aws-lambda-builders: 1.49.0 -> 1.50.0
-Date: Sun, 19 May 2024 08:53:47 +0000
-Message-ID: <312841.patch.b5b02d4a1b29@nixpkgs.nixlore.dev>
-In-Reply-To: <312841@nixpkgs.nixlore.dev>
-References: <312841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace-with-colors: init at 6.3-1
+Date: Sun, 19 May 2024 09:00:48 +0000
+Message-ID: <312762.c2119159907@nixpkgs.nixlore.dev>
+In-Reply-To: <312762@nixpkgs.nixlore.dev>
+References: <312762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312841/commits/b5b02d4a1b2973cdd44338130af5c9e24d01a17b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312762#issuecomment-2119159907
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmm, generally I don't think it's a good idea to have variants of the same package in Nixpkgs with different patches applied.  It does bad things to the incentives to upstream, and it shifts maintenance burden from upstream to Nixpkgs (Where it's worse for us because of having to keep multiple variants working.  The pain this causes is not hypothetical — we used to have to try to keep some ancient OpenSSH patchset working, all the kernel variants can be a nightmare and new ones are disallowed).
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index 561942aa79ce..305364749dfb 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "1.49.0";
-+  version = "1.50.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-14qG3AuIlQI6n2XouPfUx7LNZqR0gSnI4OlkiYS62jA=";
-+    hash = "sha256-GXpyO+Qd6NP5yxWn1kw34x+P5uyR0rcNlzwivT6eHdE=";
-   };
- 
-   postPatch = ''
+I can see that this has been submitted upstream once in 2017, without much discussion.  I think trying to take it upstream again would probably be a better approach, at least unless it gets ignored repeatedly or there's a clear "no", and even then, I'm not sure this would be a good idea in Nixpkgs.

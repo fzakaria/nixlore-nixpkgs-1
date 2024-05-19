@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.plexapi: 4.15.12 -> 4.15.13
-Date: Sun, 19 May 2024 09:48:21 +0000
-Message-ID: <312835.c2119173259@nixpkgs.nixlore.dev>
-In-Reply-To: <312835@nixpkgs.nixlore.dev>
-References: <312835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osu-lazer{,-bin}: 2024.412.1 -> 2024.521.2
+Date: Sun, 19 May 2024 09:50:56 +0000
+Message-ID: <312839.c2119173886@nixpkgs.nixlore.dev>
+In-Reply-To: <312839@nixpkgs.nixlore.dev>
+References: <312839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312835#issuecomment-2119173259
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312839#issuecomment-2119173886
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 312839` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+  1 package built:
 
-- home-assistant-component-tests.cast
-- home-assistant-component-tests.plex
-- home-assistant-component-tests.sonos
-- python311Packages.plexapi
-- python311Packages.plexapi.dist
-- python312Packages.plexapi
-- python312Packages.plexapi.dist
-- tauon
+- osu-lazer-bin

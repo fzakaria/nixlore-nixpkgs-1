@@ -1,84 +1,49 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "dvdkon" <dvdkon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.netbox-documents: init at 0.7.0
-Date: Sun, 19 May 2024 11:29:28 +0000
-Message-ID: <312866.patch.7f233a76275c@nixpkgs.nixlore.dev>
-In-Reply-To: <312866@nixpkgs.nixlore.dev>
-References: <312866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbeans: 20 -> 21
+Date: Sun, 19 May 2024 11:29:57 +0000
+Message-ID: <312867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312866/commits/7f233a76275ce88b5c18b1bb1f6e3cb17f23d532
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312867
+X-GitHub-Login: dvdkon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- .../netbox-documents/default.nix              | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/netbox-documents/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/netbox-documents/default.nix b/pkgs/development/python-modules/netbox-documents/default.nix
-new file mode 100644
-index 000000000000..099911166d03
---- /dev/null
-+++ b/pkgs/development/python-modules/netbox-documents/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  drf-extra-fields,
-+  python,
-+  netbox,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "netbox-documents";
-+  version = "0.7.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jasonyates";
-+    repo = "netbox-documents";
-+    rev = "v${version}";
-+    hash = "sha256-Uijdaicbx9A9fBgFx3zyhhFlokFdb9TSolnExbfkkc4=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ drf-extra-fields ];
-+
-+  nativeCheckInputs = [ netbox ];
-+
-+  preFixup = ''
-+    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-+  '';
-+
-+  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
-+  pythonImportsCheck = [ "netbox_documents" ];
-+
-+  meta = {
-+    description = "Plugin designed to faciliate the storage of site, circuit, device type and device specific documents within NetBox";
-+    homepage = "https://github.com/jasonyates/netbox-documents";
-+    changelog = "https://github.com/jasonyates/netbox-documents/releases/tag/${src.rev}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d8eff943aa20..a0458f2583b8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8847,6 +8847,8 @@ self: super: with self; {
- 
-   netapp-ontap = callPackage ../development/python-modules/netapp-ontap { };
- 
-+  netbox-documents = callPackage ../development/python-modules/netbox-documents { };
-+
-   netbox-reorder-rack = callPackage ../development/python-modules/netbox-reorder-rack { };
- 
-   netcdf4 = callPackage ../development/python-modules/netcdf4 { };
+This is a simple version bump, [changelog for NetBeans 21](https://github.com/apache/netbeans/releases/tag/21).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312867
+base-commit: 485125d667747f971cfcd1a1cfb4b2213a700c79

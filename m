@@ -1,55 +1,47 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] libreoffice: big cleanup + bumps
-Date: Sun, 19 May 2024 22:11:04 +0000
-Message-ID: <312998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] libreoffice-bin: 7.6.4 -> 7.6.7
+Date: Sun, 19 May 2024 22:11:05 +0000
+Message-ID: <312998.patch.13678d2dd23b@nixpkgs.nixlore.dev>
+In-Reply-To: <312998@nixpkgs.nixlore.dev>
+References: <312998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998/commits/13678d2dd23bfc229c07572b9f1b67b2a2e9eced
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- massively clean up expression
-- add a bunch of fonts needed for tests to pass
-- down to 5  skipped tests, 2 of them root caused
-- allow building with Qt/KF6
-- unvendor a bunch of stuff
-- simplify a bunch more stuff
-- not everything tested yet but I'm going to bed
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/libreoffice/darwin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312998
-base-commit: b40bb38d9a6a5ba7441e26023a2f7f4fde6cf75a
+diff --git a/pkgs/applications/office/libreoffice/darwin/default.nix b/pkgs/applications/office/libreoffice/darwin/default.nix
+index 0cec562106ab..a8060a183d9c 100644
+--- a/pkgs/applications/office/libreoffice/darwin/default.nix
++++ b/pkgs/applications/office/libreoffice/darwin/default.nix
+@@ -9,21 +9,21 @@
+ let
+   appName = "LibreOffice.app";
+   scriptName = "soffice";
+-  version = "7.6.4";
++  version = "7.6.7";
+ 
+   dist = {
+     aarch64-darwin = rec {
+       arch = "aarch64";
+       archSuffix = arch;
+       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
+-      sha256 = "44d141603010771b720fb047a760cb1c184e767528d7c4933b5456c64ebaddb2";
++      sha256 = "17686aff42734ea4feef08e1189bab3011220000f7784061314c1ae9e5942531";
+     };
+ 
+     x86_64-darwin = rec {
+       arch = "x86_64";
+       archSuffix = "x86-64";
+       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
+-      sha256 = "58ecd09fd4b57805d03207f0daf2d3549ceeb774e54bd4a2f339dc6c7b15dbc9";
++      sha256 = "42d2eeaeee7bcb0e76e9decdcb8f5a4beebf133ad31f7d42a5e96ea770860110";
+     };
+   };
+ in

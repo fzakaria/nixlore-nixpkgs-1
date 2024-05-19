@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phosh-mobile-settings: 0.38.0 -> 0.39.0
-Date: Sun, 19 May 2024 21:35:32 +0000
-Message-ID: <312992.patch.62da23156628@nixpkgs.nixlore.dev>
-In-Reply-To: <312992@nixpkgs.nixlore.dev>
-References: <312992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] freeplane: minor refactor, 1.11.8 -> 1.11.14
+Date: Sun, 19 May 2024 21:38:30 +0000
+Message-ID: <312940.merged.1716154710@nixpkgs.nixlore.dev>
+In-Reply-To: <312940@nixpkgs.nixlore.dev>
+References: <312940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312992/commits/62da2315662886ff8e1032b07c65c76d2061334a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312940
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/phosh/phosh-mobile-settings.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-index 0635d7a5e407..f182d0c3ea78 100644
---- a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-+++ b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-@@ -21,12 +21,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "phosh-mobile-settings";
--  version = "0.38.0";
-+  version = "0.39.0";
- 
-   src = fetchurl {
-     # This tarball includes the meson wrapped subproject 'gmobile'.
-     url = "https://sources.phosh.mobi/releases/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-WDqgVsJx5y6IlWII9fRBsAeWn/tB8BaXRtlPvA0wmMk=";
-+    hash = "sha256-9vN4IqGoRHDJQYohycrrSj4ITJHHaSNgPjpEjRCCvUw=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 2c08690dcf4460c9a14e618df912af106b0a3628.

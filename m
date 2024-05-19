@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.karton-core: 5.3.4 -> 5.4.0
-Date: Sun, 19 May 2024 08:43:34 +0000
-Message-ID: <312802.r2065024902@nixpkgs.nixlore.dev>
-In-Reply-To: <312802@nixpkgs.nixlore.dev>
-References: <312802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.mgt19937.typst-preview: 0.11.4 -> 0.11.6
+Date: Sun, 19 May 2024 08:44:02 +0000
+Message-ID: <312787.merged.1716108242@nixpkgs.nixlore.dev>
+In-Reply-To: <312787@nixpkgs.nixlore.dev>
+References: <312787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312802#pullrequestreview-2065024902
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312787
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as bd8166f0fdbc34b7507f034f8699376d1f577c03.

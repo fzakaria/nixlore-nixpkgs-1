@@ -1,19 +1,17 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nezha-agent: 0.16.7 -> 0.16.8
-Date: Sun, 19 May 2024 01:41:57 +0000
-Message-ID: <312774.c2119056771@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 01:42:03 +0000
+Message-ID: <312774.r2064971129@nixpkgs.nixlore.dev>
 In-Reply-To: <312774@nixpkgs.nixlore.dev>
 References: <312774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312774#issuecomment-2119056771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312774#pullrequestreview-2064971129
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- nezha-agent
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>

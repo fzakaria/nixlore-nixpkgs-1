@@ -1,121 +1,36 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.keras: 3.2.1 -> 3.3.3
-Date: Sun, 19 May 2024 20:14:24 +0000
-Message-ID: <312985.patch.90c3ce8c5d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python311Packages.wandb: disable tests that depend on keras
+Date: Sun, 19 May 2024 20:14:25 +0000
+Message-ID: <312985.patch.ab47c793ec18@nixpkgs.nixlore.dev>
 In-Reply-To: <312985@nixpkgs.nixlore.dev>
 References: <312985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985/commits/90c3ce8c5d067066e00e8a51d87817499173c74d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985/commits/ab47c793ec18dba6cf4f4c6acec11aae837dafbf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/keras-team/keras/releases/tag/v3.3.3
 ---
- .../python-modules/keras/default.nix          | 75 +++++++++++--------
- 1 file changed, 42 insertions(+), 33 deletions(-)
+ pkgs/development/python-modules/wandb/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index 89e0fdbe3923..4882b45aa4c9 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -1,55 +1,64 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  pytest,
--  pytest-cov,
--  pytest-xdist,
--  six,
--  numpy,
--  scipy,
--  pyyaml,
-+  pythonOlder,
-+  fetchFromGitHub,
-+  setuptools,
-+  absl-py,
-+  dm-tree,
-   h5py,
-+  markdown-it-py,
-+  ml-dtypes,
-+  namex,
-+  numpy,
-   optree,
--  keras-applications,
--  keras-preprocessing,
-+  rich,
-+  tensorflow,
- }:
- 
- buildPythonPackage rec {
-   pname = "keras";
--  version = "3.2.1";
--  format = "wheel";
--
--  src = fetchPypi {
--    inherit format pname version;
--    hash = "sha256-C+HomwQeaXvlYthCLsuVjuVIGs/AiZEyAJJsVh0ligM=";
--    python = "py3";
--    dist = "py3";
-+  version = "3.3.3";
-+  pyproject = true;
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index bef6acb62ef5..1ac6b47a31bf 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -297,6 +297,13 @@ buildPythonPackage rec {
+     [
+       # Timing sensitive
+       "test_login_timeout"
 +
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "keras-team";
-+    repo = "keras";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-hhY28Ocv4zacZiwFflJtufKpeKfH1MD1PZJ+NTJfpH0=";
-   };
- 
--  nativeCheckInputs = [
--    pytest
--    pytest-cov
--    pytest-xdist
-+  build-system = [
-+    setuptools
-   ];
- 
--  propagatedBuildInputs = [
--    six
--    pyyaml
--    numpy
--    scipy
-+  dependencies = [
-+    absl-py
-+    dm-tree
-     h5py
--    keras-applications
--    keras-preprocessing
-+    markdown-it-py
-+    ml-dtypes
-+    namex
-+    numpy
-+    optree
-+    rich
-+    tensorflow
-+  ];
-+
-+  pythonImportsCheck = [
-+    "keras"
-+    "keras._tf_keras"
-   ];
- 
-   # Couldn't get tests working
-   doCheck = false;
- 
--  meta = with lib; {
--    description = "Deep Learning library for Theano and TensorFlow";
-+  meta = {
-+    description = "Multi-backend implementation of the Keras API, with support for TensorFlow, JAX, and PyTorch";
-     homepage = "https://keras.io";
--    license = licenses.mit;
--    maintainers = with maintainers; [ NikolaMandic ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ NikolaMandic ];
-   };
- }
++      # Tensorflow 2.13 is too old for the current version of keras
++      # ModuleNotFoundError: No module named 'keras.api._v2'
++      "test_saved_model_keras"
++      "test_sklearn_saved_model"
++      "test_pytorch_saved_model"
++      "test_tensorflow_keras_saved_model"
+     ]
+     ++ lib.optionals stdenv.isDarwin [
+       # Disable test that fails on darwin due to issue with python3Packages.psutil:

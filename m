@@ -1,53 +1,75 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python311Packages.keras: 3.2.1 -> 3.3.3
-Date: Sun, 19 May 2024 20:14:22 +0000
-Message-ID: <312985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.namex: init at 0.0.8
+Date: Sun, 19 May 2024 20:14:23 +0000
+Message-ID: <312985.patch.28d7b2a8a9ad@nixpkgs.nixlore.dev>
+In-Reply-To: <312985@nixpkgs.nixlore.dev>
+References: <312985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985/commits/28d7b2a8a9ad7219abcfbc42278d51c717c99b1c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update to the latest version (changelog: https://github.com/keras-team/keras/releases/tag/v3.3.3)
-- Switch to `fetchFromGitHub`
-- misc cleaning
-
-cc @NikolaMandic
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/namex/default.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/namex/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312985
-base-commit: 63aceac7660e1fd0c3211ff2399f0d0e7aec868f
+diff --git a/pkgs/development/python-modules/namex/default.nix b/pkgs/development/python-modules/namex/default.nix
+new file mode 100644
+index 000000000000..a2dfaf890432
+--- /dev/null
++++ b/pkgs/development/python-modules/namex/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  wheel,
++}:
++
++buildPythonPackage rec {
++  pname = "namex";
++  version = "0.0.8";
++  pyproject = true;
++
++  # Not using fetchFromGitHub because the repo does not have any tag/release.
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-MqUPbFZcC7EKp2KYyVlQer3A6FDv4IXcOPNED8s6qQs=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  pythonImportsCheck = [ "namex" ];
++
++  # This packages has no tests.
++  doCheck = false;
++
++  meta = {
++    description = "A simple utility to separate the implementation of your Python package and its public API surface";
++    homepage = "https://github.com/fchollet/namex";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d20910a5302c..4dbbc3dfefbc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8597,6 +8597,8 @@ self: super: with self; {
+ 
+   names = callPackage ../development/python-modules/names { };
+ 
++  namex = callPackage ../development/python-modules/namex { };
++
+   name-that-hash = callPackage ../development/python-modules/name-that-hash { };
+ 
+   nameko = callPackage ../development/python-modules/nameko { };

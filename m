@@ -1,110 +1,49 @@
-From: "muratcabuk" <muratcabuk@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: remotedesktopmanager, rdm, remote desktop manager
-Date: Sun, 19 May 2024 18:34:07 +0000
-Message-ID: <312937.c2119323782@nixpkgs.nixlore.dev>
-In-Reply-To: <312937@nixpkgs.nixlore.dev>
-References: <312937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qqmusic: init at 1.1.5
+Date: Sun, 19 May 2024 18:34:29 +0000
+Message-ID: <312961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312937#issuecomment-2119323782
-X-GitHub-Login: muratcabuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312961
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The application is written in dotnet and currently only has deb and rpm packages available. Using the deb package, I wrote the following code. When I build and run it, it throws an error and crashes. Upon examining the logs, I get the following error. When I visit the URL mentioned in the error, it suggests setting the DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1" environment variable. As you can see in the code, I have already set the environment variable, but I am still getting the same error.
+## Description of changes
 
- "ERROR System.Globalization.CultureNotFoundException: Only the invariant culture is supported in globalization-invariant mode. See https://aka.ms/GlobalizationInvariantMode for more information. (Parameter 'name')
-en-US is an invalid culture identifier." 
+Tencent QQ music is a music streaming service in China.
 
-```nix
-{ lib,
-  stdenv, 
-  fetchurl, 
-  dpkg,
-  webkitgtk,
-  cacert,
-  libsecret,
-  vte,
-  libxcrypt,
-  libsoup_3,
-  webkitgtk_4_1,
-  lttng-ust_2_12,
-  libxcrypt-legacy,
-  icu,
-  gtk3,
-  dotnet-sdk_8,
-  
-  
-  makeWrapper,
-  autoPatchelfHook
+## Things done
 
-  }:
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+---
 
-stdenv.mkDerivation rec {
-  pname = "rdm";
-  version = "2024.1.1.3";
+Add a :+1: [reaction] to [pull requests you find important].
 
-  src = fetchurl {
-    url = "https://cdn.devolutions.net/download/Linux/RDM/${version}/RemoteDesktopManager_${version}_amd64.deb";
-    sha256 = "C70B33945618D000825994A9261C1473DA05525717CB06AACE3220F17197C780";
-  };
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  dontConfigure = true;
-  dontBuild = true;
-
-  nativeBuildInputs = [ dpkg makeWrapper autoPatchelfHook];
-
-  buildInputs = [ dpkg
-                  cacert
-                  libsecret
-                  vte
-                  libxcrypt
-                  libsoup_3
-                  webkitgtk
-                  webkitgtk_4_1
-                  lttng-ust_2_12
-                  libxcrypt-legacy
-                  icu.dev
-                  icu
-                  gtk3
-                  gtk3.out
-                  dotnet-sdk_8
-                  
-                  ];
-
-  unpackPhase = ''
-    dpkg-deb -x $src $out
-  '';
-
-  installPhase = ''
-    runHook preInstall
-
-    export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1"
-
-    mkdir -p $out/usr/bin
-
-    echo "export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1" > $out/bin/remotedesktopmanager
-    echo "exec $out/usr/lib/devolutions/RemoteDesktopManager/RemoteDesktopManager \$@" >> $out/bin/remotedesktopmanager
-    
-    ln -s $out/bin/remotedesktopmanager $out/bin/rdm
-    ln -s $out/bin/remotedesktopmanager $out/usr/bin/remotedesktopmanager
-
-    wrapProgram $out/bin/remotedesktopmanager --prefix LD_LIBRARY_PATH : ${gtk3}/lib:${gtk3.out}/lib 
-    
-    runHook postInstall
-  '';
-
-  shellHook = ''
-    export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1"
-  '';
-
-
-  meta = {
-    description = "Devolutions Remote Desktop Manager";
-    homepage = "https://devolutions.net/remote-desktop-manager/";
-
-  };
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312961
+base-commit: c6ce9eaf37c240495d41d8e3b0cb5427e9f598c8

@@ -1,47 +1,49 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] libixion: init at 0.19.0
-Date: Sun, 19 May 2024 22:11:06 +0000
-Message-ID: <312998.patch.03d505df0c3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] liborcus: init at 0.19.2
+Date: Sun, 19 May 2024 22:11:07 +0000
+Message-ID: <312998.patch.91174e6a2cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <312998@nixpkgs.nixlore.dev>
 References: <312998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998/commits/03d505df0c3c7ea719a4c1586bc5be358f5607f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998/commits/91174e6a2cc65438a17f9ddfb2c6075a4d0cf233
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libixion/package.nix | 41 ++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/li/libixion/package.nix
+ pkgs/by-name/li/liborcus/package.nix | 45 ++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/li/liborcus/package.nix
 
-diff --git a/pkgs/by-name/li/libixion/package.nix b/pkgs/by-name/li/libixion/package.nix
+diff --git a/pkgs/by-name/li/liborcus/package.nix b/pkgs/by-name/li/liborcus/package.nix
 new file mode 100644
-index 000000000000..f47cf289b0c0
+index 000000000000..daac73da7079
 --- /dev/null
-+++ b/pkgs/by-name/li/libixion/package.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/li/liborcus/package.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, stdenv
 +, fetchFromGitLab
 +, autoreconfHook
 +, pkg-config
 +, boost
++, libixion
 +, mdds
 +, python3
++, zlib
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libixion";
-+  version = "0.19.0";
++  pname = "liborcus";
++  version = "0.19.2";
 +
 +  src = fetchFromGitLab {
-+    owner = "ixion";
-+    repo = "ixion";
++    owner = "orcus";
++    repo = "orcus";
 +    rev = version;
-+    hash = "sha256-BrexWRaxrLTWuoU62kqws3tlSqVOHecSV5MXc4ZezFs=";
++    hash = "sha256-+9C52H99c/kL5DEIoXV+WcLnTftRbicRLQN/FdIXBw8=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -51,16 +53,18 @@ index 000000000000..f47cf289b0c0
 +
 +  buildInputs = [
 +    boost
++    libixion
 +    mdds
 +    python3
++    zlib
 +  ];
 +
 +  meta = with lib; {
-+    description = "A general purpose formula parser, interpreter, formula cell dependency tracker and spreadsheet document model backend all in one package.";
-+    homepage = "https://gitlab.com/ixion/ixion";
-+    changelog = "https://gitlab.com/ixion/ixion/-/blob/${src.rev}/CHANGELOG";
++    description = "Collection of parsers and import filters for spreadsheet documents";
++    homepage = "https://gitlab.com/orcus/orcus";
++    changelog = "https://gitlab.com/orcus/orcus/-/blob/${src.rev}/CHANGELOG";
 +    license = licenses.mpl20;
-+    maintainers = [ ];
++    maintainers = [];
 +    platforms = platforms.all;
 +  };
 +}

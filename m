@@ -1,15 +1,15 @@
-From: "ok-nick" <ok-nick@users.noreply.github.com>
+From: "ErinaInit" <ErinaInit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.8.2 -> 0.9.0
-Date: Sat, 18 May 2024 19:35:48 +0000
-Message-ID: <310003.c2118985458@nixpkgs.nixlore.dev>
-In-Reply-To: <310003@nixpkgs.nixlore.dev>
-References: <310003@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sagelib
+Date: Sun, 19 May 2024 01:49:47 +0000
+Message-ID: <309738.c2119058799@nixpkgs.nixlore.dev>
+In-Reply-To: <309738@nixpkgs.nixlore.dev>
+References: <309738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310003#issuecomment-2118985458
-X-GitHub-Login: ok-nick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309738#issuecomment-2119058799
+X-GitHub-Login: ErinaInit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@getchoo Good to merge?
+Now sagelib is good, however sagemath is failing...... Checking for new issues. Closing this one.

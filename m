@@ -1,15 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: segmentation fault 0ad
-Date: Sun, 19 May 2024 06:23:53 +0000
-Message-ID: <312804.c2119118845@nixpkgs.nixlore.dev>
-In-Reply-To: <312804@nixpkgs.nixlore.dev>
-References: <312804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-wd: init at 0.7.0
+Date: Sun, 19 May 2024 06:25:11 +0000
+Message-ID: <312784.rc1605957371@nixpkgs.nixlore.dev>
+In-Reply-To: <312784.rc1605933357@nixpkgs.nixlore.dev>
+References: <312784@nixpkgs.nixlore.dev> <312784.rc1605933357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312804#issuecomment-2119118845
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312784#discussion_r1605957371
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What CPU architecture and OS are you on?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14981,6 +14981,8 @@ with pkgs;
+>  
+>    zsh-vi-mode = callPackage ../shells/zsh/zsh-vi-mode { };
+>  
+> +  zsh-wd = callPackage ../shells/zsh/zsh-wd { };
+> +
+
+Please put the package under `pkgs/by-name`
+See `pkgs/by-name/README.md`

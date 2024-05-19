@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimpPlugins.gmic: 3.3.5 -> 3.3.6
-Date: Sun, 19 May 2024 22:18:59 +0000
-Message-ID: <311734.c2119377441@nixpkgs.nixlore.dev>
-In-Reply-To: <311734@nixpkgs.nixlore.dev>
-References: <311734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uhdm 1.82 -> 1.83; surelog 1.82 -> 1.83
+Date: Sun, 19 May 2024 23:49:57 +0000
+Message-ID: <311846.c2119457410@nixpkgs.nixlore.dev>
+In-Reply-To: <311846@nixpkgs.nixlore.dev>
+References: <311846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311734#issuecomment-2119377441
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311846#issuecomment-2119457410
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea previously with [libretro-mame hash mismatch](https://github.com/NixOS/nixpkgs/pull/303494#issuecomment-2052651181) tried to get the r-ryantm src but failed then too. I feel much more wary of things like this post-xz. Anyway, opened https://github.com/NixOS/nixpkgs/pull/312997.
+@hzeller sorry for the lack of replies/reviews on my side. I haven't been using this so I'm probably not the best person to review PRs for it. I would support you being the maintainer instead of me.

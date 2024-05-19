@@ -1,49 +1,136 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <serjtsimmerman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inja: init at 3.4.0
-Date: Sun, 19 May 2024 11:37:04 +0000
-Message-ID: <312868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inja: init at 3.4.0
+Date: Sun, 19 May 2024 11:37:05 +0000
+Message-ID: <312868.patch.df10ead06527@nixpkgs.nixlore.dev>
+In-Reply-To: <312868@nixpkgs.nixlore.dev>
+References: <312868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312868/commits/df10ead06527be10e2534d29ea2f8b33fa026429
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Includes a packaging test with a simple cmake project.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/inja/package.nix              | 46 +++++++++++++++++++
+ .../in/inja/simple-cmake-test/CMakeLists.txt  |  5 ++
+ .../in/inja/simple-cmake-test/default.nix     | 27 +++++++++++
+ .../in/inja/simple-cmake-test/main.cpp        |  8 ++++
+ 4 files changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/in/inja/package.nix
+ create mode 100644 pkgs/by-name/in/inja/simple-cmake-test/CMakeLists.txt
+ create mode 100644 pkgs/by-name/in/inja/simple-cmake-test/default.nix
+ create mode 100644 pkgs/by-name/in/inja/simple-cmake-test/main.cpp
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312868
-base-commit: 00c95af548cbee2ec12a515ae409a65d651273f2
+diff --git a/pkgs/by-name/in/inja/package.nix b/pkgs/by-name/in/inja/package.nix
+new file mode 100644
+index 000000000000..01310b2aac14
+--- /dev/null
++++ b/pkgs/by-name/in/inja/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  nlohmann_json,
++  doctest,
++  callPackage,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "inja";
++  version = "3.4.0";
++
++  src = fetchFromGitHub {
++    owner = "pantor";
++    repo = "inja";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-B1EaR+qN32nLm3rdnlZvXQ/dlSd5XSc+5+gzBTPzUZU=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  propagatedBuildInputs = [ nlohmann_json ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "INJA_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "INJA_USE_EMBEDDED_JSON" false)
++    (lib.cmakeBool "BUILD_BENCHMARK" false)
++  ];
++
++  checkInputs = [ doctest ];
++  doCheck = true;
++
++  passthru.tests = {
++    simple-cmake = callPackage ./simple-cmake-test { };
++  };
++
++  meta = {
++    changelog = "https://github.com/pantor/inja/releases/tag/v${finalAttrs.version}";
++    description = "Template engine for modern C++, loosely inspired by jinja for python";
++    homepage = "https://github.com/pantor/inja";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ xokdvium ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/by-name/in/inja/simple-cmake-test/CMakeLists.txt b/pkgs/by-name/in/inja/simple-cmake-test/CMakeLists.txt
+new file mode 100644
+index 000000000000..68018e113924
+--- /dev/null
++++ b/pkgs/by-name/in/inja/simple-cmake-test/CMakeLists.txt
+@@ -0,0 +1,5 @@
++project(inja-simple-cmake-test LANGUAGES CXX)
++find_package(inja REQUIRED)
++add_executable(simple-cmake-test main.cpp)
++target_link_libraries(simple-cmake-test PRIVATE pantor::inja)
++install(TARGETS simple-cmake-test DESTINATION bin)
+diff --git a/pkgs/by-name/in/inja/simple-cmake-test/default.nix b/pkgs/by-name/in/inja/simple-cmake-test/default.nix
+new file mode 100644
+index 000000000000..347563d471a6
+--- /dev/null
++++ b/pkgs/by-name/in/inja/simple-cmake-test/default.nix
+@@ -0,0 +1,27 @@
++{
++  stdenv,
++  cmake,
++  inja,
++  lib,
++}:
++
++stdenv.mkDerivation {
++  name = "inja-simple-cmake-test";
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [
++      ./main.cpp
++      ./CMakeLists.txt
++    ];
++  };
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ inja ];
++  doInstallCheck = true;
++  installCheckPhase = ''
++    if [[ `$out/bin/simple-cmake-test` != "Hello world!" ]]; then
++      echo "ERROR: $out/bin/simple-cmake-test does not output 'Hello world!'"
++      exit 1
++    fi
++  '';
++  meta.timeout = 30;
++}
+diff --git a/pkgs/by-name/in/inja/simple-cmake-test/main.cpp b/pkgs/by-name/in/inja/simple-cmake-test/main.cpp
+new file mode 100644
+index 000000000000..4ec66678d2b7
+--- /dev/null
++++ b/pkgs/by-name/in/inja/simple-cmake-test/main.cpp
+@@ -0,0 +1,8 @@
++#include <inja/inja.hpp>
++#include <iostream>
++#include <nlohmann/json.hpp>
++
++int main() {
++  nlohmann::json data = {{"name", "world"}};
++  inja::render_to(std::cout, "Hello {{ name }}!", data);
++}

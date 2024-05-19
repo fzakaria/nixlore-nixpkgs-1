@@ -1,20 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marcel: 0.22.2 -> 0.27.2
-Date: Sun, 19 May 2024 08:38:13 +0000
-Message-ID: <312533.c2119153576@nixpkgs.nixlore.dev>
-In-Reply-To: <312533@nixpkgs.nixlore.dev>
-References: <312533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdkaac: 1.0.5 -> 1.0.6
+Date: Sun, 19 May 2024 08:57:49 +0000
+Message-ID: <312551.rc1605984724@nixpkgs.nixlore.dev>
+In-Reply-To: <312551.patch.6656326f03d4@nixpkgs.nixlore.dev>
+References: <312551@nixpkgs.nixlore.dev> <312551.patch.6656326f03d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312533#issuecomment-2119153576
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312551#discussion_r1605984724
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/fdkaac/default.nix b/pkgs/applications/audio/fdkaac/default.nix
+> @@ -1,17 +1,17 @@
+> [...]
+> +  version = "1.0.6";
+>  
+>    src = fetchFromGitHub {
+>      owner = "nu774";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-GYvI9T5Bv2OcK0hMAQE7/tE6ajDyqkaak66b3Hc0Fls=";
+> +    sha256 = "sha256-nVVeYk7t4+n/BsOKs744stsvgJd+zNnbASk3bAgFTpk=";
 
-  2 packages built:
-
-- marcel
-- marcel.dist
+```suggestion
+    hash = "sha256-nVVeYk7t4+n/BsOKs744stsvgJd+zNnbASk3bAgFTpk=";
+```

@@ -1,88 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.influxdb-client: format with nixfmt
-Date: Sun, 19 May 2024 23:16:50 +0000
-Message-ID: <313004.patch.49c2a98d1147@nixpkgs.nixlore.dev>
-In-Reply-To: <313004@nixpkgs.nixlore.dev>
-References: <313004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmic-qt: build from Git source to avoid mutable tarball
+Date: Sun, 19 May 2024 23:18:15 +0000
+Message-ID: <312997.rc1606121531@nixpkgs.nixlore.dev>
+In-Reply-To: <312997.patch.5678aa05216e@nixpkgs.nixlore.dev>
+References: <312997@nixpkgs.nixlore.dev> <312997.patch.5678aa05216e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313004/commits/49c2a98d11471fd7d573f511bafe466bc094505a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312997#discussion_r1606121531
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../influxdb-client/default.nix               | 41 ++++++++-----------
- 1 file changed, 18 insertions(+), 23 deletions(-)
+> diff --git a/pkgs/by-name/gm/gmic-qt/package.nix b/pkgs/by-name/gm/gmic-qt/package.nix
+> @@ -107,24 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
+>        gimp-plugin = gimpPlugins.gmic;
+>        inherit cimg gmic;
+>      };
+> -
+> -    updateScript = writeShellScript "gmic-qt-update-script" ''
 
-diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
-index 4a718ab69dec..0c959277f31e 100644
---- a/pkgs/development/python-modules/influxdb-client/default.nix
-+++ b/pkgs/development/python-modules/influxdb-client/default.nix
-@@ -1,17 +1,18 @@
--{ lib
--, aiohttp
--, aiocsv
--, buildPythonPackage
--, certifi
--, ciso8601
--, fetchFromGitHub
--, numpy
--, pandas
--, python-dateutil
--, pythonOlder
--, reactivex
--, setuptools
--, urllib3
-+{
-+  lib,
-+  aiohttp,
-+  aiocsv,
-+  buildPythonPackage,
-+  certifi,
-+  ciso8601,
-+  fetchFromGitHub,
-+  numpy,
-+  pandas,
-+  python-dateutil,
-+  pythonOlder,
-+  reactivex,
-+  setuptools,
-+  urllib3,
- }:
- 
- buildPythonPackage rec {
-@@ -28,9 +29,7 @@ buildPythonPackage rec {
-     hash = "sha256-CwSqJj9MslcvTzYGaDRygskSxbSh80uCJQM2tNz743k=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     certifi
-@@ -45,9 +44,7 @@ buildPythonPackage rec {
-       aiocsv
-       aiohttp
-     ];
--    ciso = [
--      ciso8601
--    ];
-+    ciso = [ ciso8601 ];
-     extra = [
-       numpy
-       pandas
-@@ -57,9 +54,7 @@ buildPythonPackage rec {
-   # Requires influxdb server
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "influxdb_client"
--  ];
-+  pythonImportsCheck = [ "influxdb_client" ];
- 
-   meta = with lib; {
-     description = "InfluxDB client library";
+We should still have an update script because as-is nix-update and nixpkgs-update/r-ryantm will have a hard time finding updates both due to the lack of GitHub upstream releases (rather than just tags) and the fact that the tags have weird version strings. Maybe something like this?
+
+```nix
+    updateScript = nix-update-script {
+      extraArgs = [ "--version-regex" "^v\\.(.*)" ];
+    };
+```
+
+Also please remove the now-unused arguments from the top of the file

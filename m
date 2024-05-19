@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.9.1 -> 4.9.2
-Date: Sun, 19 May 2024 08:51:12 +0000
-Message-ID: <312808.merged.1716108672@nixpkgs.nixlore.dev>
-In-Reply-To: <312808@nixpkgs.nixlore.dev>
-References: <312808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] armcord: 3.2.6 -> 3.2.7
+Date: Sun, 19 May 2024 08:53:25 +0000
+Message-ID: <312840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312808
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312840
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9caed8562c95ea0ef813bf45248ae51900919860.
+Bot-based backport to `release-23.11`, triggered by a label in #312712.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312840
+base-commit: e7cc61784ddf51c81487637b3031a6dd2d6673a2

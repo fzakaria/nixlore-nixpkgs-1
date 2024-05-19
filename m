@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "coffeeispower" <coffeeispower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torchaudio: add rocm support
-Date: Sat, 18 May 2024 05:21:13 +0000
-Message-ID: <292750.merged.1716009673@nixpkgs.nixlore.dev>
-In-Reply-To: <292750@nixpkgs.nixlore.dev>
-References: <292750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bombsquad: init at 1.7.33
+Date: Sun, 19 May 2024 14:42:59 +0000
+Message-ID: <292694.c2119261252@nixpkgs.nixlore.dev>
+In-Reply-To: <292694@nixpkgs.nixlore.dev>
+References: <292694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292750
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292694#issuecomment-2119261252
+X-GitHub-Login: coffeeispower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51d92d050b44882acfbafd755f015e78c318203c.
+@drupol Ok but i would like to add myself as a maintainer of the package on the other PR

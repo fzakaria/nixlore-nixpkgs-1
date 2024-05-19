@@ -1,47 +1,74 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unison-ucm: 0.5.19 -> 0.5.20
-Date: Sun, 19 May 2024 15:25:24 +0000
-Message-ID: <312922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unison-ucm: 0.5.19 -> 0.5.20
+Date: Sun, 19 May 2024 15:25:25 +0000
+Message-ID: <312922.patch.5ce766748180@nixpkgs.nixlore.dev>
+In-Reply-To: <312922@nixpkgs.nixlore.dev>
+References: <312922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312922/commits/5ce766748180d51bd92e8fd7360443bdcc1014a4
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/unison/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312922
-base-commit: b4bf5efd734dd8af81ad6f8f6acb3a0cb0a5dfd2
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index 2ba6a65c7afc..f685ab2405f6 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -4,24 +4,26 @@
+ , gmp
+ , less
+ , makeWrapper
++, libb2
+ , ncurses6
++, openssl
+ , stdenv
+ , zlib
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unison-code-manager";
+-  version = "0.5.19";
++  version = "0.5.20";
+ 
+   src = if stdenv.isDarwin then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
+-      hash = "sha256-//bjpmW45BqBHmBIj2uMahYQYjhNJ8hvGh+O/7oYQOk=";
++      hash = "sha256-jhI3qy2ov8bf3l1n0wsslWT70LDeQ6sGNSH62VFJ5cE=";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
+-      hash = "sha256-3WyiV6mIuo5GDpDK/KdWMvj22sZ3uph15u3v3TX5YZA=";
++      hash = "sha256-MOm0RsMFWGik2OL2MPkgmHqKYNO28fkZHVJ/6P3aIww=";
+     };
+ 
+   # The tarball is just the prebuilt binary, in the archive root.
+@@ -31,14 +33,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ makeWrapper ]
+     ++ lib.optional (!stdenv.isDarwin) autoPatchelfHook;
+-  buildInputs = lib.optionals (!stdenv.isDarwin) [ ncurses6 zlib gmp ];
++  buildInputs = lib.optionals (!stdenv.isDarwin) [ gmp ncurses6 zlib ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    mv ucm $out/bin
++    mkdir -p $out/{bin,lib}
++    mv runtime $out/lib/runtime
+     mv ui $out/ui
+-    wrapProgram $out/bin/ucm \
++    mv unison $out/unison
++    makeWrapper $out/unison/unison $out/bin/ucm \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libb2 openssl ]} \
+       --prefix PATH ":" "${lib.makeBinPath [ less ]}" \
++      --add-flags "--runtime-path $out/lib/runtime/bin/unison-runtime" \
+       --set UCM_WEB_UI "$out/ui"
+   '';
+ 

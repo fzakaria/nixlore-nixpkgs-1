@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vectorscan: 5.4.10.1 -> 5.4.11
-Date: Sat, 18 May 2024 09:54:41 +0000
-Message-ID: <303207.c2118751452@nixpkgs.nixlore.dev>
-In-Reply-To: <303207@nixpkgs.nixlore.dev>
-References: <303207@nixpkgs.nixlore.dev>
+Subject: Re: stalwart-mail module needs a rewrite for version 0.7.0
+Date: Sun, 19 May 2024 16:04:15 +0000
+Message-ID: <303156.closed.1716134655@nixpkgs.nixlore.dev>
+In-Reply-To: <303156@nixpkgs.nixlore.dev>
+References: <303156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303207#issuecomment-2118751452
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed.

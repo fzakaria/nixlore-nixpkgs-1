@@ -1,38 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gosmee: init at 0.21.0
-Date: Sat, 18 May 2024 14:03:26 +0000
-Message-ID: <284789.rc1605794949@nixpkgs.nixlore.dev>
-In-Reply-To: <284789.patch.666df9d6ac5e@nixpkgs.nixlore.dev>
-References: <284789@nixpkgs.nixlore.dev> <284789.patch.666df9d6ac5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/usbguard - add usbguard-notifier option and service
+Date: Sun, 19 May 2024 02:28:03 +0000
+Message-ID: <284979.rc1605931127@nixpkgs.nixlore.dev>
+In-Reply-To: <284979.patch.1cd9f2b4fc79@nixpkgs.nixlore.dev>
+References: <284979@nixpkgs.nixlore.dev> <284979.patch.1cd9f2b4fc79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284789#discussion_r1605794949
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284979#discussion_r1605931127
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gosmee/package.nix b/pkgs/by-name/go/gosmee/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    sha256 = "sha256-VNBz6roula/YlsYMM1kjQT3TLuQ86/MESzNNkEf/92M=";
-> +  };
-> +  vendorHash = null;
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postPatch = ''
-> +    printf ${version} > $sourceRoot/gosmee/templates/version
+> diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
+> @@ -166,7 +174,7 @@ in
+>  
+>    config = mkIf cfg.enable {
+>  
+> -    environment.systemPackages = [ cfg.package ];
+> +    environment.systemPackages = if cfg.notifierEnable then [ cfg.package pkgs.usbguard-notifier ] else [ cfg.package ];
 
 ```suggestion
-    mkdir -p $sourceRoot/gosmee/templates
-    printf ${version} > $sourceRoot/gosmee/templates/version
-```
-
-```
-source root is source
-Running phase: patchPhase
-/nix/store/wq046wv3s3h4m2n9ak3j534di2pzra93-stdenv-linux/setup: line 114: source/gosmee/templates/version: No such file or directory
-/nix/store/wq046wv3s3h4m2n9ak3j534di2pzra93-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
-error: builder for '/nix/store/l759i5krlyliwbk7lr0jdg3cj4qn0rnf-gosmee-0.21.0.drv' failed with exit code 1;
+    environment.systemPackages = [ cfg.package ] ++ lib.optionals cfg.notifierEnable [ pkgs.usbguard-notifier ];
 ```

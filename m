@@ -1,104 +1,25 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] gmic-qt: transplant update script to a separated file
-Date: Sun, 19 May 2024 23:37:58 +0000
-Message-ID: <313008.patch.7c358e02bd5d@nixpkgs.nixlore.dev>
-In-Reply-To: <313008@nixpkgs.nixlore.dev>
-References: <313008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: 17.0.6 -> 18.1.5 on Linux
+Date: Sun, 19 May 2024 23:41:29 +0000
+Message-ID: <312981.rc1606126003@nixpkgs.nixlore.dev>
+In-Reply-To: <312981.rc1606123715@nixpkgs.nixlore.dev>
+References: <312981@nixpkgs.nixlore.dev> <312981.rc1606123715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313008/commits/7c358e02bd5ddf192734678d06ee83f68568154e
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312981#discussion_r1606126003
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gm/gmic-qt/package.nix      | 41 +++++++++---------------
- pkgs/by-name/gm/gmic-qt/update-script.sh | 17 ++++++++++
- 2 files changed, 32 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/by-name/gm/gmic-qt/update-script.sh
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16269,7 +16269,7 @@ with pkgs;
+>        /**/ if platform.isDarwin then 16
+>        else if platform.isFreeBSD then 16
+>        else if platform.isAndroid then 12
+> -      else if platform.isLinux then 17
+> +      else if platform.isLinux then 18
+>        else if platform.isWasm then 16
+>        # For unknown systems, assume the latest version is required.
 
-diff --git a/pkgs/by-name/gm/gmic-qt/package.nix b/pkgs/by-name/gm/gmic-qt/package.nix
-index 9b7dbfda80a8..a4cb49dd033d 100644
---- a/pkgs/by-name/gm/gmic-qt/package.nix
-+++ b/pkgs/by-name/gm/gmic-qt/package.nix
-@@ -20,9 +20,11 @@
-   nix-update,
-   openexr,
-   pkg-config,
-+  runtimeShell,
-   stdenv,
--  writeShellScript,
-+  substituteAll,
-   zlib,
-+  # Configurable options
-   variant ? "standalone",
- }:
- 
-@@ -112,31 +114,18 @@ stdenv.mkDerivation (finalAttrs: {
-       inherit cimg gmic;
-     };
- 
--    updateScript = writeShellScript "gmic-qt-update-script" ''
--      set -euo pipefail
--
--      export PATH="${
--        lib.makeBinPath [
--          coreutils
--          curl
--          gnugrep
--          gnused
--          nix-update
--        ]
--      }:$PATH"
--
--      latestVersion=$(curl 'https://gmic.eu/files/source/' \
--                       | grep -E 'gmic_[^"]+\.tar\.gz' \
--                       | sed -E 's/.+<a href="gmic_([^"]+)\.tar\.gz".+/\1/g' \
--                       | sort --numeric-sort --reverse | head -n1)
--
--      if [[ '${finalAttrs.version}' = "$latestVersion" ]]; then
--          echo "The new version same as the old version."
--          exit 0
--      fi
--
--      nix-update --version "$latestVersion"
--    '';
-+    updateScript = substituteAll {
-+      src = ./update-script.sh;
-+      inherit runtimeShell;
-+      inherit (finalAttrs) version;
-+      pathTools = lib.makeBinPath [
-+        coreutils
-+        curl
-+        gnugrep
-+        gnused
-+        nix-update
-+      ];
-+    };
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/gm/gmic-qt/update-script.sh b/pkgs/by-name/gm/gmic-qt/update-script.sh
-new file mode 100644
-index 000000000000..40b2aae7c40d
---- /dev/null
-+++ b/pkgs/by-name/gm/gmic-qt/update-script.sh
-@@ -0,0 +1,17 @@
-+#!@runtimeShell@
-+
-+set -euo pipefail
-+
-+export PATH="@pathTools@:$PATH"
-+
-+latestVersion=$(curl 'https://gmic.eu/files/source/' \
-+                    | grep -E 'gmic_[^"]+\.tar\.gz' \
-+                    | sed -E 's/.+<a href="gmic_([^"]+)\.tar\.gz".+/\1/g' \
-+                    | sort --numeric-sort --reverse | head -n1)
-+
-+if [[ "@version@" = "$latestVersion" ]]; then
-+    echo "The current version is the most recent."
-+    exit 0
-+fi
-+
-+nix-update --version "$latestVersion"
+The comment says "assume the latest version", and then uses version 17 which is not the latest version. This PR upgrades one of the cases to 18, which (being greater than 17) makes the mismatch between stated intent and actual fact much more obvious.

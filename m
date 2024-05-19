@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] java: Populate `$out/lib/jvm`
-Date: Sun, 19 May 2024 13:06:12 +0000
-Message-ID: <312887.c2119232324@nixpkgs.nixlore.dev>
-In-Reply-To: <312887@nixpkgs.nixlore.dev>
-References: <312887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-crev: 0.25.6 -> 0.25.9
+Date: Sun, 19 May 2024 13:08:21 +0000
+Message-ID: <312877.r2065075898@nixpkgs.nixlore.dev>
+In-Reply-To: <312877@nixpkgs.nixlore.dev>
+References: <312877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312887#issuecomment-2119232324
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312877#pullrequestreview-2065075898
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/auto-detecting-java-installations/4677/11
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

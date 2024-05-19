@@ -1,36 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redis: 7.2.4 -> 7.2.5
-Date: Sun, 19 May 2024 15:08:37 +0000
-Message-ID: <312918.patch.19e30cb9633c@nixpkgs.nixlore.dev>
-In-Reply-To: <312918@nixpkgs.nixlore.dev>
-References: <312918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-agent: 0.16.7 -> 0.16.8
+Date: Sun, 19 May 2024 15:08:42 +0000
+Message-ID: <312774.merged.1716131322@nixpkgs.nixlore.dev>
+In-Reply-To: <312774@nixpkgs.nixlore.dev>
+References: <312774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312918/commits/19e30cb9633c693c129bd669f4d24928a2289070
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312774
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index afa63219e357..1f6c401e3f65 100644
---- a/pkgs/servers/nosql/redis/default.nix
-+++ b/pkgs/servers/nosql/redis/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "redis";
--  version = "7.2.4";
-+  version = "7.2.5";
- 
-   src = fetchurl {
-     url = "https://download.redis.io/releases/redis-${finalAttrs.version}.tar.gz";
--    hash = "sha256-jRBMJqFUsp/WfWVotPN1ISISrUHgwsqj1mSA5429O1k=";
-+    hash = "sha256-WYEXlwb4OR8DvpHZUayvrtqRr3+sVr7/snAZYxA+Qj0=";
-   };
- 
-   patches = [
+Merged into master as 778d96bdc5aea10e75b6faa3bdccfd79cbbf44c7.

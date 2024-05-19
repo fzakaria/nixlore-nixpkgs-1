@@ -1,93 +1,49 @@
-From: "cig0" <cig0@users.noreply.github.com>
+From: "k3yss" <k3yss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LunarVim: `nvim-treesitter` error
-Date: Sun, 19 May 2024 19:29:12 +0000
-Message-ID: <312971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bend: init at 0.2.9
+Date: Sun, 19 May 2024 19:30:32 +0000
+Message-ID: <312972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312971
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312972
+X-GitHub-Login: k3yss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+Add support for Bend, a massively parallel, high-level programming language from https://higherorderco.com .
+resolves #312527
 
-About a week ago, I started seeing this error message at LV launch:
-```
-Failed to source `/home/cig0/.local/share/lvim/site/pack/lazy/opt/nvim-treesitter/plugin/nvim-treesitter.lua`
-                                                                                                                                                                                                           
-vim/_editor.lua:0: BufReadPre Autocommands for "*"..script nvim_exec2() called at BufReadPre Autocommands for "*":0../home/cig0/.local/share/lvim/site/pack/lazy/opt/bigfile.nvim/after/plugin/bigfile.lua.
-.nvim_exec2() called at /home/cig0/.local/share/lvim/site/pack/lazy/opt/bigfile.nvim/after/plugin/bigfile.lua:0../home/cig0/.local/share/lvim/site/pack/lazy/opt/nvim-treesitter/plugin/nvim-treesitter.lua
-: Vim(source):E5113: Error while calling lua chunk: ...d-0.10.0/share/nvim/runtime/lua/vim/treesitter/query.lua:651: Overriding existing predicate has-ancestor?                                           
-stack traceback:                                                                                                                                                                                           
-^I[C]: in function 'error'                                                                                                                                                                                 
-^I...d-0.10.0/share/nvim/runtime/lua/vim/treesitter/query.lua:651: in function 'add_predicate'                                                                                                             
-^I...nvim-treesitter/lua/nvim-treesitter/query_predicates.lua:74: in main chunk                                                                                                                            
-^I[C]: in function 'require'                                                                                                                                                                               
-^I...te/pack/lazy/opt/nvim-treesitter/lua/nvim-treesitter.lua:8: in main chunk                                                                                                                             
-^I[C]: in function 'require'                                                                                                                                                                               
-^I...pack/lazy/opt/nvim-treesitter/plugin/nvim-treesitter.lua:9: in main chunk                                                                                                                             
-^I[C]: in function 'nvim_exec2'                                                                                                                                                                            
-^Ivim/_editor.lua: in function 'cmd'                                                                                                                                                                       
-^I...im/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/loader.lua:438: in function <...im/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/loader.lua:437>                                                           
-^I[C]: in function 'xpcall'                                                                                                                                                                                
-^I...                                                                                                                                                                                                      
-^Ivim/_editor.lua: in function 'cmd'                                                                                                                                                                       
-^I...im/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/loader.lua:438: in function <...im/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/loader.lua:437>                                                           
-^I[C]: in function 'xpcall'                                                                                                                                                                                
-^I...lvim/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/util.lua:110: in function 'try'                                                                                                                       
-^I...im/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/loader.lua:437: in function 'source'                                                                                                                    
-^I...im/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/loader.lua:396: in function 'source_runtime'                                                                                                            
-^I...im/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/loader.lua:367: in function 'packadd'                                                                                                                   
-^I...im/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/loader.lua:304: in function '_load'                                                                                                                     
-^I...im/site/pack/lazy/opt/lazy.nvim/lua/lazy/core/loader.lua:180: in function 'load'                                                                                                                      
-^I.../pack/lazy/opt/lazy.nvim/lua/lazy/core/handler/event.lua:33: in function <.../pack/lazy/opt/lazy.nvim/lua/lazy/core/handler/event.lua:26>                                                             
-                                                                                                                                                                                                           
-# stacktrace:                                                                                                                                                                                              
-  - vim/_editor.lua:0 _in_ **cmd**                                                                                                                                                                         
-  - /bigfile.nvim/lua/bigfile/init.lua:77 _in_ **configure_treesitter_disable**                                                                                                                            
-  - /bigfile.nvim/lua/bigfile/init.lua:117 _in_ **setup**                                                                                                                                                  
-  - /bigfile.nvim/after/plugin/bigfile.lua:7                                                                                                                                                               
-  - vim/_editor.lua:0 _in_ **cmd**                                                                                                                                                                         
-Press ENTER or type command to continue             
-```
-I tried removing the plugin directory inside `.local/share`, but the error shows up again.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Launch LunarVim
-2. Open a file (any type of file)
-3. ...
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-No error message message should appear.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-![image](https://github.com/NixOS/nixpkgs/assets/394089/8f3a29c3-0244-48bb-b81b-a2ebca7c9446)
-
-### Additional context
-I've used this package for almost a month and have never seen this error before.
-
-### Notify maintainers
-@ProminentRetail
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.1, NixOS, 24.05 (Uakari), 24.05.20240517.4a6b83b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/0aavdx9m5ms1cj5pb1dx0brbrbigy8ij-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/312971
+GitHub: https://github.com/NixOS/nixpkgs/pull/312972
+base-commit: bce9b8a3b4f4bcc7de1717c2a7f7e3d92b055c3e

@@ -1,60 +1,54 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal-cli: tctl: 1.18.0 -> 1.18.1
-Date: Sun, 19 May 2024 12:38:36 +0000
-Message-ID: <312882.patch.0371acc73743@nixpkgs.nixlore.dev>
-In-Reply-To: <312882@nixpkgs.nixlore.dev>
-References: <312882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] floorp: 11.12.2 -> 11.13.2
+Date: Sun, 19 May 2024 12:42:12 +0000
+Message-ID: <312883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312882/commits/0371acc73743471dfc87fda25874d0b1c3f6d599
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312883
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/temporal-cli/default.nix        | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/temporal-cli/default.nix b/pkgs/applications/networking/cluster/temporal-cli/default.nix
-index 2aa978dfb0a9..fe23809bf5d3 100644
---- a/pkgs/applications/networking/cluster/temporal-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/temporal-cli/default.nix
-@@ -44,7 +44,7 @@ let
-     doCheck = !(stdenv.isDarwin && stdenv.hostPlatform.isx86_64);
- 
-     preCheck = ''
--      export HOME=$(mktemp -d)
-+      export HOME="$(mktemp -d)"
-     '';
- 
-     postInstall = ''
-@@ -63,16 +63,16 @@ let
- 
-   tctl = buildGoModule rec {
-     pname = "tctl";
--    version = "1.18.0";
-+    version = "1.18.1";
- 
-     src = fetchFromGitHub {
-       owner = "temporalio";
-       repo = "tctl";
-       rev = "v${version}";
--      hash = "sha256-LcBKkx3mcDOrGT6yJx98CSgxbwskqGPWqOzHWOu6cig=";
-+      hash = "sha256-LX4hyPme+mkNmPvrTHIT5Ow3QM8BTAB7MXSY1fa8tSk=";
-     };
- 
--    vendorHash = "sha256-5wCIY95mJ6+FCln4yBu+fM4ZcsxBGcXkCvxjGzt0+dM=";
-+    vendorHash = "sha256-294lnUKnXNrN6fJ+98ub7LwsJ9aT+FzWCB3nryfAlCI=";
- 
-     inherit overrideModAttrs;
- 
-@@ -83,7 +83,7 @@ let
-     ldflags = [ "-s" "-w" ];
- 
-     preCheck = ''
--      export HOME=$(mktemp -d)
-+      export HOME="$(mktemp -d)"
-     '';
- 
-     postInstall = ''
+Release notes: https://blog.ablaze.one/4314/2024-05-16/
+Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v11.12.2...v11.13.2
+
+Above changelog is also reproduced in the commit message itself, as requested in #306305.
+
+Business/tested as usual.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312883
+base-commit: ad9cfa229d3d20e8519422ee9717d9044a990db3

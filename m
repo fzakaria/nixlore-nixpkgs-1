@@ -1,24 +1,17 @@
-From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Getting Things Gnome synchronisation methods can't be added
-Date: Sun, 19 May 2024 19:48:58 +0000
-Message-ID: <312977.c2119341470@nixpkgs.nixlore.dev>
-In-Reply-To: <312977@nixpkgs.nixlore.dev>
-References: <312977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.41.0 -> 0.42.0
+Date: Sun, 19 May 2024 19:51:33 +0000
+Message-ID: <312892.r2065135226@nixpkgs.nixlore.dev>
+In-Reply-To: <312892@nixpkgs.nixlore.dev>
+References: <312892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312977#issuecomment-2119341470
-X-GitHub-Login: necessarily-equal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312892#pullrequestreview-2065135226
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be a known issue upstream. There seem to be an issue opened, but the url 404 at least for me:
-* https://github.com/getting-things-gnome/gtg/issues/846
+Approved.
 
-Closed as duplicates:
-* https://github.com/getting-things-gnome/gtg/issues/947
-* https://github.com/getting-things-gnome/gtg/issues/934
-* https://github.com/getting-things-gnome/gtg/issues/896
-* https://github.com/getting-things-gnome/gtg/issues/879
-
-I just asked there https://github.com/getting-things-gnome/gtg/issues/934#issuecomment-2119341349 for more info.
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

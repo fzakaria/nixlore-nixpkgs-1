@@ -1,17 +1,27 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/29] Request to Added temp-throttle package
-Date: Sun, 19 May 2024 13:10:00 +0000
-Message-ID: <307074.c2119233535@nixpkgs.nixlore.dev>
-In-Reply-To: <307074@nixpkgs.nixlore.dev>
-References: <307074@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 13:10:18 +0000
+Message-ID: <307074.rc1606029627@nixpkgs.nixlore.dev>
+In-Reply-To: <307074.rc1597441383@nixpkgs.nixlore.dev>
+References: <307074@nixpkgs.nixlore.dev> <307074.rc1597441383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074#issuecomment-2119233535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074#discussion_r1606029627
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you want me to squash the commits?
+> diff --git a/nixos/modules/hardware/temp-throttle.nix b/nixos/modules/hardware/temp-throttle.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  '' + lib.optionalString (cfg.temp_file != null) ''
+> +    TEMP_FILE=${cfg.temp_file}
+> +  '' + lib.optionalString (cfg.core != null) ''
+> +    CORE=${toString cfg.core}
+> +  '' + lib.optionalString (cfg.log_file != null) ''
+> +    LOG_FILE=${cfg.log_file}
+> +  '';
+> +in {
 
-Yes, sorry
+Yes, should be fine

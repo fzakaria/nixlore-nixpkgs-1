@@ -1,58 +1,47 @@
-From: "alvaro121" <alvaro121@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox 125.0.3 does not change cursor when hovering hyperlinks
-Date: Sun, 19 May 2024 20:28:17 +0000
-Message-ID: <312986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt6.qtwebengine: mark as broken on darwin
+Date: Sun, 19 May 2024 20:31:28 +0000
+Message-ID: <312987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312986
-X-GitHub-Login: alvaro121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312987
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Firefox 125.0.3 does not change the cursor when hovering over hyperlinks.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open a webpage
-2. Hover an hyperlink
+## Things done
 
-### Expected behavior
-The cursor should change to a hand or something.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-![change](https://github.com/NixOS/nixpkgs/assets/25888077/6ed2c871-e5b2-4bcc-90cf-aab94566f75a)
-![nochange](https://github.com/NixOS/nixpkgs/assets/25888077/8f650a29-bc0e-4ba4-ac57-3c7c782f501a)
-
-### Additional context
-The problem was reported in the [Firefox bug tracker](https://bugzilla.mozilla.org/show_bug.cgi?id=1893894) and a user [reported](https://bugzilla.mozilla.org/show_bug.cgi?id=1893894#c3) solving it installing KDE/Plasma 5, so maybe that should be added to the package.
-I also tried installing the most recent Firefox version (126.0) from nixpkgs unstable and the problem reoccurred.
-
-### Notify maintainers
-
-@lovesegfault @mweinelt
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.85, NixOS, 22.05 (Quokka), 22.05.20230101.0874168`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nix-unstable, nixos-23.11"`
- - channels(alvar): `"home-manager-23.11.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/312986
+GitHub: https://github.com/NixOS/nixpkgs/pull/312987
+base-commit: ffffde07176e6559f501c3e444677822f2cc2e71

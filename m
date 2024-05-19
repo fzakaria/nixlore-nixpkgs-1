@@ -1,15 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-fido2-hmac: init at 0.2.3
-Date: Sun, 19 May 2024 06:54:33 +0000
-Message-ID: <312264.merged.1716101673@nixpkgs.nixlore.dev>
-In-Reply-To: <312264@nixpkgs.nixlore.dev>
-References: <312264@nixpkgs.nixlore.dev>
+Subject: Re: webcord-vencord: Hang and segmentation fault on startup.
+Date: Sun, 19 May 2024 07:07:28 +0000
+Message-ID: <312208.c2119128941@nixpkgs.nixlore.dev>
+In-Reply-To: <312208@nixpkgs.nixlore.dev>
+References: <312208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312264
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312208#issuecomment-2119128941
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57c78dc471ee9191c68c3937d96fe74004f3f2f2.
+seems to be caused by b21263b5044e1c5734fe7ca55e78afc08e24adcb and it's still broken on `master`. I was able to prevent the segfault by using electron 29:
+```sh
+nix run --impure --expr 'with import <nixpkgs> {}; webcord-vencord.override { webcord = webcord.override { electron = electron_29; }; }'
+```

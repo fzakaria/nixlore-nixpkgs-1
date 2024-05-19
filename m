@@ -1,48 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "multivac61" <multivac61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] floorp-unwrapped: 11.12.2 -> 11.13.2
-Date: Sun, 19 May 2024 19:46:35 +0000
-Message-ID: <312979.patch.8249370b6af1@nixpkgs.nixlore.dev>
-In-Reply-To: <312979@nixpkgs.nixlore.dev>
-References: <312979@nixpkgs.nixlore.dev>
+Subject: Package request: nvim-snippets
+Date: Sun, 19 May 2024 19:48:46 +0000
+Message-ID: <312980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312979/commits/8249370b6af1a7efd0492b59011b5ce0563d6bc1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312980
+X-GitHub-Login: multivac61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/floorp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index aa67b61cf7e4..7b015bafbb0f 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -7,7 +7,7 @@
- 
- ((buildMozillaMach rec {
-   pname = "floorp";
--  packageVersion = "11.12.2";
-+  packageVersion = "11.13.2";
-   applicationName = "Floorp";
-   binaryName = "floorp";
-   branding = "browser/branding/official";
-@@ -15,14 +15,14 @@
-   allowAddonSideload = true;
- 
-   # Must match the contents of `browser/config/version.txt` in the source tree
--  version = "115.10.0";
-+  version = "115.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "Floorp-Projects";
-     repo = "Floorp";
-     fetchSubmodules = true;
-     rev = "v${packageVersion}";
--    hash = "sha256-KWUoR/0XOz4mCWBkTgDfvvrWukZMa3tQzQ+k5+BfzzY=";
-+    hash = "sha256-sFtGtxk3vdR5JoZb1yiITybIfGmOYzKLb9NtbhWjBt8=";
-   };
- 
-   extraConfigureFlags = [
+Snippet support using native neovim snippets
+
+**Metadata**
+
+* homepage URL: https://github.com/garymjr/nvim-snippets
+* source URL: https://github.com/garymjr/nvim-snippets
+* license: mit
+* platforms: vimPlugin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312980

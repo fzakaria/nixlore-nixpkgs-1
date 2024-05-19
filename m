@@ -1,30 +1,17 @@
 From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] build-support/php: init new builder `php.buildComposerWithPlugin`, refactor `php.packages.composer`, etc
-Date: Sun, 19 May 2024 15:04:22 +0000
-Message-ID: <312231.rc1606050745@nixpkgs.nixlore.dev>
-In-Reply-To: <312231.patch.d503bc4f4a20@nixpkgs.nixlore.dev>
-References: <312231@nixpkgs.nixlore.dev> <312231.patch.d503bc4f4a20@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 15:04:41 +0000
+Message-ID: <312231.r2065097361@nixpkgs.nixlore.dev>
+In-Reply-To: <312231@nixpkgs.nixlore.dev>
+References: <312231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312231#discussion_r1606050745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312231#pullrequestreview-2065097361
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/composer-local-repo-plugin/default.nix b/pkgs/development/php-packages/composer-local-repo-plugin/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    rev = version;
-> +    hash = "sha256-edbn07r/Uc1g0qOuVBZBs6N1bMN5kIfA1b4FCufdw5M=";
-> +  };
-> +
-> +  composerLock = ./composer.lock;
-> +  vendorHash = "sha256-SL3HiYTVaUwcEfnRO932MWgOP1VRkxTl3lxLbW0qiTY=";
-> +
-> +  meta = {
+Approved.
 
-```suggestion
-  meta = {
-    changelog = "https://github.com/nix-community/composer-local-repo-plugin/releases/tag/${version}";
-```
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>

@@ -1,81 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.ha-mqtt-discoverable: format with nixfmt
-Date: Sun, 19 May 2024 09:25:49 +0000
-Message-ID: <312842.patch.c557f4b5064c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ha-mqtt-discoverable-cli: refactor
+Date: Sun, 19 May 2024 09:25:50 +0000
+Message-ID: <312842.patch.8019631e2cf3@nixpkgs.nixlore.dev>
 In-Reply-To: <312842@nixpkgs.nixlore.dev>
 References: <312842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312842/commits/c557f4b5064cd211111b40756b792ea87ffc5be8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312842/commits/8019631e2cf36a40eecb5c5c723eaa2169e32d10
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ha-mqtt-discoverable/default.nix          | 39 ++++++++-----------
- 1 file changed, 16 insertions(+), 23 deletions(-)
+ pkgs/by-name/ha/ha-mqtt-discoverable-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix b/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix
-index f72ae973f52f..40c61f8a7dc9 100644
---- a/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix
-+++ b/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix
-@@ -1,14 +1,15 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, gitlike-commands
--, paho-mqtt
--, poetry-core
--, pyaml
--, pydantic
--, pythonOlder
--, pythonRelaxDepsHook
--, thelogrus
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  gitlike-commands,
-+  paho-mqtt,
-+  poetry-core,
-+  pyaml,
-+  pydantic,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  thelogrus,
- }:
- 
- buildPythonPackage rec {
-@@ -25,17 +26,11 @@ buildPythonPackage rec {
-     hash = "sha256-vL4EzeU+8nUPyLR22MJtLhknWF4DWMo49EKvkIqIWhA=";
+diff --git a/pkgs/by-name/ha/ha-mqtt-discoverable-cli/package.nix b/pkgs/by-name/ha/ha-mqtt-discoverable-cli/package.nix
+index 2087a5f41038..c4d79845398d 100644
+--- a/pkgs/by-name/ha/ha-mqtt-discoverable-cli/package.nix
++++ b/pkgs/by-name/ha/ha-mqtt-discoverable-cli/package.nix
+@@ -15,11 +15,11 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-miFlrBmxVuIJjpsyYnbQt+QAGSrS4sHlJpCmxouM2Wc=";
    };
  
--  pythonRelaxDeps = [
--    "pyaml"
--  ];
-+  pythonRelaxDeps = [ "pyaml" ];
+-  nativeBuildInputs = with python3.pkgs; [
++  build-system = with python3.pkgs; [
+     poetry-core
+   ];
  
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3.pkgs; [
+     ha-mqtt-discoverable
+   ];
  
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
- 
-   dependencies = [
-     gitlike-commands
-@@ -48,9 +43,7 @@ buildPythonPackage rec {
-   # Test require a running Mosquitto instance
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "ha_mqtt_discoverable"
--  ];
-+  pythonImportsCheck = [ "ha_mqtt_discoverable" ];
- 
+@@ -33,7 +33,7 @@ python3.pkgs.buildPythonApplication rec {
    meta = with lib; {
-     description = "Python module to create MQTT entities that are automatically discovered by Home Assistant";
+     description = "CLI for creating Home Assistant compatible MQTT entities that will be automatically discovered";
+     homepage = "https://github.com/unixorn/ha-mqtt-discoverable-cli";
+-    changelog = "https://github.com/unixorn/ha-mqtt-discoverable-cli/releases/tag/v0.2.1";
++    changelog = "https://github.com/unixorn/ha-mqtt-discoverable-cli/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+     mainProgram = "hmd";

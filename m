@@ -1,58 +1,52 @@
-From: "Lan Tian" <xuyh0120@outlook.com>
+From: "aftix" <aftix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baidupcs-go: init at 3.9.5
-Date: Sun, 19 May 2024 19:31:11 +0000
-Message-ID: <312973.patch.85ac13b7ef8e@nixpkgs.nixlore.dev>
-In-Reply-To: <312973@nixpkgs.nixlore.dev>
-References: <312973@nixpkgs.nixlore.dev>
+Subject: phpfpm module does not respect config.services.phpfpm.pools.<name>.user
+Date: Sun, 19 May 2024 19:32:40 +0000
+Message-ID: <312974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312973/commits/85ac13b7ef8ed068c0685eb8ca3f166b050fd102
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312974
+X-GitHub-Login: aftix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/baidupcs-go/package.nix | 33 +++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ba/baidupcs-go/package.nix
+### Describe the bug
 
-diff --git a/pkgs/by-name/ba/baidupcs-go/package.nix b/pkgs/by-name/ba/baidupcs-go/package.nix
-new file mode 100644
-index 000000000000..bc02fbf83729
---- /dev/null
-+++ b/pkgs/by-name/ba/baidupcs-go/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  buildGo122Module,
-+  lib,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+buildGo122Module rec {
-+  pname = "baidupcs-go";
-+  version = "3.9.5";
-+  src = fetchFromGitHub {
-+    owner = "qjfoidnh";
-+    repo = "BaiduPCS-Go";
-+    rev = "v${version}";
-+    hash = "sha256-zNodRQzflOOB3hAeq4KbjRFlHQwknVy+4ucipUcoufY=";
-+  };
-+
-+  vendorHash = "sha256-msTlXtidxLTe3xjxTOWCqx/epFT0XPdwGPantDJUGpc=";
-+  doCheck = false;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "Baidu Netdisk commandline client, mimicking Linux shell file handling commands";
-+    homepage = "https://github.com/qjfoidnh/BaiduPCS-Go";
-+    license = lib.licenses.asl20;
-+    mainProgram = "BaiduPCS-Go";
-+  };
-+}
+In [the phpfpm module](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-servers/phpfpm/default.nix), there are the options `user`and `group`  under `services.phpfpm.pools.<name>`. However, the module creates a systemd service for the pool that runs as root, ignoring these options.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create a phpfpm pool using the nixos module on the `nixos-unstable` branch
+2. The resulting service file does not specify `User=`or `Group=`
+
+### Expected behavior
+
+I expect the phpfpm pool services created to run as the configured user and group and not root.
+
+### Additional context
+
+### Notify maintainers
+
+@aanderse
+@drupol
+@Ma27
+@talyz
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.21-hardened1, NixOS, 24.05 (Uakari), 24.05.20240517.4a6b83b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312974

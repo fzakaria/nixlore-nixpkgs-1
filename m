@@ -1,23 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shibboleth-sp: fix build on darwin
-Date: Sun, 19 May 2024 06:46:43 +0000
-Message-ID: <312686.rc1605960282@nixpkgs.nixlore.dev>
-In-Reply-To: <312686.rc1605911288@nixpkgs.nixlore.dev>
-References: <312686@nixpkgs.nixlore.dev> <312686.rc1605911288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.8.0 -> 7.9.0
+Date: Sun, 19 May 2024 06:50:29 +0000
+Message-ID: <312727.r2065005646@nixpkgs.nixlore.dev>
+In-Reply-To: <312727@nixpkgs.nixlore.dev>
+References: <312727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312686#discussion_r1605960282
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312727#pullrequestreview-2065005646
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/shibboleth-sp/default.nix b/pkgs/development/libraries/shibboleth-sp/default.nix
-> @@ -20,7 +24,7 @@ stdenv.mkDerivation rec {
->      "--with-fastcgi"
->    ];
->  
-> -  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.isDarwin) "-std=c++14";
-> +  env.NIX_CFLAGS_COMPILE = if stdenv.isDarwin then "-D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" else "-std=c++14";
+Approved.
 
-`-std=c++14` isn't a valid flag for a c compiler, thus configure fails. removing `env.NIX_CFLAGS_COMPILE` and instead adding `"CXXFLAGS=-std=c++14"` to the `configureFlags` should be sufficient.
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

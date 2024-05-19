@@ -1,38 +1,41 @@
-From: "Craft" <djcraft@gmail.com>
+From: "upidapi" <upidapi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pmbootstrap: 2.2.0 -> 2.3.1
-Date: Sun, 19 May 2024 19:23:29 +0000
-Message-ID: <312969.patch.e889a40276b9@nixpkgs.nixlore.dev>
-In-Reply-To: <312969@nixpkgs.nixlore.dev>
-References: <312969@nixpkgs.nixlore.dev>
+Subject: imhex doesn't work on wayland
+Date: Sun, 19 May 2024 19:28:23 +0000
+Message-ID: <312970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312969/commits/e889a40276b9063055a378b7865efd70a1194d73
-X-GitHub-Login: crftbt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312970
+X-GitHub-Login: upidapi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating buildPythonApplication to python3Packages and adding nativeBuildInputs for setuptools
----
- pkgs/tools/misc/pmbootstrap/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Running imhex on wayland causes it to instantly crash
 
-diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
-index f92e10cbb065..4077092e36a0 100644
---- a/pkgs/tools/misc/pmbootstrap/default.nix
-+++ b/pkgs/tools/misc/pmbootstrap/default.nix
-@@ -1,9 +1,12 @@
--{ stdenv, lib, git, openssl, buildPythonApplication, pytestCheckHook, ps
-+{ stdenv, lib, git, openssl, python3Packages, pytestCheckHook, ps
- , fetchPypi, fetchFromGitLab, sudo }:
- 
--buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "pmbootstrap";
-   version = "2.3.1";
-+  pythonproject = true;
-+
-+  nativeBuildInputs = with python3Packages; [ setuptools ];
- 
-   src = fetchFromGitLab {
-     owner = "postmarketos";
+### Terminal output:
+```
+[nix-shell:~]$ imhex
+[21:16:04] [INFO]  [main | Main]               Welcome to ImHex 1.33.2!
+[21:16:04] [INFO]  [main | Main]               Compiled using commit Unknown@Unknown
+[21:16:04] [INFO]  [main | Main]               Running on Linux 6.6.30 #1-NixOS SMP PREEMPT_DYNAMIC Thu May  2 14:32:50 UTC 2024 (x86_64)
+[21:16:04] [FATAL] [main | Main]               Failed to initialize GLFW!
+```
+
+### Steps To Reproduce
+1. nix-shell -p imhex
+2. imhex
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240515.33d1e75`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/0qd773b63yg8435w8hpm13zqz7iipcbs-source`
+```
+
+@kashw2 @cafkafk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312970

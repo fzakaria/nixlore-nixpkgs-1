@@ -1,40 +1,43 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libwpe-fdo: Remove webkitgtk maintainers from meta
-Date: Sun, 19 May 2024 17:48:19 +0000
-Message-ID: <312948.patch.61fad9b2c32f@nixpkgs.nixlore.dev>
-In-Reply-To: <312948@nixpkgs.nixlore.dev>
-References: <312948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lan-mouse: 0.7.3 -> 0.8.0
+Date: Sun, 19 May 2024 17:50:23 +0000
+Message-ID: <312949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312948/commits/61fad9b2c32feb58e4836b44c37d56116f6dd895
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312949
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WebkitGTK no longer uses this.
----
- pkgs/development/libraries/libwpe/fdo.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libwpe/fdo.nix b/pkgs/development/libraries/libwpe/fdo.nix
-index 3e2fada38c32..d54d9706cbd1 100644
---- a/pkgs/development/libraries/libwpe/fdo.nix
-+++ b/pkgs/development/libraries/libwpe/fdo.nix
-@@ -11,7 +11,6 @@
- , libxkbcommon
- , libGL
- , libX11
--, webkitgtk
-  }:
- 
- stdenv.mkDerivation rec {
-@@ -48,7 +47,7 @@ stdenv.mkDerivation rec {
-     description = "Freedesktop.org backend for WPE WebKit";
-     license = licenses.bsd2;
-     homepage = "https://wpewebkit.org";
--    maintainers = webkitgtk.meta.maintainers ++ (with maintainers; [ matthewbauer ]);
-+    maintainers = with maintainers; [ matthewbauer ];
-     platforms = platforms.linux;
-   };
- }
+Release: https://github.com/feschber/lan-mouse/releases/tag/v0.8.0
+
+## Things done
+
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/312949
+base-commit: 8036f1ffa7c94d49d40523e14bce8ceb70a20fed

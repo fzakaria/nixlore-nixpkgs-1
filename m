@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-bin: link native-messaging-hosts to correct location
-Date: Sun, 19 May 2024 16:55:41 +0000
-Message-ID: <303562.rc1606068315@nixpkgs.nixlore.dev>
-In-Reply-To: <303562.rc1562621304@nixpkgs.nixlore.dev>
-References: <303562@nixpkgs.nixlore.dev> <303562.rc1562621304@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 19:43:34 +0000
+Message-ID: <303562.rc1606091599@nixpkgs.nixlore.dev>
+In-Reply-To: <303562.rc1562597580@nixpkgs.nixlore.dev>
+References: <303562@nixpkgs.nixlore.dev> <303562.rc1562597580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562#discussion_r1606068315
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562#discussion_r1606091599
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +            ${lib.optionalString (nativeMessagingHosts != []) "--run \"mkdir -p ~/.mozilla/native-messaging-hosts\""} \
 > +            ${lib.concatMapStringsSep " " (ext: "--run \"ln -sfLt ~/.mozilla/native-messaging-hosts ${ext}/lib/mozilla/native-messaging-hosts/*\"") nativeMessagingHosts} \
 
-lndir is by default not in PATH and if we use that, we need to properly clean up the directories to not leave stale files behind.
+Can we limit it to firefox-bin, then? Less stuff creating random junk in home directory, the better.

@@ -1,47 +1,69 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] juju: 3.3.0 -> 3.3.5
-Date: Sun, 19 May 2024 13:29:42 +0000
-Message-ID: <312897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] juju: 3.3.0 -> 3.3.5
+Date: Sun, 19 May 2024 13:29:43 +0000
+Message-ID: <312897.patch.0af7ef7e4f3b@nixpkgs.nixlore.dev>
+In-Reply-To: <312897@nixpkgs.nixlore.dev>
+References: <312897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312897/commits/0af7ef7e4f3b3a21706edd669bdf5b627af4e25b
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/juju/default.nix | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312897
-base-commit: f9256de8281f2ccd04985ac5c30d8f69aefadbe8
+diff --git a/pkgs/applications/networking/juju/default.nix b/pkgs/applications/networking/juju/default.nix
+index 1a914a065b09..8780e74a73e8 100644
+--- a/pkgs/applications/networking/juju/default.nix
++++ b/pkgs/applications/networking/juju/default.nix
+@@ -1,25 +1,38 @@
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ lib, fetchFromGitHub, buildGoModule, installShellFiles, testers, juju }:
+ 
+ buildGoModule rec {
+   pname = "juju";
+-  version = "3.3.0";
++  version = "3.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "juju";
+     repo = "juju";
+-    rev = "juju-${version}";
+-    sha256 = "sha256-8VSSTeN4a1zvMi4L4dR3q+kWKgYq8Jg1jDvFjEBD7jI=";
++    rev = "v${version}";
++    hash = "sha256-sp4KLRKII1oEmdbCHzs5fbE/68NbKrHE3bxO14byYFk=";
+   };
+ 
+-  vendorHash = "sha256-3hZywUpJe6g8IujbK0hcp12S6OKswLj/YYJGuPG06Es=";
+-
+-  # Disable tests because it attempts to use a mongodb instance
+-  doCheck = false;
++  vendorHash = "sha256-a50W9V1xxmItHS2DZkkXYEZ7I6aJxDo1+IriOlMPDyw=";
+ 
+   subPackages = [
+     "cmd/juju"
+   ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  # Disable tests because it attempts to use a mongodb instance
++  doCheck = false;
++
++  postInstall = ''
++    for file in etc/bash_completion.d/*; do
++      installShellCompletion --bash "$file"
++    done
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = juju;
++    command = "HOME=\"$(mktemp -d)\" juju --version";
++  };
++
+   meta = with lib; {
+     description = "Open source modelling tool for operating software in the cloud";
+     homepage = "https://juju.is";

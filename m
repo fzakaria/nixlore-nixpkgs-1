@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bLuka" <bLuka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] munin: 2.0.75 -> 2.0.76
-Date: Sun, 19 May 2024 00:41:38 +0000
-Message-ID: <312765.patch.46ac1593a810@nixpkgs.nixlore.dev>
-In-Reply-To: <312765@nixpkgs.nixlore.dev>
-References: <312765@nixpkgs.nixlore.dev>
+Subject: Missing package license on unstable: cudaPackages.* are now unfree
+Date: Sun, 19 May 2024 00:47:43 +0000
+Message-ID: <312766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312765/commits/46ac1593a81056913a36585c83453bbbd017fbca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312766
+X-GitHub-Login: bLuka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/munin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Summary**
 
-diff --git a/pkgs/servers/monitoring/munin/default.nix b/pkgs/servers/monitoring/munin/default.nix
-index c86d08cd6871..045fc8f89ac3 100644
---- a/pkgs/servers/monitoring/munin/default.nix
-+++ b/pkgs/servers/monitoring/munin/default.nix
-@@ -3,14 +3,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.0.75";
-+  version = "2.0.76";
-   pname = "munin";
- 
-   src = fetchFromGitHub {
-     owner = "munin-monitoring";
-     repo = "munin";
-     rev = version;
--    sha256 = "sha256-fxjF2CV5SoUTirusGQBpbNu9MYKU5yx+DHS2h0NJoic=";
-+    sha256 = "sha256-9PfIzUObm3Nu2k2TFjbQ3cqIDkPz07ZUczEcfm3bpDc=";
-   };
- 
-   nativeBuildInputs = [
+In order to whitelist CUDA packages license, we currently have to either whitelist CUDA packages one by one, or allow `lib.licenses.unfree` on the whole system.
+
+This is a bit bothersome since there’s a lot of CUDA packages with Nvidia EULA currently with the bare `lib.licenses.unfree` license attached (even though they get proper license match on [search.nixos.org](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=cuda_cccl).
+
+I can’t figure out if the change was intended between `23.11` and `unstable`. For instance, for `cudaPackages.cuda_cccl`:
+- On `23.11`, [it has `lib.licenses.nvidiaCudaRedist`](https://github.com/NixOS/nixpkgs/blob/bacb8503d3a51d9e9b52e52a1ba45e2c380ad07d/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix#L169C49-L171C7)
+- On `unstable`, [it has `lib.licenses.unfree`](https://github.com/NixOS/nixpkgs/blob/4a6b83b05df1a8bd7d99095ec4b4d271f2956b64/pkgs/development/cuda-modules/generic-builders/manifest.nix#L344)
+
+**Proposed change**
+
+I didn’t want to push a PR as I don’t know if it would have side effects to unexpected packages, but I believe we could replace `licenses.unfree` by `licenses.nvidiaCudaRedist` on [`pkgs/development/cuda-modules/generic-builders/manifest.nix:344`](https://github.com/NixOS/nixpkgs/blob/4a6b83b05df1a8bd7d99095ec4b4d271f2956b64/pkgs/development/cuda-modules/generic-builders/manifest.nix#L344).
+
+Would that make sense?
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312766

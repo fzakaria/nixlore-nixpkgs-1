@@ -1,70 +1,44 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] openjump: reformat with `nixfmt-rfc-style`
-Date: Sun, 19 May 2024 08:15:46 +0000
-Message-ID: <312832.patch.9c32070f1f20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] openjump: use `finalAttrs` pattern
+Date: Sun, 19 May 2024 08:15:47 +0000
+Message-ID: <312832.patch.c3ccab0b92ee@nixpkgs.nixlore.dev>
 In-Reply-To: <312832@nixpkgs.nixlore.dev>
 References: <312832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312832/commits/9c32070f1f2090c4d5320b684792213d2cf6316b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312832/commits/c3ccab0b92eec5962449c5469271f5966009d459
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openjump/package.nix | 30 +++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ pkgs/by-name/op/openjump/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/op/openjump/package.nix b/pkgs/by-name/op/openjump/package.nix
-index 003d330cb372..19e79b33ac1b 100644
+index 19e79b33ac1b..76faf889df3f 100644
 --- a/pkgs/by-name/op/openjump/package.nix
 +++ b/pkgs/by-name/op/openjump/package.nix
-@@ -1,6 +1,15 @@
--{ lib, stdenv, fetchurl, unzip, makeWrapper
--, coreutils, gawk, which, gnugrep, findutils
--, jre
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  unzip,
-+  makeWrapper,
-+  coreutils,
-+  gawk,
-+  which,
-+  gnugrep,
-+  findutils,
-+  jre,
+@@ -12,13 +12,13 @@
+   jre,
  }:
  
- stdenv.mkDerivation rec {
-@@ -19,7 +28,10 @@ stdenv.mkDerivation rec {
-     unzip $src -d $out/opt
-   '';
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "openjump";
+   version = "2.2.1";
+   revision = "r5222%5B94156e5%5D";
  
--  nativeBuildInputs = [ makeWrapper unzip ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    unzip
-+  ];
+   src = fetchurl {
+-    url = "mirror://sourceforge/jump-pilot/OpenJUMP/${version}/OpenJUMP-Portable-${version}-${revision}-PLUS.zip";
++    url = "mirror://sourceforge/jump-pilot/OpenJUMP/${finalAttrs.version}/OpenJUMP-Portable-${finalAttrs.version}-${finalAttrs.revision}-PLUS.zip";
+     hash = "sha256-+/AMmD6NDPy+2Gq1Ji5i/QWGU7FOsU+kKsWoNXcx/VI=";
+   };
  
-   installPhase = ''
-     dir=$(echo $out/opt/OpenJUMP-*)
-@@ -27,7 +39,15 @@ stdenv.mkDerivation rec {
-     chmod +x "$dir/bin/oj_linux.sh"
-     makeWrapper "$dir/bin/oj_linux.sh" $out/bin/OpenJump \
-       --set JAVA_HOME ${jre} \
--      --set PATH ${lib.makeBinPath [ coreutils gawk which gnugrep findutils ]}
-+      --set PATH ${
-+        lib.makeBinPath [
-+          coreutils
-+          gawk
-+          which
-+          gnugrep
-+          findutils
-+        ]
-+      }
-   '';
- 
-   meta = {
+@@ -59,4 +59,4 @@ stdenv.mkDerivation rec {
+     platforms = jre.meta.platforms;
+     mainProgram = "OpenJump";
+   };
+-}
++})

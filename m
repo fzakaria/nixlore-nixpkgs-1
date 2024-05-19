@@ -1,66 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] apkleaks: refactor
-Date: Sun, 19 May 2024 19:57:34 +0000
-Message-ID: <312983.patch.25618a3ace33@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] apkleaks: format with nixfmt
+Date: Sun, 19 May 2024 19:57:35 +0000
+Message-ID: <312983.patch.c2440d2f0be3@nixpkgs.nixlore.dev>
 In-Reply-To: <312983@nixpkgs.nixlore.dev>
 References: <312983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312983/commits/25618a3ace3355d7643b744b27be723e726fbbcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312983/commits/c2440d2f0be3d534daadad99cb434d99a8850d29
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/apkleaks/default.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ pkgs/tools/security/apkleaks/default.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/tools/security/apkleaks/default.nix b/pkgs/tools/security/apkleaks/default.nix
-index bc5564cb9fc1..4cd5c926e524 100644
+index 4cd5c926e524..a8be3c4323c8 100644
 --- a/pkgs/tools/security/apkleaks/default.nix
 +++ b/pkgs/tools/security/apkleaks/default.nix
-@@ -7,17 +7,20 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "apkleaks";
-   version = "2.6.2";
--
--  disabled = python3.pythonOlder "3.6";
-+  pyproject = true;
+@@ -1,7 +1,8 @@
+-{ lib
+-, fetchFromGitHub
+-, jadx
+-, python3
++{
++  lib,
++  fetchFromGitHub,
++  jadx,
++  python3,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "dwisiswant0";
--    repo = pname;
-+    repo = "apkleaks";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-a7zOowvhV9H91RwNDImN2+ecixY8g3WUotlBQVdmLgA=";
-+    hash = "sha256-a7zOowvhV9H91RwNDImN2+ecixY8g3WUotlBQVdmLgA=";
+ python3.pkgs.buildPythonApplication rec {
+@@ -16,9 +17,7 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-a7zOowvhV9H91RwNDImN2+ecixY8g3WUotlBQVdmLgA=";
    };
  
--  propagatedBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3.pkgs; [
+-  build-system = with python3.pkgs; [
+-    setuptools
+-  ];
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+   dependencies = with python3.pkgs; [
      jadx
-     pyaxmlparser
-     setuptools
-@@ -26,12 +29,15 @@ python3.pkgs.buildPythonApplication rec {
+@@ -29,9 +28,7 @@ python3.pkgs.buildPythonApplication rec {
    # Project has no tests
    doCheck = false;
  
--  pythonImportsCheck = [ "apkleaks" ];
-+  pythonImportsCheck = [
-+    "apkleaks"
-+  ];
+-  pythonImportsCheck = [
+-    "apkleaks"
+-  ];
++  pythonImportsCheck = [ "apkleaks" ];
  
    meta = with lib; {
      description = "Scanning APK file for URIs, endpoints and secrets";
-     homepage = "https://github.com/dwisiswant0/apkleaks";
--    license = with licenses; [ asl20 ];
-+    changelog = "https://github.com/dwisiswant0/apkleaks/releases/tag/v${version}";
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "apkleaks";
-   };

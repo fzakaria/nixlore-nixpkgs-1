@@ -1,15 +1,15 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: man-pages (Darwin)
-Date: Sun, 19 May 2024 16:24:39 +0000
-Message-ID: <312797.c2119292089@nixpkgs.nixlore.dev>
-In-Reply-To: <312797@nixpkgs.nixlore.dev>
-References: <312797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bombsquad: add coffeeispower maintainer
+Date: Sun, 19 May 2024 16:27:32 +0000
+Message-ID: <312915.merged.1716136052@nixpkgs.nixlore.dev>
+In-Reply-To: <312915@nixpkgs.nixlore.dev>
+References: <312915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312797#issuecomment-2119292089
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312915
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep that works!
+Merged into master as 23e46d7bdde6c2e048d490e1de0fb9391034cf6c.

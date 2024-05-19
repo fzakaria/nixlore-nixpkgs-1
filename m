@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] apptainer, singularity: refactor defaultPath substitution
-Date: Sun, 19 May 2024 15:46:03 +0000
-Message-ID: <306716.rc1606057525@nixpkgs.nixlore.dev>
-In-Reply-To: <306716.patch.2ab024029523@nixpkgs.nixlore.dev>
-References: <306716@nixpkgs.nixlore.dev> <306716.patch.2ab024029523@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 15:50:51 +0000
+Message-ID: <306716.rc1606058261@nixpkgs.nixlore.dev>
+In-Reply-To: <306716.rc1606057525@nixpkgs.nixlore.dev>
+References: <306716@nixpkgs.nixlore.dev> <306716.rc1606057525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306716#discussion_r1606057525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306716#discussion_r1606058261
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        }
 > +    '') sourceFilesWithDefaultPaths}
 
-This is a bit involved and will eventually require refactoring... I think at this point we really should consider switching from templating to `__structuredAttrs`.
+This will assign our new "default paths" a higher priority than the FHS (`/usr/bin`) paths?

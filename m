@@ -1,15 +1,15 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uhdm 1.82 -> 1.83; surelog 1.82 -> 1.83
-Date: Sun, 19 May 2024 23:49:57 +0000
-Message-ID: <311846.c2119457410@nixpkgs.nixlore.dev>
-In-Reply-To: <311846@nixpkgs.nixlore.dev>
-References: <311846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: remove package
+Date: Sun, 19 May 2024 23:53:16 +0000
+Message-ID: <311888.merged.1716162796@nixpkgs.nixlore.dev>
+In-Reply-To: <311888@nixpkgs.nixlore.dev>
+References: <311888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311846#issuecomment-2119457410
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311888
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hzeller sorry for the lack of replies/reviews on my side. I haven't been using this so I'm probably not the best person to review PRs for it. I would support you being the maintainer instead of me.
+Merged into master as 7d96a91911107d61674aace50670c3fdd8429b7b.

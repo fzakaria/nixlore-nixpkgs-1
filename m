@@ -1,31 +1,30 @@
-From: "Tiago Dinis" <tiagodinis33@proton.me>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bombsquad: add coffeeispower maintainer
-Date: Sun, 19 May 2024 14:51:23 +0000
-Message-ID: <312915.patch.f497bacfa0e1@nixpkgs.nixlore.dev>
-In-Reply-To: <312915@nixpkgs.nixlore.dev>
-References: <312915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
+Date: Sun, 19 May 2024 14:51:35 +0000
+Message-ID: <312900.rc1606047882@nixpkgs.nixlore.dev>
+In-Reply-To: <312900.patch.d5315ba2feab@nixpkgs.nixlore.dev>
+References: <312900@nixpkgs.nixlore.dev> <312900.patch.d5315ba2feab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312915/commits/f497bacfa0e1f689927215e5d82ec39e44bab7f5
-X-GitHub-Login: coffeeispower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#discussion_r1606047882
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bombsquad/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  preFixup = ''
+> +    wrapProgram $out/bin/IMSProg_database_update \
+> +      --suffix PATH : "${lib.makeBinPath [ gnome.zenity wget ]}"
+> +  '';
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
-index 5fee9d25a6c8..0813d02525aa 100644
---- a/pkgs/by-name/bo/bombsquad/package.nix
-+++ b/pkgs/by-name/bo/bombsquad/package.nix
-@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
-       mit
-       unfree
-     ];
--    maintainers = with lib.maintainers; [ syedahkam ];
-+    maintainers = with lib.maintainers; [ syedahkam coffeeispower ];
-     mainProgram = "bombsquad";
-     platforms = lib.platforms.linux;
-   };
+```suggestion
+  meta = with lib; {
+    changelog = "https://github.com/bigbigmdm/IMSProg/releases/tag/v${version}";
+```

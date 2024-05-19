@@ -1,13 +1,13 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/loki: skip config validation when it's impossible to validate
-Date: Sun, 19 May 2024 02:57:29 +0000
-Message-ID: <312785.rc1605933902@nixpkgs.nixlore.dev>
-In-Reply-To: <312785.patch.100c1501e12b@nixpkgs.nixlore.dev>
-References: <312785@nixpkgs.nixlore.dev> <312785.patch.100c1501e12b@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 03:00:18 +0000
+Message-ID: <312785.rc1605934075@nixpkgs.nixlore.dev>
+In-Reply-To: <312785.rc1605933902@nixpkgs.nixlore.dev>
+References: <312785@nixpkgs.nixlore.dev> <312785.rc1605933902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312785#discussion_r1605933902
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312785#discussion_r1605934075
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +                 # To work around this, we simply skip it when extraFlags is not empty.
 > +                 if cfg.extraFlag == []
 
-This doesn't eval, I think it should be `extraFlags`
+oh whoops, sorry

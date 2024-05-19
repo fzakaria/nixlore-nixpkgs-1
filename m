@@ -1,15 +1,15 @@
-From: "MyGitHubBlueberry" <MyGitHubBlueberry@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pywal16: init at 3.5.3
-Date: Sun, 19 May 2024 07:37:36 +0000
-Message-ID: <312684.c2119136690@nixpkgs.nixlore.dev>
-In-Reply-To: <312684@nixpkgs.nixlore.dev>
-References: <312684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.foobot-async: refactor
+Date: Sun, 19 May 2024 08:21:05 +0000
+Message-ID: <312736.merged.1716106865@nixpkgs.nixlore.dev>
+In-Reply-To: <312736@nixpkgs.nixlore.dev>
+References: <312736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312684#issuecomment-2119136690
-X-GitHub-Login: MyGitHubBlueberry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312736
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Qyriad, thank you, all done.
+Merged into master as 0c42b4708e4526e47cc8682476bd3d715e65932b.

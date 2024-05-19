@@ -1,29 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llmx: init at 0.0.21a0
-Date: Sun, 19 May 2024 18:11:25 +0000
-Message-ID: <312953.rc1606078774@nixpkgs.nixlore.dev>
-In-Reply-To: <312953.patch.37a42999fc81@nixpkgs.nixlore.dev>
-References: <312953@nixpkgs.nixlore.dev> <312953.patch.37a42999fc81@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.occ-core
+Date: Sun, 19 May 2024 18:11:35 +0000
+Message-ID: <312955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312953#discussion_r1606078774
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312955
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llmx/default.nix b/pkgs/development/python-modules/llmx/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-OEo6wIaDTktzAsP0rOmhxjFSHygTR/EpcRI6AXsu+6M=";
-> +  };
-> +
-> +  disabled = python3Packages.pythonOlder "3.9";
+### Steps To Reproduce
 
-```suggestion
-  disabled = pythonOlder "3.9";
+Steps to reproduce the behavior:
+1. `nix-build '<nixpkgs>' -A pythonocc-core`
+
+### Build log
 ```
+CMake Error at CMakeLists.txt:150 (find_package):
+  Could not find a configuration file for package "OpenCASCADE" that is
+  compatible with requested version "7.6.2".
+
+  The following configuration files were considered but not accepted:
+
+    /nix/store/sfjfl0vbv207b024638wn8xgbnwrg0nz-opencascade-occt-7.8.1/lib/cmake/opencascade/OpenCASCADEConfig.cmake, version: 7.8.1
+```
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@gebner
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/312955

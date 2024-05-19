@@ -1,49 +1,164 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qqmusic: init at 1.1.5
-Date: Sun, 19 May 2024 18:34:29 +0000
-Message-ID: <312961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qqmusic: init at 1.1.7
+Date: Sun, 19 May 2024 18:34:30 +0000
+Message-ID: <312961.patch.e7ce805987b8@nixpkgs.nixlore.dev>
+In-Reply-To: <312961@nixpkgs.nixlore.dev>
+References: <312961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312961/commits/e7ce805987b885b4d58db07a4cedfd63a4dfd528
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tencent QQ music is a music streaming service in China.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qq/qqmusic/package.nix | 139 ++++++++++++++++++++++++++++
+ 1 file changed, 139 insertions(+)
+ create mode 100644 pkgs/by-name/qq/qqmusic/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312961
-base-commit: c6ce9eaf37c240495d41d8e3b0cb5427e9f598c8
+diff --git a/pkgs/by-name/qq/qqmusic/package.nix b/pkgs/by-name/qq/qqmusic/package.nix
+new file mode 100644
+index 000000000000..4faa34fd83a4
+--- /dev/null
++++ b/pkgs/by-name/qq/qqmusic/package.nix
+@@ -0,0 +1,139 @@
++{
++  fetchurl,
++  stdenv,
++  autoPatchelfHook,
++  makeWrapper,
++  lib,
++  makeDesktopItem,
++  copyDesktopItems,
++  dpkg,
++  # QQ Music dependencies
++  alsa-lib,
++  at-spi2-atk,
++  at-spi2-core,
++  cairo,
++  cups,
++  dbus,
++  expat,
++  gdk-pixbuf,
++  glib,
++  gtk3,
++  libdbusmenu,
++  libglvnd,
++  libpulseaudio,
++  mesa,
++  nspr,
++  nss,
++  pango,
++  pciutils,
++  udev,
++  xorg,
++}:
++################################################################################
++# Mostly based on qqmusic-bin package from AUR:
++# https://aur.archlinux.org/packages/qqmusic-bin
++################################################################################
++stdenv.mkDerivation (finalAttrs: {
++  pname = "qqmusic";
++  version = "1.1.7";
++  src = fetchurl {
++    url = "https://dldir1.qq.com/music/clntupate/linux/qqmusic_${finalAttrs.version}_amd64.deb";
++    hash = "sha256-NPJHH7VwTzdNY87jFh28GaPjT7kRMweGI/XTOBAzM5E=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
++    copyDesktopItems
++    dpkg
++  ];
++
++  buildInputs = [
++    alsa-lib
++    at-spi2-atk
++    at-spi2-core
++    cairo
++    cups
++    dbus
++    expat
++    gdk-pixbuf
++    glib
++    gtk3
++    libdbusmenu
++    libglvnd
++    libpulseaudio
++    mesa
++    nspr
++    nss
++    pango
++    pciutils
++    udev
++    xorg.libX11
++    xorg.libxcb
++    xorg.libXcomposite
++    xorg.libXcursor
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXi
++    xorg.libXrandr
++    xorg.libXrender
++    xorg.libXScrnSaver
++    xorg.libXtst
++  ];
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    dpkg -x $src .
++
++    runHook postUnpack
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r opt/qqmusic $out/opt
++    cp -r usr/* $out/
++
++    rm -rf $out/opt/swiftshader
++    ln -sf ${libglvnd}/lib $out/opt/swiftshader
++
++    mkdir -p $out/bin
++    makeWrapper $out/opt/qqmusic $out/bin/qqmusic \
++      --argv0 "qqmusic" \
++      --add-flags "--no-sandbox" \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "qqmusic";
++      desktopName = "QQMusic";
++      exec = "qqmusic %U";
++      terminal = false;
++      icon = "qqmusic";
++      startupWMClass = "qqmusic";
++      comment = "Tencent QQMusic";
++      categories = [ "AudioVideo" ];
++      extraConfig = {
++        "Name[zh_CN]" = "QQ音乐";
++        "Name[zh_TW]" = "QQ音乐";
++        "Comment[zh_CN]" = "腾讯QQ音乐";
++        "Comment[zh_TW]" = "腾讯QQ音乐";
++      };
++    })
++  ];
++
++  meta = {
++    maintainers = with lib.maintainers; [ xddxdd ];
++    description = "Tencent QQ Music";
++    homepage = "https://y.qq.com/";
++    platforms = [ "x86_64-linux" ];
++    license = lib.licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})

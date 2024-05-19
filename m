@@ -1,15 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.dask: 2024.5.0 -> 2024.5.1
-Date: Sun, 19 May 2024 22:54:20 +0000
-Message-ID: <312515.c2119385882@nixpkgs.nixlore.dev>
-In-Reply-To: <312515@nixpkgs.nixlore.dev>
-References: <312515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-scarlett-gui: fix path of alsactl
+Date: Sun, 19 May 2024 23:28:17 +0000
+Message-ID: <312526.merged.1716161297@nixpkgs.nixlore.dev>
+In-Reply-To: <312526@nixpkgs.nixlore.dev>
+References: <312526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312515#issuecomment-2119385882
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It hasn't landed yet: https://nixpk.gs/pr-tracker.html?pr=311751
+Merged into master as 43598839ff447fc2e37cdb15a304f7aee7d3bd56.

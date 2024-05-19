@@ -1,31 +1,21 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gmic-qt: build from Git source to avoid mutable tarball
-Date: Sun, 19 May 2024 23:18:15 +0000
-Message-ID: <312997.rc1606121531@nixpkgs.nixlore.dev>
-In-Reply-To: <312997.patch.5678aa05216e@nixpkgs.nixlore.dev>
-References: <312997@nixpkgs.nixlore.dev> <312997.patch.5678aa05216e@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 23:19:22 +0000
+Message-ID: <312997.r2065162380@nixpkgs.nixlore.dev>
+In-Reply-To: <312997@nixpkgs.nixlore.dev>
+References: <312997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312997#discussion_r1606121531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312997#pullrequestreview-2065162380
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gm/gmic-qt/package.nix b/pkgs/by-name/gm/gmic-qt/package.nix
-> @@ -107,24 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
->        gimp-plugin = gimpPlugins.gmic;
->        inherit cimg gmic;
->      };
-> -
-> -    updateScript = writeShellScript "gmic-qt-update-script" ''
+> Unclear to me why cimg was not needed in buildInputs before, but it is now.
 
-We should still have an update script because as-is nix-update and nixpkgs-update/r-ryantm will have a hard time finding updates both due to the lack of GitHub upstream releases (rather than just tags) and the fact that the tags have weird version strings. Maybe something like this?
+The tarball also includes `CImg.h` and now it no longer does, hence the need for the build input
 
-```nix
-    updateScript = nix-update-script {
-      extraArgs = [ "--version-regex" "^v\\.(.*)" ];
-    };
-```
+I do still hate that the build system requires more than just the header and shared object for libgmic (although it _does_ also use both and still links to it...), but this looks like a reasonable enough hack (I hate having to use the bespoke tarballs anyway... only trouble for `gmic` package itself is the stdlib has a bootstrap problem so we still have to download that prebuilt header which could change too)
 
-Also please remove the now-unused arguments from the top of the file
+I left one comment but otherwise this looks good, thank you!

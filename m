@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Johann Wagner" <johann@wagnerdevelopment.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] librenms: 23.9.1 -> 24.7.0
-Date: Sun, 19 May 2024 05:14:15 +0000
-Message-ID: <312805.patch.659f0556b370@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/librenms: Adding db seed to have admin role
+Date: Sun, 19 May 2024 05:14:16 +0000
+Message-ID: <312805.patch.cde2ec33131f@nixpkgs.nixlore.dev>
 In-Reply-To: <312805@nixpkgs.nixlore.dev>
 References: <312805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312805/commits/659f0556b370c537d572d0c8da13f3d3206f356f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312805/commits/cde2ec33131fcfe5d27eef6a48102f1390871ac4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/librenms/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/librenms.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/servers/monitoring/librenms/default.nix b/pkgs/servers/monitoring/librenms/default.nix
-index 9405bc54b4dc..7e3a8002b89c 100644
---- a/pkgs/servers/monitoring/librenms/default.nix
-+++ b/pkgs/servers/monitoring/librenms/default.nix
-@@ -24,16 +24,16 @@ let
-   phpPackage = php82.withExtensions ({ enabled, all }: enabled ++ [ all.memcached ]);
- in phpPackage.buildComposerProject rec {
-   pname = "librenms";
--  version = "23.9.1";
-+  version = "24.7.0";
+diff --git a/nixos/tests/librenms.nix b/nixos/tests/librenms.nix
+index 5a32b62e1409..14035a01ce87 100644
+--- a/nixos/tests/librenms.nix
++++ b/nixos/tests/librenms.nix
+@@ -50,6 +50,9 @@ in
+         API_USER_NAME=api
+         API_TOKEN=${api_token} # random md5 hash
  
-   src = fetchFromGitHub {
-     owner = "librenms";
-     repo = pname;
-     rev = "${version}";
--    sha256 = "sha256-glcD9AhxkvMmGo/7/RhQFeOtvHJ4pSiEFxaAjeVrTaI=";
-+    sha256 = "sha256-XAtIm1YVmDhf2JjSiLDPGYhXRTL9lDQxDX+4//skC8Q=";
-   };
- 
--  vendorHash = "sha256-s6vdGfM7Ehy1bbkB44EQaHBBvTkpVw9yxhVsc/O8dHc=";
-+  vendorHash = "sha256-adPBPmm4BDUEY/BGsvghWGc38SbcFxsnDwLfvX6SjvQ=";
- 
-   php = phpPackage;
- 
++        # seeding database to get the admin roles
++        ${pkgs.librenms}/artisan db:seed --force --no-interaction
++
+         # we don't need to know the password, it just has to exist
+         API_USER_PASS=$(${pkgs.pwgen}/bin/pwgen -s 64 1)
+         ${pkgs.librenms}/artisan user:add $API_USER_NAME -r admin -p $API_USER_PASS

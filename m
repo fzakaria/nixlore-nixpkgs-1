@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python311Packages.keras: 3.2.1 -> 3.3.3
-Date: Sun, 19 May 2024 20:25:32 +0000
-Message-ID: <312985.c2119350094@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 20:26:01 +0000
+Message-ID: <312985.c2119350183@nixpkgs.nixlore.dev>
 In-Reply-To: <312985@nixpkgs.nixlore.dev>
 References: <312985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985#issuecomment-2119350094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985#issuecomment-2119350183
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312985` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 312985` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  38 packages marked as broken and skipped:
+  36 packages marked as broken and skipped:
 
 - python311Packages.cleanlab
 - python311Packages.cleanlab.dist
@@ -52,8 +52,6 @@ Result of `nixpkgs-review pr 312985` run on aarch64-darwin [1](https://github.co
 - python311Packages.trfl.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist
-- tts
-- tts.dist
 
   4 packages built:
 

@@ -1,47 +1,80 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imsprog: init at 1.4.1
-Date: Sun, 19 May 2024 13:36:42 +0000
-Message-ID: <312900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imsprog: init at 1.4.1
+Date: Sun, 19 May 2024 13:36:43 +0000
+Message-ID: <312900.patch.d5315ba2feab@nixpkgs.nixlore.dev>
+In-Reply-To: <312900@nixpkgs.nixlore.dev>
+References: <312900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900/commits/d5315ba2feab584b6a32df62677c5ddab779bd04
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/im/imsprog/package.nix | 55 +++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/im/imsprog/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/312900
-base-commit: 006572f406eedca0d4b857dbf74eff0e61e39d95
+diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
+new file mode 100644
+index 000000000000..0e618c3d078a
+--- /dev/null
++++ b/pkgs/by-name/im/imsprog/package.nix
+@@ -0,0 +1,55 @@
++{ lib, stdenv, fetchFromGitHub, cmake, makeWrapper, pkg-config, bash, libusb1, qt5, wget, zenity }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "imsprog";
++  version = "1.4.1";
++
++  src = fetchFromGitHub {
++    owner = "bigbigmdm";
++    repo = "IMSProg";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-eF6TGlFEnMgMw1i/sfuXIRzNySVZe7UTKVHSIqJ+cUs=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++    pkg-config
++    qt5.wrapQtAppsHook
++    qt5.qttools
++  ];
++
++  buildInputs = [
++    bash # for patching the shebang in bin/IMSProg_database_update
++    libusb1
++    qt5.qtbase
++    qt5.qtwayland
++  ];
++
++  # change default hardcoded path for chip database file, udev rules et al
++  postPatch = ''
++    while IFS= read -r -d "" file ; do
++      substituteInPlace "$file" \
++        --replace-quiet '/usr/bin/' "$out/bin/" \
++        --replace-quiet '/usr/lib/' "$out/lib/" \
++        --replace-quiet '/usr/share/' "$out/share/"
++    done < <(grep --files-with-matches --null --recursive '/usr/' .)
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/IMSProg_database_update \
++      --prefix PATH : "${lib.makeBinPath [ wget zenity ]}"
++  '';
++
++  meta = {
++    changelog = "https://github.com/bigbigmdm/IMSProg/releases/tag/v${finalAttrs.version}";
++    description = "A free I2C EEPROM programmer tool for CH341A device";
++    homepage = "https://github.com/bigbigmdm/IMSProg";
++    license = with lib.licenses; [ gpl3Plus gpl2Plus lgpl21Only ];
++    mainProgram = "IMSProg";
++    maintainers = with lib.maintainers; [ wucke13 ];
++    platforms = lib.platforms.unix;
++  };
++})

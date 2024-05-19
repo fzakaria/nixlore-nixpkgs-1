@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cachix: 1.7 -> 1.7.3
-Date: Sun, 19 May 2024 11:36:29 +0000
-Message-ID: <312433.c2119203463@nixpkgs.nixlore.dev>
+Date: Sun, 19 May 2024 11:42:58 +0000
+Message-ID: <312433.c2119205696@nixpkgs.nixlore.dev>
 In-Reply-To: <312433@nixpkgs.nixlore.dev>
 References: <312433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312433#issuecomment-2119203463
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312433#issuecomment-2119205696
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small correction. Apparently this is not a channel blocker like I said before, sorry about the FUD.
+Master builds with 1.7.3. I'm making a release.

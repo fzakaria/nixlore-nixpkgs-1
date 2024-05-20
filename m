@@ -1,52 +1,83 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.nosejs: drop
-Date: Mon, 20 May 2024 15:24:52 +0000
-Message-ID: <313163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.nosejs: drop
+Date: Mon, 20 May 2024 15:24:53 +0000
+Message-ID: <313163.patch.432bbca403fc@nixpkgs.nixlore.dev>
+In-Reply-To: <313163@nixpkgs.nixlore.dev>
+References: <313163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313163/commits/432bbca403fcbbe5dd10542e58ab393cf665b438
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nosejs has been removed since it has not been maintained for 15 years and there are no dependent packages
-
-## Description of changes
-
-part of https://github.com/NixOS/nixpkgs/issues/311054
-https://pypi.org/project/NoseJS/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nosejs has been removed since it has not been maintained for 15 years
+and there are no dependent packages
 ---
+ .../python-modules/nosejs/default.nix         | 29 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/nosejs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313163
-base-commit: 760e2cf44d99845f87d7ef99e7955bf4d0d2a076
+diff --git a/pkgs/development/python-modules/nosejs/default.nix b/pkgs/development/python-modules/nosejs/default.nix
+deleted file mode 100644
+index 782673d4e498..000000000000
+--- a/pkgs/development/python-modules/nosejs/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, nose
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "nosejs";
+-  version = "0.9.4";
+-
+-  src = fetchPypi {
+-    pname = "NoseJS";
+-    inherit version;
+-    sha256 = "0qrhkd3sga56qf6k0sqyhwfcladwi05gl6aqmr0xriiq1sgva5dy";
+-  };
+-
+-  nativeCheckInputs = [ nose ];
+-
+-  checkPhase = ''
+-    nosetests -v
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://pypi.org/project/NoseJS/";
+-    description = "A Nose plugin for integrating JavaScript tests into a Python test suite";
+-    license = licenses.free;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 69a78d27314c..0ef656d1187d 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -298,6 +298,7 @@ mapAliases ({
+   net2grid = gridnet; # add 2022-04-22
+   nghttp2 = throw "in 1.52.0 removed deprecated python bindings."; # added 2023-06-08
+   ninja-python = ninja; # add 2022-08-03
++  nosejs = throw "nosejs has been removed since it has not been maintained for 15 years and there are no dependent packages"; # added 2024-05-21
+   nose-cover3 = throw "nose-cover3 has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-02-16
+   nose_progressive = throw "nose_progressive has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; #added 2023-02-21
+   nose_warnings_filters = nose-warnings-filters; # added 2024-01-07
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 786f9d31f722..b2c9581bae2f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8875,8 +8875,6 @@ self: super: with self; {
+ 
+   nose-timer = callPackage ../development/python-modules/nose-timer { };
+ 
+-  nosejs = callPackage ../development/python-modules/nosejs { };
+-
+   nose-pattern-exclude = callPackage ../development/python-modules/nose-pattern-exclude { };
+ 
+   nose-randomly = callPackage ../development/python-modules/nose-randomly { };

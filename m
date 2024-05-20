@@ -1,23 +1,30 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.4 -> 0.7.5
-Date: Mon, 20 May 2024 06:21:56 +0000
-Message-ID: <312938.r2065435541@nixpkgs.nixlore.dev>
-In-Reply-To: <312938@nixpkgs.nixlore.dev>
-References: <312938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bend: init at 0.2.9
+Date: Mon, 20 May 2024 06:30:52 +0000
+Message-ID: <312972.rc1606310948@nixpkgs.nixlore.dev>
+In-Reply-To: <312972.rc1606159304@nixpkgs.nixlore.dev>
+References: <312972@nixpkgs.nixlore.dev> <312972.rc1606159304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312938#pullrequestreview-2065435541
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312972#discussion_r1606310948
+X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/be/bend/package.nix b/pkgs/by-name/be/bend/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  meta = with lib; {
+> +    description =
+> +      "Bend is a massively parallel, high-level programming language.";
+> +    homepage = "https://higherorderco.com/";
+> +    license = licenses.asl20;
+> +    mainProgram = "bend";
+> +    maintainers = with maintainers; [ k3yss ];
+> +    platforms = platforms.linux;
 
-Result of `nixpkgs-review pr 312938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```suggestion
+```
 
-  1 package built:
-
-- catppuccin-gtk
-
-Reviewed-by: dixslyf <dixslyf@users.noreply.github.com>
+It works for me on aarch64-darwin.

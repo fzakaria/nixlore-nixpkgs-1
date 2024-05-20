@@ -1,17 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 2023.12.1+402 -> 2024.04.1+738
-Date: Sun, 19 May 2024 23:30:12 +0000
-Message-ID: <310127.r2065166814@nixpkgs.nixlore.dev>
-In-Reply-To: <310127@nixpkgs.nixlore.dev>
-References: <310127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Ghidra extensions
+Date: Mon, 20 May 2024 02:54:01 +0000
+Message-ID: <310343.c2119572854@nixpkgs.nixlore.dev>
+In-Reply-To: <310343@nixpkgs.nixlore.dev>
+References: <310343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310127#pullrequestreview-2065166814
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310343#issuecomment-2119572854
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The commit message is missing a `:`. Please fetch the patch from the rstudio repo rather than replicating the contents here.
+Updated hash of `src` and fixed up darwin support. LGTM :)

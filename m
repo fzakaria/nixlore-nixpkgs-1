@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-unwrapped: 115.10.2 -> 115.11.0
-Date: Mon, 20 May 2024 05:02:46 +0000
-Message-ID: <313055.patch.ba213c003998@nixpkgs.nixlore.dev>
-In-Reply-To: <313055@nixpkgs.nixlore.dev>
-References: <313055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] golangci-lint: 1.58.1 -> 1.58.2, adopt
+Date: Mon, 20 May 2024 05:10:27 +0000
+Message-ID: <313007.c2119679292@nixpkgs.nixlore.dev>
+In-Reply-To: <313007@nixpkgs.nixlore.dev>
+References: <313007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313055/commits/ba213c00399889fc76a3323206d81da55c84a14e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313007#issuecomment-2119679292
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 313007` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index bb987de7326c..9406928ffba1 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -5,13 +5,13 @@ rec {
- 
-   thunderbird-115 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "115.10.2";
-+    version = "115.11.0";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "e893cba882fe3fba516758b8822fa16a6c5b1f633cd2877a91357255f956be32b55ee671ab8ebc4372f116848d4fb67a2220a673c8d5f3c95952ba266d99cd67";
-+      sha512 = "002f783cff7f2b50d9a29f20061fe55a1f64487b38a18dcb49217c3d7b99c2852af842decbd0347939aaf4c4c73ae66a8b04527ccd1b6db7f87aab402cb84ca1";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+  2 packages built:
+
+- golangci-lint
+- vimPlugins.vim-go

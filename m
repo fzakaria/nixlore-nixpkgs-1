@@ -1,47 +1,24 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] sfml: 2.5.1 -> 2.6.1; csfml: 2.5.2 -> 2.6.1
-Date: Mon, 20 May 2024 10:56:58 +0000
-Message-ID: <312161.c2120205052@nixpkgs.nixlore.dev>
-In-Reply-To: <312161@nixpkgs.nixlore.dev>
-References: <312161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ablog: move to by-name, fix build and update
+Date: Mon, 20 May 2024 14:40:33 +0000
+Message-ID: <312250.r2066375357@nixpkgs.nixlore.dev>
+In-Reply-To: <312250@nixpkgs.nixlore.dev>
+References: <312250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161#issuecomment-2120205052
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312250#pullrequestreview-2066375357
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+Result of `nixpkgs-review pr 312250` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- shadered
+  2 packages built:
 
-  25 packages built:
+- ablog
+- ablog.dist
 
-- EmptyEpsilon
-- antsimulator
-- attract-mode
-- csfml
-- cutecapture
-- dolphin-emu
-- dolphin-emu-primehack
-- extremetuxracer
-- guvcview
-- libretro.dolphin
-- lutris
-- lutris-free
-- marble-marcher-ce
-- mars
-- opendungeons
-- openrw
-- python311Packages.nocturne
-- python311Packages.nocturne.dist
-- python312Packages.nocturne
-- python312Packages.nocturne.dist
-- qstopmotion
-- retroarchFull
-- sfml
-- simplenes
-- vbam
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

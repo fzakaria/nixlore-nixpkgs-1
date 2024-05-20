@@ -1,19 +1,19 @@
-From: "athre0z" <athre0z@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: 2024.1 -> 2024.3
-Date: Mon, 20 May 2024 12:33:45 +0000
-Message-ID: <312499.r2066122860@nixpkgs.nixlore.dev>
-In-Reply-To: <312499@nixpkgs.nixlore.dev>
-References: <312499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dbeaver-bin: install to `$out/opt`, wrap program, add `.desktop` file
+Date: Mon, 20 May 2024 13:03:59 +0000
+Message-ID: <312374.c2120421969@nixpkgs.nixlore.dev>
+In-Reply-To: <312374@nixpkgs.nixlore.dev>
+References: <312374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312499#pullrequestreview-2066122860
-X-GitHub-Login: athre0z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312374#issuecomment-2120421969
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 312374` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not a maintainer, but LGTM + executables work. Didn't test it as a daemon, though.
+  1 package built:
 
-Reviewed-by: athre0z <athre0z@users.noreply.github.com>
+- dbeaver-bin

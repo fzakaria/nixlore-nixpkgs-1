@@ -1,15 +1,19 @@
-From: "loicreynier" <loicreynier@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: add option for driver path
-Date: Mon, 20 May 2024 16:51:13 +0000
-Message-ID: <312253.closed.1716223873@nixpkgs.nixlore.dev>
-In-Reply-To: <312253@nixpkgs.nixlore.dev>
-References: <312253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/simplesamlphp: init
+Date: Mon, 20 May 2024 17:08:21 +0000
+Message-ID: <312251.c2120853480@nixpkgs.nixlore.dev>
+In-Reply-To: <312251@nixpkgs.nixlore.dev>
+References: <312251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312253
-X-GitHub-Login: loicreynier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312251#issuecomment-2120853480
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi,
+
+No worries, you don't annoy me.
+
+Have you tested the module on your own, is it working?

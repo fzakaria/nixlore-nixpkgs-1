@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] famistudio: 4.1.3 -> 4.2.0
-Date: Mon, 20 May 2024 13:05:48 +0000
-Message-ID: <311569.merged.1716210348@nixpkgs.nixlore.dev>
-In-Reply-To: <311569@nixpkgs.nixlore.dev>
-References: <311569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
+Date: Mon, 20 May 2024 13:48:07 +0000
+Message-ID: <311912.c2120500582@nixpkgs.nixlore.dev>
+In-Reply-To: <311912@nixpkgs.nixlore.dev>
+References: <311912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311569
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2120500582
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as defb4aa587ee984b873abe655140924a733e7356.
+@maralorn Thanks! And great communicating, thank you!

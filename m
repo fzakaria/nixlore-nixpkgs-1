@@ -1,67 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.cssselect2: format with nixfmt
-Date: Mon, 20 May 2024 07:36:55 +0000
-Message-ID: <313067.patch.d16fcc59e612@nixpkgs.nixlore.dev>
-In-Reply-To: <313067@nixpkgs.nixlore.dev>
-References: <313067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.gehomesdk: 0.5.27 -> 0.5.28
+Date: Mon, 20 May 2024 07:36:58 +0000
+Message-ID: <313058.c2119855229@nixpkgs.nixlore.dev>
+In-Reply-To: <313058@nixpkgs.nixlore.dev>
+References: <313058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313067/commits/d16fcc59e61215adb8dacac97ce7902ec2032f3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313058#issuecomment-2119855229
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cssselect2/default.nix     | 31 +++++++------------
- 1 file changed, 12 insertions(+), 19 deletions(-)
+Result of `nixpkgs-review pr 313058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/cssselect2/default.nix b/pkgs/development/python-modules/cssselect2/default.nix
-index a281c8801c57..0eabd5ca8323 100644
---- a/pkgs/development/python-modules/cssselect2/default.nix
-+++ b/pkgs/development/python-modules/cssselect2/default.nix
-@@ -1,10 +1,11 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, flit-core
--, pytestCheckHook
--, pythonOlder
--, tinycss2
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  flit-core,
-+  pytestCheckHook,
-+  pythonOlder,
-+  tinycss2,
- }:
- 
- buildPythonPackage rec {
-@@ -23,21 +24,13 @@ buildPythonPackage rec {
-     sed -i '/^addopts/d' pyproject.toml
-   '';
- 
--  build-system = [
--    flit-core
--  ];
-+  build-system = [ flit-core ];
- 
--  dependencies = [
--    tinycss2
--  ];
-+  dependencies = [ tinycss2 ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "cssselect2"
--  ];
-+  pythonImportsCheck = [ "cssselect2" ];
- 
-   meta = with lib; {
-     description = "CSS selectors for Python ElementTree";
+  4 packages built:
+
+- python311Packages.gehomesdk
+- python311Packages.gehomesdk.dist
+- python312Packages.gehomesdk
+- python312Packages.gehomesdk.dist

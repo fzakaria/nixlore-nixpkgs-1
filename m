@@ -1,27 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.groq: init at 0.6.0
-Date: Mon, 20 May 2024 06:51:14 +0000
-Message-ID: <313031.rc1606328338@nixpkgs.nixlore.dev>
-In-Reply-To: <313031.patch.5817a48bc4ea@nixpkgs.nixlore.dev>
-References: <313031@nixpkgs.nixlore.dev> <313031.patch.5817a48bc4ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.azure-storage-file-share: 12.15.0 -> 12.16.0
+Date: Mon, 20 May 2024 06:56:29 +0000
+Message-ID: <312988.c2119796023@nixpkgs.nixlore.dev>
+In-Reply-To: <312988@nixpkgs.nixlore.dev>
+References: <312988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313031#discussion_r1606328338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312988#issuecomment-2119796023
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "Python client library for the Groq API";
-> +    homepage = "https://github.com/groq/groq-python";
-> +    changelog = "https://github.com/groq/groq-python/releases/tag/v${version}";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [];
+Result of `nixpkgs-review pr 312988` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-New packages need a maintainer. Simply add yourself.
+  6 packages built:
+
+- python311Packages.azure-storage-file-share
+- python311Packages.azure-storage-file-share.dist
+- python311Packages.kserve
+- python311Packages.kserve.dist
+- python312Packages.azure-storage-file-share
+- python312Packages.azure-storage-file-share.dist

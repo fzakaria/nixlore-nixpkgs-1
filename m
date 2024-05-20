@@ -1,54 +1,80 @@
-From: "guhou" <guhou@users.noreply.github.com>
+From: "Angus Houston" <angus.houston@lexer.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-credential-1password: Remove package
-Date: Mon, 20 May 2024 04:54:34 +0000
-Message-ID: <313054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-credential-1password: remove package
+Date: Mon, 20 May 2024 04:54:35 +0000
+Message-ID: <313054.patch.931de4bd6fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <313054@nixpkgs.nixlore.dev>
+References: <313054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313054/commits/931de4bd6fb7a97c49ee61421950befd247e92ea
 X-GitHub-Login: guhou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `git-credential-1password`: remove package
-
-It looks like this package no longer exists upstream--the repository owner
-seems to have deleted or renamed their account. I'm not aware of any maintained
-forks of this project, so I think this package is completely dead, and should
-be removed from nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It looks like this package no longer exists upstream--the repository
+owner seems to have deleted or renamed their account. I'm not aware of
+any maintained forks of this project, so I think this package is
+completely dead, and should be removed from nixpkgs.
 ---
+ .../git-credential-1password/default.nix      | 24 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 26 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/git-credential-1password/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-Closes <https://github.com/NixOS/nixpkgs/issues/313034>
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313054
-base-commit: 6d447251d469f44e25ca5b3199976039cad4929e
+diff --git a/pkgs/applications/version-management/git-credential-1password/default.nix b/pkgs/applications/version-management/git-credential-1password/default.nix
+deleted file mode 100644
+index 832698718c3d..000000000000
+--- a/pkgs/applications/version-management/git-credential-1password/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule rec {
+-  pname = "git-credential-1password";
+-  version = "1.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "develerik";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-8qdUOJ0MOk/xVvp3kDuxNRo3lMEJhLeI3Fle0tuZez0=";
+-  };
+-
+-  vendorHash = "sha256-B6BlVnUX4XLT+9EpL63Ht4S8Wo84RsmY99CL+srQfpw=";
+-
+-  meta = with lib; {
+-    description = "A git credential helper for 1Password";
+-    homepage = "https://github.com/develerik/git-credential-1password";
+-    changelog = "https://github.com/develerik/git-credential-1password/releases/tag/v${version}";
+-    license = licenses.isc;
+-    maintainers = [ maintainers.ivankovnatsky ];
+-    mainProgram = "git-credential-1password";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a313f1c88628..ca49ea7496c4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -407,6 +407,7 @@ mapAliases ({
+   ghostwriter = libsForQt5.kdeGear.ghostwriter; # Added 2023-03-18
+   go-dependency-manager = throw "'go-dependency-manager' is unmaintained and the go community now uses 'go.mod' mostly instead"; # Added 2023-10-04
+   gotktrix = throw "'gotktrix' has been removed, as it was broken and unmaintained"; # Added 2023-12-06
++  git-credential-1password = throw "'git-credential-1password' has been removed, as the upstream project is deleted."; # Added 2024-05-20
+   git-subset = throw "'git-subset' has been removed in favor of 'git-filter-repo'"; # Added 2023-01-13
+ 
+   gitAndTools = self // {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3a4f90d2b64..97472985ae7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2332,8 +2332,6 @@ with pkgs;
+ 
+   git-crecord = callPackage ../applications/version-management/git-crecord { };
+ 
+-  git-credential-1password = callPackage ../applications/version-management/git-credential-1password { };
+-
+   git-credential-keepassxc = darwin.apple_sdk_11_0.callPackage ../applications/version-management/git-credential-keepassxc {
+     inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation;
+   };

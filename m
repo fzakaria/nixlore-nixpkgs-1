@@ -1,23 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2024.4.2 -> 2024.5.2
-Date: Mon, 20 May 2024 19:16:05 +0000
-Message-ID: <311871.rc1607170498@nixpkgs.nixlore.dev>
-In-Reply-To: <311871.rc1607159146@nixpkgs.nixlore.dev>
-References: <311871@nixpkgs.nixlore.dev> <311871.rc1607159146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wideriver: init at 1.1.0
+Date: Mon, 20 May 2024 19:53:40 +0000
+Message-ID: <311935.r2066916443@nixpkgs.nixlore.dev>
+In-Reply-To: <311935@nixpkgs.nixlore.dev>
+References: <311935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311871#discussion_r1607170498
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311935#pullrequestreview-2066916443
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-> @@ -19,14 +19,14 @@ let
->  in
->  python.pkgs.buildPythonApplication rec {
->    pname = "esphome";
-> -  version = "2024.4.2";
-> +  version = "2024.5.0";
+Changes requested.
 
-We will, but this release contains breaking changes, so it has to wait.
+Currently, the package is not exposed. Please move it to `pkgs/by-name/wi/wideriver/package.nix`.
+
+(The old way would have been to add the package to `pkgs/top-level/all-packages.nix`, but this pattern is being phased out.)

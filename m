@@ -1,49 +1,52 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webcord-vencord: fix runtime segfault
-Date: Mon, 20 May 2024 20:12:57 +0000
-Message-ID: <313223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webcord-vencord: fix runtime segfault
+Date: Mon, 20 May 2024 20:12:58 +0000
+Message-ID: <313223.patch.bfed80cb51ce@nixpkgs.nixlore.dev>
+In-Reply-To: <313223@nixpkgs.nixlore.dev>
+References: <313223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313223/commits/bfed80cb51cedf1185737dc642a5f28b8afb4098
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #312208.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/webcord-vencord/package.nix | 4 +++-
+ pkgs/top-level/all-packages.nix             | 2 ++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313223
-base-commit: b4450eea3b227e91c5a99bf0d19625bc2aba7120
+diff --git a/pkgs/by-name/we/webcord-vencord/package.nix b/pkgs/by-name/we/webcord-vencord/package.nix
+index 352e372d00ad..2ac078def4ee 100644
+--- a/pkgs/by-name/we/webcord-vencord/package.nix
++++ b/pkgs/by-name/we/webcord-vencord/package.nix
+@@ -1,4 +1,6 @@
+ {
++  # allow overriding electron
++  electron,
+   webcord,
+   substituteAll,
+   lib,
+@@ -6,7 +8,7 @@
+ }:
+ 
+ # nixpkgs-update: no auto update
+-webcord.overrideAttrs (old: {
++(webcord.override { inherit electron; }).overrideAttrs (old: {
+   pname = "webcord-vencord";
+ 
+   patches = (old.patches or [ ]) ++ [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce162c99e57e..b2b02521408c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35429,6 +35429,8 @@ with pkgs;
+ 
+   webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_30; };
+ 
++  webcord-vencord = callPackage ../by-name/we/webcord-vencord/package.nix { electron = electron_29; };
++
+   webex = callPackage ../applications/networking/instant-messengers/webex { };
+ 
+   webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {

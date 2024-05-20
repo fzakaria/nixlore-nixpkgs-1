@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ntpd-rs: 1.1.0 -> 1.1.2; passthru tests; adopt
-Date: Mon, 20 May 2024 20:19:16 +0000
-Message-ID: <313068.merged.1716236356@nixpkgs.nixlore.dev>
-In-Reply-To: <313068@nixpkgs.nixlore.dev>
-References: <313068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 7.1.0 -> 7.1.1
+Date: Mon, 20 May 2024 20:19:40 +0000
+Message-ID: <313060.merged.1716236380@nixpkgs.nixlore.dev>
+In-Reply-To: <313060@nixpkgs.nixlore.dev>
+References: <313060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313060
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7189f1c8e2d3254ee6c19761e1c835b8088b685c.
+Merged into master as 1615d579495e96ee50a77efd1d2e41418773bfbe.

@@ -1,21 +1,15 @@
-From: "fondfinnel" <fondfinnel@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clonehero segfaults on launch
-Date: Mon, 20 May 2024 22:54:18 +0000
-Message-ID: <313012.c2121347991@nixpkgs.nixlore.dev>
-In-Reply-To: <313012@nixpkgs.nixlore.dev>
-References: <313012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zelda64recomp: init at 1.2.2
+Date: Mon, 20 May 2024 22:56:16 +0000
+Message-ID: <313013.c2121349635@nixpkgs.nixlore.dev>
+In-Reply-To: <313013@nixpkgs.nixlore.dev>
+References: <313013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313012#issuecomment-2121347991
-X-GitHub-Login: fondfinnel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313013#issuecomment-2121349635
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh yep, sorry! Looks like it's the same issue, but for the nixos-23.11 release branch and we just never backported the fix. This should fix it: #313149.
-
-Sounds great! 
-
-I must admit my ignorance since I'm still getting used to NixOS. What would be the best method for testing the fix on my end? 
-
-Thanks again @kira-bruneau.
+Yes, I'm seeing it now when enabling amdvlk, it wasn't crashing on the radeon drivers.

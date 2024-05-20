@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-05-17
-Date: Mon, 20 May 2024 09:22:22 +0000
-Message-ID: <313086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux_xanmod: 6.6.30 -> 6.6.31
+Date: Mon, 20 May 2024 09:22:23 +0000
+Message-ID: <313086.patch.29d46eac376b@nixpkgs.nixlore.dev>
+In-Reply-To: <313086@nixpkgs.nixlore.dev>
+References: <313086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313086/commits/29d46eac376b0bae76a6a2593aca1495b1e7baf9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #312923.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1d3e6733771b05b8e0c65fa8d107b04c6ec8d414)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/313086
-base-commit: 5980e560cc0bc476d108d119f1d13d6199099224
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index de33ff75d82f..ee2dfda8f8f1 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -6,8 +6,8 @@ let
+   # NOTE: When updating these, please also take a look at the changes done to
+   # kernel config in the xanmod version commit
+   ltsVariant = {
+-    version = "6.6.30";
+-    hash = "sha256-fQATjYekxV/+24mqyel3bYfgUMN4NhOHR9yyL6L5bl0=";
++    version = "6.6.31";
++    hash = "sha256-Hs2DjNG7mj4qb1P0u7XAgrNizx8oqs1ot563IvRKnhU=";
+     variant = "lts";
+   };
+ 

@@ -1,29 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang_27: init 27.0; erlang_27-rc3: remove
-Date: Mon, 20 May 2024 21:51:28 +0000
-Message-ID: <313173.rc1607326186@nixpkgs.nixlore.dev>
-In-Reply-To: <313173.rc1607063982@nixpkgs.nixlore.dev>
-References: <313173@nixpkgs.nixlore.dev> <313173.rc1607063982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.ale-py: 0.8.1 -> 0.9.0
+Date: Mon, 20 May 2024 21:51:45 +0000
+Message-ID: <313179.c2121270391@nixpkgs.nixlore.dev>
+In-Reply-To: <313179@nixpkgs.nixlore.dev>
+References: <313179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607326186
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313179#issuecomment-2121270391
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17180,7 +17180,7 @@ with pkgs;
->    };
->  
->    inherit (beam.interpreters)
-> -    erlang erlang_27-rc3 erlang_26 erlang_25 erlang_24
-> +    erlang erlang_27 erlang_26 erlang_25 erlang_24
+Result of `nixpkgs-review pr 313179` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please, make the commit removing version `erlang_27-rc3` a discrete commit.
+  2 packages marked as broken and skipped:
 
-It should be titled as:
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
 
-> `erlang_27-rc3: remove`
+  8 packages built:
 
-Then, certify only changes related to the removal of package exist in this commit. Includes package removal and deprecation warning alias.
+- python311Packages.ale-py
+- python311Packages.ale-py.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist

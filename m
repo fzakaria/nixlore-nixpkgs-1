@@ -1,19 +1,31 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware-horizon-client: replace buildFHSEnvChroot with buildFHSEnv
-Date: Mon, 20 May 2024 11:41:38 +0000
-Message-ID: <294108.c2120288575@nixpkgs.nixlore.dev>
-In-Reply-To: <294108@nixpkgs.nixlore.dev>
-References: <294108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
+Date: Mon, 20 May 2024 13:47:36 +0000
+Message-ID: <294504.rc1606805577@nixpkgs.nixlore.dev>
+In-Reply-To: <294504.rc1605799565@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev> <294504.rc1605799565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294108#issuecomment-2120288575
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1606805577
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -79,25 +105,32 @@ let
+> [...]
+> -    env.NIX_CFLAGS_COMPILE = lib.optionalString (olderThan "13") "-I${libxml2.dev}/include/libxml2";
+> +    # libpgcommon.a and libpgport.a contain all paths returned by pg_config and are linked
+> +    # into all binaries. However, almost no binaries actually use those paths. The following
+> +    # flags will remove unused sections from all shared libraries and binaries - including
+> +    # those paths. This avoids a lot of circular dependency problems with different outputs,
+> +    # and allows splitting them cleanly.
+> +    env.CFLAGS = "-fdata-sections -ffunction-sections"
+> +      + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections")
 
-  1 package built:
+> Building with clang on Linux will throw warnings that --gc-sections is not supported.
 
-- vmware-horizon-client
+I didn't get those when trying this time. But `-flto` still achieves the same effect.
+
+In any case.. this doesn't work on darwin, yet, so we still gotta figured that out.

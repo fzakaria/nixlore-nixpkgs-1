@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "simonhammes" <simonhammes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadzinho: 0.5.0 -> 0.6.0
-Date: Mon, 20 May 2024 15:20:46 +0000
-Message-ID: <313117.merged.1716218446@nixpkgs.nixlore.dev>
-In-Reply-To: <313117@nixpkgs.nixlore.dev>
-References: <313117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcfly-fzf: 0.1.2 -> 0.1.3
+Date: Mon, 20 May 2024 15:20:50 +0000
+Message-ID: <313138.r2066456513@nixpkgs.nixlore.dev>
+In-Reply-To: <313138@nixpkgs.nixlore.dev>
+References: <313138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313117
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313138#pullrequestreview-2066456513
+X-GitHub-Login: simonhammes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 760e2cf44d99845f87d7ef99e7955bf4d0d2a076.
+Approved.
+
+Reviewed-by: simonhammes <simonhammes@users.noreply.github.com>

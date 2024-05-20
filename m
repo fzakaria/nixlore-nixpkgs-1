@@ -1,41 +1,17 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.monai: mark `disabled`
-Date: Mon, 20 May 2024 19:37:56 +0000
-Message-ID: <313219.patch.1bd89fb210db@nixpkgs.nixlore.dev>
-In-Reply-To: <313219@nixpkgs.nixlore.dev>
-References: <313219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] errands: 46.1 -> 46.2
+Date: Mon, 20 May 2024 19:53:31 +0000
+Message-ID: <313174.r2066916206@nixpkgs.nixlore.dev>
+In-Reply-To: <313174@nixpkgs.nixlore.dev>
+References: <313174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313219/commits/1bd89fb210dbc5de2ea44dd0870b934a9af85e3a
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313174#pullrequestreview-2066916206
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package uses distutils; should be resolved in upcoming release
----
- pkgs/development/python-modules/monai/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/monai/default.nix b/pkgs/development/python-modules/monai/default.nix
-index 7c6ecf9b3ed6..df1f6d552a7a 100644
---- a/pkgs/development/python-modules/monai/default.nix
-+++ b/pkgs/development/python-modules/monai/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-+, pythonAtLeast
- , ninja
- , ignite
- , numpy
-@@ -14,7 +15,8 @@ buildPythonPackage rec {
-   pname = "monai";
-   version = "1.3.0";
-   format = "setuptools";
--  disabled = pythonOlder "3.8";
-+  # upper bound due to use of `distutils`; remove after next release:
-+  disabled = pythonOlder "3.8" || pythonAtLeast "3.12";
- 
-   src = fetchFromGitHub {
-     owner = "Project-MONAI";
+Reviewed-by: sund3RRR <sund3RRR@users.noreply.github.com>

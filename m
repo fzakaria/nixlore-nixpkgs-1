@@ -1,52 +1,278 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/stalwart-mail: Add test for server version >= 0.7
-Date: Mon, 20 May 2024 10:17:29 +0000
-Message-ID: <313096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/stalwart-mail: Add test for server version >= 0.7
+Date: Mon, 20 May 2024 10:17:30 +0000
+Message-ID: <313096.patch.4c626c52b7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <313096@nixpkgs.nixlore.dev>
+References: <313096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313096/commits/4c626c52b7e07d1827d4a84228d372359791bc22
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Going to add test for stalwart-mail 0.8 beside already implemented test for stalwart-mail_0_6
-
-Continuation of https://github.com/NixOS/nixpkgs/pull/304812
-Fixes https://github.com/NixOS/nixpkgs/issues/303156
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/stalwart-mail.nix | 241 +++++++++++++++++++---------------
+ 1 file changed, 133 insertions(+), 108 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313096
-base-commit: c10fb0df312867b0ae47a580818b317a9ae61f21
+diff --git a/nixos/tests/stalwart-mail.nix b/nixos/tests/stalwart-mail.nix
+index 581090cd70f4..4075b32e2c1f 100644
+--- a/nixos/tests/stalwart-mail.nix
++++ b/nixos/tests/stalwart-mail.nix
+@@ -1,122 +1,147 @@
+ # Rudimentary test checking that the Stalwart email server can:
+ # - receive some message through SMTP submission, then
+ # - serve this message through IMAP.
++{
++  system ? builtins.currentSystem,
++  config ? { },
++  pkgs ? import ../../.. { inherit system config; },
+ 
++  lib ? pkgs.lib,
++}:
+ let
+   certs = import ./common/acme/server/snakeoil-certs.nix;
+   domain = certs.domain;
+-
+-in import ./make-test-python.nix ({ lib, ... }: {
+-  name = "stalwart-mail";
+-
+-  nodes.main = { pkgs, ... }: {
+-    security.pki.certificateFiles = [ certs.ca.cert ];
+-
+-    services.stalwart-mail = {
+-      enable = true;
+-      settings = {
+-        server.hostname = domain;
+-
+-        certificate."snakeoil" = {
+-          cert = "file://${certs.${domain}.cert}";
+-          private-key = "file://${certs.${domain}.key}";
+-        };
+-
+-        server.tls = {
+-          certificate = "snakeoil";
++  makeTest = import ./make-test-python.nix;
++  mkTestName =
++    pkg: "${pkg.pname}_${pkg.version}";
++  stalwartPackages = {
++    inherit (pkgs) stalwart-mail_0_6 stalwart-mail;
++  };
++  stalwartAtLeast = lib.versionAtLeast;
++  makeStalwartTest =
++    {
++      package,
++      name ? mkTestName package,
++    }:
++    makeTest {
++      inherit name;
++      meta.maintainers = with lib.maintainers; [
++        happysalada pacien onny
++      ];
++
++      nodes.machine = { lib, ... }: {
++
++        security.pki.certificateFiles = [ certs.ca.cert ];
++
++        services.stalwart-mail = {
+           enable = true;
+-          implicit = false;
+-        };
+-
+-        server.listener = {
+-          "smtp-submission" = {
+-            bind = [ "[::]:587" ];
+-            protocol = "smtp";
+-          };
+-
+-          "imap" = {
+-            bind = [ "[::]:143" ];
+-            protocol = "imap";
++          inherit package;
++          settings = {
++            server.hostname = domain;
++
++            # TODO: Remove backwards compatibility as soon as we drop legacy version 0.6.0
++            certificate."snakeoil" = let
++              certPath = if stalwartAtLeast package.version "0.7.0" then "%{file://${certs.${domain}.cert}}%" else "file://${certs.${domain}.cert}";
++              keyPath = if stalwartAtLeast package.version "0.7.0" then "%{file:${certs.${domain}.key}}%" else "file://${certs.${domain}.key}";
++            in {
++              cert = certPath;
++              private-key = keyPath;
++            };
++
++            server.tls = {
++              certificate = "snakeoil";
++              enable = true;
++              implicit = false;
++            };
++
++            server.listener = {
++              "smtp-submission" = {
++                bind = [ "[::]:587" ];
++                protocol = "smtp";
++              };
++
++              "imap" = {
++                bind = [ "[::]:143" ];
++                protocol = "imap";
++              };
++            };
++
++            session.auth.mechanisms = "[plain]";
++            session.auth.directory = "'in-memory'";
++            storage.directory = "in-memory";
++
++            session.rcpt.directory = "'in-memory'";
++            queue.outbound.next-hop = "'local'";
++
++            directory."in-memory" = {
++              type = "memory";
++              # TODO: Remove backwards compatibility as soon as we drop legacy version 0.6.0
++              principals = let
++                condition = if stalwartAtLeast package.version "0.7.0" then "class" else "type";
++              in builtins.map (p: p // { ${condition} = "individual"; }) [
++                {
++                  name = "alice";
++                  secret = "foobar";
++                  email = [ "alice@${domain}" ];
++                }
++                {
++                  name = "bob";
++                  secret = "foobar";
++                  email = [ "bob@${domain}" ];
++                }
++              ];
++            };
+           };
+         };
+ 
+-        resolver.public-suffix = [ ];  # do not fetch from web in sandbox
+-
+-        session.auth.mechanisms = "[plain]";
+-        session.auth.directory = "'in-memory'";
+-        storage.directory = "in-memory";
+-
+-        session.rcpt.directory = "'in-memory'";
+-        queue.outbound.next-hop = "'local'";
+-
+-        directory."in-memory" = {
+-          type = "memory";
+-          principals = [
+-            {
+-              type = "individual";
+-              name = "alice";
+-              secret = "foobar";
+-              email = [ "alice@${domain}" ];
+-            }
+-            {
+-              type = "individual";
+-              name = "bob";
+-              secret = "foobar";
+-              email = [ "bob@${domain}" ];
+-            }
+-          ];
+-        };
+-      };
+-    };
++        environment.systemPackages = [
++          (pkgs.writers.writePython3Bin "test-smtp-submission" { } ''
++            from smtplib import SMTP
++
++            with SMTP('localhost', 587) as smtp:
++                smtp.starttls()
++                smtp.login('alice', 'foobar')
++                smtp.sendmail(
++                    'alice@${domain}',
++                    'bob@${domain}',
++                    """
++                        From: alice@${domain}
++                        To: bob@${domain}
++                        Subject: Some test message
++
++                        This is a test message.
++                    """.strip()
++                )
++          '')
++
++          (pkgs.writers.writePython3Bin "test-imap-read" { } ''
++            from imaplib import IMAP4
++
++            with IMAP4('localhost') as imap:
++                imap.starttls()
++                status, [caps] = imap.login('bob', 'foobar')
++                assert status == 'OK'
++                imap.select()
++                status, [ref] = imap.search(None, 'ALL')
++                assert status == 'OK'
++                [msgId] = ref.split()
++                status, msg = imap.fetch(msgId, 'BODY[TEXT]')
++                assert status == 'OK'
++                assert msg[0][1].strip() == b'This is a test message.'
++          '')
++        ];
+ 
+-    environment.systemPackages = [
+-      (pkgs.writers.writePython3Bin "test-smtp-submission" { } ''
+-        from smtplib import SMTP
+-
+-        with SMTP('localhost', 587) as smtp:
+-            smtp.starttls()
+-            smtp.login('alice', 'foobar')
+-            smtp.sendmail(
+-                'alice@${domain}',
+-                'bob@${domain}',
+-                """
+-                    From: alice@${domain}
+-                    To: bob@${domain}
+-                    Subject: Some test message
+-
+-                    This is a test message.
+-                """.strip()
+-            )
+-      '')
+-
+-      (pkgs.writers.writePython3Bin "test-imap-read" { } ''
+-        from imaplib import IMAP4
+-
+-        with IMAP4('localhost') as imap:
+-            imap.starttls()
+-            status, [caps] = imap.login('bob', 'foobar')
+-            assert status == 'OK'
+-            imap.select()
+-            status, [ref] = imap.search(None, 'ALL')
+-            assert status == 'OK'
+-            [msgId] = ref.split()
+-            status, msg = imap.fetch(msgId, 'BODY[TEXT]')
+-            assert status == 'OK'
+-            assert msg[0][1].strip() == b'This is a test message.'
+-      '')
+-    ];
+-  };
+-
+-  testScript = /* python */ ''
+-    main.wait_for_unit("stalwart-mail.service")
+-    main.wait_for_open_port(587)
+-    main.wait_for_open_port(143)
++      };
+ 
+-    main.succeed("test-smtp-submission")
+-    main.succeed("test-imap-read")
+-  '';
++      testScript = ''
++        start_all()
++        machine.wait_for_unit("stalwart-mail.service")
++        machine.wait_for_open_port(587)
++        machine.wait_for_open_port(143)
+ 
+-  meta = {
+-    maintainers = with lib.maintainers; [ happysalada pacien ];
+-  };
+-})
++        machine.succeed("test-smtp-submission")
++        machine.succeed("test-imap-read")
++      '';
++    };
++in
++lib.mapAttrs (_: package: makeStalwartTest { inherit package; }) stalwartPackages

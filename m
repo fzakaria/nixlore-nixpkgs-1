@@ -1,15 +1,19 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removal request: git-credential-1password
-Date: Mon, 20 May 2024 05:57:12 +0000
-Message-ID: <313034.closed.1716184632@nixpkgs.nixlore.dev>
-In-Reply-To: <313034@nixpkgs.nixlore.dev>
-References: <313034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mailchecker: 6.0.4 -> 6.0.5
+Date: Mon, 20 May 2024 05:59:13 +0000
+Message-ID: <312982.r2065406785@nixpkgs.nixlore.dev>
+In-Reply-To: <312982@nixpkgs.nixlore.dev>
+References: <312982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313034
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312982#pullrequestreview-2065406785
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

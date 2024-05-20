@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] erlang_27: init 27.0; erlang_27-rc3: remove
-Date: Mon, 20 May 2024 17:50:00 +0000
-Message-ID: <313173.rc1607078447@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 17:51:16 +0000
+Message-ID: <313173.rc1607079716@nixpkgs.nixlore.dev>
 In-Reply-To: <313173.rc1607063982@nixpkgs.nixlore.dev>
 References: <313173@nixpkgs.nixlore.dev> <313173.rc1607063982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607078447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607079716
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    erlang erlang_27-rc3 erlang_26 erlang_25 erlang_24
 > +    erlang erlang_27 erlang_26 erlang_25 erlang_24
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix#L338
+In retrospect, likely `erlang_27-rc3` should have been tagged to `erlang_edge` (for pre-releases). And `erlang` should have been tagged to latest release.

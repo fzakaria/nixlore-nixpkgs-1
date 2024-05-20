@@ -1,28 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tenv: update description, homepage, add official maintainers
-Date: Mon, 20 May 2024 14:29:37 +0000
-Message-ID: <312885.rc1606858001@nixpkgs.nixlore.dev>
-In-Reply-To: <312885.patch.ce7af5f4b48f@nixpkgs.nixlore.dev>
-References: <312885@nixpkgs.nixlore.dev> <312885.patch.ce7af5f4b48f@nixpkgs.nixlore.dev>
+Subject: Re: clonehero segfaults on launch
+Date: Mon, 20 May 2024 14:52:10 +0000
+Message-ID: <313012.c2120622520@nixpkgs.nixlore.dev>
+In-Reply-To: <313012@nixpkgs.nixlore.dev>
+References: <313012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312885#discussion_r1606858001
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313012#issuecomment-2120622520
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
-> @@ -38,9 +38,9 @@ buildGoModule rec {
->  
->    meta = {
->      changelog = "https://github.com/tofuutils/tenv/releases/tag/v${version}";
-> -    description = "A version manager for OpenTofu, Terraform and Terragrunt written in Go";
-> +    description = "OpenTofu, Terraform, Terragrunt and Atmos version manager, written in Go.";
->      homepage = "https://github.com/tofuutils/tenv";
-
-```suggestion
-    homepage = "https://tofuutils.github.io/tenv";
-```
-
-Since you have a dedicated homepage now?
+Oh yep, sorry! Looks like it's the same issue, but for the nixos-23.11 release branch and we just never backported the fix. This should fix it: https://github.com/NixOS/nixpkgs/pull/313149.

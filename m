@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.10.0 -> 7.12.2
-Date: Mon, 20 May 2024 20:05:58 +0000
-Message-ID: <312447.r2066932747@nixpkgs.nixlore.dev>
-In-Reply-To: <312447@nixpkgs.nixlore.dev>
-References: <312447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
+Date: Mon, 20 May 2024 20:06:35 +0000
+Message-ID: <312426.rc1607219347@nixpkgs.nixlore.dev>
+In-Reply-To: <312426.rc1606103135@nixpkgs.nixlore.dev>
+References: <312426@nixpkgs.nixlore.dev> <312426.rc1606103135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312447#pullrequestreview-2066932747
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#discussion_r1607219347
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/st/stackql/package.nix b/pkgs/by-name/st/stackql/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildShortCommitSHA=${src.rev}"
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildDate=2024-05-15T07:51:52Z" # date of commit hash
+> +    "-X stackql/internal/stackql/planbuilder.PlanCacheEnabled=true"
+> +  ];
+> +
+> +  # Don't run checks because of the following failure in sandbox
+> +  # --- FAIL: TestSelectComputeDisksOrderByCrtTmstpAsc (0.01s)
+> +  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+
+then we don't need `doCheck = false` ?

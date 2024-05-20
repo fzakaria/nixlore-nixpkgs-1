@@ -1,40 +1,82 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.freud: init at 3.0.0
-Date: Mon, 20 May 2024 08:33:10 +0000
-Message-ID: <313079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.rowan: init at 1.3.0
+Date: Mon, 20 May 2024 08:33:11 +0000
+Message-ID: <313079.patch.06b2f7730a0a@nixpkgs.nixlore.dev>
+In-Reply-To: <313079@nixpkgs.nixlore.dev>
+References: <313079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313079/commits/06b2f7730a0a744099ddccabee2b568a57c3b063
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/313079
-base-commit: aaf984bcdefae97ffa79f93da4f31193639e29f5
+ .../python-modules/rowan/default.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rowan/default.nix
+
+diff --git a/pkgs/development/python-modules/rowan/default.nix b/pkgs/development/python-modules/rowan/default.nix
+new file mode 100644
+index 000000000000..b6217b8b5f46
+--- /dev/null
++++ b/pkgs/development/python-modules/rowan/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, pytestCheckHook
++, scipy
++, numpy
++}:
++
++buildPythonPackage rec {
++  pname = "rowan";
++  version = "1.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "glotzerlab";
++    repo = "rowan";
++    rev = "v${version}";
++    hash = "sha256-klIqyX04w1xYmYtAbLF5jwpcJ83oKOaENboxyCL70EY=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    scipy
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  pythonImportsCheck = [ "rowan" ];
++
++  meta = with lib; {
++    description = "A Python package for working with quaternions";
++    homepage = "https://github.com/glotzerlab/rowan";
++    changelog = "https://github.com/glotzerlab/rowan/blob/${src.rev}/ChangeLog.rst";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ doronbehar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 455b2ddbff3b..8f2ff46e5f79 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13412,6 +13412,8 @@ self: super: with self; {
+ 
+   rova = callPackage ../development/python-modules/rova { };
+ 
++  rowan = callPackage ../development/python-modules/rowan { };
++
+   rpcq = callPackage ../development/python-modules/rpcq { };
+ 
+   rpdb = callPackage ../development/python-modules/rpdb { };

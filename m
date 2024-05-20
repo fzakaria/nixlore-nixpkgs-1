@@ -1,15 +1,15 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvimpager
-Date: Mon, 20 May 2024 22:08:09 +0000
-Message-ID: <313134.c2121295734@nixpkgs.nixlore.dev>
-In-Reply-To: <313134@nixpkgs.nixlore.dev>
-References: <313134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htcondor: fix build
+Date: Mon, 20 May 2024 22:08:10 +0000
+Message-ID: <313235.c2121295758@nixpkgs.nixlore.dev>
+In-Reply-To: <313235@nixpkgs.nixlore.dev>
+References: <313235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313134#issuecomment-2121295734
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313235#issuecomment-2121295758
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KiaraGrouwstra  this will be fixed by  #313251.
+@ofborg eval

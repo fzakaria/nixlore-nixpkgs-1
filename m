@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "EwuUwe" <EwuUwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl: backport to replace expiring certs
-Date: Mon, 20 May 2024 08:29:59 +0000
-Message-ID: <312851.merged.1716193799@nixpkgs.nixlore.dev>
-In-Reply-To: <312851@nixpkgs.nixlore.dev>
-References: <312851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parabolic: 2023.12.0 -> 2024.5.0
+Date: Mon, 20 May 2024 08:30:32 +0000
+Message-ID: <312967.r2065675860@nixpkgs.nixlore.dev>
+In-Reply-To: <312967@nixpkgs.nixlore.dev>
+References: <312967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312851
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312967#pullrequestreview-2065675860
+X-GitHub-Login: EwuUwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f91f3d66f16164af61c96af938fe2c884300332b.
+Approved.
+
+Tested basic functionality, LGTM
+
+Reviewed-by: EwuUwe <EwuUwe@users.noreply.github.com>

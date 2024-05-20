@@ -1,15 +1,19 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
-Date: Mon, 20 May 2024 13:48:07 +0000
-Message-ID: <311912.c2120500582@nixpkgs.nixlore.dev>
-In-Reply-To: <311912@nixpkgs.nixlore.dev>
-References: <311912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
+Date: Mon, 20 May 2024 14:07:03 +0000
+Message-ID: <311763.r2066306074@nixpkgs.nixlore.dev>
+In-Reply-To: <311763@nixpkgs.nixlore.dev>
+References: <311763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2120500582
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763#pullrequestreview-2066306074
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn Thanks! And great communicating, thank you!
+Approved.
+
+Looks good!  The change to propagation means it's possibly a breaking change, which is currently only allowed in staging, so I'll merge this there.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

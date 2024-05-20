@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tenv: update description, homepage, add official maintainers
-Date: Mon, 20 May 2024 13:32:13 +0000
-Message-ID: <312885.c2120471381@nixpkgs.nixlore.dev>
-In-Reply-To: <312885@nixpkgs.nixlore.dev>
-References: <312885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.05.07.08.02.stable_02 -> 0.2024.05.14.08.01.stable_04
+Date: Mon, 20 May 2024 13:32:37 +0000
+Message-ID: <312888.c2120472088@nixpkgs.nixlore.dev>
+In-Reply-To: <312888@nixpkgs.nixlore.dev>
+References: <312888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312885#issuecomment-2120471381
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312888#issuecomment-2120472088
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean, no, what's your motivation for adding two people at once? I've never seen such a modification.
+#312279 Already exists

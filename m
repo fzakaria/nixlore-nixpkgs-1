@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minetest: 5.8.0 -> 5.8.1-android
+Subject: [PATCH 1/1] minetestserver: 5.8.0 -> 5.8.1-android
 Date: Mon, 20 May 2024 00:28:16 +0000
-Message-ID: <313015.patch.9daa6281620b@nixpkgs.nixlore.dev>
-In-Reply-To: <313015@nixpkgs.nixlore.dev>
-References: <313015@nixpkgs.nixlore.dev>
+Message-ID: <313016.patch.b214e3164386@nixpkgs.nixlore.dev>
+In-Reply-To: <313016@nixpkgs.nixlore.dev>
+References: <313016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313015/commits/9daa6281620beb3e7394d45fd2997fd488925c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313016/commits/b214e3164386fa08269c79cb12b7d9babf0646a7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
-Date: Mon, 20 May 2024 20:15:56 +0000
-Message-ID: <312426.rc1607232023@nixpkgs.nixlore.dev>
-In-Reply-To: <312426.patch.af9c962bec23@nixpkgs.nixlore.dev>
-References: <312426@nixpkgs.nixlore.dev> <312426.patch.af9c962bec23@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 20:16:20 +0000
+Message-ID: <312426.rc1607232368@nixpkgs.nixlore.dev>
+In-Reply-To: <312426.rc1607232023@nixpkgs.nixlore.dev>
+References: <312426@nixpkgs.nixlore.dev> <312426.rc1607232023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#discussion_r1607232023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#discussion_r1607232368
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-w"
 > +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildMajorVersion=${buildMajorVersion}"
 
-```suggestion
-    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildMajorVersion=${builtins.elemAt (lib.splitVersion version) 0}"
-```
+this is example of inlining

@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: samsung-unified-linux-driver hash mismatch
-Date: Mon, 20 May 2024 02:07:53 +0000
-Message-ID: <312209.closed.1716170873@nixpkgs.nixlore.dev>
-In-Reply-To: <312209@nixpkgs.nixlore.dev>
-References: <312209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/screen: fix assertion to actually execute, by moving it outside of mkIf.
+Date: Mon, 20 May 2024 03:46:22 +0000
+Message-ID: <312210.merged.1716176782@nixpkgs.nixlore.dev>
+In-Reply-To: <312210@nixpkgs.nixlore.dev>
+References: <312210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312209
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312210
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 05b0c4973fe19e0da13d520dbc930424ef26ec89.

@@ -1,31 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yara-x: add myself as additional maintainer
-Date: Mon, 20 May 2024 19:33:32 +0000
-Message-ID: <313215.patch.ea3f18fe96e4@nixpkgs.nixlore.dev>
-In-Reply-To: <313215@nixpkgs.nixlore.dev>
-References: <313215@nixpkgs.nixlore.dev>
+Subject: [Tracking] Improve JDK infrastucture
+Date: Mon, 20 May 2024 19:33:53 +0000
+Message-ID: <313216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313215/commits/ea3f18fe96e4aa0049387f4e059bec871fbd0ba1
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313216
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yara-x/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This issue tracks all the issues and pull requests related to improving the JDK infrastucture on nixpkgs (See
+https://discourse.nixos.org/t/improve-the-jdk-infrastructure-on-nixpkgs/)
 
-diff --git a/pkgs/by-name/ya/yara-x/package.nix b/pkgs/by-name/ya/yara-x/package.nix
-index 18ea5fa58a1a..80789fa99123 100644
---- a/pkgs/by-name/ya/yara-x/package.nix
-+++ b/pkgs/by-name/ya/yara-x/package.nix
-@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://virustotal.github.io/yara-x/";
-     changelog = "https://github.com/VirusTotal/yara-x/releases/tag/v${version}";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ lesuisse ];
-+    maintainers = with lib.maintainers; [ fab lesuisse ];
-     mainProgram = "yr";
-   };
- }
+I will continue to update this issue as new pull requests or issues are created. While discussions should primarily take place on the corresponding issues themselves, feel free to leave a comment here if you believe something relevant
+has been missed.
+
+## Automate JDK version updates
+
+- [x] https://github.com/NixOS/nixpkgs/pull/306616
+  - [x] https://github.com/NixOS/nixpkgs/pull/318742
+- [ ] #301653
+- [x] https://github.com/NixOS/nixpkgs/pull/286267
+  - [x] #313920 
+  - [x] #313923 
+  - [x] #313925 
+  - [x] #313927 
+  - [x] #313928 
+  - [x] #313929
+  - [x] #314377 
+  - [x] #314378 
+  - [x] #314380 
+  - [x] #314381
+
+
+## Remove old/unused JDK derivations
+
+- [ ] https://github.com/NixOS/nixpkgs/pull/310466
+- https://github.com/NixOS/nixpkgs/issues/313208
+- https://github.com/NixOS/nixpkgs/issues/313211
+- https://github.com/NixOS/nixpkgs/issues/313210
+
+## Build OpenJDK
+
+- https://github.com/NixOS/nixpkgs/issues/313209
+- https://github.com/NixOS/nixpkgs/issues/313212
+  -  https://github.com/NixOS/nixpkgs/pull/350736
+- https://github.com/NixOS/nixpkgs/issues/313213
+  - [x] #316300
+- #314873
+
+## Documentation
+
+To be done
+
+---
+
+cc @doronbehar @rjpcasalino @nessdoor @raboof @Infinidoge
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313216

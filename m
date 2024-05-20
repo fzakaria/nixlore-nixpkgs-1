@@ -1,17 +1,17 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpaper: 0.6.0 -> 0.7.0
-Date: Mon, 20 May 2024 22:45:50 +0000
-Message-ID: <313222.r2067161833@nixpkgs.nixlore.dev>
-In-Reply-To: <313222@nixpkgs.nixlore.dev>
-References: <313222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.7.11 -> 1.7.12
+Date: Mon, 20 May 2024 22:54:08 +0000
+Message-ID: <313121.r2067168363@nixpkgs.nixlore.dev>
+In-Reply-To: <313121@nixpkgs.nixlore.dev>
+References: <313121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313222#pullrequestreview-2067161833
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313121#pullrequestreview-2067168363
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: clebs <clebs@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

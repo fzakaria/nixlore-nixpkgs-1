@@ -1,15 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amarok: 2.9.71 -> 3.0.0
-Date: Mon, 20 May 2024 00:35:27 +0000
-Message-ID: <312550.c2119478250@nixpkgs.nixlore.dev>
-In-Reply-To: <312550@nixpkgs.nixlore.dev>
-References: <312550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pybrowserid: Fix on Darwin
+Date: Mon, 20 May 2024 01:29:26 +0000
+Message-ID: <312364.c2119511028@nixpkgs.nixlore.dev>
+In-Reply-To: <312364@nixpkgs.nixlore.dev>
+References: <312364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312550#issuecomment-2119478250
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312364#issuecomment-2119511028
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems something broke :D
+Related to the Zero Hydra Failures issue: #309482

@@ -1,17 +1,15 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not open Mathematica's documentation file
-Date: Mon, 20 May 2024 00:04:17 +0000
-Message-ID: <312742.c2119462231@nixpkgs.nixlore.dev>
-In-Reply-To: <312742@nixpkgs.nixlore.dev>
-References: <312742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-musicfox: 4.4.0 -> 4.4.1
+Date: Mon, 20 May 2024 03:01:47 +0000
+Message-ID: <312756.merged.1716174107@nixpkgs.nixlore.dev>
+In-Reply-To: <312756@nixpkgs.nixlore.dev>
+References: <312756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312742#issuecomment-2119462231
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312756
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on your experiment, the cause of this issue must exist somewhere in the interaction between `kde-open` using `kioclient 6.0.4` and `Mathematica`, though I am unsure whether it is due to incompatibility.
-
-@NixOS/qt-kde Do you have any insights into this behavior?
+Merged into master as 8762fc04eb6c91b4e08ef89a89ad1144e28196f1.

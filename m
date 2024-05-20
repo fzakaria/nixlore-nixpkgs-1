@@ -1,105 +1,49 @@
-From: "Moraxyc" <i@qaq.li>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.symengine: fix build
-Date: Mon, 20 May 2024 17:27:49 +0000
-Message-ID: <313188.patch.a3ca2bbfc4bf@nixpkgs.nixlore.dev>
-In-Reply-To: <313188@nixpkgs.nixlore.dev>
-References: <313188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/loki: Added Loki scalable deployment mode testcase
+Date: Mon, 20 May 2024 17:32:52 +0000
+Message-ID: <313189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313188/commits/a3ca2bbfc4bfb7b7195cc59073d803961374efd2
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313189
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/symengine/default.nix      | 56 ++++++++++++-------
- 1 file changed, 37 insertions(+), 19 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
-index 7d02d2e0c6fd..d59abb27c8d6 100644
---- a/pkgs/development/python-modules/symengine/default.nix
-+++ b/pkgs/development/python-modules/symengine/default.nix
-@@ -1,18 +1,23 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, cython
--, cmake
--, symengine
--, pytest
--, sympy
--, python
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  cython,
-+  cmake,
-+  symengine,
-+  pytest,
-+  sympy,
-+  python,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "symengine";
-   version = "0.11.0";
--  format = "setuptools";
-+
-+  build-system = [ setuptools ];
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "symengine";
-@@ -21,26 +26,39 @@ buildPythonPackage rec {
-     hash = "sha256-uUMcNnynE2itIwc7IGFwxveqLRL8f4dAAcaD6FUWJaY=";
-   };
- 
-+  env = {
-+    SymEngine_DIR = "${symengine}";
-+  };
-+
-+  patches = [
-+    # Distutils has been removed in python 3.12
-+    # See https://github.com/symengine/symengine.py/pull/478
-+    (fetchpatch {
-+      name = "no-distutils.patch";
-+      url = "https://github.com/symengine/symengine.py/pull/478/commits/e72006d5f7425cd50c54b22766e0ed4bcd2dca85.patch";
-+      hash = "sha256-kGJRGkBgxOfI1wf88JwnSztkOYd1wvg62H7wA6CcYEQ=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "\"cmake\"" "\"${cmake}/bin/cmake\"" \
--      --replace "'cython>=0.29.24'" "'cython'"
-+      --replace-fail "\"cmake\"" "\"${lib.getExe' cmake "cmake"}\"" \
-+      --replace-fail "'cython>=0.29.24'" "'cython'"
-+
-+    export PATH=${cython}/bin:$PATH
-   '';
- 
-   nativeBuildUnputs = [ cmake ];
- 
-   buildInputs = [ cython ];
- 
--  nativeCheckInputs = [ pytest sympy ];
--
--  setupPyBuildFlags = [
--    "--symengine-dir=${symengine}/"
--    "--define=\"CYTHON_BIN=${cython}/bin/cython\""
-+  nativeCheckInputs = [
-+    pytest
-+    sympy
-   ];
- 
-   checkPhase = ''
--    mkdir empty
--    cd empty
-+    mkdir empty && cd empty
-     ${python.interpreter} ../bin/test_python.py
-   '';
- 
+Adds a Loki scalable deployment mode testcase to the NixOS tests.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313189
+base-commit: a21deff818f9386c1390625f760760b0ea984bd3

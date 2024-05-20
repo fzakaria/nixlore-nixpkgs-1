@@ -1,79 +1,47 @@
-From: "chiroptical" <chiroptical@gmail.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] erlang_27-rc3: remove
-Date: Mon, 20 May 2024 16:33:05 +0000
-Message-ID: <313173.patch.060707a02152@nixpkgs.nixlore.dev>
-In-Reply-To: <313173@nixpkgs.nixlore.dev>
-References: <313173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] errands: 46.1 -> 46.2
+Date: Mon, 20 May 2024 16:35:06 +0000
+Message-ID: <313174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173/commits/060707a02152528e5e404e1e0f9aa85ccf330e91
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313174
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/27-rc3.nix | 6 ------
- pkgs/top-level/aliases.nix                      | 1 +
- pkgs/top-level/all-packages.nix                 | 2 +-
- pkgs/top-level/beam-packages.nix                | 9 ---------
- 4 files changed, 2 insertions(+), 16 deletions(-)
- delete mode 100644 pkgs/development/interpreters/erlang/27-rc3.nix
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/erlang/27-rc3.nix b/pkgs/development/interpreters/erlang/27-rc3.nix
-deleted file mode 100644
-index 77e59672c156..000000000000
---- a/pkgs/development/interpreters/erlang/27-rc3.nix
-+++ /dev/null
-@@ -1,6 +0,0 @@
--{ mkDerivation }:
--
--mkDerivation {
--  version = "27.0-rc3";
--  sha256 = "sha256-c2DTIqBd7UxpSv84F1cCB9K+MkJb5OwnWSghtewnw/4=";
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ca49ea7496c4..9fd50ff75097 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -341,6 +341,7 @@ mapAliases ({
-   erlangR22 = erlang_22;
-   erlang_23 = throw "erlangR23 has been removed in favor of newer versions."; # added 2023-09-11
-   erlangR23 = erlang_23;
-+  erlang_27-rc3 = throw "erlang_27-rc3 has been removed in favor of erlang_27"; # added 2024-05-20
-   etcd_3_3 = throw "etcd_3_3 has been removed because upstream no longer maintains it"; # Added 2023-09-29
-   etcher = throw "'etcher' has been removed because it depended on an insecure version of Electron"; # Added 2024-03-14
-   eterm = throw "eterm was removed because it is still insecure: https://github.com/mej/Eterm/issues/7"; # Added 2023-09-10
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cbcb5f59bac0..56f3d8410737 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17180,7 +17180,7 @@ with pkgs;
-   };
- 
-   inherit (beam.interpreters)
--    erlang erlang_27-rc3 erlang_27 erlang_26 erlang_25 erlang_24
-+    erlang erlang_27 erlang_26 erlang_25 erlang_24
-     erlang_odbc erlang_javac erlang_odbc_javac
-     elixir elixir_1_16 elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10
-     elixir-ls;
-diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index 392a7ce532f6..dec1a5d734ce 100644
---- a/pkgs/top-level/beam-packages.nix
-+++ b/pkgs/top-level/beam-packages.nix
-@@ -50,15 +50,6 @@ in
-       inherit wxSupport systemdSupport;
-     };
- 
--    erlang_27-rc3 = self.beamLib.callErlang ../development/interpreters/erlang/27-rc3.nix {
--      wxGTK = wxGTK32;
--      parallelBuild = true;
--      autoconf = buildPackages.autoconf269;
--      exdocSupport = true;
--      exdoc = self.packages.erlang_26.ex_doc;
--      inherit wxSupport systemdSupport;
--    };
--
-     erlang_26 = self.beamLib.callErlang ../development/interpreters/erlang/26.nix {
-       wxGTK = wxGTK32;
-       parallelBuild = true;
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313174
+base-commit: 633479572e40312f0b38936a3262a073242a25c2

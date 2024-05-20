@@ -1,15 +1,19 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kde-rounded-corners: support on Plasma 6
-Date: Mon, 20 May 2024 22:42:29 +0000
-Message-ID: <312109.c2121336814@nixpkgs.nixlore.dev>
-In-Reply-To: <312109@nixpkgs.nixlore.dev>
-References: <312109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.05.07.08.02.stable_02 -> 0.2024.05.14.08.01.stable_04
+Date: Mon, 20 May 2024 22:58:45 +0000
+Message-ID: <312279.c2121354103@nixpkgs.nixlore.dev>
+In-Reply-To: <312279@nixpkgs.nixlore.dev>
+References: <312279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312109#issuecomment-2121336814
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312279#issuecomment-2121354103
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review pr 312279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- warp-terminal

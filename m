@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clonehero segfaults on launch
-Date: Mon, 20 May 2024 01:25:22 +0000
-Message-ID: <313012.c2119507372@nixpkgs.nixlore.dev>
-In-Reply-To: <313012@nixpkgs.nixlore.dev>
-References: <313012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bend: init at 0.2.9
+Date: Mon, 20 May 2024 01:39:36 +0000
+Message-ID: <312972.c2119519364@nixpkgs.nixlore.dev>
+In-Reply-To: <312972@nixpkgs.nixlore.dev>
+References: <312972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313012#issuecomment-2119507372
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312972#issuecomment-2119519364
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @syboxez @kira-bruneau
+Result of `nixpkgs-review pr 312972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bend

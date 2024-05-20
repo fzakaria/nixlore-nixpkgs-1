@@ -1,37 +1,53 @@
-From: "bLuka" <bLuka@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing package license on unstable: cudaPackages.* are now unfree
-Date: Mon, 20 May 2024 00:08:12 +0000
-Message-ID: <312766.c2119463944@nixpkgs.nixlore.dev>
-In-Reply-To: <312766@nixpkgs.nixlore.dev>
-References: <312766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zelda64recomp: init at 1.2.2
+Date: Mon, 20 May 2024 00:09:26 +0000
+Message-ID: <313013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312766#issuecomment-2119463944
-X-GitHub-Login: bLuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313013
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the license seems to be correctly using `nvidiaCudaRedist` for `cudaPackages.cuda_cccl` on `nixos-unstable`:
-> 
-> ```
-> $ nix eval --impure --expr '(builtins.getFlake "github:nixos/nixpkgs/nixos-unstable").legacyPackages.x86_64-linux.cudaPackages.cuda_cccl.meta.license'
-> 
-> { deprecated = false; free = false; fullName = "CUDA Toolkit End User License Agreement (EULA)"; redistributable = true; shortName = "CUDA EULA"; url = "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cccl/LICENSE.txt"; }
-> ```
+## Description of changes
 
-Oops! I think I got a bit lost by the sources, thank you for pointing it out!
+Closes https://github.com/NixOS/nixpkgs/issues/310947
 
-I got a bit confused also because I was unable to accept the license using `allowlistedLicenses = with lib.licenses; [ nvidiaCudaRedist ];`
+https://github.com/Zelda64Recomp/Zelda64Recomp
 
-It looks like the reason is because the link contained within the package’s license is different from the original license link:
+Zelda 64: Recompiled is a project that uses [N64: Recompiled](https://github.com/Mr-Wiseguy/N64Recomp) to statically recompile Majora's Mask (and soon Ocarina of Time) into a native port with many new features and enhancements. This project uses [RT64](https://github.com/rt64/rt64) as the rendering engine to provide some of these enhancements.
 
-```
-$ nix eval --impure --expr '(builtins.getFlake "github:nixos/nixpkgs/nixos-unstable").legacyPackages.x86_64-linux.cudaPackages.cuda_cccl.meta.license'
-{ deprecated = false; free = false; fullName = "CUDA Toolkit End User License Agreement (EULA)"; redistributable = true; shortName = "CUDA EULA"; url = "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cccl/LICENSE.txt"; }
+## Things done
 
-$ nix eval --impure --expr '(builtins.getFlake "github:nixos/nixpkgs/nixos-unstable").lib.licenses.nvidiaCudaRedist.url'
-{ deprecated = false; free = false; fullName = "CUDA Toolkit End User License Agreement (EULA)"; redistributable = true; shortName = "CUDA EULA"; url = "https://docs.nvidia.com/cuda/eula/index.html#cuda-toolkit-supplement-license-agreement"; }
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Is the package’s license definition allowing me to properly whitelist `lib.licenses.nvidiaCudaRedist` for all packages?
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313013
+base-commit: 0157c02bf5c109b712e8373e21b516828ca3bed5

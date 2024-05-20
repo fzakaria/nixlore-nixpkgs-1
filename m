@@ -1,15 +1,17 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvimpager
-Date: Mon, 20 May 2024 18:40:47 +0000
-Message-ID: <313134.c2121000107@nixpkgs.nixlore.dev>
-In-Reply-To: <313134@nixpkgs.nixlore.dev>
-References: <313134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] errands: 46.1 -> 46.2
+Date: Mon, 20 May 2024 18:43:08 +0000
+Message-ID: <313174.c2121003596@nixpkgs.nixlore.dev>
+In-Reply-To: <313174@nixpkgs.nixlore.dev>
+References: <313174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313134#issuecomment-2121000107
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313174#issuecomment-2121003596
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To my knowledge the actual functionality of nvimpager is not affected but the default colorscheme in neovim changed and my test depend on it. So a quickfix might be `doCheck=false;` if that is acceptable.
+Think the bot glitched out?
+
+@ofborg build errands

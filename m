@@ -1,69 +1,29 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ms-vscode.cpptools fails with Error: EROFS: read-only file system, chmod
-Date: Mon, 20 May 2024 15:57:54 +0000
-Message-ID: <311425.c2120740684@nixpkgs.nixlore.dev>
-In-Reply-To: <311425@nixpkgs.nixlore.dev>
-References: <311425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: init at 0.7.1
+Date: Mon, 20 May 2024 16:19:57 +0000
+Message-ID: <311433.rc1606985953@nixpkgs.nixlore.dev>
+In-Reply-To: <311433.rc1606760383@nixpkgs.nixlore.dev>
+References: <311433@nixpkgs.nixlore.dev> <311433.rc1606760383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311425#issuecomment-2120740684
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311433#discussion_r1606985953
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor I'm replying to your comment here https://github.com/NixOS/nixpkgs/pull/311695#issuecomment-2117810291
+> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    hash = "sha256-716d7T4nbs/dDS4KVGTADCpLO31U8iq6hDVD+c7Ks1I=";
+> +  };
+> +
+> +  meta = {
+> +    description = "Rust implementation of NearbyShare/QuickShare from Android for Linux";
+> +    homepage = "https://github.com/Martichou/rquickshare";
+> +    changelog = "https://github.com/Martichou/rquickshare/blob/v${version}/CHANGELOG.md";
+> +    license = lib.licenses.agpl3Plus;
 
-I can reproduce this with the following:
+That filename is fine to leave untouched.
 
-```console
-[jkolb@nixos:~/blah]$ nix flake init --template "github:nixvital/flake-templates#cpp-starter-kit"
-[jkolb@nixos:~/blah]$ code .
-```
-
-Attached is the flake I end up with.
-[blah.tar.gz](https://github.com/NixOS/nixpkgs/files/15379146/blah.tar.gz)
-
-My system packages are the following:
-
-```nix
-environment.systemPackages = with pkgs; [
-    cntr # Use with breakpointHook for nixpkg debugging
-    #cmake
-    direnv
-    nix-diff
-    nix-direnv
-    docker-compose
-    gdb
-    #(gdb.override { enableDebuginfod = true; })
-    gitFull
-    gnumake
-    graphviz xdot
-    htop
-    lldb
-    nix-output-monitor
-    pkg-config
-    ripgrep
-    nil
-    rustup
-    zip
-    wget
-    firefox
-    wl-clipboard
-    (vscode-with-extensions.override {
-      vscodeExtensions = with vscode-extensions; [
-#        jnoortheen.nix-ide
-#	vadimcn.vscode-lldb
-#        ms-python.python
-#        ms-azuretools.vscode-docker
-#        ms-vscode-remote.remote-ssh
-        #xaver.clang-format
-#        ms-vscode.cmake-tools
-        ms-vscode.cpptools
-#	ms-vscode.hexeditor
-        #arrterian.nix-env-selector
-#        rust-lang.rust-analyzer
-      ];
-    })
-  ];
-```
+And it's now `Icon=rquickshare %u`, so the icon is broken. You might want to replace that line `Exec=r-...`, not `r-quick-share`

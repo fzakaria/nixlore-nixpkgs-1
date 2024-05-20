@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.msgraph-sdk: 1.2.0 -> 1.4.0
-Date: Sun, 19 May 2024 18:32:18 +0000
-Message-ID: <308697.closed.1716143538@nixpkgs.nixlore.dev>
-In-Reply-To: <308697@nixpkgs.nixlore.dev>
-References: <308697@nixpkgs.nixlore.dev>
+Subject: Re: nim lockfile generation fails: `SIGBUS: Illegal storage access`
+Date: Mon, 20 May 2024 02:44:28 +0000
+Message-ID: <308593.c2119566203@nixpkgs.nixlore.dev>
+In-Reply-To: <308593@nixpkgs.nixlore.dev>
+References: <308593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308697
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308593#issuecomment-2119566203
+X-GitHub-Login: MatrixManAtYrService
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can confirm what @marcusramberg found.  Works on Linux (x86), not on Darwin (arm).

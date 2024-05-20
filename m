@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.trimesh: 4.3.2 -> 4.4.0
-Date: Mon, 20 May 2024 15:16:58 +0000
-Message-ID: <312879.merged.1716218218@nixpkgs.nixlore.dev>
-In-Reply-To: <312879@nixpkgs.nixlore.dev>
-References: <312879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bend: init at 0.2.9
+Date: Mon, 20 May 2024 15:20:52 +0000
+Message-ID: <312972.c2120676798@nixpkgs.nixlore.dev>
+In-Reply-To: <312972@nixpkgs.nixlore.dev>
+References: <312972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312879
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312972#issuecomment-2120676798
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 309dffd6d7a60e1982aca7fec6b88cb89055472f.
+Result of `nixpkgs-review pr 312972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bend

@@ -1,17 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regclient: 0.5.7 -> 0.6.1
-Date: Mon, 20 May 2024 05:44:40 +0000
-Message-ID: <312966.r2065391558@nixpkgs.nixlore.dev>
-In-Reply-To: <312966@nixpkgs.nixlore.dev>
-References: <312966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hvm: 1.0.9 -> 2.0.12
+Date: Mon, 20 May 2024 05:45:05 +0000
+Message-ID: <313053.c2119711281@nixpkgs.nixlore.dev>
+In-Reply-To: <313053@nixpkgs.nixlore.dev>
+References: <313053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312966#pullrequestreview-2065391558
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313053#issuecomment-2119711281
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 313053` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  1 package built:
+
+- hvm

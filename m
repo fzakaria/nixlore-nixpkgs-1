@@ -1,15 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "cig0" <cig0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: add option for driver path
-Date: Mon, 20 May 2024 15:55:27 +0000
-Message-ID: <312253.c2120736538@nixpkgs.nixlore.dev>
-In-Reply-To: <312253@nixpkgs.nixlore.dev>
-References: <312253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: 2.6.1 -> 3.0.4
+Date: Mon, 20 May 2024 16:43:59 +0000
+Message-ID: <312066.c2120816464@nixpkgs.nixlore.dev>
+In-Reply-To: <312066@nixpkgs.nixlore.dev>
+References: <312066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312253#issuecomment-2120736538
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312066#issuecomment-2120816464
+X-GitHub-Login: cig0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one can be probably closed. Thank you @loicreynier for the contribution and for following up on this.
+I'm closing this issue to reduce noise as it is already being tracked in https://github.com/NixOS/nixpkgs/pull/260523

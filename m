@@ -1,67 +1,50 @@
-From: "jshort" <jshort@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eternal-terminal: 6.2.8 -> 6.2.9
-Date: Mon, 20 May 2024 17:25:22 +0000
-Message-ID: <313187.c2120881884@nixpkgs.nixlore.dev>
-In-Reply-To: <313187@nixpkgs.nixlore.dev>
-References: <313187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.symengine: fix build
+Date: Mon, 20 May 2024 17:27:48 +0000
+Message-ID: <313188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313187#issuecomment-2120881884
-X-GitHub-Login: jshort
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313188
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[ 99%] Linking CXX executable etterminal
-[ 99%] Linking CXX executable etserver
-[ 99%] Built target etterminal
-[ 99%] Built target etserver
-[100%] Linking CXX executable et
-[100%] Built target et
-buildPhase completed in 56 seconds
-Running phase: checkPhase
-check flags: SHELL=/nix/store/lp3ginchcanhcj4dgw6yzdgv8bgdkm1v-bash-5.2p26/bin/bash VERBOSE=y test
-Running tests...
-/nix/store/m6r7cw90g4l3clba3fdl3fdvdfkm35gb-cmake-3.29.1/bin/ctest --force-new-ctest-process
-Test project /tmp/nix-build-eternal-terminal-6.2.9.drv-0/source/build
-    Start 1: et-test
-1/1 Test #1: et-test ..........................   Passed  163.40 sec
+## Description of changes
+Fix build (https://hydra.nixos.org/build/259541621)
 
-100% tests passed, 0 tests failed out of 1
+ZHF: #309482
 
-Total Test time (real) = 163.41 sec
-checkPhase completed in 2 minutes 44 seconds
-Running phase: installPhase
-install flags: -j10 SHELL=/nix/store/lp3ginchcanhcj4dgw6yzdgv8bgdkm1v-bash-5.2p26/bin/bash install
-[  1%] Built target generated-code
-[ 13%] Built target et-lib
-[ 18%] Built target HtmCommon
-[ 26%] Built target TerminalCommon
-[ 85%] Built target Catch2
-[ 87%] Built target htmd
-[ 89%] Built target htm
-[ 91%] Built target etserver
-[ 92%] Built target etterminal
-[ 94%] Built target et
-[ 95%] Built target Catch2WithMain
-[100%] Built target et-test
-Install the project...
--- Install configuration: "Release"
--- Installing: /nix/store/2ykvhkr0m3hqv46lczs2xz03gkgdjqd5-eternal-terminal-6.2.9/bin/etserver
--- Installing: /nix/store/2ykvhkr0m3hqv46lczs2xz03gkgdjqd5-eternal-terminal-6.2.9/bin/etterminal
--- Installing: /nix/store/2ykvhkr0m3hqv46lczs2xz03gkgdjqd5-eternal-terminal-6.2.9/bin/et
--- Installing: /nix/store/2ykvhkr0m3hqv46lczs2xz03gkgdjqd5-eternal-terminal-6.2.9/bin/htm
--- Installing: /nix/store/2ykvhkr0m3hqv46lczs2xz03gkgdjqd5-eternal-terminal-6.2.9/bin/htmd
-Running phase: fixupPhase
-checking for references to /private/tmp/nix-build-eternal-terminal-6.2.9.drv-0/ in /nix/store/2ykvhkr0m3hqv46lczs2xz03gkgdjqd5-eternal-terminal-6.2.9...
-patching script interpreter paths in /nix/store/2ykvhkr0m3hqv46lczs2xz03gkgdjqd5-eternal-terminal-6.2.9
-stripping (with command strip and flags -S) in  /nix/store/2ykvhkr0m3hqv46lczs2xz03gkgdjqd5-eternal-terminal-6.2.9/bin
-/nix/store/2ykvhkr0m3hqv46lczs2xz03gkgdjqd5-eternal-terminal-6.2.9
+## Things done
 
- ❯ result/bin/et --version                                                                                                                                         
-et version 6.2.9
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
- ✔  jwshort@LAPTOP  ~/gitworkspaces/nixpkgs/pkgs/tools/networking/eternal-terminal   6.2.9 
- ❯ result/bin/et dev:8080
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313188
+base-commit: d8c7ea7586236e92d505a46701a39a40e79d47b2

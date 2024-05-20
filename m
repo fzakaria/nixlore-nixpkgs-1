@@ -1,57 +1,51 @@
-From: "Norbert Melzer" <timmelzer@gmail.com>
+From: "Luk-ESC" <Luk-ESC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-janitor: init at 0.2.0
-Date: Mon, 20 May 2024 13:35:34 +0000
-Message-ID: <313130.patch.28782d901d52@nixpkgs.nixlore.dev>
-In-Reply-To: <313130@nixpkgs.nixlore.dev>
-References: <313130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prismlauncher: replace mesa-demos with glxinfo
+Date: Mon, 20 May 2024 13:38:25 +0000
+Message-ID: <313131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313130/commits/28782d901d5240d93c59edf4531a29d7093048ed
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313131
+X-GitHub-Login: Luk-ESC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-janitor/package.nix | 32 +++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-janitor/package.nix
+## Description of changes
+Replace mesa-demos with glxinfo.
+See https://github.com/PrismLauncher/PrismLauncher/pull/2426
 
-diff --git a/pkgs/by-name/ni/nix-janitor/package.nix b/pkgs/by-name/ni/nix-janitor/package.nix
-new file mode 100644
-index 000000000000..f12e765fd000
---- /dev/null
-+++ b/pkgs/by-name/ni/nix-janitor/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "nix-janitor";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "nobbz";
-+    repo = "nix-janitor";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-nGtbBNU6xFWXnmL1AaUbSpO0z5Kq2t/Mn8sqwzjNlkE=";
-+  };
-+
-+  cargoHash = "sha256-j3i4c3KjI8ehg42FqbPp+8M15zT9Bu76P4zv8ApUoeA=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/nobbz/nix-janitor";
-+    changelog = "https://github.com/NobbZ/nix-janitor/blob/${version}/CHANGELOG.md";
-+    description = "A tool to clean up old profile generations";
-+    mainProgram = "janitor";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.nobbz ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+cc @minion3665 @Scrumplex @getchoo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313131
+base-commit: baed31da27bbeafc2fa4c98657e327048ca610e9

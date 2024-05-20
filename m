@@ -1,19 +1,15 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Thu, 16 May 2024 17:27:38 +0000
-Message-ID: <287923.r2061298653@nixpkgs.nixlore.dev>
-In-Reply-To: <287923@nixpkgs.nixlore.dev>
-References: <287923@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: freecad, medfile errors
+Date: Mon, 20 May 2024 15:27:57 +0000
+Message-ID: <287922.c2120689757@nixpkgs.nixlore.dev>
+In-Reply-To: <287922@nixpkgs.nixlore.dev>
+References: <287922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#pullrequestreview-2061298653
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287922#issuecomment-2120689757
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly minor changes. Hopefully someone can figure out how to correctly type the serverConfig option.
-
-> in my previous attempt at this https://github.com/NixOS/nixpkgs/pull/278239 i was advised to simply make use of the service from the package, I'm unsure how to do this.
-
-You can do this with `systemd.packages`, though I think the current serviceconfig is fine.
+Intended to close this a bit ago, but completely forgot to. A few flake.lock updates a couple of months ago actually made it start working again. Still pretty unsure to what actually caused the breakage 🤷🏾‍♀️

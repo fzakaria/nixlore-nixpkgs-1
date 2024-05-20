@@ -1,44 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.android-tv-card: 3.7.0 -> 3.7.1
-Date: Mon, 20 May 2024 01:15:40 +0000
-Message-ID: <313029.patch.1daa08edb9b4@nixpkgs.nixlore.dev>
-In-Reply-To: <313029@nixpkgs.nixlore.dev>
-References: <313029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: fix structured attributes support
+Date: Mon, 20 May 2024 01:20:59 +0000
+Message-ID: <313005.c2119504464@nixpkgs.nixlore.dev>
+In-Reply-To: <313005@nixpkgs.nixlore.dev>
+References: <313005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313029/commits/1daa08edb9b4c4cb3e223a89e0093c9d53ef94ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313005#issuecomment-2119504464
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/android-tv-card/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 313005` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
-index 34fc23dfcc88..0e7f86be6baa 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
-@@ -5,18 +5,18 @@
- 
- buildNpmPackage rec {
-   pname = "android-tv-card";
--  version = "3.7.0";
-+  version = "3.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "android-tv-card";
-     rev = version;
--    hash = "sha256-6SwSoFeGS3kzk4jz+vSVb8ENMcSFxaunyTzuPe1kHBI=";
-+    hash = "sha256-+g93NybZreixpXylVqWQvjP0l9Z1x5JbEMC0RDpscBE=";
-   };
- 
-   patches = [ ./dont-call-git.patch ];
- 
--  npmDepsHash = "sha256-QO3IAd7RC8VBa2YjQVn4HUm64mQL86OuAhjJO0Oo94M=";
-+  npmDepsHash = "sha256-oKIDL8BPalkIqtvA68D1YFINgg8qJ2C1KTuAr1IhJjE=";
- 
-   installPhase = ''
-     runHook preInstall
+  1 package marked as broken and skipped:
+
+- naps2
+
+  61 packages built:
+
+- ArchiSteamFarm
+- BeatSaberModManager
+- am2rlauncher
+- audiobookshelf
+- avalonia-ilspy
+- bicep
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- depotdownloader
+- dotnet-outdated
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- git-credential-manager
+- github-runner
+- gitversion
+- ilspycmd
+- jackett
+- jellyfin
+- kavita
+- knossosnet
+- libation
+- lubelogger
+- lumafly
+- marksman
+- mqttmultimeter
+- msbuild
+- nbxplorer
+- netcoredbg
+- networkminer
+- omnisharp-roslyn
+- opentabletdriver
+- openutau
+- pablodraw
+- parabolic
+- pbm
+- pinta
+- pupdate
+- retrospy
+- roslyn
+- roslyn-ls
+- ryujinx
+- scarab
+- slskd
+- technitium-dns-server
+- tone
+- torrentstream

@@ -1,27 +1,16 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghcjs-dom: build on js backend of ghc 9.8
-Date: Mon, 20 May 2024 17:09:17 +0000
-Message-ID: <309650.rc1607034910@nixpkgs.nixlore.dev>
-In-Reply-To: <309650.rc1591549852@nixpkgs.nixlore.dev>
-References: <309650@nixpkgs.nixlore.dev> <309650.rc1591549852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 115.10.1 -> 115.10.2
+Date: Mon, 20 May 2024 17:58:08 +0000
+Message-ID: <309780.c2120932713@nixpkgs.nixlore.dev>
+In-Reply-To: <309780@nixpkgs.nixlore.dev>
+References: <309780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309650#discussion_r1607034910
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309780#issuecomment-2120932713
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  (self: super: {
-> +    ghcjs-base = super.ghcjs-base_0_8_0_0;
-> +  })
-> +
-> +  (self: super: {
-> +    ghcjs-dom-javascript = unmarkBroken super.ghcjs-dom-javascript;
-> +    ghcjs-dom-jsffi = unmarkBroken super.ghcjs-dom-jsffi;
-
-Fixed by the newly merged release of distribution-nixpkgs
+Successfully created backport PR for `release-23.11`:
+- #313194

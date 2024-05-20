@@ -1,15 +1,20 @@
-From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bend
-Date: Mon, 20 May 2024 04:29:55 +0000
-Message-ID: <312527.c2119645595@nixpkgs.nixlore.dev>
-In-Reply-To: <312527@nixpkgs.nixlore.dev>
-References: <312527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blockattack: 2.8.0 -> 2.9.0
+Date: Mon, 20 May 2024 05:50:32 +0000
+Message-ID: <312500.c2119716440@nixpkgs.nixlore.dev>
+In-Reply-To: <312500@nixpkgs.nixlore.dev>
+References: <312500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312527#issuecomment-2119645595
-X-GitHub-Login: jeremyschlatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312500#issuecomment-2119716440
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created a PR to bump hvm to version 2: https://github.com/NixOS/nixpkgs/pull/313053
+Result of `nixpkgs-review pr 312500` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- blockattack
+- blockattack.man

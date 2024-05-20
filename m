@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyperf: 2.6.3 -> 2.7.0
-Date: Mon, 20 May 2024 19:05:24 +0000
-Message-ID: <313203.patch.614986f6065e@nixpkgs.nixlore.dev>
-In-Reply-To: <313203@nixpkgs.nixlore.dev>
-References: <313203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang_27: init 27.0; erlang_27-rc3: remove
+Date: Mon, 20 May 2024 19:07:16 +0000
+Message-ID: <313173.rc1607162668@nixpkgs.nixlore.dev>
+In-Reply-To: <313173.rc1607063982@nixpkgs.nixlore.dev>
+References: <313173@nixpkgs.nixlore.dev> <313173.rc1607063982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313203/commits/614986f6065e06c0c859a53a1988d99359486fe1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607162668
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyperf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17180,7 +17180,7 @@ with pkgs;
+>    };
+>  
+>    inherit (beam.interpreters)
+> -    erlang erlang_27-rc3 erlang_26 erlang_25 erlang_24
+> +    erlang erlang_27 erlang_26 erlang_25 erlang_24
 
-diff --git a/pkgs/development/python-modules/pyperf/default.nix b/pkgs/development/python-modules/pyperf/default.nix
-index 76065f353171..cacc4b2bc6ac 100644
---- a/pkgs/development/python-modules/pyperf/default.nix
-+++ b/pkgs/development/python-modules/pyperf/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyperf";
--  version = "2.6.3";
-+  version = "2.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-l1L+dJwh5GClZLs/Uvwxm4ksYu5hxROLSpu/lK0nVeY=";
-+    hash = "sha256-QgHGYBAy83TpyQDG0lRKL1iRq+3BqW7sDnsjOKYkdYk=";
-   };
- 
-   nativeBuildInputs = [
+To remove package, add an alias:
+
+> erlang_27-rc3 = throw "erlang_27-rc3 has been removed in favor of newer versions."; # added 2024-05-20
+
+To: https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix#L343
+
+You need 3 commits: One for:
+* adding the new erlang version.
+* bumping the erlang tag
+* removing the old version. (Including an alias that warns of package unavailability.) I think, this package should be removed because it is a release candidate, and it is not for an edge tag.

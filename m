@@ -1,64 +1,43 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ntpd-rs: 1.1.0 -> 1.1.2
-Date: Mon, 20 May 2024 07:40:10 +0000
-Message-ID: <313068.patch.6c9a160f7005@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ntpd-rs: inherit nixos test
+Date: Mon, 20 May 2024 07:40:11 +0000
+Message-ID: <313068.patch.f059856d3456@nixpkgs.nixlore.dev>
 In-Reply-To: <313068@nixpkgs.nixlore.dev>
 References: <313068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313068/commits/6c9a160f7005a70a04f1e7e16c1f83dcf5cf65bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313068/commits/f059856d3456a06d0d7824fe01e004f2f2f6dc6f
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pendulum-project/ntpd-rs/compare/v1.1.0...v1.1.2
-
-Changelog: https://github.com/pendulum-project/ntpd-rs/blob/v1.1.2/CHANGELOG.md
 ---
- pkgs/tools/networking/ntpd-rs/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/tools/networking/ntpd-rs/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/tools/networking/ntpd-rs/default.nix b/pkgs/tools/networking/ntpd-rs/default.nix
-index 200338578513..017550a917ec 100644
+index 017550a917ec..9fb2a9b3f6a2 100644
 --- a/pkgs/tools/networking/ntpd-rs/default.nix
 +++ b/pkgs/tools/networking/ntpd-rs/default.nix
-@@ -9,20 +9,20 @@
+@@ -5,6 +5,7 @@
+ , installShellFiles
+ , pandoc
+ , Security
++, nixosTests
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "ntpd-rs";
--  version = "1.1.0";
-+  version = "1.1.2";
+@@ -50,6 +51,12 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "pendulum-project";
-     repo = "ntpd-rs";
-     rev = "v${version}";
--    hash = "sha256-IoTuI0M+stZNUVpaVsf7JR7uHcamSSVDMJxJ+7n5ayA=";
-+    hash = "sha256-0ykJruuyD1Z/QcmrogodNlMZp05ocXIo3wdygB/AnT0=";
-   };
+   outputs = [ "out" "man" ];
  
--  cargoHash = "sha256-iZuDNFy8c2UZUh3J11lEtfHlDFN+qPl4iZg+ps7AenE=";
-+  cargoHash = "sha256-Badq3GYr7BoF8VNGGtKTT4/ksuds1zBcSxx5O3vLbzg=";
- 
--  buildInputs = lib.optionals stdenv.isDarwin ([
-+  buildInputs = lib.optionals stdenv.isDarwin [
-     Security
--  ]);
-+  ];
-   nativeBuildInputs = [ pandoc installShellFiles ];
- 
-   postPatch = ''
-@@ -34,11 +34,9 @@ rustPlatform.buildRustPackage rec {
-     source utils/generate-man.sh
-   '';
- 
--  doCheck = true;
--
-   checkFlags = [
-     # doesn't find the testca
--    "--skip=keyexchange::tests::key_exchange_roundtrip"
-+    "--skip=daemon::keyexchange::tests"
-     # seems flaky?
-     "--skip=algorithm::kalman::peer::tests::test_offset_steering_and_measurements"
-     # needs networking
++  passthru = {
++    tests = {
++      nixos = lib.optionalAttrs stdenv.isLinux nixosTests.ntpd-rs;
++    };
++  };
++
+   meta = with lib; {
+     description = "A full-featured implementation of the Network Time Protocol";
+     homepage = "https://tweedegolf.nl/en/pendulum";

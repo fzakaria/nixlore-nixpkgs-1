@@ -1,143 +1,49 @@
-From: "Thibault Gagnaux" <thibault.gagnaux@bit.admin.ch>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonarlint-ls: init at 3.5.1.75119
-Date: Mon, 20 May 2024 15:15:46 +0000
-Message-ID: <313158.patch.07f5f277e1eb@nixpkgs.nixlore.dev>
-In-Reply-To: <313158@nixpkgs.nixlore.dev>
-References: <313158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.cufflinks: refactor and drop nose
+Date: Mon, 20 May 2024 15:16:02 +0000
+Message-ID: <313159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313158/commits/07f5f277e1eb65e1f26134ddabd894cb1a2d07e7
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313159
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonarlint-ls/package.nix | 118 +++++++++++++++++++++++
- 1 file changed, 118 insertions(+)
- create mode 100644 pkgs/by-name/so/sonarlint-ls/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/so/sonarlint-ls/package.nix b/pkgs/by-name/so/sonarlint-ls/package.nix
-new file mode 100644
-index 000000000000..8382d3b8b270
---- /dev/null
-+++ b/pkgs/by-name/so/sonarlint-ls/package.nix
-@@ -0,0 +1,118 @@
-+{ lib
-+, fetchFromGitHub
-+, jre_headless
-+, maven
-+, jdk17
-+, makeWrapper
-+, writeShellApplication
-+, runCommand
-+, sonarlint-ls
-+, curl
-+, pcre
-+, common-updater-scripts
-+, jq
-+, gnused
-+}:
-+
-+let
-+  mavenJdk17 = maven.override { jdk = jdk17; };
-+in
-+mavenJdk17.buildMavenPackage rec {
-+  pname = "sonarlint-ls";
-+  version = "3.5.1.75119";
-+
-+  src = fetchFromGitHub {
-+    owner = "SonarSource";
-+    repo = "sonarlint-language-server";
-+    rev = version;
-+    hash = "sha256-6tbuX0wUpqbTyM44e7PqZHL0/XjN8hTFCgfzV+qc1m0=";
-+  };
-+
-+  manualMvnArtifacts = [
-+    "org.apache.maven.surefire:surefire-junit-platform:3.1.2"
-+    "org.junit.platform:junit-platform-launcher:1.8.2"
-+  ];
-+
-+  mvnHash = "sha256-ZhAQtpi0wQP8+QPeYaor2MveY+DZ9RPENb3kITnuWd8=";
-+
-+  buildOffline = true;
-+
-+
-+  # disable node and npm module installation because the need network access
-+  # for the tests.
-+  mvnDepsParameters = "-Dskip.installnodenpm=true -Dskip.npm -DskipTests package";
-+
-+  # disable failing tests which either need network access or are flaky
-+  mvnParameters = lib.escapeShellArgs [
-+    "-Dskip.installnodenpm=true"
-+    "-Dskip.npm"
-+    "-Dtest=!LanguageServerMediumTests,
-+    !LanguageServerWithFoldersMediumTests,
-+    !NotebookMediumTests,
-+    !ConnectedModeMediumTests,
-+    !JavaMediumTests"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,share/plugins}
-+    install -Dm644 target/sonarlint-language-server-*.jar \
-+      $out/share/sonarlint-ls.jar
-+    install -Dm644 target/plugins/* \
-+      $out/share/plugins
-+
-+
-+    makeWrapper ${jre_headless}/bin/java $out/bin/sonarlint-ls \
-+      --add-flags "-jar $out/share/sonarlint-ls.jar" \
-+      --add-flags "-stdio" \
-+      --add-flags "-analyzers $(ls -1 $out/share/plugins | tr '\n' ' ')"
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  passthru = {
-+    tests = {
-+      sonarlint-ls-starts-successfully = runCommand "${pname}-test" { } ''
-+        ${sonarlint-ls}/bin/sonarlint-ls > $out
-+        cat $out | grep "SonarLint backend started"
-+      '';
-+    };
-+
-+    updateScript =
-+      let
-+        pkgFile = builtins.toString ./package.nix;
-+      in
-+      lib.getExe (writeShellApplication {
-+        name = "update-${pname}";
-+        runtimeInputs = [ curl pcre common-updater-scripts jq gnused ];
-+        text = ''
-+          LATEST_TAG=$(curl https://api.github.com/repos/${src.owner}/${src.repo}/tags | \
-+            jq -r '[.[] | select(.name | test("^[0-9]"))] | sort_by(.name | split(".") |
-+            map(tonumber)) | reverse | .[0].name')
-+          update-source-version ${pname} "$LATEST_TAG"
-+          sed -i '0,/mvnHash *= *"[^"]*"/{s/mvnHash = "[^"]*"/mvnHash = ""/}' ${pkgFile}
-+
-+          echo -e "\nFetching all mvn dependencies to calculate the mvnHash. This may take a while ..."
-+          nix-build -A ${pname}.fetchedMavenDeps 2> ${pname}-stderr.log || true
-+
-+          NEW_MVN_HASH=$(grep "got:" ${pname}-stderr.log | awk '{print ''$2}')
-+          rm ${pname}-stderr.log
-+          # escaping double quotes looks ugly but is needed for variable substitution
-+          # use # instead of / as separator because the sha256 might contain the / character
-+          sed -i "0,/mvnHash *= *\"[^\"]*\"/{s#mvnHash = \"[^\"]*\"#mvnHash = \"$NEW_MVN_HASH\"#}" ${pkgFile}
-+        '';
-+      });
-+  };
-+
-+  meta = {
-+    description = "Sonarlint language server";
-+    mainProgram = "sonarlint-ls";
-+    homepage = "https://github.com/SonarSource/sonarlint-language-server";
-+    license = lib.licenses.lgpl3;
-+    maintainers = with lib.maintainers; [ tricktron ];
-+  };
-+}
-+
+part of https://github.com/NixOS/nixpkgs/issues/311054
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313159
+base-commit: c07d07fb43383590538fe92cb30010f7390d6204

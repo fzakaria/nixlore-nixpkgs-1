@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] libreoffice: big cleanup + bumps
-Date: Mon, 20 May 2024 12:13:50 +0000
-Message-ID: <312998.c2120339348@nixpkgs.nixlore.dev>
-In-Reply-To: <312998@nixpkgs.nixlore.dev>
-References: <312998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
+Date: Mon, 20 May 2024 12:18:33 +0000
+Message-ID: <312900.c2120346965@nixpkgs.nixlore.dev>
+In-Reply-To: <312900@nixpkgs.nixlore.dev>
+References: <312900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998#issuecomment-2120339348
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#issuecomment-2120346965
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really interested in maintaining this long term, to be honest, I just wanted to make sure we don't ship a release with insecure libreoffice.
+I just discovered https://github.com/NixOS/nixpkgs/pull/291442, which I'll take a keen look on.

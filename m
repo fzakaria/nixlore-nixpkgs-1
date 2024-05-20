@@ -1,15 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 3.66 -> 3.67
-Date: Mon, 20 May 2024 07:15:29 +0000
-Message-ID: <312952.merged.1716189329@nixpkgs.nixlore.dev>
-In-Reply-To: <312952@nixpkgs.nixlore.dev>
-References: <312952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.ibm-watson: 8.0.0 -> 8.1.0
+Date: Mon, 20 May 2024 07:15:36 +0000
+Message-ID: <313006.r2065524968@nixpkgs.nixlore.dev>
+In-Reply-To: <313006@nixpkgs.nixlore.dev>
+References: <313006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312952
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313006#pullrequestreview-2065524968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf6022880f07abf2e2f4a2955a9f69fd3a9ae34a.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

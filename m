@@ -1,34 +1,69 @@
 From: =?utf-8?q?Pe=C3=AFo_Thibault?= <peio.thibault@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add potb
-Date: Mon, 20 May 2024 23:34:11 +0000
-Message-ID: <313260.patch.146f08b87ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qwerty-fr: apply review suggestions
+Date: Mon, 20 May 2024 23:34:12 +0000
+Message-ID: <313260.patch.bf0c89562b79@nixpkgs.nixlore.dev>
 In-Reply-To: <313260@nixpkgs.nixlore.dev>
 References: <313260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313260/commits/146f08b87ad2fa039d0be5e8299dd80ab4ceb745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313260/commits/bf0c89562b7908da55b7ced4db700ddf7c2be08d
 X-GitHub-Login: potb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/qw/qwerty-fr/package.nix | 30 +++++++++++++--------------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dad1f76ab7c3..93e28ba6868e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16325,6 +16325,11 @@
-     githubId = 146413;
-     name = "Tobias Poschwatta";
+diff --git a/pkgs/by-name/qw/qwerty-fr/package.nix b/pkgs/by-name/qw/qwerty-fr/package.nix
+index 5e182585002f..f898073f77c1 100644
+--- a/pkgs/by-name/qw/qwerty-fr/package.nix
++++ b/pkgs/by-name/qw/qwerty-fr/package.nix
+@@ -1,32 +1,30 @@
+-{ stdenv
+-, fetchurl
+-, lib
+-, unzip
+-,
++{
++  stdenvNoCC,
++  fetchFromGitHub,
++  lib,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "qwerty-fr";
+   version = "0.7.3";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/qwerty-fr/qwerty-fr/releases/download/v${version}/qwerty-fr_${version}_linux.zip";
+-    sha256 = "0csxzs2gk8l4y5ii1pgad8zxr9m9mfrl9nblywymg01qw74gpvnm";
++  src = fetchFromGitHub {
++    owner = "qwerty-fr";
++    repo = "qwerty-fr";
++    rev = "refs/tags/v${finalAttrs.version}";
++    sha256 = "sha256-TD67wKdaPaXzJzjKFCfRZl3WflUfdnUSQl/fnjr9TF8=";
    };
-+  potb = {
-+    name = "Peïo Thibault";
-+    github = "potb";
-+    githubId = 10779093;
-+  };
-   poweredbypie = {
-     name = "poweredbypie";
-     github = "poweredbypie";
+ 
+-  nativeBuildInputs = [ unzip ];
+-
+-  unpackPhase = "unzip $src";
+-
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp -r * $out/bin
++    mkdir -p $out/share/X11/xkb/symbols
++    cp $src/linux/us_qwerty-fr $out/share/X11/xkb/symbols
+   '';
+ 
+   meta = with lib; {
+     description = "Qwerty keyboard layout with French accents";
++    changelog = "https://github.com/qwerty-fr/qwerty-fr/blob/v${finalAttrs.version}/linux/debian/changelog";
+     homepage = "https://github.com/qwerty-fr/qwerty-fr";
+     license = licenses.mit;
+     maintainers = with maintainers; [ potb ];
+   };
+-}
++})

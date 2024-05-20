@@ -1,51 +1,76 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] woof-doom: init at 14.5.0
-Date: Mon, 20 May 2024 21:50:59 +0000
-Message-ID: <313246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] woof-doom: init at 14.5.0
+Date: Mon, 20 May 2024 21:51:00 +0000
+Message-ID: <313246.patch.3aebcc264927@nixpkgs.nixlore.dev>
+In-Reply-To: <313246@nixpkgs.nixlore.dev>
+References: <313246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313246/commits/3aebcc264927acb545dfcf2161e1f42cef0fb691
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds woof! version 14.5.0
-
-Release notes: https://github.com/fabiangreffrath/woof/releases/tag/woof_14.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wo/woof-doom/package.nix | 51 +++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/wo/woof-doom/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313246
-base-commit: 16b7680853d2d0c7a120c21266eff4a2660a3207
+diff --git a/pkgs/by-name/wo/woof-doom/package.nix b/pkgs/by-name/wo/woof-doom/package.nix
+new file mode 100644
+index 000000000000..06d51d2cd1ce
+--- /dev/null
++++ b/pkgs/by-name/wo/woof-doom/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  SDL2,
++  SDL2_net,
++  openal,
++  libsndfile,
++  fluidsynth,
++  alsa-lib,
++  libxmp,
++  python3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "woof-doom";
++  version = "14.5.0";
++
++  src = fetchFromGitHub {
++    owner = "fabiangreffrath";
++    repo = "woof";
++    rev = "woof_${finalAttrs.version}";
++    hash = "sha256-LA4blTlee0+nRK066hj19Zm/FL2qhaZ9Y5JMfMj3IRU=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    python3
++  ];
++
++  buildInputs = [
++    SDL2
++    SDL2_net
++    alsa-lib
++    fluidsynth
++    libsndfile
++    libxmp
++    openal
++  ];
++
++  meta = {
++    description = "Woof! is a continuation of the Boom/MBF bloodline of Doom source ports";
++    homepage = "https://github.com/fabiangreffrath/woof";
++    changelog = "https://github.com/fabiangreffrath/woof/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    mainProgram = "woof";
++    platforms = with lib.platforms; darwin ++ linux ++ windows;
++  };
++})

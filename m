@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pydiscovergy: 3.0.0 -> 3.0.1
-Date: Mon, 20 May 2024 23:00:46 +0000
-Message-ID: <313161.merged.1716246046@nixpkgs.nixlore.dev>
-In-Reply-To: <313161@nixpkgs.nixlore.dev>
-References: <313161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aranet4: 2.3.3 -> 2.3.4
+Date: Mon, 20 May 2024 23:01:11 +0000
+Message-ID: <313160.r2067179815@nixpkgs.nixlore.dev>
+In-Reply-To: <313160@nixpkgs.nixlore.dev>
+References: <313160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313160#pullrequestreview-2067179815
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0213fb525db0f1bf9d4654f86c3e2599628aba41.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,39 +1,55 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "justanotherariel" <justanotherariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.git: 2.23.0pre20240510_87ab3c0e -> 2.23.0pre20240520_b7709d14
-Date: Mon, 20 May 2024 12:01:14 +0000
-Message-ID: <313106.patch.f2ab61384ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <313106@nixpkgs.nixlore.dev>
-References: <313106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero-beta: 7.0.0-65 -> 7.0.0-83
+Date: Mon, 20 May 2024 12:01:28 +0000
+Message-ID: <313107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313106/commits/f2ab61384ce0e344b12131904340286dab74e536
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313107
+X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/NixOS/nix/compare/87ab3c0e...b7709d14
----
- pkgs/tools/package-management/nix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index c7b032c1096d..5d3698a97e81 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -172,12 +172,12 @@ in lib.makeExtensible (self: ({
- 
-   git = common rec {
-     version = "2.23.0";
--    suffix = "pre20240510_${lib.substring 0 8 src.rev}";
-+    suffix = "pre20240520_${lib.substring 0 8 src.rev}";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "87ab3c0ea4e6f85e7b902050365bb75cf2836fbb";
--      hash = "sha256-j/PLYYGs+Gjge4JGYxMjOhWQEp+GB4Fdicetbpmp6n0=";
-+      rev = "b7709d14a5b3a76d1c5b35b48ea3ed2de6c3dc28";
-+      hash = "sha256-v+M9oeOcfgFXVoXqdpaskTHNA0T3Pr/8IOJtCggh+To=";
-     };
-   };
- 
+- Rename package from `zotero_7` to `zotero-beta`, as `zotero_7` will eventually become `zotero` and beta versions will continue to exist.
+- Created an alias from `zotero_7` to `zotero-beta` to avoid breaking existing configurations relying on the package.
+- Update the beta version to `7.0.0-83`.
+- Url is now more generalized (suited for upcoming Zotero beta versions)
+- GPU acceleration is fixed.
+- When first developing this package, I was basing it on the original Zotero package. I wasn't able to make GPU acceleration work with AutoPatchElf Hook.
+- Removed unneeded dependencies.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313107
+base-commit: 63f559ca652e31c6e80534e747823652eec6312f

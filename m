@@ -1,17 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthly: 0.8.10 -> 0.8.11
-Date: Mon, 20 May 2024 14:40:59 +0000
-Message-ID: <313074.r2066376287@nixpkgs.nixlore.dev>
-In-Reply-To: <313074@nixpkgs.nixlore.dev>
-References: <313074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.cssselect2: refactor
+Date: Mon, 20 May 2024 15:07:26 +0000
+Message-ID: <313067.c2120651834@nixpkgs.nixlore.dev>
+In-Reply-To: <313067@nixpkgs.nixlore.dev>
+References: <313067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313074#pullrequestreview-2066376287
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313067#issuecomment-2120651834
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+@ofborg build python312Packages.svglib python312Packages.weasyprint python312Packages.cairosvg

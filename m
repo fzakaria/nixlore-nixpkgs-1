@@ -1,27 +1,21 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang_27: init 27.0; erlang_27-rc3: remove
+Subject: [PATCH 0/1] k3s_1_26: add deprecation notice alias
 Date: Mon, 20 May 2024 21:28:26 +0000
-Message-ID: <313173.rc1607309377@nixpkgs.nixlore.dev>
-In-Reply-To: <313173.rc1607063982@nixpkgs.nixlore.dev>
-References: <313173@nixpkgs.nixlore.dev> <313173.rc1607063982@nixpkgs.nixlore.dev>
+Message-ID: <313238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607309377
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313238
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17180,7 +17180,7 @@ with pkgs;
->    };
->  
->    inherit (beam.interpreters)
-> -    erlang erlang_27-rc3 erlang_26 erlang_25 erlang_24
-> +    erlang erlang_27 erlang_26 erlang_25 erlang_24
+k3s_1_26: add deprecation notice alias
 
-To be honest, the commit messages for the latter two I am unsure of the convention
+k3s_1_26 removal PR (#312795) failed to include removal alias
 
-- `erlang: init at 27.0`: seems correct
-- `erlang: erlang_27-rc3 -> erlang_27`: seems okay, deprecate one in favor of another
-- `erlang: erlang_25 -> erlang_27 (latest version)`: totally unsure, `erlang: latest version to 27.0`?
+Co-authored-by: @wrmilling
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313238
+base-commit: 4c0171822671f5f87761852c1ce591a8c7e36a8b

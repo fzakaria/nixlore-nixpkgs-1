@@ -1,318 +1,128 @@
-From: "Ariel Ebersberger" <ariel@ebersberger.io>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zotero-beta: 7.0.0-65 -> 7.0.0-83
-Date: Mon, 20 May 2024 12:01:29 +0000
-Message-ID: <313107.patch.573f27b24c65@nixpkgs.nixlore.dev>
-In-Reply-To: <313107@nixpkgs.nixlore.dev>
-References: <313107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump actions/checkout from 4.1.5 to 4.1.6
+Date: Mon, 20 May 2024 12:01:32 +0000
+Message-ID: <313108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313107/commits/573f27b24c65a77fe250184f5175fe68136e7fac
-X-GitHub-Login: justanotherariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313108
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/zotero/zotero_7.nix | 153 -------------------
- pkgs/by-name/zo/zotero-beta/package.nix      | 118 ++++++++++++++
- pkgs/top-level/all-packages.nix              |   2 +-
- 3 files changed, 119 insertions(+), 154 deletions(-)
- delete mode 100644 pkgs/applications/office/zotero/zotero_7.nix
- create mode 100644 pkgs/by-name/zo/zotero-beta/package.nix
+Bumps [actions/checkout](https://github.com/actions/checkout) from 4.1.5 to 4.1.6.
 
-diff --git a/pkgs/applications/office/zotero/zotero_7.nix b/pkgs/applications/office/zotero/zotero_7.nix
-deleted file mode 100644
-index ae8cc9e9fa6f..000000000000
---- a/pkgs/applications/office/zotero/zotero_7.nix
-+++ /dev/null
-@@ -1,153 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, wrapGAppsHook3
--, autoPatchelfHook
--, makeDesktopItem
--, atk
--, cairo
--, coreutils
--, curl
--, cups
--, dbus-glib
--, dbus
--, dconf
--, fontconfig
--, freetype
--, gdk-pixbuf
--, glib
--, glibc
--, gtk3
--, libX11
--, libXScrnSaver
--, libxcb
--, libXcomposite
--, libXcursor
--, libXdamage
--, libXext
--, libXfixes
--, libXi
--, libXinerama
--, libXrender
--, libXt
--, libnotify
--, gnome
--, libGLU
--, libGL
--, nspr
--, nss
--, pango
--, gsettings-desktop-schemas
--, alsa-lib
--, libXtst
--}:
--
--stdenv.mkDerivation rec {
--  pname = "zotero";
--  version = "7.0.0-beta";
--
--  src = fetchurl {
--    url = "https://download.zotero.org/client/beta/${version}.65%2Bb047f3d90/Zotero-${version}.65%2Bb047f3d90_linux-x86_64.tar.bz2";
--    hash = "sha256-e7T/hvb8bFb4hkouihBkgqUu4ugYoUMHNVKxh0r/WUM=";
--  };
--
--  nativeBuildInputs = [
--    wrapGAppsHook3
--    autoPatchelfHook
--  ];
--  buildInputs = [
--    gsettings-desktop-schemas
--    glib
--    gtk3
--    gnome.adwaita-icon-theme
--    dconf
--    libXtst
--    alsa-lib
--    stdenv.cc.cc
--    atk
--    cairo
--    curl
--    cups
--    dbus-glib
--    dbus
--    fontconfig
--    freetype
--    gdk-pixbuf
--    glib
--    glibc
--    gtk3
--    libX11
--    libXScrnSaver
--    libXcomposite
--    libXcursor
--    libxcb
--    libXdamage
--    libXext
--    libXfixes
--    libXi
--    libXinerama
--    libXrender
--    libXt
--    libnotify
--    libGLU
--    libGL
--    nspr
--    nss
--    pango
--  ];
--
--  dontConfigure = true;
--  dontBuild = true;
--  dontStrip = true;
--
--
--  desktopItem = makeDesktopItem {
--    name = "zotero";
--    exec = "zotero -url %U";
--    icon = "zotero";
--    comment = meta.description;
--    desktopName = "Zotero";
--    genericName = "Reference Management";
--    categories = [ "Office" "Database" ];
--    startupNotify = true;
--    mimeTypes = [ "x-scheme-handler/zotero" "text/plain" ];
--  };
--
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p "$prefix/usr/lib/zotero-bin-${version}"
--    cp -r * "$prefix/usr/lib/zotero-bin-${version}"
--    mkdir -p "$out/bin"
--    ln -s "$prefix/usr/lib/zotero-bin-${version}/zotero" "$out/bin/"
--
--    # install desktop file and icons.
--    mkdir -p $out/share/applications
--    cp ${desktopItem}/share/applications/* $out/share/applications/
--    for size in 32 64 128; do
--      install -Dm444 icons/icon$size.png \
--        $out/share/icons/hicolor/''${size}x''${size}/apps/zotero.png
--    done
--    install -Dm444 icons/symbolic.svg \
--        $out/share/icons/hicolor/symbolic/apps/zotero-symbolic.svg
--
--    runHook postInstall
--  '';
--
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix PATH : ${lib.makeBinPath [ coreutils ]}
--    )
--  '';
--
--  meta = with lib; {
--    homepage = "https://www.zotero.org";
--    description = "Collect, organize, cite, and share your research sources";
--    mainProgram = "zotero";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.agpl3Only;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ atila ];
--  };
--}
-diff --git a/pkgs/by-name/zo/zotero-beta/package.nix b/pkgs/by-name/zo/zotero-beta/package.nix
-new file mode 100644
-index 000000000000..2aca01589119
---- /dev/null
-+++ b/pkgs/by-name/zo/zotero-beta/package.nix
-@@ -0,0 +1,118 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, wrapGAppsHook3
-+, makeDesktopItem
-+, alsa-lib
-+, atk
-+, cairo
-+, dbus-glib
-+, gdk-pixbuf
-+, glib
-+, gtk3
-+, libGL
-+, xorg
-+, mesa
-+, pango
-+, pciutils
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "zotero";
-+  version = "7.0.0-beta.83+066eda731";
-+
-+  src =
-+    let
-+      escapedVersion = lib.replaceStrings ["+"] ["%2B"] version;
-+    in
-+    fetchurl {
-+      url = "https://download.zotero.org/client/beta/${escapedVersion}/Zotero-${escapedVersion}_linux-x86_64.tar.bz2";
-+      hash = "sha256-wqew12/Icv4XS+IJRVcf1Rh/ipqBhe8QGkP8ErfS4J0=";
-+    };
-+
-+  dontPatchELF = true;
-+  nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+  libPath = lib.makeLibraryPath [
-+    alsa-lib
-+    atk
-+    cairo
-+    dbus-glib
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    libGL
-+    xorg.libX11
-+    xorg.libXcomposite
-+    xorg.libXcursor
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXi
-+    xorg.libXrandr
-+    xorg.libXtst
-+    xorg.libxcb
-+    mesa
-+    pango
-+    pciutils
-+  ] + ":" + lib.makeSearchPathOutput "lib" "lib64" [ stdenv.cc.cc ];
-+
-+  desktopItem = makeDesktopItem {
-+    name = "zotero";
-+    exec = "zotero -url %U";
-+    icon = "zotero";
-+    comment = meta.description;
-+    desktopName = "Zotero";
-+    genericName = "Reference Management";
-+    categories = [ "Office" "Database" ];
-+    startupNotify = true;
-+    mimeTypes = [ "x-scheme-handler/zotero" "text/plain" ];
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Copy package contents to the output directory
-+    mkdir -p "$prefix/usr/lib/zotero-bin-${version}"
-+    cp -r * "$prefix/usr/lib/zotero-bin-${version}"
-+    mkdir -p "$out/bin"
-+    ln -s "$prefix/usr/lib/zotero-bin-${version}/zotero" "$out/bin/"
-+
-+    # Install desktop file and icons
-+    mkdir -p $out/share/applications
-+    cp ${desktopItem}/share/applications/* $out/share/applications/
-+    for size in 32 64 128; do
-+      install -Dm444 icons/icon''${size}.png \
-+        $out/share/icons/hicolor/''${size}x''${size}/apps/zotero.png
-+    done
-+    install -Dm444 icons/symbolic.svg \
-+      $out/share/icons/hicolor/symbolic/apps/zotero-symbolic.svg
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    for executable in \
-+      zotero-bin plugin-container updater vaapitest \
-+      minidump-analyzer glxtest
-+    do
-+      if [ -e "$out/usr/lib/zotero-bin-${version}/$executable" ]; then
-+        patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+          "$out/usr/lib/zotero-bin-${version}/$executable"
-+      fi
-+    done
-+    find . -executable -type f -exec \
-+      patchelf --set-rpath "$libPath" \
-+        "$out/usr/lib/zotero-bin-${version}/{}" \;
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://www.zotero.org";
-+    description = "Collect, organize, cite, and share your research sources";
-+    mainProgram = "zotero";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.agpl3Only;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ atila justanotherariel ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce162c99e57e..386aa7d25228 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35935,7 +35935,7 @@ with pkgs;
- 
-   zotero = callPackage ../applications/office/zotero { };
- 
--  zotero_7 = callPackage ../applications/office/zotero/zotero_7.nix { };
-+  zotero_7 = pkgs.zotero-beta;
- 
-   zscroll = callPackage ../applications/misc/zscroll { };
- 
+Release notes
+*Sourced from actions/checkout's releases <https://github.com/actions/checkout/releases>.*
+<blockquote>
+<h2>v4.1.6</h2>
+<h2>What's Changed</h2>
+
+- Check platform to set archive extension appropriately by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1732 <https://redirect.github.com/actions/checkout/pull/1732>
+- Update for 4.1.6 release by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1733 <https://redirect.github.com/actions/checkout/pull/1733>
+
+**Full Changelog**: https://github.com/actions/checkout/compare/v4.1.5...v4.1.6 <https://github.com/actions/checkout/compare/v4.1.5...v4.1.6>
+</blockquote>
+
+Changelog
+*Sourced from actions/checkout's changelog <https://github.com/actions/checkout/blob/main/CHANGELOG.md>.*
+<blockquote>
+<h1>Changelog</h1>
+<h2>v4.1.6</h2>
+
+- Check platform to set archive extension appropriately by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1732 <https://redirect.github.com/actions/checkout/pull/1732>
+
+<h2>v4.1.5</h2>
+
+- Update NPM dependencies by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1703 <https://redirect.github.com/actions/checkout/pull/1703>
+- Bump github/codeql-action from 2 to 3 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1694 <https://redirect.github.com/actions/checkout/pull/1694>
+- Bump actions/setup-node from 1 to 4 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1696 <https://redirect.github.com/actions/checkout/pull/1696>
+- Bump actions/upload-artifact from 2 to 4 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1695 <https://redirect.github.com/actions/checkout/pull/1695>
+- README: Suggest `user.email` to be `41898282+github-actions[bot]@users.noreply.github.com` by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1707 <https://redirect.github.com/actions/checkout/pull/1707>
+
+<h2>v4.1.4</h2>
+
+- Disable `extensions.worktreeConfig` when disabling `sparse-checkout` by `@​jww3` <https://github.com/jww3> in actions/checkout#1692 <https://redirect.github.com/actions/checkout/pull/1692>
+- Add dependabot config by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1688 <https://redirect.github.com/actions/checkout/pull/1688>
+- Bump the minor-actions-dependencies group with 2 updates by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1693 <https://redirect.github.com/actions/checkout/pull/1693>
+- Bump word-wrap from 1.2.3 to 1.2.5 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1643 <https://redirect.github.com/actions/checkout/pull/1643>
+
+<h2>v4.1.3</h2>
+
+- Check git version before attempting to disable `sparse-checkout` by `@​jww3` <https://github.com/jww3> in actions/checkout#1656 <https://redirect.github.com/actions/checkout/pull/1656>
+- Add SSH user parameter by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1685 <https://redirect.github.com/actions/checkout/pull/1685>
+- Update `actions/checkout` version in `update-main-version.yml` by `@​jww3` <https://github.com/jww3> in actions/checkout#1650 <https://redirect.github.com/actions/checkout/pull/1650>
+
+<h2>v4.1.2</h2>
+
+- Fix: Disable sparse checkout whenever `sparse-checkout` option is not present `@​dscho` <https://github.com/dscho> in actions/checkout#1598 <https://redirect.github.com/actions/checkout/pull/1598>
+
+<h2>v4.1.1</h2>
+
+- Correct link to GitHub Docs by `@​peterbe` <https://github.com/peterbe> in actions/checkout#1511 <https://redirect.github.com/actions/checkout/pull/1511>
+- Link to release page from what's new section by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1514 <https://redirect.github.com/actions/checkout/pull/1514>
+
+<h2>v4.1.0</h2>
+
+- Add support for partial checkout filters <https://redirect.github.com/actions/checkout/pull/1396>
+
+<h2>v4.0.0</h2>
+
+- Support fetching without the --progress option <https://redirect.github.com/actions/checkout/pull/1067>
+- Update to node20 <https://redirect.github.com/actions/checkout/pull/1436>
+
+<h2>v3.6.0</h2>
+
+- Fix: Mark test scripts with Bash'isms to be run via Bash <https://redirect.github.com/actions/checkout/pull/1377>
+- Add option to fetch tags even if fetch-depth &gt; 0 <https://redirect.github.com/actions/checkout/pull/579>
+
+<h2>v3.5.3</h2>
+
+- Fix: Checkout fail in self-hosted runners when faulty submodule are checked-in <https://redirect.github.com/actions/checkout/pull/1196>
+- Fix typos found by codespell <https://redirect.github.com/actions/checkout/pull/1287>
+- Add support for sparse checkouts <https://redirect.github.com/actions/checkout/pull/1369>
+
+<h2>v3.5.2</h2>
+
+- Fix api endpoint for GHES <https://redirect.github.com/actions/checkout/pull/1289>
+
+<h2>v3.5.1</h2>
+
+</blockquote>
+... (truncated)
+
+Commits
+
+- `a5ac7e5` <https://github.com/actions/checkout/commit/a5ac7e51b41094c92402da3b24376905380afc29> Update for 4.1.6 release (#1733 <https://redirect.github.com/actions/checkout/issues/1733>)
+- `24ed1a3` <https://github.com/actions/checkout/commit/24ed1a352802348c9e4e8d13de9177fb95b537ba> Check platform for extension (#1732 <https://redirect.github.com/actions/checkout/issues/1732>)
+- See full diff in compare view <https://github.com/actions/checkout/compare/44c2b7a8a4ea60a981eaca3cf939b5f4305c123b...a5ac7e51b41094c92402da3b24376905380afc29>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/checkout&package-manager=github_actions&previous-version=4.1.5&new-version=4.1.6)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+You can trigger a rebase of this PR by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+> **Note**
+> Automatic rebases have been disabled on this pull request as it has been open for over 30 days.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313108
+base-commit: 0c4706a1f0120aebe17521fdf9796f7a74cd4d78

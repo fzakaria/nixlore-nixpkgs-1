@@ -1,20 +1,15 @@
-From: "technobaboo" <technobaboo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ultraleap-hand-tracking: init
-Date: Mon, 20 May 2024 10:36:17 +0000
-Message-ID: <310138.c2120170634@nixpkgs.nixlore.dev>
-In-Reply-To: <310138@nixpkgs.nixlore.dev>
-References: <310138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nekoray: enable strictDeps, fix dependency location
+Date: Mon, 20 May 2024 13:59:12 +0000
+Message-ID: <310206.c2120521468@nixpkgs.nixlore.dev>
+In-Reply-To: <310206@nixpkgs.nixlore.dev>
+References: <310206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310138#issuecomment-2120170634
-X-GitHub-Login: technobaboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310206#issuecomment-2120521468
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I keep getting
-```
-Error opening /nix/store/jdcag779xa9a6ashdbg1lh88hmsv620a-ultraleap-hand-tracking-control-panel-3.4.1/opt/ultraleap-hand-tracking-control-panel/unity.lock: Read-only file system
-```
-
-this might need an fhs?
+This breaks qtwayland propagation.

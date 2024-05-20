@@ -1,49 +1,48 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yabai: 7.1.0 -> 7.1.1
-Date: Mon, 20 May 2024 06:39:45 +0000
-Message-ID: <313060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yabai: 7.1.0 -> 7.1.1
+Date: Mon, 20 May 2024 06:39:46 +0000
+Message-ID: <313060.patch.303fbde3fcca@nixpkgs.nixlore.dev>
+In-Reply-To: <313060@nixpkgs.nixlore.dev>
+References: <313060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313060/commits/303fbde3fcca6a785d882d44600232d3768cfd0a
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `yabai` to latest release, which fixes compatibility with macOS Sonoma 14.5
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Roman Volosatovs <rvolosatovs@riseup.net>
 ---
+ pkgs/by-name/ya/yabai/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313060
-base-commit: 0f6bec728b496fbfcc3b614ced5487621dbd55ea
+diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
+index 2a0e5e9cea8a..6bdf50c25a9b 100644
+--- a/pkgs/by-name/ya/yabai/package.nix
++++ b/pkgs/by-name/ya/yabai/package.nix
+@@ -27,7 +27,7 @@ let
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "yabai";
+-  version = "7.1.0";
++  version = "7.1.1";
+ 
+   src =
+     finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
+@@ -96,13 +96,13 @@ stdenv'.mkDerivation (finalAttrs: {
+       # See the comments on https://github.com/NixOS/nixpkgs/pull/188322 for more information.
+       "aarch64-darwin" = fetchzip {
+         url = "https://github.com/koekeishiya/yabai/releases/download/v${finalAttrs.version}/yabai-v${finalAttrs.version}.tar.gz";
+-        hash = "sha256-88Sh2nizAQ0a0cnlnrkhb5x3VjHa372HhjHlmNjGdQ4=";
++        hash = "sha256-LNOAT1vm6EEmcKdshMKjYWFfoRoRNbgZgjEpOTacWc8=";
+       };
+       "x86_64-darwin" = fetchFromGitHub {
+         owner = "koekeishiya";
+         repo = "yabai";
+         rev = "v${finalAttrs.version}";
+-        hash = "sha256-5iC1U6tyUYFLjOfnIxCrjCjj2deUZ/rvsJN4jlrr2Tc=";
++        hash = "sha256-dznMjSaS2kkyYf7JrNf1Y++Nb5YFOmk/JQP3BBrf5Bk=";
+       };
+     };
+ 

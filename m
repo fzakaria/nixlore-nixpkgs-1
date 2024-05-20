@@ -1,10 +1,10 @@
 From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Remove old / unused JDK derivations
-Date: Mon, 20 May 2024 19:27:44 +0000
-Message-ID: <313208@nixpkgs.nixlore.dev>
+Subject: Unify OpenJDK version schema
+Date: Mon, 20 May 2024 19:27:48 +0000
+Message-ID: <313209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313209
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,23 @@ Part of https://github.com/NixOS/nixpkgs/issues/313216
 
 ## Issue description
 
+Currently, many OpenJDK versions follow a schema like:
 
-Currently, we have multiple JDK flavors:
+- `21+35`
+- `22+35` Here, `+XX` represents the build number.
 
-- OpenJDK
-- AdoptOpenJDK
-- OracleJDK
-- Temurin
-- Zulu
-- GraalVM
-- JetBrains JDK
-- Corretto
+While this schema is valid according to Java documentation, it can be confusing.
 
-There might be others as well. Please let me know if I missed anything.
+Here's a proposed revised schema:
 
-With the goal of simplifying the JDK infrastructure on nixpkgs, I suggest:
+- `21-ga`
+- `21.0.1-ga`
+- `21.0.2-ga` I recommend keeping the `-ga` suffix to clearly indicate versions  that have reached General Availability (GA). This distinction is important  because a version like `21.0.3+8` might be valid, but refers to a different  release than `21.0.3-ga`.
 
-- Removing AdoptOpenJDK
-- Hiding all the `openjdkXX-bootstrap` packages from the top level
+For more details about the Java version schema see:
 
-Can we also remove OracleJDK? I'm not sure if it's needed anymore.
-
-I also believe we could remove Zulu if we are able to compile OpenJDK forDarwin.
+- https://openjdk.org/jeps/223
+- https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/lang/Runtime.Version.html
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/313208
+GitHub: https://github.com/NixOS/nixpkgs/issues/313209

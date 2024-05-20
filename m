@@ -1,20 +1,25 @@
-From: "FireyFly" <FireyFly@users.noreply.github.com>
+From: "alexpovel" <alexpovel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-option` needs rewriting
-Date: Mon, 20 May 2024 09:36:50 +0000
-Message-ID: <293543.c2120065767@nixpkgs.nixlore.dev>
-In-Reply-To: <293543@nixpkgs.nixlore.dev>
-References: <293543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] srgn: init at 0.10.2
+Date: Mon, 20 May 2024 12:58:14 +0000
+Message-ID: <293076.rc1606748621@nixpkgs.nixlore.dev>
+In-Reply-To: <293076.patch.4c8c30b01663@nixpkgs.nixlore.dev>
+References: <293076@nixpkgs.nixlore.dev> <293076.patch.4c8c30b01663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293543#issuecomment-2120065767
-X-GitHub-Login: FireyFly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293076#discussion_r1606748621
+X-GitHub-Login: alexpovel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh ah, that version should support `-r` already--I tweaked it a bit since the very first draft..
+> diff --git a/pkgs/by-name/sr/srgn/package.nix b/pkgs/by-name/sr/srgn/package.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, rustPlatform
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "srgn";
+> +  # the latest versioned release has broken unit tests, so we use the latest commit instead
 
-I've been tweaking it a bit but wanted to make sure I'm happy with it before opening a PR, [this][1] what I have currently. It _does_ seem to work more reliably than the current C++ version though from the sporadic testing I've done so far..
-
-
-[1]: https://github.com/FireyFly/nixpkgs/commit/07d901717b009e4e200ec7ed4d0e8820d011d083
+We fixed this is https://github.com/alexpovel/srgn/issues/66 , so this wouldn't be necessary anymore, I believe!

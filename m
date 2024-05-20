@@ -1,15 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythonocc-core: 7.6.2 -> 7.8.1
-Date: Mon, 20 May 2024 06:48:20 +0000
-Message-ID: <312960.closed.1716187700@nixpkgs.nixlore.dev>
-In-Reply-To: <312960@nixpkgs.nixlore.dev>
-References: <312960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weather: 2.4.4 -> 2.5.0
+Date: Mon, 20 May 2024 06:48:58 +0000
+Message-ID: <313043.c2119786418@nixpkgs.nixlore.dev>
+In-Reply-To: <313043@nixpkgs.nixlore.dev>
+References: <313043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312960
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313043#issuecomment-2119786418
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 313043` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- weather

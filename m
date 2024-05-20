@@ -1,16 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpv: 0.37.0 -> 0.38.0
-Date: Mon, 20 May 2024 01:46:36 +0000
-Message-ID: <304349.c2119524843@nixpkgs.nixlore.dev>
-In-Reply-To: <304349@nixpkgs.nixlore.dev>
-References: <304349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] klee: make llvmPackages and uclibc overridable
+Date: Mon, 20 May 2024 21:08:21 +0000
+Message-ID: <304204.r2067049055@nixpkgs.nixlore.dev>
+In-Reply-To: <304204@nixpkgs.nixlore.dev>
+References: <304204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#issuecomment-2119524843
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#pullrequestreview-2067049055
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, Thank you! 
-But since it seems to break the package on Darwin, I think it should be merged after the 24.05 branch-off (planned to happen in a couple of days).
+Changes requested.
+
+Probably should put this in a let block.

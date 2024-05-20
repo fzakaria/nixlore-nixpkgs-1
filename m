@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: replace propagated ps input with abspath patch
-Date: Mon, 20 May 2024 14:08:30 +0000
-Message-ID: <311763.merged.1716214110@nixpkgs.nixlore.dev>
-In-Reply-To: <311763@nixpkgs.nixlore.dev>
-References: <311763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools: fix wrapper build on FreeBSD native
+Date: Mon, 20 May 2024 14:25:39 +0000
+Message-ID: <311762.c2120571775@nixpkgs.nixlore.dev>
+In-Reply-To: <311762@nixpkgs.nixlore.dev>
+References: <311762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311763
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311762#issuecomment-2120571775
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ffb781820b3d354ff4186df5591213e3288fbe43.
+I did some tests and determined that the outputsToInstall diff was actually unnecessary for building stdenv or the bootstrap files so I removed it. If it becomes necessary later we can add it then :)

@@ -1,15 +1,23 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "kvendingoldo" <kvendingoldo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.05.07.08.02.stable_02 -> 0.2024.05.14.08.01.stable_04
-Date: Mon, 20 May 2024 13:32:37 +0000
-Message-ID: <312888.c2120472088@nixpkgs.nixlore.dev>
-In-Reply-To: <312888@nixpkgs.nixlore.dev>
-References: <312888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tenv: update description, homepage, add official maintainers
+Date: Mon, 20 May 2024 13:43:09 +0000
+Message-ID: <312885.rc1606800000@nixpkgs.nixlore.dev>
+In-Reply-To: <312885.rc1606782640@nixpkgs.nixlore.dev>
+References: <312885@nixpkgs.nixlore.dev> <312885.rc1606782640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312888#issuecomment-2120472088
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312885#discussion_r1606800000
+X-GitHub-Login: kvendingoldo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#312279 Already exists
+> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
+> @@ -38,9 +38,9 @@ buildGoModule rec {
+>  
+>    meta = {
+>      changelog = "https://github.com/tofuutils/tenv/releases/tag/v${version}";
+> -    description = "A version manager for OpenTofu, Terraform and Terragrunt written in Go";
+> +    description = "OpenTofu, Terraform, Terragrunt and Atmos version manager, written in Go.";
+
+to keep the same title as in our official readme.md

@@ -1,40 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpftune: unstable-2023-12-20 -> 0-unstable-2024-05-17
-Date: Mon, 20 May 2024 19:17:02 +0000
-Message-ID: <313205.patch.ffc73a590a71@nixpkgs.nixlore.dev>
-In-Reply-To: <313205@nixpkgs.nixlore.dev>
-References: <313205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockbench: fix darwin build
+Date: Mon, 20 May 2024 19:18:37 +0000
+Message-ID: <313183.c2121053602@nixpkgs.nixlore.dev>
+In-Reply-To: <313183@nixpkgs.nixlore.dev>
+References: <313183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313205/commits/ffc73a590a711f66f713df3fefe06648db844a07
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313183#issuecomment-2121053602
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/oracle/bpftune/compare/0e6bca2e5880fcbaac6478c4042f5f9314e61463...83115c56cf9620fe5669f4a3be67ab779d8f4536
----
- pkgs/os-specific/linux/bpftune/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/bpftune/default.nix b/pkgs/os-specific/linux/bpftune/default.nix
-index 517cd04a455d..8747ef3d928f 100644
---- a/pkgs/os-specific/linux/bpftune/default.nix
-+++ b/pkgs/os-specific/linux/bpftune/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bpftune";
--  version = "unstable-2023-12-20";
-+  version = "0-unstable-2024-05-17";
- 
-   src = fetchFromGitHub {
-     owner = "oracle";
-     repo = "bpftune";
--    rev = "0e6bca2e5880fcbaac6478c4042f5f9314e61463";
--    hash = "sha256-y9WQrQb9U5YdzKAR63FzC8V1+jZL027pzAmQPpgM3jM=";
-+    rev = "83115c56cf9620fe5669f4a3be67ab779d8f4536";
-+    hash = "sha256-er2i7CEUXF3BpWTG//s8C0xfIk5gSVOHB8nE1r7PX78=";
-   };
- 
-   postPatch = ''
+- [x] tested https://github.com/NixOS/nixpkgs/commit/c88cecc37acc32ea0982da9f286290b076d47c70 on x86_64-darwin, ventura, `/nix/store/mvs3ydmp9x50p3kb47rjz900fj5mc18n-blockbench-4.10.0`

@@ -1,19 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: don't try to use non-existent rust-lld
-Date: Mon, 20 May 2024 20:35:27 +0000
-Message-ID: <312641.r2066999278@nixpkgs.nixlore.dev>
-In-Reply-To: <312641@nixpkgs.nixlore.dev>
-References: <312641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftop: 0.4.2 -> 0.5.1
+Date: Mon, 20 May 2024 22:59:54 +0000
+Message-ID: <312682.rc1607377433@nixpkgs.nixlore.dev>
+In-Reply-To: <312682.rc1605908845@nixpkgs.nixlore.dev>
+References: <312682@nixpkgs.nixlore.dev> <312682.rc1605908845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312641#pullrequestreview-2066999278
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312682#discussion_r1607377433
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bp/bpftop/package.nix b/pkgs/by-name/bp/bpftop/package.nix
+> @@ -28,6 +31,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    nativeBuildInputs = [
+>      pkg-config
+> +    clang
 
-`NIXPKGS_ALLOW_UNFREE=1 nom build --impure github:nixos/nixpkgs/refs/pull/312641/head#{pagefind,polkadot,rerun,surrealist,tetrio-desktop,lldap,teleport}` succeeds on x86_64-linux
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+try overriding buildRustPackage's stdenv to clangStdenv

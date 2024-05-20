@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FireyFly" <FireyFly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plugwise: 0.37.5 -> 0.37.7
-Date: Mon, 20 May 2024 14:58:11 +0000
-Message-ID: <313136.c2120634224@nixpkgs.nixlore.dev>
-In-Reply-To: <313136@nixpkgs.nixlore.dev>
-References: <313136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: deprecate lib.strings.{head,tail}
+Date: Mon, 20 May 2024 15:01:00 +0000
+Message-ID: <313144.c2120639695@nixpkgs.nixlore.dev>
+In-Reply-To: <313144@nixpkgs.nixlore.dev>
+References: <313144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313136#issuecomment-2120634224
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313144#issuecomment-2120639695
+X-GitHub-Login: FireyFly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Yep, that's very fair, you're probably right... I think after a period it'd be nice to fully remove them though since they still show up in e.g. tabcompletion in the REPL otherwise..
 
-  4 packages built:
-
-- python311Packages.plugwise
-- python311Packages.plugwise.dist
-- python312Packages.plugwise
-- python312Packages.plugwise.dist
+I figured in this case it might make sense to be a bit more bold than usual for deprecation since well... the existing functions don't even work on strings (so chances are pretty slim anyone depends on importing these from `lib.strings` and using them on lists, honestly)

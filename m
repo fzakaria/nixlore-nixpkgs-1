@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Mon, 20 May 2024 10:37:35 +0000
-Message-ID: <294504.rc1606578941@nixpkgs.nixlore.dev>
-In-Reply-To: <294504.rc1605799359@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev> <294504.rc1605799359@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 10:39:09 +0000
+Message-ID: <294504.rc1606580451@nixpkgs.nixlore.dev>
+In-Reply-To: <294504.rc1605799485@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev> <294504.rc1605799485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1606578941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1606580451
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
 > @@ -131,62 +163,45 @@ let
 > [...]
->              name="$(basename "$i")"
->              ext="${stdenv'.hostPlatform.extensions.sharedLibrary}"
->              if [ -e "$lib/lib/''${name%.a}$ext" ] || [ -e "''${i%.a}$ext" ]; then
->                rm "$i"
->              fi
->            done
->          fi
-> +        moveToOutput "lib/*.a" "$dev"
+> +        touch "$out/bin/pg_config" && chmod +x "$out/bin/pg_config"
+> +        wrapProgram "$dev/bin/pg_config" --argv0 "$out/bin/pg_config"
+> +
+> +        # postgres shows all the configured paths in the pg_config view.
+> +        # To prevent reference cycles between outputs, the paths to the
+> +        # dev, doc and man outputs will be removed from that view.
+> +        # References to the lib output are kept, because that output is linked
+> +        # to from allmost all other binaries anyway.
 
-I think some of those static libs are not only required when building fully static, but instead also when building postgres extensions. Namely `libpgcommon_shlib.a`, `libpgport_shlib.a`. In any case: A static library is **always** a build-time dependency only.. because that's the definition of a static library: You are not going to link it at run-time.
+I can't really tell why all binaries have references to the lib output. Very likely because many of those bins need `libpq` to do useful work.

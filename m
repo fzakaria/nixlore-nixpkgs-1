@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart-mail: 0.6.0 -> 0.8.0; rocksdb_8_11: init at 8.11.4
-Date: Sun, 19 May 2024 16:04:14 +0000
-Message-ID: <304812.merged.1716134654@nixpkgs.nixlore.dev>
-In-Reply-To: <304812@nixpkgs.nixlore.dev>
-References: <304812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-brother-hl3170cdw: init at 1.1.4-0
+Date: Mon, 20 May 2024 22:12:03 +0000
+Message-ID: <305014.rc1607344335@nixpkgs.nixlore.dev>
+In-Reply-To: <305014.patch.a2a19c2144df@nixpkgs.nixlore.dev>
+References: <305014@nixpkgs.nixlore.dev> <305014.patch.a2a19c2144df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304812
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305014#discussion_r1607344335
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46334c6b3190409f9bdc168a18a578172ab28b12.
+> diff --git a/pkgs/by-name/cu/cups-brother-hl3170cdw/package.nix b/pkgs/by-name/cu/cups-brother-hl3170cdw/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +      --replace-fail /usr/share/cups/model/Brother "$out/share/cups/model/Brother"
+> +
+> +    wrapProgram $out/lib/cups/filter/brother_lpdwrapper_${model} \
+> +      --prefix PATH ":" ${ lib.makeBinPath [ coreutils psutils gnused gnugrep ] }
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "http://www.brother.com/";
+
+```suggestion
+    homepage = "https://www.brother.com/";
+```

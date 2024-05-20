@@ -1,19 +1,15 @@
 From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-1password: Remove package
-Date: Mon, 20 May 2024 05:36:29 +0000
-Message-ID: <313054.r2065382300@nixpkgs.nixlore.dev>
-In-Reply-To: <313054@nixpkgs.nixlore.dev>
-References: <313054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bend: init at 0.2.9
+Date: Mon, 20 May 2024 05:38:20 +0000
+Message-ID: <312972.c2119705057@nixpkgs.nixlore.dev>
+In-Reply-To: <312972@nixpkgs.nixlore.dev>
+References: <312972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313054#pullrequestreview-2065382300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312972#issuecomment-2119705057
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-There appears to be a surviving copy at https://github.com/isgasho/git-credential-1password, but it doesn't contain the 1.2.1 tag, and the provenance is unclear (presumably, github stops showing the "forked from..." links if upstream is deleted
-
-Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>
+Also appears that we do already package HVM, so this should take #313053 into account once it is merged.

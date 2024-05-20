@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymysql: 1.0.2 -> 1.1.0
-Date: Fri, 03 May 2024 16:18:48 +0000
-Message-ID: <272096.closed.1714753128@nixpkgs.nixlore.dev>
-In-Reply-To: <272096@nixpkgs.nixlore.dev>
-References: <272096@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive: Unsupported video codec: libaom-av1
+Date: Mon, 20 May 2024 15:09:21 +0000
+Message-ID: <272526.closed.1716217761@nixpkgs.nixlore.dev>
+In-Reply-To: <272526@nixpkgs.nixlore.dev>
+References: <272526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272096
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272526
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

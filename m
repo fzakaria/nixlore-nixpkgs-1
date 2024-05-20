@@ -1,15 +1,16 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dbeaver-bin: install to `$out/opt`, wrap program, add `.desktop` file
-Date: Mon, 20 May 2024 13:04:44 +0000
-Message-ID: <312374.merged.1716210284@nixpkgs.nixlore.dev>
-In-Reply-To: <312374@nixpkgs.nixlore.dev>
-References: <312374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: 3.52.0-01 -> 3.68.1-02
+Date: Mon, 20 May 2024 14:14:44 +0000
+Message-ID: <312510.c2120551321@nixpkgs.nixlore.dev>
+In-Reply-To: <312510@nixpkgs.nixlore.dev>
+References: <312510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312374
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312510#issuecomment-2120551321
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c77714c84bd57a910e6a62f1245a294f3129a70.
+Successfully created backport PR for `release-23.11`:
+- #313141

@@ -1,19 +1,47 @@
-From: "loicreynier" <loicreynier@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: add option for driver path
-Date: Mon, 20 May 2024 10:44:33 +0000
-Message-ID: <312253.c2120184585@nixpkgs.nixlore.dev>
-In-Reply-To: <312253@nixpkgs.nixlore.dev>
-References: <312253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] sfml: 2.5.1 -> 2.6.1; csfml: 2.5.2 -> 2.6.1
+Date: Mon, 20 May 2024 10:56:58 +0000
+Message-ID: <312161.c2120205052@nixpkgs.nixlore.dev>
+In-Reply-To: <312161@nixpkgs.nixlore.dev>
+References: <312161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312253#issuecomment-2120184585
-X-GitHub-Login: loicreynier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161#issuecomment-2120205052
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Then, we can set `wsl.useWindowsDriver = true`, would that be reasonable from the NixOS-WSL standpoint?
+Result of `nixpkgs-review pr 312161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think it would be reasonable since, as far as I know, the easiest way to make it work is to implement something similar to what this option does.
+  1 package marked as broken and skipped:
 
-Additionally, I think it is worth noting that since WSL aims to simplify the interaction between Linux and the Windows host as much as possible, we should avoid duplicates and rely solely on the native drivers.
+- shadered
+
+  25 packages built:
+
+- EmptyEpsilon
+- antsimulator
+- attract-mode
+- csfml
+- cutecapture
+- dolphin-emu
+- dolphin-emu-primehack
+- extremetuxracer
+- guvcview
+- libretro.dolphin
+- lutris
+- lutris-free
+- marble-marcher-ce
+- mars
+- opendungeons
+- openrw
+- python311Packages.nocturne
+- python311Packages.nocturne.dist
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- qstopmotion
+- retroarchFull
+- sfml
+- simplenes
+- vbam

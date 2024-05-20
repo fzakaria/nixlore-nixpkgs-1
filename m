@@ -1,212 +1,74 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump actions/checkout from 4.1.5 to 4.1.6
-Date: Mon, 20 May 2024 12:01:33 +0000
-Message-ID: <313108.patch.cc20789030ed@nixpkgs.nixlore.dev>
-In-Reply-To: <313108@nixpkgs.nixlore.dev>
-References: <313108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 26 to 27
+Date: Mon, 20 May 2024 12:01:34 +0000
+Message-ID: <313109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313108/commits/cc20789030edc90215931be365eef53c5b2de48a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313109
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/checkout](https://github.com/actions/checkout) from 4.1.5 to 4.1.6.
-- [Release notes](https://github.com/actions/checkout/releases)
-- [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/actions/checkout/compare/44c2b7a8a4ea60a981eaca3cf939b5f4305c123b...a5ac7e51b41094c92402da3b24376905380afc29)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 26 to 27.
+
+Release notes
+*Sourced from cachix/install-nix-action's releases <https://github.com/cachix/install-nix-action/releases>.*
+<blockquote>
+<h2>v27</h2>
+<h2>What's Changed</h2>
+
+- Enable `always-allow-substitutes` by default by `@​sandydoo` <https://github.com/sandydoo> in cachix/install-nix-action#207 <https://redirect.github.com/cachix/install-nix-action/pull/207>
+- nix: 2.20.5 -&gt; 2.22.1 by `@​kashw2` <https://github.com/kashw2> in cachix/install-nix-action#206 <https://redirect.github.com/cachix/install-nix-action/pull/206>
+- ci: fix tests by `@​sandydoo` <https://github.com/sandydoo> in cachix/install-nix-action#208 <https://redirect.github.com/cachix/install-nix-action/pull/208>
+
+<h2>New Contributors</h2>
+
+- `@​kashw2` <https://github.com/kashw2> made their first contribution in cachix/install-nix-action#206 <https://redirect.github.com/cachix/install-nix-action/pull/206>
+
+**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v26...V27 <https://github.com/cachix/install-nix-action/compare/v26...V27>
+</blockquote>
+
+Commits
+
+- `ba0dd84` <https://github.com/cachix/install-nix-action/commit/ba0dd844c9180cbf77aa72a116d6fbc515d0e87b> Merge pull request #208 <https://redirect.github.com/cachix/install-nix-action/issues/208> from cachix/fix-macos-tests
+- `d9660bf` <https://github.com/cachix/install-nix-action/commit/d9660bf088514a2ede4707708ba35de0a1b69a3d> ci: updated pinned installer
+- `1e14eb0` <https://github.com/cachix/install-nix-action/commit/1e14eb01bfd97127cae3cc76eddb538ed44af120> Merge pull request #206 <https://redirect.github.com/cachix/install-nix-action/issues/206> from kashw2/nix-update
+- `6060e02` <https://github.com/cachix/install-nix-action/commit/6060e02b1f9cb669240905a2db3fa1d327692d44> 2.22.1
+- `262815e` <https://github.com/cachix/install-nix-action/commit/262815eb715530d99d468e099f9c53a1d7557fda> Merge pull request #207 <https://redirect.github.com/cachix/install-nix-action/issues/207> from cachix/always-allow-substitutes
+- `5dce380` <https://github.com/cachix/install-nix-action/commit/5dce380a8bcabd02812ffac2471c6a4f5a470c7c> Update README with more installer differences
+- `2f46901` <https://github.com/cachix/install-nix-action/commit/2f469017fc567f1b7fe6d1d7c21021c02ad55105> ci: update nixpkgs channel
+- `529d659` <https://github.com/cachix/install-nix-action/commit/529d65921746c2b43d8a8a0458544a4a51f6ddc3> ci: add aarch64-darwin tests where possible
+- `d6c2f5b` <https://github.com/cachix/install-nix-action/commit/d6c2f5b78803207e177e2f3d3d2d2899df69c6f2> ci: switch to macos-13
+- `01dba9f` <https://github.com/cachix/install-nix-action/commit/01dba9f77095b5f03102533169760a81c51f2205> Update README
+- Additional commits viewable in compare view <https://github.com/cachix/install-nix-action/compare/8887e596b4ee1134dae06b98d573bd674693f47c...ba0dd844c9180cbf77aa72a116d6fbc515d0e87b>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=26&new-version=27)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+You can trigger a rebase of this PR by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
 ---
-updated-dependencies:
-- dependency-name: actions/checkout
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+> **Note**
+> Automatic rebases have been disabled on this pull request as it has been open for over 30 days.
+
 ---
- .github/workflows/backport.yml                   | 2 +-
- .github/workflows/basic-eval.yml                 | 2 +-
- .github/workflows/check-by-name.yml              | 2 +-
- .github/workflows/check-cherry-picks.yml         | 2 +-
- .github/workflows/check-maintainers-sorted.yaml  | 2 +-
- .github/workflows/check-nix-format.yml           | 2 +-
- .github/workflows/editorconfig.yml               | 2 +-
- .github/workflows/manual-nixos.yml               | 2 +-
- .github/workflows/manual-nixpkgs.yml             | 2 +-
- .github/workflows/nix-parse.yml                  | 2 +-
- .github/workflows/periodic-merge-24h.yml         | 2 +-
- .github/workflows/periodic-merge-6h.yml          | 2 +-
- .github/workflows/update-terraform-providers.yml | 2 +-
- 13 files changed, 13 insertions(+), 13 deletions(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index 188d2709740f..cd02b9a90cbe 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -20,7 +20,7 @@ jobs:
-     if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true && (github.event_name != 'labeled' || startsWith('backport', github.event.label.name))
-     runs-on: ubuntu-latest
-     steps:
--      - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-         with:
-           ref: ${{ github.event.pull_request.head.sha }}
-       - name: Create backport PRs
-diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
-index a5ada7a6e210..65a2bde30a58 100644
---- a/.github/workflows/basic-eval.yml
-+++ b/.github/workflows/basic-eval.yml
-@@ -18,7 +18,7 @@ jobs:
-     runs-on: ubuntu-latest
-     # we don't limit this action to only NixOS repo since the checks are cheap and useful developer feedback
-     steps:
--    - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+    - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-     - uses: cachix/install-nix-action@8887e596b4ee1134dae06b98d573bd674693f47c # v26
-     - uses: cachix/cachix-action@ad2ddac53f961de1989924296a1f236fcfbaa4fc # v15
-       with:
-diff --git a/.github/workflows/check-by-name.yml b/.github/workflows/check-by-name.yml
-index ce7802f4aa8e..7f5da4d74af8 100644
---- a/.github/workflows/check-by-name.yml
-+++ b/.github/workflows/check-by-name.yml
-@@ -81,7 +81,7 @@ jobs:
-           else
-             echo "The PR cannot be merged, it has a merge conflict, skipping the rest.."
-           fi
--      - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-         if: env.mergedSha
-         with:
-           # pull_request_target checks out the base branch by default
-diff --git a/.github/workflows/check-cherry-picks.yml b/.github/workflows/check-cherry-picks.yml
-index 0bee949c3dbc..1de8e2396dda 100644
---- a/.github/workflows/check-cherry-picks.yml
-+++ b/.github/workflows/check-cherry-picks.yml
-@@ -12,7 +12,7 @@ jobs:
-     runs-on: ubuntu-latest
-     if: github.repository_owner == 'NixOS'
-     steps:
--    - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+    - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-       with:
-         fetch-depth: 0
-         filter: blob:none
-diff --git a/.github/workflows/check-maintainers-sorted.yaml b/.github/workflows/check-maintainers-sorted.yaml
-index 8de3318589b8..389e7fd304a1 100644
---- a/.github/workflows/check-maintainers-sorted.yaml
-+++ b/.github/workflows/check-maintainers-sorted.yaml
-@@ -12,7 +12,7 @@ jobs:
-     runs-on: ubuntu-latest
-     if: github.repository_owner == 'NixOS'
-     steps:
--      - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-         with:
-           # pull_request_target checks out the base branch by default
-           ref: refs/pull/${{ github.event.pull_request.number }}/merge
-diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-index 6003c9a0b841..eb03a305acff 100644
---- a/.github/workflows/check-nix-format.yml
-+++ b/.github/workflows/check-nix-format.yml
-@@ -15,7 +15,7 @@ jobs:
-     runs-on: ubuntu-latest
-     if: github.repository_owner == 'NixOS'
-     steps:
--      - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-         with:
-           # pull_request_target checks out the base branch by default
-           ref: refs/pull/${{ github.event.pull_request.number }}/merge
-diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-index b2b96722993b..467d9bdf1399 100644
---- a/.github/workflows/editorconfig.yml
-+++ b/.github/workflows/editorconfig.yml
-@@ -24,7 +24,7 @@ jobs:
-     - name: print list of changed files
-       run: |
-         cat "$HOME/changed_files"
--    - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+    - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-       with:
-         # pull_request_target checks out the base branch by default
-         ref: refs/pull/${{ github.event.pull_request.number }}/merge
-diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
-index f841fcadc500..e83a7dfe73e4 100644
---- a/.github/workflows/manual-nixos.yml
-+++ b/.github/workflows/manual-nixos.yml
-@@ -14,7 +14,7 @@ jobs:
-     runs-on: ubuntu-latest
-     if: github.repository_owner == 'NixOS'
-     steps:
--      - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-         with:
-           # pull_request_target checks out the base branch by default
-           ref: refs/pull/${{ github.event.pull_request.number }}/merge
-diff --git a/.github/workflows/manual-nixpkgs.yml b/.github/workflows/manual-nixpkgs.yml
-index 7b2cef0e108b..005d64b9a5b3 100644
---- a/.github/workflows/manual-nixpkgs.yml
-+++ b/.github/workflows/manual-nixpkgs.yml
-@@ -16,7 +16,7 @@ jobs:
-     runs-on: ubuntu-latest
-     if: github.repository_owner == 'NixOS'
-     steps:
--      - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-         with:
-           # pull_request_target checks out the base branch by default
-           ref: refs/pull/${{ github.event.pull_request.number }}/merge
-diff --git a/.github/workflows/nix-parse.yml b/.github/workflows/nix-parse.yml
-index ffccf9d53de1..2988373b4417 100644
---- a/.github/workflows/nix-parse.yml
-+++ b/.github/workflows/nix-parse.yml
-@@ -24,7 +24,7 @@ jobs:
-         if [[ -s "$HOME/changed_files" ]]; then
-           echo "CHANGED_FILES=$HOME/changed_files" > "$GITHUB_ENV"
-         fi
--    - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+    - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-       with:
-         # pull_request_target checks out the base branch by default
-         ref: refs/pull/${{ github.event.pull_request.number }}/merge
-diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
-index 261a2cdba45d..d43381beba78 100644
---- a/.github/workflows/periodic-merge-24h.yml
-+++ b/.github/workflows/periodic-merge-24h.yml
-@@ -45,7 +45,7 @@ jobs:
-             into: staging-24.05
-     name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
-     steps:
--      - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
- 
-       - name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
-         uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # 1.4.0
-diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
-index 0a229052605e..bf53e935e8f5 100644
---- a/.github/workflows/periodic-merge-6h.yml
-+++ b/.github/workflows/periodic-merge-6h.yml
-@@ -39,7 +39,7 @@ jobs:
-             into: staging
-     name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
-     steps:
--      - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
- 
-       - name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
-         uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # 1.4.0
-diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
-index a1c949ba3770..b61b9c4c6dee 100644
---- a/.github/workflows/update-terraform-providers.yml
-+++ b/.github/workflows/update-terraform-providers.yml
-@@ -16,7 +16,7 @@ jobs:
-     if: github.repository_owner == 'NixOS' && github.ref == 'refs/heads/master' # ensure workflow_dispatch only runs on master
-     runs-on: ubuntu-latest
-     steps:
--      - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
-+      - uses: actions/checkout@a5ac7e51b41094c92402da3b24376905380afc29 # v4.1.6
-       - uses: cachix/install-nix-action@8887e596b4ee1134dae06b98d573bd674693f47c # v26
-         with:
-           nix_path: nixpkgs=channel:nixpkgs-unstable
+GitHub: https://github.com/NixOS/nixpkgs/pull/313109
+base-commit: dbb6ecc6535eb0295e167643fa2e3244d98cdde0

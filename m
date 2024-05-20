@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cri-o-unwrapped: 1.30.0 -> 1.30.1
-Date: Mon, 20 May 2024 10:58:40 +0000
-Message-ID: <313101.patch.10b1cee6ca73@nixpkgs.nixlore.dev>
-In-Reply-To: <313101@nixpkgs.nixlore.dev>
-References: <313101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis+qgis-ltr: update qgis to 3.36.3 and qgis-ltr to 3.34.7
+Date: Mon, 20 May 2024 11:04:58 +0000
+Message-ID: <313097.c2120217252@nixpkgs.nixlore.dev>
+In-Reply-To: <313097@nixpkgs.nixlore.dev>
+References: <313097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313101/commits/10b1cee6ca731dd6537bbed1282c52b087aec686
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313097#issuecomment-2120217252
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 313097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
-index d932daa41f3a..8b13c01852ba 100644
---- a/pkgs/applications/virtualization/cri-o/default.nix
-+++ b/pkgs/applications/virtualization/cri-o/default.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "cri-o";
--  version = "1.30.0";
-+  version = "1.30.1";
- 
-   src = fetchFromGitHub {
-     owner = "cri-o";
-     repo = "cri-o";
-     rev = "v${version}";
--    hash = "sha256-gsC6e0wQowgskUazuqQRtO7ra5Wg9RU8+k3LFqIReJk=";
-+    hash = "sha256-3TO7pPDIYxlWXWNIAqCMWPCFPRxG6k6ilL2wDiAXFVY=";
-   };
-   vendorHash = null;
- 
+  2 packages built:
+
+- qgis
+- qgis-ltr

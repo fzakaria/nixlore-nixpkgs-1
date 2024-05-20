@@ -1,21 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: remove unused dependencies
-Date: Mon, 20 May 2024 06:00:24 +0000
-Message-ID: <312968.r2065408054@nixpkgs.nixlore.dev>
-In-Reply-To: <312968@nixpkgs.nixlore.dev>
-References: <312968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] mpack: patch CVE-2011-4919
+Date: Mon, 20 May 2024 06:00:53 +0000
+Message-ID: <312978.r2065408572@nixpkgs.nixlore.dev>
+In-Reply-To: <312978@nixpkgs.nixlore.dev>
+References: <312978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312968#pullrequestreview-2065408054
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312978#pullrequestreview-2065408572
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-nice catch! `:checkhealth` seems to be happy as well
-
-edit: you may want to rebase this on staging, though :p
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Reviewed-by: amozeo <amozeo@users.noreply.github.com>

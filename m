@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-proxy-virtwl: build with default OCaml
-Date: Mon, 20 May 2024 23:06:12 +0000
-Message-ID: <313226.c2121362432@nixpkgs.nixlore.dev>
-In-Reply-To: <313226@nixpkgs.nixlore.dev>
-References: <313226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tesla-fleet-api: 0.5.11 -> 0.5.12
+Date: Mon, 20 May 2024 23:06:13 +0000
+Message-ID: <313165.r2067183848@nixpkgs.nixlore.dev>
+In-Reply-To: <313165@nixpkgs.nixlore.dev>
+References: <313165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313226#issuecomment-2121362432
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313165#pullrequestreview-2067183848
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

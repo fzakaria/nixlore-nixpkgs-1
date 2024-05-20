@@ -1,23 +1,47 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flarum: init at 1.8.1, module
-Date: Mon, 20 May 2024 07:38:03 +0000
-Message-ID: <311608.c2119856924@nixpkgs.nixlore.dev>
-In-Reply-To: <311608@nixpkgs.nixlore.dev>
-References: <311608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.esper: init at 3.2
+Date: Mon, 20 May 2024 08:20:43 +0000
+Message-ID: <311759.rc1606421626@nixpkgs.nixlore.dev>
+In-Reply-To: <311759.rc1601107501@nixpkgs.nixlore.dev>
+References: <311759@nixpkgs.nixlore.dev> <311759.rc1601107501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311608#issuecomment-2119856924
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311759#discussion_r1606421626
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @drupol thanks for linking the PRs to the ngipkgs repo. IIRC your recent comments in #foundation seemed to indicate you felt there were code quality issues with the flarum packaging work, so I was hoping you'd provide some more commentary on this upstreaming PR for our education
+> diff --git a/pkgs/development/python-modules/esper/default.nix b/pkgs/development/python-modules/esper/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  fetchFromGitHub,
+> +  flit-core
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "esper";
+> +  version = "3.2";
+> +  pyproject = true;
+> +
 
-Hello,
+> ...as it affects versions of python that are end-of-life ...
 
-My main concern has been addressed already, but I'd like to reiterate it here. I don't see the value in merging stuff into a repository outside `nixpkgs`. Even if this is enforced by the NGI contractual agreement, it seems counterproductive. NGI should either ensure that once a PR is merged into their repository, it gets upstreamed into `nixpkgs`, or they should discontinue `ngi-nix/ngipkgs` and instead support users in contributing directly to `nixpkgs`, which maintains higher quality standards.
+If something is end of life it doesn't mean that everybody stop using or depending on it. We still have limited Python 2.7 support because there is a need for that. Also, people do/have to do all kind of wired stuff to keep their Python things running. 
 
-I refrained from interfering with this PR, even though I could have requested some changes. I didn't want to block the merge over the use of a top-level `with lib;`. While technically valid, this practice is no longer recommended.
+> ...aren't really a concern on the nixpkgs side (since we only have python311 & python312)
 
-I hope my message is clear. My goal is to consolidate nix recipes in their appropriate place and avoid fragmentation. Teaching contributors to work directly with `nixpkgs` is much more valuable than contributing to a standalone repository. It's important to learn technical skills, best practices, and the social interactions on GitHub.
+On `master` you can still use `python39Packages` or `python39Packages` (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/default.nix#L45) without any kind of additional work:
+
+```bash
+$ nix-build -A python39Packages.esper
+this derivation will be built:
+  /nix/store/nag0wfkqxw25qrjz7lab63dblgp8vc0w-python3.9-esper-3.2.drv
+building '/nix/store/nag0wfkqxw25qrjz7lab63dblgp8vc0w-python3.9-esper-3.2.drv'...
+[...]
+Executing pythonImportsCheckPhase
+/nix/store/d4kq9mn69l1ybqxy7b2zkv3m129cq3k5-python3.9-esper-3.2
+```
+
+> I was talking with weija and he said me the only the support for Python 3.11 and 3.12 is continuously guaranteed.
+
+Yupp, Python 3.11 and Python 3.12 were the releases which are currently in the focus.

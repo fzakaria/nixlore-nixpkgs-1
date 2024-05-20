@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-musicfox: 4.4.0 -> 4.4.1
-Date: Mon, 20 May 2024 03:01:47 +0000
-Message-ID: <312756.merged.1716174107@nixpkgs.nixlore.dev>
-In-Reply-To: <312756@nixpkgs.nixlore.dev>
-References: <312756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-meta: 1.18.4 -> 1.18.5
+Date: Mon, 20 May 2024 03:52:47 +0000
+Message-ID: <312652.r2065292220@nixpkgs.nixlore.dev>
+In-Reply-To: <312652@nixpkgs.nixlore.dev>
+References: <312652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312756
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312652#pullrequestreview-2065292220
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8762fc04eb6c91b4e08ef89a89ad1144e28196f1.
+Approved.
+
+Reviewed-by: oluceps <oluceps@users.noreply.github.com>

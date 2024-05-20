@@ -1,43 +1,30 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ntpd-rs: inherit nixos test
-Date: Mon, 20 May 2024 07:40:11 +0000
-Message-ID: <313068.patch.f059856d3456@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ntpd-rs: add mainProgram
+Date: Mon, 20 May 2024 07:40:12 +0000
+Message-ID: <313068.patch.b24f690c5cbe@nixpkgs.nixlore.dev>
 In-Reply-To: <313068@nixpkgs.nixlore.dev>
 References: <313068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313068/commits/f059856d3456a06d0d7824fe01e004f2f2f6dc6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313068/commits/b24f690c5cbea9c21388c85b3cb2384875b21b0a
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ntpd-rs/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/networking/ntpd-rs/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/networking/ntpd-rs/default.nix b/pkgs/tools/networking/ntpd-rs/default.nix
-index 017550a917ec..9fb2a9b3f6a2 100644
+index 9fb2a9b3f6a2..51fe2744439e 100644
 --- a/pkgs/tools/networking/ntpd-rs/default.nix
 +++ b/pkgs/tools/networking/ntpd-rs/default.nix
-@@ -5,6 +5,7 @@
- , installShellFiles
- , pandoc
- , Security
-+, nixosTests
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -50,6 +51,12 @@ rustPlatform.buildRustPackage rec {
- 
-   outputs = [ "out" "man" ];
- 
-+  passthru = {
-+    tests = {
-+      nixos = lib.optionalAttrs stdenv.isLinux nixosTests.ntpd-rs;
-+    };
-+  };
-+
-   meta = with lib; {
+@@ -61,6 +61,7 @@ rustPlatform.buildRustPackage rec {
      description = "A full-featured implementation of the Network Time Protocol";
      homepage = "https://tweedegolf.nl/en/pendulum";
+     changelog = "https://github.com/pendulum-project/ntpd-rs/blob/v${version}/CHANGELOG.md";
++    mainProgram = "ntp-ctl";
+     license = with licenses; [ mit /* or */ asl20 ];
+     maintainers = with maintainers; [ fpletz ];
+     # note: Undefined symbols for architecture x86_64: "_ntp_adjtime"

@@ -1,47 +1,80 @@
-From: "delirehberi" <delirehberi@users.noreply.github.com>
+From: "Emre YILMAZ" <z@emre.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add Nginx with RTMP module
-Date: Mon, 20 May 2024 23:44:08 +0000
-Message-ID: <313261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Add Nginx with RTMP module
+Date: Mon, 20 May 2024 23:44:09 +0000
+Message-ID: <313261.patch.8f053f68ac3e@nixpkgs.nixlore.dev>
+In-Reply-To: <313261@nixpkgs.nixlore.dev>
+References: <313261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313261/commits/8f053f68ac3e855e788d4f8cd39c760600c05938
 X-GitHub-Login: delirehberi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nginx-rtmp/default.nix | 44 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  1 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/servers/nginx-rtmp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313261
-base-commit: 7c02dafbae10a439699ee7f3a7766030d35bd3da
+diff --git a/pkgs/servers/nginx-rtmp/default.nix b/pkgs/servers/nginx-rtmp/default.nix
+new file mode 100644
+index 000000000000..eb529fda96eb
+--- /dev/null
++++ b/pkgs/servers/nginx-rtmp/default.nix
+@@ -0,0 +1,44 @@
++{ pkgs ? import <nixpkgs> {} }:
++
++pkgs.stdenv.mkDerivation rec {
++  pname = "nginx-rtmp";
++  version = "1.21.4";  # Set the desired Nginx version
++
++  src = pkgs.fetchurl {
++    url = "http://nginx.org/download/nginx-${version}.tar.gz";
++    sha256 = "1ziv3xargxhxycd5hp6r3r5mww54nvvydiywcpsamg3i9r3jzxyi";
++  };
++
++  rtmpModule = pkgs.fetchFromGitHub {
++    owner = "arut";
++    repo = "nginx-rtmp-module";
++    rev = "refs/tags/v1.2.2";
++    sha256 = "sha256-0Gz8Hut7hxP3Tb9/ZTbqMHdts1Cshy3YhH4EMblehXg=";  # Verify and update the sha256
++  };
++
++  buildInputs = [ pkgs.openssl pkgs.pcre pkgs.zlib pkgs.libxcrypt ];
++
++  configureFlags = [
++    "--with-http_ssl_module "
++    "--add-module=${rtmpModule}"
++  ];
++  cf = pkgs.lib.concatStrings configureFlags;
++
++  buildPhase = ''
++    ./configure ${cf}
++    make
++  '';
++
++  installPhase = ''
++    make install DESTDIR=$out
++  '';
++
++  meta = with pkgs.lib; {
++    description = "NGINX with nginx-rtmp-module";
++    homepage = "https://github.com/arut/nginx-rtmp-module";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ workouse ];
++    platforms = platforms.unix;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce162c99e57e..f84465bf8af7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41069,4 +41069,5 @@ with pkgs;
+   dillo = callPackage ../by-name/di/dillo/package.nix {
+     fltk = fltk13;
+   };
++  nginx-rtmp = callPackage ../servers/nginx-rtmp { };
+ }

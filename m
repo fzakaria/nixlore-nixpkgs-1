@@ -1,25 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang_27: init 27.0; erlang_27-rc3: remove
-Date: Mon, 20 May 2024 22:05:47 +0000
-Message-ID: <313173.rc1607339854@nixpkgs.nixlore.dev>
-In-Reply-To: <313173.rc1607063982@nixpkgs.nixlore.dev>
-References: <313173@nixpkgs.nixlore.dev> <313173.rc1607063982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htcondor: fix build
+Date: Mon, 20 May 2024 22:07:13 +0000
+Message-ID: <313235.c2121294684@nixpkgs.nixlore.dev>
+In-Reply-To: <313235@nixpkgs.nixlore.dev>
+References: <313235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607339854
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313235#issuecomment-2121294684
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17180,7 +17180,7 @@ with pkgs;
->    };
->  
->    inherit (beam.interpreters)
-> -    erlang erlang_27-rc3 erlang_26 erlang_25 erlang_24
-> +    erlang erlang_27 erlang_26 erlang_25 erlang_24
-
-> Okay, I see my confusion now. (...) Sorry, this is genuinely confusing to me.
-
-If you have patience, we'll figure out this. Communication is hard. On the good side, once you learn the pattern, reviews will be easier.
+@GrahamcOfBorg eval

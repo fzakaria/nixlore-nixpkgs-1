@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weaviate: 1.25.0 -> 1.25.2
-Date: Mon, 20 May 2024 09:06:37 +0000
-Message-ID: <313084.patch.1c3b7cfaf784@nixpkgs.nixlore.dev>
-In-Reply-To: <313084@nixpkgs.nixlore.dev>
-References: <313084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] cargo-tally: 1.0.45 -> 1.0.46
+Date: Mon, 20 May 2024 09:14:59 +0000
+Message-ID: <313085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313084/commits/1c3b7cfaf78414fc0b469a1c867e952d4246b1a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313085
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/weaviate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #313076.
 
-diff --git a/pkgs/servers/search/weaviate/default.nix b/pkgs/servers/search/weaviate/default.nix
-index a15ed6f5ced4..ff7fcc237b0f 100644
---- a/pkgs/servers/search/weaviate/default.nix
-+++ b/pkgs/servers/search/weaviate/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "weaviate";
--  version = "1.25.0";
-+  version = "1.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "weaviate";
-     repo = "weaviate";
-     rev = "v${version}";
--    hash = "sha256-3ZjsFIxrlDCkbiIPNH+nkCwl9SEGA1h6632ZlIc9HBc=";
-+    hash = "sha256-fN0tlu6zhSy6SiFX+f38TL8ciJHYfKZXVYeJp2HgRIA=";
-   };
- 
-   vendorHash = "sha256-4QSc4dU1bEpKpiG7FwSq/BbnFL94DqgjQo6zN67d8Sw=";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313085
+base-commit: 5980e560cc0bc476d108d119f1d13d6199099224

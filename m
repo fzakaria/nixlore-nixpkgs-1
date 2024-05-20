@@ -1,15 +1,19 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.10.0 -> 7.12.2
-Date: Mon, 20 May 2024 20:31:06 +0000
-Message-ID: <312447.c2121159237@nixpkgs.nixlore.dev>
-In-Reply-To: <312447@nixpkgs.nixlore.dev>
-References: <312447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networkd: get rid of *Config attributes in lists
+Date: Mon, 20 May 2024 21:43:31 +0000
+Message-ID: <312472.r2067090784@nixpkgs.nixlore.dev>
+In-Reply-To: <312472@nixpkgs.nixlore.dev>
+References: <312472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312447#issuecomment-2121159237
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312472#pullrequestreview-2067090784
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 applied suggestion
+Approved.
+
+:heart:
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

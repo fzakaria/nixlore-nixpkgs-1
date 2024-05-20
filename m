@@ -1,13 +1,13 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] erlang_27: init 27.0; erlang_27-rc3: remove
-Date: Mon, 20 May 2024 21:57:46 +0000
-Message-ID: <313173.rc1607331773@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 21:57:59 +0000
+Message-ID: <313173.rc1607331892@nixpkgs.nixlore.dev>
 In-Reply-To: <313173.rc1607063982@nixpkgs.nixlore.dev>
 References: <313173@nixpkgs.nixlore.dev> <313173.rc1607063982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607331773
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607331892
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    erlang erlang_27-rc3 erlang_26 erlang_25 erlang_24
 > +    erlang erlang_27 erlang_26 erlang_25 erlang_24
 
-I guess we should also update the "latest version" though. How is that supposed to look?
+In this case, each top-level tag will be a discrete commit.
+
+The commit that bumps `erlang` tag, should follow the standard: `erlang: previous-version -> new-version`. The version can be a top-level tag or a specific version, depending on the kind of change you are making.

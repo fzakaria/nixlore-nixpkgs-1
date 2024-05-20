@@ -1,23 +1,25 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_25.tests.pythonProtobuf: disable faulty test
-Date: Mon, 20 May 2024 11:04:32 +0000
-Message-ID: <312957.rc1606604472@nixpkgs.nixlore.dev>
-In-Reply-To: <312957.rc1606596583@nixpkgs.nixlore.dev>
-References: <312957@nixpkgs.nixlore.dev> <312957.rc1606596583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11.libXNVCtrl: make the shared library available
+Date: Mon, 20 May 2024 11:09:06 +0000
+Message-ID: <312811.r2065957836@nixpkgs.nixlore.dev>
+In-Reply-To: <312811@nixpkgs.nixlore.dev>
+References: <312811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312957#discussion_r1606604472
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312811#pullrequestreview-2065957836
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
-> @@ -104,6 +104,8 @@ buildPythonPackage {
->      #   https://github.com/protocolbuffers/protobuf/commit/5abab0f47e81ac085f0b2d17ec3b3a3b252a11f1
->      #
->      "google/protobuf/internal/generator_test.py"
-> +  ] ++ lib.optionals (lib.versionAtLeast protobuf.version "25") [
-> +    "minimal_test.py" # ModuleNotFoundError: No module named 'google3'
+Approved.
 
-I don't think so. Grepping through the repo just makes it look like an oversight during moving code around.
+I've some general comments left, in the line of "are we solving the right problem":
+
+1. It seems that patching `Makefile`s takes approximately the same amount of code as shipping our own ad hoc `CMakeLists.txt` would have...
+2. It seems that upstream does not distribute shared libraries, so it feels kind of arbitrary that MangoHUD should use it as one.
+3. Further on MangoHUD, these probably should be in `buildInputs`: https://github.com/NixOS/nixpkgs/blob/dbeb624729a7c6308d6a945b0a1fbafd001c2813/pkgs/tools/graphics/mangohud/default.nix#L190-L194
+
+That said, if you @aidalgol are convinced this is the way to address your use-case, I'll merge
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>

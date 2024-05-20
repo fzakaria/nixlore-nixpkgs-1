@@ -1,27 +1,17 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: init at 0.7.1
-Date: Mon, 20 May 2024 13:28:32 +0000
-Message-ID: <311433.rc1606782286@nixpkgs.nixlore.dev>
-In-Reply-To: <311433.rc1606760383@nixpkgs.nixlore.dev>
-References: <311433@nixpkgs.nixlore.dev> <311433.rc1606760383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_26: 26.0.0 -> 26.1.3
+Date: Mon, 20 May 2024 14:00:13 +0000
+Message-ID: <311475.c2120523366@nixpkgs.nixlore.dev>
+In-Reply-To: <311475@nixpkgs.nixlore.dev>
+References: <311475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311433#discussion_r1606782286
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311475#issuecomment-2120523366
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    hash = "sha256-716d7T4nbs/dDS4KVGTADCpLO31U8iq6hDVD+c7Ks1I=";
-> +  };
-> +
-> +  meta = {
-> +    description = "Rust implementation of NearbyShare/QuickShare from Android for Linux";
-> +    homepage = "https://github.com/Martichou/rquickshare";
-> +    changelog = "https://github.com/Martichou/rquickshare/blob/v${version}/CHANGELOG.md";
-> +    license = lib.licenses.agpl3Plus;
+If that's approved by a RM it's fine by me.
 
-Applied suggestion/fixes!
+I tend to be quite prudent with Docker upgrades, the high level changelog does not show everything and going through all the parts that are stitched together is quite annoying.

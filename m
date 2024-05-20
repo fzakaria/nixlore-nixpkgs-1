@@ -1,27 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gettext: adopt and update
-Date: Mon, 20 May 2024 04:18:39 +0000
-Message-ID: <299647.rc1606226860@nixpkgs.nixlore.dev>
-In-Reply-To: <299647.rc1606224678@nixpkgs.nixlore.dev>
-References: <299647@nixpkgs.nixlore.dev> <299647.rc1606224678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] wivrn: init at 0.15
+Date: Mon, 20 May 2024 16:21:55 +0000
+Message-ID: <299830.c2120781461@nixpkgs.nixlore.dev>
+In-Reply-To: <299830@nixpkgs.nixlore.dev>
+References: <299830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299647#discussion_r1606226860
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#issuecomment-2120781461
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gettext/package.nix b/pkgs/by-name/ge/gettext/package.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +    # fix reproducibile output, in particular in the grub2 build
-> +    # https://savannah.gnu.org/bugs/index.php?59658
-> +    ./002-msginit-do-not-use-pot-creation-date.patch
-> +  ]
-> +  ++ lib.optionals enableCoreServices [
-> +    # prevent infinite recursion for the darwin stdenv
-> +    ./003-revert-avoid-crash-on-macos-14.patch
-> +  ];
+> Xytovl pointed out to me in Discord that the URLs for the patches are based on the master branch and that I should change it to the version tag. My problem is, I don't know how to reference the wivrn version attribute in the monadoSrc derivation. Using ${finalAttrs.version} will return the version specified for Monado. How should I go about this?
 
-When `autoreconfPhase` is run with the new gettext, `m4/intlmacosx.m4` is updated, adding CoreServices as a dependency of the original package.
+Use a let. I've opened a PR with some refactoring that fixes that, among other things: https://github.com/PassiveLemon/nixpkgs/pull/1/

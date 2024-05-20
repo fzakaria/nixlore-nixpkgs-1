@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove unused occurence of fetchurl argument
-Date: Mon, 20 May 2024 07:06:20 +0000
-Message-ID: <313048.merged.1716188780@nixpkgs.nixlore.dev>
-In-Reply-To: <313048@nixpkgs.nixlore.dev>
-References: <313048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: 17.0.6 -> 18.1.5 on Linux
+Date: Mon, 20 May 2024 07:06:25 +0000
+Message-ID: <312981.c2119809927@nixpkgs.nixlore.dev>
+In-Reply-To: <312981@nixpkgs.nixlore.dev>
+References: <312981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313048
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312981#issuecomment-2119809927
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6944c9d44b6f6d275aada026be6220cbdfa7d0c0.
+If you only tried building with nixpkgs-review, it was very probably the CPU or memory contention issues I mentioned before.

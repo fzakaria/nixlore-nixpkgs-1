@@ -1,31 +1,34 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/loki: Added test case for query journald string
-Date: Mon, 20 May 2024 17:32:56 +0000
-Message-ID: <313189.patch.83d804887768@nixpkgs.nixlore.dev>
-In-Reply-To: <313189@nixpkgs.nixlore.dev>
-References: <313189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang_27: init 27.0; erlang_27-rc3: remove
+Date: Mon, 20 May 2024 17:36:22 +0000
+Message-ID: <313173.rc1607063982@nixpkgs.nixlore.dev>
+In-Reply-To: <313173.patch.060707a02152@nixpkgs.nixlore.dev>
+References: <313173@nixpkgs.nixlore.dev> <313173.patch.060707a02152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313189/commits/83d804887768f9ddc4267bc4ec35b210c4e9e46b
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607063982
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/loki/standalone.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17180,7 +17180,7 @@ with pkgs;
+>    };
+>  
+>    inherit (beam.interpreters)
+> -    erlang erlang_27-rc3 erlang_26 erlang_25 erlang_24
+> +    erlang erlang_27 erlang_26 erlang_25 erlang_24
 
-diff --git a/nixos/tests/loki/standalone.nix b/nixos/tests/loki/standalone.nix
-index b32f48718699..f1e2ce9827c6 100644
---- a/nixos/tests/loki/standalone.nix
-+++ b/nixos/tests/loki/standalone.nix
-@@ -65,5 +65,8 @@
-     machine.wait_until_succeeds(
-         "${pkgs.grafana-loki}/bin/logcli --addr='http://localhost:3100' query --no-labels '{job=\"varlogs\",filename=\"/var/log/testlog\"}' | grep -q 'Loki Ingestion Test'"
-     )
-+    machine.wait_until_succeeds(
-+      "journalctl -o cat -u loki.service | grep 'executing query'"
-+    )
-   '';
- }
+The following commit message doesn't follow nixpkgs guidelines on commit messages:
+
+> erlang_27-rc3 -> erlang_27
+
+When removing a package tag (erlang_27-rc3), add a warning (at aliases) for notifying users of such deprecation.
+
+Split the different objectives:
+1) Add new erlang version (`erlang_27: init 27.x.x`)
+2) Upgrade main erlang (`erlang: erlang_27-rc3 -> erlang_27`)
+3) Remove erlang_27-rc3 (`erlang_27-rc3: remove`) => It should be an alias, to be turned into a warning on release and then to be removed after release. Minimally it should be a warning, such that the user gets some warning instead of a not found error.
+
+*Notice: The text inside parameters is the expected commit messages title.

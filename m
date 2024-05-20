@@ -1,74 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pydiscovergy: refactor
-Date: Mon, 20 May 2024 15:21:05 +0000
-Message-ID: <313161.patch.7d959fa092e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pydiscovergy: format with nixfmt
+Date: Mon, 20 May 2024 15:21:06 +0000
+Message-ID: <313161.patch.ccad6d8360ea@nixpkgs.nixlore.dev>
 In-Reply-To: <313161@nixpkgs.nixlore.dev>
 References: <313161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313161/commits/7d959fa092e76650c3eebb5ca4ae637f178fe979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313161/commits/ccad6d8360eaf102d2ea26b964dd78ca0337b718
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydiscovergy/default.nix         | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../python-modules/pydiscovergy/default.nix   | 43 ++++++++-----------
+ 1 file changed, 19 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pydiscovergy/default.nix b/pkgs/development/python-modules/pydiscovergy/default.nix
-index 0c96eb8ddeda..f24171224cd7 100644
+index f24171224cd7..44f9cfc7c259 100644
 --- a/pkgs/development/python-modules/pydiscovergy/default.nix
 +++ b/pkgs/development/python-modules/pydiscovergy/default.nix
-@@ -5,6 +5,7 @@
- , httpx
- , mashumaro
- , orjson
-+, pytest-asyncio
- , pytest-httpx
- , poetry-core
- , pytestCheckHook
-@@ -17,7 +18,7 @@
+@@ -1,18 +1,19 @@
+-{ lib
+-, authlib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, httpx
+-, mashumaro
+-, orjson
+-, pytest-asyncio
+-, pytest-httpx
+-, poetry-core
+-, pytestCheckHook
+-, pythonOlder
+-, pythonRelaxDepsHook
+-, pytz
+-, respx
++{
++  lib,
++  authlib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  httpx,
++  mashumaro,
++  orjson,
++  pytest-asyncio,
++  pytest-httpx,
++  poetry-core,
++  pytestCheckHook,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  pytz,
++  respx,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pydiscovergy";
-   version = "3.0.1";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.10";
- 
-@@ -32,12 +33,15 @@ buildPythonPackage rec {
+@@ -33,13 +34,9 @@ buildPythonPackage rec {
      sed -i '/addopts =/d' pyproject.toml
    '';
  
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
 -  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-+  ];
-+
-+  nativeBuildInputs = [
-     pythonRelaxDepsHook
-   ];
+-    pythonRelaxDepsHook
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
+   dependencies = [
      authlib
-     httpx
-     mashumaro
-@@ -46,6 +50,7 @@ buildPythonPackage rec {
+@@ -56,9 +53,7 @@ buildPythonPackage rec {
+     respx
    ];
  
-   nativeCheckInputs = [
-+    pytest-asyncio
-     pytest-httpx
-     pytestCheckHook
-     respx
-@@ -56,7 +61,7 @@ buildPythonPackage rec {
-   ];
+-  pythonImportsCheck = [
+-    "pydiscovergy"
+-  ];
++  pythonImportsCheck = [ "pydiscovergy" ];
  
    meta = with lib; {
--    description = "Async Python 3 library for interacting with the Discovergy API";
-+    description = "Library for interacting with the Discovergy API";
-     homepage = "https://github.com/jpbede/pydiscovergy";
-     changelog = "https://github.com/jpbede/pydiscovergy/releases/tag/v${version}";
-     license = licenses.mit;
+     description = "Library for interacting with the Discovergy API";

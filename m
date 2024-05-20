@@ -1,26 +1,19 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: add option for driver path
-Date: Mon, 20 May 2024 06:57:30 +0000
-Message-ID: <312253.c2119797317@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 10:44:33 +0000
+Message-ID: <312253.c2120184585@nixpkgs.nixlore.dev>
 In-Reply-To: <312253@nixpkgs.nixlore.dev>
 References: <312253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312253#issuecomment-2119797317
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312253#issuecomment-2120184585
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for pointing out https://github.com/nix-community/NixOS-WSL/issues/433. I wasn't aware that NixOS WSL had this wsl.useWindowsDriver which solves the issue.
+> Then, we can set `wsl.useWindowsDriver = true`, would that be reasonable from the NixOS-WSL standpoint?
 
-I cannot help but think that there must be something we can do (at the NixOS-WSL level) to improve this user experience. If:
+I think it would be reasonable since, as far as I know, the easiest way to make it work is to implement something similar to what this option does.
 
-- `config.wsl.enable` is true, and
-- `config.hardware.nvidia-container-toolkit.enable` is true,
-
-Then, we can set `wsl.useWindowsDriver = true`, would that be reasonable from the NixOS-WSL standpoint?
-
-> For reference, I couldn't make it work (without the above mentioned option) using the --driver-root and --library-search-path flags from nvidia-ctk cdi generate:
-
-Thanks for the input.
+Additionally, I think it is worth noting that since WSL aims to simplify the interaction between Linux and the Windows host as much as possible, we should avoid duplicates and rely solely on the native drivers.

@@ -1,17 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: 17.0.6 -> 18.1.5 on Linux
-Date: Mon, 20 May 2024 06:45:32 +0000
-Message-ID: <312981.c2119782000@nixpkgs.nixlore.dev>
-In-Reply-To: <312981@nixpkgs.nixlore.dev>
-References: <312981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.influxdb-client: 1.42.0 -> 1.43.0
+Date: Mon, 20 May 2024 06:46:27 +0000
+Message-ID: <313004.c2119783155@nixpkgs.nixlore.dev>
+In-Reply-To: <313004@nixpkgs.nixlore.dev>
+References: <313004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312981#issuecomment-2119782000
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313004#issuecomment-2119783155
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Can you test a sample of the packages it reported broken and see if they actually are?
+Result of `nixpkgs-review pr 313004` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-One of them was every package in the `expidus` set. I can't provide any useful info since I'm having ISP issues (thanks Cox for your wonderful service which never has issues /s).
+  6 packages built:
+
+- home-assistant-component-tests.influxdb
+- influxdb2-provision
+- python311Packages.influxdb-client
+- python311Packages.influxdb-client.dist
+- python312Packages.influxdb-client
+- python312Packages.influxdb-client.dist

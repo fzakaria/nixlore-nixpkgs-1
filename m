@@ -1,17 +1,17 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] errands: 46.1 -> 46.2
-Date: Mon, 20 May 2024 18:51:47 +0000
-Message-ID: <313174.r2066816133@nixpkgs.nixlore.dev>
-In-Reply-To: <313174@nixpkgs.nixlore.dev>
-References: <313174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgrep: 2.7.0 -> 2.8.0
+Date: Mon, 20 May 2024 18:54:05 +0000
+Message-ID: <313150.r2066820366@nixpkgs.nixlore.dev>
+In-Reply-To: <313150@nixpkgs.nixlore.dev>
+References: <313150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313174#pullrequestreview-2066816133
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313150#pullrequestreview-2066820366
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Misterio77 <Misterio77@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

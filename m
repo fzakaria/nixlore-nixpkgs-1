@@ -1,15 +1,19 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htcondor: fix build
-Date: Mon, 20 May 2024 22:03:27 +0000
-Message-ID: <313235.c2121289976@nixpkgs.nixlore.dev>
-In-Reply-To: <313235@nixpkgs.nixlore.dev>
-References: <313235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_26: add deprecation notice alias
+Date: Mon, 20 May 2024 22:03:44 +0000
+Message-ID: <313238.r2067118514@nixpkgs.nixlore.dev>
+In-Reply-To: <313238@nixpkgs.nixlore.dev>
+References: <313238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313235#issuecomment-2121289976
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313238#pullrequestreview-2067118514
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build
+Approved.
+
+LGTM
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>

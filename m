@@ -1,69 +1,47 @@
-From: =?utf-8?q?Pe=C3=AFo_Thibault?= <peio.thibault@gmail.com>
+From: "delirehberi" <delirehberi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qwerty-fr: apply review suggestions
-Date: Mon, 20 May 2024 23:34:12 +0000
-Message-ID: <313260.patch.bf0c89562b79@nixpkgs.nixlore.dev>
-In-Reply-To: <313260@nixpkgs.nixlore.dev>
-References: <313260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add Nginx with RTMP module
+Date: Mon, 20 May 2024 23:44:08 +0000
+Message-ID: <313261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313260/commits/bf0c89562b7908da55b7ced4db700ddf7c2be08d
-X-GitHub-Login: potb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313261
+X-GitHub-Login: delirehberi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qw/qwerty-fr/package.nix | 30 +++++++++++++--------------
- 1 file changed, 14 insertions(+), 16 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/qw/qwerty-fr/package.nix b/pkgs/by-name/qw/qwerty-fr/package.nix
-index 5e182585002f..f898073f77c1 100644
---- a/pkgs/by-name/qw/qwerty-fr/package.nix
-+++ b/pkgs/by-name/qw/qwerty-fr/package.nix
-@@ -1,32 +1,30 @@
--{ stdenv
--, fetchurl
--, lib
--, unzip
--,
-+{
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  lib,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "qwerty-fr";
-   version = "0.7.3";
- 
--  src = fetchurl {
--    url = "https://github.com/qwerty-fr/qwerty-fr/releases/download/v${version}/qwerty-fr_${version}_linux.zip";
--    sha256 = "0csxzs2gk8l4y5ii1pgad8zxr9m9mfrl9nblywymg01qw74gpvnm";
-+  src = fetchFromGitHub {
-+    owner = "qwerty-fr";
-+    repo = "qwerty-fr";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    sha256 = "sha256-TD67wKdaPaXzJzjKFCfRZl3WflUfdnUSQl/fnjr9TF8=";
-   };
- 
--  nativeBuildInputs = [ unzip ];
--
--  unpackPhase = "unzip $src";
--
-   installPhase = ''
--    mkdir -p $out/bin
--    cp -r * $out/bin
-+    mkdir -p $out/share/X11/xkb/symbols
-+    cp $src/linux/us_qwerty-fr $out/share/X11/xkb/symbols
-   '';
- 
-   meta = with lib; {
-     description = "Qwerty keyboard layout with French accents";
-+    changelog = "https://github.com/qwerty-fr/qwerty-fr/blob/v${finalAttrs.version}/linux/debian/changelog";
-     homepage = "https://github.com/qwerty-fr/qwerty-fr";
-     license = licenses.mit;
-     maintainers = with maintainers; [ potb ];
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313261
+base-commit: 7c02dafbae10a439699ee7f3a7766030d35bd3da

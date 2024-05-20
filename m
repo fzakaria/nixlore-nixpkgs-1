@@ -1,13 +1,13 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] androidenv: fix NDK toolchains
-Date: Mon, 20 May 2024 19:06:11 +0000
-Message-ID: <300386.rc1607161655@nixpkgs.nixlore.dev>
-In-Reply-To: <300386.patch.521ab4f5449a@nixpkgs.nixlore.dev>
-References: <300386@nixpkgs.nixlore.dev> <300386.patch.521ab4f5449a@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 19:53:34 +0000
+Message-ID: <300386.rc1607208417@nixpkgs.nixlore.dev>
+In-Reply-To: <300386.rc1607161655@nixpkgs.nixlore.dev>
+References: <300386@nixpkgs.nixlore.dev> <300386.rc1607161655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300386#discussion_r1607161655
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300386#discussion_r1607208417
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,12 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    ]) + ":${platform-tools}/platform-tools";
 > +  lib_paths = lib.makeLibraryPath (with pkgs; [ libcxx ]);
 
-I needed to add
-```suggestion
-  lib_paths = lib.makeLibraryPath (with pkgs; [ libcxx libxml2 ]);
-```
-to get my app working.
-
-I'm not sure if there's more than this issue, if a different bundled lib is needed.
-
-Maybe checking `/nix/store/<androidsdk-path>/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/lib/` is worth it? (I have no clue what I'm talking about, but I've found libxml2 there at least)
+Thank you for your suggestion, but this PR has a scope defined by its issue. Please create your issue separately to clarify this PR is suitable to solve that issue too.

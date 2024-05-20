@@ -1,28 +1,22 @@
-From: "bchmnn" <bchmnn@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] isisdl: init at 1.3.20
-Date: Mon, 20 May 2024 11:34:38 +0000
-Message-ID: <312629.rc1606659778@nixpkgs.nixlore.dev>
-In-Reply-To: <312629.rc1605911966@nixpkgs.nixlore.dev>
-References: <312629@nixpkgs.nixlore.dev> <312629.rc1605911966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: 1.2.0 -> 1.2.1
+Date: Mon, 20 May 2024 13:03:32 +0000
+Message-ID: <312699.r2066177750@nixpkgs.nixlore.dev>
+In-Reply-To: <312699@nixpkgs.nixlore.dev>
+References: <312699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312629#discussion_r1606659778
-X-GitHub-Login: bchmnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312699#pullrequestreview-2066177750
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/is/isisdl/package.nix b/pkgs/by-name/is/isisdl/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  version = "1.3.20";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-s0vGCJVSa6hf6/sIhzmaxpziP4izoRwcZfxvm//5inY=";
-> +  };
-> +
-> +  propagatedBuildInputs = with python3Packages; [
+Approved.
 
-I can confirm. This works! Thank you!
-I've applied and pushed the changes. :)
+tests on aarch64-linux
+```
+/nix/store/wj5hdnj75d88hydi2b7j5zr0gv03xal5-vm-test-run-kanidm
+```
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

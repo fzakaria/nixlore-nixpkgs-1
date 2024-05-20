@@ -1,15 +1,27 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rquickshare: init at 0.7.1
-Date: Mon, 20 May 2024 13:15:22 +0000
-Message-ID: <311433.r2066188645@nixpkgs.nixlore.dev>
-In-Reply-To: <311433@nixpkgs.nixlore.dev>
-References: <311433@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 13:28:32 +0000
+Message-ID: <311433.rc1606782286@nixpkgs.nixlore.dev>
+In-Reply-To: <311433.rc1606760383@nixpkgs.nixlore.dev>
+References: <311433@nixpkgs.nixlore.dev> <311433.rc1606760383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311433#pullrequestreview-2066188645
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311433#discussion_r1606782286
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can also use desktop entry and icon from the source.
+> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    hash = "sha256-716d7T4nbs/dDS4KVGTADCpLO31U8iq6hDVD+c7Ks1I=";
+> +  };
+> +
+> +  meta = {
+> +    description = "Rust implementation of NearbyShare/QuickShare from Android for Linux";
+> +    homepage = "https://github.com/Martichou/rquickshare";
+> +    changelog = "https://github.com/Martichou/rquickshare/blob/v${version}/CHANGELOG.md";
+> +    license = lib.licenses.agpl3Plus;
+
+Applied suggestion/fixes!

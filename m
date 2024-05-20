@@ -1,31 +1,17 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zelda64recomp: init at 1.2.2
-Date: Mon, 20 May 2024 00:11:35 +0000
-Message-ID: <313013.c2119466036@nixpkgs.nixlore.dev>
-In-Reply-To: <313013@nixpkgs.nixlore.dev>
-References: <313013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: 17.0.6 -> 18.1.5 on Linux
+Date: Mon, 20 May 2024 00:11:56 +0000
+Message-ID: <312981.r2065176494@nixpkgs.nixlore.dev>
+In-Reply-To: <312981@nixpkgs.nixlore.dev>
+References: <312981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313013#issuecomment-2119466036
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312981#pullrequestreview-2065176494
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  13 packages built:
-
-- mm-decomp
-- n64recomp
-- python311Packages.libyaz0
-- python311Packages.libyaz0.dist
-- python311Packages.mapfile-parser
-- python311Packages.mapfile-parser.dist
-- python311Packages.rabbitizer
-- python311Packages.rabbitizer.dist
-- python312Packages.libyaz0
-- python312Packages.libyaz0.dist
-- python312Packages.rabbitizer
-- python312Packages.rabbitizer.dist
-- zelda64recomp
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

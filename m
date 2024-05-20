@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "Nemo157" <Nemo157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferdium: 6.7.3 -> 6.7.4
-Date: Mon, 20 May 2024 15:59:10 +0000
-Message-ID: <312688.merged.1716220750@nixpkgs.nixlore.dev>
-In-Reply-To: <312688@nixpkgs.nixlore.dev>
-References: <312688@nixpkgs.nixlore.dev>
+Subject: Re: Latest rustup update version breaks compilation
+Date: Mon, 20 May 2024 18:25:44 +0000
+Message-ID: <312661.c2120977458@nixpkgs.nixlore.dev>
+In-Reply-To: <312661@nixpkgs.nixlore.dev>
+References: <312661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312688
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312661#issuecomment-2120977458
+X-GitHub-Login: Nemo157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 641daa314d5bc1bca4b345da8eb08a130b109c79.
+Patching those binaries will make them _execute_, but they also need the `ld-wrapper` applied so that the binaries they build will also get patched automatically.

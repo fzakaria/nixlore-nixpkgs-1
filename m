@@ -1,22 +1,19 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pmbootstrap: switch to pyproject
-Date: Mon, 20 May 2024 05:46:52 +0000
-Message-ID: <312969.r2065393657@nixpkgs.nixlore.dev>
-In-Reply-To: <312969@nixpkgs.nixlore.dev>
-References: <312969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: 0.7.3 -> 0.8.0
+Date: Mon, 20 May 2024 05:47:09 +0000
+Message-ID: <312949.c2119713278@nixpkgs.nixlore.dev>
+In-Reply-To: <312949@nixpkgs.nixlore.dev>
+References: <312949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312969#pullrequestreview-2065393657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312949#issuecomment-2119713278
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 312949` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-as of 2.3.0
+  1 package built:
 
->  We've migrated from setup.py to pyproject.toml. If you're packaging
-   pmbootstrap, you may have to adjust the build recipe.
-   
-builds are failing due to this
+- lan-mouse

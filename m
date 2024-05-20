@@ -1,15 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.rich-click: 1.7.4 -> 1.8.0, robotframework-tidy: 4.11.0 -> 4.13.0
-Date: Mon, 20 May 2024 18:19:30 +0000
-Message-ID: <307946.c2120967536@nixpkgs.nixlore.dev>
-In-Reply-To: <307946@nixpkgs.nixlore.dev>
-References: <307946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu-primehack: 1.0.6a -> 1.0.7a
+Date: Mon, 20 May 2024 20:07:07 +0000
+Message-ID: <307984.rc1607219752@nixpkgs.nixlore.dev>
+In-Reply-To: <307984.patch.88a101cffd9c@nixpkgs.nixlore.dev>
+References: <307984@nixpkgs.nixlore.dev> <307984.patch.88a101cffd9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307946#issuecomment-2120967536
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307984#discussion_r1607219752
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff, `robotframework-tidy` belongs to another PR.
+> diff --git a/pkgs/applications/emulators/dolphin-emu/primehack.nix b/pkgs/applications/emulators/dolphin-emu/primehack.nix
+> @@ -1,138 +1,164 @@
+> [...]
+> +      url = "https://github.com/dolphin-emu/dolphin/commit/3da2e15e6b95f02f66df461e87c8b896e450fdab.patch";
+> +      hash = "sha256-+8yGF412wQUYbyEuYWd41pgOgEbhCaezexxcI5CNehc=";
+> +    })
+> +  ];
+> +
+>    nativeBuildInputs = [
+> -    pkg-config
+> +    stdenv.cc
+
+Isn't this already in nativeBuildInputs?

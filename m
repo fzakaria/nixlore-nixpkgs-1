@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twm: 0.9.0 -> 0.9.1, add updateScript
-Date: Mon, 20 May 2024 03:39:15 +0000
-Message-ID: <312304.c2119603607@nixpkgs.nixlore.dev>
-In-Reply-To: <312304@nixpkgs.nixlore.dev>
-References: <312304@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bend
+Date: Mon, 20 May 2024 03:46:34 +0000
+Message-ID: <312527.c2119608467@nixpkgs.nixlore.dev>
+In-Reply-To: <312527@nixpkgs.nixlore.dev>
+References: <312527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312304#issuecomment-2119603607
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312527#issuecomment-2119608467
+X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1657
+That error is caused by hvm being out of date. The version of hvm in nixpkgs is 1.0.9, but bend needs version 2.

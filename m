@@ -1,13 +1,13 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages.immunotation: cache external URLs
-Date: Sun, 19 May 2024 23:33:29 +0000
-Message-ID: <307071.rc1606124568@nixpkgs.nixlore.dev>
-In-Reply-To: <307071.patch.d69d444fe1d1@nixpkgs.nixlore.dev>
-References: <307071@nixpkgs.nixlore.dev> <307071.patch.d69d444fe1d1@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 20:34:26 +0000
+Message-ID: <307071.rc1607248356@nixpkgs.nixlore.dev>
+In-Reply-To: <307071.rc1606124568@nixpkgs.nixlore.dev>
+References: <307071@nixpkgs.nixlore.dev> <307071.rc1606124568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307071#discussion_r1606124568
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307071#discussion_r1607248356
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        hash = "sha256-K4Ic2NUs3P4IkvOODwZ0c4Yh8caex5Ih0uO5jXRHp40=";
 > +      };
 
-Are these stable or should they be archived on the web archive?
+The database is not updated very frequently, last update was in 2020. But even when they do update it, you can still access the previous versions. For example, https://services.healthtech.dtu.dk/services/NetMHCIIpan-3.2/alleles_name.list, from 2018. So as long as the server is alive, I don't see a need to point to web archive.

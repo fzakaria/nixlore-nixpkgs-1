@@ -1,29 +1,23 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: init at 0.7.1
-Date: Mon, 20 May 2024 16:19:57 +0000
-Message-ID: <311433.rc1606985953@nixpkgs.nixlore.dev>
-In-Reply-To: <311433.rc1606760383@nixpkgs.nixlore.dev>
-References: <311433@nixpkgs.nixlore.dev> <311433.rc1606760383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_26: 26.0.0 -> 26.1.3
+Date: Mon, 20 May 2024 16:23:41 +0000
+Message-ID: <311475.rc1606989683@nixpkgs.nixlore.dev>
+In-Reply-To: <311475.rc1606824760@nixpkgs.nixlore.dev>
+References: <311475@nixpkgs.nixlore.dev> <311475.rc1606824760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311433#discussion_r1606985953
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311475#discussion_r1606989683
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    hash = "sha256-716d7T4nbs/dDS4KVGTADCpLO31U8iq6hDVD+c7Ks1I=";
-> +  };
-> +
-> +  meta = {
-> +    description = "Rust implementation of NearbyShare/QuickShare from Android for Linux";
-> +    homepage = "https://github.com/Martichou/rquickshare";
-> +    changelog = "https://github.com/Martichou/rquickshare/blob/v${version}/CHANGELOG.md";
-> +    license = lib.licenses.agpl3Plus;
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -308,15 +308,15 @@ rec {
+>    };
+>  
+>    docker_26 = callPackage dockerGen rec {
+> -    version = "26.0.0";
+> +    version = "26.1.2";
 
-That filename is fine to leave untouched.
-
-And it's now `Icon=rquickshare %u`, so the icon is broken. You might want to replace that line `Exec=r-...`, not `r-quick-share`
+I can add that tomorrow.

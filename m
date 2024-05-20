@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.sv2v: remove broken flag
-Date: Mon, 20 May 2024 16:40:01 +0000
-Message-ID: <313171.merged.1716223201@nixpkgs.nixlore.dev>
-In-Reply-To: <313171@nixpkgs.nixlore.dev>
-References: <313171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] errands: 46.1 -> 46.2
+Date: Mon, 20 May 2024 16:42:34 +0000
+Message-ID: <313174.c2120814338@nixpkgs.nixlore.dev>
+In-Reply-To: <313174@nixpkgs.nixlore.dev>
+References: <313174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313171
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313174#issuecomment-2120814338
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as f9261b69d8409659207898a7dad99ca874d46d54.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3968

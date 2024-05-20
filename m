@@ -1,29 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/binfmt: Add support for using statically-linked QEMU (continuation of #160802)
-Date: Sun, 19 May 2024 16:16:10 +0000
-Message-ID: <300070.rc1606062412@nixpkgs.nixlore.dev>
-In-Reply-To: <300070.patch.2a913d61adb4@nixpkgs.nixlore.dev>
-References: <300070@nixpkgs.nixlore.dev> <300070.patch.2a913d61adb4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidenv: fix NDK toolchains
+Date: Mon, 20 May 2024 19:06:11 +0000
+Message-ID: <300386.rc1607161655@nixpkgs.nixlore.dev>
+In-Reply-To: <300386.patch.521ab4f5449a@nixpkgs.nixlore.dev>
+References: <300386@nixpkgs.nixlore.dev> <300386.patch.521ab4f5449a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300070#discussion_r1606062412
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300386#discussion_r1607161655
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
-> @@ -277,39 +278,67 @@ in {
-> [...]
->        extra-platforms = cfg.emulatedSystems ++ lib.optional pkgs.stdenv.hostPlatform.isx86_64 "i686-linux";
->        extra-sandbox-paths = let
->          ruleFor = system: cfg.registrations.${system};
->          hasWrappedRule = lib.any (system: (ruleFor system).wrapInterpreterInShell) cfg.emulatedSystems;
-> -      in [ "/run/binfmt" ]
-> +        hasNonFixedRule = lib.any (system: !(ruleFor system).fixBinary) cfg.emulatedSystems;
-> +      in [ ]
-> +        ++ lib.optional hasNonFixedRule "/run/binfmt"
+> diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
+> @@ -6,6 +6,7 @@ let
+>    runtime_paths = lib.makeBinPath (with pkgsHostHost; [
+>      coreutils file findutils gawk gnugrep gnused jdk python3 which
+>    ]) + ":${platform-tools}/platform-tools";
+> +  lib_paths = lib.makeLibraryPath (with pkgs; [ libcxx ]);
 
+I needed to add
 ```suggestion
-      in lib.optional hasNonFixedRule "/run/binfmt"
+  lib_paths = lib.makeLibraryPath (with pkgs; [ libcxx libxml2 ]);
 ```
+to get my app working.
+
+I'm not sure if there's more than this issue, if a different bundled lib is needed.
+
+Maybe checking `/nix/store/<androidsdk-path>/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/lib/` is worth it? (I have no clue what I'm talking about, but I've found libxml2 there at least)

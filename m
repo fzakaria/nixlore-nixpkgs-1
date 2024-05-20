@@ -1,43 +1,37 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] stats: remove `with lib;` from meta
-Date: Mon, 20 May 2024 19:34:53 +0000
-Message-ID: <313217.patch.a2cb6b674c32@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] stats: sort meta alphabetically
+Date: Mon, 20 May 2024 19:34:54 +0000
+Message-ID: <313217.patch.c0b5df522512@nixpkgs.nixlore.dev>
 In-Reply-To: <313217@nixpkgs.nixlore.dev>
 References: <313217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313217/commits/a2cb6b674c329c68d79738d2d60bc51f26df68cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313217/commits/c0b5df5225126f9a9a58ea3aef33d7d79aae2b0a
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stats/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/st/stats/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 0d8918653254..7706210bec70 100644
+index 7706210bec70..9f1f973cf347 100644
 --- a/pkgs/by-name/st/stats/package.nix
 +++ b/pkgs/by-name/st/stats/package.nix
-@@ -30,16 +30,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
+@@ -34,12 +34,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
      description = "macOS system monitor in your menu bar";
      homepage = "https://github.com/exelban/stats";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
+     license = lib.licenses.mit;
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [
++      donteatoreo
        emilytrau
        Enzime
-       donteatoreo
+-      donteatoreo
      ];
--    platforms = platforms.darwin;
-+    platforms = lib.platforms.darwin;
+     platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
    };
  })

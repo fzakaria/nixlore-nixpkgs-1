@@ -1,51 +1,78 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.cld2-cffi: drop
-Date: Mon, 20 May 2024 17:17:02 +0000
-Message-ID: <313184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.cld2-cffi: drop
+Date: Mon, 20 May 2024 17:17:03 +0000
+Message-ID: <313184.patch.30bae603d0c4@nixpkgs.nixlore.dev>
+In-Reply-To: <313184@nixpkgs.nixlore.dev>
+References: <313184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313184/commits/30bae603d0c43d5904041dc629783adf667abe9e
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of https://github.com/NixOS/nixpkgs/issues/311054
-
-The package hasn't had a release since 2016.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cld2-cffi/default.nix      | 26 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/cld2-cffi/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313184
-base-commit: 4cc02342ff90b8484f11e68bdac985837bb956f9
+diff --git a/pkgs/development/python-modules/cld2-cffi/default.nix b/pkgs/development/python-modules/cld2-cffi/default.nix
+deleted file mode 100644
+index 876a6f4492f6..000000000000
+--- a/pkgs/development/python-modules/cld2-cffi/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi, six, cffi, nose }:
+-
+-buildPythonPackage rec {
+-  pname = "cld2-cffi";
+-  version = "0.1.4";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0rvcdx4fdh5yk4d2nlddq1q1r2r0xqp86hpmbdn447pdcj1r8a9s";
+-  };
+-
+-  propagatedBuildInputs = [ six cffi ];
+-  nativeCheckInputs = [ nose ];
+-
+-  # gcc doesn't approve of this code, so disable -Werror
+-  env.NIX_CFLAGS_COMPILE = "-w" + lib.optionalString stdenv.cc.isClang " -Wno-error=c++11-narrowing";
+-
+-  checkPhase = "nosetests -v";
+-
+-  meta = with lib; {
+-    description = "CFFI bindings around Google Chromium's embedded compact language detection library (CLD2)";
+-    homepage = "https://github.com/GregBowyer/cld2-cffi";
+-    license = licenses.asl20;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 69a78d27314c..5a343976ed95 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -85,6 +85,7 @@ mapAliases ({
+   cchardet = faust-cchardet; # added 2023-03-02
+   cepa = throw "cepa has been removed, as onionshare switched back to stem"; # added 2024-05-07
+   class-registry = phx-class-registry; # added 2021-10-05
++  cld2-cffi = throw "cld2-cffi has been removed, as the last release was in 2016"; # added 2024-05-20
+   cntk = throw "cntk has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-10-09
+   codespell = throw "codespell has been promoted to a top-level attribute name: `pkgs.codespell`"; # Added 2022-10-02
+   ColanderAlchemy = colanderalchemy; # added 2023-02-19
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 786f9d31f722..98e3c06cfe18 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2188,8 +2188,6 @@ self: super: with self; {
+ 
+   classify-imports = callPackage ../development/python-modules/classify-imports { };
+ 
+-  cld2-cffi = callPackage ../development/python-modules/cld2-cffi { };
+-
+   cle = callPackage ../development/python-modules/cle { };
+ 
+   clean-fid = callPackage ../development/python-modules/clean-fid { };

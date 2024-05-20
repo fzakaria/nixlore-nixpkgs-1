@@ -1,43 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-careful: 0.4.1 -> 0.4.2
-Date: Mon, 20 May 2024 06:58:44 +0000
-Message-ID: <313061.patch.7436f8b9f567@nixpkgs.nixlore.dev>
-In-Reply-To: <313061@nixpkgs.nixlore.dev>
-References: <313061@nixpkgs.nixlore.dev>
+Subject: opencv: Add a override option to enable `V4L2` support
+Date: Mon, 20 May 2024 07:05:06 +0000
+Message-ID: <313062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313061/commits/7436f8b9f567eecdcfabaf01433137c410b2229c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313062
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7f879bcf0bd2c67a2b54e624a1d4274c4dbd1f9)
----
- pkgs/development/tools/rust/cargo-careful/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/rust/cargo-careful/default.nix b/pkgs/development/tools/rust/cargo-careful/default.nix
-index 7d147241b46e..2eec4bf7e314 100644
---- a/pkgs/development/tools/rust/cargo-careful/default.nix
-+++ b/pkgs/development/tools/rust/cargo-careful/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-careful";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "RalfJung";
-     repo = "cargo-careful";
-     rev = "v${version}";
--    hash = "sha256-oiwR6NgHHu9B1L6dSK6KZfgcSdwBPEzUZONwPHr0a4k=";
-+    hash = "sha256-Yye1Dz6XTh7bWz63zENQ0QDbYbulO6SnRV7g/6mMgUw=";
-   };
- 
--  cargoHash = "sha256-sVIAY9eYlpyS/PU6kLInc4hMeD3qcewoMbTH+wTIBuI=";
-+  cargoHash = "sha256-syj3Hf+DxPoJgNbZQERHaKAZwMYuCCmuEGb8ylQt1Xo=";
- 
-   meta = with lib; {
-     description = "A tool to execute Rust code carefully, with extra checking along the way";
+I would like to compile a software that uses `opencv` with the V4L2 module, but currently facing a compile error:
+
+```
+src/camera/new_camera.cpp: In function 't_bunny_camera* bunny_new_camera(int)':
+src/camera/new_camera.cpp:18:42: error: 'CAP_V4L2' is not a member of 'cv'
+   18 |       cam = new cv::VideoCapture(id, cv::CAP_V4L2);
+      |                                     
+```
+
+### Additional context
+
+I didn't find any override option to enable it, but on  stack overflow, I found [a post about it](https://stackoverflow.com/questions/15435988/does-opencv-support-v4l2) which suggest to add the following cmake flags:
+
+```
+-DWITH_V4L=ON 
+-DWITH_LIBV4L=ON
+```
+
+However I couldn't get it to work.
+
+### Notify maintainers
+
+@basvandijk 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240511.062ca2a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-23.05"`
+ - channels(sigmanificient): `""`
+ - nixpkgs: `/nix/store/pfc56yr7y3wflvbgnrpscf2n1m4j3xd7-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313062

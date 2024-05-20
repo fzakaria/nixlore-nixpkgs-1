@@ -1,17 +1,19 @@
-From: "johnpyp" <johnpyp@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riffdiff: 3.1.3 -> 3.2.0
-Date: Mon, 20 May 2024 15:34:47 +0000
-Message-ID: <313153.r2066482273@nixpkgs.nixlore.dev>
-In-Reply-To: <313153@nixpkgs.nixlore.dev>
-References: <313153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flyctl: 0.2.52 -> 0.2.55
+Date: Mon, 20 May 2024 15:39:20 +0000
+Message-ID: <313157.c2120709725@nixpkgs.nixlore.dev>
+In-Reply-To: <313157@nixpkgs.nixlore.dev>
+References: <313157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313153#pullrequestreview-2066482273
-X-GitHub-Login: johnpyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313157#issuecomment-2120709725
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 313157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: johnpyp <johnpyp@users.noreply.github.com>
+  1 package built:
+
+- flyctl

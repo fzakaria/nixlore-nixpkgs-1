@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protobuf_25.tests.pythonProtobuf: disable faulty test
-Date: Mon, 20 May 2024 11:11:57 +0000
-Message-ID: <312957.rc1606611008@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 11:14:57 +0000
+Message-ID: <312957.rc1606613772@nixpkgs.nixlore.dev>
 In-Reply-To: <312957.rc1606596583@nixpkgs.nixlore.dev>
 References: <312957@nixpkgs.nixlore.dev> <312957.rc1606596583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312957#discussion_r1606611008
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312957#discussion_r1606613772
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ lib.optionals (lib.versionAtLeast protobuf.version "25") [
 > +    "minimal_test.py" # ModuleNotFoundError: No module named 'google3'
 
-Let's update the comment to reflect that, "Refers to a non-existent module 'google3'. Presumably an oversight". An issue upstream?
+I mentioned it in the commit message. My rationale was that I wanted to keep the comment short as people can always check if they get the same error message.

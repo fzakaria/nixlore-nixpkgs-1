@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.gehomesdk: 0.5.27 -> 0.5.28
-Date: Mon, 20 May 2024 06:19:41 +0000
-Message-ID: <313058.patch.7e531efea561@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.gehomesdk: refactor
+Date: Mon, 20 May 2024 06:19:42 +0000
+Message-ID: <313058.patch.4d0ee6c9ec2b@nixpkgs.nixlore.dev>
 In-Reply-To: <313058@nixpkgs.nixlore.dev>
 References: <313058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313058/commits/7e531efea561dc05bf5d30ebc6628b0884b466cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313058/commits/4d0ee6c9ec2b215097be03b9e594bf4b142b9a7c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gehomesdk/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
-index 62fca9823a12..30c450843e79 100644
+index 30c450843e79..cd30db77e5ce 100644
 --- a/pkgs/development/python-modules/gehomesdk/default.nix
 +++ b/pkgs/development/python-modules/gehomesdk/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "gehomesdk";
--  version = "0.5.27";
-+  version = "0.5.28";
+@@ -17,18 +17,18 @@ buildPythonPackage rec {
+   version = "0.5.28";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-H76y784lYzETgq5XSsQOSGka/kvM+hyMHzUHEJuXTuk=";
-+    hash = "sha256-TAPuP0VFhKuWDzko/+Upq6GDGZJO9y6GuuV6GsSqi2I=";
+     hash = "sha256-TAPuP0VFhKuWDzko/+Upq6GDGZJO9y6GuuV6GsSqi2I=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     bidict
+     humanize
+@@ -48,10 +48,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Python SDK for GE smart appliances";
+-    mainProgram = "gehome-appliance-data";
+     homepage = "https://github.com/simbaja/gehome";
+     changelog = "https://github.com/simbaja/gehome/blob/master/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "gehome-appliance-data";
+   };
+ }

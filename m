@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
-Date: Mon, 20 May 2024 12:18:33 +0000
-Message-ID: <312900.c2120346965@nixpkgs.nixlore.dev>
-In-Reply-To: <312900@nixpkgs.nixlore.dev>
-References: <312900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libreoffice: big cleanup + bumps
+Date: Mon, 20 May 2024 12:23:28 +0000
+Message-ID: <312998.c2120355451@nixpkgs.nixlore.dev>
+In-Reply-To: <312998@nixpkgs.nixlore.dev>
+References: <312998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#issuecomment-2120346965
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998#issuecomment-2120355451
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just discovered https://github.com/NixOS/nixpkgs/pull/291442, which I'll take a keen look on.
+@ofborg build libreoffice-qt

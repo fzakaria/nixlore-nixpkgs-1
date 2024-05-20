@@ -1,17 +1,25 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makima: 0.7.2 -> 0.8.4
-Date: Mon, 20 May 2024 17:42:56 +0000
-Message-ID: <313176.r2066696524@nixpkgs.nixlore.dev>
-In-Reply-To: <313176@nixpkgs.nixlore.dev>
-References: <313176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang_27: init 27.0; erlang_27-rc3: remove
+Date: Mon, 20 May 2024 17:47:40 +0000
+Message-ID: <313173.rc1607075397@nixpkgs.nixlore.dev>
+In-Reply-To: <313173.rc1607063982@nixpkgs.nixlore.dev>
+References: <313173@nixpkgs.nixlore.dev> <313173.rc1607063982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313176#pullrequestreview-2066696524
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607075397
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17180,7 +17180,7 @@ with pkgs;
+>    };
+>  
+>    inherit (beam.interpreters)
+> -    erlang erlang_27-rc3 erlang_26 erlang_25 erlang_24
+> +    erlang erlang_27 erlang_26 erlang_25 erlang_24
 
-Reviewed-by: ByteSudoer <ByteSudoer@users.noreply.github.com>
+I have never turned these things into warnings. Do you have an example?
+
+FWIW, the `rc{N}` versions were only added for testing purposes. I agree a warning would be ideal though.

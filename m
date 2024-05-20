@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-mit: 5.12.200 -> 5.12.201
-Date: Mon, 20 May 2024 23:07:46 +0000
-Message-ID: <312956.merged.1716246466@nixpkgs.nixlore.dev>
-In-Reply-To: <312956@nixpkgs.nixlore.dev>
-References: <312956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: remove unused dependencies
+Date: Mon, 20 May 2024 23:20:59 +0000
+Message-ID: <312968.c2121379803@nixpkgs.nixlore.dev>
+In-Reply-To: <312968@nixpkgs.nixlore.dev>
+References: <312968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312956
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312968#issuecomment-2121379803
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d2c5c80222c4acbea37a295be9475989e9eb52b.
+> > you may want to rebase this on staging, though :p
+> 
+> neovim 0.10 was merged directly to master, so I though it was fine.
+
+neovim rebuilds while are large in numbers, they rebuild fast enough that usually go master

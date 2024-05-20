@@ -1,39 +1,94 @@
-From: "gekoke" <gekoke@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-allauth: 0.61.1 -> 0.63.0
-Date: Sun, 19 May 2024 23:31:43 +0000
-Message-ID: <306556.c2119451829@nixpkgs.nixlore.dev>
-In-Reply-To: <306556@nixpkgs.nixlore.dev>
-References: <306556@nixpkgs.nixlore.dev>
+Subject: Re: Package request: aws-lc
+Date: Mon, 20 May 2024 01:50:01 +0000
+Message-ID: <306992.c2119528298@nixpkgs.nixlore.dev>
+In-Reply-To: <306992@nixpkgs.nixlore.dev>
+References: <306992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306556#issuecomment-2119451829
-X-GitHub-Login: gekoke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306992#issuecomment-2119528298
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > PR in progress at [iMerica/dj-rest-auth#627](https://github.com/iMerica/dj-rest-auth/pull/627).
-> > Will likely close this PR in favor of `django-allauth 0.62.1` if/when that's merged.
-> 
-> We still need to fetch that patch
+I think you can use the following:
 
 ```nix
-  patches = [
-    # https://github.com/iMerica/dj-rest-auth/pull/597
-    (fetchpatch {
-      name = "disable-email-confirmation-ratelimit-in-tests-to-support-new-allauth.patch";
-      url = "https://github.com/iMerica/dj-rest-auth/commit/c8f19e18a93f4959da875f9c5cdd32f7d9363bba.patch";
-      hash = "sha256-Y/YBjV+c5Gw1wMR5r/4VnyV/ewUVG0z4pjY/MB4ca9Y=";
-    })
-    # https://github.com/iMerica/dj-rest-auth/pull/627
-    (fetchpatch {
-      name = "fix-test-breakages-with-django-allauth-v0.62.1.patch";
-      url = "https://patch-diff.githubusercontent.com/raw/iMerica/dj-rest-auth/pull/627.patch";
-      sha256 = "sha256-UUSB/wXxWoWjSqUUxQWW0A00LLgEtoOC9He8DQ6lGOg=";
-    })
+# pkgs/by-name/aw/aws-lc/package.nix
+{ lib, stdenv, buildGoModule, cmake, fetchFromGitHub, ninja, testers, aws-lc }:
+
+buildGoModule rec {
+  pname = "aws-lc";
+  version = "1.27.0";
+
+  src = fetchFromGitHub {
+    owner = "aws";
+    repo = "aws-lc";
+    rev = "v${version}";
+    hash = "sha256-B5Rt1J2vTqTaI6JyYWmfxGbsNJJHql8rg0b/ysVbHng=";
+  };
+
+  vendorHash = "sha256-hHWsEXOOxJttX+k0gy/QXvR+yhQLBjE40QIOpwCNpFU=";
+
+  proxyVendor = true;
+
+  outputs = [ "out" "bin" "dev" ];
+
+  nativeBuildInputs = [
+    cmake
+    ninja
   ];
+
+  preBuild = ''
+    # hack to get both go and cmake configure phase
+    # (if we use postConfigure then cmake will loop runHook postConfigure)
+    cmakeConfigurePhase
+  '';
+
+  cmakeFlags = [
+    "-DBUILD_SHARED_LIBS=ON"
+    "-GNinja"
+  ];
+
+  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isGNU [
+    # Needed with GCC 12 but breaks on darwin (with clang)
+    "-Wno-error=stringop-overflow"
+  ]);
+
+  buildPhase = "ninjaBuildPhase";
+
+  installPhase = "ninjaInstallPhase";
+
+  postFixup = ''
+    for f in $out/lib/crypto/cmake/*/crypto-targets.cmake; do
+      substituteInPlace "$f" \
+        --replace-fail 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' 'INTERFACE_INCLUDE_DIRECTORIES ""'
+    done
+  '';
+
+  passthru.tests = {
+    version = testers.testVersion {
+      package = aws-lc;
+      command = "bssl version";
+    };
+    pkg-config = testers.hasPkgConfigModules {
+      package = aws-lc;
+      moduleNames = [ "libcrypto" "libssl" "openssl" ];
+    };
+  };
+
+  meta = with lib; {
+    description = "General-purpose cryptographic library maintained by the AWS Cryptography team for AWS and their customers";
+    homepage = "https://github.com/aws/aws-lc";
+    license = [ licenses.asl20 /* or */ licenses.isc ];
+    maintainers = [ ];
+    platforms = platforms.all;
+    mainProgram = "bssl";
+  };
+}
 ```
 
-These two patches conflict, as the second was based off a newer revision that already had the first.
+>The library seems to be part of awscli2's dependencies. This may help with packaging.
 
-What's the best way to proceed? Is it ok to bump that package as well?
+Yes, but s2n-tls propagates OpenSSL, so awscrt will still link OpenSSL's libcrypto regardless.

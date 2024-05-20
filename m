@@ -1,15 +1,20 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.occ-core
-Date: Mon, 20 May 2024 17:02:21 +0000
-Message-ID: <312955.closed.1716224541@nixpkgs.nixlore.dev>
-In-Reply-To: <312955@nixpkgs.nixlore.dev>
-References: <312955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pmbootstrap: switch to pyproject
+Date: Mon, 20 May 2024 17:06:00 +0000
+Message-ID: <312969.c2120849786@nixpkgs.nixlore.dev>
+In-Reply-To: <312969@nixpkgs.nixlore.dev>
+References: <312969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312955
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312969#issuecomment-2120849786
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 312969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- pmbootstrap
+- pmbootstrap.dist

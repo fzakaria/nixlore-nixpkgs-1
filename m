@@ -1,34 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.31.0 -> 1.32.2
-Date: Mon, 20 May 2024 13:13:35 +0000
-Message-ID: <313092.c2120438417@nixpkgs.nixlore.dev>
-In-Reply-To: <313092@nixpkgs.nixlore.dev>
-References: <313092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wiki-js: 2.5.302 -> 2.5.303
+Date: Mon, 20 May 2024 13:20:47 +0000
+Message-ID: <313123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313092#issuecomment-2120438417
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313123
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #313071.
 
-  16 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- buf
-- dart-sass
-- dart-sass.pubcache
-- discourse
-- discourseAllPlugins
-- ignite-cli
-- jekyll
-- jsonnet
-- jsonnet.doc
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- shopware-cli
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313123
+base-commit: 4327aa9525a207eac709e6ecf9cb111522ad7b8c

@@ -1,27 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: init at 0.7.1
-Date: Mon, 20 May 2024 16:26:20 +0000
-Message-ID: <311433.rc1606992543@nixpkgs.nixlore.dev>
-In-Reply-To: <311433.rc1606760383@nixpkgs.nixlore.dev>
-References: <311433@nixpkgs.nixlore.dev> <311433.rc1606760383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netscanner: 0.4.5 -> 0.5.1
+Date: Mon, 20 May 2024 16:44:11 +0000
+Message-ID: <311347.c2120816758@nixpkgs.nixlore.dev>
+In-Reply-To: <311347@nixpkgs.nixlore.dev>
+References: <311347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311433#discussion_r1606992543
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311347#issuecomment-2120816758
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    hash = "sha256-716d7T4nbs/dDS4KVGTADCpLO31U8iq6hDVD+c7Ks1I=";
-> +  };
-> +
-> +  meta = {
-> +    description = "Rust implementation of NearbyShare/QuickShare from Android for Linux";
-> +    homepage = "https://github.com/Martichou/rquickshare";
-> +    changelog = "https://github.com/Martichou/rquickshare/blob/v${version}/CHANGELOG.md";
-> +    license = lib.licenses.agpl3Plus;
-
-Should be fixed now
+Finally got round to making the issue, https://github.com/Chleba/netscanner/issues/30, they said they will make a new release tonight.

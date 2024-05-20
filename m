@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.ale-py: 0.8.1 -> 0.9.0
-Date: Mon, 20 May 2024 21:12:28 +0000
-Message-ID: <313179.c2121216823@nixpkgs.nixlore.dev>
+Date: Mon, 20 May 2024 21:12:45 +0000
+Message-ID: <313179.c2121217567@nixpkgs.nixlore.dev>
 In-Reply-To: <313179@nixpkgs.nixlore.dev>
 References: <313179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313179#issuecomment-2121216823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313179#issuecomment-2121217567
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313179` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 313179` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   10 packages marked as broken and skipped:
 

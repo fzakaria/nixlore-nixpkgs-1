@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tally: 1.0.45 -> 1.0.46
-Date: Mon, 20 May 2024 08:25:45 +0000
-Message-ID: <313076.patch.be417b886f25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.45 -> 1.0.46
+Date: Mon, 20 May 2024 08:28:00 +0000
+Message-ID: <313076.r2065671119@nixpkgs.nixlore.dev>
 In-Reply-To: <313076@nixpkgs.nixlore.dev>
 References: <313076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313076/commits/be417b886f254f7dbd3c10efc080e68c59468538
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313076#pullrequestreview-2065671119
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-tally/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/rust/cargo-tally/default.nix b/pkgs/development/tools/rust/cargo-tally/default.nix
-index c51b2e53f5b6..7b1613cfd726 100644
---- a/pkgs/development/tools/rust/cargo-tally/default.nix
-+++ b/pkgs/development/tools/rust/cargo-tally/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tally";
--  version = "1.0.45";
-+  version = "1.0.46";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-d0v34CUm3r9QScxrc5aKSLpNLPTK+OHAZ7JdS9A4lAw=";
-+    hash = "sha256-wQo9HDVb7m+FdrMnNVAESEK3k3wrsZYvVpIMu2YNhS8=";
-   };
- 
--  cargoHash = "sha256-QNVySY5IEGXdRBwJDG2eLZ+u28X/qYcdCkFiBCpgNhE=";
-+  cargoHash = "sha256-tj9bbT7UlsVbEibtomB7rFK/V6Jdo5K0uoeuXw1yq+o=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
-     DiskArbitration
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

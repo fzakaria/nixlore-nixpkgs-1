@@ -1,52 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python312Packages.hyrule: refactor
-Date: Tue, 21 May 2024 00:51:27 +0000
-Message-ID: <313270.patch.e70236849739@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python312Packages.hyrule: format with nixfmt
+Date: Tue, 21 May 2024 00:51:28 +0000
+Message-ID: <313270.patch.a066405ce11c@nixpkgs.nixlore.dev>
 In-Reply-To: <313270@nixpkgs.nixlore.dev>
 References: <313270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313270/commits/e70236849739e24c983c5074f33ef682fd0c2d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313270/commits/a066405ce11ccc41e8343265257ba684fb6d6b65
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hyrule/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/hyrule/default.nix         | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hyrule/default.nix b/pkgs/development/python-modules/hyrule/default.nix
-index a4119e35e37a..2220debf7c64 100644
+index 2220debf7c64..3229e5137ea1 100644
 --- a/pkgs/development/python-modules/hyrule/default.nix
 +++ b/pkgs/development/python-modules/hyrule/default.nix
-@@ -4,22 +4,27 @@
- , hy
- , pytestCheckHook
- , pythonOlder
-+, setuptools
+@@ -1,10 +1,11 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, hy
+-, pytestCheckHook
+-, pythonOlder
+-, setuptools
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hy,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "hyrule";
-   version = "0.6.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "hylang";
--    repo = pname;
-+    repo = "hyrule";
-     rev = "refs/tags/${version}";
+@@ -21,17 +22,11 @@ buildPythonPackage rec {
      hash = "sha256-pmJhhOpNxVEUH8YwBUKSywYgYu43oLSmpWJM4HXGMiI=";
    };
  
-+  build-system = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     hy
-   ];
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
+-    hy
+-  ];
++  propagatedBuildInputs = [ hy ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   # Some tests depends on hy on PATH
+   preCheck = "PATH=${hy}/bin:$PATH";
+@@ -39,7 +34,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "hyrule" ];
+ 
+   meta = with lib; {
+-    description = "Hyrule is a utility library for the Hy programming language";
++    description = "Utility library for the Hy programming language";
+     homepage = "https://github.com/hylang/hyrule";
+     changelog = "https://github.com/hylang/hylure/releases/tag/${version}";
+     license = licenses.mit;

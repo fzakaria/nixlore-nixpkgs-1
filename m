@@ -1,52 +1,38 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hyprland: 0.40.0-unstable-2024-05-12 -> 0.40.0-unstable-2024-05-05, hyprwayland-scanner: 0.3.8 -> 0.3.4
-Date: Tue, 21 May 2024 22:08:37 +0000
-Message-ID: <313498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hyprwayland-scanner: 0.3.8 -> 0.3.4
+Date: Tue, 21 May 2024 22:08:38 +0000
+Message-ID: <313498.patch.7185b4755708@nixpkgs.nixlore.dev>
+In-Reply-To: <313498@nixpkgs.nixlore.dev>
+References: <313498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313498/commits/7185b4755708a7b253f13a8fbe256e14f26be9d0
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/pull/309075#issuecomment-2123094617.
-
-- **hyprwayland-scanner: 0.3.8 -> 0.3.4**
-- **hyprland: 0.40.0-unstable-2024-05-12 -> 0.40.0-unstable-2024-05-05**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hyprwayland-scanner/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313498
-base-commit: 348be3c3eb4417e74a529d9ef63c7cc1e1c5cb48
+diff --git a/pkgs/by-name/hy/hyprwayland-scanner/package.nix b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
+index 8a67503d804b..7dc783d82ab8 100644
+--- a/pkgs/by-name/hy/hyprwayland-scanner/package.nix
++++ b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprwayland-scanner";
+-  version = "0.3.8";
++  version = "0.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hyprwayland-scanner";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-/DwglRvj4XF4ECdNtrCIbthleszAZBwOiXG5A6r0K/c=";
++    hash = "sha256-D0pg+ZRwrt4lavZ97Ca8clsgbPA3duLj8iEM7riaIFY=";
+   };
+ 
+   nativeBuildInputs = [

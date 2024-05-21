@@ -1,36 +1,40 @@
-From: "Jon" <16549839+gnuion@users.noreply.github.com>
+From: "gnuion" <16549839+gnuion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] Update pkgs/by-name/ch/chart-releaser/package.nix
-Date: Tue, 21 May 2024 11:51:13 +0000
-Message-ID: <313376.patch.cb8f1fad7e14@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] Update pkgs/by-name/ch/chart-releaser/package.nix
+Date: Tue, 21 May 2024 11:51:14 +0000
+Message-ID: <313376.patch.ac4f42209281@nixpkgs.nixlore.dev>
 In-Reply-To: <313376@nixpkgs.nixlore.dev>
 References: <313376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313376/commits/cb8f1fad7e142ddcb4ab1cb3b1c099747641d9dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313376/commits/ac4f42209281db3dbee39c5a6e660a75b28e0ada
 X-GitHub-Login: gnuion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Dawid Dziurla <dawidd0811@gmail.com>
 ---
- pkgs/by-name/ch/chart-releaser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ch/chart-releaser/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ch/chart-releaser/package.nix b/pkgs/by-name/ch/chart-releaser/package.nix
-index 4bacdccc5e03..915ae131a667 100644
+index 915ae131a667..8f1afa846861 100644
 --- a/pkgs/by-name/ch/chart-releaser/package.nix
 +++ b/pkgs/by-name/ch/chart-releaser/package.nix
-@@ -35,9 +35,9 @@ buildGoModule rec {
-   ldflags = [
-     "-w"
-     "-s"
--    "-X github.com/helm/chart-releaser/v3/ct/cmd.Version=${version}"
--    "-X github.com/helm/chart-releaser/v3/ct/cmd.GitCommit=${src.rev}"
--    "-X github.com/helm/chart-releaser/v3/ct/cmd.BuildDate=19700101-00:00:00"
-+    "-X github.com/helm/chart-releaser/cr/cmd.Version=${version}"
-+    "-X github.com/helm/chart-releaser/cr/cmd.GitCommit=${src.rev}"
-+    "-X github.com/helm/chart-releaser/cr/cmd.BuildDate=19700101-00:00:00"
-   ];
+@@ -12,8 +12,6 @@ buildGoModule rec {
+   pname = "chart-releaser";
+   version = "1.6.1";
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+-  # 0102fa30dd78df0d0f8093c4607e6080972ff82d
+-
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = pname;
+@@ -59,7 +57,7 @@ buildGoModule rec {
+     description = "Hosting Helm Charts via GitHub Pages and Releases";
+     homepage = "https://github.com/helm/chart-releaser";
+     license = licenses.asl20;
+-    # maintainers = with maintainers; [ atkinschang ];
++    maintainers = with maintainers; [ gnuion ];
+     mainProgram = "cr";
+   };
+ }

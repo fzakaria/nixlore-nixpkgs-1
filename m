@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: fix structured attributes support
-Date: Tue, 21 May 2024 16:37:14 +0000
-Message-ID: <313005.r2069096075@nixpkgs.nixlore.dev>
-In-Reply-To: <313005@nixpkgs.nixlore.dev>
-References: <313005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libreoffice: big cleanup + bumps
+Date: Tue, 21 May 2024 17:06:30 +0000
+Message-ID: <312998.c2123070610@nixpkgs.nixlore.dev>
+In-Reply-To: <312998@nixpkgs.nixlore.dev>
+References: <312998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313005#pullrequestreview-2069096075
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998#issuecomment-2123070610
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be happy to merge the 'env' change, and the fix for cross-compilation on their own.  I think it might be a good idea to split them off.
+Had to skip one more test, but I think we're good to go now. Rebuilding the last build that failed to confirm.

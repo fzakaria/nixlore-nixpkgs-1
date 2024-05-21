@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [23.11] ruby: 3.1.4 -> 3.1.5, 3.2.3 -> 3.2.4, 3.3.0 -> 3.3.1
-Date: Tue, 21 May 2024 20:15:16 +0000
-Message-ID: <308112.merged.1716322516@nixpkgs.nixlore.dev>
-In-Reply-To: <308112@nixpkgs.nixlore.dev>
-References: <308112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cups-idprt-{tspl, barcode, mt888, mt890, sp900}: init
+Date: Tue, 21 May 2024 22:28:59 +0000
+Message-ID: <308317.c2123538390@nixpkgs.nixlore.dev>
+In-Reply-To: <308317@nixpkgs.nixlore.dev>
+References: <308317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308112
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308317#issuecomment-2123538390
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as c7e925b0175a6be3fc3ffefb07e8232c1f065f0d.
+Result of `nixpkgs-review pr 308317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cups-idprt

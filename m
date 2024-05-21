@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amarok: 2.9.71 -> 3.0.0
-Date: Tue, 21 May 2024 08:24:09 +0000
-Message-ID: <312550.rc1607869835@nixpkgs.nixlore.dev>
-In-Reply-To: <312550.patch.c0c4913c7a77@nixpkgs.nixlore.dev>
-References: <312550@nixpkgs.nixlore.dev> <312550.patch.c0c4913c7a77@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 08:24:27 +0000
+Message-ID: <312550.rc1607870288@nixpkgs.nixlore.dev>
+In-Reply-To: <312550.rc1607869835@nixpkgs.nixlore.dev>
+References: <312550@nixpkgs.nixlore.dev> <312550.rc1607869835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312550#discussion_r1607869835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312550#discussion_r1607870288
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
 > +  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapQtAppsHook ];
 
-`wrapQtAppsHook` is needed here because we are now using `stdenv.mkDerivation` that does not inject it.
+This is just a comment.

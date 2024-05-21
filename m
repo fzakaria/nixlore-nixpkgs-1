@@ -1,51 +1,73 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] raylib-python-cffi: init at 5.0.0.2, physac: init at 2.5-unstable-2024-05-21, raygui: init at 4.0-unstable-2024-05-21
-Date: Tue, 21 May 2024 02:04:05 +0000
-Message-ID: <313278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] physac: init at 2.5-unstable-2024-05-21
+Date: Tue, 21 May 2024 02:04:06 +0000
+Message-ID: <313278.patch.f192a3fe9590@nixpkgs.nixlore.dev>
+In-Reply-To: <313278@nixpkgs.nixlore.dev>
+References: <313278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278/commits/f192a3fe9590713abee64d28052fd0dfc0c31e0d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- `raylib-python-cffi`: init at 5.0.0.2
-- `physac`: init at 2.5-unstable-2024-05-21
-- `raygui`: init at 4.0-unstable-2024-05-21
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+physac: fix
 ---
+ pkgs/by-name/ph/physac/package.nix | 47 ++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/ph/physac/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313278
-base-commit: 1f82020865a982a3f82934b420165ceb331a3505
+diff --git a/pkgs/by-name/ph/physac/package.nix b/pkgs/by-name/ph/physac/package.nix
+new file mode 100644
+index 000000000000..292d5ce6bd24
+--- /dev/null
++++ b/pkgs/by-name/ph/physac/package.nix
+@@ -0,0 +1,47 @@
++{
++  stdenvNoCC,
++  fetchFromGitHub,
++  lib
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  name = "physac";
++  version = "2.5-unstable-2023-12-11";
++
++  src = fetchFromGitHub {
++    owner = "victorfisac";
++    repo = "Physac";
++    rev = "29d9fc06860b54571a02402fff6fa8572d19bd12";
++    hash = "sha256-PTlV1tT0axQbmGmJ7JD1n6wmbIxUdu7xho78EO0HNNk=";
++  };
++
++  dontBuild = true;
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{include,lib/pkgconfig}
++
++    install -Dm644 $src/src/physac.h $out/include/physac.h
++
++    cat <<EOF > $out/lib/pkgconfig/physac.pc
++    prefix=$out
++    includedir=$out/include
++
++    Name: physac
++    Description: ${finalAttrs.meta.description}
++    URL: ${finalAttrs.meta.homepage}
++    Version: ${finalAttrs.version}
++    Cflags: -I"{includedir}"
++    EOF
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "2D physics header-only library for raylib";
++    homepage = "https://github.com/victorfisac/Physac";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sigmanificient ];
++    platforms = lib.platforms.unix;
++  };
++})

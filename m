@@ -1,17 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki4deck: use curl from nixpkgs
-Date: Tue, 21 May 2024 07:33:00 +0000
-Message-ID: <313284.r2067770598@nixpkgs.nixlore.dev>
-In-Reply-To: <313284@nixpkgs.nixlore.dev>
-References: <313284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 1.3.0 -> 1.3.1
+Date: Tue, 21 May 2024 07:33:31 +0000
+Message-ID: <313245.r2067771663@nixpkgs.nixlore.dev>
+In-Reply-To: <313245@nixpkgs.nixlore.dev>
+References: <313245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313284#pullrequestreview-2067770598
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313245#pullrequestreview-2067771663
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+lgtm, thanks for contributing to nixpkgs
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

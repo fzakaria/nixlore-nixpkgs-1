@@ -1,49 +1,41 @@
-From: "Sobte" <Sobte@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] windows11-fonts: init at 10.0.22631.2428-2, windows10-fonts: init at 10.0.19045.2006-1
-Date: Tue, 21 May 2024 22:38:44 +0000
-Message-ID: <313500@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gnome.gnome-remote-desktop: 46.1 -> 46.2
+Date: Tue, 21 May 2024 22:38:45 +0000
+Message-ID: <313500.patch.d2d2ff39d20e@nixpkgs.nixlore.dev>
+In-Reply-To: <313500@nixpkgs.nixlore.dev>
+References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/d2d2ff39d20ed1821506012b72387645a6503316
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Fixes CVE-2024-5148.
+https://security.opensuse.org/2024/05/22/gnome-remote-desktop-system-dbus.html
 
-I want to add windows fonts, just like [vista-fonts](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/vista-fonts/default.nix) and [ttf-ms-win11-auto](https://aur.archlinux.org/packages/ttf-ms-win11-auto)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://[23.05](https://ggithub.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changes:
+https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/blob/46.2/NEWS?ref_type=tags
 ---
+ pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313500
-base-commit: b1054704eb5bf60be40457a06d7639b25178c4b7
+diff --git a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+index abd6d2102679..e7a70f2369e4 100644
+--- a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+@@ -30,11 +30,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-remote-desktop";
+-  version = "46.1";
++  version = "46.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-fGKkKB/fqVIhEK/7910JlzA18q3H+kV3UR1zMYa+to8=";
++    hash = "sha256-l0Q+r/5LGmliaIakHSXL6ywUjT/tQ9khFcG30g1SOKs=";
+   };
+ 
+   nativeBuildInputs = [

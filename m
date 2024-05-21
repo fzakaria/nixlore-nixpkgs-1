@@ -1,52 +1,80 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.nose-cprof: remove
-Date: Tue, 21 May 2024 00:48:08 +0000
-Message-ID: <313269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.nose-cprof: remove
+Date: Tue, 21 May 2024 00:48:09 +0000
+Message-ID: <313269.patch.5958a111ad3f@nixpkgs.nixlore.dev>
+In-Reply-To: <313269@nixpkgs.nixlore.dev>
+References: <313269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313269/commits/5958a111ad3f6b865627cd9e3d72389aecf688b8
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nose-cprof has been removed since it has not been maintained for 7 years and there are no dependent packages
-https://github.com/msherry/nose-cprof
-
-## Description of changes
-
-part of https://github.com/NixOS/nixpkgs/issues/311054
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nose-cprof has been removed since it has not been maintained for 7 years
+and there are no dependent packages
 ---
+ .../python-modules/nose-cprof/default.nix     | 26 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/nose-cprof/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313269
-base-commit: cf87bb22c5ebe57aad2e5287ae29f0bcc88c45ef
+diff --git a/pkgs/development/python-modules/nose-cprof/default.nix b/pkgs/development/python-modules/nose-cprof/default.nix
+deleted file mode 100644
+index 58ffc4a25c68..000000000000
+--- a/pkgs/development/python-modules/nose-cprof/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, nose
+-}:
+-
+-
+-buildPythonPackage rec {
+-  pname = "nose-cprof";
+-  version = "0.2.1";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0178834759b63dc50388444d4ff8d1ae84e1ba110bb167419afee6bf4699b119";
+-  };
+-
+-  buildInputs = [ nose ];
+-
+-  meta = with lib; {
+-    description = "A python nose plugin to profile using cProfile rather than the default Hotshot profiler";
+-    homepage = "https://github.com/msherry/nose-cprof";
+-    license = licenses.bsd0;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 0ecfbff848ca..e5cece57dcdc 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -302,6 +302,7 @@ mapAliases ({
+   ninja-python = ninja; # add 2022-08-03
+   nosejs = throw "nosejs has been removed since it has not been maintained for 15 years and there are no dependent packages"; # added 2024-05-21
+   nose-cover3 = throw "nose-cover3 has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-02-16
++  nose-cprof = throw "nose-cprof has been removed since it has not been maintained for 7 years and there are no dependent packages"; # added 2024-05-21
+   nose_progressive = throw "nose_progressive has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; #added 2023-02-21
+   nose_warnings_filters = nose-warnings-filters; # added 2024-01-07
+   notifymuch = throw "notifymuch has been promoted to a top-level attribute name: `pkgs.notifymuch`"; # added 2022-10-02
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bf7c81ccf94f..84cf73caf5a3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8865,8 +8865,6 @@ self: super: with self; {
+ 
+   nose-cov = callPackage ../development/python-modules/nose-cov { };
+ 
+-  nose-cprof = callPackage ../development/python-modules/nose-cprof { };
+-
+   nose-exclude = callPackage ../development/python-modules/nose-exclude { };
+ 
+   nose-timer = callPackage ../development/python-modules/nose-timer { };

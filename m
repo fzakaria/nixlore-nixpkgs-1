@@ -1,39 +1,47 @@
 From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pydyf: 0.9.0 -> 0.10.0
-Date: Tue, 21 May 2024 10:59:19 +0000
-Message-ID: <313362.patch.c0c5e877376c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.tinycss2: 1.2.1 -> 1.3.0
+Date: Tue, 21 May 2024 10:59:20 +0000
+Message-ID: <313362.patch.dbf62576e541@nixpkgs.nixlore.dev>
 In-Reply-To: <313362@nixpkgs.nixlore.dev>
 References: <313362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313362/commits/c0c5e877376c7bb94c83e1d59b374a8356c9fde7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313362/commits/dbf62576e5419b3146ac981ce7cdfed4a1097b08
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydyf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tinycss2/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydyf/default.nix b/pkgs/development/python-modules/pydyf/default.nix
-index 1e9d2584a20f..6a96d6011b10 100644
---- a/pkgs/development/python-modules/pydyf/default.nix
-+++ b/pkgs/development/python-modules/pydyf/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
+index 5e6f441d3d3b..610eb990a388 100644
+--- a/pkgs/development/python-modules/tinycss2/default.nix
++++ b/pkgs/development/python-modules/tinycss2/default.nix
+@@ -9,18 +9,20 @@
  
  buildPythonPackage rec {
-   pname = "pydyf";
--  version = "0.9.0";
-+  version = "0.10.0";
+   pname = "tinycss2";
+-  version = "1.2.1";
++  version = "1.3.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1bJE6PwkEZznvV1R6i1nc8D/iKqBWX21VrxEDGuIBhA=";
-+    hash = "sha256-NXGUWT769h17SKuXw9WXIhFJNJZ8PfPXh4ym3SWwTDA=";
+   src = fetchFromGitHub {
+     owner = "kozea";
+     repo = "tinycss2";
+-    rev = "refs/tags/v${version}";
++
++    # Tag v1.3.0 is missing the actual version number bump.
++    rev = "bda62b101530588718d931d61bcc343a628b9af9";
+     # for tests
+     fetchSubmodules = true;
+-    hash = "sha256-rJtxMmW30NK+E+Dhh/fu6FPrEojWWdoEWNt0raYEubs=";
++    hash = "sha256-Exjxdm0VnnjHUKjquXsC/zDmwA7bELHdX1f55IGBjYk=";
    };
  
    postPatch = ''

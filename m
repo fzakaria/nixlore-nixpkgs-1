@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-outdated: 4.6.2 -> 4.6.4
-Date: Tue, 21 May 2024 22:05:47 +0000
-Message-ID: <313181.merged.1716329147@nixpkgs.nixlore.dev>
-In-Reply-To: <313181@nixpkgs.nixlore.dev>
-References: <313181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.207.0 -> 1.208.1
+Date: Tue, 21 May 2024 22:06:05 +0000
+Message-ID: <313177.r2069708510@nixpkgs.nixlore.dev>
+In-Reply-To: <313177@nixpkgs.nixlore.dev>
+References: <313177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313177#pullrequestreview-2069708510
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec29c4f8d0efa775d8089ea56f3d928d74855c27.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,51 +1,55 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.markdown-nvim: init at 2024-04-23
-Date: Tue, 21 May 2024 23:56:27 +0000
-Message-ID: <313508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.markdown-nvim: init at 2024-04-23
+Date: Tue, 21 May 2024 23:56:28 +0000
+Message-ID: <313508.patch.040acd1f12ee@nixpkgs.nixlore.dev>
+In-Reply-To: <313508@nixpkgs.nixlore.dev>
+References: <313508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313508/commits/040acd1f12eeb2d72ab455b093e1330cf8719348
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/issues/312975
-
-## Description of changes
-
-Adds [markdown.nvim](https://github.com/tadmccorkle/markdown.nvim)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313508
-base-commit: e8ffb0ba53168bc66dbc482d2ac782b7c86b5387
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 938d07f5a447..08eae99eae70 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5903,6 +5903,18 @@ final: prev:
+     meta.homepage = "https://github.com/iamcco/markdown-preview.nvim/";
+   };
+ 
++  markdown-nvim = buildVimPlugin {
++    pname = "markdown.nvim";
++    version = "2024-04-23";
++    src = fetchFromGitHub {
++      owner = "tadmccorkle";
++      repo = "markdown.nvim";
++      rev = "951b7b567668608d60637d2c9e97f4baea5fdbbe";
++      sha256 = "1n8521s77c1a2gz3di5k2v6apkssyja4xsks2f9p3fkm78lr447b";
++    };
++    meta.homepage = "https://github.com/tadmccorkle/markdown.nvim/";
++  };
++
+   markid = buildVimPlugin {
+     pname = "markid";
+     version = "2023-10-18";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 80a8d23eb096..502145a11f28 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -494,6 +494,7 @@ https://github.com/mkasa/lushtags/,,
+ https://github.com/WhiteBlackGoose/magma-nvim-goose/,HEAD,
+ https://github.com/winston0410/mark-radar.nvim/,HEAD,
+ https://github.com/iamcco/markdown-preview.nvim/,,
++https://github.com/tadmccorkle/markdown.nvim/,HEAD,
+ https://github.com/David-Kunz/markid/,HEAD,
+ https://github.com/chentoast/marks.nvim/,,
+ https://github.com/williamboman/mason-lspconfig.nvim/,HEAD,

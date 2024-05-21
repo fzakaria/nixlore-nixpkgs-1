@@ -1,17 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yara-x: init at 0.3.0
-Date: Tue, 21 May 2024 21:16:20 +0000
-Message-ID: <313215.c2123456037@nixpkgs.nixlore.dev>
-In-Reply-To: <313215@nixpkgs.nixlore.dev>
-References: <313215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-wot: init at 0.11.0
+Date: Tue, 21 May 2024 21:17:08 +0000
+Message-ID: <313490.rc1608963242@nixpkgs.nixlore.dev>
+In-Reply-To: <313490.patch.f46a91f2d503@nixpkgs.nixlore.dev>
+References: <313490@nixpkgs.nixlore.dev> <313490.patch.f46a91f2d503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313215#issuecomment-2123456037
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313490#discussion_r1608963242
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you want to be added to the maintainers of this one since you are the current maintainer of yara?
+> diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    repo = "sequoia-wot";
+> +    rev = "v${version}";
+> +    hash = "sha256-qSf2uESsMGUEvAiRefpwxHKyizbq5Sst3SpjKaMIWTQ=";
+> +  };
+> +
+> +  cargoPatches = [
+> +    ./01-cargo-lock.patch
+> +    ./02-cargo-toml.patch
 
-I'm rude and going to add myself in an additional commit. Easier to remove me if we start disagreeing.
+Why are these needed?

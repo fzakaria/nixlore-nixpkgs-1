@@ -1,116 +1,15 @@
-From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
+From: "FireyFly" <FireyFly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequoia-wot: init at 0.11.0
-Date: Tue, 21 May 2024 21:10:36 +0000
-Message-ID: <313490.patch.f46a91f2d503@nixpkgs.nixlore.dev>
-In-Reply-To: <313490@nixpkgs.nixlore.dev>
-References: <313490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: deprecate lib.strings.{head,tail}
+Date: Tue, 21 May 2024 21:11:29 +0000
+Message-ID: <313144.c2123449265@nixpkgs.nixlore.dev>
+In-Reply-To: <313144@nixpkgs.nixlore.dev>
+References: <313144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313490/commits/f46a91f2d503f1dc48d22544dd72d23c56ac44dc
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313144#issuecomment-2123449265
+X-GitHub-Login: FireyFly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Doron Behar <doron.behar@gmail.com>
----
- pkgs/by-name/se/sequoia-wot/package.nix | 90 +++++++++++++++++++++++++
- 1 file changed, 90 insertions(+)
- create mode 100644 pkgs/by-name/se/sequoia-wot/package.nix
-
-diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
-new file mode 100644
-index 000000000000..34ab460ceb60
---- /dev/null
-+++ b/pkgs/by-name/se/sequoia-wot/package.nix
-@@ -0,0 +1,90 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitLab,
-+  installShellFiles,
-+  pkg-config,
-+  nettle,
-+  openssl,
-+  sqlite,
-+  darwin,
-+  gnupg,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "sequoia-wot";
-+  version = "0.11.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "sequoia-pgp";
-+    repo = "sequoia-wot";
-+    rev = "v${version}";
-+    hash = "sha256-qSf2uESsMGUEvAiRefpwxHKyizbq5Sst3SpjKaMIWTQ=";
-+  };
-+
-+  cargoHash = "sha256-vGseKdHqyncScS57UF3SR3EVdUGKVMue8fnRftefSY0=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    sqlite
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.SystemConfiguration
-+    # See comment near sequoia-openpgp/crypto- buildFeatures
-+  ] ++ lib.optionals (!stdenv.targetPlatform.isWindows) [
-+    nettle
-+  ];
-+
-+  buildFeatures = [
-+    # Upstream uses the sequoia-openpgp crate, which doesn't force you to use a
-+    # specific crypto backend. As recommended by sequoia-openpgp's crate
-+    # docs[1], upstream uses `target.'cfg(not(windows))'.dev-dependencies` to
-+    # choose a different backend when the target platform is Windows or not. We
-+    # propagate this logic here as well.
-+    #
-+    # [1]: https://crates.io/crates/sequoia-openpgp#user-content-intermediate-crate
-+    (if stdenv.targetPlatform.isWindows then
-+      "sequoia-openpgp/crypto-cng"
-+    else
-+      "sequoia-openpgp/crypto-nettle"
-+    )
-+  ];
-+
-+  doCheck = true;
-+
-+  nativeCheckInputs = [ gnupg ];
-+
-+  # Install shell completion files and manual pages. Unfortunatly it is hard to
-+  # predict the paths to all of these files generated during the build, and it
-+  # is impossible to control these using `$OUT_DIR` or alike, as implied by
-+  # upstream's `build.rs`. This is a general Rust issue also discussed in
-+  # https://github.com/rust-lang/cargo/issues/9661, also discussed upstream at:
-+  # https://gitlab.com/sequoia-pgp/sequoia-wot/-/issues/56
-+  postInstall = ''
-+    installShellCompletion --cmd sq-wot \
-+      --bash target/*/release/build/sequoia-wot-*/out/sq-wot.bash \
-+      --fish target/*/release/build/sequoia-wot-*/out/sq-wot.fish \
-+      --zsh  target/*/release/build/sequoia-wot-*/out/_sq-wot
-+    # Also elv and powershell are generated there
-+    installManPage \
-+      target/*/release/build/sequoia-wot-*/out/sq-wot.1 \
-+      target/*/release/build/sequoia-wot-*/out/sq-wot-authenticate.1 \
-+      target/*/release/build/sequoia-wot-*/out/sq-wot-lookup.1 \
-+      target/*/release/build/sequoia-wot-*/out/sq-wot-identify.1 \
-+      target/*/release/build/sequoia-wot-*/out/sq-wot-list.1 \
-+      target/*/release/build/sequoia-wot-*/out/sq-wot-path.1
-+  '';
-+
-+  meta = with lib; {
-+    description = "A Rust CLI tool for authenticating bindings and exploring a web of trust";
-+    homepage = "https://gitlab.com/sequoia-pgp/sequoia-wot";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ Cryolitia ];
-+    mainProgram = "sq-wot";
-+  };
-+}
+I updated the PR to warn instead of fully remove the functions, to offer a grace period for people to correct any eventual use of `lib.strings.{head,tail}`

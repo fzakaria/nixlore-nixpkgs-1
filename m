@@ -1,47 +1,50 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_067/100]_reproxy:_1.1.1_=E2=86=92_1.2.2?=
-Date: Tue, 21 May 2024 22:39:51 +0000
-Message-ID: <313500.patch.f6859aecb2d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] nixos/steam: add option `extraPackages`
+Date: Tue, 21 May 2024 22:39:52 +0000
+Message-ID: <313500.patch.05693477301f@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/f6859aecb2d72ee8c662ac313047b292064c89e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/05693477301f1a66683606aefac0761d1e974e9e
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/reproxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/programs/steam.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/by-name/re/reproxy/package.nix b/pkgs/by-name/re/reproxy/package.nix
-index f90ad1246cf8..c41334aa6be5 100644
---- a/pkgs/by-name/re/reproxy/package.nix
-+++ b/pkgs/by-name/re/reproxy/package.nix
-@@ -2,13 +2,13 @@
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index 31577ac2de45..245afc8d399b 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -55,6 +55,7 @@ in {
+             then [ package ] ++ extraPackages
+             else [ package32 ] ++ extraPackages32;
+         in prevLibs ++ additionalLibs;
++        extraPkgs = p: (cfg.extraPackages ++ lib.optionals (prev ? extraPkgs) (prev.extraPkgs p));
+       } // lib.optionalAttrs (cfg.gamescopeSession.enable && gamescopeCfg.capSysNice)
+       {
+         buildFHSEnv = pkgs.buildFHSEnv.override {
+@@ -71,6 +72,19 @@ in {
+       '';
+     };
  
- buildGoModule rec {
-   pname = "reproxy";
--  version = "1.1.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "umputun";
-     repo = "reproxy";
-     rev = "v${version}";
--    hash = "sha256-/ydpqi7O4z41YxYb/RngPWk/79h3MIxAopzqIDMgw1g=";
-+    hash = "sha256-UQ20mP+7AsrkNN+tvaRb8BcpHu76bpmswtR2PL4/JsE=";
-   };
- 
-   vendorHash = null;
-@@ -19,7 +19,7 @@ buildGoModule rec {
- 
-   checkFlags = [
-     # Requires network access or fluky
--    "-skip=^Test(_MainWithPlugin|_MainWithSSL|_Main|Http_matchHandler|Http_withBasicAuth|File_Events|File_Events_BusyListener)$"
-+    "-skip=^Test(_MainWithPlugin|_MainWithSSL|_Main|Http_health|Http_matchHandler|Http_withBasicAuth|File_Events|File_Events_BusyListener)$"
-   ];
- 
-   postInstall = ''
++    extraPackages = lib.mkOption {
++      type = lib.types.listOf lib.types.package;
++      default = [ ];
++      example = lib.literalExpression ''
++        with pkgs; [
++          gamescope
++        ]
++      '';
++      description = ''
++        Additional packages to add to the Steam environment.
++      '';
++    };
++
+     extraCompatPackages = lib.mkOption {
+       type = lib.types.listOf lib.types.package;
+       default = [ ];

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ascii-draw: 0.3.2 -> 0.3.4
-Date: Tue, 21 May 2024 02:22:01 +0000
-Message-ID: <312999.merged.1716258121@nixpkgs.nixlore.dev>
-In-Reply-To: <312999@nixpkgs.nixlore.dev>
-References: <312999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zelda64recomp: init at 1.2.2
+Date: Tue, 21 May 2024 02:51:11 +0000
+Message-ID: <313013.c2121614036@nixpkgs.nixlore.dev>
+In-Reply-To: <313013@nixpkgs.nixlore.dev>
+References: <313013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312999
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313013#issuecomment-2121614036
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e26f7c15ccad3eb513fc38e42379ae0e9afb9f91.
+Sorry didn't mean to ping as I was building that locally, I'll squash and remove ~~once it and amdvlk 2024.Q2.1 are merged.~~

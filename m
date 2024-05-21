@@ -1,27 +1,22 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wldash: init at 0.3.0
-Date: Tue, 21 May 2024 10:29:55 +0000
-Message-ID: <313098.rc1608061644@nixpkgs.nixlore.dev>
-In-Reply-To: <313098.patch.52de80df9a96@nixpkgs.nixlore.dev>
-References: <313098@nixpkgs.nixlore.dev> <313098.patch.52de80df9a96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/stalwart-mail: Add test for server version >= 0.7
+Date: Tue, 21 May 2024 10:31:11 +0000
+Message-ID: <313096.c2122307849@nixpkgs.nixlore.dev>
+In-Reply-To: <313096@nixpkgs.nixlore.dev>
+References: <313096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313098#discussion_r1608061644
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313096#issuecomment-2122307849
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wldash/package.nix b/pkgs/by-name/wl/wldash/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  libffi,
-> +  libpulseaudio,
-> +  libxkbcommon,
-> +  pkg-config,
-> +  rustPlatform,
-> +  wayland,
-> +  enable-alsa-widget ? true,
-> +  enable-pulseaudio-widet ? true,
+stalwart-mail 0.8 throws following errors while the test itself succeeds
 
-Typo
+```
+machine # [    6.527263] stalwart-mail[800]: ERROR: Build error for key "*": Failed to update configuration: Internal Error: Failed to write local configuration file: Read-only file system (os error 30)
+machine # [    6.533033] stalwart-mail[800]: ERROR: Build error for key "certificate.snakeoil": No certificates found.
+```
+
+maybe we can ignore the first error because we'll leave the configuration file read-only

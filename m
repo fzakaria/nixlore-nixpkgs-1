@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "RSWilli" <RSWilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assimp: 5.3.1 -> 5.4.1
-Date: Mon, 20 May 2024 13:04:39 +0000
-Message-ID: <302471.r2066179910@nixpkgs.nixlore.dev>
-In-Reply-To: <302471@nixpkgs.nixlore.dev>
-References: <302471@nixpkgs.nixlore.dev>
+Subject: Re: Unknown Display 31" detected in latest kernel+wayland+nvidia
+Date: Tue, 21 May 2024 20:29:23 +0000
+Message-ID: <302059.c2123390088@nixpkgs.nixlore.dev>
+In-Reply-To: <302059@nixpkgs.nixlore.dev>
+References: <302059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302471#pullrequestreview-2066179910
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302059#issuecomment-2123390088
+X-GitHub-Login: RSWilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine but I don't know enough about assimp to be a maintainer for it.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+I can confirm that the zen kernel works fine. With the zen kernel the monitor is not detected, even when not using the kernel param.

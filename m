@@ -1,64 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.crownstone-sse: 2.0.4 -> 2.0.5
-Date: Tue, 21 May 2024 12:12:11 +0000
-Message-ID: <313381.patch.e971750c2466@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.crownstone-sse: refactor
+Date: Tue, 21 May 2024 12:12:12 +0000
+Message-ID: <313381.patch.ee6abbad3bab@nixpkgs.nixlore.dev>
 In-Reply-To: <313381@nixpkgs.nixlore.dev>
 References: <313381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313381/commits/e971750c2466440366730f1330ae321278f27d85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313381/commits/ee6abbad3bab49f7adcc00fe57ae07156d3cfe3f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/crownstone-sse/default.nix   | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/crownstone-sse/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/crownstone-sse/default.nix b/pkgs/development/python-modules/crownstone-sse/default.nix
-index ca2cd4e0d154..f801547d48b8 100644
+index f801547d48b8..3a7947458986 100644
 --- a/pkgs/development/python-modules/crownstone-sse/default.nix
 +++ b/pkgs/development/python-modules/crownstone-sse/default.nix
-@@ -2,25 +2,24 @@
- , aiohttp
- , buildPythonPackage
+@@ -4,12 +4,13 @@
  , certifi
--, fetchFromGitHub
-+, fetchPypi
+ , fetchPypi
  , pythonOlder
++, setuptools
  }:
  
  buildPythonPackage rec {
    pname = "crownstone-sse";
--  version = "2.0.4";
-+  version = "2.0.5";
-   format = "setuptools";
+   version = "2.0.5";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.8";
  
--  src = fetchFromGitHub {
--    owner = "crownstone";
--    repo = "crownstone-lib-python-sse";
--    rev = version;
--    hash = "sha256-z/z8MmydHkHubwuX02gGbOcOEZ+FHX4i82vAK5gAl+c=";
-+  src = fetchPypi {
-+    pname = "crownstone_sse";
-+    inherit version;
-+    hash = "sha256-RUqo68UAVGV+JmauKsGlp7dG8FzixHBDnr3eho/IQdY=";
+@@ -19,6 +20,10 @@ buildPythonPackage rec {
+     hash = "sha256-RUqo68UAVGV+JmauKsGlp7dG8FzixHBDnr3eho/IQdY=";
    };
  
--  propagatedBuildInputs = [
-+  dependencies = [
++  build-system = [
++    setuptools
++  ];
++
+   dependencies = [
      aiohttp
      certifi
-   ];
-@@ -34,7 +33,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python module for listening to Crownstone SSE events";
--    homepage = "https://github.com/crownstone/crownstone-lib-python-sse";
-+    homepage = "https://github.com/Crownstone-Community/crownstone-lib-python-sse";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };

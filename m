@@ -1,70 +1,42 @@
-From: "Moraxyc" <i@qaq.li>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python312Packages.foolscap: fix build
-Date: Tue, 21 May 2024 22:39:31 +0000
-Message-ID: <313500.patch.5e731c691ed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] openjdk: 17.0.7+7 -> 17.0.11+9
+Date: Tue, 21 May 2024 22:39:32 +0000
+Message-ID: <313500.patch.2ca9aa232973@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/5e731c691ed69492e9fe52a0cade658595ff3b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/2ca9aa2329731ffeb4018f858ae471a9adfbe298
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/foolscap/default.nix       | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/openjdk/17.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/foolscap/default.nix b/pkgs/development/python-modules/foolscap/default.nix
-index 5c322bd8debd..5db308aa20cd 100644
---- a/pkgs/development/python-modules/foolscap/default.nix
-+++ b/pkgs/development/python-modules/foolscap/default.nix
-@@ -1,32 +1,42 @@
- {
--  lib,
-   buildPythonPackage,
-   fetchPypi,
-+  lib,
-   mock,
-   pyopenssl,
-   pytestCheckHook,
-   pythonOlder,
--  service-identity,
-+  setuptools,
-   six,
-   twisted,
-   txi2p-tahoe,
-   txtorcon,
-+  versioneer,
- }:
- 
- buildPythonPackage rec {
-   pname = "foolscap";
-   version = "23.3.0";
- 
--  disabled = pythonOlder "3.7";
-+  pyproject = true;
-+  build-system = [
-+    setuptools
-+    versioneer
-+  ];
- 
--  format = "setuptools";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-Vu7oXC1brsgBwr2q59TAgx8j1AFRbi5mjRNIWZTbkUU=";
+diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
+index d2c71683c9bf..1c9aee9af5e9 100644
+--- a/pkgs/development/compilers/openjdk/17.nix
++++ b/pkgs/development/compilers/openjdk/17.nix
+@@ -11,8 +11,8 @@
+ let
+   version = {
+     feature = "17";
+-    interim = ".0.7";
+-    build = "7";
++    interim = ".0.11";
++    build = "9";
    };
  
--  propagatedBuildInputs = [
-+  postPatch = ''
-+    # Remove vendorized versioneer.py
-+    rm versioneer.py
-+  '';
-+
-+  dependencies = [
-     six
-     twisted
-     pyopenssl
+   # when building a headless jdk, also bootstrap it with a headless jdk
+@@ -26,7 +26,7 @@ let
+       owner = "openjdk";
+       repo = "jdk${version.feature}u";
+       rev = "jdk-${version.feature}${version.interim}+${version.build}";
+-      sha256 = "sha256-S6QOB4Tbi+K1yjvvywTfvwFI2eX8AiqIx5c3zfxcskc=";
++      sha256 = "sha256-aO4iSc9MklW/4q9U86WEfiiWnlq6iZSbxzq2fbsqd0A=";
+     };
+ 
+     nativeBuildInputs = [ pkg-config autoconf unzip ];

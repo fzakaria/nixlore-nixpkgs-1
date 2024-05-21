@@ -1,27 +1,18 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.walrus: fix python 3.12 build
-Date: Tue, 21 May 2024 09:56:57 +0000
-Message-ID: <312546.rc1608012567@nixpkgs.nixlore.dev>
-In-Reply-To: <312546.rc1607867969@nixpkgs.nixlore.dev>
-References: <312546@nixpkgs.nixlore.dev> <312546.rc1607867969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networkd: get rid of *Config attributes in lists
+Date: Tue, 21 May 2024 10:07:35 +0000
+Message-ID: <312472.c2122262412@nixpkgs.nixlore.dev>
+In-Reply-To: <312472@nixpkgs.nixlore.dev>
+References: <312472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312546#discussion_r1608012567
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312472#issuecomment-2122262412
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/walrus/default.nix b/pkgs/development/python-modules/walrus/default.nix
-> @@ -30,7 +41,8 @@ buildPythonPackage rec {
->    ];
->  
->    preCheck = ''
-> -    ${pkgs.redis}/bin/redis-server &
-> +    export WALRUS_REDIS_PORT=7777
-
-```diff
-- export WALRUS_REDIS_PORT=7777
-- ${pkgs.redis}/bin/redis-server --port $WALRUS_REDIS_PORT &
-+ ${pkgs.redis}/bin/redis-server &
-```
+It's somewhat invasive, so I don't think we should put it into 24.05 (also, I'll be gone for the rest of the week and I don't want to deal with urgent issues because the release date is approaching).
+My plan is:
+* assuming everybody agrees, merge after branchoff of 24.05
+* drop the backwards compat stuff right after 24.11 branchoff.

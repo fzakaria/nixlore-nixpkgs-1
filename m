@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] kde-rounded-corners: 0.6.5 -> 0.6.6
-Date: Tue, 21 May 2024 22:39:26 +0000
-Message-ID: <313500.patch.c48e1637a05e@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] jnv: 0.2.2 -> 0.2.3
+Date: Tue, 21 May 2024 22:39:27 +0000
+Message-ID: <313500.patch.f0d868797cc7@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/c48e1637a05e35764dafbb58825afbf0a549cbd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/f0d868797cc78c4a4773ac60abd0accd8ec1f7fa
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../themes/kwin-decorations/kde-rounded-corners/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/jn/jnv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
-index e7b5f13e6a7a..59ba5a80b3db 100644
---- a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
-+++ b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kde-rounded-corners";
--  version = "0.6.5";
-+  version = "0.6.6";
+diff --git a/pkgs/by-name/jn/jnv/package.nix b/pkgs/by-name/jn/jnv/package.nix
+index 740a536be0df..558094cb3100 100644
+--- a/pkgs/by-name/jn/jnv/package.nix
++++ b/pkgs/by-name/jn/jnv/package.nix
+@@ -7,16 +7,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "jnv";
+-  version = "0.2.2";
++  version = "0.2.3";
  
    src = fetchFromGitHub {
-     owner = "matinlotfali";
-     repo = "KDE-Rounded-Corners";
+     owner = "ynqa";
+     repo = "jnv";
      rev = "v${version}";
--    hash = "sha256-g7gNFv4/ighfxYz/VXF5KvcoT6t4lT5soDLlV3oAKvc=";
-+    hash = "sha256-pmUuYD0RPyF5I2p5MBErziehBrfc5MswQVvfwl4ozg8=";
+-    hash = "sha256-IvpbVcTGGD7cn59SPlcqMuu9YXB3ur3AFaoWDVADoqI=";
++    hash = "sha256-yAyhXXWXsFkQq34aCG+IwE+wkYicu4vmOmX1uSs3R4o=";
    };
  
-   nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
+-  cargoHash = "sha256-dqWQi0DYl2P1qPzmtYOcarnfu2bfSnLk/SVQq5d+Z8Y=";
++  cargoHash = "sha256-PcEQSp4GrMRT6zjbINSZ3lojkpvCyZC2fRHqnG6aPOw=";
+ 
+   nativeBuildInputs = [
+     autoconf

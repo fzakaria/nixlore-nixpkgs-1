@@ -1,56 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] pyright: 1.1.362 -> 1.1.364
-Date: Tue, 21 May 2024 22:38:49 +0000
-Message-ID: <313500.patch.3e371e19b39f@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] formats: Set `preferLocalBuild` in `generate` builders
+Date: Tue, 21 May 2024 22:38:50 +0000
+Message-ID: <313500.patch.c8d6320a539e@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/3e371e19b39f34b66473c75849fc68e41dadabf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/c8d6320a539e54263f807c9df020c3d43a091a69
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Otherwise, remote builds are used for trivial format conversions.
 ---
- pkgs/by-name/py/pyright/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/pkgs-lib/formats.nix                   | 5 +++++
+ pkgs/pkgs-lib/formats/hocon/default.nix     | 1 +
+ pkgs/pkgs-lib/formats/libconfig/default.nix | 1 +
+ 3 files changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/py/pyright/package.nix b/pkgs/by-name/py/pyright/package.nix
-index 1f91e91abba0..12e7bebed001 100644
---- a/pkgs/by-name/py/pyright/package.nix
-+++ b/pkgs/by-name/py/pyright/package.nix
-@@ -1,13 +1,13 @@
- { lib, buildNpmPackage, fetchFromGitHub, runCommand, jq }:
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index 7cc0bf4f4e50..8fc808b2646f 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -65,6 +65,7 @@ rec {
+       nativeBuildInputs = [ jq ];
+       value = builtins.toJSON value;
+       passAsFile = [ "value" ];
++      preferLocalBuild = true;
+     } ''
+       jq . "$valuePath"> $out
+     '') {};
+@@ -77,6 +78,7 @@ rec {
+       nativeBuildInputs = [ remarshal ];
+       value = builtins.toJSON value;
+       passAsFile = [ "value" ];
++      preferLocalBuild = true;
+     } ''
+       json2yaml "$valuePath" "$out"
+     '') {};
+@@ -270,6 +272,7 @@ rec {
+       nativeBuildInputs = [ remarshal ];
+       value = builtins.toJSON value;
+       passAsFile = [ "value" ];
++      preferLocalBuild = true;
+     } ''
+       json2toml "$valuePath" "$out"
+     '') {};
+@@ -467,6 +470,7 @@ rec {
+           value = toConf value;
+           passAsFile = [ "value" ];
+           nativeBuildInputs = [ elixir ];
++          preferLocalBuild = true;
+         } ''
+         cp "$valuePath" "$out"
+         mix format "$out"
+@@ -501,6 +505,7 @@ rec {
+                 print(f"{key} = {repr(value)}")
+       '';
+       passAsFile = [ "value" "pythonGen" ];
++      preferLocalBuild = true;
+     } ''
+       cat "$valuePath"
+       python3 "$pythonGenPath" > $out
+diff --git a/pkgs/pkgs-lib/formats/hocon/default.nix b/pkgs/pkgs-lib/formats/hocon/default.nix
+index 0ae9c569ed2b..d7ff1e85bda6 100644
+--- a/pkgs/pkgs-lib/formats/hocon/default.nix
++++ b/pkgs/pkgs-lib/formats/hocon/default.nix
+@@ -153,6 +153,7 @@ in
+           inherit name;
  
- let
--  version = "1.1.362";
-+  version = "1.1.364";
+           dontUnpack = true;
++          preferLocalBuild = true;
  
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "pyright";
-     rev = "${version}";
--    hash = "sha256-sz+Om2bfsJJTe2W8l49pI+K9phCTwoczeG1Q7qlMIig=";
-+    hash = "sha256-7XQ/DGba00sEg/DxcKuX2ehc4V96557yvtGXFFyHD74=";
-   };
+           json = builtins.toJSON finalValue;
+           passAsFile = [ "json" ];
+diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
+index 7433a7285353..5687ab8c0057 100644
+--- a/pkgs/pkgs-lib/formats/libconfig/default.nix
++++ b/pkgs/pkgs-lib/formats/libconfig/default.nix
+@@ -85,6 +85,7 @@ in
+           inherit name;
  
-   patchedPackageJSON = runCommand "package.json" { } ''
-@@ -37,7 +37,7 @@ let
-     pname = "pyright-internal";
-     inherit version src;
-     sourceRoot = "${src.name}/packages/pyright-internal";
--    npmDepsHash = "sha256-xcr9j5/90gfV/r0yI9ifj6Nrr9WrawwvukuVkl387r4=";
-+    npmDepsHash = "sha256-ce3338ugei4R7CYKn3676ijpgYKcuyY8CgkWbf8unKw=";
-     dontNpmBuild = true;
-     installPhase = ''
-       runHook preInstall
-@@ -51,7 +51,7 @@ buildNpmPackage rec {
-   inherit version src;
+           dontUnpack = true;
++          preferLocalBuild = true;
  
-   sourceRoot = "${src.name}/packages/pyright";
--  npmDepsHash = "sha256-79tXMdOt1XH3KTT46bq35J4AcCVyoB2d4KEkr9EjqVY=";
-+  npmDepsHash = "sha256-E6txhG+1DNcAR9Nia8ggWL0tDaTXs9sF4je5nDqroys=";
- 
-   postPatch = ''
-     chmod +w ../../
+           json = builtins.toJSON value;
+           passAsFile = [ "json" ];

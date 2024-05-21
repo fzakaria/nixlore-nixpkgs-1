@@ -1,19 +1,29 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add nixos/ly module and package update
-Date: Thu, 16 May 2024 18:01:01 +0000
-Message-ID: <297434.c2115878489@nixpkgs.nixlore.dev>
-In-Reply-To: <297434@nixpkgs.nixlore.dev>
-References: <297434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-slack: init at a9ba2f9249bdc5df69a1349122d1769e7e48c9e1
+Date: Tue, 21 May 2024 18:35:14 +0000
+Message-ID: <297221.rc1608782867@nixpkgs.nixlore.dev>
+In-Reply-To: <297221.patch.548d43e7c2be@nixpkgs.nixlore.dev>
+References: <297221@nixpkgs.nixlore.dev> <297221.patch.548d43e7c2be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2115878489
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297221#discussion_r1608782867
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, that's too bad. Apparently ly needs the systemd user session to be started. In that case you could experiment with the home-manager setting to [disable systemd support](https://nix-community.github.io/home-manager/options.xhtml#opt-wayland.windowManager.hyprland.systemd.enable)
+> diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, fetchFromGitHub, buildGoModule, olm }:
+> +
+> +buildGoModule {
+> +  pname = "mautrix-slack";
+> +  version = "unstable-2024-03-19";
 
-Strangely, setting `wayland.windowManager.hyprland.systemd.enable = false` does not seem to have any noticeable effect.
+There is a new convention
 
-I also tried working around it by setting `wayland.windowManager.hyprland.systemd.extraCommands = [ "systemctl --user restart hypridle.service" ]`, but that did not seem to change anything either.
+```suggestion
+  version = "0-unstable-2024-03-19";
+```
+
+and please reword the commit to use this version

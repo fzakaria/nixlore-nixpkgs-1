@@ -1,30 +1,15 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sirikali: 1.5.1 -> 1.6.0
-Date: Tue, 21 May 2024 18:35:16 +0000
-Message-ID: <310323.rc1608783190@nixpkgs.nixlore.dev>
-In-Reply-To: <310323.rc1598098390@nixpkgs.nixlore.dev>
-References: <310323@nixpkgs.nixlore.dev> <310323.rc1598098390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.8.3 -> 4.10.1
+Date: Tue, 21 May 2024 19:15:35 +0000
+Message-ID: <310239.c2123282899@nixpkgs.nixlore.dev>
+In-Reply-To: <310239@nixpkgs.nixlore.dev>
+References: <310239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310323#discussion_r1608783190
-X-GitHub-Login: linuxissuper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310239#issuecomment-2123282899
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sirikali/package.nix b/pkgs/by-name/si/sirikali/package.nix
-> @@ -1,80 +1,52 @@
-> [...]
-> -      cryfs
-> -      encfs
-> -      fscrypt-experimental
-> -      gocryptfs
-> -      securefs
-> -      sshfs
-> -    ]}''
-> -  ];
-
-My thought was: when I only want to use gocryptfs with sirikali, then I only install gocryptfs  
-and not all filesystems are bundled, when I only want one 
-  
-but I guess it is easier to use, when all filesystems are part of the pkg
+This pr does not fix the problem with the update script, if you look in the blame of the `default.nix` you can see someone changed the `sha-512` to `hash` and did not update the script and mine has an upto date change log because changelog 54 lead to an older version. #313297

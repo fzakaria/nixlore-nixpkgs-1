@@ -1,15 +1,19 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware-horizon-client: remove bundled libpng
-Date: Tue, 21 May 2024 00:50:37 +0000
-Message-ID: <313250.r2067267605@nixpkgs.nixlore.dev>
-In-Reply-To: <313250@nixpkgs.nixlore.dev>
-References: <313250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cld2-cffi: drop
+Date: Tue, 21 May 2024 00:50:58 +0000
+Message-ID: <313184.r2067268381@nixpkgs.nixlore.dev>
+In-Reply-To: <313184@nixpkgs.nixlore.dev>
+References: <313184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313250#pullrequestreview-2067267605
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313184#pullrequestreview-2067268381
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

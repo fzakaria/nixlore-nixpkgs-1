@@ -1,27 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.8.3 -> 4.10.1
-Date: Tue, 21 May 2024 22:13:33 +0000
-Message-ID: <313499.rc1609006930@nixpkgs.nixlore.dev>
-In-Reply-To: <313499.patch.be1956753125@nixpkgs.nixlore.dev>
-References: <313499@nixpkgs.nixlore.dev> <313499.patch.be1956753125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyperf: 2.6.3 -> 2.7.0
+Date: Tue, 21 May 2024 22:14:15 +0000
+Message-ID: <313203.r2069716624@nixpkgs.nixlore.dev>
+In-Reply-To: <313203@nixpkgs.nixlore.dev>
+References: <313203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313499#discussion_r1609006930
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313203#pullrequestreview-2069716624
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17079,6 +17079,14 @@
-> [...]
-> +  redhawk = {
-> +    email = "redhawk76767676@gmail.com";
-> +    github = "Redhawk18";
-> +    githubId = 77415970;
-> +    name = "Redhawk";
-> +  };
-> +
-> +
+Approved.
 
-Remove the extra blank lines for consistency in the entire file.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

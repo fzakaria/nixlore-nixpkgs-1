@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] nixos/snapper: Add peristentTimer option to config
-Date: Tue, 21 May 2024 11:51:17 +0000
-Message-ID: <312549.merged.1716292277@nixpkgs.nixlore.dev>
-In-Reply-To: <312549@nixpkgs.nixlore.dev>
-References: <312549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: fix executing scripts
+Date: Tue, 21 May 2024 12:21:21 +0000
+Message-ID: <312495.c2122512231@nixpkgs.nixlore.dev>
+In-Reply-To: <312495@nixpkgs.nixlore.dev>
+References: <312495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312549
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312495#issuecomment-2122512231
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 8fcbc5106945623794244cae1b4add3e3469a0db.
+That seems to be a helper script local development or manual setups. see https://github.com/hedgedoc/hedgedoc/blob/1.9.9/bin/setup
+
+Since we don't support that anyway, I am just going to delete it.

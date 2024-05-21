@@ -1,27 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.10.0 -> 7.12.2
-Date: Tue, 21 May 2024 22:16:19 +0000
-Message-ID: <312447.rc1609008784@nixpkgs.nixlore.dev>
-In-Reply-To: <312447.rc1609003971@nixpkgs.nixlore.dev>
-References: <312447@nixpkgs.nixlore.dev> <312447.rc1609003971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highlight-pointer: init at 1.1.3
+Date: Tue, 21 May 2024 22:34:12 +0000
+Message-ID: <312321.c2123543409@nixpkgs.nixlore.dev>
+In-Reply-To: <312321@nixpkgs.nixlore.dev>
+References: <312321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312447#discussion_r1609008784
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312321#issuecomment-2123543409
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imgbrd-grabber/package.nix b/pkgs/by-name/im/imgbrd-grabber/package.nix
-> @@ -1,77 +1,72 @@
-> [...]
-> +    with qt6;
-> +    [
-> +      qtbase
-> +      qtdeclarative
-> +      qttools
-> +      qtnetworkauth
-> +      qtmultimedia
-> +    ]
-
-Applied suggestion. Let me know if there are other changes to make
+Thanks for your suggestion! I've made the change accordingly.

@@ -1,23 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] klee: make llvmPackages and uclibc overridable
-Date: Tue, 21 May 2024 04:00:29 +0000
-Message-ID: <304204.rc1607578936@nixpkgs.nixlore.dev>
-In-Reply-To: <304204.rc1607294375@nixpkgs.nixlore.dev>
-References: <304204@nixpkgs.nixlore.dev> <304204.rc1607294375@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 04:58:01 +0000
+Message-ID: <304204.r2067521468@nixpkgs.nixlore.dev>
+In-Reply-To: <304204@nixpkgs.nixlore.dev>
+References: <304204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#discussion_r1607578936
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#pullrequestreview-2067521468
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
-> @@ -14,6 +12,27 @@
->  , gtest
->  , lit
->  
-> +# The chosen version of LLVM.
-> +, chosenLLVMPackages ? let
+Approved.
 
-Just defaulted it to null so they can still override it if they really want to, and moved this and the below to the let block.
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2024-05-15 -> 0-unstable-2024-05-19
-Date: Tue, 21 May 2024 22:59:24 +0000
-Message-ID: <313304.merged.1716332364@nixpkgs.nixlore.dev>
-In-Reply-To: <313304@nixpkgs.nixlore.dev>
-References: <313304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.symengine: fix build
+Date: Tue, 21 May 2024 22:59:50 +0000
+Message-ID: <313188.r2069764200@nixpkgs.nixlore.dev>
+In-Reply-To: <313188@nixpkgs.nixlore.dev>
+References: <313188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313304
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313188#pullrequestreview-2069764200
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62dbda8cd8e3912507e39aa418a77f721831868d.
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

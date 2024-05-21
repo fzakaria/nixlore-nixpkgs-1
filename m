@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yara-x: init at 0.3.0
-Date: Tue, 21 May 2024 08:53:19 +0000
-Message-ID: <313215.c2122112579@nixpkgs.nixlore.dev>
-In-Reply-To: <313215@nixpkgs.nixlore.dev>
-References: <313215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windmill: 1.246.15 -> 1.333.2
+Date: Tue, 21 May 2024 08:54:52 +0000
+Message-ID: <313237.c2122115774@nixpkgs.nixlore.dev>
+In-Reply-To: <313237@nixpkgs.nixlore.dev>
+References: <313237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313215#issuecomment-2122112579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313237#issuecomment-2122115774
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- yara-x
+@ofborg build

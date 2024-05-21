@@ -1,30 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.esper: init at 3.2
-Date: Mon, 20 May 2024 23:47:38 +0000
-Message-ID: <311759.rc1607408292@nixpkgs.nixlore.dev>
-In-Reply-To: <311759.rc1601107501@nixpkgs.nixlore.dev>
-References: <311759@nixpkgs.nixlore.dev> <311759.rc1601107501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] music-assistant: init at 2.0.7
+Date: Tue, 21 May 2024 01:05:37 +0000
+Message-ID: <311927.rc1607457197@nixpkgs.nixlore.dev>
+In-Reply-To: <311927.patch.76442766ea8f@nixpkgs.nixlore.dev>
+References: <311927@nixpkgs.nixlore.dev> <311927.patch.76442766ea8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311759#discussion_r1607408292
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311927#discussion_r1607457197
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/esper/default.nix b/pkgs/development/python-modules/esper/default.nix
-> @@ -0,0 +1,20 @@
+> diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
+> @@ -0,0 +1,113 @@
 > [...]
-> +  fetchFromGitHub,
-> +  flit-core
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "esper";
-> +  version = "3.2";
-> +  pyproject = true;
+> +      '';
+> +    };
 > +
+> +    providers = mkOption {
+> +      type = listOf (enum cfg.package.providerNames);
+> +      default = [];
+> +      example = [
+> +        "opensubsoic"
 
-[Esper README](https://github.com/benmoran56/esper?tab=readme-ov-file#compatibility) says:
-> *Esper attempts to target all currently supported Python releases (any Python version that is not EOL).*
-
-To me, it sounds reasonable to keep the derivation without `pythonOlder` check
+```suggestion
+        "opensubsonic"
+```

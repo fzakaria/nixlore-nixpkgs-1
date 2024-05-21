@@ -1,33 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] xsimd: always build the tests
-Date: Tue, 21 May 2024 05:25:53 +0000
-Message-ID: <313306.patch.3558ec4b9d2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] xtensor: Remove . at end of meta.description
+Date: Tue, 21 May 2024 05:25:54 +0000
+Message-ID: <313306.patch.cbe19213b4c0@nixpkgs.nixlore.dev>
 In-Reply-To: <313306@nixpkgs.nixlore.dev>
 References: <313306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313306/commits/3558ec4b9d2eeee0f396d91e638e957f0bf36904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313306/commits/cbe19213b4c0f41fcdc77fc41235fe489eee0be0
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/xsimd/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/xtensor/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
-index 78be55a804a7..db761aae7094 100644
---- a/pkgs/development/libraries/xsimd/default.nix
-+++ b/pkgs/development/libraries/xsimd/default.nix
-@@ -30,7 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/development/libraries/xtensor/default.nix b/pkgs/development/libraries/xtensor/default.nix
+index 678f87af74cf..f62be138f2c0 100644
+--- a/pkgs/development/libraries/xtensor/default.nix
++++ b/pkgs/development/libraries/xtensor/default.nix
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   checkTarget = "xtest";
  
-   cmakeFlags = [
--    "-DBUILD_TESTS=${if (finalAttrs.finalPackage.doCheck && stdenv.hostPlatform == stdenv.buildPlatform) then "ON" else "OFF"}"
-+    # Always build the tests, even if not running them, because testing whether
-+    # they can be built is a test in itself.
-+    "-DBUILD_TESTS=ON"
-   ];
- 
-   doCheck = true;
+   meta = with lib; {
+-    description = "Multi-dimensional arrays with broadcasting and lazy computing.";
++    description = "Multi-dimensional arrays with broadcasting and lazy computing";
+     homepage = "https://github.com/xtensor-stack/xtensor";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ cpcloud ];

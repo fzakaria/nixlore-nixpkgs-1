@@ -1,21 +1,39 @@
 From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nixos/qemu-vm: add opengl hardware acceleration option
-Date: Tue, 14 May 2024 09:34:02 +0000
-Message-ID: <279009.c2109731330@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 06:40:30 +0000
+Message-ID: <279009.c2121861200@nixpkgs.nixlore.dev>
 In-Reply-To: <279009@nixpkgs.nixlore.dev>
 References: <279009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009#issuecomment-2109731330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009#issuecomment-2121861200
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like this idea, and it'd be great to have more performant graphics on NixOS VMs.
+When I checkout this PR, and run a test in interactive mode, qemu fails to start:
 
-> it looks like we could eventually support this if we enable & use [rutabaga](https://www.qemu.org/docs/master/system/devices/virtio-gpu.html#virtio-gpu-rutabaga) when building qemu.
+```
+$ nix-build -A nixosTests.phosh.driverInteractive
+$ ./result/bin/nixos-test-driver
+[...]
+>>> start_all()
+start all VMs
+phone: starting vm
+mke2fs 1.47.0 (5-Feb-2023)
+qemu: GtkGLArea console lacks DMABUF support.
+qemu-kvm: ../src/dispatch_common.c:885: epoxy_get_proc_address: Assertion `0 && "Couldn't find current GLX or EGL context.\n"' failed.
+```
 
-If/when this happens, what option would we use?
+I'm running this on Debian Testing, on Wayland, with an amdgpu card/driver.
+```
+$ echo $XDG_SESSION_TYPE 
+wayland
+$ lspci | grep -i VGA
+61:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Lexa XT [Radeon PRO WX 3200] (rev 10)
+$ dpkg -s xserver-xorg-video-amdgpu | grep Status
+Status: install ok installed
+```
 
-Perhaps instead of `virtualisation.opengl`, it's worth introducing a `virtualisation.display` (or `virtualisation.gpu`) enum now, with value `virtio-gpu-gl-pci`. If/when we introduce rutabaga, we can add another value `virtio-gpu-rutabaga`.
+I'll test this later on my NixOS machine. Maybe the nix provided Qemu is unable to find the EGL implementation on my Debian Testing machine. My graphics stack-fu is weak.

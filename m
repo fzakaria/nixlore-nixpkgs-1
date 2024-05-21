@@ -1,15 +1,17 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `python3Packages.pillow-heif` on `aarch64-darwin`
-Date: Tue, 21 May 2024 16:58:00 +0000
-Message-ID: <313403.c2123056640@nixpkgs.nixlore.dev>
-In-Reply-To: <313403@nixpkgs.nixlore.dev>
-References: <313403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windmill: 1.246.15 -> 1.333.2
+Date: Tue, 21 May 2024 16:58:01 +0000
+Message-ID: <313237.r2069163123@nixpkgs.nixlore.dev>
+In-Reply-To: <313237@nixpkgs.nixlore.dev>
+References: <313237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313403#issuecomment-2123056640
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313237#pullrequestreview-2069163123
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just have to wait for these changes to move from `staging-next` to `master` then. Thanks @dali99!
+Approved.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

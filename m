@@ -1,17 +1,15 @@
-From: "hgouni" <hgouni@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: Update bundled tree-sitter parsers
-Date: Tue, 21 May 2024 21:51:26 +0000
-Message-ID: <312312.c2123499322@nixpkgs.nixlore.dev>
-In-Reply-To: <312312@nixpkgs.nixlore.dev>
-References: <312312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networkd: get rid of *Config attributes in lists
+Date: Tue, 21 May 2024 21:51:50 +0000
+Message-ID: <312472.c2123499737@nixpkgs.nixlore.dev>
+In-Reply-To: <312472@nixpkgs.nixlore.dev>
+References: <312472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312312#issuecomment-2123499322
-X-GitHub-Login: hgouni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312472#issuecomment-2123499737
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calling attention to a regression: inline highlighting (\`\`\`\<lang\>) is broken for me after updating, with the error noted in #312763 displayed by `:checkhealth` under `nvim -u NONE`.
-
-edit: Actually, it seems like inline highlighting isn't broken anymore? I don't know that I did anything to fix it. Still getting the `:checkhealth` error, though.
+Isn't the idea of these `*Config` options that we could have abstractions in sibling options that get rendered into the `*Config` option? Granted, I guess that hasn't actually happened yet, or else this PR wouldn't be possible.

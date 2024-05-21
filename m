@@ -1,41 +1,27 @@
-From: "jonochang" <jonochang@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
-Date: Tue, 21 May 2024 11:35:28 +0000
-Message-ID: <312426.rc1608168318@nixpkgs.nixlore.dev>
-In-Reply-To: <312426.rc1606103135@nixpkgs.nixlore.dev>
-References: <312426@nixpkgs.nixlore.dev> <312426.rc1606103135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] nixos/snapper: Add peristentTimer option to config
+Date: Tue, 21 May 2024 11:44:43 +0000
+Message-ID: <312549.rc1608179235@nixpkgs.nixlore.dev>
+In-Reply-To: <312549.patch.81985918248d@nixpkgs.nixlore.dev>
+References: <312549@nixpkgs.nixlore.dev> <312549.patch.81985918248d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#discussion_r1608168318
-X-GitHub-Login: jonochang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312549#discussion_r1608179235
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stackql/package.nix b/pkgs/by-name/st/stackql/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+> @@ -103,6 +103,18 @@ in
 > [...]
-> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildShortCommitSHA=${src.rev}"
-> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildDate=2024-05-15T07:51:52Z" # date of commit hash
-> +    "-X stackql/internal/stackql/planbuilder.PlanCacheEnabled=true"
-> +  ];
-> +
-> +  # Don't run checks because of the following failure in sandbox
-> +  # --- FAIL: TestSelectComputeDisksOrderByCrtTmstpAsc (0.01s)
-> +  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+>      };
+>  
+> +    persistentTimer = mkOption {
+> +      default = false;
+> +      type = types.bool;
+> +      example = true;
+> +      description = ''
+> +        Set the `persistentTimer` option for the
 
-testVersion is now passing.
-
-```
-Running phase: checkPhase
-ok      github.com/stackql/stackql/internal/stackql/acid/binlog 0.341s
-ok      github.com/stackql/stackql/internal/stackql/acid/txn_context    0.256s
-ok      github.com/stackql/stackql/internal/stackql/astanalysis/selectmetadata  0.354s
-ok      github.com/stackql/stackql/internal/stackql/datasource/sql_datasource   0.332s
-ok      github.com/stackql/stackql/internal/stackql/datasource/sqltable 0.354s
---- FAIL: TestSelectComputeDisksOrderByCrtTmstpAsc (0.02s)
-panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered]
-        panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
-```
-
-Some other tests pass, but the test that listens on a port fails as above.
+nit: Should it be `Persistent`?  If so, this (and the one in the [borgbackup module](https://github.com/NixOS/nixpkgs/blob/00c95af548cbee2ec12a515ae409a65d651273f2/nixos/modules/services/backup/borgbackup.nix#L364)) can be fixed in a future PR.

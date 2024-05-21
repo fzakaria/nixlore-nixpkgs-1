@@ -1,31 +1,41 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] bitwarden-directory-connector: use electron.dist
-Date: Tue, 21 May 2024 17:24:38 +0000
-Message-ID: <313442.patch.87d85025f806@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] blockbench: use electron.dist
+Date: Tue, 21 May 2024 17:24:39 +0000
+Message-ID: <313442.patch.4de880ad6d27@nixpkgs.nixlore.dev>
 In-Reply-To: <313442@nixpkgs.nixlore.dev>
 References: <313442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313442/commits/87d85025f8063ee99eff70ef8889e5b6150dc901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313442/commits/4de880ad6d279f53a9ebae5ea6dc673dbbef7fdf
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/bitwarden-directory-connector/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/bl/blockbench/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-index 1774598ec44a..7546f4262697 100644
---- a/pkgs/tools/security/bitwarden-directory-connector/default.nix
-+++ b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-@@ -66,7 +66,7 @@ in {
+diff --git a/pkgs/by-name/bl/blockbench/package.nix b/pkgs/by-name/bl/blockbench/package.nix
+index 2f72c033f10e..a8458255c714 100644
+--- a/pkgs/by-name/bl/blockbench/package.nix
++++ b/pkgs/by-name/bl/blockbench/package.nix
+@@ -10,9 +10,6 @@
+   electron,
+ }:
  
-       npm exec electron-builder -- \
-         --dir \
--        -c.electronDist=${electron}/libexec/electron \
-+        -c.electronDist=${electron.dist} \
-         -c.electronVersion=${electron.version} \
-         -c.npmRebuild=false
+-let
+-  electronDist = "${electron}/${if stdenv.isDarwin then "Applications" else "libexec/electron"}";
+-in
+ buildNpmPackage rec {
+   pname = "blockbench";
+   version = "4.10.4";
+@@ -45,7 +42,7 @@ buildNpmPackage rec {
  
+   postBuild = ''
+     # electronDist needs to be modifiable on Darwin
+-    cp -r ${electronDist} electron-dist
++    cp -r ${electron.dist} electron-dist
+     chmod -R u+w electron-dist
+ 
+     npm exec electron-builder -- \

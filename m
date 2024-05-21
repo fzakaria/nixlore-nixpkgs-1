@@ -1,36 +1,17 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] chart-releaser: init at v1.6.1
-Date: Tue, 21 May 2024 18:35:25 +0000
-Message-ID: <313376.rc1608784391@nixpkgs.nixlore.dev>
-In-Reply-To: <313376.patch.ac4f42209281@nixpkgs.nixlore.dev>
-References: <313376@nixpkgs.nixlore.dev> <313376.patch.ac4f42209281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
+Date: Tue, 21 May 2024 18:37:28 +0000
+Message-ID: <313440.c2123223191@nixpkgs.nixlore.dev>
+In-Reply-To: <313440@nixpkgs.nixlore.dev>
+References: <313440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313376#discussion_r1608784391
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2123223191
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chart-releaser/package.nix b/pkgs/by-name/ch/chart-releaser/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  '';
-> +
-> +  # https://github.com/helm/chart-releaser/blob/fa01315c4668d4fca627a5afc67409e31b27305c/.goreleaser.yml#L37
-> +  ldflags = [
-> +    "-w"
-> +    "-s"
-> +    "-X github.com/helm/chart-releaser/v3/ct/cmd.Version=${version}"
-> +    "-X github.com/helm/chart-releaser/v3/ct/cmd.GitCommit=${src.rev}"
+> Now that "The GSP firmware is now used by default on all GPUs which support it" the nvidia nixos module should always load the firmware (not for the open drivers only) https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/hardware/video/nvidia.nix#L537
 
-> nixpkgs on  feat/chart-releaser [!+] ✦ ➜  result/bin/cr version
-GitVersion:  unreleased
-GitCommit:   unknown
-BuildDate:   unknown
-GoVersion:   go1.22.2
-Compiler:    gc
-Platform:    linux/amd64
-License:     Apache 2.0
-
-Looks like it does not embed those string properly?
+Good catch, will make a change to the module.

@@ -1,15 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.10.0 -> 7.12.2
-Date: Mon, 20 May 2024 22:50:28 +0000
-Message-ID: <312447.r2067162354@nixpkgs.nixlore.dev>
-In-Reply-To: <312447@nixpkgs.nixlore.dev>
-References: <312447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apgdiff: build from source
+Date: Tue, 21 May 2024 02:07:46 +0000
+Message-ID: <312547.r2067343626@nixpkgs.nixlore.dev>
+In-Reply-To: <312547@nixpkgs.nixlore.dev>
+References: <312547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312447#pullrequestreview-2067162354
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312547#pullrequestreview-2067343626
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Handful of little changes :D
+Approved.
+
+Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>

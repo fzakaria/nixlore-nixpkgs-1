@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-critic: 0.11.3 -> 0.11.4
-Date: Tue, 21 May 2024 17:20:16 +0000
-Message-ID: <313441.patch.5fb01a87707e@nixpkgs.nixlore.dev>
-In-Reply-To: <313441@nixpkgs.nixlore.dev>
-References: <313441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.8.3 -> 4.10.1
+Date: Tue, 21 May 2024 17:21:06 +0000
+Message-ID: <313297.c2123093949@nixpkgs.nixlore.dev>
+In-Reply-To: <313297@nixpkgs.nixlore.dev>
+References: <313297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313441/commits/5fb01a87707e56064ccc1b9decde4676391d78d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313297#issuecomment-2123093949
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-critic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+After a talk in discord, this pr should be reopened
 
-diff --git a/pkgs/by-name/go/go-critic/package.nix b/pkgs/by-name/go/go-critic/package.nix
-index aee7e0da791f..2ef85f662141 100644
---- a/pkgs/by-name/go/go-critic/package.nix
-+++ b/pkgs/by-name/go/go-critic/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "go-critic";
--  version = "0.11.3";
-+  version = "0.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "go-critic";
-     repo = "go-critic";
-     rev = "v${version}";
--    hash = "sha256-GEwUz6iH9y+d2UoKY68VHOKomn4EUkzoUgNHTqluW8I=";
-+    hash = "sha256-v/7fc3MRQoMQCKqZQVuZEm5R9ha5wusN+hEzp7aBpNk=";
-   };
- 
--  vendorHash = "sha256-rfqX76SQnLQFwheHlS3GZD+jeaVd38qfSnQCH7OH6+I=";
-+  vendorHash = "sha256-Qw4t2v/5IZnpZX8sR26DL0SYrjvfuJSzDUpZ4G0u6hU=";
- 
-   subPackages = [
-     "cmd/gocritic"
+https://discord.com/channels/568306982717751326/570351733780381697/1242523132615458866

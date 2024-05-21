@@ -1,37 +1,38 @@
-From: "paparodeo" <170618376+paparodeo@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] tetex: fix darwin build
-Date: Tue, 21 May 2024 22:39:44 +0000
-Message-ID: <313500.patch.a4a4ac6bb396@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python311Packages.oslo-db: 15.0.0 -> 15.1.0
+Date: Tue, 21 May 2024 22:39:45 +0000
+Message-ID: <313500.patch.7dbc50caeafa@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/a4a4ac6bb396f8f9a92b2c41072fcef8ee6ae60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/7dbc50caeafa41f35be467b770d4898c0b47b56b
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-specify -std=gnu89 and -std=c++03 to fix the configure script and build.
-the tarballs were last updated in 2006 and the package is no longer
-maintain so use standards from the era.
 ---
- pkgs/tools/typesetting/tex/tetex/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/oslo-db/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/tetex/default.nix b/pkgs/tools/typesetting/tex/tetex/default.nix
-index d15386417218..4c3fba31945a 100644
---- a/pkgs/tools/typesetting/tex/tetex/default.nix
-+++ b/pkgs/tools/typesetting/tex/tetex/default.nix
-@@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
+index 3bb388329b65..6b2c64de5d0c 100644
+--- a/pkgs/development/python-modules/oslo-db/default.nix
++++ b/pkgs/development/python-modules/oslo-db/default.nix
+@@ -21,13 +21,13 @@
  
-   setupHook = ./setup-hook.sh;
+ buildPythonPackage rec {
+   pname = "oslo-db";
+-  version = "15.0.0";
++  version = "15.1.0";
+   pyproject = true;
  
-+  env = {
-+    CFLAGS = "-std=gnu89";
-+    CXXFLAGS = "-std=c++03";
-+  };
-+
-   configureFlags =
-     [ "--disable-multiplatform" "--without-x11" "--without-xdvik"
-       "--without-oxdvik" "--without-texinfo" "--without-texi2html"
+   src = fetchPypi {
+     pname = "oslo.db";
+     inherit version;
+-    hash = "sha256-6QJDUgX1xQtw7mNYY8i06lS9Hr4ABpXAZeMN1C2Xb/o=";
++    hash = "sha256-FqvjqOYf52zaLwPZx9xZEITRnvYU8xiHvylp7fsg6E4=";
+   };
+ 
+   nativeBuildInputs = [

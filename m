@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo: Fix src url
-Date: Tue, 21 May 2024 23:07:19 +0000
-Message-ID: <313472.merged.1716332839@nixpkgs.nixlore.dev>
-In-Reply-To: <313472@nixpkgs.nixlore.dev>
-References: <313472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polypane: 19.0.0 -> 19.0.1
+Date: Tue, 21 May 2024 23:08:09 +0000
+Message-ID: <313475.r2069772725@nixpkgs.nixlore.dev>
+In-Reply-To: <313475@nixpkgs.nixlore.dev>
+References: <313475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313472
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313475#pullrequestreview-2069772725
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5a6f559d27fd088bf30ac0004cbd865ad47e185.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

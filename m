@@ -1,16 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-butler: init at 0.11.7
-Date: Tue, 21 May 2024 21:24:56 +0000
-Message-ID: <311361.c2123467706@nixpkgs.nixlore.dev>
-In-Reply-To: <311361@nixpkgs.nixlore.dev>
-References: <311361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-ratelimit: init at 4.1.0
+Date: Tue, 21 May 2024 22:09:48 +0000
+Message-ID: <311385.c2123519754@nixpkgs.nixlore.dev>
+In-Reply-To: <311385@nixpkgs.nixlore.dev>
+References: <311385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311361#issuecomment-2123467706
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311385#issuecomment-2123519754
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/assets/58110325/ee4ec15f-2ba0-4d3f-9a2e-53910be08407
-Other than the abve warning, which can be suppressed, the app seems to work fine under MacOS. Will give the diff another review tomorrow
+@ofborg eval

@@ -1,50 +1,194 @@
-From: "thenhnn" <thenhnn@users.noreply.github.com>
+From: "nhnn" <nhnn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/filesender: init
-Date: Tue, 21 May 2024 20:12:25 +0000
-Message-ID: <313473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] filesender: init at 2.48
+Date: Tue, 21 May 2024 20:12:26 +0000
+Message-ID: <313473.patch.b56286db09b5@nixpkgs.nixlore.dev>
+In-Reply-To: <313473@nixpkgs.nixlore.dev>
+References: <313473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313473/commits/b56286db09b5a67e14b521b919d4e46290f411ee
 X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaging of [Filesender](https://filesender.org/software/), a file sharing software written in PHP.
-This PR adds NixOS manual entry and NixOS test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/filesender/package.nix        |  39 ++++++
+ .../filesender/separate_mutable_paths.patch   | 122 ++++++++++++++++++
+ 2 files changed, 161 insertions(+)
+ create mode 100644 pkgs/by-name/fi/filesender/package.nix
+ create mode 100644 pkgs/by-name/fi/filesender/separate_mutable_paths.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313473
-base-commit: d36cb226a5ad228d1e6a7f2e3d635964d4193772
+diff --git a/pkgs/by-name/fi/filesender/package.nix b/pkgs/by-name/fi/filesender/package.nix
+new file mode 100644
+index 000000000000..10816401b7db
+--- /dev/null
++++ b/pkgs/by-name/fi/filesender/package.nix
+@@ -0,0 +1,39 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  lib,
++  nixosTests,
++}:
++stdenv.mkDerivation rec {
++  pname = "filesender";
++  version = "2.48";
++
++  src = fetchFromGitHub {
++    owner = "filesender";
++    repo = "filesender";
++    rev = "filesender-${version}";
++    hash = "sha256-lXA9XZ5gbfut2EQ5bF2w8rhAEM++8rQseWviKwfRWGk=";
++  };
++
++  patches = [
++    # /nix/store is read-only, but filesender searches config and logs inside of installation directory.
++    # This patch changes search directories to FILESENDER_CONFIG_DIR and FILESENDER_LOG_DIR environment variables.
++    ./separate_mutable_paths.patch
++  ];
++
++  installPhase = ''
++    mkdir -p $out/
++    cp -R . $out/
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) filesender;
++  };
++
++  meta = {
++    description = "Web application for sending large files to other users";
++    homepage = "https://filesender.org/";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ nhnn ];
++  };
++}
+diff --git a/pkgs/by-name/fi/filesender/separate_mutable_paths.patch b/pkgs/by-name/fi/filesender/separate_mutable_paths.patch
+new file mode 100644
+index 000000000000..cc618211cb3f
+--- /dev/null
++++ b/pkgs/by-name/fi/filesender/separate_mutable_paths.patch
+@@ -0,0 +1,122 @@
++diff --git a/classes/utils/Config.class.php b/classes/utils/Config.class.php
++index a4d819bc..3c2ed287 100644
++--- a/classes/utils/Config.class.php
+++++ b/classes/utils/Config.class.php
++@@ -30,7 +30,7 @@
++  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++  */
++ 
++-if (!defined('FILESENDER_BASE')) {        // Require environment (fatal)
+++if (!defined('FILESENDER_BASE') || !defined("FILESENDER_CONFIG_DIR")) {        // Require environment (fatal)
++     die('Missing environment');
++ }
++ 
++@@ -116,7 +116,7 @@ class Config
++         }
++         
++         // Check if main config exists
++-        $main_config_file = FILESENDER_BASE.'/config/config.php';
+++        $main_config_file = FILESENDER_CONFIG_DIR.'/config/config.php';
++         if (!file_exists($main_config_file)) {
++             throw new ConfigFileMissingException($main_config_file);
++         }
++@@ -136,7 +136,7 @@ class Config
++ 
++ 
++         // load password file if it is there
++-        $pass_config_file = FILESENDER_BASE.'/config/config-passwords.php';
+++        $pass_config_file = FILESENDER_CONFIG_DIR.'/config/config-passwords.php';
++         if (file_exists($pass_config_file)) {
++             $config = array();
++             include_once($pass_config_file);
++@@ -153,7 +153,7 @@ class Config
++                 throw new ConfigBadParameterException('virtualhost');
++             }
++             
++-            $config_file = FILESENDER_BASE.'/config/'.$virtualhost.'/config.php';
+++            $config_file = FILESENDER_CONFIG_DIR.'/config/'.$virtualhost.'/config.php';
++             if (!file_exists($config_file)) {
++                 throw new ConfigFileMissingException($config_file);
++             } // Should exist even if empty
++@@ -175,7 +175,7 @@ class Config
++                         }
++                         foreach ($regex_and_configs as $regex => $extra_config_name) {
++                                 if (preg_match('`'.$regex.'`', $auth_attrs[$attr])) {
++-                                        $extra_config_file = FILESENDER_BASE.'/config/config-' . $extra_config_name . '.php';
+++                                        $extra_config_file = FILESENDER_CONFIG_DIR.'/config/config-' . $extra_config_name . '.php';
++                                         if (file_exists($extra_config_file)) {
++                                                 $config = array();
++                                                 include_once($extra_config_file);
++@@ -204,7 +204,7 @@ class Config
++         // Load config overrides if any
++         $overrides_cfg = self::get('config_overrides');
++         if ($overrides_cfg) {
++-            $overrides_file = FILESENDER_BASE.'/config/'.($virtualhost ? $virtualhost.'/' : '').'config_overrides.json';
+++            $overrides_file = FILESENDER_CONFIG_DIR.'/config/'.($virtualhost ? $virtualhost.'/' : '').'config_overrides.json';
++             
++             $overrides = file_exists($overrides_file) ? json_decode(trim(file_get_contents($overrides_file))) : new StdClass();
++             
++@@ -431,7 +431,7 @@ class Config
++     public static function getVirtualhosts()
++     {
++         $virtualhosts = array();
++-        foreach (scandir(FILESENDER_BASE.'/config') as $item) {
+++        foreach (scandir(FILESENDER_CONFIG_DIR.'/config') as $item) {
++             if (!preg_match('`^(.+)\.conf\.php$`', $item, $match)) {
++                 continue;
++             }
++diff --git a/config/csrf-protector-config.php b/config/csrf-protector-config.php
++index 83759ca4..ea4a3173 100755
++--- a/config/csrf-protector-config.php
+++++ b/config/csrf-protector-config.php
++@@ -40,7 +40,7 @@ return array(
++ 	 // The following should be set correctly from your config.php
++ 	 // information
++ 	"jsUrl" => $config['site_url'] . "/js/csrfprotector.js",
++-	"logDirectory" => FILESENDER_BASE.'/log/',
+++	"logDirectory" => FILESENDER_LOG_DIR,
++ 
++         // I found that leaving this with the _ as default
++         // caused the implicit token to be stripped
++diff --git a/includes/ConfigDefaults.php b/includes/ConfigDefaults.php
++index 733550e7..8d99b5f0 100644
++--- a/includes/ConfigDefaults.php
+++++ b/includes/ConfigDefaults.php
++@@ -224,7 +224,7 @@ $default = array(
++     'log_facilities' => array(
++         array(
++             'type' => 'file',
++-            'path' => FILESENDER_BASE.'/log/',
+++            'path' => FILESENDER_LOG_DIR,
++             'rotate' => 'hourly'
++         )
++     ),
++diff --git a/includes/ConfigValidation.php b/includes/ConfigValidation.php
++index 5c1e7f61..b1fb57e4 100644
++--- a/includes/ConfigValidation.php
+++++ b/includes/ConfigValidation.php
++@@ -31,9 +31,9 @@
++  */
++ 
++ // Require environment (fatal)
++-if(!defined('FILESENDER_BASE')) die('Missing environment');
+++if(!defined('FILESENDER_BASE') || !defined("FILESENDER_CONFIG_DIR")) die('Missing environment');
++ 
++-if(!file_exists(FILESENDER_BASE.'/config/config.php'))
++++if(!file_exists(FILESENDER_CONFIG_DIR.'/config.php'))
++     die('Configuration file not found');
++ 
++ ConfigValidator::addCheck('site_url', 'string');
++diff --git a/includes/init.php b/includes/init.php
++index ba7fa82f..31812c54 100644
++--- a/includes/init.php
+++++ b/includes/init.php
++@@ -35,6 +35,8 @@ if(PHP_INT_SIZE !== 8) {
++ }
++ 
++ define('FILESENDER_BASE', dirname( __DIR__ ));
+++define('FILESENDER_CONFIG_DIR', getenv('FILESENDER_CONFIG_DIR', true) ?: (FILESENDER_BASE.'/config'));
+++define('FILESENDER_LOG_DIR', getenv('FILESENDER_LOG_DIR', true) ?: (FILESENDER_BASE.'/log'));
++ 
++ // Include classes autoloader
++ require_once(FILESENDER_BASE.'/classes/autoload.php');

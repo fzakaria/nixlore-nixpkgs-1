@@ -1,67 +1,42 @@
-From: "Roshan Kumar" <roshaen09@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python311Packages.pytubefix, python312Packages.pytubefix: init at 5.6.3
-Date: Tue, 21 May 2024 22:39:14 +0000
-Message-ID: <313500.patch.8ae14209df90@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] smtprelay: 1.10.0 -> 1.11.0
+Date: Tue, 21 May 2024 22:39:15 +0000
+Message-ID: <313500.patch.439440abf1bf@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/8ae14209df907129d5202ed39eb2a286cec80dd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/439440abf1bf10b5cc969dc20adc3c352622eae8
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytubefix/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytubefix/default.nix
+ pkgs/servers/mail/smtprelay/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytubefix/default.nix b/pkgs/development/python-modules/pytubefix/default.nix
-new file mode 100644
-index 000000000000..01522c0f3c1f
---- /dev/null
-+++ b/pkgs/development/python-modules/pytubefix/default.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools-scm,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pytubefix";
-+  version = "5.6.3";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-qYNIQhwSZ3ZG3WMY6qCul1OEno1PWgMlfcFSxN3c6aw=";
-+  };
-+
-+  nativeBuildInputs = [ setuptools-scm ];
-+
-+  pythonImportsCheck = [ "pytubefix" ];
-+
-+  meta = {
-+    homepage = "https://github.com/JuanBindez/pytubefix";
-+    description = "A pytube fork with additional features and fixes";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ roshaen ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34a33f42bf42..0935850e0540 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12667,6 +12667,8 @@ self: super: with self; {
+diff --git a/pkgs/servers/mail/smtprelay/default.nix b/pkgs/servers/mail/smtprelay/default.nix
+index 688c415caf26..be8cfb4861f2 100644
+--- a/pkgs/servers/mail/smtprelay/default.nix
++++ b/pkgs/servers/mail/smtprelay/default.nix
+@@ -5,16 +5,16 @@
  
-   pytube = callPackage ../development/python-modules/pytube { };
+ buildGoModule rec {
+   pname = "smtprelay";
+-  version = "1.10.0";
++  version = "1.11.0";
  
-+  pytubefix = callPackage ../development/python-modules/pytubefix { };
-+
-   pytun = callPackage ../development/python-modules/pytun { };
+   src = fetchFromGitHub {
+     owner = "decke";
+     repo = "smtprelay";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-zZ3rgbo8nvrpFMtUmhyXnTgoVd0FIh1kWzuM2hCh5gY=";
++    hash = "sha256-8N+JJp0/d59s8rU7t0YtrTepVXpxXc8PET1f+AgEpG0=";
+   };
  
-   pyturbojpeg = callPackage ../development/python-modules/pyturbojpeg { };
+-  vendorHash = "sha256-assGzM8/APNVVm2vZapPK6sh3tWNTnw6PSFwvEqNDPk=";
++  vendorHash = "sha256-BX1Ll0EEo59p+Pe5oM6+6zT6fvnv1RsfX8YEh9RKkWU=";
+ 
+   subPackages = [
+     "."

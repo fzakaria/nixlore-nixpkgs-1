@@ -1,17 +1,16 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tg-archive: init at 1.1.3
-Date: Tue, 21 May 2024 09:08:48 +0000
-Message-ID: <303121.r2068015035@nixpkgs.nixlore.dev>
-In-Reply-To: <303121@nixpkgs.nixlore.dev>
-References: <303121@nixpkgs.nixlore.dev>
+Subject: Re: stalwart-mail module needs a rewrite for version 0.7.0
+Date: Tue, 21 May 2024 14:25:00 +0000
+Message-ID: <303156.c2122761182@nixpkgs.nixlore.dev>
+In-Reply-To: <303156@nixpkgs.nixlore.dev>
+References: <303156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303121#pullrequestreview-2068015035
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303156#issuecomment-2122761182
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+By the way, since migrating to stalwart >= 0.7 requires some manual migration in any case,
+would it be worth setting the default database type to rocksdb instead of sqlite in the module?

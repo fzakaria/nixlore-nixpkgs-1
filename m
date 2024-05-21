@@ -1,27 +1,17 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amarok: 2.9.71 -> 3.0.0
-Date: Tue, 21 May 2024 14:48:08 +0000
-Message-ID: <312550.rc1608468663@nixpkgs.nixlore.dev>
-In-Reply-To: <312550.rc1607868859@nixpkgs.nixlore.dev>
-References: <312550@nixpkgs.nixlore.dev> <312550.rc1607868859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sword: 1.8.1 -> 1.9.0
+Date: Tue, 21 May 2024 15:11:10 +0000
+Message-ID: <312310.c2122858746@nixpkgs.nixlore.dev>
+In-Reply-To: <312310@nixpkgs.nixlore.dev>
+References: <312310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312550#discussion_r1608468663
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310#issuecomment-2122858746
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/amarok/default.nix b/pkgs/applications/audio/amarok/default.nix
-> @@ -1,23 +1,26 @@
-> [...]
->    src = fetchurl {
-> -    url = "mirror://kde/unstable/${pname}/${version}/${pname}-${version}.tar.xz";
-> -    sha256 = "0kz8wixjmy4yxq2gk11ybswryxb6alfymd3bzcar9xinscllhh3a";
-> +    url =
-> +      let name = finalAttrs.pname;
-> +          version = finalAttrs.version;
-> +      in "mirror://kde/stable/${name}/${version}/${name}-${version}.tar.xz";
-> +    sha256 = "sha256-FKh2eDBfrXagodrKVVpndf+mQuXrvMzs2R9JcJOZLBw=";
+Thanks for merging, @Aleksanaa, much appreciated.
 
-Done.
+@AndersonTorres do let me know if I can help in regards to the SVN `src.url`, happy to assist.

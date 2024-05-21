@@ -1,37 +1,38 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] arc-browser: 1.43.1-50198 -> 1.44.2-50412
-Date: Tue, 21 May 2024 22:39:11 +0000
-Message-ID: <313500.patch.cd46bba5ed91@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] mpvScripts.mpvacious: 0.33 -> 0.34
+Date: Tue, 21 May 2024 22:39:12 +0000
+Message-ID: <313500.patch.931feb8ed017@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/cd46bba5ed9155443f68306bd4e558dc1a25da35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/931feb8ed017b8c9a373876cc2b03e2f63d3e3bd
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://arc.net/e/C56904FA-1C75-4D77-9A87-E7F1A52529CD
 ---
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
+ pkgs/applications/video/mpv/scripts/mpvacious.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 2813e0f39791..732451d0250b 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/applications/video/mpv/scripts/mpvacious.nix b/pkgs/applications/video/mpv/scripts/mpvacious.nix
+index 4269131f0904..659dc498f0b1 100644
+--- a/pkgs/applications/video/mpv/scripts/mpvacious.nix
++++ b/pkgs/applications/video/mpv/scripts/mpvacious.nix
+@@ -10,13 +10,13 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.43.1-50198";
-+  version = "1.44.2-50412";
+ buildLua rec {
+   pname = "mpvacious";
+-  version = "0.33";
++  version = "0.34";
  
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-++C3COEs0ycfj+vV4PdlWloc4M0hGZG5fdJ+rbyBo7w=";
-+    hash = "sha256-0UrvCTGnbt+jQ4UpEt5vsgKZ/UDJz3I1obK4GPshNjg=";
+   src = fetchFromGitHub {
+     owner = "Ajatt-Tools";
+     repo = "mpvacious";
+     rev = "v${version}";
+-    sha256 = "sha256-VHMXW2AzgX88EDnNshxo9Gh8mpXzRoTAq+58HKasUdo=";
++    sha256 = "sha256-YsbeMWGpRi9wUdnrMA2YQXXWQUALxDOTs+gBJ56okkI=";
    };
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
  
-   nativeBuildInputs = [ undmg ];

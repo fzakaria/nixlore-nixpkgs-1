@@ -1,43 +1,227 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pantheon-tweaks: 1.1.2 -> 2.0.1
-Date: Tue, 21 May 2024 14:46:38 +0000
-Message-ID: <313416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon-tweaks: 1.1.2 -> 2.0.1
+Date: Tue, 21 May 2024 14:46:39 +0000
+Message-ID: <313416.patch.4f5bd47b5650@nixpkgs.nixlore.dev>
+In-Reply-To: <313416@nixpkgs.nixlore.dev>
+References: <313416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313416/commits/4f5bd47b5650f6ce4238952e71c7f1d130736aa4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also move to by-name.
 
-helps: https://github.com/NixOS/nixpkgs/pull/312449 (for switchboard-3 migration)
-
-(To avoid breaking changes we will not do this in 24.05)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/pantheon-tweaks/pantheon-tweaks/compare/1.1.2...2.0.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/313416
-base-commit: 7417c126871ff534a3ef3b42837f1b656499a94b
+ pkgs/by-name/pa/pantheon-tweaks/package.nix   | 69 +++++++++++++++++++
+ pkgs/desktops/pantheon/default.nix            |  6 +-
+ .../third-party/pantheon-tweaks/default.nix   | 69 -------------------
+ .../pantheon-tweaks/fix-paths.patch           | 13 ----
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 71 insertions(+), 88 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pantheon-tweaks/package.nix
+ delete mode 100644 pkgs/desktops/pantheon/third-party/pantheon-tweaks/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch
+
+diff --git a/pkgs/by-name/pa/pantheon-tweaks/package.nix b/pkgs/by-name/pa/pantheon-tweaks/package.nix
+new file mode 100644
+index 000000000000..26630f6f72df
+--- /dev/null
++++ b/pkgs/by-name/pa/pantheon-tweaks/package.nix
+@@ -0,0 +1,69 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, nix-update-script
++, meson
++, ninja
++, pkg-config
++, python3
++, vala
++, wrapGAppsHook3
++, gtk3
++, libgee
++, pantheon
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pantheon-tweaks";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "pantheon-tweaks";
++    repo = pname;
++    rev = version;
++    hash = "sha256-P3eM+xgsAMvqr2mIEjkQSjhxvQAwtSNItxAUcjO3ciY=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    python3
++    vala
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    gtk3
++    libgee
++  ] ++ (with pantheon; [
++    elementary-files # settings schemas
++    elementary-terminal # settings schemas
++    granite
++  ]);
++
++  postPatch = ''
++    chmod +x meson/post_install.py
++    patchShebangs meson/post_install.py
++
++    substituteInPlace src/Settings/ThemeSettings.vala \
++      --replace-fail "/usr/share/" "/run/current-system/sw/share/"
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "Unofficial system customization app for Pantheon";
++    longDescription = ''
++      Unofficial system customization app for Pantheon
++      that lets you easily and safely customise your desktop's appearance.
++    '';
++    homepage = "https://github.com/pantheon-tweaks/pantheon-tweaks";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = teams.pantheon.members;
++    mainProgram = "pantheon-tweaks";
++  };
++}
+diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
+index d7bd9c926ede..58a4ba65f1ac 100644
+--- a/pkgs/desktops/pantheon/default.nix
++++ b/pkgs/desktops/pantheon/default.nix
+@@ -221,10 +221,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   ### THIRD-PARTY
+ 
+-  # Put packages that ONLY works with Pantheon in pkgs/desktops/pantheon/third-party,
+-  # specifically third party switchboard plugins and wingpanel indicators.
+-  # Please call these packages in pkgs/top-level/all-packages.nix instead of this file.
+-  # https://github.com/NixOS/nixpkgs/issues/115222#issuecomment-906868654
++  # As suggested in https://github.com/NixOS/nixpkgs/issues/115222#issuecomment-906868654
++  # please avoid putting third-party packages in the `pantheon` scope.
+ 
+ }) // lib.optionalAttrs config.allowAliases {
+ 
+diff --git a/pkgs/desktops/pantheon/third-party/pantheon-tweaks/default.nix b/pkgs/desktops/pantheon/third-party/pantheon-tweaks/default.nix
+deleted file mode 100644
+index c05c4b9b0a25..000000000000
+--- a/pkgs/desktops/pantheon/third-party/pantheon-tweaks/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, nix-update-script
+-, meson
+-, ninja
+-, pkg-config
+-, python3
+-, vala
+-, gtk3
+-, libgee
+-, pantheon
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "pantheon-tweaks";
+-  version = "1.1.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "pantheon-tweaks";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-E9YSRfh9bLAHn2y4p3aKwR5NOtexKokLWj3RwtDnLsQ=";
+-  };
+-
+-  patches = [
+-    ./fix-paths.patch
+-  ];
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    python3
+-    vala
+-  ];
+-
+-  buildInputs = [
+-    gtk3
+-    libgee
+-  ] ++ (with pantheon; [
+-    elementary-files # settings schemas
+-    elementary-terminal # settings schemas
+-    granite
+-    switchboard
+-  ]);
+-
+-  postPatch = ''
+-    chmod +x meson/post_install.py
+-    patchShebangs meson/post_install.py
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = with lib; {
+-    description = "Unofficial system settings panel for Pantheon";
+-    longDescription = ''
+-      Unofficial system settings panel for Pantheon
+-      that lets you easily and safely customise your desktop's appearance.
+-      Use programs.pantheon-tweaks.enable to add this to your switchboard.
+-    '';
+-    homepage = "https://github.com/pantheon-tweaks/pantheon-tweaks";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = teams.pantheon.members;
+-  };
+-}
+diff --git a/pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch b/pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch
+deleted file mode 100644
+index b2e0e0a7b4c8..000000000000
+--- a/pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/Settings/ThemeSettings.vala b/src/Settings/ThemeSettings.vala
+-index 589121b..8e9c81e 100644
+---- a/src/Settings/ThemeSettings.vala
+-+++ b/src/Settings/ThemeSettings.vala
+-@@ -29,7 +29,7 @@ public class PantheonTweaks.ThemeSettings {
+-         var themes = new Gee.ArrayList<string> ();
+- 
+-         string[] dirs = {
+--            "/usr/share/" + path + "/",
+-+            "/run/current-system/sw/share/" + path + "/",
+-             Environment.get_home_dir () + "/." + path + "/",
+-             Environment.get_home_dir () + "/.local/share/" + path + "/"};
+- 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a145ec53318..c4a0a991b5dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37698,8 +37698,6 @@ with pkgs;
+ 
+   pantheon = recurseIntoAttrs (callPackage ../desktops/pantheon { });
+ 
+-  pantheon-tweaks = callPackage ../desktops/pantheon/third-party/pantheon-tweaks { };
+-
+   wingpanel-indicator-ayatana = callPackage ../desktops/pantheon/third-party/wingpanel-indicator-ayatana { };
+ 
+   rox-filer = callPackage ../desktops/rox/rox-filer {

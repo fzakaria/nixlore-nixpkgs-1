@@ -1,65 +1,47 @@
-From: "nicoo" <nicoo@mur.at>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pietrasanta-traceroute: init at `0.0.5-unstable-2023-11-28`
-Date: Tue, 21 May 2024 13:32:54 +0000
-Message-ID: <313400.patch.923ce9759a92@nixpkgs.nixlore.dev>
-In-Reply-To: <313400@nixpkgs.nixlore.dev>
-References: <313400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.8.6-zen1 -> 6.9.1-zen1 ; linuxKernel.kernels.linux_lqx: 6.8.6-lqx2 -> 6.8.10-lqx1
+Date: Tue, 21 May 2024 13:33:01 +0000
+Message-ID: <313401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313400/commits/923ce9759a921a4a51edff67828c8e3b6502a1db
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313401
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pi/pietrasanta-traceroute/package.nix     | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/pi/pietrasanta-traceroute/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/pi/pietrasanta-traceroute/package.nix b/pkgs/by-name/pi/pietrasanta-traceroute/package.nix
-new file mode 100644
-index 000000000000..fef33f4b1ba3
---- /dev/null
-+++ b/pkgs/by-name/pi/pietrasanta-traceroute/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, fetchFromGitHub
-+, unstableGitUpdater
-+, stdenv
-+, openssl
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pietrasanta-traceroute";
-+  version = "0.0.5-unstable-2023-11-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "catchpoint";
-+    repo = "Networking.traceroute";
-+    rev = "c870c7bd7bafeab815f8564a67a281892c3a6230";
-+    hash = "sha256-CKqm8b6qNLEpso25+uTvtiR/hFMKJzuXUZkQ7lWzGd8=";
-+  };
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  buildInputs = [ openssl ];
-+  makeFlags = [ "prefix=$(out)" ];
-+
-+  meta = with lib; {
-+    description = "ECN-aware version of traceroute";
-+    longDescription = ''
-+      An enhanced version of Dmitry Butskoy's traceroute, developed by Catchpoint.
-+      - Support for "TCP InSession": opens a TCP connection with the destination and sends TCP probes with
-+        increasing TTL values, to prevent false packet loss introduced by firewalls, and ensure packets
-+        follow a single flow, akin to a normal TCP session.
-+      - Similar QUIC-based traceroute.
-+      - Enhanced ToS (DSCP/ECN) field report.
-+    '';
-+    homepage = "https://github.com/catchpoint/Networking.traceroute/";
-+    changelog = "https://github.com/catchpoint/Networking.traceroute/blob/${src.rev}/ChangeLog";
-+    license = with licenses; [ gpl2Only lgpl21Only ];
-+    mainProgram = "traceroute";
-+    maintainers = with maintainers; [ nicoo ];
-+    platforms = platforms.all;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313401
+base-commit: c38990bff0b1c59f4e666ffaec580bb2118db51a

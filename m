@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astartectl: 23.5.0 -> 23.5.1
-Date: Tue, 21 May 2024 14:52:46 +0000
-Message-ID: <302923.merged.1716303166@nixpkgs.nixlore.dev>
-In-Reply-To: <302923@nixpkgs.nixlore.dev>
-References: <302923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: only create /etc/samba/smb.conf when samba is enabled
+Date: Tue, 21 May 2024 16:43:36 +0000
+Message-ID: <302645.r2069135726@nixpkgs.nixlore.dev>
+In-Reply-To: <302645@nixpkgs.nixlore.dev>
+References: <302645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302923
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302645#pullrequestreview-2069135726
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad19a28ce7245f05589827d2e24711b8e98790c1.
+Approved.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

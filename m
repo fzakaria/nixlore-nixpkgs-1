@@ -1,37 +1,34 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] binutils: Add --undefined-version on lld 17+
-Date: Tue, 21 May 2024 22:39:37 +0000
-Message-ID: <313500.patch.3903a3908675@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] libxml2: Test for pthread_create instead of pthread_join on FreeBSD
+Date: Tue, 21 May 2024 22:39:38 +0000
+Message-ID: <313500.patch.e828dcfcc80d@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/3903a3908675210a5ef110072ba99684c288d7ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/e828dcfcc80d15385cfffa8dd8cb1ab4b991be56
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/binutils/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/libraries/libxml2/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index c707d0daec89..71b438c80519 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -217,6 +217,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ] ++ (if enableShared
-       then [ "--enable-shared" "--disable-static" ]
-       else [ "--disable-shared" "--enable-static" ])
-+  ++ (lib.optionals (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") [
-+      # lld17+ passes `--no-undefined-version` by default and makes this a hard
-+      # error; libctf.ver version script references symbols that aren't present.
-+      #
-+      # This is fixed upstream and can be removed with the future release of 2.43.
-+      # For now we allow this with `--undefined-version`:
-+      "LDFLAGS=-Wl,--undefined-version"
-+  ])
-   ;
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index d2e614b331a1..9be18b2f5d62 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -37,6 +37,11 @@ stdenv.mkDerivation (finalAttrs: rec {
+     hash = "sha256-JK54/xNjqXPm2L66lBp5RdoqwFbhm1OVautpJ/1s+1Y=";
+   };
  
-   # Fails
++  # https://gitlab.gnome.org/GNOME/libxml2/-/issues/725
++  postPatch = if stdenv.hostPlatform.isFreeBSD then ''
++    substituteInPlace ./configure.ac --replace-fail pthread_join pthread_create
++  '' else null;
++
+   strictDeps = true;
+ 
+   nativeBuildInputs = [

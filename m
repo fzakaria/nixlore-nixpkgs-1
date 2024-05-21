@@ -1,62 +1,103 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't copy nginx/httpd vhost options to service modules using nginx
-Date: Tue, 21 May 2024 15:07:31 +0000
-Message-ID: <313412.c2122851792@nixpkgs.nixlore.dev>
-In-Reply-To: <313412@nixpkgs.nixlore.dev>
-References: <313412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pass: add `extraExtensions` argument
+Date: Tue, 21 May 2024 15:09:20 +0000
+Message-ID: <313420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313412#issuecomment-2122851792
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313420
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * every option increases the evaluation time
+## Description of changes
 
-Not wrong as a general rule of thumb, but it does not apply for options in un-evaluated submodules, and also not when `_module.check = false`. We might not want the latter, so here's a counterexample showing the prior.
+The current implementation is cumbersome for extension overlays for the
+reason that it passes the `passExtensions` attribute set to the user
+function; thus, any addition to `pass.passthru.extensions` is ignored.
 
-```diff
---- a/nixos/modules/services/web-apps/jirafeau.nix
-+++ b/nixos/modules/services/web-apps/jirafeau.nix
-@@ -79,7 +79,7 @@ in
-     };
- 
-     nginxConfig = mkOption {
--      type = types.submodule
-+      type = throw "" types.submodule
-         (import ../web-servers/nginx/vhost-options.nix { inherit config lib; });
-       default = {};
-       example = literalExpression ''
+By adding the `extraExtensions` argument, we allow overlays to easily
+add or override pass' extensions without the need of overriding the
+`withExtensions` function.
+
+### `nixpkgs-review rev HEAD`
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  23 packages built:
+
+- git-credential-manager
+- krunner-pass
+- pass
+- pass-nodmenu
+- pass-wayland
+- passExtensions.pass-audit
+- passExtensions.pass-audit.man
+- passExtensions.pass-import
+- passExtensions.pass-import.dist
+- passff-host
+- python311Packages.bundlewrap-pass
+- python311Packages.bundlewrap-pass.dist
+- python311Packages.keyring-pass
+- python311Packages.keyring-pass.dist
+- python312Packages.bundlewrap-pass
+- python312Packages.bundlewrap-pass.dist
+- python312Packages.keyring-pass
+- python312Packages.keyring-pass.dist
+- qtpass
+- rofi-pass
+- rofi-pass-wayland
+- tessen
+- wofi-pass
+
+### Note for reviewers
+
+The following code may be used to test the addition of new extensions --- or any
+package for the purposes of testing, as is the case below with the `hello`
+package:
+```bash
+nix-build -E '
+    let
+        pkgs = import ./. {};
+        overwrittenPass = pkgs.pass.override (_: {
+          extraExtensions = {
+            inherit (pkgs) hello;
+          };
+        });
+    in
+    overwrittenPass.withExtensions (ext: [ext.pass-otp ext.hello])
+'
 ```
+## Things done
 
-The above does break documentation, whose evaluation is cached anyway, so we can ignore that for the purpose of the example.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-nix-repl> :b (nixos { fileSystems."/".device = "x"; boot.loader.grub.enable = false; documentation.enable = false; }).toplevel
-...
-This derivation produced the following outputs:
-...
-```
+---
 
-I could even build with `throw "" mkOption` there, but I don't want to give a false impression; don't have a good rule of thumb for when that works. Option tree handling is not optimal yet; see https://github.com/NixOS/nixpkgs/issues/291536.
+Add a :+1: [reaction] to [pull requests you find important].
 
-------
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Regardless, this pattern is wrong for a different reason. Option types are not guaranteed to be idempotent when their computed option values are reinterpreted as definitions (and then resolved and merged for the final nginx config). In fact it's easy to find an example where it goes wrong: all _properties_ are lost, such as `mkForce`, `mkBefore`, etc.
-The way to preserve all that and only merge once is to use [`types.deferredModule`](https://nixos.org/manual/nixos/stable/index.html#sec-option-types-submodule) (sorry for the bad fragment; we should stop using definition lists imo), or such types as `attrsOf (deferredModule)`, if needed.
-
-This solves the semantic issue, and gets rid of the duplicated option docs.
-
-(OT: you *could* recover them with `deferredModuleWith { staticModules }` if you ever needed to, and [if it's ok to import that set of modules](https://github.com/NixOS/nixpkgs/issues/295690))
-
-------
-
-
-
-
-> * some of the options don't even make any sense
-
-Impossible to prevent in general, but absolutely agreed for docs. `deferredModule` will only render e.g. `nginxConfig`, but no sub-options.
-
-It does make sense to have little convenience options for common modifications, although that could become a bit too arbitrary and bloated too. Maintainers will have to strike a balance.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313420
+base-commit: bead0f5c8d7b62ddc30c23c60605c018d3abdd92

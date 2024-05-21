@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 9.6.15 -> 9.6.17
-Date: Tue, 21 May 2024 12:01:23 +0000
-Message-ID: <313273.c2122476058@nixpkgs.nixlore.dev>
-In-Reply-To: <313273@nixpkgs.nixlore.dev>
-References: <313273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.emacs-conflict: init at 0-unstable-2022-11-21
+Date: Tue, 21 May 2024 12:03:02 +0000
+Message-ID: <313309.rc1608207481@nixpkgs.nixlore.dev>
+In-Reply-To: <313309.patch.09aad836d860@nixpkgs.nixlore.dev>
+References: <313309@nixpkgs.nixlore.dev> <313309.patch.09aad836d860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313273#issuecomment-2122476058
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313309#discussion_r1608207481
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-already merged another PR
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-conflict/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-conflict/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, trivialBuild
+> +, emacs
+> +}:
+> +
+> +trivialBuild {
+
+`trivialBuild` is fine here because this package does not use autoloads.

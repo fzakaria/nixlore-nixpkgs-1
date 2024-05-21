@@ -1,27 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.rio-tiler: init at 6.6.1
-Date: Tue, 21 May 2024 12:21:51 +0000
-Message-ID: <312708.rc1608233010@nixpkgs.nixlore.dev>
-In-Reply-To: <312708.rc1608214455@nixpkgs.nixlore.dev>
-References: <312708@nixpkgs.nixlore.dev> <312708.rc1608214455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steamPackages.steamcmd: add mainProgram, fix fetch url to use an archive
+Date: Tue, 21 May 2024 13:57:17 +0000
+Message-ID: <312753.rc1608385290@nixpkgs.nixlore.dev>
+In-Reply-To: <312753.rc1605953822@nixpkgs.nixlore.dev>
+References: <312753@nixpkgs.nixlore.dev> <312753.rc1605953822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708#discussion_r1608233010
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312753#discussion_r1608385290
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pystac/default.nix b/pkgs/development/python-modules/pystac/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  version = "1.10.1";
-> +  pyproject = true;
-> +  disabled = pythonOlder "3.9";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "stac-utils";
-> +    repo = "pystac";
-> +    rev = "v${version}";
+> diff --git a/pkgs/games/steam/steamcmd.nix b/pkgs/games/steam/steamcmd.nix
+> @@ -37,8 +37,9 @@ stdenv.mkDerivation {
+>    '';
+>  
+>    meta = with lib; {
+> -    description = "Steam command-line tools";
+>      homepage = "https://developer.valvesoftware.com/wiki/SteamCMD";
+> +    description = "Steam command-line tools";
 
-Why? prefix required here https://github.com/stac-utils/pystac/tags
+It doesn't matter, but that's the order they're in in most derivations

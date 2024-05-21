@@ -1,50 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.dyn: refactor
-Date: Tue, 21 May 2024 20:23:18 +0000
-Message-ID: <313476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.dyn: refactor
+Date: Tue, 21 May 2024 20:23:19 +0000
+Message-ID: <313476.patch.bd927cd4c288@nixpkgs.nixlore.dev>
+In-Reply-To: <313476@nixpkgs.nixlore.dev>
+References: <313476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313476/commits/bd927cd4c288233119c8f514b5e8eb862cc69e89
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Successor of #313182
-
-Part of https://github.com/NixOS/nixpkgs/issues/311054
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dyn/default.nix            | 35 +++++++++++--------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313476
-base-commit: e55562dd43a09ecbead72a6b03366c77dfcc794f
+diff --git a/pkgs/development/python-modules/dyn/default.nix b/pkgs/development/python-modules/dyn/default.nix
+index c391250d9517..7184f602504c 100644
+--- a/pkgs/development/python-modules/dyn/default.nix
++++ b/pkgs/development/python-modules/dyn/default.nix
+@@ -1,33 +1,38 @@
+-{ lib, buildPythonPackage, fetchPypi, pytest, pytest-cov, mock
+-, pytest-xdist, cov-core, glibcLocales }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, setuptools
++}:
+ 
+ buildPythonPackage rec {
+   pname = "dyn";
+   version = "1.8.6";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-933etYrKRgSqJfOMIuIDL4Uv4/RdSEFMNWFtW5qiPpA=";
++    hash = "sha256-933etYrKRgSqJfOMIuIDL4Uv4/RdSEFMNWFtW5qiPpA=";
+   };
+ 
+-  buildInputs = [ glibcLocales ];
+-
+-  nativeCheckInputs = [
+-    pytest
+-    pytest-cov
+-    mock
+-    pytest-xdist
+-    cov-core
++  build-system = [
++    setuptools
+   ];
+-  # Disable checks because they are not stateless and require internet access.
++
++  # Module has no tests
+   doCheck = false;
+ 
+-  LC_ALL="en_US.UTF-8";
++  pythonImportsCheck = [
++    "dyn"
++  ];
+ 
+   meta = with lib; {
+     description = "Dynect dns lib";
+-    homepage = "https://dyn.readthedocs.org/en/latest/intro.html";
++    homepage = "https://dyn.readthedocs.org";
++    changelog = "https://github.com/dyninc/dyn-python/blob/${version}/HISTORY.rst";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
+   };
+ }

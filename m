@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-leap: 2023-05-24 -> 2023-12-27
-Date: Mon, 20 May 2024 01:13:09 +0000
-Message-ID: <277183.c2119499321@nixpkgs.nixlore.dev>
-In-Reply-To: <277183@nixpkgs.nixlore.dev>
-References: <277183@nixpkgs.nixlore.dev>
+Subject: Re: Bootstrap go from source
+Date: Tue, 21 May 2024 06:00:44 +0000
+Message-ID: <277244.c2121809893@nixpkgs.nixlore.dev>
+In-Reply-To: <277244@nixpkgs.nixlore.dev>
+References: <277244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277183#issuecomment-2119499321
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277244#issuecomment-2121809893
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #313025
+> > And we can use gccgo instead.
+> 
+> Isn't supported on darwin and gccgo has the same issues as the source bootstrap anyway.
+
+@zowoq just out of interest, what were the issues with gccgo on Darwin?

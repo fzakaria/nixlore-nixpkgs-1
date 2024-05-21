@@ -1,30 +1,30 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.netbox-documents: init at 0.7.0; python311Packages.drf-extra-fields: init at 3.7.0
-Date: Tue, 21 May 2024 08:00:20 +0000
-Message-ID: <312866.rc1607825036@nixpkgs.nixlore.dev>
-In-Reply-To: <312866.patch.7f233a76275c@nixpkgs.nixlore.dev>
-References: <312866@nixpkgs.nixlore.dev> <312866.patch.7f233a76275c@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 08:00:54 +0000
+Message-ID: <312866.rc1607826980@nixpkgs.nixlore.dev>
+In-Reply-To: <312866.patch.75cedf7fb09d@nixpkgs.nixlore.dev>
+References: <312866@nixpkgs.nixlore.dev> <312866.patch.75cedf7fb09d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312866#discussion_r1607825036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312866#discussion_r1607826980
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netbox-documents/default.nix b/pkgs/development/python-modules/netbox-documents/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/development/python-modules/drf-extra-fields/default.nix b/pkgs/development/python-modules/drf-extra-fields/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +, drf-extra-fields
-> +, netbox
+> +, djangorestframework
+> +, filetype
 > +}:
 > +
 > +buildPythonPackage rec {
-> +  pname = "netbox-documents";
-> +  version = "0.6.3";
+> +  pname = "drf-extra-fields";
+> +  version = "3.7.0";
 > +  format = "pyproject";
 
-Dunno why `format` doesn't generate a warning for new derivations yet, but we should all use `pyproject = true;` now
+Ditto
 ```suggestion
   pyproject = true;
 ```

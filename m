@@ -1,45 +1,28 @@
-From: "K900" <me@0upti.me>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-lovelace-modules.android-tv-card: 3.7.1 -> 3.7.3
-Date: Tue, 21 May 2024 06:03:21 +0000
-Message-ID: <313311.patch.6db58749d87a@nixpkgs.nixlore.dev>
-In-Reply-To: <313311@nixpkgs.nixlore.dev>
-References: <313311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raylib-python-cffi: init at 5.0.0.2, physac: init at 2.5-unstable-2024-05-21, raygui: init at 4.0-unstable-2024-05-21
+Date: Tue, 21 May 2024 06:03:23 +0000
+Message-ID: <313278.rc1607690303@nixpkgs.nixlore.dev>
+In-Reply-To: <313278.patch.7d0aaba0cddc@nixpkgs.nixlore.dev>
+References: <313278@nixpkgs.nixlore.dev> <313278.patch.7d0aaba0cddc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313311/commits/6db58749d87a73570c09ae39f9a24474ffac1d02
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278#discussion_r1607690303
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Nerwyn/android-tv-card/compare/3.7.1...3.7.3
----
- .../custom-lovelace-modules/android-tv-card/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/raylib-python-cffi/default.nix b/pkgs/development/python-modules/raylib-python-cffi/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    repo = "raylib-python-cffi";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-DlnZRJZ0ZnkLii09grA/lGsJHPUYrbaJ55BVWJ8JzfM=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +    cffi
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
-index 0e7f86be6baa..54186a99ab2d 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
-@@ -5,18 +5,18 @@
- 
- buildNpmPackage rec {
-   pname = "android-tv-card";
--  version = "3.7.1";
-+  version = "3.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "android-tv-card";
-     rev = version;
--    hash = "sha256-+g93NybZreixpXylVqWQvjP0l9Z1x5JbEMC0RDpscBE=";
-+    hash = "sha256-uhdo4K5JqKogQGKr0dkFl579YeAQNbhOwHAFTLpqY6Y=";
-   };
- 
-   patches = [ ./dont-call-git.patch ];
- 
--  npmDepsHash = "sha256-oKIDL8BPalkIqtvA68D1YFINgg8qJ2C1KTuAr1IhJjE=";
-+  npmDepsHash = "sha256-wrmj4lewxBnWVlpkb/AP3lfuGNcvYGf+HWBQw7bcr1Q=";
- 
-   installPhase = ''
-     runHook preInstall
+`cffi` should go to `dependencies`.
+https://github.com/electronstudio/raylib-python-cffi/blob/1232b700a530b2bc7080a4177714aebd9b72a419/setup.py#L41

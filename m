@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osu-lazer{,-bin}: 2024.412.1 -> 2024.521.2
-Date: Tue, 21 May 2024 09:12:09 +0000
-Message-ID: <312839.merged.1716282729@nixpkgs.nixlore.dev>
-In-Reply-To: <312839@nixpkgs.nixlore.dev>
-References: <312839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hercules-ci-*: update
+Date: Tue, 21 May 2024 10:15:54 +0000
+Message-ID: <312878.c2122278739@nixpkgs.nixlore.dev>
+In-Reply-To: <312878@nixpkgs.nixlore.dev>
+References: <312878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312839
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312878#issuecomment-2122278739
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47d20ab71fb6c023a30c62f9165f38a95ff330a8.
+It would be my goal to get that into 24.05. If all fails, it'll just have to be in the first staging iteration for that release.

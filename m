@@ -1,15 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.05.07.08.02.stable_02 -> 0.2024.05.14.08.01.stable_04
-Date: Tue, 21 May 2024 07:55:47 +0000
-Message-ID: <312888.closed.1716278147@nixpkgs.nixlore.dev>
-In-Reply-To: <312888@nixpkgs.nixlore.dev>
-References: <312888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.netbox-documents: init at 0.7.0; python311Packages.drf-extra-fields: init at 3.7.0
+Date: Tue, 21 May 2024 07:59:07 +0000
+Message-ID: <312866.rc1607823103@nixpkgs.nixlore.dev>
+In-Reply-To: <312866.patch.75cedf7fb09d@nixpkgs.nixlore.dev>
+References: <312866@nixpkgs.nixlore.dev> <312866.patch.75cedf7fb09d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312888
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312866#discussion_r1607823103
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/drf-extra-fields/default.nix b/pkgs/development/python-modules/drf-extra-fields/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  ];
+> +
+> +  checkInputs = [
+> +    django
+> +    djangorestframework
+> +  ];
+> +
+> +  meta = with lib; {
+
+[Avoid `with lib;`](https://github.com/NixOS/nixpkgs/issues/208242)

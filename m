@@ -1,21 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bootstrap go from source
-Date: Tue, 21 May 2024 06:18:32 +0000
-Message-ID: <277244.c2121832387@nixpkgs.nixlore.dev>
-In-Reply-To: <277244@nixpkgs.nixlore.dev>
-References: <277244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: fix broken source downloads
+Date: Tue, 21 May 2024 09:57:47 +0000
+Message-ID: <277159.c2122242546@nixpkgs.nixlore.dev>
+In-Reply-To: <277159@nixpkgs.nixlore.dev>
+References: <277159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277244#issuecomment-2121832387
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277159#issuecomment-2122242546
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @zowoq just out of interest, what were the issues with gccgo on Darwin?
-
-It has never worked:
-
-> https://gcc.gnu.org/bugzilla/show_bug.cgi?id=46986
-> Go is not supported on Darwin
-> Reported: 2010-12-17
+22.11 is eol

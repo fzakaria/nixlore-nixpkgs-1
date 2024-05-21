@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.python-telegram-bot: 21.1.1 -> 21.2
-Date: Tue, 21 May 2024 06:42:16 +0000
-Message-ID: <313299.c2121863526@nixpkgs.nixlore.dev>
-In-Reply-To: <313299@nixpkgs.nixlore.dev>
-References: <313299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-05-17
+Date: Tue, 21 May 2024 06:43:36 +0000
+Message-ID: <313086.merged.1716273816@nixpkgs.nixlore.dev>
+In-Reply-To: <313086@nixpkgs.nixlore.dev>
+References: <313086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313299#issuecomment-2121863526
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313086
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- errbot
-- errbot.dist
-- python311Packages.python-telegram-bot
-- python311Packages.python-telegram-bot.dist
-- python312Packages.python-telegram-bot
-- python312Packages.python-telegram-bot.dist
+Merged into release-23.11 as 81d5ad22720e1ef799865be70760b4254fbdd4a4.

@@ -1,188 +1,49 @@
-From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
+From: "multivac61" <multivac61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] further simplify
-Date: Tue, 21 May 2024 14:08:22 +0000
-Message-ID: <313408.patch.b66fe776ccaa@nixpkgs.nixlore.dev>
-In-Reply-To: <313408@nixpkgs.nixlore.dev>
-References: <313408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] neocmakelsp: add darwin support
+Date: Tue, 21 May 2024 14:08:47 +0000
+Message-ID: <313409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313408/commits/b66fe776ccaaf94e791ef43112ddb8ebadaafad5
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313409
+X-GitHub-Login: multivac61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/doc-support/python-interpreter-table.nix | 144 +++++--------------
- 1 file changed, 36 insertions(+), 108 deletions(-)
+## Description of changes
 
-diff --git a/doc/doc-support/python-interpreter-table.nix b/doc/doc-support/python-interpreter-table.nix
-index 6ffbb791bf9d..6f2b3422f672 100644
---- a/doc/doc-support/python-interpreter-table.nix
-+++ b/doc/doc-support/python-interpreter-table.nix
-@@ -1,24 +1,11 @@
--{ pkgs ? (import ../../.. { config = {}; overlays = []; }) }:
-+# For debugging, run in this directory:
-+#     nix eval --impure --raw --expr 'import ./python-interpreter-table.nix {}'
-+{ pkgs ? (import ../.. { config = { }; overlays = []; }) }:
- let
-   lib = pkgs.lib;
--  inherit (lib.attrsets)
--    attrNames
--    filterAttrs
--    foldlAttrs
--    mapAttrs'
--    mapAttrsToList
--    mergeAttrsList
--    zipAttrsWith
--    ;
--  inherit (lib.lists) naturalSort;
--
--  interpreterName = python:
--    let
--      cuteName = {
--        cpython = "CPython";
--        pypy = "PyPy";
--      };
--    in ''${cuteName.${python.implementation}} ${python.pythonVersion}'';
-+  inherit (lib.attrsets) attrNames filterAttrs;
-+  inherit (lib.lists) elem filter map naturalSort reverseList;
-+  inherit (lib.strings) concatStringsSep;
- 
-   isPythonInterpreter = name:
-     /* NB: Package names that don't follow the regular expression:
-@@ -29,104 +16,45 @@ let
-     */
-     (lib.strings.match "(pypy|python)([[:digit:]]*)" name) != null;
- 
--  isAlias = excludeList: name:
--    isPythonInterpreter name && ! builtins.elem name excludeList;
--
--  /* Collect Python interpreters from attrset `pkgs.pythonInterpreters`.
--
--  The return type is an attrset with the following shape:
--  ```
--  {
--    ${interpreterName} = {
--      interpreter = ${interpreterName};
--      attrname = ${attrname};
--    };
--    ....
--  }
--  ```
--
--  Example:
--
--  ```
--  {
--    "CPython 3.10" = { attrname = "python310"; };
--    "PyPy 3.10" = { attrname = "pypy310"; };
--    ....
--  }
--  ```
--  */
--  interpreters =
-+  interpreterName = pname:
-     let
--      filtered = filterAttrs (name: _: isPythonInterpreter name) pkgs.pythonInterpreters;
--    in
--    mapAttrs'
--      (name: value: { name = interpreterName value; value = { attrname = name; }; })
--      filtered;
--  /* Look for aliases in the attrset `pkgs`.
--
--  Two packages <attrname1> has and alias <attrname2> they return the same <table-fied-value> .
--
--  The return type is an attrset with the following shape:
--
--  ```
--  {
--    ${interpreterName} = { interpreter = [ <alias1> <alias2> ... ]] };
--    ....
--  }
--  ```
--
--  Example:
--
--  ```
--  {
--    "CPython 3.10" = { aliases = [ "python310" ]; };
--    "CPython 3.11" = { aliases = [ "python3" "python311" ]; };
--    "PyPy 3.10" = { aliases = [ "pypy310" ]; };
--    ....
--  }
--  ```
--  */
--  aliases =
--    let
--      # Collect interpreter keys to be excluded from the aliases set
--      excludeList = mapAttrsToList (_: value: value.attrname) interpreters;
--      filtered = filterAttrs (name: _: isAlias excludeList name) pkgs;
--      collectAliases = (acc: name: value:
--        let
--          interpreter = interpreterName value;
--        in acc // {
--          ${interpreter} = {
--            aliases = (acc.${interpreter}.aliases or []) ++ [name];
--          };
--        });
-+      cuteName = {
-+        cpython = "CPython";
-+        pypy = "PyPy";
-+      };
-+      interpreter = pkgs.${pname};
-     in
--    foldlAttrs collectAliases {} filtered;
-+    "${cuteName.${interpreter.implementation}} ${interpreter.pythonVersion}";
-+
-+  interpreters = reverseList (naturalSort (
-+    filter isPythonInterpreter (attrNames pkgs.pythonInterpreters)
-+  ));
-+
-+  aliases = pname:
-+    attrNames (
-+      filterAttrs (name: value:
-+        isPythonInterpreter name
-+        && name != pname
-+        && interpreterName name == interpreterName pname
-+      ) pkgs
-+    );
-+
-+  result = map (pname: {
-+    inherit pname;
-+    aliases = aliases pname;
-+    interpreter = interpreterName pname;
-+  }) interpreters;
- 
--  /*
--  Combine results from interpreters and aliases:
--  {
--    "CPython 3.10" = { aliases = [ ]; attrname = [ "python310" ]; };
--    "CPython 3.11" = { aliases = [ "python3" ]; attrname = [ "python311" ]; };
--  }
--  */
--  result = zipAttrsWith (_: values: mergeAttrsList values) [ aliases interpreters ];
--
--  /*
--  Return a list of table rows as attrsets, sorted by interpreter name and version:
--  [
--    { attrname = "python310"; aliases = [ ]; interpreter = "CPython 3.10"; }
--    { attrname = "python311"; aliases = [ "python3" ]; interpreter = "CPython 3.11"; }
--  ]
--  */
-   toMarkdown = data:
-     let
--      line = interpreter: ''
--        | ${data.${interpreter}.attrname} | ${join ", " data.${interpreter}.aliases or []} | ${interpreter} |
-+      line = package: ''
-+        | ${package.pname} | ${join ", " package.aliases or [ ]} | ${package.interpreter} |
-       '';
-     in
--    join "" (map line (naturalSort (attrNames data)));
-+    join "" (map line data);
- 
-   join = lib.strings.concatStringsSep;
-+
- in
- ''
-   | Package | Aliases | Interpeter |
+`neocmakelsp` already supports darwin. Add support to nixpkgs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [] aarch64-linux
+  - [] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313409
+base-commit: 75fbe4cb75dc1f3ea5a37e20520395e9a5580f11

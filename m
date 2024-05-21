@@ -1,31 +1,42 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] electron-fiddle: use electron.dist
-Date: Tue, 21 May 2024 17:24:43 +0000
-Message-ID: <313442.patch.939d0a5a6dab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] electron{,-bin}: add passthru.dist attribute and use treewide
+Date: Tue, 21 May 2024 17:24:44 +0000
+Message-ID: <313442.c2123099646@nixpkgs.nixlore.dev>
 In-Reply-To: <313442@nixpkgs.nixlore.dev>
 References: <313442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313442/commits/939d0a5a6dab4e4f2d6553fb11ab7569f98590cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313442#issuecomment-2123099646
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron-fiddle/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/electron-fiddle/default.nix b/pkgs/development/tools/electron-fiddle/default.nix
-index 4add8cadb7d3..cde2dcae311c 100644
---- a/pkgs/development/tools/electron-fiddle/default.nix
-+++ b/pkgs/development/tools/electron-fiddle/default.nix
-@@ -61,7 +61,7 @@ let
-       patchShebangs node_modules
- 
-       mkdir -p ~/.cache/electron/${electronDummyHash}
--      cp -ra '${electron}/libexec/electron' "$TMPDIR/electron"
-+      cp -ra '${electron.dist}' "$TMPDIR/electron"
-       chmod -R u+w "$TMPDIR/electron"
-       (cd "$TMPDIR/electron" && zip -0Xr ~/.cache/electron/${electronDummyHash}/${electronDummyFilename} .)
- 
+  24 packages built:
+
+- bitwarden-desktop
+- bitwarden-directory-connector
+- blockbench
+- bruno
+- drawio
+- drawio-headless
+- feishin
+- jitsi-meet-electron
+- koodo-reader
+- kuro
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- podman-desktop
+- python311Packages.mkdocs-drawio-exporter
+- python311Packages.mkdocs-drawio-exporter.dist
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+- redisinsight
+- ride
+- siyuan
+- teams-for-linux
+- vesktop
+- whalebird
+- youtube-music

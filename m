@@ -1,19 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "arevno" <arevno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
-Date: Tue, 21 May 2024 15:23:21 +0000
-Message-ID: <312900.r2068948097@nixpkgs.nixlore.dev>
-In-Reply-To: <312900@nixpkgs.nixlore.dev>
-References: <312900@nixpkgs.nixlore.dev>
+Subject: Re: LunarVim: `nvim-treesitter` error
+Date: Tue, 21 May 2024 15:26:42 +0000
+Message-ID: <312971.c2122889180@nixpkgs.nixlore.dev>
+In-Reply-To: <312971@nixpkgs.nixlore.dev>
+References: <312971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#pullrequestreview-2068948097
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312971#issuecomment-2122889180
+X-GitHub-Login: arevno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(Not a Nix User, found this issue by googling)
 
-Diff LGTM
+FWIW, this is also an issue with LunarVim in Arch, as of the most recent update.
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Exact same error and stacktrace. Likely some change in lua or neovim upstream that both Nix and Arch picked up.

@@ -1,52 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.huggingface-hub: 0.23.0 -> 0.23.1, python311Packages.transformers: 4.41.0 -> 4.41.1
-Date: Tue, 21 May 2024 20:36:00 +0000
-Message-ID: <313480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.huggingface-hub: 0.23.0 -> 0.23.1
+Date: Tue, 21 May 2024 20:36:01 +0000
+Message-ID: <313480.patch.c236d8b8a598@nixpkgs.nixlore.dev>
+In-Reply-To: <313480@nixpkgs.nixlore.dev>
+References: <313480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313480/commits/c236d8b8a5983565b7fd7513bbb3da04f852abc3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/huggingface/huggingface_hub/compare/refs/tags/v0.23.0...v0.23.1
 
-- https://github.com/huggingface/huggingface_hub/releases/tag/v0.23.1
-- https://github.com/huggingface/transformers/releases/tag/v4.41.1
-
-cc @happysalada @pashashocky
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/huggingface/huggingface_hub/releases/tag/v0.23.1
 ---
+ .../python-modules/huggingface-hub/default.nix         | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313480
-base-commit: b1e83488115b8fcd21281fea214f6c41b81a4495
+diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
+index c8a198c57bba..993316e030f6 100644
+--- a/pkgs/development/python-modules/huggingface-hub/default.nix
++++ b/pkgs/development/python-modules/huggingface-hub/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "huggingface-hub";
+-  version = "0.23.0";
++  version = "0.23.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "huggingface";
+     repo = "huggingface_hub";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-FfevPGec++3auA4Zxu84mhpD0RGatcPgDKi7LkmOVss=";
++    hash = "sha256-xMtCyYVstHLgX4++IlJ4ON/2vhMa6oafhMkdxk3+yGQ=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -44,12 +44,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "huggingface_hub" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Download and publish models and other files on the huggingface.co hub";
+     mainProgram = "huggingface-cli";
+     homepage = "https://github.com/huggingface/huggingface_hub";
+     changelog = "https://github.com/huggingface/huggingface_hub/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ GaetanLepage ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+ }

@@ -1,23 +1,15 @@
 From: "kvendingoldo" <kvendingoldo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tenv: update description, homepage, add official maintainers
-Date: Tue, 21 May 2024 19:53:06 +0000
-Message-ID: <312885.rc1608880026@nixpkgs.nixlore.dev>
-In-Reply-To: <312885.rc1606782640@nixpkgs.nixlore.dev>
-References: <312885@nixpkgs.nixlore.dev> <312885.rc1606782640@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 19:54:00 +0000
+Message-ID: <312885.c2123338816@nixpkgs.nixlore.dev>
+In-Reply-To: <312885@nixpkgs.nixlore.dev>
+References: <312885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312885#discussion_r1608880026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312885#issuecomment-2123338816
 X-GitHub-Login: kvendingoldo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
-> @@ -38,9 +38,9 @@ buildGoModule rec {
->  
->    meta = {
->      changelog = "https://github.com/tofuutils/tenv/releases/tag/v${version}";
-> -    description = "A version manager for OpenTofu, Terraform and Terragrunt written in Go";
-> +    description = "OpenTofu, Terraform, Terragrunt and Atmos version manager, written in Go.";
-
-done
+@Aleksanaa can you check it one more time, pls?

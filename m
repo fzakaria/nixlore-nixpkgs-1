@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] oxker: 0.6.3 -> 0.6.4
-Date: Tue, 21 May 2024 22:39:06 +0000
-Message-ID: <313500.patch.7f5e41636f9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] libuninameslist: 20230916 -> 20240524
+Date: Tue, 21 May 2024 22:39:07 +0000
+Message-ID: <313500.patch.6e58b63d1ac8@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/7f5e41636f9be7709e2012672f2dec84a860b694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/6e58b63d1ac84921ea7589dff9017a408600cbb1
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/oxker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libuninameslist/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/oxker/default.nix b/pkgs/applications/misc/oxker/default.nix
-index 9e7c983d4801..081240b155d5 100644
---- a/pkgs/applications/misc/oxker/default.nix
-+++ b/pkgs/applications/misc/oxker/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/libraries/libuninameslist/default.nix b/pkgs/development/libraries/libuninameslist/default.nix
+index 3cbb78d83ce9..1b8a4395ad2e 100644
+--- a/pkgs/development/libraries/libuninameslist/default.nix
++++ b/pkgs/development/libraries/libuninameslist/default.nix
+@@ -5,13 +5,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "oxker";
--  version = "0.6.3";
-+  version = "0.6.4";
+ stdenv.mkDerivation rec {
+   pname = "libuninameslist";
+-  version = "20230916";
++  version = "20240524";
  
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-L03r4PHCu+jsUC5vVSG77SR2ak/AsuVAhTd7P1WibAk=";
-+    sha256 = "sha256-dBehxqr/UCXIQDMrGFN6ID+v0NYi50JTHuML3su2O0A=";
+   src = fetchFromGitHub {
+     owner = "fontforge";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-8mLXTvi4KbU4NiCPaJINTeFbnTAabGDg8ufpSHSqy0Y=";
++    sha256 = "sha256-LANwM0fhCsscXAdI/qGOmUWDzAhe3g9w3J68g4szDZQ=";
    };
  
--  cargoHash = "sha256-5UxbZZdVioy1OZCbE6qESGKVnVT6TS4VHzsKlQ8XP2c=";
-+  cargoHash = "sha256-wI7yqRvaszBP4OtlWbWIZ9RLf5y7dx2KufYLaK+PWps=";
- 
-   meta = with lib; {
-     description = "A simple tui to view & control docker containers";
+   nativeBuildInputs = [

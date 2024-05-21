@@ -1,32 +1,37 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.symengine: fix build
-Date: Tue, 21 May 2024 07:55:10 +0000
-Message-ID: <313188.rc1607817543@nixpkgs.nixlore.dev>
-In-Reply-To: <313188.rc1607701210@nixpkgs.nixlore.dev>
-References: <313188@nixpkgs.nixlore.dev> <313188.rc1607701210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarlint-ls: init at 3.5.1.75119
+Date: Tue, 21 May 2024 07:56:01 +0000
+Message-ID: <313158.rc1607818738@nixpkgs.nixlore.dev>
+In-Reply-To: <313158.patch.07f5f277e1eb@nixpkgs.nixlore.dev>
+References: <313158@nixpkgs.nixlore.dev> <313158.patch.07f5f277e1eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313188#discussion_r1607817543
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313158#discussion_r1607818738
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
-> @@ -1,18 +1,20 @@
+> diff --git a/pkgs/by-name/so/sonarlint-ls/package.nix b/pkgs/by-name/so/sonarlint-ls/package.nix
+> @@ -0,0 +1,113 @@
 > [...]
-> +  setuptools,
->  }:
->  
->  buildPythonPackage rec {
->    pname = "symengine";
->    version = "0.11.0";
-> -  format = "setuptools";
-> +  build-system = [ setuptools ];
+> +      '';
+> +    };
+> +
+> +    updateScript =
+> +    let pkgFile = builtins.toString ./package.nix;
+> +    in
+> +    writeScript "update-${pname}" ''
+> +      #!/usr/bin/env nix-shell
 
-The document says,
-> Note that the pyproject format falls back to using setuptools, so you can use pyproject = true even if the package only has a setup.py. 
-
-> When unset, the legacy setuptools hooks are used for backwards compatibility.
-
-see also https://pip.pypa.io/en/stable/reference/build-system/pyproject-toml/#fallback-behaviour
+Maybe consider using `writeShellApplication` instead? This is a lot cleaner and also runs ShellCheck for you on the script itself
+```nix
+lib.getExe (writeShellApplication {
+  name = "...";
+  runtimeInputs = [curl pcre common-updater-scripts jq gnused];
+  text = ''
+    LATEST_TAG = ...
+    #...
+  '';
+})
+```

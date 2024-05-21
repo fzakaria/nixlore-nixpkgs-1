@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polypane: 19.0.0 -> 19.0.1
-Date: Tue, 21 May 2024 20:19:05 +0000
-Message-ID: <313475.patch.f2d064da039e@nixpkgs.nixlore.dev>
-In-Reply-To: <313475@nixpkgs.nixlore.dev>
-References: <313475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/filesender: init
+Date: Tue, 21 May 2024 20:21:00 +0000
+Message-ID: <313473.c2123377870@nixpkgs.nixlore.dev>
+In-Reply-To: <313473@nixpkgs.nixlore.dev>
+References: <313473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313475/commits/f2d064da039e99f5c8e74a5e38add057492c88ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313473#issuecomment-2123377870
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/polypane/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+1. git checkout master
+2. git reset --hard
+3. git pull
+4. git checkout filesender-packaging-filesender-module
+5. git rebase master
+6. fix the conflict(s)
+7. git push --force-with-lease
 
-diff --git a/pkgs/applications/networking/browsers/polypane/default.nix b/pkgs/applications/networking/browsers/polypane/default.nix
-index 0c078e98d18a..d00ce931a26f 100644
---- a/pkgs/applications/networking/browsers/polypane/default.nix
-+++ b/pkgs/applications/networking/browsers/polypane/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "polypane";
--  version = "19.0.0";
-+  version = "19.0.1";
- 
-   src = fetchurl {
-     url = "https://github.com/firstversionist/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
-     name = "${pname}-${version}.AppImage";
--    sha256 = "sha256-yRJsyJ4dhPAbqVmUmVnFlGGQ5CUJZ0VG19TMnSW0tJ4=";
-+    sha256 = "sha256-wy+MzuGQ1+Ayj6SgyItKdy6nldTBy3p24xWlgFwcW+0=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+If you don't know enough Git, I suggest that you read some tutorials before contributing to a open-source project, it's the first requirement.

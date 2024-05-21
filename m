@@ -1,15 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amarok: 2.9.71 -> 3.0.0
-Date: Tue, 21 May 2024 08:24:34 +0000
-Message-ID: <312550.r2067903780@nixpkgs.nixlore.dev>
-In-Reply-To: <312550@nixpkgs.nixlore.dev>
-References: <312550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.walrus: fix python 3.12 build
+Date: Tue, 21 May 2024 08:25:10 +0000
+Message-ID: <312546.rc1607871358@nixpkgs.nixlore.dev>
+In-Reply-To: <312546.rc1607867969@nixpkgs.nixlore.dev>
+References: <312546@nixpkgs.nixlore.dev> <312546.rc1607867969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312550#pullrequestreview-2067903780
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312546#discussion_r1607871358
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/walrus/default.nix b/pkgs/development/python-modules/walrus/default.nix
+> @@ -30,7 +41,8 @@ buildPythonPackage rec {
+>    ];
+>  
+>    preCheck = ''
+> -    ${pkgs.redis}/bin/redis-server &
+> +    export WALRUS_REDIS_PORT=7777
+
+Can't we just get rid of it and use `7777` just under that line?

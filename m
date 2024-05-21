@@ -1,19 +1,17 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.netbox-documents: init at 0.7.0; python311Packages.drf-extra-fields: init at 3.7.0
-Date: Tue, 21 May 2024 08:01:50 +0000
-Message-ID: <312866.r2067826904@nixpkgs.nixlore.dev>
-In-Reply-To: <312866@nixpkgs.nixlore.dev>
-References: <312866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tp-auto-kbbl: use sri hash
+Date: Tue, 21 May 2024 08:12:08 +0000
+Message-ID: <313037.r2067875517@nixpkgs.nixlore.dev>
+In-Reply-To: <313037@nixpkgs.nixlore.dev>
+References: <313037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312866#pullrequestreview-2067826904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313037#pullrequestreview-2067875517
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Pretty good overall, just some *tiny* nitpicks
-
-Also, please rename the PR to something like `netbox-documents: init at 0.6.3` following contribution guidelines
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>

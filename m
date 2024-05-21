@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bintools: Add dynamic loader path for FreeBSD native
-Date: Tue, 21 May 2024 06:20:45 +0000
-Message-ID: <313256.merged.1716272445@nixpkgs.nixlore.dev>
-In-Reply-To: <313256@nixpkgs.nixlore.dev>
-References: <313256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raylib-python-cffi: init at 5.0.0.2, physac: init at 2.5-unstable-2024-05-21, raygui: init at 4.0-unstable-2024-05-21
+Date: Tue, 21 May 2024 06:22:09 +0000
+Message-ID: <313278.rc1607706906@nixpkgs.nixlore.dev>
+In-Reply-To: <313278.rc1607660791@nixpkgs.nixlore.dev>
+References: <313278@nixpkgs.nixlore.dev> <313278.rc1607660791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313256
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278#discussion_r1607706906
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 718b237d0b8afd4e0b3423b20d8c516c08842457.
+> diff --git a/pkgs/by-name/ph/physac/package.nix b/pkgs/by-name/ph/physac/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  stdenvNoCC,
+> +  fetchFromGitHub,
+> +  lib
+> +}:
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  name = "physac";
+> +  version = "2.5-unstable-2024-05-21";
+
+so it's the the date of the commit?

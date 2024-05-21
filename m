@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/applications: remove uneeded fetchpatch arguments
-Date: Tue, 21 May 2024 12:18:26 +0000
-Message-ID: <313271.r2068475384@nixpkgs.nixlore.dev>
-In-Reply-To: <313271@nixpkgs.nixlore.dev>
-References: <313271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "neovim: 0.9.5 -> 0.10.0"
+Date: Tue, 21 May 2024 12:18:59 +0000
+Message-ID: <313359.c2122508331@nixpkgs.nixlore.dev>
+In-Reply-To: <313359@nixpkgs.nixlore.dev>
+References: <313359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313271#pullrequestreview-2068475384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313359#issuecomment-2122508331
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I guess we need to revert these related PRs. #312312 @bew #312630 @PriceHiller
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Can you push the revert commits on this PR additionally and provide a reason for their reverts as well?

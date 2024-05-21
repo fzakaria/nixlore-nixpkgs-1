@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.plugwise: 0.37.5 -> 0.37.8
-Date: Tue, 21 May 2024 08:43:52 +0000
-Message-ID: <313344.patch.14985fa51b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <313344@nixpkgs.nixlore.dev>
-References: <313344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] check-by-name: remove concurrency group
+Date: Tue, 21 May 2024 08:45:40 +0000
+Message-ID: <313345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313344/commits/14985fa51b1e96838d434331294d9d0b115d5705
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313345
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Due to the trigger on PR edit, every change to the PR body will trigger a re-run of the check-by-name workflow. This is needed to catch of the base branch. However, an action like ticking the checkbox of a PR will also trigger a re-run. Furthermore, due to the concurrency group, any already running check-by-name workflow will be canceled, leading to a notification sent to the PR author.
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 9f70d36118df..eb9711c6ebd6 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.37.5";
-+  version = "0.37.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "plugwise";
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-37GnuF8Z2UC02TqP6f14qxct5QCWi+8k7KUDhd7EYRQ=";
-+    hash = "sha256-Mh4BZ0Gnsy046I537R4SZ/rC9Jm7XjF0slAP/0e5Ov8=";
-   };
- 
-   postPatch = ''
+To reduce the noise, remove the concurrency group. As a consequence, multiple runs will run to completion on the same PR/commit. While concurrent runs are often canceled after a few seconds, the workflow will take about a minute to complete.
+
+![image](https://github.com/NixOS/nixpkgs/assets/49727155/06869f87-a9d4-4465-8d4f-095738f17664)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313345
+base-commit: d36cb226a5ad228d1e6a7f2e3d635964d4193772

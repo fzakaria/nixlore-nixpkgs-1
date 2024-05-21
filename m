@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoconf-archive: Fix build on FreeBSD
-Date: Tue, 21 May 2024 10:20:11 +0000
-Message-ID: <311760.c2122287845@nixpkgs.nixlore.dev>
-In-Reply-To: <311760@nixpkgs.nixlore.dev>
-References: <311760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: init at 0.7.1
+Date: Tue, 21 May 2024 10:34:17 +0000
+Message-ID: <311593.rc1608066868@nixpkgs.nixlore.dev>
+In-Reply-To: <311593.rc1605763425@nixpkgs.nixlore.dev>
+References: <311593@nixpkgs.nixlore.dev> <311593.rc1605763425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311760#issuecomment-2122287845
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311593#discussion_r1608066868
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using a hook sounds okay, but it shouldn't be a default stdenv hook, because that'd be next to impossible to remove later.  We can add it as an input to the 17 packages that need it, and then phase it out as their configure scripts are updated.
+> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "A Quickshare client in Rust";
+> +    homepage = "https://github.com/Martichou/rquickshare";
+> +    changelog = "https://github.com/Martichou/rquickshare/blob/master/CHANGELOG.md#071-2024-05-01"; # edit anker with each release
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ hannesgith ];
+> +    mainProgram = "rquickshare";
+> +    platforms = platforms.linux;
+
+thanks for your review! 
+
+any reason the hardcoded string is preferrred?

@@ -1,15 +1,15 @@
-From: "JustTNE" <JustTNE@users.noreply.github.com>
+From: "J-Swift" <J-Swift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nat: Match iptables behavior with nftables, add externalIP check
-Date: Fri, 17 May 2024 22:55:30 +0000
-Message-ID: <277016.c2118467630@nixpkgs.nixlore.dev>
-In-Reply-To: <277016@nixpkgs.nixlore.dev>
-References: <277016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jellyseerr: add package option
+Date: Tue, 21 May 2024 02:20:09 +0000
+Message-ID: <276616.c2121584999@nixpkgs.nixlore.dev>
+In-Reply-To: <276616@nixpkgs.nixlore.dev>
+References: <276616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277016#issuecomment-2118467630
-X-GitHub-Login: JustTNE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276616#issuecomment-2121584999
+X-GitHub-Login: J-Swift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there still any interest in getting this pull request merged?
+@sielicki found this when looking into doing the same. Thanks for pushing the PR! Any chance you can point to an example of successfully using the `basePath` on the custom package? When I try, I get redirect loops...

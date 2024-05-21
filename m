@@ -1,27 +1,19 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flawz: init at 0.2.0
-Date: Tue, 21 May 2024 10:08:56 +0000
-Message-ID: <312751.rc1608028471@nixpkgs.nixlore.dev>
-In-Reply-To: <312751.rc1607883609@nixpkgs.nixlore.dev>
-References: <312751@nixpkgs.nixlore.dev> <312751.rc1607883609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.rio-tiler: init at 6.6.1
+Date: Tue, 21 May 2024 12:01:13 +0000
+Message-ID: <312708.rc1608202190@nixpkgs.nixlore.dev>
+In-Reply-To: <312708.patch.167be2d7714c@nixpkgs.nixlore.dev>
+References: <312708@nixpkgs.nixlore.dev> <312708.patch.167be2d7714c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312751#discussion_r1608028471
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708#discussion_r1608202190
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flawz/package.nix b/pkgs/by-name/fl/flawz/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    # Clean up temporary directory
-> +    rm -rf $OUT_DIR
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A Terminal UI for browsing CVEs";
-> +    longDescription = ''
-> +      flawz is a Terminal User Interface (TUI) for browsing the security vulnerabilities (also known as CVEs).
+> diff --git a/pkgs/development/python-modules/morecantile/default.nix b/pkgs/development/python-modules/morecantile/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib
 
-not really, i just thought that it's required. i'll delete it thx
+I suggest to alphabetically reorder function parameters and visually split them to functions and packages as we have in [other packages](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/rasterio/default.nix).

@@ -1,22 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.biopandas: 0.4.1 -> 0.5.0
-Date: Tue, 21 May 2024 20:10:06 +0000
-Message-ID: <313266.c2123362378@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 20:11:16 +0000
+Message-ID: <313266.r2069539847@nixpkgs.nixlore.dev>
 In-Reply-To: <313266@nixpkgs.nixlore.dev>
 References: <313266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313266#issuecomment-2123362378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313266#pullrequestreview-2069539847
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313266` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Change looks good to me.
 
-- python311Packages.biopandas
-- python311Packages.biopandas.dist
-- python312Packages.biopandas
-- python312Packages.biopandas.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

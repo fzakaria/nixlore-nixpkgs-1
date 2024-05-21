@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ride: add darwin support
-Date: Tue, 21 May 2024 14:16:38 +0000
-Message-ID: <313397.r2068774753@nixpkgs.nixlore.dev>
-In-Reply-To: <313397@nixpkgs.nixlore.dev>
-References: <313397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/stalwart-mail: Add test for server version >= 0.7
+Date: Tue, 21 May 2024 14:26:11 +0000
+Message-ID: <313096.c2122763639@nixpkgs.nixlore.dev>
+In-Reply-To: <313096@nixpkgs.nixlore.dev>
+References: <313096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313397#pullrequestreview-2068774753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313096#issuecomment-2122763639
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-already looking good
+Okay all errors are fixed now :)

@@ -1,16 +1,15 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] HentaiAtHome: 1.6.2 -> 1.6.3
-Date: Tue, 21 May 2024 15:25:23 +0000
-Message-ID: <311216.c2122886638@nixpkgs.nixlore.dev>
-In-Reply-To: <311216@nixpkgs.nixlore.dev>
-References: <311216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extism-cli: 1.3.0 -> 1.4.0
+Date: Tue, 21 May 2024 15:32:25 +0000
+Message-ID: <311446.merged.1716305545@nixpkgs.nixlore.dev>
+In-Reply-To: <311446@nixpkgs.nixlore.dev>
+References: <311446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311216#issuecomment-2122886638
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311446
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see why this wouldn't be appropriate for backport, and 23.11 is not EOL for at least a month. Why not?
-As for 24.05, #311044 will be included as it was merged before the branch-off, and does not need to be backported there.
+Merged into master as 079e3524d2a30eb300920f86344f76c311a43035.

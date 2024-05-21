@@ -1,63 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyproxy: 1.11.1 -> 1.11.2
-Date: Tue, 21 May 2024 18:14:29 +0000
-Message-ID: <313449.patch.bcd0c6a3ca93@nixpkgs.nixlore.dev>
-In-Reply-To: <313449@nixpkgs.nixlore.dev>
-References: <313449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upterm: 0.13.5 -> 0.14.3
+Date: Tue, 21 May 2024 18:15:11 +0000
+Message-ID: <313429.c2123179941@nixpkgs.nixlore.dev>
+In-Reply-To: <313429@nixpkgs.nixlore.dev>
+References: <313429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313449/commits/bcd0c6a3ca932310ba35ecacc14d9c56b803ff3f
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313429#issuecomment-2123179941
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-49606 and CVE-2023-40533.
+Result of `nixpkgs-review pr 313429` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/tinyproxy/tinyproxy/releases/tag/1.11.2
+  1 package built:
 
-Reporter advisories:
-https://talosintelligence.com/vulnerability_reports/TALOS-2023-1889
-https://talosintelligence.com/vulnerability_reports/TALOS-2023-1902
----
- pkgs/tools/networking/tinyproxy/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/tools/networking/tinyproxy/default.nix b/pkgs/tools/networking/tinyproxy/default.nix
-index 855c559448a2..11f93b6e4902 100644
---- a/pkgs/tools/networking/tinyproxy/default.nix
-+++ b/pkgs/tools/networking/tinyproxy/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , autoreconfHook
- , perl
- , nixosTests
-@@ -10,23 +9,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tinyproxy";
--  version = "1.11.1";
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
--    sha256 = "sha256-tipFXh9VG5auWTI2/IC5rwMQFls7aZr6dkzhYTZZkXM=";
-+    hash = "sha256-bpr/O723FmW2gb+85aJrwW5/U7R2HwbePTx15i3rpsE=";
-     rev = version;
-     repo = "tinyproxy";
-     owner = "tinyproxy";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2022-40468.patch";
--      url = "https://github.com/tinyproxy/tinyproxy/commit/3764b8551463b900b5b4e3ec0cd9bb9182191cb7.patch";
--      sha256 = "sha256-P0c4mUK227ld3703ss5MQhi8Vo2QVTCVXhKmc9fcufk=";
--    })
--  ];
--
-   # perl is needed for man page generation.
-   nativeBuildInputs = [ autoreconfHook perl ];
- 
+- upterm

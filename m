@@ -1,23 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/filesender: init
-Date: Tue, 21 May 2024 20:21:00 +0000
-Message-ID: <313473.c2123377870@nixpkgs.nixlore.dev>
-In-Reply-To: <313473@nixpkgs.nixlore.dev>
-References: <313473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: 0.20.3 -> 0.20.4
+Date: Tue, 21 May 2024 20:22:19 +0000
+Message-ID: <313385.r2069557173@nixpkgs.nixlore.dev>
+In-Reply-To: <313385@nixpkgs.nixlore.dev>
+References: <313385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313473#issuecomment-2123377870
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313385#pullrequestreview-2069557173
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. git checkout master
-2. git reset --hard
-3. git pull
-4. git checkout filesender-packaging-filesender-module
-5. git rebase master
-6. fix the conflict(s)
-7. git push --force-with-lease
+Approved.
 
-If you don't know enough Git, I suggest that you read some tutorials before contributing to a open-source project, it's the first requirement.
+Looks good, changelog is just a single security-ish fix (don't look for headers in world-writable directory, but we normally shouldn't need them as BTF is enabled); let's just get it in.
+
+Playing with new toys:  
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: martinetd <martinetd@users.noreply.github.com>

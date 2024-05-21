@@ -1,28 +1,35 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ride: add darwin support
-Date: Tue, 21 May 2024 14:58:07 +0000
-Message-ID: <313397.rc1608485684@nixpkgs.nixlore.dev>
-In-Reply-To: <313397.rc1608416400@nixpkgs.nixlore.dev>
-References: <313397@nixpkgs.nixlore.dev> <313397.rc1608416400@nixpkgs.nixlore.dev>
+Subject: Re: Don't copy nginx/httpd vhost options to service modules using nginx
+Date: Tue, 21 May 2024 15:02:21 +0000
+Message-ID: <313412.c2122841438@nixpkgs.nixlore.dev>
+In-Reply-To: <313412@nixpkgs.nixlore.dev>
+References: <313412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313397#discussion_r1608485684
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313412#issuecomment-2122841438
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ride/package.nix b/pkgs/by-name/ri/ride/package.nix
-> @@ -33,8 +41,9 @@ let
->  
->    # Electron 27 is the latest version that works as of RIDE version 4.5.4097
->    electron = electron_27;
-> +  electronDist = "${electron}/${if stdenv.isDarwin then "Applications" else "libexec/electron"}";
+I agree with this proposal. The current approach of exposing numerous options under services.X.nginx can indeed be confusing, especially for new users. I have experienced this confusion myself when searching for options while discovering NixOS.
 
-I think you meant something like this:
+However, we would need strict rules to get a clear documentation. Otherwise, we could end up with users writing a hardcoded `virtualHosts`:
 ```nix
-electronDist = electron + (if stdenv.isDarwin then "/Applications" else "/libexec/electron");
+services.nextcloud.enable = true;
+services.nginx.virtualHosts.nextcloud = {}; // ...
 ```
-Not sure which one is better, though this new one doesn't use strings inside strings.
+This would obviously break if upstream changed the name of the virtual host.
 
-Ideally, this should be a property provided by the electron packages as `electron.dist`, but I haven't yet talked about this with the maintainers.
+---
+
+On a broader scale, this pattern can be found very often within nixpkgs. Be it with nginx, redis, postgres... Each module can enable them and wrap their options or not.
+
+Modules have no strict rules about what they can do or not. Why do some of them enable nginx/postgres/... for the user, whereas others require the user to enable these services themself? Usually, this comes down to the module requiring a specific config, but this is not always the case.
+
+Ultimately, I'm wondering if we should require (through automation?) the documentation of each module to mention the other modules it configures. Something like 
+> The `nextcloud` module configures `nginx` and `redis`. To modify default settings, use `services.nginx.virtualHosts.${config.services.nextcloud.hostName}` and `services.redis.servers.${config.services.nextcloud.hostName}`.
+
+---
+
+PS: out of curiosity @Ma27, any reason for pinging me, or did you just pick a random maintainer?

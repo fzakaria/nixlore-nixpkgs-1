@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "neovim: 0.9.5 -> 0.10.0"
-Date: Tue, 21 May 2024 22:46:53 +0000
-Message-ID: <313359.merged.1716331613@nixpkgs.nixlore.dev>
-In-Reply-To: <313359@nixpkgs.nixlore.dev>
-References: <313359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
+Date: Tue, 21 May 2024 22:47:04 +0000
+Message-ID: <313440.c2123555167@nixpkgs.nixlore.dev>
+In-Reply-To: <313440@nixpkgs.nixlore.dev>
+References: <313440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313359
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2123555167
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19d3279a5c3c1935e03ec6c5b01e22c665649df0.
+> (Before this gets merged, I would be interested in trying it out. Is there any chance you could tell me what to set as the value for `hardware.nvidia.package` once I've added the branch to my flake inputs? :sweat_smile: )
+
+`config.boot.kernelPackages.nvidiaPackages.beta` I believe

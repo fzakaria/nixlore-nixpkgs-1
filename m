@@ -1,47 +1,69 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] okteto: 2.26.1 -> 2.27.1
-Date: Tue, 21 May 2024 00:16:56 +0000
-Message-ID: <313264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] okteto: 2.26.1 -> 2.27.1
+Date: Tue, 21 May 2024 00:16:57 +0000
+Message-ID: <313264.patch.73f1159d4ada@nixpkgs.nixlore.dev>
+In-Reply-To: <313264@nixpkgs.nixlore.dev>
+References: <313264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313264/commits/73f1159d4ada0fb58280bacce72a6ee2272de9ba
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/okteto/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313264
-base-commit: cf87bb22c5ebe57aad2e5287ae29f0bcc88c45ef
+diff --git a/pkgs/development/tools/okteto/default.nix b/pkgs/development/tools/okteto/default.nix
+index 50789530be67..79514af49193 100644
+--- a/pkgs/development/tools/okteto/default.nix
++++ b/pkgs/development/tools/okteto/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "okteto";
+-  version = "2.26.1";
++  version = "2.27.1";
+ 
+   src = fetchFromGitHub {
+     owner = "okteto";
+     repo = "okteto";
+     rev = version;
+-    hash = "sha256-bWyerkXmAto0c/LYybUSRctajmL1R0PldfpKsh8crfA=";
++    hash = "sha256-CpU29+dVC/OHZdVtbQKSUwoBHsUUb2ZmBNtU1YSa/UA=";
+   };
+ 
+-  vendorHash = "sha256-cYiyKNpsMfjqLL+6Q/s3nHRcj2y0DHuOu+S5GndLHxk=";
++  vendorHash = "sha256-RpkKWz/cJ1StbpVydqpSfA6uwIYgKa1YOCJVXZRer6k=";
+ 
+   postPatch = ''
+     # Disable some tests that need file system & network access.
+@@ -21,6 +21,8 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  excludedPackages = [ "integration" "samples" ];
++
+   ldflags = [
+     "-s"
+     "-w"
+@@ -30,7 +32,7 @@ buildGoModule rec {
+   tags = [ "osusergo" "netgo" "static_build" ];
+ 
+   preCheck = ''
+-    export HOME=$(mktemp -d)
++    export HOME="$(mktemp -d)"
+   '';
+ 
+   checkFlags = [
+@@ -46,7 +48,7 @@ buildGoModule rec {
+ 
+   passthru.tests.version = testers.testVersion {
+     package = okteto;
+-    command = "HOME=$(mktemp -d) okteto version";
++    command = "HOME=\"$(mktemp -d)\" okteto version";
+   };
+ 
+   meta = with lib; {

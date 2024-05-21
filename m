@@ -1,17 +1,23 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Single package fixpoint step 2: introduce `mkPackage`
-Date: Mon, 20 May 2024 20:36:27 +0000
-Message-ID: <296769.c2121166590@nixpkgs.nixlore.dev>
-In-Reply-To: <296769@nixpkgs.nixlore.dev>
-References: <296769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coconutbattery: 3.9.14 -> 3.9.17
+Date: Tue, 21 May 2024 15:50:30 +0000
+Message-ID: <296708.rc1608563921@nixpkgs.nixlore.dev>
+In-Reply-To: <296708.patch.be58312bc600@nixpkgs.nixlore.dev>
+References: <296708@nixpkgs.nixlore.dev> <296708.patch.be58312bc600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769#issuecomment-2121166590
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296708#discussion_r1608563921
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @purepani, that sounds like a lot to do simultaneously. My goal was to show that it can be done, and establish a starting point. Haven't been able to spend much time on it since. I'd be happy to explain things if you want to try it.
+> diff --git a/pkgs/by-name/co/coconutbattery/package.nix b/pkgs/by-name/co/coconutbattery/package.nix
+> @@ -5,11 +5,15 @@
+>  
+>  stdenvNoCC.mkDerivation (finalAttrs: {
+>    pname = "coconutbattery";
+> -  version = "3.9.14";
+> +  version = "3.9.16,278173DA";
 
-I'll definitely let you know if I have any questions once I have a chance to dig into it!
+please split of the rev into a separate variable, as the current schema will not work well on https://repology.org/project/coconutbattery/versions

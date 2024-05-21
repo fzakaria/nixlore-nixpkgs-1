@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.litellm: 1.37.9 -> 1.37.16
-Date: Tue, 21 May 2024 21:21:36 +0000
-Message-ID: <313104.merged.1716326496@nixpkgs.nixlore.dev>
-In-Reply-To: <313104@nixpkgs.nixlore.dev>
-References: <313104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr2: fixed darwin build
+Date: Tue, 21 May 2024 21:23:50 +0000
+Message-ID: <313373.r2069649922@nixpkgs.nixlore.dev>
+In-Reply-To: <313373@nixpkgs.nixlore.dev>
+References: <313373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313104
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313373#pullrequestreview-2069649922
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75092f792120fab4f37d26e9713efb34460bd85c.
+Approved.
+
+Otherwise, WFM, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

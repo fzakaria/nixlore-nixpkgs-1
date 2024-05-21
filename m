@@ -1,15 +1,30 @@
-From: "chermnyx" <chermnyx@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
-Date: Tue, 21 May 2024 18:31:40 +0000
-Message-ID: <313440.c2123206981@nixpkgs.nixlore.dev>
-In-Reply-To: <313440@nixpkgs.nixlore.dev>
-References: <313440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] chart-releaser: init at v1.6.1
+Date: Tue, 21 May 2024 18:33:45 +0000
+Message-ID: <313376.rc1608772664@nixpkgs.nixlore.dev>
+In-Reply-To: <313376.patch.ac4f42209281@nixpkgs.nixlore.dev>
+References: <313376@nixpkgs.nixlore.dev> <313376.patch.ac4f42209281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2123206981
-X-GitHub-Login: chermnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313376#discussion_r1608772664
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that "The GSP firmware is now used by default on all GPUs which support it" the nvidia nixos module should always load the firmware (not for the open drivers only) https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/hardware/video/nvidia.nix#L537
+> diff --git a/pkgs/by-name/ch/chart-releaser/package.nix b/pkgs/by-name/ch/chart-releaser/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-8+O9JErEB1Z/zlrWm975v5Qf0YG0lbPcjY5LlDKw8U4=";
+> +
+> +  };
+> +
+> +  # Don't run tests.
+> +  doCheck = false;
+> +  doInstallCheck = false;
+
+```suggestion
+```
+
+Build succeeds without this line.

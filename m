@@ -1,15 +1,16 @@
-From: "sammypanda" <sammypanda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: quodlibet-full
-Date: Tue, 21 May 2024 08:11:11 +0000
-Message-ID: <309588.c2122027049@nixpkgs.nixlore.dev>
-In-Reply-To: <309588@nixpkgs.nixlore.dev>
-References: <309588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbmc: 5.91.0 -> 5.95.1
+Date: Tue, 21 May 2024 15:47:53 +0000
+Message-ID: <309880.c2122929287@nixpkgs.nixlore.dev>
+In-Reply-To: <309880@nixpkgs.nixlore.dev>
+References: <309880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309588#issuecomment-2122027049
-X-GitHub-Login: sammypanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309880#issuecomment-2122929287
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably shouldn't have been closed before the fix has made it back to the user. Otherwise, it's just inviting duplicate issues/makes it harder to find a thread for the issue you're having.
+please mark broken on x86_64-darwin
+https://hydra.nixos.org/job/nixpkgs/trunk/cbmc.x86_64-darwin

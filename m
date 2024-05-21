@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.108 -> 1.34.109
-Date: Tue, 21 May 2024 10:05:57 +0000
-Message-ID: <313320.merged.1716285957@nixpkgs.nixlore.dev>
-In-Reply-To: <313320@nixpkgs.nixlore.dev>
-References: <313320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.piep: refactor and drop nose
+Date: Tue, 21 May 2024 10:07:23 +0000
+Message-ID: <313318.r2068157333@nixpkgs.nixlore.dev>
+In-Reply-To: <313318@nixpkgs.nixlore.dev>
+References: <313318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313318#pullrequestreview-2068157333
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fef4af5447589099efae98665151c42a0676b9a2.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

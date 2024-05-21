@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.207.0 -> 1.208.1
-Date: Tue, 21 May 2024 22:06:13 +0000
-Message-ID: <313177.merged.1716329173@nixpkgs.nixlore.dev>
-In-Reply-To: <313177@nixpkgs.nixlore.dev>
-References: <313177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.51.1 -> 0.51.2
+Date: Tue, 21 May 2024 22:07:09 +0000
+Message-ID: <313172.r2069709532@nixpkgs.nixlore.dev>
+In-Reply-To: <313172@nixpkgs.nixlore.dev>
+References: <313172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313172#pullrequestreview-2069709532
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b9c4bae3326addc6385191dc226b7c1b98da9c7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

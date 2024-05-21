@@ -1,106 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.pylti: remove
-Date: Tue, 21 May 2024 20:23:22 +0000
-Message-ID: <313476.patch.33916ed7b1fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.nose-cov: remove
+Date: Tue, 21 May 2024 20:23:23 +0000
+Message-ID: <313476.patch.3ec13e8d507c@nixpkgs.nixlore.dev>
 In-Reply-To: <313476@nixpkgs.nixlore.dev>
 References: <313476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313476/commits/33916ed7b1fd0cee9080bc8b8928ee2055752be1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313476/commits/3ec13e8d507c0787cb3079f1ad6e4a11e0354f0e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pylti has been removed because it is unmaintained since 2019
+It was archived and unmaintained since 2012
 ---
- .../python-modules/pylti/default.nix          | 53 -------------------
+ .../python-modules/nose-cov/default.nix       | 21 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 55 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pylti/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 23 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/nose-cov/default.nix
 
-diff --git a/pkgs/development/python-modules/pylti/default.nix b/pkgs/development/python-modules/pylti/default.nix
+diff --git a/pkgs/development/python-modules/nose-cov/default.nix b/pkgs/development/python-modules/nose-cov/default.nix
 deleted file mode 100644
-index a4f4abcb7304..000000000000
---- a/pkgs/development/python-modules/pylti/default.nix
+index 8bb314f116f0..000000000000
+--- a/pkgs/development/python-modules/nose-cov/default.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, httplib2
--, oauth
--, oauth2
--, semantic-version
--, flask
--, httpretty
--, oauthlib
--, pyflakes
--, pytest
--, pytestcache
--, pytest-cov
--, cov-core
--, pytest-flakes
--, sphinx
--, mock
--, chalice
--, isPy27
--}:
+@@ -1,21 +0,0 @@
+-{ buildPythonPackage, fetchPypi, lib, nose, cov-core }:
 -
 -buildPythonPackage rec {
--  pname = "pylti";
--  version = "0.7.0";
+-  pname = "nose-cov";
+-  version = "1.6";
 -  format = "setuptools";
 -
--  disabled = !isPy27;
--
--  # There is no need to fix mock. https://github.com/mitodl/pylti/pull/48
--  postPatch = ''
--    substituteInPlace setup.py --replace "mock==1.0.1" "mock"
--  '';
--
--  propagatedBuildInputs = [ httplib2 oauth oauth2 semantic-version ];
--  nativeCheckInputs = [
--    flask httpretty oauthlib pyflakes pytest pytestcache pytest-cov cov-core
--    pytest-flakes sphinx mock chalice
--  ];
--
 -  src = fetchPypi {
--    pname = "PyLTI";
--    inherit version;
--    sha256 = "80938a235b1ab390f6889a95237d087ea7adde5cc50fcae9c80c49898e8ee78e";
+-    inherit pname version;
+-    sha256 = "04j4fw01bv648gimqqj4z88606lcczbm1k326agcc74gb4sh7v4b";
 -  };
 -
--  meta = {
--    description = "Implementation of IMS LTI interface that works with edX";
--    homepage = "https://github.com/mitodl/pylti";
--    license = lib.licenses.bsdOriginal;
--    maintainers = with lib.maintainers; [ layus ];
+-  propagatedBuildInputs = [ nose cov-core ];
+-
+-  meta = with lib; {
+-    homepage = "https://pypi.org/project/nose-cov/";
+-    license = licenses.mit;
+-    description = "This plugin produces coverage reports. It also supports coverage of subprocesses.";
+-    maintainers = with maintainers; [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 693c4512c0eb..a777dfb59707 100644
+index a777dfb59707..caf1e8fbc970 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -363,6 +363,7 @@ mapAliases ({
-   pyhs100 = throw "pyhs100 has been removed in favor of python-kasa."; # added 2024-01-05
-   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
-   PyLD = pyld; # added 2022-06-22
-+  pylti = throw "pylti has been removed because it is unmaintained since 2019"; # added 2024-05-21
-   pymaging = throw "pymaging has been removed because it has not been maintained for 10 years and has been archived."; # added 2023-11-04
-   pymaging_png = throw "pymaging_png has been removed because it has not been maintained for 10 years and has been archived."; # added 2023-11-04
-   pymatgen-lammps = throw "pymatgen-lammps has been removed because it is unmaintained and broken"; # added 2023-06-20
+@@ -304,6 +304,7 @@ mapAliases ({
+   nghttp2 = throw "in 1.52.0 removed deprecated python bindings."; # added 2023-06-08
+   ninja-python = ninja; # add 2022-08-03
+   nosejs = throw "nosejs has been removed since it has not been maintained for 15 years and there are no dependent packages"; # added 2024-05-21
++  nose-cov = throw "nose-cov has been removed, it was archived and unmaintained since 2012"; # added 2024-05-21
+   nose-cover3 = throw "nose-cover3 has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-02-16
+   nose-cprof = throw "nose-cprof has been removed since it has not been maintained for 7 years and there are no dependent packages"; # added 2024-05-21
+   nose_progressive = throw "nose_progressive has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; #added 2023-02-21
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 12e32abc82f8..27068a3122c5 100644
+index 27068a3122c5..fc1158d04dff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11291,8 +11291,6 @@ self: super: with self; {
+@@ -8859,8 +8859,6 @@ self: super: with self; {
  
-   pylpsd = callPackage ../development/python-modules/pylpsd { };
+   nose3 = callPackage ../development/python-modules/nose3 { };
  
--  pylti = callPackage ../development/python-modules/pylti { };
+-  nose-cov = callPackage ../development/python-modules/nose-cov { };
 -
-   pylutron = callPackage ../development/python-modules/pylutron { };
+   nose-exclude = callPackage ../development/python-modules/nose-exclude { };
  
-   pylutron-caseta = callPackage ../development/python-modules/pylutron-caseta { };
+   nose-timer = callPackage ../development/python-modules/nose-timer { };

@@ -1,28 +1,30 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] physac: init at 2.5-unstable-2024-05-21
-Date: Tue, 21 May 2024 02:04:06 +0000
-Message-ID: <313278.patch.f192a3fe9590@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] raygui: init at unstable 4.0-unstalble-2024-05-21
+Date: Tue, 21 May 2024 02:04:07 +0000
+Message-ID: <313278.patch.356e13a00c07@nixpkgs.nixlore.dev>
 In-Reply-To: <313278@nixpkgs.nixlore.dev>
 References: <313278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278/commits/f192a3fe9590713abee64d28052fd0dfc0c31e0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278/commits/356e13a00c071ae85a0140a443da9da4bc567961
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-physac: fix
----
- pkgs/by-name/ph/physac/package.nix | 47 ++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/ph/physac/package.nix
+fix raygui platforms
 
-diff --git a/pkgs/by-name/ph/physac/package.nix b/pkgs/by-name/ph/physac/package.nix
+raygui: fix
+---
+ pkgs/by-name/ra/raygui/package.nix | 47 ++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/ra/raygui/package.nix
+
+diff --git a/pkgs/by-name/ra/raygui/package.nix b/pkgs/by-name/ra/raygui/package.nix
 new file mode 100644
-index 000000000000..292d5ce6bd24
+index 000000000000..3c5b427e828f
 --- /dev/null
-+++ b/pkgs/by-name/ph/physac/package.nix
++++ b/pkgs/by-name/ra/raygui/package.nix
 @@ -0,0 +1,47 @@
 +{
 +  stdenvNoCC,
@@ -31,14 +33,14 @@ index 000000000000..292d5ce6bd24
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  name = "physac";
-+  version = "2.5-unstable-2023-12-11";
++  name = "raygui";
++  version = "4.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "victorfisac";
-+    repo = "Physac";
-+    rev = "29d9fc06860b54571a02402fff6fa8572d19bd12";
-+    hash = "sha256-PTlV1tT0axQbmGmJ7JD1n6wmbIxUdu7xho78EO0HNNk=";
++    owner = "raysan5";
++    repo = "raygui";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-1qnChZYsb0e5LnPhvs6a/R5Ammgj2HWFNe9625sBRo8=";
 +  };
 +
 +  dontBuild = true;
@@ -47,13 +49,13 @@ index 000000000000..292d5ce6bd24
 +
 +    mkdir -p $out/{include,lib/pkgconfig}
 +
-+    install -Dm644 $src/src/physac.h $out/include/physac.h
++    install -Dm644 $src/src/raygui.h $out/include/raygui.h
 +
-+    cat <<EOF > $out/lib/pkgconfig/physac.pc
++    cat <<EOF > $out/lib/pkgconfig/raygui.pc
 +    prefix=$out
 +    includedir=$out/include
 +
-+    Name: physac
++    Name: raygui
 +    Description: ${finalAttrs.meta.description}
 +    URL: ${finalAttrs.meta.homepage}
 +    Version: ${finalAttrs.version}
@@ -64,9 +66,9 @@ index 000000000000..292d5ce6bd24
 +  '';
 +
 +  meta = {
-+    description = "2D physics header-only library for raylib";
-+    homepage = "https://github.com/victorfisac/Physac";
-+    license = lib.licenses.mit;
++    description = "A simple and easy-to-use immediate-mode gui library";
++    homepage = "https://github.com/raysan5/raygui";
++    license = lib.licenses.zlib;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +    platforms = lib.platforms.unix;
 +  };

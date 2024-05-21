@@ -1,22 +1,15 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nsswitch: add support for overriding sudoers entries
-Date: Tue, 21 May 2024 00:10:29 +0000
-Message-ID: <310818.c2121465562@nixpkgs.nixlore.dev>
-In-Reply-To: <310818@nixpkgs.nixlore.dev>
-References: <310818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.9.5 -> 0.10.0
+Date: Tue, 21 May 2024 10:19:13 +0000
+Message-ID: <311047.c2122286187@nixpkgs.nixlore.dev>
+In-Reply-To: <311047@nixpkgs.nixlore.dev>
+References: <311047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310818#issuecomment-2121465562
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311047#issuecomment-2122286187
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry for not having noticed. I performed a cursory search for any open PRs mentioning NSS, but didn't see that yours actually added support for the very same thing I was looking for. Sorry, I hope that getting mine merged actually moves yours closer to its goal...
-
-> By the way, have you figured out how to use netgroups in sudoers rules with ldap or sssd?
-
-I am afraid I haven't used netgroups even once in my life, so I can't help you with that.
-
-Nevertheless, I think I will try to go through your PR and review it as much as I can, I owe you that much.
-Thank you for merging!
+This is a massive breaking change during the release freeze… https://neovim.io/doc/user/news-0.10.html

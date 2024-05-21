@@ -1,24 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steamPackages.steamcmd: add mainProgram, fix fetch url to use an archive
-Date: Tue, 21 May 2024 13:59:15 +0000
-Message-ID: <312753.rc1608388657@nixpkgs.nixlore.dev>
-In-Reply-To: <312753.rc1605953822@nixpkgs.nixlore.dev>
-References: <312753@nixpkgs.nixlore.dev> <312753.rc1605953822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.rio-tiler: init at 6.6.1
+Date: Tue, 21 May 2024 14:08:20 +0000
+Message-ID: <312708.rc1608403296@nixpkgs.nixlore.dev>
+In-Reply-To: <312708.rc1608223542@nixpkgs.nixlore.dev>
+References: <312708@nixpkgs.nixlore.dev> <312708.rc1608223542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312753#discussion_r1608388657
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708#discussion_r1608403296
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/steamcmd.nix b/pkgs/games/steam/steamcmd.nix
-> @@ -37,8 +37,9 @@ stdenv.mkDerivation {
->    '';
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2360,6 +2360,8 @@ self: super: with self; {
 >  
->    meta = with lib; {
-> -    description = "Steam command-line tools";
->      homepage = "https://developer.valvesoftware.com/wiki/SteamCMD";
-> +    description = "Steam command-line tools";
+>    collidoscope = callPackage ../development/python-modules/collidoscope { };
+>  
+> +  color-operations = callPackage ../development/python-modules/color-operations { };
 
-Don't make unnecessary changes that have nothing to do with commit message 🙃
+> Lightweight version of [rio-color](https://github.com/mapbox/rio-color) but removing rasterio dependency
+
+`color-operations` is not a rasterio plugin.

@@ -1,43 +1,33 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.smmap: replace nosexcover with pytest
-Date: Tue, 21 May 2024 00:41:44 +0000
-Message-ID: <313268.patch.262257543625@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.smmap: modernize
+Date: Tue, 21 May 2024 00:41:45 +0000
+Message-ID: <313268.patch.61799e2c0b52@nixpkgs.nixlore.dev>
 In-Reply-To: <313268@nixpkgs.nixlore.dev>
 References: <313268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313268/commits/2622575436253b2ecdc50507638302cb49b290be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313268/commits/61799e2c0b5241fb1054b3bfbd721d713de96c13
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/smmap/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/smmap/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/smmap/default.nix b/pkgs/development/python-modules/smmap/default.nix
-index eaaa36a22c95..3764d1562e8a 100644
+index 3764d1562e8a..439ea7980154 100644
 --- a/pkgs/development/python-modules/smmap/default.nix
 +++ b/pkgs/development/python-modules/smmap/default.nix
-@@ -3,8 +3,7 @@
-   fetchPypi,
-   buildPythonPackage,
-   setuptools,
--  nosexcover,
--  pythonOlder,
-+  pytestCheckHook,
- }:
+@@ -16,7 +16,9 @@ buildPythonPackage rec {
+     hash = "sha256-jXkCjqbMEx2l6rCZpdlamY1DxneZVv/+O0VQQJEQdto=";
+   };
  
- buildPythonPackage rec {
-@@ -19,9 +18,7 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "smmap" ];
  
-   nativeBuildInputs = [ setuptools ];
+   nativeCheckInputs = [ pytestCheckHook ];
  
--  doCheck = pythonOlder "3.12";
--
--  nativeCheckInputs = [ nosexcover ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
-     description = "A pure python implementation of a sliding window memory map manager";

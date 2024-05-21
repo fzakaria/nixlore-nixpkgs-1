@@ -1,49 +1,57 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "Farid Zakaria" <fmzakari@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musl: 1.2.3 -> 1.2.5
-Date: Tue, 21 May 2024 17:06:00 +0000
-Message-ID: <313439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musl: 1.2.3 -> 1.2.5
+Date: Tue, 21 May 2024 17:06:01 +0000
+Message-ID: <313439.patch.8f7b4e517d70@nixpkgs.nixlore.dev>
+In-Reply-To: <313439@nixpkgs.nixlore.dev>
+References: <313439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313439/commits/8f7b4e517d7009ca771f726387f807c8df31c5c9
 X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Please https://musl.libc.org/releases.html for release history notes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/musl/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313439
-base-commit: b9972044778ef1aaa4492b4453d9965ba97548e0
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index 9f7867065ea8..65ef7544fd86 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, lib, fetchurl
+ , linuxHeaders ? null
+ , useBSDCompatHeaders ? true
++, nix-update-script
+ }:
+ let
+   cdefs_h = fetchurl {
+@@ -44,11 +45,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "musl";
+-  version = "1.2.3";
++  version = "1.2.5";
+ 
+   src = fetchurl {
+     url    = "https://musl.libc.org/releases/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-fVsLYGJSHkYn4JnkydyCSNMqMChelZt+7Kp4DPjP1KQ=";
++    sha256 = "sha256-qaEYu+hNh2TaDqDSizqz+uhHf8fkCF2QECuFlvx8deQ=";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -71,12 +72,6 @@ stdenv.mkDerivation rec {
+       url = "https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch";
+       sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
+     })
+-
+-    # fix parsing lines with optional fields in fstab etc. NOTE: Remove for the next release since it has been merged upstream
+-    (fetchurl {
+-      url = "https://git.musl-libc.org/cgit/musl/patch/?id=751bee0ee727e8d8b003c87cff77ac76f1dbecd6";
+-      sha256 = "sha256-qCw132TCSaZrkISmtDb8Q8ufyt8sAJdwACkvfwuoi/0=";
+-    })
+   ];
+   CFLAGS = [ "-fstack-protector-strong" ]
+     ++ lib.optional stdenv.hostPlatform.isPower "-mlong-double-64";

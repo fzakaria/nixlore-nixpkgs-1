@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "lub-dub" <lub-dub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-05-17
-Date: Tue, 21 May 2024 06:43:36 +0000
-Message-ID: <313086.merged.1716273816@nixpkgs.nixlore.dev>
-In-Reply-To: <313086@nixpkgs.nixlore.dev>
-References: <313086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htcondor: fix build
+Date: Tue, 21 May 2024 06:44:14 +0000
+Message-ID: <313235.r2067674656@nixpkgs.nixlore.dev>
+In-Reply-To: <313235@nixpkgs.nixlore.dev>
+References: <313235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313086
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313235#pullrequestreview-2067674656
+X-GitHub-Login: lub-dub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 81d5ad22720e1ef799865be70760b4254fbdd4a4.
+Approved.
+
+Given the offical release with a patch is not there yet, this is a good temp fix.
+
+Reviewed-by: lub-dub <lub-dub@users.noreply.github.com>

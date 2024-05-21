@@ -1,27 +1,22 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.symengine: fix build
-Date: Tue, 21 May 2024 06:47:59 +0000
-Message-ID: <313188.rc1607733453@nixpkgs.nixlore.dev>
-In-Reply-To: <313188.rc1607701210@nixpkgs.nixlore.dev>
-References: <313188@nixpkgs.nixlore.dev> <313188.rc1607701210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dask-image: 2024.5.1 -> 2024.5.2
+Date: Tue, 21 May 2024 06:48:04 +0000
+Message-ID: <313315.c2121871748@nixpkgs.nixlore.dev>
+In-Reply-To: <313315@nixpkgs.nixlore.dev>
+References: <313315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313188#discussion_r1607733453
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313315#issuecomment-2121871748
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
-> @@ -1,18 +1,20 @@
-> [...]
-> +  setuptools,
->  }:
->  
->  buildPythonPackage rec {
->    pname = "symengine";
->    version = "0.11.0";
-> -  format = "setuptools";
-> +  build-system = [ setuptools ];
+Result of `nixpkgs-review pr 313315` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-But it isn't a pyproject...?
+  4 packages built:
+
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+- python312Packages.dask-image
+- python312Packages.dask-image.dist

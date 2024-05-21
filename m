@@ -1,53 +1,129 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sherlock: 0-unstable-2024-06-04 -> 0-unstable-2024-06-09
-Date: Tue, 21 May 2024 12:58:31 +0000
-Message-ID: <313395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sherlock: 0-unstable-2024-06-04 -> 0-unstable-2024-06-09
+Date: Tue, 21 May 2024 12:58:32 +0000
+Message-ID: <313395.patch.c929b93c5d4d@nixpkgs.nixlore.dev>
+In-Reply-To: <313395@nixpkgs.nixlore.dev>
+References: <313395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313395/commits/c929b93c5d4d1d67e6a79862529463725c972145
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update to 2024-06-09
-- Move to pytest/tox based testing.
-
-https://github.com/sherlock-project/sherlock/compare/ef124acf34e90626f4e59ab88bba1ed6141a4126...d678908c00f16c7f6c44efc0357cef713fa96739
-
-I am notified by the upstream as sherlock-project/sherlock/issues/2111 and sherlock-project/sherlock/issues/2127 are almost ready which will use tox and poetry instead.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Move to pytest/tox
 ---
+ pkgs/tools/security/sherlock/default.nix      | 50 ++++++++++++-------
+ .../sherlock/fix-sherlock-bin-test.patch      | 19 +++++++
+ 2 files changed, 52 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/tools/security/sherlock/fix-sherlock-bin-test.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313395
-base-commit: 3369c121872617068a879fad42bf5ba25f16c645
+diff --git a/pkgs/tools/security/sherlock/default.nix b/pkgs/tools/security/sherlock/default.nix
+index 6ee08c3f3f58..cdf40eacedae 100644
+--- a/pkgs/tools/security/sherlock/default.nix
++++ b/pkgs/tools/security/sherlock/default.nix
+@@ -3,20 +3,31 @@
+ , makeWrapper
+ , python3
+ , unstableGitUpdater
++, poetry
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sherlock";
+-  version = "0-unstable-2024-06-04";
+-  format = "other";
++  version = "0-unstable-2024-06-09";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "sherlock-project";
+     repo = "sherlock";
+-    rev = "ef124acf34e90626f4e59ab88bba1ed6141a4126";
+-    hash = "sha256-haxUKdZuuJrSI4TH8jA1fT+4fhr6tlxnrEgWTuBuIC4=";
++    rev = "d678908c00f16c7f6c44efc0357cef713fa96739";
++    hash = "sha256-XAXDqbdHQta9OiupbPmmyp3TK1VLtDQ7CadsOei/6rs=";
+   };
+ 
++  patches = [
++    # Avoid hardcoding sherlock
++    ./fix-sherlock-bin-test.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace tests/sherlock_interactives.py \
++      --replace @sherlockBin@ "$out/bin/sherlock"
++  '';
++
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -41,24 +52,29 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   postFixup = ''
+     makeWrapper ${python3.interpreter} $out/bin/sherlock \
+-      --add-flags $out/share/sherlock/sherlock.py \
+-      --prefix PYTHONPATH : "$PYTHONPATH"
++      --add-flags "-m" \
++      --add-flags "sherlock" \
++      --prefix PYTHONPATH : "$PYTHONPATH:$out/share"
+   '';
+ 
+-  checkInputs = with python3.pkgs; [
+-    exrex
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++    poetry
++    poetry-core
++    jsonschema
++    openpyxl
++    stem
++    pythonRelaxDepsHook
+   ];
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    cd $out/share/sherlock
+-    for tests in all test_multiple_usernames; do
+-      ${python3.interpreter} -m unittest tests.$tests --verbose
+-    done
++  pythonRelaxDeps = [
++    "stem"
++  ];
+ 
+-    runHook postCheck
+-  '';
++  pytestFlagsArray = [
++    "-m"
++    "'not online'"
++  ];
+ 
+   passthru.updateScript = unstableGitUpdater {
+     hardcodeZeroVersion = true;
+diff --git a/pkgs/tools/security/sherlock/fix-sherlock-bin-test.patch b/pkgs/tools/security/sherlock/fix-sherlock-bin-test.patch
+new file mode 100644
+index 000000000000..29bd66bc4d2c
+--- /dev/null
++++ b/pkgs/tools/security/sherlock/fix-sherlock-bin-test.patch
+@@ -0,0 +1,19 @@
++commit 34d1da31d87d90beae1dacd303ab166cecbd2baa
++Author: Lein Matsumaru <applePrincess@applePrincess.io>
++Date:   Tue May 21 12:22:12 2024 +0000
++
++    b
++
++diff --git a/tests/sherlock_interactives.py b/tests/sherlock_interactives.py
++index d0424af..59c7bd2 100644
++--- a/tests/sherlock_interactives.py
+++++ b/tests/sherlock_interactives.py
++@@ -10,7 +10,7 @@ class Interactives:
++         if platform.system == "Windows":
++             command:str = f"py -m sherlock {args}"
++         else:
++-            command:str = f"sherlock {args}"
+++            command:str = f"@sherlockBin@ {args}"
++ 
++         proc_out:str = ""
++         try:

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnutls: 3.8.4 -> 3.8.5 causes issues with openconnect vpns
-Date: Tue, 21 May 2024 17:52:27 +0000
-Message-ID: <313421.c2123143762@nixpkgs.nixlore.dev>
-In-Reply-To: <313421@nixpkgs.nixlore.dev>
-References: <313421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 1.11.0 -> 1.12.0
+Date: Tue, 21 May 2024 18:02:07 +0000
+Message-ID: <313418.merged.1716314527@nixpkgs.nixlore.dev>
+In-Reply-To: <313418@nixpkgs.nixlore.dev>
+References: <313418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313421#issuecomment-2123143762
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313418
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's certainly that PR.  It should reach nixpkgs master today, channels by tomorrow.
+Merged into master as b40bb38d9a6a5ba7441e26023a2f7f4fde6cf75a.

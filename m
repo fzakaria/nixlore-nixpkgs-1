@@ -1,15 +1,15 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] sfml: 2.5.1 -> 2.6.1; csfml: 2.5.2 -> 2.6.1
-Date: Tue, 21 May 2024 09:33:03 +0000
-Message-ID: <312161.c2122195222@nixpkgs.nixlore.dev>
-In-Reply-To: <312161@nixpkgs.nixlore.dev>
-References: <312161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/simplesamlphp: init
+Date: Tue, 21 May 2024 09:37:45 +0000
+Message-ID: <312251.c2122204117@nixpkgs.nixlore.dev>
+In-Reply-To: <312251@nixpkgs.nixlore.dev>
+References: <312251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161#issuecomment-2122195222
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312251#issuecomment-2122204117
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dev out change broke csfml. Currently trying to fix the issue
+I'm waiting for the CI to be done to merge it.

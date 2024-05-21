@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] focuswriter: 1.8.7 -> 1.8.8
-Date: Tue, 21 May 2024 13:25:31 +0000
-Message-ID: <313399.patch.ad156d1832ee@nixpkgs.nixlore.dev>
-In-Reply-To: <313399@nixpkgs.nixlore.dev>
-References: <313399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pietrasanta-traceroute: init at `0.0.5-unstable-2023-11-28`
+Date: Tue, 21 May 2024 13:32:53 +0000
+Message-ID: <313400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313399/commits/ad156d1832ee81f4046ac0ffa07b0b6b2733f23b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313400
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/focuswriter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/focuswriter/default.nix b/pkgs/applications/editors/focuswriter/default.nix
-index 618ea2f471a2..01b461c67219 100644
---- a/pkgs/applications/editors/focuswriter/default.nix
-+++ b/pkgs/applications/editors/focuswriter/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "focuswriter";
--  version = "1.8.7";
-+  version = "1.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "gottcode";
-     repo = "focuswriter";
-     rev = "v${version}";
--    hash = "sha256-op76oHVo6yCpXzRFYAYXMCEslCgDA6jXPcgWdTeGJ+E=";
-+    hash = "sha256-6DUUY7pqhmalxTq/LnJteQkd5Z001+kyQb/cUtmuZI4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config cmake qttools wrapQtAppsHook ];
+init `pietrasanta-traceroute` at `0.0.5-unstable-2023-11-28`
+
+This tool was just presented at RIPE88
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313400
+base-commit: c38990bff0b1c59f4e666ffaec580bb2118db51a

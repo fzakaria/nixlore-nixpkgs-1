@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.stickytape: refactor
-Date: Tue, 21 May 2024 10:05:32 +0000
-Message-ID: <313332.merged.1716285932@nixpkgs.nixlore.dev>
-In-Reply-To: <313332@nixpkgs.nixlore.dev>
-References: <313332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.108 -> 1.34.109
+Date: Tue, 21 May 2024 10:05:57 +0000
+Message-ID: <313320.merged.1716285957@nixpkgs.nixlore.dev>
+In-Reply-To: <313320@nixpkgs.nixlore.dev>
+References: <313320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313320
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e24a3d18cd824558dd91fb48178d121be0127d1a.
+Merged into master as fef4af5447589099efae98665151c42a0676b9a2.

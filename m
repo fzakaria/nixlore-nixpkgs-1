@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minify: 2.20.16 -> 2.20.34
-Date: Thu, 16 May 2024 08:47:08 +0000
-Message-ID: <290110.c2114539323@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 11:17:52 +0000
+Message-ID: <290110.c2122402267@nixpkgs.nixlore.dev>
 In-Reply-To: <290110@nixpkgs.nixlore.dev>
 References: <290110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290110#issuecomment-2114539323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290110#issuecomment-2122402267
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for minify is: Go minifiers for web formats
 
 meta.homepage for minify is: https://go.tacodewolff.nl/minify
 
-meta.changelog for minify is: https://github.com/tdewolff/minify/releases/tag/v2.20.23
+meta.changelog for minify is: https://github.com/tdewolff/minify/releases/tag/v2.20.24
 
 ###### Updates performed
 - Ran passthru.UpdateScript
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/tdewolff/minify/releases/tag/v2.20.23)
+- [Release on GitHub](https://github.com/tdewolff/minify/releases/tag/v2.20.24)
 
-- [Compare changes on GitHub](https://github.com/tdewolff/minify/compare/v2.20.16...v2.20.23)
+- [Compare changes on GitHub](https://github.com/tdewolff/minify/compare/v2.20.16...v2.20.24)
 
 ###### Impact
 
@@ -37,8 +37,8 @@ meta.changelog for minify is: https://github.com/tdewolff/minify/releases/tag/v2
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.20.23 with grep in /nix/store/vhl454w1hmczhwxryblxl891ka2jnnv2-minify-2.20.23
-- found 2.20.23 in filename of file in /nix/store/vhl454w1hmczhwxryblxl891ka2jnnv2-minify-2.20.23
+- found 2.20.24 with grep in /nix/store/b0d4dwn8dcz97njp4kkd0k9dg45jhfkf-minify-2.20.24
+- found 2.20.24 in filename of file in /nix/store/b0d4dwn8dcz97njp4kkd0k9dg45jhfkf-minify-2.20.24
 
 ---
 
@@ -67,7 +67,7 @@ sourcehut.todosrht
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/vhl454w1hmczhwxryblxl891ka2jnnv2-minify-2.20.23 \
+nix-store -r /nix/store/b0d4dwn8dcz97njp4kkd0k9dg45jhfkf-minify-2.20.24 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -79,16 +79,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A minify https://github.com/r-ryantm/nixpkgs/archive/24c57848b906905f5936a98f1213523faa963729.tar.gz
+nix-build -A minify https://github.com/r-ryantm/nixpkgs/archive/ab961892e9bcc9ac2480b5183bbc68fb39996729.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/24c57848b906905f5936a98f1213523faa963729#minify
+nix build github:r-ryantm/nixpkgs/ab961892e9bcc9ac2480b5183bbc68fb39996729#minify
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/vhl454w1hmczhwxryblxl891ka2jnnv2-minify-2.20.23
-ls -la /nix/store/vhl454w1hmczhwxryblxl891ka2jnnv2-minify-2.20.23/bin
+ls -la /nix/store/b0d4dwn8dcz97njp4kkd0k9dg45jhfkf-minify-2.20.24
+ls -la /nix/store/b0d4dwn8dcz97njp4kkd0k9dg45jhfkf-minify-2.20.24/bin
 ```
 ---
 

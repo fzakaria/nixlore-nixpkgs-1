@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jshort" <jshort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastfetch: 2.13.0 -> 2.13.1
-Date: Tue, 21 May 2024 23:16:18 +0000
-Message-ID: <313444.merged.1716333378@nixpkgs.nixlore.dev>
-In-Reply-To: <313444@nixpkgs.nixlore.dev>
-References: <313444@nixpkgs.nixlore.dev>
+Subject: Re: How to skip/ignore a unit test failure
+Date: Tue, 21 May 2024 23:17:56 +0000
+Message-ID: <313437.c2123581065@nixpkgs.nixlore.dev>
+In-Reply-To: <313437@nixpkgs.nixlore.dev>
+References: <313437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313444
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313437#issuecomment-2123581065
+X-GitHub-Login: jshort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e03acec6479f6869f912428de06e6f41f5f23da.
+> Setting `doCheck = false` on all relevant derivations should do the trick
+
+Thanks, that worked great. I noticed a lot of python modules have:
+
+`doCheck = !stdenv.isDarwin;` which tells me maybe the tests don't work reliably on MacOS (where I am building).

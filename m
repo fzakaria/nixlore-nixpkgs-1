@@ -1,15 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pybrowserid: Fix on Darwin
-Date: Tue, 21 May 2024 21:04:23 +0000
-Message-ID: <312364.merged.1716325463@nixpkgs.nixlore.dev>
-In-Reply-To: <312364@nixpkgs.nixlore.dev>
-References: <312364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
+Date: Tue, 21 May 2024 21:10:17 +0000
+Message-ID: <312426.rc1608955369@nixpkgs.nixlore.dev>
+In-Reply-To: <312426.rc1606104860@nixpkgs.nixlore.dev>
+References: <312426@nixpkgs.nixlore.dev> <312426.rc1606104860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312364
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#discussion_r1608955369
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e55562dd43a09ecbead72a6b03366c77dfcc794f.
+> diff --git a/pkgs/by-name/st/stackql/package.nix b/pkgs/by-name/st/stackql/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  # Don't run checks because of the following failure in sandbox
+> +  # --- FAIL: TestSelectComputeDisksOrderByCrtTmstpAsc (0.01s)
+> +  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+> +  doCheck = false;
+> +
+> +  passthru.tests.version = testers.testVersion {
+> +    package = stackql;
+
+I don't think it's fixed, my suggestion was 
+
+`version = "v${version}";`

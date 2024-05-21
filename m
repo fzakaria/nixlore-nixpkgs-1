@@ -1,47 +1,163 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] slurp: mark platforms as linux only
-Date: Tue, 21 May 2024 01:46:21 +0000
-Message-ID: <313274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] slurp: migrate to by-name
+Date: Tue, 21 May 2024 01:46:22 +0000
+Message-ID: <313274.patch.b809ad0cc35a@nixpkgs.nixlore.dev>
+In-Reply-To: <313274@nixpkgs.nixlore.dev>
+References: <313274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313274/commits/b809ad0cc35aeb2ea5a949322e6659b768540258
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sl/slurp/package.nix    | 58 ++++++++++++++++++++++++++++
+ pkgs/tools/wayland/slurp/default.nix | 58 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 58 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/by-name/sl/slurp/package.nix
+ delete mode 100644 pkgs/tools/wayland/slurp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313274
-base-commit: eac8f3589db398718ea899564d5876fcb1c482a5
+diff --git a/pkgs/by-name/sl/slurp/package.nix b/pkgs/by-name/sl/slurp/package.nix
+new file mode 100644
+index 000000000000..e8be0deae6c2
+--- /dev/null
++++ b/pkgs/by-name/sl/slurp/package.nix
+@@ -0,0 +1,58 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cairo
++, libxkbcommon
++, meson
++, ninja
++, pkg-config
++, scdoc
++, wayland
++, wayland-protocols
++, wayland-scanner
++, buildDocs ? true
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "slurp";
++  version = "1.5.0";
++
++  src = fetchFromGitHub {
++    owner = "emersion";
++    repo = "slurp";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-2M8f3kN6tihwKlUCp2Qowv5xD6Ufb71AURXqwQShlXI=";
++  };
++
++  depsBuildBuild = [
++    pkg-config
++  ];
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wayland-scanner
++  ] ++ lib.optional buildDocs scdoc;
++
++  buildInputs = [
++    cairo
++    libxkbcommon
++    wayland
++    wayland-protocols
++  ];
++
++  strictDeps = true;
++
++  mesonFlags = [ (lib.mesonEnable "man-pages" buildDocs) ];
++
++  meta = with lib; {
++    changelog = "https://github.com/emersion/slurp/releases/tag/v${finalAttrs.version}";
++    description = "Select a region in a Wayland compositor";
++    inherit (wayland.meta) platforms;
++    homepage = "https://github.com/emersion/slurp";
++    license = licenses.mit;
++    mainProgram = "slurp";
++    maintainers = with maintainers; [ buffet nickcao ];
++  };
++})
+diff --git a/pkgs/tools/wayland/slurp/default.nix b/pkgs/tools/wayland/slurp/default.nix
+deleted file mode 100644
+index e8be0deae6c2..000000000000
+--- a/pkgs/tools/wayland/slurp/default.nix
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cairo
+-, libxkbcommon
+-, meson
+-, ninja
+-, pkg-config
+-, scdoc
+-, wayland
+-, wayland-protocols
+-, wayland-scanner
+-, buildDocs ? true
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "slurp";
+-  version = "1.5.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "emersion";
+-    repo = "slurp";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-2M8f3kN6tihwKlUCp2Qowv5xD6Ufb71AURXqwQShlXI=";
+-  };
+-
+-  depsBuildBuild = [
+-    pkg-config
+-  ];
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    wayland-scanner
+-  ] ++ lib.optional buildDocs scdoc;
+-
+-  buildInputs = [
+-    cairo
+-    libxkbcommon
+-    wayland
+-    wayland-protocols
+-  ];
+-
+-  strictDeps = true;
+-
+-  mesonFlags = [ (lib.mesonEnable "man-pages" buildDocs) ];
+-
+-  meta = with lib; {
+-    changelog = "https://github.com/emersion/slurp/releases/tag/v${finalAttrs.version}";
+-    description = "Select a region in a Wayland compositor";
+-    inherit (wayland.meta) platforms;
+-    homepage = "https://github.com/emersion/slurp";
+-    license = licenses.mit;
+-    mainProgram = "slurp";
+-    maintainers = with maintainers; [ buffet nickcao ];
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce162c99e57e..79af2e3512d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4683,8 +4683,6 @@ with pkgs;
+ 
+   shotman = callPackage ../tools/wayland/shotman { };
+ 
+-  slurp = callPackage ../tools/wayland/slurp { };
+-
+   sway-unwrapped = callPackage ../by-name/sw/sway-unwrapped/package.nix {
+     wlroots = wlroots_0_17;
+   };

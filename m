@@ -1,54 +1,233 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] river: 0.3.1 -> 0.3.2
-Date: Tue, 21 May 2024 03:47:16 +0000
-Message-ID: <313295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] river: move to by-name
+Date: Tue, 21 May 2024 03:47:17 +0000
+Message-ID: <313295.patch.ee643da233c2@nixpkgs.nixlore.dev>
+In-Reply-To: <313295@nixpkgs.nixlore.dev>
+References: <313295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313295/commits/ee643da233c2e3f4a5cea4f25ee788069df3e436
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Mostly for zig 0.12 support.
-
-https://codeberg.org/river/river/releases/tag/v0.3.2
-
-Added update script. zon2nix is not currently working with zig 0.12,
-so will not work fully until resolved.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../window-managers/river/default.nix         | 93 -------------------
+ pkgs/by-name/ri/river/package.nix             | 93 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 93 insertions(+), 95 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/river/default.nix
+ create mode 100644 pkgs/by-name/ri/river/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313295
-base-commit: 5bd7f13726515d0623694b9aa1104b9d9330259c
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+deleted file mode 100644
+index 698d785a1911..000000000000
+--- a/pkgs/applications/window-managers/river/default.nix
++++ /dev/null
+@@ -1,93 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitea
+-, libGL
+-, libX11
+-, libevdev
+-, libinput
+-, libxkbcommon
+-, pixman
+-, pkg-config
+-, scdoc
+-, udev
+-, wayland
+-, wayland-protocols
+-, wlroots_0_17
+-, xwayland
+-, zig_0_11
+-, withManpages ? true
+-, xwaylandSupport ? true
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "river";
+-  version = "0.3.1";
+-
+-  outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
+-
+-  src = fetchFromGitea {
+-    domain = "codeberg.org";
+-    owner = "river";
+-    repo = "river";
+-    rev = "refs/tags/v${finalAttrs.version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-H/908/TP2uzJD1yH4mCXHvorY+4kAhzEkWn6nZGsyBg=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    wayland
+-    xwayland
+-    zig_0_11.hook
+-  ]
+-  ++ lib.optional withManpages scdoc;
+-
+-  buildInputs = [
+-    libGL
+-    libevdev
+-    libinput
+-    libxkbcommon
+-    pixman
+-    udev
+-    wayland-protocols
+-    wlroots_0_17
+-  ] ++ lib.optional xwaylandSupport libX11;
+-
+-  dontConfigure = true;
+-
+-  zigBuildFlags = lib.optional withManpages "-Dman-pages"
+-                  ++ lib.optional xwaylandSupport "-Dxwayland";
+-
+-  postInstall = ''
+-    install contrib/river.desktop -Dt $out/share/wayland-sessions
+-  '';
+-
+-  passthru.providedSessions = [ "river" ];
+-
+-  meta = {
+-    homepage = "https://codeberg.org/river/river";
+-    description = "A dynamic tiling wayland compositor";
+-    longDescription = ''
+-      River is a dynamic tiling Wayland compositor with flexible runtime
+-      configuration.
+-
+-      Its design goals are:
+-      - Simple and predictable behavior, river should be easy to use and have a
+-        low cognitive load.
+-      - Window management based on a stack of views and tags.
+-      - Dynamic layouts generated by external, user-written executables. A
+-        default rivertile layout generator is provided.
+-      - Scriptable configuration and control through a custom Wayland protocol
+-        and separate riverctl binary implementing it.
+-    '';
+-    changelog = "https://codeberg.org/river/river/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      adamcstephens
+-      moni
+-      rodrgz
+-    ];
+-    mainProgram = "river";
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
+new file mode 100644
+index 000000000000..698d785a1911
+--- /dev/null
++++ b/pkgs/by-name/ri/river/package.nix
+@@ -0,0 +1,93 @@
++{ lib
++, stdenv
++, fetchFromGitea
++, libGL
++, libX11
++, libevdev
++, libinput
++, libxkbcommon
++, pixman
++, pkg-config
++, scdoc
++, udev
++, wayland
++, wayland-protocols
++, wlroots_0_17
++, xwayland
++, zig_0_11
++, withManpages ? true
++, xwaylandSupport ? true
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "river";
++  version = "0.3.1";
++
++  outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "river";
++    repo = "river";
++    rev = "refs/tags/v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-H/908/TP2uzJD1yH4mCXHvorY+4kAhzEkWn6nZGsyBg=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    wayland
++    xwayland
++    zig_0_11.hook
++  ]
++  ++ lib.optional withManpages scdoc;
++
++  buildInputs = [
++    libGL
++    libevdev
++    libinput
++    libxkbcommon
++    pixman
++    udev
++    wayland-protocols
++    wlroots_0_17
++  ] ++ lib.optional xwaylandSupport libX11;
++
++  dontConfigure = true;
++
++  zigBuildFlags = lib.optional withManpages "-Dman-pages"
++                  ++ lib.optional xwaylandSupport "-Dxwayland";
++
++  postInstall = ''
++    install contrib/river.desktop -Dt $out/share/wayland-sessions
++  '';
++
++  passthru.providedSessions = [ "river" ];
++
++  meta = {
++    homepage = "https://codeberg.org/river/river";
++    description = "A dynamic tiling wayland compositor";
++    longDescription = ''
++      River is a dynamic tiling Wayland compositor with flexible runtime
++      configuration.
++
++      Its design goals are:
++      - Simple and predictable behavior, river should be easy to use and have a
++        low cognitive load.
++      - Window management based on a stack of views and tags.
++      - Dynamic layouts generated by external, user-written executables. A
++        default rivertile layout generator is provided.
++      - Scriptable configuration and control through a custom Wayland protocol
++        and separate riverctl binary implementing it.
++    '';
++    changelog = "https://codeberg.org/river/river/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      adamcstephens
++      moni
++      rodrgz
++    ];
++    mainProgram = "river";
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce162c99e57e..c7379f56a356 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6138,8 +6138,6 @@ with pkgs;
+ 
+   rex = callPackage ../tools/system/rex { };
+ 
+-  river = callPackage ../applications/window-managers/river { };
+-
+   rivercarro = callPackage ../applications/misc/rivercarro { };
+ 
+   river-luatile = callPackage ../applications/misc/river-luatile{ };

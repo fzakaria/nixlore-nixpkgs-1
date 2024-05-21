@@ -1,17 +1,38 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] nixos/snapper: Add peristentTimer option to config
-Date: Tue, 21 May 2024 11:44:52 +0000
-Message-ID: <312549.r2068395414@nixpkgs.nixlore.dev>
-In-Reply-To: <312549@nixpkgs.nixlore.dev>
-References: <312549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
+Date: Tue, 21 May 2024 11:50:22 +0000
+Message-ID: <312426.rc1608186204@nixpkgs.nixlore.dev>
+In-Reply-To: <312426.rc1606103135@nixpkgs.nixlore.dev>
+References: <312426@nixpkgs.nixlore.dev> <312426.rc1606103135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312549#pullrequestreview-2068395414
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#discussion_r1608186204
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/st/stackql/package.nix b/pkgs/by-name/st/stackql/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildShortCommitSHA=${src.rev}"
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildDate=2024-05-15T07:51:52Z" # date of commit hash
+> +    "-X stackql/internal/stackql/planbuilder.PlanCacheEnabled=true"
+> +  ];
+> +
+> +  # Don't run checks because of the following failure in sandbox
+> +  # --- FAIL: TestSelectComputeDisksOrderByCrtTmstpAsc (0.01s)
+> +  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+you can add 
+
+```
+  # -run and -skip accept regular expressions
+  checkFlags = [
+    "-skip=^TestSelectComputeDisksOrderByCrtTmstpAsc$"
+  ];
+```
+
+just to skip failing tests
+
+as per https://nixos.org/manual/nixpkgs/unstable/#sec-language-go

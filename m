@@ -1,20 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.walrus: fix python 3.12 build
-Date: Tue, 21 May 2024 10:46:47 +0000
-Message-ID: <312546.r2068275319@nixpkgs.nixlore.dev>
-In-Reply-To: <312546@nixpkgs.nixlore.dev>
-References: <312546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: Update bundled tree-sitter parsers
+Date: Tue, 21 May 2024 11:08:51 +0000
+Message-ID: <312312.c2122386569@nixpkgs.nixlore.dev>
+In-Reply-To: <312312@nixpkgs.nixlore.dev>
+References: <312312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312546#pullrequestreview-2068275319
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312312#issuecomment-2122386569
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks for your work!
-I'm waiting for the CI.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+@teto yeah spot on, it only fails with nightly, works with the latest stable v0.10.0 👍🏽

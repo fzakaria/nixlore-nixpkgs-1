@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.symengine: fix build
-Date: Tue, 21 May 2024 22:59:59 +0000
-Message-ID: <313188.merged.1716332399@nixpkgs.nixlore.dev>
-In-Reply-To: <313188@nixpkgs.nixlore.dev>
-References: <313188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] focuswriter: 1.8.7 -> 1.8.8
+Date: Tue, 21 May 2024 23:00:37 +0000
+Message-ID: <313399.r2069764750@nixpkgs.nixlore.dev>
+In-Reply-To: <313399@nixpkgs.nixlore.dev>
+References: <313399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313188
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313399#pullrequestreview-2069764750
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a33684e3cda37949bbec86192494811db260cc74.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

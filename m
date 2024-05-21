@@ -1,19 +1,23 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flyctl: 0.2.52 -> 0.2.55
-Date: Tue, 21 May 2024 00:06:25 +0000
-Message-ID: <313157.r2067237741@nixpkgs.nixlore.dev>
-In-Reply-To: <313157@nixpkgs.nixlore.dev>
-References: <313157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pycron: refactor and remove nose
+Date: Tue, 21 May 2024 00:09:41 +0000
+Message-ID: <313262.c2121464974@nixpkgs.nixlore.dev>
+In-Reply-To: <313262@nixpkgs.nixlore.dev>
+References: <313262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313157#pullrequestreview-2067237741
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313262#issuecomment-2121464974
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 313262` at afe46d21 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks!!
+  5 packages built successfully:
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+- opsdroid
+- python311Packages.mqtt2influxdb
+- python311Packages.pycron
+- python312Packages.mqtt2influxdb
+- python312Packages.pycron

@@ -1,24 +1,24 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvimpager: 0.12.0 -> 0.13.0
-Date: Tue, 21 May 2024 06:39:04 +0000
-Message-ID: <313251.c2121859134@nixpkgs.nixlore.dev>
-In-Reply-To: <313251@nixpkgs.nixlore.dev>
-References: <313251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.python-telegram-bot: 21.1.1 -> 21.2
+Date: Tue, 21 May 2024 06:42:16 +0000
+Message-ID: <313299.c2121863526@nixpkgs.nixlore.dev>
+In-Reply-To: <313299@nixpkgs.nixlore.dev>
+References: <313299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313251#issuecomment-2121859134
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313299#issuecomment-2121863526
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313251` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 313299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages blacklisted:
+  6 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- nvimpager
+- errbot
+- errbot.dist
+- python311Packages.python-telegram-bot
+- python311Packages.python-telegram-bot.dist
+- python312Packages.python-telegram-bot
+- python312Packages.python-telegram-bot.dist

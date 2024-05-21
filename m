@@ -1,19 +1,22 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 24.5.2 -> 24.5.4
-Date: Tue, 21 May 2024 07:07:55 +0000
-Message-ID: <313307.r2067719682@nixpkgs.nixlore.dev>
-In-Reply-To: <313307@nixpkgs.nixlore.dev>
-References: <313307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.sfepy: 2023.1 -> 2024.1
+Date: Tue, 21 May 2024 07:09:09 +0000
+Message-ID: <313314.c2121909747@nixpkgs.nixlore.dev>
+In-Reply-To: <313314@nixpkgs.nixlore.dev>
+References: <313314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313307#pullrequestreview-2067719682
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313314#issuecomment-2121909747
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 313314` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good to me!
+  4 packages marked as broken and skipped:
 
-Reviewed-by: pbek <pbek@users.noreply.github.com>
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist

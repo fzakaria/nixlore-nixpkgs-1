@@ -1,36 +1,30 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] remnote: 1.16.4 -> 1.16.18
-Date: Tue, 21 May 2024 22:39:47 +0000
-Message-ID: <313500.patch.19204e8958b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python312Packages.accelerate: disable test_dynamo_extract_model
+Date: Tue, 21 May 2024 22:39:48 +0000
+Message-ID: <313500.patch.2f4d61b7cc73@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/19204e8958b6d662261c846cfa64d3688086b60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/2f4d61b7cc73c7030810f6abd3149e84541ee9ec
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/remnote/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/accelerate/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
-index e903ca8de12d..f09a0181e71f 100644
---- a/pkgs/applications/misc/remnote/default.nix
-+++ b/pkgs/applications/misc/remnote/default.nix
-@@ -5,10 +5,10 @@
- }:
- let
-   pname = "remnote";
--  version = "1.16.4";
-+  version = "1.16.18";
-   src = fetchurl {
--    url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
--    hash = "sha256-dgbQ0cbPq7BSQ9VwwH6+GoAxb85HDxRixfjeDJBtOrg=";
-+    url = "https://download2.remnote.io/remnote-desktop2/RemNote-${version}.AppImage";
-+    hash = "sha256-ps7Rl1oA2QOPvO2XeCY8DrWtCV9WPlX9jbhypz2ZARA=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+index 9c3cf1171dca..eb02220e5035 100644
+--- a/pkgs/development/python-modules/accelerate/default.nix
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -88,6 +88,7 @@ buildPythonPackage rec {
+     ++ lib.optionals (pythonAtLeast "3.12") [
+       # RuntimeError: Dynamo is not supported on Python 3.12+
+       "test_convert_to_fp32"
++      "test_dynamo_extract_model"
+       "test_send_to_device_compiles"
+     ]
+     ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [

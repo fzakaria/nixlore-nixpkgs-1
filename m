@@ -1,29 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raylib-python-cffi: init at 5.0.0.2, physac: init at 2.5-unstable-2024-05-21, raygui: init at 4.0-unstable-2024-05-21
-Date: Tue, 21 May 2024 05:44:37 +0000
-Message-ID: <313278.rc1607660791@nixpkgs.nixlore.dev>
-In-Reply-To: <313278.patch.f192a3fe9590@nixpkgs.nixlore.dev>
-References: <313278@nixpkgs.nixlore.dev> <313278.patch.f192a3fe9590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stats: format with nixfmt-rfc-style; stats: refactor updateScript; stats: remove with lib; from meta; stats: sort meta alphabetically; stats: 2.10.13 -> 2.10.14;
+Date: Tue, 21 May 2024 05:44:59 +0000
+Message-ID: <313217.merged.1716270299@nixpkgs.nixlore.dev>
+In-Reply-To: <313217@nixpkgs.nixlore.dev>
+References: <313217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278#discussion_r1607660791
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313217
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/physac/package.nix b/pkgs/by-name/ph/physac/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  stdenvNoCC,
-> +  fetchFromGitHub,
-> +  lib
-> +}:
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  name = "physac";
-> +  version = "2.5-unstable-2024-05-21";
-
-```suggestion
-  version = "2.5-unstable-2023-12-11";
-```
+Merged into master as f8baae5344c85bb0e11485712cbd08388b75abb8.

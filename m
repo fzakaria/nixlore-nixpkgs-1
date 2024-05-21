@@ -1,73 +1,106 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.cov-core: remove
-Date: Tue, 21 May 2024 20:23:21 +0000
-Message-ID: <313476.patch.2738a78e19ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.pylti: remove
+Date: Tue, 21 May 2024 20:23:22 +0000
+Message-ID: <313476.patch.33916ed7b1fd@nixpkgs.nixlore.dev>
 In-Reply-To: <313476@nixpkgs.nixlore.dev>
 References: <313476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313476/commits/2738a78e19ef5f5f5abc8d4b5d7882821bdc263a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313476/commits/33916ed7b1fd0cee9080bc8b8928ee2055752be1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was archived and unmaintained since 2014
+pylti has been removed because it is unmaintained since 2019
 ---
- .../python-modules/cov-core/default.nix        | 18 ------------------
- pkgs/top-level/python-aliases.nix              |  3 ++-
- pkgs/top-level/python-packages.nix             |  2 --
- 3 files changed, 2 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/development/python-modules/cov-core/default.nix
+ .../python-modules/pylti/default.nix          | 53 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pylti/default.nix
 
-diff --git a/pkgs/development/python-modules/cov-core/default.nix b/pkgs/development/python-modules/cov-core/default.nix
+diff --git a/pkgs/development/python-modules/pylti/default.nix b/pkgs/development/python-modules/pylti/default.nix
 deleted file mode 100644
-index 6a4610fc447c..000000000000
---- a/pkgs/development/python-modules/cov-core/default.nix
+index a4f4abcb7304..000000000000
+--- a/pkgs/development/python-modules/pylti/default.nix
 +++ /dev/null
-@@ -1,18 +0,0 @@
--{ lib, buildPythonPackage, fetchPypi, coverage }:
+@@ -1,53 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, httplib2
+-, oauth
+-, oauth2
+-, semantic-version
+-, flask
+-, httpretty
+-, oauthlib
+-, pyflakes
+-, pytest
+-, pytestcache
+-, pytest-cov
+-, cov-core
+-, pytest-flakes
+-, sphinx
+-, mock
+-, chalice
+-, isPy27
+-}:
 -
 -buildPythonPackage rec {
--  pname = "cov-core";
--  version = "1.15.0";
+-  pname = "pylti";
+-  version = "0.7.0";
 -  format = "setuptools";
 -
+-  disabled = !isPy27;
+-
+-  # There is no need to fix mock. https://github.com/mitodl/pylti/pull/48
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "mock==1.0.1" "mock"
+-  '';
+-
+-  propagatedBuildInputs = [ httplib2 oauth oauth2 semantic-version ];
+-  nativeCheckInputs = [
+-    flask httpretty oauthlib pyflakes pytest pytestcache pytest-cov cov-core
+-    pytest-flakes sphinx mock chalice
+-  ];
+-
 -  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0k3np9ymh06yv1ib96sb6wfsxjkqhmik8qfsn119vnhga9ywc52a";
+-    pname = "PyLTI";
+-    inherit version;
+-    sha256 = "80938a235b1ab390f6889a95237d087ea7adde5cc50fcae9c80c49898e8ee78e";
 -  };
 -
--  propagatedBuildInputs = [ coverage ];
--
--  meta = with lib; {
--    description = "Plugin core for use by pytest-cov, nose-cov and nose2-cov";
+-  meta = {
+-    description = "Implementation of IMS LTI interface that works with edX";
+-    homepage = "https://github.com/mitodl/pylti";
+-    license = lib.licenses.bsdOriginal;
+-    maintainers = with lib.maintainers; [ layus ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9e82a642cdff..693c4512c0eb 100644
+index 693c4512c0eb..a777dfb59707 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -93,7 +93,8 @@ mapAliases ({
-   CommonMark = commonmark; # added 2023-02-1
-   ConfigArgParse = configargparse; # added 2021-03-18
-   coronavirus = throw "coronavirus was removed, because the source is not providing the data anymore."; # added 2023-05-04
--  covCore = cov-core; # added 2024-01-03
-+  covCore = throw "covCore was renamed to cov-core and subsequently removed since it has ben unmaintained since 2014"; # added 2024-05-20
-+  cov-core = throw "cov-core has been removed, it was archived and unmaintained since 2014"; # added 2024-05-21
-   cozy = throw "cozy was removed because it was not actually https://pypi.org/project/Cozy/."; # added 2022-01-14
-   cryptacular = throw "cryptacular was removed, because it was disabled on all python version since 3.6 and last updated in 2021"; # Added 2024-05-13
-   cryptography_vectors = "cryptography_vectors is no longer exposed in python*Packages because it is used for testing cryptography only."; # Added 2022-03-23
+@@ -363,6 +363,7 @@ mapAliases ({
+   pyhs100 = throw "pyhs100 has been removed in favor of python-kasa."; # added 2024-01-05
+   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
+   PyLD = pyld; # added 2022-06-22
++  pylti = throw "pylti has been removed because it is unmaintained since 2019"; # added 2024-05-21
+   pymaging = throw "pymaging has been removed because it has not been maintained for 10 years and has been archived."; # added 2023-11-04
+   pymaging_png = throw "pymaging_png has been removed because it has not been maintained for 10 years and has been archived."; # added 2023-11-04
+   pymatgen-lammps = throw "pymatgen-lammps has been removed because it is unmaintained and broken"; # added 2023-06-20
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 967317d22bbd..12e32abc82f8 100644
+index 12e32abc82f8..27068a3122c5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2494,8 +2494,6 @@ self: super: with self; {
+@@ -11291,8 +11291,6 @@ self: super: with self; {
  
-   courlan = callPackage ../development/python-modules/courlan { };
+   pylpsd = callPackage ../development/python-modules/pylpsd { };
  
--  cov-core = callPackage ../development/python-modules/cov-core { };
+-  pylti = callPackage ../development/python-modules/pylti { };
 -
-   coverage = callPackage ../development/python-modules/coverage { };
+   pylutron = callPackage ../development/python-modules/pylutron { };
  
-   coveralls = callPackage ../development/python-modules/coveralls { };
+   pylutron-caseta = callPackage ../development/python-modules/pylutron-caseta { };

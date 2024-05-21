@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jiricmi" <jiricmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-wot: init at 0.11.0
-Date: Tue, 21 May 2024 21:17:08 +0000
-Message-ID: <313490.rc1608963242@nixpkgs.nixlore.dev>
-In-Reply-To: <313490.patch.f46a91f2d503@nixpkgs.nixlore.dev>
-References: <313490@nixpkgs.nixlore.dev> <313490.patch.f46a91f2d503@nixpkgs.nixlore.dev>
+Subject: Re: Connect Monero wallet with Trezor safe 3
+Date: Tue, 21 May 2024 21:17:15 +0000
+Message-ID: <313470.c2123458272@nixpkgs.nixlore.dev>
+In-Reply-To: <313470@nixpkgs.nixlore.dev>
+References: <313470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313490#discussion_r1608963242
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313470#issuecomment-2123458272
+X-GitHub-Login: jiricmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    repo = "sequoia-wot";
-> +    rev = "v${version}";
-> +    hash = "sha256-qSf2uESsMGUEvAiRefpwxHKyizbq5Sst3SpjKaMIWTQ=";
-> +  };
-> +
-> +  cargoPatches = [
-> +    ./01-cargo-lock.patch
-> +    ./02-cargo-toml.patch
-
-Why are these needed?
+Yes it shows device correctly. I am able to connect via trezor-suite and feather wallet to trezor device.

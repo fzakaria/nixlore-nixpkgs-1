@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] frequest: fix desktop icon name
-Date: Tue, 21 May 2024 20:22:20 +0000
-Message-ID: <312920.rc1608909279@nixpkgs.nixlore.dev>
-In-Reply-To: <312920.patch.d0b377f5ab88@nixpkgs.nixlore.dev>
-References: <312920@nixpkgs.nixlore.dev> <312920.patch.d0b377f5ab88@nixpkgs.nixlore.dev>
+Date: Tue, 21 May 2024 20:32:46 +0000
+Message-ID: <312920.rc1608919398@nixpkgs.nixlore.dev>
+In-Reply-To: <312920.rc1608909279@nixpkgs.nixlore.dev>
+References: <312920@nixpkgs.nixlore.dev> <312920.rc1608909279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312920#discussion_r1608909279
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312920#discussion_r1608919398
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    # TODO: Remove once a version a new version is delivered.
 
-This is not phrased well. I also wouldn't use the `TODO` prefix. However it's still understandable what is the purpose of the comment, so I'll merge this if CI will be green before you'll push a fix.
+Should be better now.

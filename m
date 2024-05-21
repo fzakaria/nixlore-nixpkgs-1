@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnutls: 3.8.4 -> 3.8.5 causes issues with openconnect vpns
-Date: Tue, 21 May 2024 21:40:54 +0000
-Message-ID: <313421.closed.1716327654@nixpkgs.nixlore.dev>
-In-Reply-To: <313421@nixpkgs.nixlore.dev>
-References: <313421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.8.3 -> 4.10.1
+Date: Tue, 21 May 2024 21:42:26 +0000
+Message-ID: <313297.closed.1716327746@nixpkgs.nixlore.dev>
+In-Reply-To: <313297@nixpkgs.nixlore.dev>
+References: <313297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313421
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313297
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

@@ -1,47 +1,63 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atlas: 0.22.0 -> 0.23.0
-Date: Tue, 21 May 2024 14:30:37 +0000
-Message-ID: <313413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlas: 0.22.0 -> 0.23.0
+Date: Tue, 21 May 2024 14:30:38 +0000
+Message-ID: <313413.patch.a5e96ca13b23@nixpkgs.nixlore.dev>
+In-Reply-To: <313413@nixpkgs.nixlore.dev>
+References: <313413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313413/commits/a5e96ca13b2398618fe32e5b86f91bd327a807e4
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/database/atlas/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                   | 4 +---
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313413
-base-commit: d36cb226a5ad228d1e6a7f2e3d635964d4193772
+diff --git a/pkgs/development/tools/database/atlas/default.nix b/pkgs/development/tools/database/atlas/default.nix
+index 8fc770f92cd7..a46ba0255924 100644
+--- a/pkgs/development/tools/database/atlas/default.nix
++++ b/pkgs/development/tools/database/atlas/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "atlas";
+-  version = "0.22.0";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ariga";
+     repo = "atlas";
+     rev = "v${version}";
+-    hash = "sha256-NsSDNeciHwlc7LZmuTOzoLNVsjAE+4YGThD/omMbjaE=";
++    hash = "sha256-eMYr+U95+xym7PZ02OmZbDG7g/kxE1Nojp3mZM6mf9Q=";
+   };
+ 
+   modRoot = "cmd/atlas";
+@@ -40,7 +40,7 @@ buildGoModule rec {
+     homepage = "https://atlasgo.io/";
+     changelog = "https://github.com/ariga/atlas/releases/tag/v${version}";
+     license = licenses.asl20;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ aaronjheng ];
+     mainProgram = "atlas";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f10e3fb6c2a0..28bb2e183363 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4140,9 +4140,7 @@ with pkgs;
+ 
+   atftp = callPackage ../tools/networking/atftp { };
+ 
+-  atlas = callPackage ../development/tools/database/atlas {
+-    buildGoModule = buildGo122Module;
+-  };
++  atlas = callPackage ../development/tools/database/atlas { };
+ 
+   authoscope = callPackage ../tools/security/authoscope {
+     inherit (darwin.apple_sdk.frameworks) Security;

@@ -1,25 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highlight-pointer: init at 1.1.3
-Date: Tue, 21 May 2024 19:06:38 +0000
-Message-ID: <312321.r2069432861@nixpkgs.nixlore.dev>
-In-Reply-To: <312321@nixpkgs.nixlore.dev>
-References: <312321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pybrowserid: Fix on Darwin
+Date: Tue, 21 May 2024 19:37:10 +0000
+Message-ID: <312364.c2123314177@nixpkgs.nixlore.dev>
+In-Reply-To: <312364@nixpkgs.nixlore.dev>
+References: <312364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312321#pullrequestreview-2069432861
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312364#issuecomment-2123314177
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Builds and works well! One tiny nitpick
-
----
-
-Result of `nixpkgs-review pr 312321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- highlight-pointer
+Where does this patch come from? If you wrote it yourself, please submit it upstream. If it's from upstream, please use `fetchpatch` to get it instead. We try to avoid keeping patches in-repo if at all possible.

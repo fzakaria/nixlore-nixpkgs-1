@@ -1,17 +1,19 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs/kde-pim: init
-Date: Tue, 21 May 2024 02:04:00 +0000
-Message-ID: <299599.r2067340059@nixpkgs.nixlore.dev>
-In-Reply-To: <299599@nixpkgs.nixlore.dev>
-References: <299599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] wivrn: init at 0.15
+Date: Tue, 21 May 2024 15:18:33 +0000
+Message-ID: <299830.r2068936899@nixpkgs.nixlore.dev>
+In-Reply-To: <299830@nixpkgs.nixlore.dev>
+References: <299830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299599#pullrequestreview-2067340059
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#pullrequestreview-2068936899
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Redhawk18 <Redhawk18@users.noreply.github.com>
+Diff LGTM
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

@@ -1,19 +1,21 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "PriceHiller" <PriceHiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/stalwart-mail: Add test for server version >= 0.7
-Date: Tue, 21 May 2024 14:28:58 +0000
-Message-ID: <313096.r2068808211@nixpkgs.nixlore.dev>
-In-Reply-To: <313096@nixpkgs.nixlore.dev>
-References: <313096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "neovim: 0.9.5 -> 0.10.0"
+Date: Tue, 21 May 2024 14:29:29 +0000
+Message-ID: <313359.c2122770721@nixpkgs.nixlore.dev>
+In-Reply-To: <313359@nixpkgs.nixlore.dev>
+References: <313359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313096#pullrequestreview-2068808211
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313359#issuecomment-2122770721
+X-GitHub-Login: PriceHiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@RaitoBezarius 
 
-Beside the remark about the new default for the local public suffixes list, looks good to me :+1:
+Not sure that I have perms to push onto your PR -- feel free to incorporate my revert commit seperate from me or point me to what I need to do to get those perms.
 
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+Thanks 🙂.
+
+I'll likewise track for the next release cycle to update Neovide.

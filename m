@@ -1,19 +1,19 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: 3.2.7 -> 3.2.8
-Date: Tue, 21 May 2024 19:00:18 +0000
-Message-ID: <313435.c2123260101@nixpkgs.nixlore.dev>
-In-Reply-To: <313435@nixpkgs.nixlore.dev>
-References: <313435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnupg: remove dead code
+Date: Tue, 21 May 2024 19:08:21 +0000
+Message-ID: <313456.r2069436873@nixpkgs.nixlore.dev>
+In-Reply-To: <313456@nixpkgs.nixlore.dev>
+References: <313456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313435#issuecomment-2123260101
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313456#pullrequestreview-2069436873
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- qq
+Reviewed-by: dawidd6 <dawidd6@users.noreply.github.com>

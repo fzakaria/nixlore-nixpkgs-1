@@ -1,15 +1,19 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.8.3 -> 4.10.1
-Date: Tue, 21 May 2024 22:22:41 +0000
-Message-ID: <313499.c2123532554@nixpkgs.nixlore.dev>
-In-Reply-To: <313499@nixpkgs.nixlore.dev>
-References: <313499@nixpkgs.nixlore.dev>
+Subject: Re: Don't copy nginx/httpd vhost options to service modules using nginx
+Date: Tue, 21 May 2024 22:22:54 +0000
+Message-ID: <313412.c2123532757@nixpkgs.nixlore.dev>
+In-Reply-To: <313412@nixpkgs.nixlore.dev>
+References: <313412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313499#issuecomment-2123532554
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313412#issuecomment-2123532757
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces https://github.com/NixOS/nixpkgs/pull/313297
+sounds good @Ma27 
+
+i especially agree strongly with the comments about documentation!
+
+thanks for making this issue

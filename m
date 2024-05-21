@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_edge: 24.5.2 -> 24.5.3
-Date: Tue, 21 May 2024 22:17:35 +0000
-Message-ID: <313197.merged.1716329855@nixpkgs.nixlore.dev>
-In-Reply-To: <313197@nixpkgs.nixlore.dev>
-References: <313197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenv: 1.11.0 -> 1.11.2
+Date: Tue, 21 May 2024 22:17:58 +0000
+Message-ID: <313191.r2069720247@nixpkgs.nixlore.dev>
+In-Reply-To: <313191@nixpkgs.nixlore.dev>
+References: <313191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313191#pullrequestreview-2069720247
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4abe5f8c12fa4046150bb333e4b69e96e684f3cd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

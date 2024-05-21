@@ -1,65 +1,27 @@
-From: "Kai Norman Clasen" <k.clasen@protonmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] immich-go: refactor linker data
-Date: Tue, 21 May 2024 05:54:33 +0000
-Message-ID: <313310.patch.5616e55b1722@nixpkgs.nixlore.dev>
-In-Reply-To: <313310@nixpkgs.nixlore.dev>
-References: <313310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raylib-python-cffi: init at 5.0.0.2, physac: init at 2.5-unstable-2024-05-21, raygui: init at 4.0-unstable-2024-05-21
+Date: Tue, 21 May 2024 05:55:57 +0000
+Message-ID: <313278.rc1607684123@nixpkgs.nixlore.dev>
+In-Reply-To: <313278.patch.f192a3fe9590@nixpkgs.nixlore.dev>
+References: <313278@nixpkgs.nixlore.dev> <313278.patch.f192a3fe9590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313310/commits/5616e55b1722235f2db1720c6b7cfd40285edfb5
-X-GitHub-Login: kai-tub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278#discussion_r1607684123
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow upstream more closely and set `commit` and `date` metadata to
-avoid confusion.
+> diff --git a/pkgs/by-name/ph/physac/package.nix b/pkgs/by-name/ph/physac/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    owner = "victorfisac";
+> +    repo = "Physac";
+> +    rev = "29d9fc06860b54571a02402fff6fa8572d19bd12";
+> +    hash = "sha256-PTlV1tT0axQbmGmJ7JD1n6wmbIxUdu7xho78EO0HNNk=";
+> +  };
+> +
+> +  dontBuild = true;
+> +  installPhase = ''
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- pkgs/by-name/im/immich-go/package.nix | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index 097df465ba92..439c4768ea15 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -7,7 +7,21 @@ buildGoModule rec {
-     owner = "simulot";
-     repo = "immich-go";
-     rev = "${version}";
--    hash = "sha256-TibDbA4rrr9+WmKAyd3CQ0lxFFv3v/A2HO6Iu66mgFM=";
-+    hash = "sha256-5dgEyg55ffJLH8zxp6mFVsUqAzyPnY18XnX+jMethUc=";
-+
-+    # Inspired by: https://github.com/NixOS/nixpkgs/blob/f2d7a289c5a5ece8521dd082b81ac7e4a57c2c5c/pkgs/applications/graphics/pdfcpu/default.nix#L20-L32
-+    # The intention here is to write the information into files in the `src`'s
-+    # `$out`, and use them later in other phases (in this case `preBuild`).
-+    # In order to keep determinism, we also delete the `.git` directory
-+    # afterwards, imitating the default behavior of `leaveDotGit = false`.
-+    # More info about git log format can be found at `git-log(1)` manpage.
-+    leaveDotGit = true;
-+    postFetch = ''
-+      cd "$out"
-+      git log -1 --pretty=%H > "COMMIT"
-+      git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > "SOURCE_DATE"
-+      rm -rf ".git"
-+    '';
-   };
- 
-   vendorHash = "sha256-nOJJz5KEXqxl3tP1Q12Cb/fugtxR67RjzH6khKg3ppE=";
-@@ -19,10 +33,13 @@ buildGoModule rec {
-     "-w"
-     "-extldflags=-static"
-     "-X main.version=${version}"
--    "-X main.commit=${version}"
--    "-X main.date=unknown"
-   ];
- 
-+  preBuild = ''
-+    ldflags+=" -X main.commit=$(cat COMMIT)"
-+    ldflags+=" -X main.date=$(cat SOURCE_DATE)"
-+  '';
-+
-   passthru = {
-     updateScript = nix-update-script { };
-     tests.versionTest = testers.testVersion {
+Please add `runHook preInstall` and `postInstall`.

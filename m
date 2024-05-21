@@ -1,79 +1,238 @@
-From: "Jan van Esdonk" <jan+dev@vanesdonk.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pypdf: 4.1.0 -> 4.2.0
-Date: Tue, 21 May 2024 20:43:03 +0000
-Message-ID: <313482.patch.ace68ebaccbe@nixpkgs.nixlore.dev>
-In-Reply-To: <313482@nixpkgs.nixlore.dev>
-References: <313482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.huggingface-hub: 0.23.0 -> 0.23.1, python311Packages.transformers: 4.41.0 -> 4.41.1
+Date: Tue, 21 May 2024 20:43:16 +0000
+Message-ID: <313480.c2123410023@nixpkgs.nixlore.dev>
+In-Reply-To: <313480@nixpkgs.nixlore.dev>
+References: <313480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313482/commits/ace68ebaccbe5806616900f40e1b15825e5a8ea5
-X-GitHub-Login: javaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313480#issuecomment-2123410023
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pypdf/default.nix          | 23 +++----------------
- 1 file changed, 3 insertions(+), 20 deletions(-)
+Result of `nixpkgs-review pr 313480` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index c8e89bb74b36..376e655b2608 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch2,
-   pythonOlder,
- 
-   # build-system
-@@ -28,7 +27,7 @@
- 
- buildPythonPackage rec {
-   pname = "pypdf";
--  version = "4.1.0";
-+  version = "4.2.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-@@ -37,18 +36,9 @@ buildPythonPackage rec {
-     rev = "refs/tags/${version}";
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-Z3flDC102FwEaNtef0YAfmAFSxpimQNyxt9tRfpKueg=";
-+    hash = "sha256-ksLpxfRxrNVXezF0VjbAqadpF6bv/SAOOnCKabhugo0=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      # add missing test marker on networked test
--      url = "https://github.com/py-pdf/pypdf/commit/f43268734a529d4098e6258bf346148fd24c54f0.patch";
--      includes = [ "tests/test_generic.py" ];
--      hash = "sha256-Ow32UB4crs3OgT+AmA9TNmcO5Y9SoSahybzD3AmWmVk=";
--    })
--  ];
--
-   outputs = [
-     "out"
-     "doc"
-@@ -90,18 +80,11 @@ buildPythonPackage rec {
-     "'not enable_socket'"
-   ];
- 
--  disabledTests = [
--    # requires fpdf2 which we don't package yet
--    "test_compression"
--    # infinite recursion when including fpdf2
--    "test_merging_many_temporary_files"
--  ];
--
-   meta = with lib; {
-     description = "A pure-python PDF library capable of splitting, merging, cropping, and transforming the pages of PDF files";
-     homepage = "https://github.com/py-pdf/pypdf";
-     changelog = "https://github.com/py-pdf/pypdf/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ javaes ];
-   };
- }
+  220 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- libretranslate
+- libretranslate.dist
+- open-interpreter
+- open-interpreter.dist
+- pentestgpt
+- pentestgpt.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.anthropic
+- python311Packages.anthropic.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.datasets
+- python311Packages.datasets.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.effdet
+- python311Packages.effdet.dist
+- python311Packages.evaluate
+- python311Packages.evaluate.dist
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python311Packages.huggingface-hub
+- python311Packages.huggingface-hub.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.manga-ocr
+- python311Packages.manga-ocr.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.speechbrain
+- python311Packages.speechbrain.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.timm
+- python311Packages.timm.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.tokenizers
+- python311Packages.tokenizers.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.anthropic
+- python312Packages.anthropic.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.datasets
+- python312Packages.datasets.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.effdet
+- python312Packages.effdet.dist
+- python312Packages.evaluate
+- python312Packages.evaluate.dist
+- python312Packages.farm-haystack
+- python312Packages.farm-haystack.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.huggingface-hub
+- python312Packages.huggingface-hub.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.speechbrain
+- python312Packages.speechbrain.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.timm
+- python312Packages.timm.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- rclip
+- rclip.dist
+- shell-gpt
+- shell-gpt.dist
+- tts
+- tts.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

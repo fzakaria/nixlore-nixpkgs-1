@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jonochang" <jonochang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sword: 1.8.1 -> 1.9.0
-Date: Tue, 21 May 2024 12:50:32 +0000
-Message-ID: <312310.merged.1716295832@nixpkgs.nixlore.dev>
-In-Reply-To: <312310@nixpkgs.nixlore.dev>
-References: <312310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
+Date: Tue, 21 May 2024 12:53:03 +0000
+Message-ID: <312426.rc1608276758@nixpkgs.nixlore.dev>
+In-Reply-To: <312426.rc1606103135@nixpkgs.nixlore.dev>
+References: <312426@nixpkgs.nixlore.dev> <312426.rc1606103135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312310
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#discussion_r1608276758
+X-GitHub-Login: jonochang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6fb3a6b97eaf078091dbdc69e719456227ae994.
+> diff --git a/pkgs/by-name/st/stackql/package.nix b/pkgs/by-name/st/stackql/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildShortCommitSHA=${src.rev}"
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildDate=2024-05-15T07:51:52Z" # date of commit hash
+> +    "-X stackql/internal/stackql/planbuilder.PlanCacheEnabled=true"
+> +  ];
+> +
+> +  # Don't run checks because of the following failure in sandbox
+> +  # --- FAIL: TestSelectComputeDisksOrderByCrtTmstpAsc (0.01s)
+> +  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+
+skipped all known network tests

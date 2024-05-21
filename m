@@ -1,41 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python312Packages.homeassistant-stubs: 2024.5.4 -> 2024.5.5
-Date: Tue, 21 May 2024 22:39:01 +0000
-Message-ID: <313500.patch.9e4303364d21@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] tflint-plugins.tflint-ruleset-google: 0.28.0 -> 0.29.0
+Date: Tue, 21 May 2024 22:39:02 +0000
+Message-ID: <313500.patch.8721550e98d4@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/9e4303364d21123122c2cbb0b72b57a3e616044c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/8721550e98d4982444ce1d6497f697fcab9e724d
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.5.5
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/analysis/tflint-plugins/tflint-ruleset-google.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 6587cda515dc..dd7cc66e01e8 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
+index 5dd442928060..5fa8efd23a1c 100644
+--- a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
++++ b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
+@@ -5,16 +5,16 @@
  
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.5.4";
-+  version = "2024.5.5";
-   format = "pyproject";
+ buildGoModule rec {
+   pname = "tflint-ruleset-google";
+-  version = "0.28.0";
++  version = "0.29.0";
  
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wW3qRXdT3FmAj5bOBzBmrD97o/pONowi7F0Cbj6ndLg=";
-+    hash = "sha256-lZuP6DL9nuc5md2vDVGucOE8MrQOg7QHx5vYPuvFw50=";
+   src = fetchFromGitHub {
+     owner = "terraform-linters";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-9/JCpT7zwuT8Tf8Pa2cj/pVlowFbQ8kv2XPvwJf/b10=";
++    hash = "sha256-cflmuvILMJX7jsz6OKPcaN/KezvWiqiv20Sw4vJ/mUk=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-mh8RXD+RD8juhSY2jWGsmwqAnnudIZIZmq8JjHh/eNQ=";
++  vendorHash = "sha256-xxSOjnzqESCOWtXsAGuTwVEoinvBNuJFaxDrIVc1O08=";
+ 
+   # upstream Makefile also does a go test $(go list ./... | grep -v integration)
+   preCheck = ''

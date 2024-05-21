@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raylib-python-cffi: init at 5.0.0.2, physac: init at 2.5-unstable-2024-05-21, raygui: init at 4.0-unstable-2024-05-21
-Date: Tue, 21 May 2024 06:05:52 +0000
-Message-ID: <313278.rc1607692326@nixpkgs.nixlore.dev>
-In-Reply-To: <313278.patch.7d0aaba0cddc@nixpkgs.nixlore.dev>
-References: <313278@nixpkgs.nixlore.dev> <313278.patch.7d0aaba0cddc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.1.44 -> 0.1.45
+Date: Tue, 21 May 2024 06:08:10 +0000
+Message-ID: <313257.merged.1716271690@nixpkgs.nixlore.dev>
+In-Reply-To: <313257@nixpkgs.nixlore.dev>
+References: <313257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278#discussion_r1607692326
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313257
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/raylib-python-cffi/default.nix b/pkgs/development/python-modules/raylib-python-cffi/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  buildInputs = [
-> +    glfw
-> +    libffi
-> +    raylib
-> +    physac
-> +    raygui
-> +  ];
-> +
-
-Could you add `pythonImportsCheck` for a simple check?
+Merged into master as 9e7f9b8cc5a7410dc3cc602291cece6e939eb32a.

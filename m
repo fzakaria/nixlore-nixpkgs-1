@@ -1,47 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.nanoleaf: refactor
-Date: Tue, 21 May 2024 20:55:20 +0000
-Message-ID: <313486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.nanoleaf: refactor
+Date: Tue, 21 May 2024 20:55:21 +0000
+Message-ID: <313486.patch.c1db7c115783@nixpkgs.nixlore.dev>
+In-Reply-To: <313486@nixpkgs.nixlore.dev>
+References: <313486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313486/commits/c1db7c1157839a308329b62d2736f7857bbcafe5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/nanoleaf/default.nix       | 35 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313486
-base-commit: f8e65ee71a6dd3decff8b23e19ef7156449403ba
+diff --git a/pkgs/development/python-modules/nanoleaf/default.nix b/pkgs/development/python-modules/nanoleaf/default.nix
+index a77998c994c5..86ac6ba900f7 100644
+--- a/pkgs/development/python-modules/nanoleaf/default.nix
++++ b/pkgs/development/python-modules/nanoleaf/default.nix
+@@ -1,25 +1,48 @@
+-{ lib, buildPythonPackage, fetchPypi, requests }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, requests
++, setuptools
++}:
+ 
+ buildPythonPackage rec {
+   pname = "nanoleaf";
+   version = "0.4.1";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "17dmxibfjmwnrs6ng5cmvfis3cv6iw267xb8n1pijy15y9dz0s8s";
++    hash = "sha256-GmnwW/IleBlvsGj1YwSPZrOho9uVlWeNzpZX6VbstZ0=";
+   };
+ 
+   prePatch = ''
+     sed -i '/^gitVersion =/d' setup.py
+-    substituteInPlace setup.py --replace 'gitVersion' '"${version}"'
++    substituteInPlace setup.py \
++      --replace-fail 'gitVersion' '"${version}"'
+   '';
+ 
+-  propagatedBuildInputs = [ requests ];
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    requests
++  ];
++
++  # Module has no test
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "nanoleaf"
++  ];
+ 
+   meta = with lib; {
+-    description = "A python interface for Nanoleaf Aurora lighting";
++    description = "Module for interacting with Nanoleaf Aurora lighting";
+     homepage = "https://github.com/software-2/nanoleaf";
++    changelog = "https://github.com/software-2/nanoleaf/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
+   };

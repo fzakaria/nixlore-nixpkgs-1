@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.10.0 -> 7.12.2
-Date: Tue, 21 May 2024 14:08:26 +0000
-Message-ID: <312447.c2122726095@nixpkgs.nixlore.dev>
-In-Reply-To: <312447@nixpkgs.nixlore.dev>
-References: <312447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amarok: 2.9.71 -> 3.0.0
+Date: Tue, 21 May 2024 14:48:08 +0000
+Message-ID: <312550.rc1608468663@nixpkgs.nixlore.dev>
+In-Reply-To: <312550.rc1607868859@nixpkgs.nixlore.dev>
+References: <312550@nixpkgs.nixlore.dev> <312550.rc1607868859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312447#issuecomment-2122726095
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312550#discussion_r1608468663
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/amarok/default.nix b/pkgs/applications/audio/amarok/default.nix
+> @@ -1,23 +1,26 @@
+> [...]
+>    src = fetchurl {
+> -    url = "mirror://kde/unstable/${pname}/${version}/${pname}-${version}.tar.xz";
+> -    sha256 = "0kz8wixjmy4yxq2gk11ybswryxb6alfymd3bzcar9xinscllhh3a";
+> +    url =
+> +      let name = finalAttrs.pname;
+> +          version = finalAttrs.version;
+> +      in "mirror://kde/stable/${name}/${version}/${name}-${version}.tar.xz";
+> +    sha256 = "sha256-FKh2eDBfrXagodrKVVpndf+mQuXrvMzs2R9JcJOZLBw=";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1666
+Done.

@@ -1,15 +1,17 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/loki: Added Loki scalable deployment mode testcase
-Date: Tue, 21 May 2024 10:35:41 +0000
-Message-ID: <313189.c2122316048@nixpkgs.nixlore.dev>
-In-Reply-To: <313189@nixpkgs.nixlore.dev>
-References: <313189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "neovim: 0.9.5 -> 0.10.0"
+Date: Tue, 21 May 2024 10:37:57 +0000
+Message-ID: <313359.c2122319849@nixpkgs.nixlore.dev>
+In-Reply-To: <313359@nixpkgs.nixlore.dev>
+References: <313359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313189#issuecomment-2122316048
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313359#issuecomment-2122319849
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@willibutz @globin @mmahut @emilylange This one should be ready to go.
+I guess we need to revert these related PRs.
+https://github.com/NixOS/nixpkgs/pull/312312 @bew
+https://github.com/NixOS/nixpkgs/pull/312630 @PriceHiller

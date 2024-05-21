@@ -1,22 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppman: init at 0.5.7
-Date: Tue, 21 May 2024 19:47:20 +0000
-Message-ID: <311178.r2069495680@nixpkgs.nixlore.dev>
-In-Reply-To: <311178@nixpkgs.nixlore.dev>
-References: <311178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] go_1_21: 1.21.9 -> 1.21.10
+Date: Tue, 21 May 2024 20:10:01 +0000
+Message-ID: <311312.c2123362275@nixpkgs.nixlore.dev>
+In-Reply-To: <311312@nixpkgs.nixlore.dev>
+References: <311312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311178#pullrequestreview-2069495680
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311312#issuecomment-2123362275
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Result of `nixpkgs-review pr 311178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- cppman
-- cppman.dist
+@ofborg eval

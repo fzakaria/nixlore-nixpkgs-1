@@ -1,73 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] liquidprompt: 2.1.2 -> 2.2.0
-Date: Tue, 21 May 2024 22:38:58 +0000
-Message-ID: <313500.patch.7d3d3815a628@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] clash-verge-rev: 1.6.2 -> 1.6.3
+Date: Tue, 21 May 2024 22:38:59 +0000
+Message-ID: <313500.patch.b062c70c955a@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/7d3d3815a628e4159f3f94c6aa9d7bca713ff7d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/b062c70c955af5d763e4a68184a3bbde7bad9bed
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-liquidpromptrc-dist and liquid.theme are not available anymore
-
-generate liquidpromptrc-dist from the docs
-
-install themes and contributed presets
 ---
- pkgs/shells/liquidprompt/default.nix | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ pkgs/by-name/cl/clash-verge-rev/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/liquidprompt/default.nix b/pkgs/shells/liquidprompt/default.nix
-index 13156562731a..35e097a4ca89 100644
---- a/pkgs/shells/liquidprompt/default.nix
-+++ b/pkgs/shells/liquidprompt/default.nix
-@@ -2,28 +2,41 @@
+diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
+index 754588c9fd7b..5c81e5646ddf 100644
+--- a/pkgs/by-name/cl/clash-verge-rev/package.nix
++++ b/pkgs/by-name/cl/clash-verge-rev/package.nix
+@@ -5,11 +5,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "liquidprompt";
--  version = "2.1.2";
-+  version = "2.2.0";
+ clash-verge.overrideAttrs (old: rec {
+   pname = "clash-verge-rev";
+-  version = "1.6.2";
++  version = "1.6.3";
  
-   src = fetchFromGitHub {
-     owner = "liquidprompt";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7mnrXLqnCdOuS2aRs4tVLfO8SRFrqZHNM40gWE/CVFI=";
-+    hash = "sha256-ra+uJg9E2Cr1k0Ni1+xG9yKFF9iMInJFB5oAFnc52lc=";
+   src = fetchurl {
+     url = "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v${version}/clash-verge_${version}_amd64.deb";
+-    hash = "sha256-7Nto/vEsatQ9cMNM+6aOw5jBvF/hUxElJ/SRm12yJFA=";
++    hash = "sha256-QMc2lFY9Xt3rk2zcTsF9omTllv6fGa8hag6+c3qN9tg=";
    };
  
-   strictDeps = true;
-+
-+  postPatch = ''
-+    patchShebangs tools/*.sh
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
-     install -D -m 0444 liquidprompt $out/bin/liquidprompt
--    install -D -m 0444 liquidpromptrc-dist $out/share/doc/liquidprompt/liquidpromptrc-dist
--    install -D -m 0444 liquid.theme $out/share/doc/liquidprompt/liquid.theme
- 
-     install -D -m 0444 liquidprompt.plugin.zsh \
-       $out/share/zsh/plugins/liquidprompt/liquidprompt.plugin.zsh
-     install -D -m 0444 liquidprompt \
-       $out/share/zsh/plugins/liquidprompt/liquidprompt
- 
-+    # generate default config file
-+    mkdir -p $out/share/doc/liquidprompt
-+    tools/config-from-doc.sh --verbose > $out/share/doc/liquidprompt/liquidpromptrc-dist
-+
-+    mkdir -p $out/share/liquidprompt
-+    cp -a themes $out/share/liquidprompt/
-+
-+    mkdir -p $out/share/liquidprompt/contrib
-+    cp -a contrib/presets $out/share/liquidprompt/contrib/
-+
-     runHook postInstall
-   '';
- 
+   meta = old.meta // (with lib; {

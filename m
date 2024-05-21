@@ -1,56 +1,78 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pycron: format with nixfmt
-Date: Tue, 21 May 2024 00:05:24 +0000
-Message-ID: <313262.patch.150d2b9c76bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pycron: refactor and remove nose
+Date: Tue, 21 May 2024 00:05:25 +0000
+Message-ID: <313262.patch.afe46d213654@nixpkgs.nixlore.dev>
 In-Reply-To: <313262@nixpkgs.nixlore.dev>
 References: <313262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313262/commits/150d2b9c76bf3442ceddbdbca234f340ad0e99a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313262/commits/afe46d21365469ffa6d689ca9ed737fb015b249b
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycron/default.nix         | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ .../python-modules/pycron/default.nix         | 29 +++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pycron/default.nix b/pkgs/development/python-modules/pycron/default.nix
-index 2e607b50dd74..437ba27bcfaa 100644
+index 437ba27bcfaa..c861dfaa4b37 100644
 --- a/pkgs/development/python-modules/pycron/default.nix
 +++ b/pkgs/development/python-modules/pycron/default.nix
-@@ -1,5 +1,14 @@
--{ lib, buildPythonPackage, fetchFromGitHub, udatetime, pytz, pendulum, nose
--, delorean, coveralls, arrow
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  udatetime,
-+  pytz,
-+  pendulum,
-+  nose,
+@@ -2,41 +2,40 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  udatetime,
+-  pytz,
+-  pendulum,
+-  nose,
+-  delorean,
+-  coveralls,
++  setuptools,
+   arrow,
 +  delorean,
-+  coveralls,
-+  arrow,
++  pendulum,
++  pynose,
++  pytestCheckHook,
++  pytz,
++  udatetime,
  }:
  
  buildPythonPackage rec {
-@@ -14,7 +23,15 @@ buildPythonPackage rec {
-     sha256 = "12hkqrdfg3jbqkmck8i00ssyaw1c4hhvdhjxkmh2gm9pd99z5bpv";
+   pname = "pycron";
+   version = "3.0.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kipe";
+-    repo = pname;
++    repo = "pycron";
+     rev = version;
+-    sha256 = "12hkqrdfg3jbqkmck8i00ssyaw1c4hhvdhjxkmh2gm9pd99z5bpv";
++    hash = "sha256-+67yU2o31SdgnV3CtiEkLHDltQYgosnqxEuO51rGE4o=";
    };
  
--  nativeCheckInputs = [ arrow coveralls delorean nose pendulum pytz udatetime ];
-+  nativeCheckInputs = [
-+    arrow
-+    coveralls
-+    delorean
-+    nose
-+    pendulum
-+    pytz
-+    udatetime
-+  ];
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [
+     arrow
+-    coveralls
+     delorean
+-    nose
+     pendulum
++    pynose
++    pytestCheckHook
+     pytz
+     udatetime
+   ];
  
-   checkPhase = ''
-     nosetests
+-  checkPhase = ''
+-    nosetests
+-  '';
+-
+   pythonImportsCheck = [ "pycron" ];
+ 
+   meta = with lib; {

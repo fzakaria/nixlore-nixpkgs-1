@@ -1,40 +1,31 @@
 From: "Dhananjay Balan" <mail@dbalan.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] boto3: 1.34.58 -> 1.34.109
-Date: Tue, 21 May 2024 21:07:34 +0000
-Message-ID: <313488.patch.5bfa96be70e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] awscli: 1.32.58 -> 1.32.109
+Date: Tue, 21 May 2024 21:07:35 +0000
+Message-ID: <313488.patch.03691df07e22@nixpkgs.nixlore.dev>
 In-Reply-To: <313488@nixpkgs.nixlore.dev>
 References: <313488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313488/commits/5bfa96be70e6bb6759946616ed824aeaaa9ec08d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313488/commits/03691df07e22658384970783cb4524b4e425bb56
 X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/awscli/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index e8ce2d73f11b..f8b2422e6807 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 1c6cce5c8bc8..568282fa86ab 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -20,7 +20,7 @@ let
  
- buildPythonPackage rec {
-   pname = "boto3";
--  version = "1.34.58"; # N.B: if you change this, change botocore and awscli to a matching version
-+  version = "1.34.109"; # N.B: if you change this, change botocore and awscli to a matching version
-   pyproject = true;
+     src = fetchPypi {
+       inherit pname version;
+-      hash = "sha256-GPcXkl2H0XNaeqt2/qD5+KvW23dRB0X+zLWo9hLigQM=";
++      hash = "sha256-96hFvXs3Fcvad+PBEpS9RFMJkcD1qHqfQ+8gtVfEbnc=";
+     };
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "boto";
-     repo = "boto3";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2L4pHjrDoy7dPZm0nx+NXZV/K3ZVx7FrNGYZTMrwAs4=";
-+    hash = "sha256-1qnWJjYsDc70VkHYbKt0X26f0f4TugqMiS1FeaPjhq4=";
-   };
- 
-   nativeBuildInputs = [
+     nativeBuildInputs = [

@@ -1,19 +1,15 @@
-From: "Green-D-683" <Green-D-683@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure:OpenLP
-Date: Mon, 20 May 2024 22:45:28 +0000
-Message-ID: <296477.c2121339982@nixpkgs.nixlore.dev>
-In-Reply-To: <296477@nixpkgs.nixlore.dev>
-References: <296477@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.sqlalchemy-migrate
+Date: Tue, 21 May 2024 12:16:12 +0000
+Message-ID: <296480.c2122503343@nixpkgs.nixlore.dev>
+In-Reply-To: <296480@nixpkgs.nixlore.dev>
+References: <296480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296477#issuecomment-2121339982
-X-GitHub-Login: Green-D-683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296480#issuecomment-2122503343
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### Notify maintainers
-> 
-> @jorsn
-
-Thanks, I thought I'd done that, but apparently it didn't work.
+Try using pythonPackagesExtensions https://github.com/NixOS/nixpkgs/blob/3eaeaeb6b1e08a016380c279f8846e0bd8808916/nixos/modules/config/no-x-libs.nix#L74-L79 and that is an example of an overlay https://github.com/NixOS/nixpkgs/blob/3eaeaeb6b1e08a016380c279f8846e0bd8808916/pkgs/applications/office/paperless-ngx/default.nix#L40-L53

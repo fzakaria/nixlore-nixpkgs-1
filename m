@@ -1,89 +1,39 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] formats: Set `preferLocalBuild` in `generate` builders
-Date: Tue, 21 May 2024 22:38:50 +0000
-Message-ID: <313500.patch.c8d6320a539e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] formats.javaProperties: Don't set `!allowSubstitutes` in `generate` builder
+Date: Tue, 21 May 2024 22:38:51 +0000
+Message-ID: <313500.patch.77c517dd125e@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/c8d6320a539e54263f807c9df020c3d43a091a69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/77c517dd125ea259a4398f06f9f223ea559c7685
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, remote builds are used for trivial format conversions.
 ---
- pkgs/pkgs-lib/formats.nix                   | 5 +++++
- pkgs/pkgs-lib/formats/hocon/default.nix     | 1 +
- pkgs/pkgs-lib/formats/libconfig/default.nix | 1 +
- 3 files changed, 7 insertions(+)
+ pkgs/pkgs-lib/formats/java-properties/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 7cc0bf4f4e50..8fc808b2646f 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -65,6 +65,7 @@ rec {
-       nativeBuildInputs = [ jq ];
-       value = builtins.toJSON value;
-       passAsFile = [ "value" ];
-+      preferLocalBuild = true;
-     } ''
-       jq . "$valuePath"> $out
-     '') {};
-@@ -77,6 +78,7 @@ rec {
-       nativeBuildInputs = [ remarshal ];
-       value = builtins.toJSON value;
-       passAsFile = [ "value" ];
-+      preferLocalBuild = true;
-     } ''
-       json2yaml "$valuePath" "$out"
-     '') {};
-@@ -270,6 +272,7 @@ rec {
-       nativeBuildInputs = [ remarshal ];
-       value = builtins.toJSON value;
-       passAsFile = [ "value" ];
-+      preferLocalBuild = true;
-     } ''
-       json2toml "$valuePath" "$out"
-     '') {};
-@@ -467,6 +470,7 @@ rec {
-           value = toConf value;
+diff --git a/pkgs/pkgs-lib/formats/java-properties/default.nix b/pkgs/pkgs-lib/formats/java-properties/default.nix
+index d3a4761f0f80..50eabb8cf3f3 100644
+--- a/pkgs/pkgs-lib/formats/java-properties/default.nix
++++ b/pkgs/pkgs-lib/formats/java-properties/default.nix
+@@ -46,7 +46,7 @@ in
+       in attrsOf elemType;
+ 
+     generate = name: value:
+-      pkgs.runCommandLocal name
++      pkgs.runCommand name
+         {
+           # Requirements
+           # ============
+@@ -80,6 +80,7 @@ in
+           #    libraries, but we can't rely on this in
+           #    general.
+ 
++          preferLocalBuild = true;
            passAsFile = [ "value" ];
-           nativeBuildInputs = [ elixir ];
-+          preferLocalBuild = true;
-         } ''
-         cp "$valuePath" "$out"
-         mix format "$out"
-@@ -501,6 +505,7 @@ rec {
-                 print(f"{key} = {repr(value)}")
-       '';
-       passAsFile = [ "value" "pythonGen" ];
-+      preferLocalBuild = true;
-     } ''
-       cat "$valuePath"
-       python3 "$pythonGenPath" > $out
-diff --git a/pkgs/pkgs-lib/formats/hocon/default.nix b/pkgs/pkgs-lib/formats/hocon/default.nix
-index 0ae9c569ed2b..d7ff1e85bda6 100644
---- a/pkgs/pkgs-lib/formats/hocon/default.nix
-+++ b/pkgs/pkgs-lib/formats/hocon/default.nix
-@@ -153,6 +153,7 @@ in
-           inherit name;
- 
-           dontUnpack = true;
-+          preferLocalBuild = true;
- 
-           json = builtins.toJSON finalValue;
-           passAsFile = [ "json" ];
-diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
-index 7433a7285353..5687ab8c0057 100644
---- a/pkgs/pkgs-lib/formats/libconfig/default.nix
-+++ b/pkgs/pkgs-lib/formats/libconfig/default.nix
-@@ -85,6 +85,7 @@ in
-           inherit name;
- 
-           dontUnpack = true;
-+          preferLocalBuild = true;
- 
-           json = builtins.toJSON value;
-           passAsFile = [ "json" ];
+           value = builtins.toJSON value;
+           nativeBuildInputs = [

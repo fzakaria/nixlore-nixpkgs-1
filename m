@@ -1,49 +1,92 @@
-From: "gnuion" <gnuion@users.noreply.github.com>
+From: "gnuion" <16549839+gnuion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] chart-releaser: init at v1.6.1
-Date: Tue, 21 May 2024 11:51:07 +0000
-Message-ID: <313376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] chart-releaser: init at v1.6.1
+Date: Tue, 21 May 2024 11:51:08 +0000
+Message-ID: <313376.patch.935fff8f207c@nixpkgs.nixlore.dev>
+In-Reply-To: <313376@nixpkgs.nixlore.dev>
+References: <313376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313376/commits/935fff8f207ceb09e0d6c2eb1d3d30967c067e59
 X-GitHub-Login: gnuion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Helps Turn GitHub Repositories into Helm Chart Repositories
-- [ ] add helm-releaser
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/chart-releaser/package.nix | 67 ++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chart-releaser/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313376
-base-commit: 00c95af548cbee2ec12a515ae409a65d651273f2
+diff --git a/pkgs/by-name/ch/chart-releaser/package.nix b/pkgs/by-name/ch/chart-releaser/package.nix
+new file mode 100644
+index 000000000000..7a02967f6861
+--- /dev/null
++++ b/pkgs/by-name/ch/chart-releaser/package.nix
+@@ -0,0 +1,67 @@
++{ buildGoModule
++, coreutils
++, fetchFromGitHub
++, git
++, installShellFiles
++, kubernetes-helm
++, lib
++, makeWrapper
++}:
++
++buildGoModule rec {
++  pname = "chart-releaser";
++  version = "1.6.1";
++
++  # 0102fa30dd78df0d0f8093c4607e6080972ff82d
++
++  src = fetchFromGitHub {
++    owner = "helm";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-8+O9JErEB1Z/zlrWm975v5Qf0YG0lbPcjY5LlDKw8U4=";
++
++  };
++
++  # Don't run tests.
++  doCheck = false;
++  doInstallCheck = false;
++
++  vendorHash = "sha256-S/V1kTgD/cXaJNYpPPNjM9ya2zv6Bsy/YBn7I/1EjwI=";
++
++  postPatch = ''
++    substituteInPlace pkg/config/config.go \
++      --replace "\"/etc/ct\"," "\"$out/etc/ct\","
++  '';
++
++  # https://github.com/helm/chart-releaser/blob/fa01315c4668d4fca627a5afc67409e31b27305c/.goreleaser.yml#L37
++  ldflags = [
++    "-w"
++    "-s"
++    "-X github.com/helm/chart-releaser/v3/ct/cmd.Version=${version}"
++    "-X github.com/helm/chart-releaser/v3/ct/cmd.GitCommit=${src.rev}"
++    "-X github.com/helm/chart-releaser/v3/ct/cmd.BuildDate=19700101-00:00:00"
++  ];
++
++  nativeBuildInputs = [ installShellFiles makeWrapper ];
++
++  postInstall = ''
++    installShellCompletion --cmd cr \
++      --bash <($out/bin/ct completion bash) \
++      --zsh <($out/bin/ct completion zsh) \
++      --fish <($out/bin/ct completion fish) \
++
++    wrapProgram $out/bin/cr --prefix PATH : ${lib.makeBinPath [
++      coreutils
++      git
++      kubernetes-helm
++    ]}
++  '';
++
++  meta = with lib; {
++    description = "Hosting Helm Charts via GitHub Pages and Releases";
++    homepage = "https://github.com/helm/chart-releaser";
++    license = licenses.asl20;
++    # maintainers = with maintainers; [ atkinschang ];
++    mainProgram = "cr";
++  };
++}

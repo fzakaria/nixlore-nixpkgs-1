@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ifcopenshell: 240611 -> 0.7.10, fix build and activate most tests
-Date: Tue, 21 May 2024 06:32:29 +0000
-Message-ID: <312381.c2121850380@nixpkgs.nixlore.dev>
-In-Reply-To: <312381@nixpkgs.nixlore.dev>
-References: <312381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.walrus: fix python 3.12 build
+Date: Tue, 21 May 2024 06:34:29 +0000
+Message-ID: <312546.r2067643152@nixpkgs.nixlore.dev>
+In-Reply-To: <312546@nixpkgs.nixlore.dev>
+References: <312546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312381#issuecomment-2121850380
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312546#pullrequestreview-2067643152
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/fixing-ifcopenshell-libxml2-not-found-by-linker-at-runtime/45764/1
+We can use `__darwinAllowLocalNetworking = true` here.

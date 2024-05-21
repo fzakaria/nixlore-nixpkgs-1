@@ -1,41 +1,30 @@
 From: "Giulio Cocconi" <coccogiulio8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] gnu-smalltalk: fix-build
-Date: Tue, 21 May 2024 22:40:04 +0000
-Message-ID: <313500.patch.5d49169af270@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] gnu-smalltalk: Numbered the patch
+Date: Tue, 21 May 2024 22:40:05 +0000
+Message-ID: <313500.patch.216af5cc5f09@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/5d49169af2707d5dd8c206ca38d3e614c7a4f8e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/216af5cc5f09ff2ac0995fa7d28b9ad9a99b9f64
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/gnu-smalltalk/default.nix       |  2 ++
- .../compilers/gnu-smalltalk/fix_mkorder.patch | 21 +++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
+ .../gnu-smalltalk/0000-fix_mkorder.patch      | 21 +++++++++++++++++++
+ .../compilers/gnu-smalltalk/default.nix       |  6 +++++-
+ .../compilers/gnu-smalltalk/fix_mkorder.patch | 21 -------------------
+ 3 files changed, 26 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/compilers/gnu-smalltalk/0000-fix_mkorder.patch
+ delete mode 100644 pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
 
-diff --git a/pkgs/development/compilers/gnu-smalltalk/default.nix b/pkgs/development/compilers/gnu-smalltalk/default.nix
-index 1caf96c715cb..de54a49c7fd1 100644
---- a/pkgs/development/compilers/gnu-smalltalk/default.nix
-+++ b/pkgs/development/compilers/gnu-smalltalk/default.nix
-@@ -25,6 +25,8 @@ in stdenv.mkDerivation rec {
-     sha256 = "1k2ssrapfzhngc7bg1zrnd9n2vyxp9c9m70byvsma6wapbvib6l1";
-   };
- 
-+  patches = [ ./fix_mkorder.patch ];
-+
-   # The dependencies and their justification are explained at
-   # http://smalltalk.gnu.org/download
-   nativeBuildInputs = [ pkg-config ];
-diff --git a/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch b/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
+diff --git a/pkgs/development/compilers/gnu-smalltalk/0000-fix_mkorder.patch b/pkgs/development/compilers/gnu-smalltalk/0000-fix_mkorder.patch
 new file mode 100644
 index 000000000000..7b6fae2d5f03
 --- /dev/null
-+++ b/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
++++ b/pkgs/development/compilers/gnu-smalltalk/0000-fix_mkorder.patch
 @@ -0,0 +1,21 @@
 +--- a/packages/gtk/mkorder.awk
 ++++ b/packages/gtk/mkorder.awk
@@ -58,3 +47,47 @@ index 000000000000..7b6fae2d5f03
 + 	return
 +     processed[file] = 1
 +     if (file == "")
+diff --git a/pkgs/development/compilers/gnu-smalltalk/default.nix b/pkgs/development/compilers/gnu-smalltalk/default.nix
+index de54a49c7fd1..c6d910903120 100644
+--- a/pkgs/development/compilers/gnu-smalltalk/default.nix
++++ b/pkgs/development/compilers/gnu-smalltalk/default.nix
+@@ -25,7 +25,11 @@ in stdenv.mkDerivation rec {
+     sha256 = "1k2ssrapfzhngc7bg1zrnd9n2vyxp9c9m70byvsma6wapbvib6l1";
+   };
+ 
+-  patches = [ ./fix_mkorder.patch ];
++  patches = [
++    # The awk script incorrectly parsed `glib/glib.h` and was trying to find `glib/gwin32.h`,
++    # that isn't included since we're building only for linux.
++    ./0000-fix_mkorder.patch
++  ];
+ 
+   # The dependencies and their justification are explained at
+   # http://smalltalk.gnu.org/download
+diff --git a/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch b/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
+deleted file mode 100644
+index 7b6fae2d5f03..000000000000
+--- a/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+---- a/packages/gtk/mkorder.awk
+-+++ b/packages/gtk/mkorder.awk
+-@@ -33,6 +33,9 @@
+-     paths[1] = "."
+-     n_paths = 1
+-     n_prefixes = split(_prefixes, prefixes)
+-+
+-+	ignored_files = [ "glib/gwin32.h" ]
+-+
+-     split(_libs, libs)
+-     split(_files, files)
+-     for (i = 1; (i in libs); i++)
+-@@ -60,7 +63,7 @@
+-
+- function process_file(name, file) {
+-     file = find_file(name)
+--    if (file in processed)
+-+    if ((name in ignored_files) or (file in processed))
+- 	return
+-     processed[file] = 1
+-     if (file == "")

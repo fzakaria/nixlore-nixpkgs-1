@@ -1,54 +1,77 @@
-From: "goatastronaut0212" <goatastronaut0212@proton.me>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] ibus-engines.bamboo: clean up code
-Date: Tue, 21 May 2024 22:39:57 +0000
-Message-ID: <313500.patch.7dfe5b93a7c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.scikit-fmm: fix build on Python 3.12+
+Date: Tue, 21 May 2024 22:39:58 +0000
+Message-ID: <313500.patch.55fa64349a72@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/7dfe5b93a7c8dac5b5b58782b34ebb23669acbb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/55fa64349a72b1f7efce6d4c655833a79c3dceb8
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../inputmethods/ibus-engines/ibus-bamboo/default.nix    | 9 ---------
- 1 file changed, 9 deletions(-)
+ .../python-modules/scikit-fmm/default.nix     | 34 +++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-index 8a6e69905d43..f28b636c47eb 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-@@ -1,11 +1,8 @@
- { lib, stdenv
- , fetchFromGitHub
--, glib
--, gettext
- , xorg
- , pkg-config
- , wrapGAppsHook3
--, gtk3
- , go
+diff --git a/pkgs/development/python-modules/scikit-fmm/default.nix b/pkgs/development/python-modules/scikit-fmm/default.nix
+index c1a9ba9abcab..aa97c1b9bb7a 100644
+--- a/pkgs/development/python-modules/scikit-fmm/default.nix
++++ b/pkgs/development/python-modules/scikit-fmm/default.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
+   buildPythonPackage,
++  fetchpatch,
+   fetchPypi,
++  meson-python,
+   numpy,
+   python,
  }:
+@@ -9,14 +11,42 @@
+ buildPythonPackage rec {
+   pname = "scikit-fmm";
+   version = "2023.4.2";
+-  format = "setuptools";
++  pyproject = true;
  
-@@ -21,19 +18,13 @@ stdenv.mkDerivation rec {
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-14ccR/ggdyq6kvJWUe8U5NJ96M45PArjwCqzxuJCPAs=";
    };
  
-   nativeBuildInputs = [
--    gettext
-     pkg-config
-     wrapGAppsHook3
-     go
-   ];
+-  propagatedBuildInputs = [ numpy ];
++  # TODO: Remove these patches after another stable release is made.
++  # For now, these allow us to build with Python 3.12+ by switching to Meson
++  # and off the deprecated distutils.
++  patches = [
++    (fetchpatch {
++      name = "first-try-at-meson-build.patch";
++      hash = "sha256-Kclg4YrQZL6ZSVsLh6X6DqdztPjDK35L5dp5PqYjzaY=";
++      url = "https://github.com/scikit-fmm/scikit-fmm/commit/a52c0eccb70077553607a5084152316d136b668b.patch";
++    })
++    (fetchpatch {
++      name = "work-in-progress-on-meson-build.patch";
++      hash = "sha256-WvSwBz7exqe1H+CqdoMfT5jEoIHnyt/nbc/CryuEKiA=";
++      url = "https://github.com/scikit-fmm/scikit-fmm/commit/db0e7a5f51541745027c3d081d7841e74587793e.patch";
++    })
++    (fetchpatch {
++      name = "re-cythonize-the-heap-wrapper.patch";
++      hash = "sha256-ro97+06R0szXQ9I8/sR4JAnFxoQwJeiImDcl1Yp9P0Y=";
++      url = "https://github.com/scikit-fmm/scikit-fmm/commit/4168323e209343facd5f6ba93a85893242e781a2.patch";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "oldest-supported-numpy" "numpy"
++  '';
++
++  build-system = [ meson-python ];
++
++  dependencies = [ numpy ];
  
-   buildInputs = [
--    glib
--    gtk3
--    xorg.libX11
--    xorg.xorgproto
-     xorg.libXtst
--    xorg.libXi
-   ];
- 
-   preConfigure = ''
+   checkPhase = ''
+     mkdir testdir; cd testdir

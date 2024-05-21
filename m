@@ -1,47 +1,75 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quorum: 23.4.0 -> 24.4.0
-Date: Tue, 21 May 2024 14:06:09 +0000
-Message-ID: <313407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quorum: 23.4.0 -> 24.4.0
+Date: Tue, 21 May 2024 14:06:10 +0000
+Message-ID: <313407.patch.802ba3806b63@nixpkgs.nixlore.dev>
+In-Reply-To: <313407@nixpkgs.nixlore.dev>
+References: <313407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313407/commits/802ba3806b63ff1104456831d84d2e945c1792ed
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/blockchains/quorum/default.nix  | 13 ++++---------
+ pkgs/applications/blockchains/quorum/go.mod.patch | 12 ------------
+ 2 files changed, 4 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/quorum/go.mod.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313407
-base-commit: 02d17ed973a443359ab9898b26a50d8766735909
+diff --git a/pkgs/applications/blockchains/quorum/default.nix b/pkgs/applications/blockchains/quorum/default.nix
+index b50d91a07e89..528caec92176 100644
+--- a/pkgs/applications/blockchains/quorum/default.nix
++++ b/pkgs/applications/blockchains/quorum/default.nix
+@@ -2,21 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "quorum";
+-  version = "23.4.0";
++  version = "24.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Consensys";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-N8MlDHo6LQ/m9xFUeOCm6bqDtjnCc86i/s4ebFLjUT0=";
++    hash = "sha256-vQyKguoSUU6Drkg8XqWtK8Ow/B9dqDKkKq6yeDQk1c0=";
+   };
+ 
+-  vendorHash = "sha256-dTYKGFqVaAnspvKhfBU10bpSzhtQHGTm6KxnNKUVAIg=";
+-
+-  patches = [
+-    # Add missing requirements
+-    ./go.mod.patch
+-  ];
++  vendorHash = "sha256-YK2zpQz4pAFyA+aHOn6Nx0htl5SJ2HNC+TDV1RdLQJk=";
+ 
+   subPackages = [
+     "cmd/geth"
+@@ -30,6 +25,6 @@ buildGoModule rec {
+     homepage = "https://consensys.net/quorum/";
+     license = licenses.lgpl3;
+     maintainers = with maintainers; [ mmahut ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/applications/blockchains/quorum/go.mod.patch b/pkgs/applications/blockchains/quorum/go.mod.patch
+deleted file mode 100644
+index 7161371ac60c..000000000000
+--- a/pkgs/applications/blockchains/quorum/go.mod.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index ace412f41..3336c1e08 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -89,6 +89,7 @@ require (
+- 	golang.org/x/text v0.3.7
+- 	golang.org/x/time v0.0.0-20201208040808-7e3f01d25324
+- 	google.golang.org/grpc v1.46.0
+-+	google.golang.org/protobuf v1.28.0
+- 	gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c
+- 	gopkg.in/karalabe/cookiejar.v2 v2.0.0-20150724131613-8dcd6a7f4951
+- 	gopkg.in/natefinch/npipe.v2 v2.0.0-20160621034901-c1b8fa8bdcce

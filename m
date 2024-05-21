@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cruft: init at 2.15.0
-Date: Tue, 21 May 2024 14:22:42 +0000
-Message-ID: <299346.rc1608426484@nixpkgs.nixlore.dev>
-In-Reply-To: <299346.rc1607794819@nixpkgs.nixlore.dev>
-References: <299346@nixpkgs.nixlore.dev> <299346.rc1607794819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steampipePackages.steampipe-plugins-aws: init at 0.132.0
+Date: Tue, 21 May 2024 18:29:13 +0000
+Message-ID: <299274.c2123203077@nixpkgs.nixlore.dev>
+In-Reply-To: <299274@nixpkgs.nixlore.dev>
+References: <299274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299346#discussion_r1608426484
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299274#issuecomment-2123203077
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cruft/default.nix b/pkgs/development/python-modules/cruft/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  disabledTestPaths = [
-> +    "tests/test_api.py" # only 2 tests pass, and 24 fail. I am going to ignore entire file
-> +    "tests/test_cli.py"
-> +  ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/cruft/cruft/blob/${version}/CHANGELOG.md";
-> +    description = "Allows you to maintain all the necessary cruft for packaging and building projects separate from the code you intentionally write. Built on-top of, and fully compatible with, CookieCutter.";
-
-In addition, it cannot end with a period or a space.
+Rebased against master branch, and updated aws plugin to 0.138, github plugin to 0.41.0

@@ -1,17 +1,29 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.connectorx: init at 0.4.1
-Date: Tue, 21 May 2024 08:24:30 +0000
-Message-ID: <312884.r2067896458@nixpkgs.nixlore.dev>
-In-Reply-To: <312884@nixpkgs.nixlore.dev>
-References: <312884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inja: init at 3.4.0
+Date: Tue, 21 May 2024 08:25:19 +0000
+Message-ID: <312868.rc1607871568@nixpkgs.nixlore.dev>
+In-Reply-To: <312868.patch.df10ead06527@nixpkgs.nixlore.dev>
+References: <312868@nixpkgs.nixlore.dev> <312868.patch.df10ead06527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312884#pullrequestreview-2067896458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312868#discussion_r1607871568
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/in/inja/package.nix b/pkgs/by-name/in/inja/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  pname = "inja";
+> +  version = "3.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pantor";
+> +    repo = "inja";
+> +    rev = "v${finalAttrs.version}";
+> +    sha256 = "sha256-B1EaR+qN32nLm3rdnlZvXQ/dlSd5XSc+5+gzBTPzUZU=";
 
-Please also rename the PR to fit contributing conventions: `pythonPackages.connectorx: init at 0.3.3; pythonPackages.deltalake: init at 0.17.4`
+```suggestion
+    hash = "sha256-B1EaR+qN32nLm3rdnlZvXQ/dlSd5XSc+5+gzBTPzUZU=";
+```

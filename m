@@ -1,54 +1,24 @@
-From: "goatastronaut0212" <goatastronaut0212@proton.me>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ibus-engines.bamboo: clean up code
-Date: Tue, 21 May 2024 06:38:35 +0000
-Message-ID: <313316.patch.6536fbb14550@nixpkgs.nixlore.dev>
-In-Reply-To: <313316@nixpkgs.nixlore.dev>
-References: <313316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvimpager: 0.12.0 -> 0.13.0
+Date: Tue, 21 May 2024 06:39:04 +0000
+Message-ID: <313251.c2121859134@nixpkgs.nixlore.dev>
+In-Reply-To: <313251@nixpkgs.nixlore.dev>
+References: <313251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313316/commits/6536fbb145502acbc97939f0fd0e63976570f724
-X-GitHub-Login: goatastronaut0212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313251#issuecomment-2121859134
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../inputmethods/ibus-engines/ibus-bamboo/default.nix    | 9 ---------
- 1 file changed, 9 deletions(-)
+Result of `nixpkgs-review pr 313251` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-index 8a6e69905d43..f28b636c47eb 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
-@@ -1,11 +1,8 @@
- { lib, stdenv
- , fetchFromGitHub
--, glib
--, gettext
- , xorg
- , pkg-config
- , wrapGAppsHook3
--, gtk3
- , go
- }:
- 
-@@ -21,19 +18,13 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
--    gettext
-     pkg-config
-     wrapGAppsHook3
-     go
-   ];
- 
-   buildInputs = [
--    glib
--    gtk3
--    xorg.libX11
--    xorg.xorgproto
-     xorg.libXtst
--    xorg.libXi
-   ];
- 
-   preConfigure = ''
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- nvimpager

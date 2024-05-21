@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] golangci-lint: 1.58.1 -> 1.58.2, adopt
-Date: Tue, 21 May 2024 17:27:28 +0000
-Message-ID: <313007.merged.1716312448@nixpkgs.nixlore.dev>
-In-Reply-To: <313007@nixpkgs.nixlore.dev>
-References: <313007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libreoffice: big cleanup + bumps
+Date: Tue, 21 May 2024 18:21:13 +0000
+Message-ID: <312998.c2123189900@nixpkgs.nixlore.dev>
+In-Reply-To: <312998@nixpkgs.nixlore.dev>
+References: <312998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313007
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312998#issuecomment-2123189900
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e381a1288138aceda0ac63db32c7be545b446921.
+Finally, all the tests are good.

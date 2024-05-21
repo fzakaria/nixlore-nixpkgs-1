@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.boto3-stubs: 1.34.109 -> 1.34.110
-Date: Tue, 21 May 2024 23:35:07 +0000
-Message-ID: <313506.patch.874a30be6f8a@nixpkgs.nixlore.dev>
-In-Reply-To: <313506@nixpkgs.nixlore.dev>
-References: <313506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.limits: 3.10.1 -> 3.12.0
+Date: Tue, 21 May 2024 23:40:42 +0000
+Message-ID: <313505.c2123599018@nixpkgs.nixlore.dev>
+In-Reply-To: <313505@nixpkgs.nixlore.dev>
+References: <313505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313506/commits/874a30be6f8aad7b6b87d58618131130e284d319
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313505#issuecomment-2123599018
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 313505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 00f7fae6999a..6a6dc2ee0ef5 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -366,7 +366,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.34.109";
-+  version = "1.34.110";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -374,7 +374,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-h/soM0T7nH4jMl82FCy4C15aJJCdP6Bvf2doGYt+sWg=";
-+    hash = "sha256-S1Xvok7jS1T/5QaJnwvfqMqEMfbUuSItY0fdkOabpzU=";
-   };
- 
-   build-system = [ setuptools ];
+  4 packages marked as broken and skipped:
+
+- irrd
+- irrd.dist
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+
+  22 packages built:
+
+- calibre-web
+- calibre-web.dist
+- fit-trackee
+- fit-trackee.dist
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
+- octoprint
+- octoprint.dist
+- python311Packages.flask-limiter
+- python311Packages.flask-limiter.dist
+- python311Packages.limits
+- python311Packages.limits.dist
+- python311Packages.slowapi
+- python311Packages.slowapi.dist
+- python312Packages.flask-limiter
+- python312Packages.flask-limiter.dist
+- python312Packages.limits
+- python312Packages.limits.dist
+- python312Packages.slowapi
+- python312Packages.slowapi.dist
+- theharvester
+- theharvester.dist

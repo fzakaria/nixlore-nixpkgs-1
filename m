@@ -1,15 +1,17 @@
-From: "FireyFly" <FireyFly@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.strings: deprecate lib.strings.{head,tail}
-Date: Tue, 21 May 2024 21:11:29 +0000
-Message-ID: <313144.c2123449265@nixpkgs.nixlore.dev>
-In-Reply-To: <313144@nixpkgs.nixlore.dev>
-References: <313144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.8.6-zen1 -> 6.9.1-zen1 ; linuxKernel.kernels.linux_lqx: 6.8.6-lqx2 -> 6.8.10-lqx1
+Date: Tue, 21 May 2024 21:11:31 +0000
+Message-ID: <313401.r2069631094@nixpkgs.nixlore.dev>
+In-Reply-To: <313401@nixpkgs.nixlore.dev>
+References: <313401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313144#issuecomment-2123449265
-X-GitHub-Login: FireyFly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313401#pullrequestreview-2069631094
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the PR to warn instead of fully remove the functions, to offer a grace period for people to correct any eventual use of `lib.strings.{head,tail}`
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

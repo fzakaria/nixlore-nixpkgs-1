@@ -1,40 +1,35 @@
 From: "gnuion" <16549839+gnuion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] Update pkgs/by-name/ch/chart-releaser/package.nix
-Date: Tue, 21 May 2024 11:51:14 +0000
-Message-ID: <313376.patch.ac4f42209281@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] Update maintainers/maintainer-list.nix
+Date: Tue, 21 May 2024 11:51:15 +0000
+Message-ID: <313376.patch.a9fa76d8243d@nixpkgs.nixlore.dev>
 In-Reply-To: <313376@nixpkgs.nixlore.dev>
 References: <313376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313376/commits/ac4f42209281db3dbee39c5a6e660a75b28e0ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313376/commits/a9fa76d8243dcd9789d4909345e59a0fad4ae2db
 X-GitHub-Login: gnuion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chart-releaser/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ch/chart-releaser/package.nix b/pkgs/by-name/ch/chart-releaser/package.nix
-index 915ae131a667..8f1afa846861 100644
---- a/pkgs/by-name/ch/chart-releaser/package.nix
-+++ b/pkgs/by-name/ch/chart-releaser/package.nix
-@@ -12,8 +12,6 @@ buildGoModule rec {
-   pname = "chart-releaser";
-   version = "1.6.1";
- 
--  # 0102fa30dd78df0d0f8093c4607e6080972ff82d
--
-   src = fetchFromGitHub {
-     owner = "helm";
-     repo = pname;
-@@ -59,7 +57,7 @@ buildGoModule rec {
-     description = "Hosting Helm Charts via GitHub Pages and Releases";
-     homepage = "https://github.com/helm/chart-releaser";
-     license = licenses.asl20;
--    # maintainers = with maintainers; [ atkinschang ];
-+    maintainers = with maintainers; [ gnuion ];
-     mainProgram = "cr";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dad1f76ab7c3..cd4769609087 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7575,6 +7575,12 @@
+     githubId = 1878840;
+     name = "Gabriel Simmer";
    };
- }
++  gnuion = {
++    email = "gnu.ion@gmail.com";
++    github = "gnuion";
++    githubId = 16549839;
++    name = "Jon Zuka";
++  };
+   gnxlxnxx = {
+     email = "gnxlxnxx@web.de";
+     github = "gnxlxnxx";

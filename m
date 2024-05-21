@@ -1,45 +1,55 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang_27: init 27.0; erlang_27-rc3: remove
-Date: Tue, 21 May 2024 01:06:16 +0000
-Message-ID: <313173.rc1607457786@nixpkgs.nixlore.dev>
-In-Reply-To: <313173.rc1607418619@nixpkgs.nixlore.dev>
-References: <313173@nixpkgs.nixlore.dev> <313173.rc1607418619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/applications: remove uneeded fetchpatch arguments
+Date: Tue, 21 May 2024 01:08:22 +0000
+Message-ID: <313271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313173#discussion_r1607457786
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313271
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-> @@ -50,14 +50,7 @@ in
-> [...]
-> -      wxGTK = wxGTK32;
-> -      parallelBuild = true;
-> -      autoconf = buildPackages.autoconf269;
-> -      exdocSupport = true;
-> -      exdoc = self.packages.erlang_26.ex_doc;
-> -      inherit wxSupport systemdSupport;
-> -    };
-> +    erlang_27-rc3 = self.interpreters.erlang_27;
+## Description of changes
 
-> if you are in the `#nix` channel of the Erlanger slack 
+- #313981
 
-Sorry. I don't use slack and I don't know this channel. I stopped with Erlang/Elixir several years ago. I still appreciate the technology. But I'm no longer active in it.
+This is a follow-up pr from the previous cleanup pr, since it did well:
+- https://github.com/NixOS/nixpkgs/pull/313048
 
-> would love to discuss ways we could simplify the erlang tags.
+This time I started remove unused `fetchpatch` arguments.
+However, due to their higher count, I choose to split the pr into manageable parts, starting with `pkgs/applications` with a total of `70` files affected.
 
-What do you mean?
+## Things done
 
-> Looks like you did the replacement of `erlangR` -> `erlang_` but we never deprecated the old tags. 
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Feel free to do it. It's been a while.
+---
 
-> Also looks like there are some dangling aliases for old versions too.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Erlang & Elixir are lacking upkeep. There are few people doing upkeep. The work you are doing here is important. Because you took an interest in it. I remember finding several problems in how things are structure for Elixir. Like, overrides not working, or some other issue that I don't recall correctly. It is possible to use a better Nix structure, but I suggest you to start slowly with basic things before diving deeper.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-I remember having thought about a way to speed up builds with cache for dependencies. But it never materialized. Nix and Elixir is a good match. I wish I had found Nix earlier when I was still using Erlang/Elixir.
-
-Communication today was messy. But I think, you came out of it with a better understanding.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313271
+base-commit: eac8f3589db398718ea899564d5876fcb1c482a5

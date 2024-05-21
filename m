@@ -1,57 +1,98 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] electron{,-bin}: add passthru.dist attribute and use treewide
-Date: Tue, 21 May 2024 17:24:34 +0000
-Message-ID: <313442@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] electron{,-bin}: add passthru.dist attribute
+Date: Tue, 21 May 2024 17:24:35 +0000
+Message-ID: <313442.patch.6ca8d9b06fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <313442@nixpkgs.nixlore.dev>
+References: <313442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313442/commits/6ca8d9b06fc825a062a4630ab4ebfdecc6328f65
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Now that I have more experience with packaging electron apps on Darwin, I think it would be useful to have a common interface between the platforms for accessing the electron files.
-
-Previously you'd something like `electron + (if stdenv.isDarwin then "/Applications" else "/libexec/electron")` if you wanted to get the electron directory that's expected by electron-builder or electron-packager.
-
-With this PR, you'll be able to just write `electron.dist` to access the directory.
-
-I implemented this using `passthru`, but an extra `"dist"` output would essentially be the same, though that would require a rebuild.
-
-@yayayayaka what do you think of this?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/tools/electron/binary/generic.nix | 15 ++++++++++-----
+ pkgs/development/tools/electron/common.nix        |  7 ++++++-
+ pkgs/development/tools/electron/wrapper.nix       |  2 +-
+ 3 files changed, 17 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313442
-base-commit: 1a88164cc03ff2b7f3e79c042bee932bce7f036d
+diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
+index 6b0d3d12e5e3..60255d21bcb1 100644
+--- a/pkgs/development/tools/electron/binary/generic.nix
++++ b/pkgs/development/tools/electron/binary/generic.nix
+@@ -107,7 +107,7 @@ let
+     ++ lib.optionals (lib.versionAtLeast version "17.0.0") [ libGL vulkan-loader ]
+   );
+ 
+-  linux = {
++  linux = finalAttrs: {
+     buildInputs = [ glib gtk3 ];
+ 
+     nativeBuildInputs = [
+@@ -142,9 +142,11 @@ let
+       rm "$out/libexec/electron/libvulkan.so.1"
+       ln -s -t "$out/libexec/electron" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
+     '';
++
++    passthru.dist = finalAttrs.finalPackage + "/libexec/electron";
+   };
+ 
+-  darwin = {
++  darwin = finalAttrs: {
+     nativeBuildInputs = [
+       makeWrapper
+       unzip
+@@ -157,9 +159,12 @@ let
+       mkdir -p $out/bin
+       makeWrapper $out/Applications/Electron.app/Contents/MacOS/Electron $out/bin/electron
+     '';
++
++    passthru.dist = finalAttrs.finalPackage + "/Applications";
+   };
+ in
+-  stdenv.mkDerivation (
+-    (common stdenv.hostPlatform) //
+-    (if stdenv.isDarwin then darwin else linux)
++  stdenv.mkDerivation (finalAttrs:
++    lib.recursiveUpdate
++      (common stdenv.hostPlatform)
++      ((if stdenv.isDarwin then darwin else linux) finalAttrs)
+   )
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index 1e863827710d..e98e93a0a17d 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -27,7 +27,7 @@ let
+ 
+   fetchedDeps = lib.mapAttrs (name: fetchdep) info.deps;
+ 
+-in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
++in ((chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+   packageName = "electron";
+   inherit (info) version;
+   buildTargets = [ "electron:electron_dist_zip" ];
+@@ -244,4 +244,9 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+     hydraPlatforms = lib.optionals (!(hasInfix "alpha" info.version) && !(hasInfix "beta" info.version)) ["aarch64-linux" "x86_64-linux"];
+     timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
+   };
++})).overrideAttrs (finalAttrs: prevAttrs: {
++  # this was the only way I could get the package to properly reference itself
++  passthru = prevAttrs.passthru // {
++    dist = finalAttrs.finalPackage + "/libexec/electron";
++  };
+ })
+diff --git a/pkgs/development/tools/electron/wrapper.nix b/pkgs/development/tools/electron/wrapper.nix
+index c912c059e255..8c48e8f695fc 100644
+--- a/pkgs/development/tools/electron/wrapper.nix
++++ b/pkgs/development/tools/electron/wrapper.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation {
+ 
+   passthru = {
+     unwrapped = electron-unwrapped;
+-    inherit (electron-unwrapped) headers;
++    inherit (electron-unwrapped) headers dist;
+   };
+   inherit (electron-unwrapped) meta;
+ }

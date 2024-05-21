@@ -1,30 +1,36 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python312Packages.accelerate: disable test_dynamo_extract_model
-Date: Tue, 21 May 2024 22:39:48 +0000
-Message-ID: <313500.patch.2f4d61b7cc73@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] plantuml: 1.2024.4 -> 1.2024.5
+Date: Tue, 21 May 2024 22:39:49 +0000
+Message-ID: <313500.patch.8727152b934c@nixpkgs.nixlore.dev>
 In-Reply-To: <313500@nixpkgs.nixlore.dev>
 References: <313500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/2f4d61b7cc73c7030810f6abd3149e84541ee9ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313500/commits/8727152b934ca98a03a684bc9095866b060bcec5
 X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/accelerate/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/plantuml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-index 9c3cf1171dca..eb02220e5035 100644
---- a/pkgs/development/python-modules/accelerate/default.nix
-+++ b/pkgs/development/python-modules/accelerate/default.nix
-@@ -88,6 +88,7 @@ buildPythonPackage rec {
-     ++ lib.optionals (pythonAtLeast "3.12") [
-       # RuntimeError: Dynamo is not supported on Python 3.12+
-       "test_convert_to_fp32"
-+      "test_dynamo_extract_model"
-       "test_send_to_device_compiles"
-     ]
-     ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
+diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
+index 8f4d82f2ea49..83476bd99573 100644
+--- a/pkgs/tools/misc/plantuml/default.nix
++++ b/pkgs/tools/misc/plantuml/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "plantuml";
+-  version = "1.2024.4";
++  version = "1.2024.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/plantuml/plantuml/releases/download/v${finalAttrs.version}/plantuml-pdf-${finalAttrs.version}.jar";
+-    hash = "sha256-8Xs7fyYr4CvXNO+g2g+7LLObUUVKxmt/27/wHdCwSIE=";
++    hash = "sha256-YayIedHIIpecVF7BZSvBTp66Eb7He+l+1RCir5KuL28=";
+   };
+ 
+   nativeBuildInputs = [

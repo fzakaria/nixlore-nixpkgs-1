@@ -1,31 +1,26 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bcachefs-tools: replace -> replace-fail
-Date: Tue, 21 May 2024 15:42:00 +0000
-Message-ID: <313424.patch.4b7a2daf91d4@nixpkgs.nixlore.dev>
-In-Reply-To: <313424@nixpkgs.nixlore.dev>
-References: <313424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] doc: autogenerate python interpreter table
+Date: Tue, 21 May 2024 15:43:03 +0000
+Message-ID: <313408.rc1608552778@nixpkgs.nixlore.dev>
+In-Reply-To: <313408.patch.0ed1644d7bce@nixpkgs.nixlore.dev>
+References: <313408@nixpkgs.nixlore.dev> <313408.patch.0ed1644d7bce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313424/commits/4b7a2daf91d4232e388d92a36919de959885d303
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313408#discussion_r1608552778
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/doc/doc-support/python-interpreter-table/collect-data/interpreters.nix b/doc/doc-support/python-interpreter-table/collect-data/interpreters.nix
+> @@ -0,0 +1,44 @@
+> +/* Collect Python interpreters from attrset `pkgs.pythonInterpreters`.
+> +
+> +The return type is an attrset with the following shape:
+> +```
+> +{
+> +  ${interpreterFieldValue} = {
+> +    interpreter = ${interpreterFieldValue};
+> +    pkgKey = ${pkgKey};
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 4c17a3321314..14f668bf5b67 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postInstall = ''
-     substituteInPlace $out/libexec/bcachefsck_all \
--      --replace "/usr/bin/python3" "${python3}/bin/python3"
-+      --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
-   '';
- 
-   passthru = {
+I have never seen to the attr of a package being referred to as pkgKey. We should probably use attrPath or so instead.

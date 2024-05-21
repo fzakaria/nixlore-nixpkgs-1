@@ -1,17 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npins: fix darwin build
-Date: Tue, 21 May 2024 10:33:28 +0000
-Message-ID: <313241.r2068222146@nixpkgs.nixlore.dev>
-In-Reply-To: <313241@nixpkgs.nixlore.dev>
-References: <313241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/loki: Added Loki scalable deployment mode testcase
+Date: Tue, 21 May 2024 10:35:41 +0000
+Message-ID: <313189.c2122316048@nixpkgs.nixlore.dev>
+In-Reply-To: <313189@nixpkgs.nixlore.dev>
+References: <313189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313241#pullrequestreview-2068222146
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313189#issuecomment-2122316048
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piegamesde <piegamesde@users.noreply.github.com>
+@willibutz @globin @mmahut @emilylange This one should be ready to go.

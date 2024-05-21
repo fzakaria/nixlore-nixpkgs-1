@@ -1,59 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pycookiecheat: refactor
-Date: Tue, 21 May 2024 12:53:32 +0000
-Message-ID: <313392.patch.22c9a528315d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pycookiecheat: format with nixfmt
+Date: Tue, 21 May 2024 12:53:33 +0000
+Message-ID: <313392.patch.f6a9c1fede7d@nixpkgs.nixlore.dev>
 In-Reply-To: <313392@nixpkgs.nixlore.dev>
 References: <313392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313392/commits/22c9a528315dad96f7dbc9bb4757503fe6b01996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313392/commits/f6a9c1fede7dd66ce8bacf928ade552a93183ca2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycookiecheat/default.nix      | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../python-modules/pycookiecheat/default.nix  | 39 ++++++++-----------
+ 1 file changed, 17 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pycookiecheat/default.nix b/pkgs/development/python-modules/pycookiecheat/default.nix
-index db2bef5f8cc0..3d0a0f8d5d97 100644
+index 3d0a0f8d5d97..3a1c3efdf3cd 100644
 --- a/pkgs/development/python-modules/pycookiecheat/default.nix
 +++ b/pkgs/development/python-modules/pycookiecheat/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv
--, lib
-+{ lib
-+, stdenv
- , buildPythonPackage
- , cryptography
- , fetchFromGitHub
-@@ -15,7 +15,7 @@
+@@ -1,15 +1,16 @@
+-{ lib
+-, stdenv
+-, buildPythonPackage
+-, cryptography
+-, fetchFromGitHub
+-, keyring
+-, pytestCheckHook
+-, pythonOlder
+-, pythonRelaxDepsHook
+-, playwright
+-, setuptools
+-, setuptools-scm
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  cryptography,
++  fetchFromGitHub,
++  keyring,
++  pytestCheckHook,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  playwright,
++  setuptools,
++  setuptools-scm,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pycookiecheat";
+@@ -17,7 +18,7 @@ buildPythonPackage rec {
    version = "0.7.0";
--  format = "pyproject";
-+  pyproject = true;
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-@@ -31,13 +31,16 @@ buildPythonPackage rec {
-     "keyring"
+   src = fetchFromGitHub {
+     owner = "n8henrie";
+@@ -36,9 +37,7 @@ buildPythonPackage rec {
+     setuptools-scm
    ];
  
 -  nativeBuildInputs = [
 -    pythonRelaxDepsHook
-+  build-system = [
-     setuptools
-     setuptools-scm
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
+ 
+   dependencies = [
+     cryptography
+@@ -50,9 +49,7 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
--  propagatedBuildInputs = [
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  dependencies = [
-     cryptography
-     keyring
-   ];
+-  pythonImportsCheck = [
+-    "pycookiecheat"
+-  ];
++  pythonImportsCheck = [ "pycookiecheat" ];
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
+@@ -67,9 +64,7 @@ buildPythonPackage rec {
+     "test_load_firefox_cookie_db"
+     "test_no_cookies"
+     "test_warns_for_string_browser"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    "test_slack_config"
+-  ];
++  ] ++ lib.optionals stdenv.isDarwin [ "test_slack_config" ];
+ 
+   meta = with lib; {
+     description = "Borrow cookies from your browser's authenticated session for use in Python scripts";

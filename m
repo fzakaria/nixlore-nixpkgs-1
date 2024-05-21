@@ -1,24 +1,22 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] pythonPackages.customtkinter: init at 5.2.2
-Date: Mon, 20 May 2024 21:39:20 +0000
-Message-ID: <310549.c2121255533@nixpkgs.nixlore.dev>
-In-Reply-To: <310549@nixpkgs.nixlore.dev>
-References: <310549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] The Great JDK Exorcism
+Date: Tue, 21 May 2024 05:45:09 +0000
+Message-ID: <310466.c2121787854@nixpkgs.nixlore.dev>
+In-Reply-To: <310466@nixpkgs.nixlore.dev>
+References: <310466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310549#issuecomment-2121255533
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#issuecomment-2121787854
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm that's weird I was able to build #306344 without issues, not sure why the build is failing in the backport?
+I haven't read the changes in this PR yet. But I wanted to comment on the bootstrap subject.
 
-Result of `nixpkgs-review pr 306344` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Guix is known for it's uncompromising bootstrapping conducts, and indeed they bootstrap all the way from java compilers written in c/c++, to modern java compilers.
 
-  4 packages built:
+Here are the relevant sources from their Git repository:
 
-- python311Packages.customtkinter
-- python311Packages.customtkinter.dist
-- python312Packages.customtkinter
-- python312Packages.customtkinter.dist
+- https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/java-bootstrap.scm
+- https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/java.scm

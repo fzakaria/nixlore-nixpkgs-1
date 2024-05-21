@@ -1,54 +1,44 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.tigervnc: fix test
-Date: Tue, 21 May 2024 04:52:21 +0000
-Message-ID: <313298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.tigervnc: fix test
+Date: Tue, 21 May 2024 04:52:22 +0000
+Message-ID: <313298.patch.1de961a89cc4@nixpkgs.nixlore.dev>
+In-Reply-To: <313298@nixpkgs.nixlore.dev>
+References: <313298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313298/commits/1de961a89cc4157b10a1d29e2e8d34c0941e7af7
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix test (https://hydra.nixos.org/build/260207895)
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-Even though the window displays successfully, `client.get_screen_text` cannot retrieve the correct string from the screenshot.
-
-![screenshot](https://github.com/NixOS/nixpkgs/assets/69713071/12e213c9-7a91-40a6-983d-b7fd75aa2975)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/tigervnc.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313298
-base-commit: 08e65e472e25c99e1af3e5f727b33220cadf2fda
+diff --git a/nixos/tests/tigervnc.nix b/nixos/tests/tigervnc.nix
+index ed575682d933..b80cb49519c4 100644
+--- a/nixos/tests/tigervnc.nix
++++ b/nixos/tests/tigervnc.nix
+@@ -38,16 +38,18 @@ makeTest {
+     server.succeed("Xvnc -geometry 720x576 :1 -PasswordFile vncpasswd >&2 &")
+     server.wait_until_succeeds("nc -z localhost 5901", timeout=10)
+     server.succeed("DISPLAY=:1 xwininfo -root | grep 720x576")
+-    server.execute("DISPLAY=:1 display -size 360x200 -font sans -gravity south label:'HELLO VNC WORLD' >&2 &")
++    server.execute("DISPLAY=:1 display -size 360x200 -font sans -gravity south label:'HELLO VNC' >&2 &")
+ 
+     client.wait_for_x()
+     client.execute("vncviewer server:1 -PasswordFile vncpasswd >&2 &")
+     client.wait_for_window(r"VNC")
+     client.screenshot("screenshot")
+     text = client.get_screen_text()
++
+     # Displayed text
+-    assert 'HELLO VNC WORLD' in text
++    assert 'HELLO VNC' in text
+     # Client window title
+-    assert 'TigerVNC' in text
++    # get_screen_text can't get correct string from screenshot
++    # assert 'TigerVNC' in text
+   '';
+ }

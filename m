@@ -1,52 +1,81 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ipdbplugin: drop
-Date: Tue, 21 May 2024 00:11:57 +0000
-Message-ID: <313263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ipdbplugin: drop
+Date: Tue, 21 May 2024 00:11:58 +0000
+Message-ID: <313263.patch.12c149936375@nixpkgs.nixlore.dev>
+In-Reply-To: <313263@nixpkgs.nixlore.dev>
+References: <313263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313263/commits/12c1499363750b52b652e5a4e1d2fc7ac9cf35aa
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ipdbplugin has been removed because it has no longer maintained for 6 years
-
-https://github.com/flavioamieiro/nose-ipdb/tree/master
-
-## Description of changes
-part of https://github.com/NixOS/nixpkgs/issues/311054
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ipdbplugin has been removed because it has no longer maintained for 6
+years
 ---
+ .../python-modules/ipdbplugin/default.nix     | 27 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 29 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/ipdbplugin/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313263
-base-commit: cf87bb22c5ebe57aad2e5287ae29f0bcc88c45ef
+diff --git a/pkgs/development/python-modules/ipdbplugin/default.nix b/pkgs/development/python-modules/ipdbplugin/default.nix
+deleted file mode 100644
+index 1dd69b112f56..000000000000
+--- a/pkgs/development/python-modules/ipdbplugin/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, nose
+-, ipython
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "ipdbplugin";
+-  version = "1.5.0";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "cdcd6bc1e995c3c2c4971ed95f207e680aa44980b716fa43fb675ff2dcc7894f";
+-  };
+-
+-  propagatedBuildInputs = [ nose ipython ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/flavioamieiro/nose-ipdb/tree/master";
+-    description = "Nose plugin to use iPdb instead of Pdb when tests fail";
+-    license = licenses.lgpl2;
+-    maintainers = [ ];
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 69a78d27314c..f734381f90c7 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -227,6 +227,7 @@ mapAliases ({
+   imgaug = throw "imgaug has been removed as it is no longer maintained"; # added 2023-07-10
+   intreehook =  throw "intreehooks has been removed because it is obsolete as a backend-path key was added to PEP 517"; # added 2023-04-11
+   ipaddress = throw "ipaddress has been removed because it is no longer required since python 2.7."; # added 2022-05-30
++  ipdbplugin = throw "ipdbplugin has been removed because it has no longer maintained for 6 years";  # added 2024-05-21
+   ipython_genutils = ipython-genutils; # added 2023-10-12
+   influxgraph = throw "influxgraph has been removed because it is no longer maintained"; # added 2022-07-10
+   itanium_demangler = itanium-demangler; # added 2022-10-17
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 786f9d31f722..cc122dafa3af 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5871,8 +5871,6 @@ self: super: with self; {
+ 
+   ipdb = callPackage ../development/python-modules/ipdb { };
+ 
+-  ipdbplugin = callPackage ../development/python-modules/ipdbplugin { };
+-
+   ipfshttpclient = callPackage ../development/python-modules/ipfshttpclient { };
+ 
+   i-pi = callPackage ../development/python-modules/i-pi { };

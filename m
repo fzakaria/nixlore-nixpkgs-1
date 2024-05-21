@@ -1,21 +1,17 @@
-From: "PriceHiller" <PriceHiller@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "neovim: 0.9.5 -> 0.10.0"
-Date: Tue, 21 May 2024 13:08:11 +0000
-Message-ID: <313359.c2122600381@nixpkgs.nixlore.dev>
-In-Reply-To: <313359@nixpkgs.nixlore.dev>
-References: <313359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulk_extractor: 2.0.6 -> 2.1.1, fixed darwin build
+Date: Tue, 21 May 2024 13:10:18 +0000
+Message-ID: <313351.r2068606554@nixpkgs.nixlore.dev>
+In-Reply-To: <313351@nixpkgs.nixlore.dev>
+References: <313351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313359#issuecomment-2122600381
-X-GitHub-Login: PriceHiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313351#pullrequestreview-2068606554
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I guess we need to revert these related PRs. #312312 @bew #312630 @PriceHiller
-> 
-> 
-> 
-> Can you push the revert commits on this PR additionally and provide a reason for their reverts as well?
+Approved.
 
-Can do in about an hour when I'm at a computer.
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

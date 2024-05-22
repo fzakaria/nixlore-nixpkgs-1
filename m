@@ -1,25 +1,67 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Test-Account666" <Test-Account666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `smplayer` and `vlc` do not run under GNOME Wayland
-Date: Wed, 22 May 2024 15:15:51 +0000
-Message-ID: <313695.c2125060159@nixpkgs.nixlore.dev>
-In-Reply-To: <313695@nixpkgs.nixlore.dev>
-References: <313695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gale: init at 0.4.0
+Date: Wed, 22 May 2024 15:16:47 +0000
+Message-ID: <313706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313695#issuecomment-2125060159
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313706
+X-GitHub-Login: Test-Account666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the case of VLC, have you tried to set `QT_QPA_PLATFORM=wayland`?
+## Description of changes
 
-About smplayer, I will search about Wayland support OOTB.
+See [#313653](https://github.com/NixOS/nixpkgs/pull/313653) for more context.
 
-P.S.: pcasaretto is maintaining the binary package for MacOS, not the Linux one.
+Gale is a mod manager for thunderstore, just like r2modman, but written in Rust.
 
-P.S.:  From https://wiki.archlinux.org/title/VLC_media_player
+Here's the github page:
+https://github.com/Kesomannen/gale/
 
-> [vlc-git](https://aur.archlinux.org/packages/vlc-git/)AUR builds with Wayland support by default. Set the QT_QPA_PLATFORM=wayland [environment variable](https://wiki.archlinux.org/title/Environment_variable) to enable Wayland. See [Wayland#Qt](https://wiki.archlinux.org/title/Wayland#Qt) for more info.
+I don't really know much about Rust, so I just uncommented this line in `src-tauri/src/manager/downloader.rs`:
+`tauri_plugin_deep_link::register("ror2mm", deep_link_handler(app.clone()))?;`
 
->  Note that although the --enable-wayland build flag is used in the [vlc](https://archlinux.org/packages/?name=vlc) [PKGBUILD](https://wiki.archlinux.org/title/PKGBUILD) (which [currently uses VLC version 3.0](https://gitlab.archlinux.org/archlinux/packaging/packages/vlc/-/blob/main/PKGBUILD)), [Xwayland](https://wiki.archlinux.org/title/Xwayland) is used anyway, as Wayland support on VLC 3 is broken. Video output in VLC may be cropped or otherwise malformed unless [xorg-xwayland](https://archlinux.org/packages/?name=xorg-xwayland) is installed.
+Otherwise it wouldn't compile.
+
+If there's an actual fix, I'd appreciate instructions :)
+
+I followed most suggestions in my previous PR.
+
+I did not apply the `finalAttrs` change, as I couldn't get it to compile with that.
+
+I also hope that I got everything right this time.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313706
+base-commit: a39290dfdf0a769a3fda56b61fdf40f7d9db7ea1

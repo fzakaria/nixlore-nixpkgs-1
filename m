@@ -1,41 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc865Binary.exceptions: fix eval
-Date: Wed, 22 May 2024 21:21:56 +0000
-Message-ID: <313791.patch.8b65aca289e0@nixpkgs.nixlore.dev>
-In-Reply-To: <313791@nixpkgs.nixlore.dev>
-References: <313791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.thrift: disable on Python 3.12, python311Packages.pins: 0.8.4 -> 0.8.6
+Date: Wed, 22 May 2024 21:23:40 +0000
+Message-ID: <313652.c2125778121@nixpkgs.nixlore.dev>
+In-Reply-To: <313652@nixpkgs.nixlore.dev>
+References: <313652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313791/commits/8b65aca289e03baf613e1160726b9f1a4a3d0079
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313652#issuecomment-2125778121
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
+Result of `nixpkgs-review pr 313652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-    $ nix build --no-link -f. haskell.packages.ghc865Binary.exceptions
-    error: attribute 'exceptions_0_10_7' missing
-           at pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix:98:16:
-               97|   # This became a core library in ghc 8.10., so we don’t have an "exception" attribute anymore.
-               98|   exceptions = self.exceptions_0_10_7;
-                 |                ^
-               99|
-           Did you mean exceptions_0_10_8?
----
- pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  4 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index b19a5e9b1d90..4a194192ee4b 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -95,7 +95,7 @@ self: super: {
-   ghc-lib-parser-ex = addBuildDepend self.ghc-lib-parser super.ghc-lib-parser-ex;
- 
-   # This became a core library in ghc 8.10., so we don’t have an "exception" attribute anymore.
--  exceptions = self.exceptions_0_10_7;
-+  exceptions = self.exceptions_0_10_8;
- 
-   # vector 0.12.2 indroduced doctest checks that don’t work on older compilers
-   vector = dontCheck super.vector;
+- databricks-sql-cli
+- databricks-sql-cli.dist
+- python311Packages.databricks-sql-connector
+- python311Packages.databricks-sql-connector.dist
+
+  30 packages built:
+
+- gnss-sdr
+- gnuradio
+- gnuradio3_8
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.grnet
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.osmosdr.dev
+- gnuradio3_8Packages.rds
+- gnuradio3_9
+- gnuradio3_9Packages.grnet
+- gnuradio3_9Packages.osmosdr
+- gnuradio3_9Packages.osmosdr.dev
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- parquet-tools
+- parquet-tools.dist
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.fastparquet
+- python311Packages.fastparquet.dist
+- python311Packages.intake
+- python311Packages.intake-parquet
+- python311Packages.intake-parquet.dist
+- python311Packages.intake.dist
+- python311Packages.pins
+- python311Packages.pins.dist
+- python311Packages.thrift
+- python311Packages.thrift.dist
+- qradiolink

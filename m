@@ -1,13 +1,13 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/steam: add option `extraPackages` `fontPackages`, fix CJK fonts on client
-Date: Wed, 22 May 2024 12:25:18 +0000
-Message-ID: <312268.rc1609856734@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 12:26:25 +0000
+Message-ID: <312268.rc1609858348@nixpkgs.nixlore.dev>
 In-Reply-To: <312268.rc1609462661@nixpkgs.nixlore.dev>
 References: <312268@nixpkgs.nixlore.dev> <312268.rc1609462661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312268#discussion_r1609856734
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312268#discussion_r1609858348
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    extraPackages = lib.mkOption {
 
-> Does this not get used for multilib as well?
-
-Sorry, I don't understand your question. Could you please describe it in detail.
+Those functions should be called twice, once for 64-bit packages (with the 64-bit package set), and once for 32-bit packages. Or am I wrong here?

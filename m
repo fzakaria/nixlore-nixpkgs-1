@@ -1,47 +1,64 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pypck: refactor
-Date: Wed, 22 May 2024 10:37:29 +0000
-Message-ID: <313640.patch.d084e13e04ee@nixpkgs.nixlore.dev>
-In-Reply-To: <313640@nixpkgs.nixlore.dev>
-References: <313640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages: format with nixfmt
+Date: Wed, 22 May 2024 10:37:31 +0000
+Message-ID: <313628.c2124470364@nixpkgs.nixlore.dev>
+In-Reply-To: <313628@nixpkgs.nixlore.dev>
+References: <313628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313640/commits/d084e13e04ee37814814b8fc1477579350c4264d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313628#issuecomment-2124470364
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+:thinking: 
 
-diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
-index e471d902d95b..d7d451288398 100644
---- a/pkgs/development/python-modules/pypck/default.nix
-+++ b/pkgs/development/python-modules/pypck/default.nix
-@@ -13,13 +13,13 @@
- buildPythonPackage rec {
-   pname = "pypck";
-   version = "0.7.19";
--  format = "pyproject";
-+  pyproject = true;
+```patch
+diff --git a/pkgs/development/python-modules/waitress-django/default.nix b/pkgs/development/python-modules/waitress-django/default.nix
+index fad82f4952ce..925f37df7487 100644
+--- a/pkgs/development/python-modules/waitress-django/default.nix
++++ b/pkgs/development/python-modules/waitress-django/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, buildPythonPackage, django, waitress }:
++{
++  lib,
++  buildPythonPackage,
++  django,
++  waitress,
++}:
  
-   disabled = pythonOlder "3.9";
+ buildPythonPackage {
+   pname = "waitress-django";
+@@ -6,7 +11,10 @@ buildPythonPackage {
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "alengwenus";
--    repo = pname;
-+    repo = "pypck";
-     rev = "refs/tags/${version}";
-     hash = "sha256-D4uUR8A1mrT+mxUswS34hSRczjRkRro/pz9NbMUCPjM=";
-   };
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     echo "${version}" > VERSION
-   '';
+   src = ./.;
+-  pythonPath = [ django waitress ];
++  pythonPath = [
++    django
++    waitress
++  ];
+   doCheck = false;
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
+   meta = with lib; {
+```
+
+```patch
+- /nix/store/vg9g8l1k4az9n4hrwr3hxcpslydsbl61-python3.11-waitress-django-1.0.0.drv:{out}
++ /nix/store/yx5ig3lhizrx95ag7yvsn8p2cfv4gyy8-python3.11-waitress-django-1.0.0.drv:{out}
+• The input source named `waitress-django` differs
+• The environments do not match:
+    src=''
+    -/nix/store/cc95i27n77zij2m52246ylgf9fakm18f-waitress-django
+    +/nix/store/pyn8sxz49a939a75mm78bgghl9dmjmsr-waitress-django
+'
+```
+
+So very cool, that we have the whole input in nixpkgs.
+
+```
+waitress-django/default.nix
+waitress-django/setup.py
+waitress-django/src/
+waitress-django/src/waitress-serve-django

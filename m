@@ -1,30 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] castxml: fix build on darwin
-Date: Wed, 22 May 2024 18:13:35 +0000
-Message-ID: <313656.c2125457164@nixpkgs.nixlore.dev>
-In-Reply-To: <313656@nixpkgs.nixlore.dev>
-References: <313656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cups3: init
+Date: Wed, 22 May 2024 18:17:39 +0000
+Message-ID: <313745.rc1610446467@nixpkgs.nixlore.dev>
+In-Reply-To: <313745.patch.4298ef36ddf2@nixpkgs.nixlore.dev>
+References: <313745@nixpkgs.nixlore.dev> <313745.patch.4298ef36ddf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313656#issuecomment-2125457164
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313745#discussion_r1610446467
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313656` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/li/libcups3/package.nix b/pkgs/by-name/li/libcups3/package.nix
+> @@ -0,0 +1,68 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, avahi
+> +, darwin
+> +, dbus
+> +, gnutls ? null
 
-  1 package marked as broken and skipped:
-
-- ns-3
-
-  8 packages built:
-
-- castxml
-- gnuradio
-- gnuradioPackages.osmosdr
-- gnuradioPackages.osmosdr.dev
-- python311Packages.pygccxml
-- python311Packages.pygccxml.dist
-- python312Packages.pygccxml
-- python312Packages.pygccxml.dist
+Do not use null.  Use guard flags like `enableGnutls ? true`.

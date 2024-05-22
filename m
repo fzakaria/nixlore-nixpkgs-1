@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [staging] Build failure: coreutils (shred test failure on bcachefs)
-Date: Wed, 22 May 2024 15:03:39 +0000
-Message-ID: <313700.c2125031384@nixpkgs.nixlore.dev>
-In-Reply-To: <313700@nixpkgs.nixlore.dev>
-References: <313700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.distorm3: disable on Python 3.12
+Date: Wed, 22 May 2024 15:06:16 +0000
+Message-ID: <313655.merged.1716390376@nixpkgs.nixlore.dev>
+In-Reply-To: <313655@nixpkgs.nixlore.dev>
+References: <313655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313700#issuecomment-2125031384
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313655
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is coreutils failing in checkPhase? Like https://github.com/NixOS/nixpkgs/pull/303416#issuecomment-2064548693?
+Merged into master as 5b0e7d51711c70bbb146dd04d9af310691248542.

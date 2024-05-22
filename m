@@ -1,57 +1,33 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] forgejo: 7.0.2 -> 7.0.3
-Date: Wed, 22 May 2024 18:33:16 +0000
-Message-ID: <313757.patch.c9fe76d1f9cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] CODEOWNERS: fix forgejo package path
+Date: Wed, 22 May 2024 18:33:17 +0000
+Message-ID: <313757.patch.b8d9848dcbed@nixpkgs.nixlore.dev>
 In-Reply-To: <313757@nixpkgs.nixlore.dev>
 References: <313757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313757/commits/c9fe76d1f9cd4ace687f9ec420a99b2dbef1378b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313757/commits/b8d9848dcbedf97f726aa26fd345aabefb9dc8b3
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v7.0.3
-
-https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#7-0-3
-
-diff: https://codeberg.org/forgejo/forgejo/compare/v7.0.2...v7.0.3
+This slipped through the pkgs/by-name move in
+3b4dad9b001a2c5cbc4282bb4b842903bbdeac2d.
 ---
- pkgs/by-name/fo/forgejo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .github/CODEOWNERS | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 90c725c74e74..ade722176d0b 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -24,7 +24,7 @@ let
-     pname = "forgejo-frontend";
-     inherit (forgejo) src version;
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 47d5d399f198..b91f753015eb 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -307,7 +307,7 @@ nixos/modules/services/networking/networkmanager.nix @Janik-Haag
  
--    npmDepsHash = "sha256-BffoEbIzTU61bw3ECEm5eDHcav4S27MB5jQKsMprkcw=";
-+    npmDepsHash = "sha256-Nu9aOjJpEAuCWWnJfZXy/GayiUDiyc3hOu6Bx7GxfxA=";
+ # Forgejo
+ nixos/modules/services/misc/forgejo.nix      @bendlas @emilylange
+-pkgs/applications/version-management/forgejo @bendlas @emilylange
++pkgs/by-name/fo/forgejo/package.nix          @bendlas @emilylange
  
-     patches = [
-       ./package-json-npm-build-frontend.patch
-@@ -39,17 +39,17 @@ let
- in
- buildGoModule rec {
-   pname = "forgejo";
--  version = "7.0.2";
-+  version = "7.0.3";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "forgejo";
-     repo = "forgejo";
-     rev = "v${version}";
--    hash = "sha256-YY5dHXWMqlCIPfqsDtHZLHjEdYmrFnh4yc0hfTUESww=";
-+    hash = "sha256-P+HVZmfNA1ao+fQ253tK8A2DNGNPxvdyzCvByQJ0FGA=";
-   };
- 
--  vendorHash = "sha256-UcjaMi/4XYLdaJhi2j3UWqHqkpTbZBo6EwNXxdRIKLw=";
-+  vendorHash = "sha256-8qMpnGL5GXJuxOpxh9a1Bcxd7tVweUKwbun8UBxCfQA=";
- 
-   subPackages = [ "." ];
- 
+ # Dotnet
+ /pkgs/build-support/dotnet                  @IvarWithoutBones

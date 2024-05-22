@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pydeconz: 115 -> 116
-Date: Wed, 22 May 2024 22:41:57 +0000
-Message-ID: <313806.c2125891396@nixpkgs.nixlore.dev>
-In-Reply-To: <313806@nixpkgs.nixlore.dev>
-References: <313806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] multipath-tools: 0.9.6 -> 0.9.8; backport build fix for musl libc 1.2.5
+Date: Wed, 22 May 2024 22:42:27 +0000
+Message-ID: <313682.rc1610751217@nixpkgs.nixlore.dev>
+In-Reply-To: <313682.patch.af60d551dd30@nixpkgs.nixlore.dev>
+References: <313682@nixpkgs.nixlore.dev> <313682.patch.af60d551dd30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313806#issuecomment-2125891396
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313682#discussion_r1610751217
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+> @@ -21,20 +22,29 @@
+> [...]
+> +
+>    postPatch = ''
+>      substituteInPlace create-config.mk \
+>        --replace /bin/echo ${coreutils}/bin/echo
+>  
+> -    substituteInPlace multipathd/multipathd.service \
+> +    substituteInPlace multipathd/multipathd.service.in \
+>        --replace /sbin/multipathd "$out/bin/multipathd"
 
-  6 packages built:
-
-- home-assistant-component-tests.deconz
-- home-assistant-component-tests.zha
-- python311Packages.pydeconz
-- python311Packages.pydeconz.dist
-- python312Packages.pydeconz
-- python312Packages.pydeconz.dist
+We should replace this with replace-fail

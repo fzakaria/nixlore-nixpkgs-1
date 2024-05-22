@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/filesender: init
-Date: Wed, 22 May 2024 05:26:44 +0000
-Message-ID: <313473.rc1609279466@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 05:27:11 +0000
+Message-ID: <313473.rc1609279736@nixpkgs.nixlore.dev>
 In-Reply-To: <313473.patch.3d475651936f@nixpkgs.nixlore.dev>
 References: <313473@nixpkgs.nixlore.dev> <313473.patch.3d475651936f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313473#discussion_r1609279466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313473#discussion_r1609279736
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/fi/filesender/package.nix b/pkgs/by-name/fi/filesender/package.nix
 > @@ -0,0 +1,39 @@
-> +{
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  lib,
-> +  nixosTests,
-> +}:
-> +stdenv.mkDerivation rec {
+> [...]
+> +
+> +  patches = [
+> +    # /nix/store is read-only, but filesender searches config and logs inside of installation directory.
+> +    # This patch changes search directories to FILESENDER_CONFIG_DIR and FILESENDER_LOG_DIR environment variables.
+> +    ./separate_mutable_paths.patch
+> +  ];
+> +
+> +  installPhase = ''
 
-I think we should use the `finalAttrs` pattern here.
+If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
 
-The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
+It is generally expected that an appropriate pre-phase hook (e.g. `preBuild`) hook will run at the beginning of a phase (e.g. `buildPhase`) and post-phase hook (e.g. `postBuild`) will run at the end. Hooks are normally ran as a part of a phase so if you override a phase as a whole, you will need to add `runHook hookName` calls (e.g. `runHook preBuild`) manually.
 
-Why is this pattern preferred to `rec` ?
+Having phases run pre/post-phase hooks is important because many setup hooks insert their own code into them – omitting a hook might therefore prevent some setup hooks required for proper functionality of a package from running. Additionally, hooks are often inserted by developers into the package expression and by users when overriding a package using `overrideAttrs`. Not running them can thus cause confusion why their code is not executed.
 
-Let's take this simple code example:
+## Examples
+
+### Before
 
 ```nix
-mkDerivation rec {
-   foo = 1;
-   bar = foo + 1;
-}
+  installPhase = ''
+    your commands
+  '';
 ```
 
-and then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
+### After
 
-Let me share a couple of useful links regarding the `finalAttrs` pattern:
+```nix
+  installPhase = ''
+    runHook preInstall
 
-1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
-2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
+    your commands
 
-Feel free to reach out if you need some assistance.
+    runHook postInstall
+  '';
+```
+
+Source: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md

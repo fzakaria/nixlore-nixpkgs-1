@@ -1,30 +1,21 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-lang: init at 0.3.1-alpha
-Date: Wed, 22 May 2024 21:14:45 +0000
-Message-ID: <313774.rc1610657857@nixpkgs.nixlore.dev>
-In-Reply-To: <313774.patch.a5a479363d84@nixpkgs.nixlore.dev>
-References: <313774@nixpkgs.nixlore.dev> <313774.patch.a5a479363d84@nixpkgs.nixlore.dev>
+Subject: Re: Syncthing Tray: fails to open web ui in new tab or embedded into the app
+Date: Wed, 22 May 2024 21:17:14 +0000
+Message-ID: <313566.c2125762075@nixpkgs.nixlore.dev>
+In-Reply-To: <313566@nixpkgs.nixlore.dev>
+References: <313566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313774#discussion_r1610657857
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313566#issuecomment-2125762075
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amber-lang/package.nix b/pkgs/by-name/am/amber-lang/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    " --skip=tests::validity::very_complex_arithmetic";
-> +
-> +  meta = with lib; {
-> +    description = "Programming language compiled to bash";
-> +    homepage = "https://amber-lang.com";
-> +    license = licenses.gpl3Plus;
-> +    mainProgram = "amber";
-> +    maintainers = with maintainers; [ cafkafk ];
+> > Hey so I ran `git checkout 3eaeaeb6b1e0` on the revision you reported in your `nix-info -m`, and I checked these part of the settings of syncthingtray:
+> > ![Screenshot from 2024-05-22 15-58-37](https://private-user-images.githubusercontent.com/10998835/332805473-245186d3-22f2-474d-a97a-62c60d6058f4.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTYzOTE1NDksIm5iZiI6MTcxNjM5MTI0OSwicGF0aCI6Ii8xMDk5ODgzNS8zMzI4MDU0NzMtMjQ1MTg2ZDMtMjJmMi00NzRkLWE5N2EtNjJjNjBkNjA1OGY0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA1MjIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNTIyVDE1MjA0OVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTRkYTA3NTEzN2VhMDQyZWJjYzhlYzllNDQwODE4MDUxZmE4MTUyZTVkMTAwMGZkZDRmY2JlNGYyNGMxY2I2M2QmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.OrPBFLF3CMuRfoPPBZsMxjcgGmNE5TkoaENB9tFYntM)
+> > And I didn't experience the issue. How are your settings in that section?
+> 
+> I've tried both but I think I have a problem with my connection settings I keep having `internal errors`
 
-Can you add me :)
-```suggestion
-    maintainers = with maintainers; [ cafkafk uncenter ];
-```
+Sounds like a personal, specific user error. Are you using the syncthing NixOS module? Because it is not trivial to make syncthingtray get access to the API of it, if it is running under a dedicated `syncthing` user.

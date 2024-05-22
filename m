@@ -1,51 +1,52 @@
 From: "am-on" <am-on@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elmPackages.elm-analyse: fix starting server
-Date: Wed, 22 May 2024 18:11:43 +0000
-Message-ID: <313750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elmPackages.elm-analyse: fix starting server
+Date: Wed, 22 May 2024 18:11:44 +0000
+Message-ID: <313750.patch.c9158a1b2511@nixpkgs.nixlore.dev>
+In-Reply-To: <313750@nixpkgs.nixlore.dev>
+References: <313750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313750/commits/c9158a1b25116ddfdc150a46f1fc7dd5ff8721ba
 X-GitHub-Login: am-on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couldn't start elm-analyse server (`elm-analyse -s`) with previous node-watch version. See https://github.com/stil4m/elm-analyse/issues/253 for more details about error.
-
-Updated to the latest node-watch https://www.npmjs.com/package/node-watch.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Couldn't start elm-analyse server (`elm-analyse -s`) with previous
+node-watch version. See https://github.com/stil4m/elm-analyse/issues/253
+for more details.
 ---
+ .../compilers/elm/packages/node/node-packages.nix      | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313750
-base-commit: ccb2cb2200ecd63852c4390eba54924ffea61640
+diff --git a/pkgs/development/compilers/elm/packages/node/node-packages.nix b/pkgs/development/compilers/elm/packages/node/node-packages.nix
+index 0efccbb5ff90..3c7d770bdf48 100644
+--- a/pkgs/development/compilers/elm/packages/node/node-packages.nix
++++ b/pkgs/development/compilers/elm/packages/node/node-packages.nix
+@@ -9283,13 +9283,13 @@ let
+         sha512 = "y10wOWt8yZpqXmOgRo77WaHEmhYQYGNA6y421PKsKYWEK8aW+cqAphborZDhqfyKrbZEN92CN1X2KbafY2s7Yw==";
+       };
+     };
+-    "node-watch-0.5.5" = {
++    "node-watch-0.7.4" = {
+       name = "node-watch";
+       packageName = "node-watch";
+-      version = "0.5.5";
++      version = "0.7.4";
+       src = fetchurl {
+-        url = "https://registry.npmjs.org/node-watch/-/node-watch-0.5.5.tgz";
+-        sha512 = "z9xN2ibI6P0UylFadN7oMcIMsoTeCENC0rZyRM5MVK9AqzSPx+uGqKG6KMPeC/laOV4wOGZq/GH0PTstRNSqOA==";
++        url = "https://registry.npmjs.org/node-watch/-/node-watch-0.7.4.tgz";
++        sha512 = "RinNxoz4W1cep1b928fuFhvAQ5ag/+1UlMDV7rbyGthBIgsiEouS4kvRayvvboxii4m8eolKOIBo3OjDqbc+uQ==";
+       };
+     };
+     "nopt-1.0.10" = {
+@@ -14795,7 +14795,7 @@ in
+       sources."minimist-1.2.0"
+       sources."ms-2.0.0"
+       sources."negotiator-0.6.3"
+-      sources."node-watch-0.5.5"
++      sources."node-watch-0.7.4"
+       sources."oauth-sign-0.9.0"
+       sources."on-finished-2.3.0"
+       sources."opn-5.4.0"

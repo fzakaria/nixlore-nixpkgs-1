@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mattermost:_9.5.4_=E2=86=92_9.5.5?=
-Date: Wed, 22 May 2024 17:47:16 +0000
-Message-ID: <312507.merged.1716400036@nixpkgs.nixlore.dev>
-In-Reply-To: <312507@nixpkgs.nixlore.dev>
-References: <312507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
+Date: Wed, 22 May 2024 20:02:08 +0000
+Message-ID: <312426.rc1610576512@nixpkgs.nixlore.dev>
+In-Reply-To: <312426.patch.af9c962bec23@nixpkgs.nixlore.dev>
+References: <312426@nixpkgs.nixlore.dev> <312426.patch.af9c962bec23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312507
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#discussion_r1610576512
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ced6b1623ef096c5d3573d80c52e800111c1ef5.
+> diff --git a/pkgs/by-name/st/stackql/package.nix b/pkgs/by-name/st/stackql/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildMajorVersion=${builtins.elemAt (lib.splitVersion version) 0}"
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildMinorVersion=${builtins.elemAt (lib.splitVersion version) 1}"
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildPatchVersion=${builtins.elemAt (lib.splitVersion version) 2}"
+> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildDate=2024-05-15T07:51:52Z" # date of commit hash
+> +    "-X stackql/internal/stackql/planbuilder.PlanCacheEnabled=true"
+> +  ];
+> +
+> +  # Don't run checks because of the following failure in sandbox
+
+this comment is no longer applicable

@@ -1,49 +1,110 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Dawid Dziurla" <dawidd0811@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] letterpress: init at 2.1
-Date: Wed, 22 May 2024 14:08:16 +0000
-Message-ID: <313689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] letterpress: init at 2.1
+Date: Wed, 22 May 2024 14:08:17 +0000
+Message-ID: <313689.patch.1d6594959f2e@nixpkgs.nixlore.dev>
+In-Reply-To: <313689@nixpkgs.nixlore.dev>
+References: <313689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313689/commits/1d6594959f2e022a6dea73bcdc16a868e8e04aab
 X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As part of: https://github.com/NixOS/nixpkgs/issues/195280
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/le/letterpress/package.nix | 85 +++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/le/letterpress/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313689
-base-commit: 4c4f6f1395b1fda7ebe6a9106e68d2098f09441d
+diff --git a/pkgs/by-name/le/letterpress/package.nix b/pkgs/by-name/le/letterpress/package.nix
+new file mode 100644
+index 000000000000..d68796e879dc
+--- /dev/null
++++ b/pkgs/by-name/le/letterpress/package.nix
+@@ -0,0 +1,85 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  fetchpatch,
++  wrapGAppsHook4,
++  appstream,
++  blueprint-compiler,
++  desktop-file-utils,
++  gettext,
++  gobject-introspection,
++  jp2a,
++  libadwaita,
++  meson,
++  ninja,
++  pkg-config,
++  python3Packages,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "letterpress";
++  version = "2.1";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "letterpress";
++    rev = version;
++    hash = "sha256-9U8iH3V4WMljdtWLmb0RlexLeAN5StJ0c9RlEB2E7Xs=";
++  };
++
++  patches = [
++    # Fix application segmentation fault on file chooser dialog opening
++    # https://gitlab.gnome.org/World/Letterpress/-/merge_requests/16
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/World/Letterpress/-/commit/15059eacca14204d1092a6e32ef30c6ce4df6d36.patch";
++      hash = "sha256-pjg/O9advtkZ0l73GQtL/GYcTWeOs5l3VGOdnsZCWI0=";
++    })
++  ];
++
++  runtimeDeps = [
++    jp2a
++  ];
++
++  buildInputs = [
++    libadwaita
++  ];
++
++  nativeBuildInputs = [
++    appstream
++    blueprint-compiler
++    desktop-file-utils
++    gettext
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  dependencies = with python3Packages; [
++    pillow
++    pygobject3
++  ];
++
++  pyproject = false; # built by meson
++  dontWrapGApps = true; # prevent double wrapping
++
++  preFixup = ''
++    makeWrapperArgs+=(''${gappsWrapperArgs[@]} --prefix PATH : ${ lib.makeBinPath runtimeDeps })
++  '';
++
++  meta = with lib; {
++    description = "Create beautiful ASCII art";
++    longDescription = ''
++      Letterpress converts your images into a picture made up of ASCII characters.
++      You can save the output to a file, copy it, and even change its resolution!
++      High-res output can still be viewed comfortably by lowering the zoom factor.
++    '';
++    homepage = "https://apps.gnome.org/Letterpress/";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.dawidd6 ];
++    platforms = platforms.linux;
++    mainProgram = "letterpress";
++  };
++}

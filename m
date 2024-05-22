@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Wed, 22 May 2024 13:08:53 +0000
-Message-ID: <290715.rc1609923134@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 13:14:42 +0000
+Message-ID: <290715.rc1609932323@nixpkgs.nixlore.dev>
 In-Reply-To: <290715.rc1605894813@nixpkgs.nixlore.dev>
 References: <290715@nixpkgs.nixlore.dev> <290715.rc1605894813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#discussion_r1609923134
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#discussion_r1609932323
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  inherit (callPackages ../build-support/node/fetch-pnpm-deps { })
 > +    mkFetchPnpmDeps;
 
-> I don't think we should have a top-level function for this. It is very possible that future iterations of this function _will_ break existing packages, so we shouldn't encourage people to use a top-level function that might be outdated after some time.
+mkFetchPnpmDeps is probably not very useful in the top-level, yes. I wasn't sure where to put it, because it seems like build helpers usually go into `pkgs/build-support`, but I didn't think `pnpm` itself should be in there?
 
-OK I agree with that, but I don't understand why would someone want to use `mkFetchPnpmDeps`, and not `pnpm_{8,9}.fetchDeps`?
+So either I move the `fetchDeps` function into `pkgs/development/tools/pnpm` or I move `pnpm` alongside `fetchDeps` to `pkgs/build-support/node/pnpm`

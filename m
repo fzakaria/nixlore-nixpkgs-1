@@ -1,17 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "DamitusThyYeetus123" <DamitusThyYeetus123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openttd: 13.4 -> 14.1
-Date: Wed, 22 May 2024 21:34:21 +0000
-Message-ID: <303969.c2125791802@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 21:38:27 +0000
+Message-ID: <303969.c2125799070@nixpkgs.nixlore.dev>
 In-Reply-To: <303969@nixpkgs.nixlore.dev>
 References: <303969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303969#issuecomment-2125791802
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303969#issuecomment-2125799070
+X-GitHub-Login: DamitusThyYeetus123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's a pity that this is being held back so long, especially for a first time contributor.
-
-FWIW, in my local overlay I've just updated the version and the hash and that works fine. I would suggest doing just that (not changing the fetcher or URL at all) and then if someone wants to change the blessed source that can be a separate PR.
+I mainly decided to stick with the zip fetcher as it keeps the hashes consistent between command line with nix-hash and using the package. I’ve also made this change on my local overlays, not too sure why it’s held back so long.

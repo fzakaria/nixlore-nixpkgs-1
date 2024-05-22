@@ -1,15 +1,24 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] sfml: 2.5.1 -> 2.6.1; csfml: 2.5.2 -> 2.6.1
-Date: Wed, 22 May 2024 12:23:12 +0000
-Message-ID: <312161.c2124662082@nixpkgs.nixlore.dev>
-In-Reply-To: <312161@nixpkgs.nixlore.dev>
-References: <312161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/steam: add option `extraPackages` `fontPackages`, fix CJK fonts on client
+Date: Wed, 22 May 2024 12:25:18 +0000
+Message-ID: <312268.rc1609856734@nixpkgs.nixlore.dev>
+In-Reply-To: <312268.rc1609462661@nixpkgs.nixlore.dev>
+References: <312268@nixpkgs.nixlore.dev> <312268.rc1609462661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161#issuecomment-2124662082
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312268#discussion_r1609856734
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the build ends, the pr should be good to go. Waiting for review by maintainers
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -69,6 +75,19 @@ in {
+>        '';
+>      };
+>  
+> +    extraPackages = lib.mkOption {
+
+> Does this not get used for multilib as well?
+
+Sorry, I don't understand your question. Could you please describe it in detail.

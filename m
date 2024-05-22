@@ -1,81 +1,53 @@
-From: "Moraxyc" <i@qaq.li>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydy: fix build
-Date: Wed, 22 May 2024 10:01:08 +0000
-Message-ID: <313627.patch.6c24392f35c2@nixpkgs.nixlore.dev>
-In-Reply-To: <313627@nixpkgs.nixlore.dev>
-References: <313627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages: format with nixfmt
+Date: Wed, 22 May 2024 10:02:04 +0000
+Message-ID: <313628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313627/commits/6c24392f35c2e67ae05fd52898feccad91fa38ac
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313628
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pydy/default.nix           | 38 ++++++++-----------
- 1 file changed, 15 insertions(+), 23 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pydy/default.nix b/pkgs/development/python-modules/pydy/default.nix
-index c7ee5359bee4..613bf2563214 100644
---- a/pkgs/development/python-modules/pydy/default.nix
-+++ b/pkgs/development/python-modules/pydy/default.nix
-@@ -1,43 +1,35 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, nose
--, cython
--, numpy
--, scipy
--, sympy
--, pytestCheckHook
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  numpy,
-+  scipy,
-+  sympy,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pydy";
-   version = "0.7.1";
--  format = "setuptools";
-+
-+  pyproject = true;
-+  build-system = [ setuptools ];
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-aaRinJMGR8v/OVkeSp1hA4+QLOrmDWq50wvA6b/suvk=";
-   };
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     scipy
-     sympy
-   ];
- 
--  nativeCheckInputs = [
--    nose
--    cython
--    pytestCheckHook
--  ];
-+  # nose test does not support 3.10 or later
-+  doCheck = false;
- 
--  disabledTests = [
--    # Tests not fixed yet. Check https://github.com/pydy/pydy/issues/465
--    "test_generate_cse"
--    "test_generate_code_blocks"
--    "test_doprint"
--    "test_OctaveMatrixGenerator"
--  ];
-+  pythonImportsCheck = [ "pydy" ];
- 
-   meta = with lib; {
-     description = "Python tool kit for multi-body dynamics";
+People have started reformatting individual packages with nixfmt, so a treewide change should get rid of that review churn.
+
+Also, we're at an ideal point to sneak in a reformat, when we consider backports from master to release.
+
+If this causes rebuilds, we'll need to identify those and postpone.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313628
+base-commit: a39290dfdf0a769a3fda56b61fdf40f7d9db7ea1

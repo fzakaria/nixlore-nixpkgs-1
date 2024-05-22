@@ -1,53 +1,55 @@
-From: "jmpunkt" <jmpunkt@users.noreply.github.com>
+From: "Jonas Meurer" <jmpunkt@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cutter: fix build error caused by pyside 6.7.0
-Date: Wed, 22 May 2024 20:58:07 +0000
-Message-ID: <313786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cutter: fix build error caused by pyside 6.7.0
+Date: Wed, 22 May 2024 20:58:08 +0000
+Message-ID: <313786.patch.c06f44457943@nixpkgs.nixlore.dev>
+In-Reply-To: <313786@nixpkgs.nixlore.dev>
+References: <313786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313786/commits/c06f44457943c0ed72db34adee114aa60049b76e
 X-GitHub-Login: jmpunkt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pyside 6.7.0 (more specific 5d05065b57f5e37c2229ff6a2d98d936c5c7f2bb) introduced a change incompatible with the current version of Cutter. Pyside deprecated 'SbkCutterBindingsTypes' and does not emit it to 'cutterbindings_python.cpp' during code generation.
-
-## Description of changes
-ZHF: #309482
-- fixes https://github.com/NixOS/nixpkgs/issues/308262
-- failing build https://hydra.nixos.org/build/260309589
-- should be back ported to 24.05
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Pyside 6.7.0 (more specific 5d05065b57f5e37c2229ff6a2d98d936c5c7f2bb)
+introduced a change incompatible with the current version of
+Cutter. Pyside deprecated 'SbkCutterBindingsTypes' and does not emit
+it to 'cutterbindings_python.cpp' during code generation.
 ---
+ .../tools/analysis/rizin/cutter-pyside-6.7.0.patch   | 12 ++++++++++++
+ pkgs/development/tools/analysis/rizin/cutter.nix     |  2 ++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/rizin/cutter-pyside-6.7.0.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313786
-base-commit: a9a0926ce66b05d1e9a91027c107a1001a2c0f6a
+diff --git a/pkgs/development/tools/analysis/rizin/cutter-pyside-6.7.0.patch b/pkgs/development/tools/analysis/rizin/cutter-pyside-6.7.0.patch
+new file mode 100644
+index 000000000000..a3bb0de09e6b
+--- /dev/null
++++ b/pkgs/development/tools/analysis/rizin/cutter-pyside-6.7.0.patch
+@@ -0,0 +1,12 @@
++git --diff a/src/plugins/PluginManager.cpp b/src/plugins/PluginManager.cpp
++--- a/src/plugins/PluginManager.cpp
+++++ b/src/plugins/PluginManager.cpp
++@@ -215,7 +215,7 @@
++     }
++ 
++     PythonToCppFunc pythonToCpp = Shiboken::Conversions::isPythonToCppPointerConvertible(
++-            reinterpret_cast<SbkObjectType *>(SbkCutterBindingsTypes[SBK_CUTTERPLUGIN_IDX]),
+++            reinterpret_cast<SbkObjectType *>(SbkCutterBindingsTypeStructs[SBK_CUTTERPLUGIN_IDX].type),
++             pluginObject);
++     if (!pythonToCpp) {
++         qWarning() << "Plugin's create_cutter_plugin() function did not return an instance of "
+diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
+index 44954c62a3c2..b696b27c2f5a 100644
+--- a/pkgs/development/tools/analysis/rizin/cutter.nix
++++ b/pkgs/development/tools/analysis/rizin/cutter.nix
+@@ -32,6 +32,8 @@ let cutter = stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [ ./cutter-pyside-6.7.0.patch ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config

@@ -1,61 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.pytest-examples: refactor
-Date: Wed, 22 May 2024 11:07:31 +0000
-Message-ID: <313645.patch.b6c6f8c7f25a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.pytest-examples: format with nixfmt
+Date: Wed, 22 May 2024 11:07:32 +0000
+Message-ID: <313645.patch.752dca1a7040@nixpkgs.nixlore.dev>
 In-Reply-To: <313645@nixpkgs.nixlore.dev>
 References: <313645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313645/commits/b6c6f8c7f25a02d704455d9037c63a263b2e3673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313645/commits/752dca1a70409cde1ab17a39b42986ffd36faa05
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-examples/default.nix         | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../pytest-examples/default.nix               | 53 +++++++------------
+ 1 file changed, 20 insertions(+), 33 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytest-examples/default.nix b/pkgs/development/python-modules/pytest-examples/default.nix
-index 03df14e8c7b9..e757cc12f8b2 100644
+index e757cc12f8b2..2dd2694de270 100644
 --- a/pkgs/development/python-modules/pytest-examples/default.nix
 +++ b/pkgs/development/python-modules/pytest-examples/default.nix
-@@ -14,7 +14,7 @@
+@@ -1,14 +1,15 @@
+-{ lib
+-, black
+-, buildPythonPackage
+-, fetchFromGitHub
+-, fetchpatch
+-, hatchling
+-, pytest
+-, pytestCheckHook
+-, pythonOlder
+-, pythonRelaxDepsHook
+-, ruff
++{
++  lib,
++  black,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++  hatchling,
++  pytest,
++  pytestCheckHook,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  ruff,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pytest-examples";
-   version = "0.0.10";
--  format = "pyproject";
-+  pyproject = true;
+@@ -40,36 +41,22 @@ buildPythonPackage rec {
+   postPatch = ''
+     # ruff binary is used directly, the ruff Python package is not needed
+     substituteInPlace pytest_examples/lint.py \
+-      --replace "'ruff'" "'${ruff}/bin/ruff'"
++      --replace-fail "'ruff'" "'${ruff}/bin/ruff'"
+   '';
  
-   disabled = pythonOlder "3.8";
+-  pythonRemoveDeps = [
+-    "ruff"
+-  ];
++  pythonRemoveDeps = [ "ruff" ];
  
-@@ -26,6 +26,7 @@ buildPythonPackage rec {
-   };
- 
-   patches = [
-+    # Fix deprecation warnings in Python 3.12, https://github.com/pydantic/pytest-examples/pull/22
-     (fetchpatch {
-       url = "https://github.com/pydantic/pytest-examples/commit/551ba911713c2859caabc91b664723dd6bc800c5.patch";
-       hash = "sha256-Y3OU4fNyLADhBQGwX2jY0gagVV2q2dcn3kJRLUyCtZI=";
-@@ -46,8 +47,11 @@ buildPythonPackage rec {
-     "ruff"
-   ];
+-  build-system = [
+-    hatchling
+-  ];
++  build-system = [ hatchling ];
  
 -  nativeBuildInputs = [
-+  build-system = [
-     hatchling
-+  ];
-+
-+  nativeBuildInputs = [
-     pythonRelaxDepsHook
-   ];
+-    pythonRelaxDepsHook
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
  
-@@ -55,7 +59,7 @@ buildPythonPackage rec {
-     pytest
-   ];
+-  buildInputs = [
+-    pytest
+-  ];
++  buildInputs = [ pytest ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     black
-   ];
+-  dependencies = [
+-    black
+-  ];
++  dependencies = [ black ];
  
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "pytest_examples"
+-  ];
++  pythonImportsCheck = [ "pytest_examples" ];
+ 
+   disabledTests = [
+     # Test fails with latest ruff v0.1.2

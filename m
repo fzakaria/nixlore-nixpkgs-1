@@ -1,81 +1,104 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] ocamlPackages.gluon: init at 0.0.9
-Date: Wed, 22 May 2024 07:08:39 +0000
-Message-ID: <313583.patch.ee941653e06d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_8/8]_ocamlPackages.riot:_0.0.7_=E2=86=92_0.0.8?=
+Date: Wed, 22 May 2024 07:08:40 +0000
+Message-ID: <313583.patch.8670aa259780@nixpkgs.nixlore.dev>
 In-Reply-To: <313583@nixpkgs.nixlore.dev>
 References: <313583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313583/commits/ee941653e06dbdb1847b0a382f1b56d30bc96322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313583/commits/8670aa259780270494effb5a85d95a6dab0dfc1a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ocamlPackages.minttea: 0.0.1 → 0.0.3
 ---
- .../ocaml-modules/gluon/default.nix           | 42 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/gluon/default.nix
+ .../ocaml-modules/minttea/default.nix         |  6 ++--
+ .../ocaml-modules/riot/default.nix            | 30 +++++++++----------
+ 2 files changed, 16 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/gluon/default.nix b/pkgs/development/ocaml-modules/gluon/default.nix
-new file mode 100644
-index 000000000000..df700d933ebf
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/gluon/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, buildDunePackage
-+, fetchurl
-+, bytestring
-+, config
-+, libc
-+, rio
-+, uri
-+}:
-+
-+buildDunePackage rec {
-+  pname = "gluon";
-+  version = "0.0.9";
-+
-+  minimalOCamlVersion = "5.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/riot-ml/gluon/releases/download/${version}/gluon-${version}.tbz";
-+    hash = "sha256-YWJCPokY1A7TGqCGoxJl14oKDVeMNybEEB7KiK92WSo=";
-+  };
-+
-+  buildInputs = [
-+    config
-+  ];
-+
-+  propagatedBuildInputs = [
-+    bytestring
-+    libc
-+    rio
-+    uri
-+  ];
-+
-+  meta = {
-+    description = "A minimal, portable, and fast API on top of the operating-system's evented I/O API";
-+    homepage = "https://github.com/riot-ml/gluon";
-+    changelog = "https://github.com/riot-ml/gluon/blob/${version}/CHANGES.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+  };
-+}
-+
-+
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 4eec4409552d..9185234ad38c 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -606,6 +606,8 @@ let
-     github-jsoo = callPackage ../development/ocaml-modules/github/jsoo.nix {  };
-     github-unix = callPackage ../development/ocaml-modules/github/unix.nix {  };
+diff --git a/pkgs/development/ocaml-modules/minttea/default.nix b/pkgs/development/ocaml-modules/minttea/default.nix
+index 8d81317edd1f..75ff04929f9b 100644
+--- a/pkgs/development/ocaml-modules/minttea/default.nix
++++ b/pkgs/development/ocaml-modules/minttea/default.nix
+@@ -7,13 +7,13 @@
  
-+    gluon = callPackage ../development/ocaml-modules/gluon { };
-+
-     gluten = callPackage ../development/ocaml-modules/gluten { };
-     gluten-eio = callPackage ../development/ocaml-modules/gluten/eio.nix { };
-     gluten-lwt = callPackage ../development/ocaml-modules/gluten/lwt.nix { };
+ buildDunePackage rec {
+   pname = "minttea";
+-  version = "0.0.1";
++  version = "0.0.3";
+ 
+   minimalOCamlVersion = "5.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/leostera/minttea/releases/download/${version}/minttea-${version}.tbz";
+-    hash = "sha256-+4nVeYKx2A2i2nll/PbStcEa+Dvxd0T7e/KsdJqY4bI=";
++    hash = "sha256-WEaJVCCvsmKcF8+yzovljt8dGWaIv4UmAr74jq6Vo9M=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -21,8 +21,6 @@ buildDunePackage rec {
+     tty
+   ];
+ 
+-  doCheck = true;
+-
+   meta = {
+     description = "A fun, functional, and stateful way to build terminal apps in OCaml heavily inspired by Go's BubbleTea";
+     homepage = "https://github.com/leostera/minttea";
+diff --git a/pkgs/development/ocaml-modules/riot/default.nix b/pkgs/development/ocaml-modules/riot/default.nix
+index a6f599639111..4e88d0c8d090 100644
+--- a/pkgs/development/ocaml-modules/riot/default.nix
++++ b/pkgs/development/ocaml-modules/riot/default.nix
+@@ -1,36 +1,34 @@
+ { lib
+ , buildDunePackage
+-, cstruct
+ , fetchurl
+-, mdx
+-, poll
+-, ptime
++, mirage-crypto-rng
++, mtime
++, gluon
++, randomconv
++, rio
+ , telemetry
+-, uri
++, tls
+ }:
+ 
+ buildDunePackage rec {
+   pname = "riot";
+-  version = "0.0.7";
++  version = "0.0.8";
+ 
+   minimalOCamlVersion = "5.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/leostera/riot/releases/download/${version}/riot-${version}.tbz";
+-    hash = "sha256-t+PMBh4rZXi82dUljv3nLzZX5o1iagBbQ9FfGnr/dp4=";
++    hash = "sha256-SsiDz53b9bMIT9Q3IwDdB3WKy98WSd9fiieU41qZpeE=";
+   };
+ 
+   propagatedBuildInputs = [
+-    cstruct
+-    poll
+-    ptime
++    gluon
++    mirage-crypto-rng
++    mtime
++    randomconv
++    rio
+     telemetry
+-    uri
+-  ];
+-
+-  checkInputs = [
+-    mdx
+-    mdx.bin
++    tls
+   ];
+ 
+   doCheck = false; # fails on sandbox

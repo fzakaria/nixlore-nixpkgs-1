@@ -1,24 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Wed, 22 May 2024 20:16:55 +0000
-Message-ID: <313539.rc1610592618@nixpkgs.nixlore.dev>
-In-Reply-To: <313539.rc1610138972@nixpkgs.nixlore.dev>
-References: <313539@nixpkgs.nixlore.dev> <313539.rc1610138972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jwt-hack: 1.1.2 -> 1.2.0
+Date: Wed, 22 May 2024 20:20:10 +0000
+Message-ID: <313534.r2072278569@nixpkgs.nixlore.dev>
+In-Reply-To: <313534@nixpkgs.nixlore.dev>
+References: <313534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610592618
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313534#pullrequestreview-2072278569
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-> @@ -64,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    meta = {
-> +    # Zig does not support Apple Silicon on Linux yet.
-> +    # Ref: https://github.com/ziglang/zig/issues/16331
-> +    broken = stdenv.isLinux && targetPlatform.isAppleSilicon;
+Approved.
 
-So should we remove it from this PR or just keep it as is until a follow up PR is made to actually fix Zig?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

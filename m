@@ -1,65 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skjold: format with nixfmt
-Date: Wed, 22 May 2024 12:06:22 +0000
-Message-ID: <313662.patch.40b9116d8cdb@nixpkgs.nixlore.dev>
-In-Reply-To: <313662@nixpkgs.nixlore.dev>
-References: <313662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.psrpcore: marks as broken on darwin
+Date: Wed, 22 May 2024 12:06:57 +0000
+Message-ID: <313633.rc1609831901@nixpkgs.nixlore.dev>
+In-Reply-To: <313633.patch.710b4eab6672@nixpkgs.nixlore.dev>
+References: <313633@nixpkgs.nixlore.dev> <313633.patch.710b4eab6672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313662/commits/40b9116d8cdbcb81e6bfd018f029bcfd24d21797
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313633#discussion_r1609831901
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skjold/default.nix | 23 ++++++++---------------
- 1 file changed, 8 insertions(+), 15 deletions(-)
+> diff --git a/pkgs/development/python-modules/psrpcore/default.nix b/pkgs/development/python-modules/psrpcore/default.nix
+> @@ -42,5 +42,6 @@ buildPythonPackage rec {
+>      changelog = "https://github.com/jborean93/psrpcore/blob/v${version}/CHANGELOG.md";
+>      license = licenses.mit;
+>      maintainers = with maintainers; [ fab ];
+> +    platforms = platforms.linux;
 
-diff --git a/pkgs/development/tools/skjold/default.nix b/pkgs/development/tools/skjold/default.nix
-index fdf640a22db9..75de1dfe1eb2 100644
---- a/pkgs/development/tools/skjold/default.nix
-+++ b/pkgs/development/tools/skjold/default.nix
-@@ -1,6 +1,7 @@
--{ lib
--, fetchFromGitHub
--, python3
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -15,17 +16,11 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-/ltaRs2WZXbrG3cVez+QIwupJrsV550TjOALbHX9Z0I=";
-   };
- 
--  pythonRelaxDeps = [
--    "packaging"
--  ];
-+  pythonRelaxDeps = [ "packaging" ];
- 
--  build-system = with python3.pkgs; [
--    poetry-core
--  ];
-+  build-system = with python3.pkgs; [ poetry-core ];
- 
--  nativeBuildInputs = with python3.pkgs; [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = with python3.pkgs; [ pythonRelaxDepsHook ];
- 
-   dependencies = with python3.pkgs; [
-     click
-@@ -58,9 +53,7 @@ python3.pkgs.buildPythonApplication rec {
-     "urllib3"
-   ];
- 
--  pythonImportsCheck = [
--    "skjold"
--  ];
-+  pythonImportsCheck = [ "skjold" ];
- 
-   meta = with lib; {
-     description = "Tool to Python dependencies against security advisory databases";
+```suggestion
+    broken = stdenv.isDarwin;
+```
+
+with `stdenv` added to arguments. The package actually worked in April: https://hydra.nixos.org/job/nixpkgs/trunk/python312Packages.psrpcore.aarch64-darwin

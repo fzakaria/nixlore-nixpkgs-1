@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tenv: update description, homepage, add official maintainers
-Date: Wed, 22 May 2024 02:28:24 +0000
-Message-ID: <312885.merged.1716344904@nixpkgs.nixlore.dev>
-In-Reply-To: <312885@nixpkgs.nixlore.dev>
-References: <312885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zelda64recomp: init at 1.2.2
+Date: Wed, 22 May 2024 04:32:03 +0000
+Message-ID: <313013.c2123846464@nixpkgs.nixlore.dev>
+In-Reply-To: <313013@nixpkgs.nixlore.dev>
+References: <313013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312885
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313013#issuecomment-2123846464
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ef13359189f087e09230658d719ef04cbfdabd1.
+This push is just cosmetics and comments.
+
+Everything seems to be working well. I'd like to see anyone with nvidia or intel test.

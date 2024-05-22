@@ -1,21 +1,19 @@
-From: "masozzi" <masozzi@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lxc: added option for unprivileged containers
-Date: Wed, 22 May 2024 09:41:04 +0000
-Message-ID: <310088.c2124332238@nixpkgs.nixlore.dev>
-In-Reply-To: <310088@nixpkgs.nixlore.dev>
-References: <310088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc: 2.34.1 -> 2.36.0
+Date: Wed, 22 May 2024 10:18:25 +0000
+Message-ID: <310107.c2124425357@nixpkgs.nixlore.dev>
+In-Reply-To: <310107@nixpkgs.nixlore.dev>
+References: <310107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310088#issuecomment-2124332238
-X-GitHub-Login: masozzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310107#issuecomment-2124425357
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Result of `nixpkgs-review pr 310107` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Would you be willing to write a nixos test for lxc to verify that this provides the desired behavior?
+  1 package built:
 
-Done!
-
-I've also fixed some errors (on my part) in the build process.
+- crc

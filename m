@@ -1,75 +1,41 @@
 From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bombsquad: fix updater script
-Date: Wed, 22 May 2024 22:15:26 +0000
-Message-ID: <313805.patch.dcb4b77bf9ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bombsquad: 1.7.34 -> 1.7.35
+Date: Wed, 22 May 2024 22:15:27 +0000
+Message-ID: <313805.patch.0a6251764951@nixpkgs.nixlore.dev>
 In-Reply-To: <313805@nixpkgs.nixlore.dev>
 References: <313805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313805/commits/dcb4b77bf9ab9be34aa79f4849651bd7e1290736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313805/commits/0a625176495115bf79de919f797272666d21a50c
 X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://ballistica.net/downloads?display=changelog
 ---
- pkgs/by-name/bo/bombsquad/package.nix | 32 ++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ pkgs/by-name/bo/bombsquad/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
-index 0813d02525aa..733ef565f995 100644
+index 733ef565f995..61baff9e2d92 100644
 --- a/pkgs/by-name/bo/bombsquad/package.nix
 +++ b/pkgs/by-name/bo/bombsquad/package.nix
-@@ -16,6 +16,7 @@
-   copyDesktopItems,
-   writeShellApplication,
-   commandLineArgs ? "",
-+  genericUpdater,
- }:
- let
-   archive =
-@@ -86,18 +87,20 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru.updateScript = lib.getExe (writeShellApplication {
--    name = "bombsquad-versionLister";
--    runtimeInputs = [
--      curl
--      gnugrep
--    ];
--    text = ''
--      curl -sL "https://files.ballistica.net/bombsquad/builds/CHANGELOG.md" \
--          | grep -oP '^### \K\d+\.\d+\.\d+' \
--          | head -n 1
--    '';
--  });
-+  passthru.updateScript = genericUpdater {
-+    versionLister = lib.getExe (writeShellApplication {
-+      name = "bombsquad-versionLister";
-+      runtimeInputs = [
-+        curl
-+        gnugrep
-+      ];
-+      text = ''
-+        curl -sL "https://files.ballistica.net/bombsquad/builds/CHANGELOG.md" \
-+            | grep -oP '^### \K\d+\.\d+\.\d+' \
-+            | head -n 1
-+      '';
-+    });
-+  };
- 
-   meta = {
-     description = "A free, multiplayer, arcade-style game for up to eight players that combines elements of fighting games and first-person shooters (FPS)";
-@@ -107,7 +110,10 @@ stdenv.mkDerivation (finalAttrs: {
-       mit
-       unfree
-     ];
--    maintainers = with lib.maintainers; [ syedahkam coffeeispower ];
-+    maintainers = with lib.maintainers; [
-+      syedahkam
-+      coffeeispower
-+    ];
-     mainProgram = "bombsquad";
-     platforms = lib.platforms.linux;
-   };
+@@ -23,7 +23,7 @@ let
+     {
+       x86_64-linux = {
+         name = "BombSquad_Linux_x86_64";
+-        hash = "sha256-VLNO0TxI/KBj8RkpGjo9Rx40f7fuV3pK2kIoKff9sRU=";
++        hash = "sha256-YrbDhdVtNtxeE3fIRPIODwVO3lrxz7OAAYc7doBBQj8=";
+       };
+       aarch-64-linux = {
+         name = "BombSquad_Linux_Arm64";
+@@ -34,7 +34,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   name = "bombsquad";
+-  version = "1.7.34";
++  version = "1.7.35";
+   sourceRoot = ".";
+   src = fetchurl {
+     url = "https://files.ballistica.net/bombsquad/builds/${archive.name}_${finalAttrs.version}.tar.gz";

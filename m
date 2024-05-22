@@ -1,51 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.platformdirs: refactor
-Date: Wed, 22 May 2024 22:22:38 +0000
-Message-ID: <313811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.platformdirs: refactor
+Date: Wed, 22 May 2024 22:22:39 +0000
+Message-ID: <313811.patch.a6b7762d3424@nixpkgs.nixlore.dev>
+In-Reply-To: <313811@nixpkgs.nixlore.dev>
+References: <313811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313811/commits/a6b7762d34248ba7e6f6c18d0371cbd7525a9e39
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/platformdirs/platformdirs/compare/refs/tags/4.2.0...4.2.2
-
-Changelog: https://github.com/platformdirs/platformdirs/releases/tag/4.2.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/platformdirs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313811
-base-commit: c55536c53c35746e38fc9ab6040993a795cea9db
+diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+index 977127a694e6..4a91f11da2a2 100644
+--- a/pkgs/development/python-modules/platformdirs/default.nix
++++ b/pkgs/development/python-modules/platformdirs/default.nix
+@@ -13,18 +13,18 @@
+ buildPythonPackage rec {
+   pname = "platformdirs";
+   version = "4.2.2";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "platformdirs";
++    repo = "platformdirs";
+     rev = "refs/tags/${version}";
+     hash = "sha256-WsHB+Si8RnJ9b8dYA9m7YRin3UYdJlL1v6/v8SExXtY=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+     hatch-vcs
+   ];

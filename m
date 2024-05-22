@@ -1,27 +1,19 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-butler: init at 0.11.7
-Date: Wed, 22 May 2024 11:29:12 +0000
-Message-ID: <311361.rc1609784800@nixpkgs.nixlore.dev>
-In-Reply-To: <311361.rc1609610755@nixpkgs.nixlore.dev>
-References: <311361@nixpkgs.nixlore.dev> <311361.rc1609610755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] HentaiAtHome: 1.6.2 -> 1.6.3
+Date: Wed, 22 May 2024 12:59:33 +0000
+Message-ID: <311216.c2124740115@nixpkgs.nixlore.dev>
+In-Reply-To: <311216@nixpkgs.nixlore.dev>
+References: <311216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311361#discussion_r1609784800
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311216#issuecomment-2124740115
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-butler/package.nix b/pkgs/by-name/gi/git-butler/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  pname = "git-butler";
-> +  version = "0.11.7";
-> +  build_version = "889";
-> +
-> +  src = {
-> +    x86_64-darwin = fetchurl {
-> +      url =
-> +        "https://releases.gitbutler.com/releases/release/${version}-${build_version}/macos/x86_64/GitButler_${version}_x64.dmg";
+> I don't see why this wouldn't be appropriate for backport, and 23.11 is not EOL for at least a month.
 
-I've updated the PR. I've made a mix between the two methods. Lets see what's happening next :+1:
+Sure, I was simply curious whether there was a specific reason for it.
+
+@TerrorJack Did you indeed wish to backport into 23.11?  As @nevivurn mentioned, the o.g. PR will get into 24.05 without further intervention.

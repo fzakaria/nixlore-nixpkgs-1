@@ -1,15 +1,22 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pywlroots: 0.16.8 -> 0.17.0, python3Packages.qtile: 0.25.0 -> 0.26.0, python3Packages.qtile-extras: 0.25.0 -> 0.26.0
-Date: Wed, 22 May 2024 23:09:00 +0000
-Message-ID: <313604.c2125923540@nixpkgs.nixlore.dev>
-In-Reply-To: <313604@nixpkgs.nixlore.dev>
-References: <313604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.losant-rest: 1.19.6 -> 1.19.7
+Date: Wed, 22 May 2024 23:10:14 +0000
+Message-ID: <313825.c2125924402@nixpkgs.nixlore.dev>
+In-Reply-To: <313825@nixpkgs.nixlore.dev>
+References: <313825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313604#issuecomment-2125923540
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313825#issuecomment-2125924402
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(passthru have be be manually run because they are bound to `qtile-unwrapped`)
+Result of `nixpkgs-review pr 313825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.losant-rest
+- python311Packages.losant-rest.dist
+- python312Packages.losant-rest
+- python312Packages.losant-rest.dist

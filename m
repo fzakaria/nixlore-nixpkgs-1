@@ -1,19 +1,27 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] espanso: 2.1.8 -> 2.2-unstable-2024-05-14
-Date: Wed, 22 May 2024 09:52:45 +0000
-Message-ID: <311724.r2070707605@nixpkgs.nixlore.dev>
-In-Reply-To: <311724@nixpkgs.nixlore.dev>
-References: <311724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dreamchess: init at 0.3.0
+Date: Wed, 22 May 2024 12:32:15 +0000
+Message-ID: <311736.rc1609866510@nixpkgs.nixlore.dev>
+In-Reply-To: <311736.rc1609581003@nixpkgs.nixlore.dev>
+References: <311736@nixpkgs.nixlore.dev> <311736.rc1609581003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311724#pullrequestreview-2070707605
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311736#discussion_r1609866510
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/dr/dreamchess/package.nix b/pkgs/by-name/dr/dreamchess/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +, glew
+> +, freetype
+> +, libSM
+> +, libXext
+> +, libGL
+> +, libGLU
+> +, xorg
+> +,
 
-Lovely, thanks
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Wow must be something wrong with the formatter i've been using

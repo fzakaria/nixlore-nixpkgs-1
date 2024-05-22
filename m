@@ -1,19 +1,20 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Wed, 22 May 2024 14:37:08 +0000
-Message-ID: <313539.c2124969430@nixpkgs.nixlore.dev>
-In-Reply-To: <313539@nixpkgs.nixlore.dev>
-References: <313539@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 14:38:09 +0000
+Message-ID: <313539.rc1610120916@nixpkgs.nixlore.dev>
+In-Reply-To: <313539.patch.d0d1e74f7c92@nixpkgs.nixlore.dev>
+References: <313539@nixpkgs.nixlore.dev> <313539.patch.d0d1e74f7c92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#issuecomment-2124969430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610120916
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This seems close to https://github.com/NixOS/nixpkgs/blob/master/lib/systems/architectures.nix ? My thought at the time with that is that I don't really know what the difference between an instruction set architecture and a "sub instruction set architecture", except for rather arbitrary conventions about what goes in the target triple or not, which I view as sort of historical accident we shouldn't take too seriously.
-> 
-> Yeah, though this mechanism is simpler.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -634,6 +634,12 @@ stdenvNoCC.mkDerivation {
+>      + optionalString ((targetPlatform ? gcc.cpu) && (isClang || !(targetPlatform.isDarwin && targetPlatform.isAarch64))) ''
+>        echo "-mcpu=${targetPlatform.gcc.cpu}" >> $out/nix-support/cc-cflags-before
 
-Does this allow us to get rid of architectures.nix?  It's really annoying to have to extend that list with boilerplate when adding new architectures.
+Also does this replace this mechanism for specifying the CPU?

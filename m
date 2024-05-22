@@ -1,44 +1,40 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] tailscale: 1.62.1 -> 1.64.0
-Date: Wed, 22 May 2024 14:15:28 +0000
-Message-ID: <313691.patch.1c3297b8ca77@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] tailscale: 1.64.0 -> 1.64.1
+Date: Wed, 22 May 2024 14:15:29 +0000
+Message-ID: <313691.patch.e6eefc858b20@nixpkgs.nixlore.dev>
 In-Reply-To: <313691@nixpkgs.nixlore.dev>
 References: <313691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691/commits/1c3297b8ca7767705cff3f8c0f8e84f5e5a1759f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691/commits/e6eefc858b20ce7364cd11f41bbd204dad3b1ac1
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tailscale/tailscale/compare/v1.62.1...1.64.0
 ---
- pkgs/servers/tailscale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/tailscale/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 7da355cf4a92..c2abec9d1f8e 100644
+index c2abec9d1f8e..98a24d2b909d 100644
 --- a/pkgs/servers/tailscale/default.nix
 +++ b/pkgs/servers/tailscale/default.nix
 @@ -12,7 +12,7 @@
  }:
  
  let
--  version = "1.62.1";
-+  version = "1.64.0";
+-  version = "1.64.0";
++  version = "1.64.1";
  in
  buildGoModule {
    pname = "tailscale";
-@@ -22,9 +22,9 @@ buildGoModule {
+@@ -22,7 +22,7 @@ buildGoModule {
      owner = "tailscale";
      repo = "tailscale";
      rev = "v${version}";
--    hash = "sha256-gV1k+8n6vuL9q4hNaMdQLf6083Em+CC7/uTdUpehbUU=";
-+    hash = "sha256-qBZoiqhBMBNbeytDBH+sOxxsVjOcH6vnSgIufx+Op04=";
+-    hash = "sha256-qBZoiqhBMBNbeytDBH+sOxxsVjOcH6vnSgIufx+Op04=";
++    hash = "sha256-4GA31P0UIUI33AMDSVweaEDflPtCV5ZHCqyIcXShTj0=";
    };
--  vendorHash = "sha256-jyRjT/CQBlmjHzilxJvMuzZQlGyJB4X/yISgWjBVDxc=";
-+  vendorHash = "sha256-pYeHqYd2cCOVQlD1r2lh//KC+732H0lj1fPDBr+W8qA=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
+   vendorHash = "sha256-pYeHqYd2cCOVQlD1r2lh//KC+732H0lj1fPDBr+W8qA=";
  

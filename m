@@ -1,24 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Wed, 22 May 2024 15:56:22 +0000
-Message-ID: <313539.rc1610253019@nixpkgs.nixlore.dev>
-In-Reply-To: <313539.rc1610138972@nixpkgs.nixlore.dev>
-References: <313539@nixpkgs.nixlore.dev> <313539.rc1610138972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.10.14 -> 2.10.16
+Date: Wed, 22 May 2024 15:58:03 +0000
+Message-ID: <313549.c2125149263@nixpkgs.nixlore.dev>
+In-Reply-To: <313549@nixpkgs.nixlore.dev>
+References: <313549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610253019
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313549#issuecomment-2125149263
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-> @@ -64,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    meta = {
-> +    # Zig does not support Apple Silicon on Linux yet.
-> +    # Ref: https://github.com/ziglang/zig/issues/16331
-> +    broken = stdenv.isLinux && targetPlatform.isAppleSilicon;
-
-Maybe but who knows what other issues that could bring
+@GrahamcOfBorg build python311Packages.nats-py python312Packages.nats-py

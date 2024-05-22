@@ -1,19 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero-beta: 7.0.0-65 -> 7.0.0-83
-Date: Wed, 22 May 2024 07:59:53 +0000
-Message-ID: <313107.r2070428936@nixpkgs.nixlore.dev>
-In-Reply-To: <313107@nixpkgs.nixlore.dev>
-References: <313107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ticker: 4.5.14 -> 4.6.2
+Date: Wed, 22 May 2024 08:03:28 +0000
+Message-ID: <313555.r2070436560@nixpkgs.nixlore.dev>
+In-Reply-To: <313555@nixpkgs.nixlore.dev>
+References: <313555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313107#pullrequestreview-2070428936
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313555#pullrequestreview-2070436560
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works well!
-
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

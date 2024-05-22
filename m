@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.5.0 -> 7.6.0
-Date: Wed, 22 May 2024 16:03:30 +0000
-Message-ID: <313133.merged.1716393810@nixpkgs.nixlore.dev>
-In-Reply-To: <313133@nixpkgs.nixlore.dev>
-References: <313133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ibus-engines.bamboo: 0.8.2-rc18 -> 0.8.4-rc3
+Date: Wed, 22 May 2024 16:03:38 +0000
+Message-ID: <313316.c2125160660@nixpkgs.nixlore.dev>
+In-Reply-To: <313316@nixpkgs.nixlore.dev>
+References: <313316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313133
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313316#issuecomment-2125160660
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ff0b473f6bfcb81d0cca7392cc1509066007280.
+Thanks for the contribution, @goatastronaut0212 !

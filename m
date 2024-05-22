@@ -1,19 +1,27 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: update to 19.0.0-unstable-2024-06-12
-Date: Wed, 22 May 2024 07:49:06 +0000
-Message-ID: <304141.c2124102628@nixpkgs.nixlore.dev>
-In-Reply-To: <304141@nixpkgs.nixlore.dev>
-References: <304141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/systemd-stage-1: Support resolved
+Date: Wed, 22 May 2024 10:37:30 +0000
+Message-ID: <304322.rc1609722174@nixpkgs.nixlore.dev>
+In-Reply-To: <304322.patch.072054ccb5d8@nixpkgs.nixlore.dev>
+References: <304322@nixpkgs.nixlore.dev> <304322.patch.072054ccb5d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304141#issuecomment-2124102628
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304322#discussion_r1609722174
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Could it be possible that the issue's caused by the updated `gnu-install-dirs` patch?
-> 
-> Unlikely, the update only really updates the patch so that it could apply right. Still functions the same as what we already have.
+> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+> @@ -126,60 +140,87 @@ in
+> [...]
+> +        # https://www.freedesktop.org/software/systemd/man/systemd-resolved.html#/etc/resolv.conf
+> +        "resolv.conf".source = "/run/systemd/resolve/stub-resolv.conf";
+> +      } // optionalAttrs dnsmasqResolve {
+> +        "dnsmasq-resolv.conf".source = "/run/systemd/resolve/resolv.conf";
+> +      };
+> +
+> +      # If networkmanager is enabled, ask it to interface with resolved.
+> +      networking.networkmanager.dns = "systemd-resolved";
 
-Gotcha! I finally overrode `libunwind`, but the same fix sadly doesn't seem to work for it.
+networkmanager in initrd too? ;-)

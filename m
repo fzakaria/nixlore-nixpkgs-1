@@ -1,47 +1,42 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "Dustin Frisch" <fooker@lab.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pykanidm: 0.0.3 -> 1.0.0
-Date: Wed, 22 May 2024 08:08:29 +0000
-Message-ID: <313594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pykanidm: 0.0.3 -> 1.0.0
+Date: Wed, 22 May 2024 08:08:30 +0000
+Message-ID: <313594.patch.96c7f8a0db3c@nixpkgs.nixlore.dev>
+In-Reply-To: <313594@nixpkgs.nixlore.dev>
+References: <313594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313594/commits/96c7f8a0db3c77a335cf2d99cd01597ebf3fd520
 X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/kanidm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313594
-base-commit: 1018d2cf11771a31059599c5b769d126ae32a633
+diff --git a/pkgs/development/python-modules/kanidm/default.nix b/pkgs/development/python-modules/kanidm/default.nix
+index 88b98a1b5e79..7693cf0fea8c 100644
+--- a/pkgs/development/python-modules/kanidm/default.nix
++++ b/pkgs/development/python-modules/kanidm/default.nix
+@@ -20,7 +20,7 @@
+ 
+ let
+   pname = "kanidm";
+-  version = "0.0.3-unstable-2023-08-23";
++  version = "1.0.0-2024-04-22";
+ in
+ buildPythonPackage rec {
+   inherit pname version;
+@@ -31,8 +31,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "kanidm";
+     repo = "kanidm";
+-    rev = "def4420c4c5c3ec4f9b02776e1d5fdb07aa3a729";
+-    hash = "sha256-5qQb+Itguw2v1Wdvc2vp00zglfvNd3LFEDvaweRJcOc=";
++    rev = "a0f743d8c8e7a6b6b0775e64774fc5175464cab6";
++    hash = "sha256-W2v3/osDrjRQqz2DqoG90SGcu4K6G2ypMTfE6Xq5qNI=";
+   };
+ 
+   sourceRoot = "${src.name}/pykanidm";

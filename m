@@ -1,29 +1,30 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: fix structured attributes support
-Date: Wed, 22 May 2024 13:11:35 +0000
-Message-ID: <313005.rc1609927345@nixpkgs.nixlore.dev>
-In-Reply-To: <313005.rc1608625131@nixpkgs.nixlore.dev>
-References: <313005@nixpkgs.nixlore.dev> <313005.rc1608625131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.connectorx: init at 0.4.1
+Date: Wed, 22 May 2024 13:12:40 +0000
+Message-ID: <312884.rc1609929175@nixpkgs.nixlore.dev>
+In-Reply-To: <312884.patch.daa7ca66e663@nixpkgs.nixlore.dev>
+References: <312884@nixpkgs.nixlore.dev> <312884.patch.daa7ca66e663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313005#discussion_r1609927345
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312884#discussion_r1609929175
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-build-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-build-hook.sh
-> @@ -1,70 +1,86 @@
+> diff --git a/pkgs/development/python-modules/connectorx/default.nix b/pkgs/development/python-modules/connectorx/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
->      else
->          local -r maxCpuFlag="1"
->          local -r parallelBuildFlag="false"
->      fi
->  
-> -    if [ "${selfContainedBuild-}" ]; then
-> -        dotnetBuildFlags+=("-p:SelfContained=true")
-> +    if [[ -n ${dotnetSelfContainedBuild-} ]]; then
+> +
+> +  pythonImportsCheck = [ "connectorx" ];
+> +
+> +  meta = {
+> +    description = "Fastest library to load data from DB to DataFrames in Rust and Python";
+> +    homepage = "https://sfu-db.github.io/connector-x";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.all;
 
-> commit. FWIW renaming these variables makes them clearly dotnet-specific to avoid potential collisions with other setup hooks.
-
-Agreed for global variables, but maybe not for locals?  I'm also not a big fan of using 'Array' as a suffix, because it's not a common convention afaict.
+```suggestion
+```
+We don't need to set `meta.platforms` since it is set by `buildPythonPackage`.
+https://github.com/NixOS/nixpkgs/blob/4894e34d25de63119c682b8aeffca82860a36896/pkgs/development/interpreters/python/mk-python-derivation.nix#L333-L337

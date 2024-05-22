@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.dask-image: 2024.5.2 -> 2024.5.3
-Date: Wed, 22 May 2024 05:51:37 +0000
-Message-ID: <313574.c2123916900@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 05:51:50 +0000
+Message-ID: <313574.c2123917107@nixpkgs.nixlore.dev>
 In-Reply-To: <313574@nixpkgs.nixlore.dev>
 References: <313574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313574#issuecomment-2123916900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313574#issuecomment-2123917107
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313574` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 313574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages built:
 

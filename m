@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: 3.2.7 -> 3.2.8
-Date: Wed, 22 May 2024 16:03:57 +0000
-Message-ID: <313435.merged.1716393837@nixpkgs.nixlore.dev>
-In-Reply-To: <313435@nixpkgs.nixlore.dev>
-References: <313435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cirrus-cli: 0.117.0 -> 0.118.0
+Date: Wed, 22 May 2024 16:09:24 +0000
+Message-ID: <313521.r2071727528@nixpkgs.nixlore.dev>
+In-Reply-To: <313521@nixpkgs.nixlore.dev>
+References: <313521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313435
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313521#pullrequestreview-2071727528
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b49ef697b3e5cff1e6f18033de2b422e2fe1f43.
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

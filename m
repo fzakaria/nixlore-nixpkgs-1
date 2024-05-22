@@ -1,29 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.chromadb: limit platform support
-Date: Wed, 22 May 2024 15:12:36 +0000
-Message-ID: <313665.rc1610185912@nixpkgs.nixlore.dev>
-In-Reply-To: <313665.patch.b3f2b745c4e8@nixpkgs.nixlore.dev>
-References: <313665@nixpkgs.nixlore.dev> <313665.patch.b3f2b745c4e8@nixpkgs.nixlore.dev>
+Subject: Package request: fider
+Date: Wed, 22 May 2024 15:15:42 +0000
+Message-ID: <313705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313665#discussion_r1610185912
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313705
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-> @@ -150,10 +150,11 @@ buildPythonPackage rec {
-> [...]
->      description = "The AI-native open-source embedding database";
-> -    mainProgram = "chroma";
->      homepage = "https://github.com/chroma-core/chroma";
->      changelog = "https://github.com/chroma-core/chroma/releases/tag/${version}";
->      license = licenses.asl20;
->      maintainers = with maintainers; [ fab ];
-> +    mainProgram = "chroma";
-> +    platforms = !platforms.aarch64-linux;
+**Project description**
 
-```suggestion
-    broken = stdenv.isLinux && stdenv.isAarch64;
-```
+Open platform to collect and prioritize feedback
+
+**Metadata**
+
+* homepage URL: https://fider.io/
+* source URL: https://github.com/getfider/fider
+* license: agpl3
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313705

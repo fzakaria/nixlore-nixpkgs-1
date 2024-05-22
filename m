@@ -1,20 +1,20 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Wed, 22 May 2024 14:42:25 +0000
-Message-ID: <313539.rc1610128112@nixpkgs.nixlore.dev>
-In-Reply-To: <313539.rc1610120916@nixpkgs.nixlore.dev>
-References: <313539@nixpkgs.nixlore.dev> <313539.rc1610120916@nixpkgs.nixlore.dev>
+Subject: Re: Connect Monero wallet with Trezor safe 3
+Date: Wed, 22 May 2024 14:47:04 +0000
+Message-ID: <313470.c2124992212@nixpkgs.nixlore.dev>
+In-Reply-To: <313470@nixpkgs.nixlore.dev>
+References: <313470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610128112
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313470#issuecomment-2124992212
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -634,6 +634,12 @@ stdenvNoCC.mkDerivation {
->      + optionalString ((targetPlatform ? gcc.cpu) && (isClang || !(targetPlatform.isDarwin && targetPlatform.isAarch64))) ''
->        echo "-mcpu=${targetPlatform.gcc.cpu}" >> $out/nix-support/cc-cflags-before
+~Not sure if this is coming from Monero itself, or gui wallet code, but recently I had to do this: https://github.com/NixOS/nixpkgs/commit/45f06b5037f25c239ab3173dc8afc2eb8b260de3
+Perhaps same thing is now required in monero-gui?~ nah, monero-gui derivation already uses python3
 
-Yes, I just didn't strip out the way things are done with `gcc.tune` and `gcc.cpu` because I didn't want to break too much. My initial goal was to just get this mechanism to work.
+Can you check if `/home/jiricmi/.cache/monero-project/monero-core/monero-wallet-gui.log` differs from stdout/err?
+
+btw. could you try using feather? I tested it with Ledger, but it would be awesome if you could confirm if it works with Trezor :)

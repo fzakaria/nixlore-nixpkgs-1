@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lunarvim: 1.3.0 -> 1.4.0
-Date: Wed, 22 May 2024 15:49:22 +0000
-Message-ID: <313451.merged.1716392962@nixpkgs.nixlore.dev>
-In-Reply-To: <313451@nixpkgs.nixlore.dev>
-References: <313451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.5.0 -> 7.6.0
+Date: Wed, 22 May 2024 15:50:15 +0000
+Message-ID: <313133.r2071680982@nixpkgs.nixlore.dev>
+In-Reply-To: <313133@nixpkgs.nixlore.dev>
+References: <313133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313451
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313133#pullrequestreview-2071680982
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08380cb6136cf7d5ab147c7bf870323c5bf518c5.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

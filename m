@@ -1,49 +1,87 @@
-From: "maxstrid" <maxstrid@users.noreply.github.com>
+From: "Maxwell Henderson" <mxwhenderson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llama-cpp: Add rpc and remove mpi support
-Date: Wed, 22 May 2024 00:59:29 +0000
-Message-ID: <313525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llama-cpp: Add rpc and remove mpi support
+Date: Wed, 22 May 2024 00:59:30 +0000
+Message-ID: <313525.patch.6467f8b0173a@nixpkgs.nixlore.dev>
+In-Reply-To: <313525@nixpkgs.nixlore.dev>
+References: <313525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313525/commits/6467f8b0173acfa26b08206318344b58613ca1b4
 X-GitHub-Login: maxstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+llama-cpp no longer supports mpi and rpc is the recommended alternative.
+See: https://github.com/ggerganov/llama.cpp/pull/7395
 
-llama.cpp [removed the MPI backend in favor of the RPC backend](https://github.com/ggerganov/llama.cpp/pull/7395) for distributed inference. This pr should let RPC be built by adding the proper cmake flag and by changing the `postInstall`, as llama.cpp seemingly doesn't install the required RPC server binary even when using `-DLLAMA_RPC`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Maxwell Henderson <mxwhenderson@gmail.com>
 ---
+ pkgs/by-name/ll/llama-cpp/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313525
-base-commit: cc27efa5a601f1f5f85a1d6bc9d014a31a3f591d
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 5488e10a87f6..de23a7cf65df 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -22,12 +22,11 @@
+ , pkg-config
+ , metalSupport ? stdenv.isDarwin && stdenv.isAarch64 && !openclSupport
+ , vulkanSupport ? false
+-, mpiSupport ? false # Increases the runtime closure by ~700M
++, rpcSupport ? false
+ , vulkan-headers
+ , vulkan-loader
+ , ninja
+ , git
+-, mpi
+ }:
+ 
+ let
+@@ -35,7 +34,7 @@ let
+   # otherwise we get libstdc++ errors downstream.
+   # cuda imposes an upper bound on the gcc version, e.g. the latest gcc compatible with cudaPackages_11 is gcc11
+   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+-  inherit (lib) cmakeBool cmakeFeature optionals;
++  inherit (lib) cmakeBool cmakeFeature optionals optionalString;
+ 
+   darwinBuildInputs =
+     with darwin.apple_sdk.frameworks;
+@@ -103,7 +102,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = optionals effectiveStdenv.isDarwin darwinBuildInputs
+     ++ optionals cudaSupport cudaBuildInputs
+-    ++ optionals mpiSupport [ mpi ]
+     ++ optionals openclSupport [ clblast ]
+     ++ optionals rocmSupport rocmBuildInputs
+     ++ optionals blasSupport [ blas ]
+@@ -120,7 +118,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "LLAMA_CUDA" cudaSupport)
+     (cmakeBool "LLAMA_HIPBLAS" rocmSupport)
+     (cmakeBool "LLAMA_METAL" metalSupport)
+-    (cmakeBool "LLAMA_MPI" mpiSupport)
++    (cmakeBool "LLAMA_RPC" rpcSupport)
+     (cmakeBool "LLAMA_VULKAN" vulkanSupport)
+   ]
+       ++ optionals cudaSupport [
+@@ -144,6 +142,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       ++ optionals metalSupport [
+         (cmakeFeature "CMAKE_C_FLAGS" "-D__ARM_FEATURE_DOTPROD=1")
+         (cmakeBool "LLAMA_METAL_EMBED_LIBRARY" true)
++      ] ++ optionals rpcSupport [
++        "-DLLAMA_RPC=ON"
++        # This is done so we can move rpc-server out of bin because llama.cpp doesn't
++        # install rpc-server in their install target.
++        "-DCMAKE_SKIP_BUILD_RPATH=ON"
+       ];
+ 
+   # upstream plans on adding targets at the cmakelevel, remove those
+@@ -153,7 +156,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     mv $out/bin/server $out/bin/llama-server
+     mkdir -p $out/include
+     cp $src/llama.h $out/include/
+-  '';
++  '' + optionalString rpcSupport "cp bin/rpc-server $out/bin/llama-rpc-server";
+ 
+   passthru.updateScript = nix-update-script {
+     attrPath = "llama-cpp";

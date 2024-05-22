@@ -1,19 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncthing Tray: fails to open web ui in new tab or embedded into the app
-Date: Wed, 22 May 2024 13:00:34 +0000
-Message-ID: <313566.c2124742149@nixpkgs.nixlore.dev>
-In-Reply-To: <313566@nixpkgs.nixlore.dev>
-References: <313566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 16.10.5 -> 16.10.6
+Date: Wed, 22 May 2024 13:02:56 +0000
+Message-ID: <313641.r2071134497@nixpkgs.nixlore.dev>
+In-Reply-To: <313641@nixpkgs.nixlore.dev>
+References: <313641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313566#issuecomment-2124742149
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313641#pullrequestreview-2071134497
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey so I ran `git checkout 3eaeaeb6b1e0` on the revision you reported in your `nix-info -m`, and I checked these part of the settings of syncthingtray:
+Approved.
 
-![Screenshot from 2024-05-22 15-58-37](https://github.com/NixOS/nixpkgs/assets/10998835/245186d3-22f2-474d-a97a-62c60d6058f4)
-
-And I didn't experience the issue. How are your settings in that section?
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

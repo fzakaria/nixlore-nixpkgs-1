@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulsar: 1.114.0 -> 1.117.0
-Date: Wed, 22 May 2024 17:46:27 +0000
-Message-ID: <312720.merged.1716399987@nixpkgs.nixlore.dev>
-In-Reply-To: <312720@nixpkgs.nixlore.dev>
-References: <312720@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_pulsar-edit_1.114.0_=E2=86=92_1.117?=
+Date: Wed, 22 May 2024 17:46:29 +0000
+Message-ID: <312702.closed.1716399989@nixpkgs.nixlore.dev>
+In-Reply-To: <312702@nixpkgs.nixlore.dev>
+References: <312702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312702
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5482f1e38c93a8f15a02d861b064ec1d5860e8c5.
+Closed.

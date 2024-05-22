@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netboot: only install syslinux on platforms where it's available
-Date: Wed, 22 May 2024 10:49:33 +0000
-Message-ID: <313405.c2124492621@nixpkgs.nixlore.dev>
-In-Reply-To: <313405@nixpkgs.nixlore.dev>
-References: <313405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmware-horizon-client: remove bundled libpng
+Date: Wed, 22 May 2024 10:49:35 +0000
+Message-ID: <313250.merged.1716374975@nixpkgs.nixlore.dev>
+In-Reply-To: <313250@nixpkgs.nixlore.dev>
+References: <313250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313405#issuecomment-2124492621
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313250
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we use `availableOn` and manage the platforms list in the syslinux package entirely?
+Merged into master as f10dc46ed4fdc80bc86c1a4bb869b98a223d4614.

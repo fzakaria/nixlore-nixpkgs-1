@@ -1,17 +1,33 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "V3ntus" <V3ntus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 1.20.2 -> 1.20.5
-Date: Wed, 22 May 2024 13:40:10 +0000
-Message-ID: <311695.c2124829040@nixpkgs.nixlore.dev>
-In-Reply-To: <311695@nixpkgs.nixlore.dev>
-References: <311695@nixpkgs.nixlore.dev>
+Subject: Re: error: attribute 'inputs' missing.
+Date: Wed, 22 May 2024 13:45:57 +0000
+Message-ID: <312026.c2124841933@nixpkgs.nixlore.dev>
+In-Reply-To: <312026@nixpkgs.nixlore.dev>
+References: <312026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311695#issuecomment-2124829040
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312026#issuecomment-2124841933
+X-GitHub-Login: V3ntus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this PR fix #311425 ?
+Hey, I had this same issue as you where I tried to pass `inputs` to `extraSpecialArgs`. This comment helped though: https://github.com/nix-community/home-manager/issues/1698#issuecomment-832545025
 
-It does not. I've added some more information to that bug.
+Basically, instead of passing `inputs` broadly, just inherit the specific inputs you would like:
+```nix
+{
+	inputs = {
+		apple-fonts = { #... };
+	};
+	outputs = {self, nixpkgs, home-manager, apple-fonts, ...} @ inputs: nixosConfigurations = {
+		user = nixpkgs.lib.nixosSystem {
+			modules = [
+				home-manager.nixosModules.home-manager {
+					home-manager.extraSpecialArgs = {inherit apple-fonts;};
+				}
+			];
+		};
+	};
+}
+```

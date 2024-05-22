@@ -1,15 +1,19 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: Add redhawk as a maintainer to Plexamp
-Date: Wed, 22 May 2024 16:48:45 +0000
-Message-ID: <313732.c2125292799@nixpkgs.nixlore.dev>
-In-Reply-To: <313732@nixpkgs.nixlore.dev>
-References: <313732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.telescope-emoji-nvim: init at 2022-12-08
+Date: Wed, 22 May 2024 16:48:49 +0000
+Message-ID: <313731.c2125293014@nixpkgs.nixlore.dev>
+In-Reply-To: <313731@nixpkgs.nixlore.dev>
+References: <313731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313732#issuecomment-2125292799
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313731#issuecomment-2125293014
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know there are whitespace changes, Its automatic by my editor.
+~~https://nixos.org/manual/nixpkgs/stable/#adding-new-plugins-to-nixpkgs is unclear about what needs to be done to have a simple vim plugin added as a package.~~
+
+~~`nix run .#vimPluginsUpdater` created a bunch of unwanted commits, but they seem necessary for the plugin package to be usable...~~
+
+I ended up reading the diffs, picking what is relevant, and ignoring the rest.

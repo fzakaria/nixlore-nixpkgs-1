@@ -1,31 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nats-py: set darwinAllowLocalNetworking
-Date: Wed, 22 May 2024 11:46:12 +0000
-Message-ID: <313659.patch.be1a67ae5b0d@nixpkgs.nixlore.dev>
-In-Reply-To: <313659@nixpkgs.nixlore.dev>
-References: <313659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.alpha-vantage: refactor
+Date: Wed, 22 May 2024 11:48:13 +0000
+Message-ID: <313607.c2124597678@nixpkgs.nixlore.dev>
+In-Reply-To: <313607@nixpkgs.nixlore.dev>
+References: <313607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313659/commits/be1a67ae5b0df705bc8c50771fe5651910c6e5fc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313607#issuecomment-2124597678
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nats-py/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 313607` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/nats-py/default.nix b/pkgs/development/python-modules/nats-py/default.nix
-index 7102d87286bb..40b3c5e86160 100644
---- a/pkgs/development/python-modules/nats-py/default.nix
-+++ b/pkgs/development/python-modules/nats-py/default.nix
-@@ -27,6 +27,8 @@ buildPythonPackage rec {
-     hash = "sha256-5lvdt1JbOmdts0CYU00bSmv0LsMQsOe//yUgyevBULE=";
-   };
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [ ed25519 ];
+  4 packages built:
+
+- python311Packages.alpha-vantage
+- python311Packages.alpha-vantage.dist
+- python312Packages.alpha-vantage
+- python312Packages.alpha-vantage.dist

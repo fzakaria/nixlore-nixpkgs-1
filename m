@@ -1,87 +1,92 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] pappl2: init at 0-unstable-2024-05-22
-Date: Wed, 22 May 2024 17:58:33 +0000
-Message-ID: <313745.patch.80a2b84def48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] cups-local: init at 0-unstable-2024-05-22
+Date: Wed, 22 May 2024 17:58:34 +0000
+Message-ID: <313745.patch.88dc0b5e62fe@nixpkgs.nixlore.dev>
 In-Reply-To: <313745@nixpkgs.nixlore.dev>
 References: <313745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313745/commits/80a2b84def48f23d254f43249b0fd0d344dfb6d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313745/commits/88dc0b5e62fe6d441576b554a401d8d7daa77f82
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pappl2/package.nix | 64 ++++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/pa/pappl2/package.nix
+ pkgs/by-name/cu/cups-local/package.nix | 69 ++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cups-local/package.nix
 
-diff --git a/pkgs/by-name/pa/pappl2/package.nix b/pkgs/by-name/pa/pappl2/package.nix
+diff --git a/pkgs/by-name/cu/cups-local/package.nix b/pkgs/by-name/cu/cups-local/package.nix
 new file mode 100644
-index 000000000000..a9a96a2d6d15
+index 000000000000..ef80b7ac4b1c
 --- /dev/null
-+++ b/pkgs/by-name/pa/pappl2/package.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/by-name/cu/cups-local/package.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
++  dbus,
++  glibc,
 +  libcups3,
-+  libjpeg,
-+  libpng,
-+  libusb1,
-+  pam,
++  pappl2,
 +  pkg-config,
++  systemd,
 +  nix-update-script,
-+  enableJpeg ? true,
-+  enablePng ? true,
-+  enableUsb ? true,
-+  enablePam ? true,
++  enableDbus ? true,
++  enableSystemd ? true,
 +}:
++let
++  dbusOnDarwinWarning = lib.warnIf (
++    enableDbus && stdenv.isDarwin
++  ) "DBus is not supported on Darwin. Disabling.";
++  systemdWithoutDbusWarning = lib.warnIf (
++    enableSystemd && !enableDbus
++  ) "Systemd support requires D-Bus. Disabling.";
 +
++  useDbus = enableDbus && !stdenv.isDarwin;
++  useSystemd = enableSystemd && useDbus;
++in
 +stdenv.mkDerivation {
-+  pname = "pappl2";
++  pname = "cups-local";
 +  version = "0-unstable-2024-05-22";
 +
 +  src = fetchFromGitHub {
-+    owner = "michaelrsweet";
-+    repo = "pappl";
-+    rev = "0803683ad4255a58b35762c36d5abcd771e0fd45";
-+    sha256 = "sha256-tptZ0JSk25F+pmlrO2yH6q8WB8T73NiYsjiA06i4Qdw=";
++    owner = "OpenPrinting";
++    repo = "cups-local";
++    rev = "90c8047bc7f6025d00403ae07a5d75599c8a0cd5";
++    hash = "sha256-mnU7LfRIdAY7veAtQPS+k+bD8rkxqFds4FAN4xtF2lQ=";
 +  };
 +
 +  strictDeps = true;
 +  nativeBuildInputs = [ pkg-config ];
-+  buildInputs =
-+    [ libcups3 ]
-+    ++ lib.optional enableJpeg libjpeg
-+    ++ lib.optional enablePng libpng
-+    ++ lib.optional enableUsb libusb1
-+    ++ lib.optional enablePam pam;
++  buildInputs = [
++    glibc
++    libcups3
++    pappl2
++  ] ++ lib.optional useDbus dbus ++ lib.optional useSystemd systemd;
 +
 +  configureFlags =
 +    [
 +      "--localstatedir=/var"
 +      "--sysconfdir=/etc"
++      "--datadir=${placeholder "out"}/share"
++      "--localedir=${placeholder "out"}/share/locale"
 +    ]
-+    ++ lib.optional enableJpeg "--enable-libjpeg"
-+    ++ lib.optional enablePng "--enable-libpng"
-+    ++ lib.optional enableUsb "--enable-libusb"
-+    ++ lib.optional (!enablePam) "--disable-libpam";
++    ++ lib.optional (!useDbus) "--disable-dbus"
++    ++ lib.optional useDbus "--with-dbusdir=${placeholder "out"}/share/dbus-1"
++    ++ lib.optional useSystemd "--with-systemddir=${placeholder "out"}/lib/systemd/system";
 +
-+  doCheck = false; # testing requires some networking
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    $out/bin/pappl2-makeresheader --help
-+  '';
++  makeFlags = [
++    "LDFLAGS=-lm" # TODO: Upstream should be setting this, not us
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "C-based framework/library for developing CUPS Printer Applications";
-+    mainProgram = "pappl2-makeresheader";
-+    homepage = "https://github.com/michaelrsweet/pappl";
++    description = "The Common UNIX Printing System (CUPS) library";
++    homepage = "https://openprinting.github.io/cups/cups3.html";
 +    license = lib.licenses.asl20;
 +    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ pandapip1 ];

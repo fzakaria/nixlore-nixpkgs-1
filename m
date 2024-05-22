@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
-Date: Wed, 22 May 2024 17:19:41 +0000
-Message-ID: <313440.r2071896024@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 17:20:09 +0000
+Message-ID: <313440.merged.1716398409@nixpkgs.nixlore.dev>
 In-Reply-To: <313440@nixpkgs.nixlore.dev>
 References: <313440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#pullrequestreview-2071896024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as b72dc8eb43c18bcbf9e9fa6f1768431aaf297294.

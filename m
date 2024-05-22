@@ -1,15 +1,20 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] furmark: init at 2.3.0.0
-Date: Tue, 21 May 2024 09:32:04 +0000
-Message-ID: <290458.c2122193169@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 06:50:21 +0000
+Message-ID: <290458.r2070272180@nixpkgs.nixlore.dev>
 In-Reply-To: <290458@nixpkgs.nixlore.dev>
 References: <290458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290458#issuecomment-2122193169
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290458#pullrequestreview-2070272180
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I left i686-linux as leaving it isn't really problematic imo, also I added aarch64 which was added in 2.3.0.0. Could you please check again?
+I don't have a native aarch64 device to test on, though I tried with binfmt and it segfaults at runtime
+```
+non-existent Revision: Could not determine Pi model
+zsh: segmentation fault (core dumped)  result/bin/FurMark_GUI
+```
+Do you have such a device to test this on to confirm that it works?

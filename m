@@ -1,17 +1,19 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.40.0-unstable-2024-05-12 -> 0.40.0-unstable-2024-05-05, hyprwayland-scanner: 0.3.8 -> 0.3.4
-Date: Wed, 22 May 2024 09:52:48 +0000
-Message-ID: <313498.c2124357832@nixpkgs.nixlore.dev>
-In-Reply-To: <313498@nixpkgs.nixlore.dev>
-References: <313498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] doc: autogenerate python interpreter table
+Date: Wed, 22 May 2024 09:56:51 +0000
+Message-ID: <313408.c2124379610@nixpkgs.nixlore.dev>
+In-Reply-To: <313408@nixpkgs.nixlore.dev>
+References: <313408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313498#issuecomment-2124357832
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313408#issuecomment-2124379610
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will backport a new release to 24.05 as soon as it's out and working.
+> @djacu wait, how did you get past the Python 2.7 EOL error? We have to evaluate derivations if we want to access `outPath`, and this is where the `allowInsecure` assertion will hit.
 
-I wanted to get the CMake build change in this release so that there are no breaking changes which block backporting.
+Meh, so still there's the point that going through `outPath` is "unreliable": not guaranteed  to work at the level we care here, identifying aliases from an evaluated tree.
+
+Is parsing the nixpkgs AST the only truly general solution to discover aliases? (To be clear, it would be out of scope of this PR, but in the end this is the underlying issue that surfaces when traversing `pkgs` to get aliases).

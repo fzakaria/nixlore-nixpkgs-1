@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.skybellpy: disable on Python 3.12
-Date: Wed, 22 May 2024 11:00:03 +0000
-Message-ID: <313644.c2124511888@nixpkgs.nixlore.dev>
-In-Reply-To: <313644@nixpkgs.nixlore.dev>
-References: <313644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtmultimedia: fix build on darwin
+Date: Wed, 22 May 2024 11:01:27 +0000
+Message-ID: <313637.merged.1716375687@nixpkgs.nixlore.dev>
+In-Reply-To: <313637@nixpkgs.nixlore.dev>
+References: <313637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313644#issuecomment-2124511888
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313637
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python311Packages.skybellpy
-- python311Packages.skybellpy.dist
+Merged into master as ea2970e99c74b95398b0f7b2caadb3f97dc50484.

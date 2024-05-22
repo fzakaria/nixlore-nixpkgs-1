@@ -1,27 +1,17 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datatrove: init at 0.2.0
-Date: Wed, 22 May 2024 22:37:13 +0000
-Message-ID: <311867.rc1610747951@nixpkgs.nixlore.dev>
-In-Reply-To: <311867.rc1610737960@nixpkgs.nixlore.dev>
-References: <311867@nixpkgs.nixlore.dev> <311867.rc1610737960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxHeaders: 6.7 -> 6.9
+Date: Wed, 22 May 2024 22:41:51 +0000
+Message-ID: <311995.r2072526932@nixpkgs.nixlore.dev>
+In-Reply-To: <311995@nixpkgs.nixlore.dev>
+References: <311995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311867#discussion_r1610747951
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311995#pullrequestreview-2072526932
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/datatrove/package.nix b/pkgs/by-name/da/datatrove/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  pythonImportsCheck = [ "datatrove" ];
-> +  meta = with lib; {
-> +    description = "Set of platform-agnostic customizable pipeline processing blocks for data processing";
-> +    homepage = "https://github.com/huggingface/datatrove";
-> +    changelog = "https://github.com/huggingface/datatrove/releases/tag/v${version}";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ luftmensch-luftmensch ];
-> +    platforms = platforms.all;
+Approved.
 
-Applied requested suggestion!
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.holidays: 0.48 -> 0.49
-Date: Wed, 22 May 2024 06:51:45 +0000
-Message-ID: <313502.merged.1716360705@nixpkgs.nixlore.dev>
-In-Reply-To: <313502@nixpkgs.nixlore.dev>
-References: <313502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: 0.100.0 -> 0.101.0
+Date: Wed, 22 May 2024 06:52:43 +0000
+Message-ID: <313544.merged.1716360763@nixpkgs.nixlore.dev>
+In-Reply-To: <313544@nixpkgs.nixlore.dev>
+References: <313544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313502
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313544
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c4f98c3d91a59f54f8699acda6844d1f5c2b0ce.
+Merged into master as 99ff99d686bd285a99842f5bdbb0fd3f239c191d.

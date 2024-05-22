@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dav-wolff" <dav-wolff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-kbptr: init at 0.2.1
-Date: Wed, 22 May 2024 09:01:39 +0000
-Message-ID: <312910.merged.1716368499@nixpkgs.nixlore.dev>
-In-Reply-To: <312910@nixpkgs.nixlore.dev>
-References: <312910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylance-cli: 0.3.0 -> 0.4.0
+Date: Wed, 22 May 2024 09:59:38 +0000
+Message-ID: <313038.c2124385143@nixpkgs.nixlore.dev>
+In-Reply-To: <313038@nixpkgs.nixlore.dev>
+References: <313038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312910
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313038#issuecomment-2124385143
+X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01ed5a815ec82d0a7d617765341112220dea4383.
+Probably not worth merging as stylance 0.5.0 has already been released.

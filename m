@@ -1,15 +1,27 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "dbalan" <dbalan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.marimo: 0.6.0 -> 0.6.2
-Date: Wed, 22 May 2024 22:32:06 +0000
-Message-ID: <313178.c2125882368@nixpkgs.nixlore.dev>
-In-Reply-To: <313178@nixpkgs.nixlore.dev>
-References: <313178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awslogs: 0.14.0 -> 0.15.0
+Date: Wed, 22 May 2024 22:32:14 +0000
+Message-ID: <313396.rc1610744424@nixpkgs.nixlore.dev>
+In-Reply-To: <313396.rc1608400879@nixpkgs.nixlore.dev>
+References: <313396@nixpkgs.nixlore.dev> <313396.rc1608400879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313178#issuecomment-2125882368
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313396#discussion_r1610744424
+X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed merge conflicts caused by #313628.
+> diff --git a/pkgs/tools/admin/awslogs/default.nix b/pkgs/tools/admin/awslogs/default.nix
+> @@ -1,21 +1,21 @@
+> [...]
+>  }:
+>  
+> -python3.pkgs.buildPythonApplication rec {
+> +python312.pkgs.buildPythonApplication rec {
+>    pname = "awslogs";
+> -  version = "0.14.0";
+> +  version = "0.15.0";
+>    format = "setuptools";
+
+@SuperSandro2000 thanks for the review. I've updated the PR with proposed changes.

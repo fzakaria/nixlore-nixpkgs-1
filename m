@@ -1,33 +1,15 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.21.2 -> 0.21.3
-Date: Wed, 22 May 2024 11:49:46 +0000
-Message-ID: <313660.patch.ae4d41ec7c46@nixpkgs.nixlore.dev>
-In-Reply-To: <313660@nixpkgs.nixlore.dev>
-References: <313660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nray: limit platform support
+Date: Wed, 22 May 2024 11:51:28 +0000
+Message-ID: <313600.merged.1716378688@nixpkgs.nixlore.dev>
+In-Reply-To: <313600@nixpkgs.nixlore.dev>
+References: <313600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313660/commits/ae4d41ec7c4619956a30ef67c4337c8936c15ae5
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313600
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 02c605fcc950..d46f2a3effd4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1477,8 +1477,8 @@ let
-         mktplcRef = {
-           name = "elixir-ls";
-           publisher = "JakeBecker";
--          version = "0.21.2";
--          hash = "sha256-UZthDY+O8rG+oz/jQyQKDPbdS+lVKiLyuicU+4SGivw=";
-+          version = "0.21.3";
-+          hash = "sha256-C6QFlqMIcefQhzBuVd3CnQHHaDdM1de7j+a/06wZ9FQ=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/JakeBecker.elixir-ls/changelog";
+Merged into master as 938ed528448c21669a5a28e1438a36f3aefe11f3.

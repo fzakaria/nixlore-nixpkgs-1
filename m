@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/filesender: init
-Date: Wed, 22 May 2024 07:16:49 +0000
-Message-ID: <313473.rc1609423570@nixpkgs.nixlore.dev>
-In-Reply-To: <313473.rc1609280660@nixpkgs.nixlore.dev>
-References: <313473@nixpkgs.nixlore.dev> <313473.rc1609280660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.52 -> 2.53
+Date: Wed, 22 May 2024 07:24:28 +0000
+Message-ID: <313434.r2070351168@nixpkgs.nixlore.dev>
+In-Reply-To: <313434@nixpkgs.nixlore.dev>
+References: <313434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313473#discussion_r1609423570
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313434#pullrequestreview-2070351168
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/filesender/separate_mutable_paths.patch b/pkgs/by-name/fi/filesender/separate_mutable_paths.patch
-> @@ -0,0 +1,122 @@
-> [...]
-> +         // I found that leaving this with the _ as default
-> +         // caused the implicit token to be stripped
-> +diff --git a/includes/ConfigDefaults.php b/includes/ConfigDefaults.php
-> +index 733550e7..8d99b5f0 100644
-> +--- a/includes/ConfigDefaults.php
-> ++++ b/includes/ConfigDefaults.php
-> +@@ -224,7 +224,7 @@ $default = array(
-> +     'log_facilities' => array(
+Approved.
 
-Fair enough, I was reviewing this on the phone and didn't catch that.
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

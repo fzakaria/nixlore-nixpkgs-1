@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to rename `cups` to `cups2`
-Date: Wed, 22 May 2024 16:24:34 +0000
-Message-ID: <306568.c2125220669@nixpkgs.nixlore.dev>
-In-Reply-To: <306568@nixpkgs.nixlore.dev>
-References: <306568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk22: add updateScript
+Date: Wed, 22 May 2024 18:04:46 +0000
+Message-ID: <306616.c2125442696@nixpkgs.nixlore.dev>
+In-Reply-To: <306616@nixpkgs.nixlore.dev>
+References: <306616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306568#issuecomment-2125220669
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306616#issuecomment-2125442696
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/hp-laserjet-1018-was-working-but-stoped-working/45767/11
+Would it make sense to add some `passthru.tests` to this? Like `testVersion` and perhaps something that builds and runs a trivial application, just to make sure `javac` and `java` do what they should.

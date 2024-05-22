@@ -1,15 +1,17 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
-Date: Sat, 18 May 2024 17:17:49 +0000
-Message-ID: <296581.c2118885408@nixpkgs.nixlore.dev>
-In-Reply-To: <296581@nixpkgs.nixlore.dev>
-References: <296581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostscript: 10.02.1 -> 10.03.1
+Date: Wed, 22 May 2024 22:39:40 +0000
+Message-ID: <296602.r2072525049@nixpkgs.nixlore.dev>
+In-Reply-To: <296602@nixpkgs.nixlore.dev>
+References: <296602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581#issuecomment-2118885408
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296602#pullrequestreview-2072525049
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: do not spend review cycles on this one. Everything from it was broken into one of the linked pull requests, go review those!
+Approved.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.10.30 -> 8.10.33
-Date: Wed, 22 May 2024 14:14:21 +0000
-Message-ID: <313492.c2124911934@nixpkgs.nixlore.dev>
-In-Reply-To: <313492@nixpkgs.nixlore.dev>
-References: <313492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add CPU model support to target platform
+Date: Wed, 22 May 2024 14:26:37 +0000
+Message-ID: <313539.c2124941567@nixpkgs.nixlore.dev>
+In-Reply-To: <313539@nixpkgs.nixlore.dev>
+References: <313539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313492#issuecomment-2124911934
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#issuecomment-2124941567
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1670
+@ofborg build pkgsCross.asahi-m1.bash

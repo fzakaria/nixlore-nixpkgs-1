@@ -1,48 +1,57 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] forgejo: 7.0.2 -> 7.0.3
-Date: Wed, 22 May 2024 18:33:15 +0000
-Message-ID: <313757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] forgejo: 7.0.2 -> 7.0.3
+Date: Wed, 22 May 2024 18:33:16 +0000
+Message-ID: <313757.patch.c9fe76d1f9cd@nixpkgs.nixlore.dev>
+In-Reply-To: <313757@nixpkgs.nixlore.dev>
+References: <313757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313757/commits/c9fe76d1f9cd4ace687f9ec420a99b2dbef1378b
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 https://codeberg.org/forgejo/forgejo/releases/tag/v7.0.3
 
 https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#7-0-3
 
 diff: https://codeberg.org/forgejo/forgejo/compare/v7.0.2...v7.0.3
-
-Note: `v1.20` (part of `release-23.11`) is not affected by those two security vulns.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/313757
-base-commit: 9e3f89429f02d5d218b46e5d8dab293300b1ab54
+ pkgs/by-name/fo/forgejo/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
+index 90c725c74e74..ade722176d0b 100644
+--- a/pkgs/by-name/fo/forgejo/package.nix
++++ b/pkgs/by-name/fo/forgejo/package.nix
+@@ -24,7 +24,7 @@ let
+     pname = "forgejo-frontend";
+     inherit (forgejo) src version;
+ 
+-    npmDepsHash = "sha256-BffoEbIzTU61bw3ECEm5eDHcav4S27MB5jQKsMprkcw=";
++    npmDepsHash = "sha256-Nu9aOjJpEAuCWWnJfZXy/GayiUDiyc3hOu6Bx7GxfxA=";
+ 
+     patches = [
+       ./package-json-npm-build-frontend.patch
+@@ -39,17 +39,17 @@ let
+ in
+ buildGoModule rec {
+   pname = "forgejo";
+-  version = "7.0.2";
++  version = "7.0.3";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "forgejo";
+     repo = "forgejo";
+     rev = "v${version}";
+-    hash = "sha256-YY5dHXWMqlCIPfqsDtHZLHjEdYmrFnh4yc0hfTUESww=";
++    hash = "sha256-P+HVZmfNA1ao+fQ253tK8A2DNGNPxvdyzCvByQJ0FGA=";
+   };
+ 
+-  vendorHash = "sha256-UcjaMi/4XYLdaJhi2j3UWqHqkpTbZBo6EwNXxdRIKLw=";
++  vendorHash = "sha256-8qMpnGL5GXJuxOpxh9a1Bcxd7tVweUKwbun8UBxCfQA=";
+ 
+   subPackages = [ "." ];
+ 

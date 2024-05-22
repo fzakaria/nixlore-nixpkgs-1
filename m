@@ -1,23 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.8.3 -> 4.10.1
-Date: Wed, 22 May 2024 07:08:35 +0000
-Message-ID: <313499.rc1609410601@nixpkgs.nixlore.dev>
-In-Reply-To: <313499.rc1609323772@nixpkgs.nixlore.dev>
-References: <313499@nixpkgs.nixlore.dev> <313499.rc1609323772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
+Date: Wed, 22 May 2024 07:15:46 +0000
+Message-ID: <313440.c2124041230@nixpkgs.nixlore.dev>
+In-Reply-To: <313440@nixpkgs.nixlore.dev>
+References: <313440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313499#discussion_r1609410601
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2124041230
+X-GitHub-Login: SimonBrandner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/plexamp/update-plexamp.sh b/pkgs/applications/audio/plexamp/update-plexamp.sh
-> @@ -42,7 +42,7 @@ if diff "$DEFAULT_NIX" "$WORKING_NIX"; then
->  fi
->  
->  # update sha hash (convenietly provided)
-> -sed -i "s@sha.* = .*;@sha512 = \"$SHA512\";@g" "$WORKING_NIX"
-> +sed -i "s@hash.* = .*;@hash = \"sha512-$SHA512\";@g" "$WORKING_NIX"
-
-See this SO answer for details: https://stackoverflow.com/questions/6217156/break-a-previous-commit-into-multiple-commits#6217314
+(ended up using a suggestion from https://www.reddit.com/r/NixOS/comments/1cx9wsy/question_nvidia_555_beta_released_today/?share_id=lGvzMmqyul-ZSdV8mhKLD&utm_content=1&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=2&onetap_auto=true&one_tap=true and it works like charm - looking forward to this landing here!)

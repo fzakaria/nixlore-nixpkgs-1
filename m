@@ -1,47 +1,55 @@
-From: "id-ekaagr" <id-ekaagr@users.noreply.github.com>
+From: "Ekaagr Chaudharee" <34109419+id-ekaagr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Added dot-cursor package: https://github.com/id-ekaagr/dot-cursor
-Date: Wed, 22 May 2024 07:22:37 +0000
-Message-ID: <313588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dot-cursors package added.
+Date: Wed, 22 May 2024 07:22:38 +0000
+Message-ID: <313588.patch.9d365d3e119e@nixpkgs.nixlore.dev>
+In-Reply-To: <313588@nixpkgs.nixlore.dev>
+References: <313588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313588/commits/9d365d3e119e0b239bdc018f6ff7571292ac31c0
 X-GitHub-Login: id-ekaagr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/icons/dot-cursor/default.nix | 30 ++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/data/icons/dot-cursor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313588
-base-commit: 8ff6ad5d85826ed888b2518f7f7b820bf89bbe2a
+diff --git a/pkgs/data/icons/dot-cursor/default.nix b/pkgs/data/icons/dot-cursor/default.nix
+new file mode 100644
+index 000000000000..b006e520a089
+--- /dev/null
++++ b/pkgs/data/icons/dot-cursor/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, stdenv
++, fetchzip
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dot-cursor";
++  version = "1.4";
++  variant = "r";
++
++  src = fetchzip {
++    url = "https://github.com/id-ekaagr/dot-r-cursor/releases/download/r/dot-${variant}-${version}.tar.gz";
++    hash = "sha256-VPMt5zuKCyP4b0NosuO+pq0Cvjl9+95vX+NUTazK9Sw=";
++  };
++
++  installPhase = ''
++    install -dm 0755 $out/share/icons
++    cp -pr dot-* $out/share/icons/
++  '';
++
++  meta = with lib; {
++    description = "Red dot cursor for everything on windows and linux, designed for simplicity and focus.";
++    homepage = "https://github.com/id-ekaagr/dot-cursor";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [
++      id-ekaagr
++    ];
++  };
++}

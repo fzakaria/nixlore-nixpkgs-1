@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] doc: autogenerate python interpreter table
-Date: Wed, 22 May 2024 08:22:38 +0000
-Message-ID: <313408.c2124170639@nixpkgs.nixlore.dev>
-In-Reply-To: <313408@nixpkgs.nixlore.dev>
-References: <313408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk_18: 18.21.0 -> 18.23.1, asterisk_20: 20.6.0 -> 20.8.1
+Date: Wed, 22 May 2024 08:33:23 +0000
+Message-ID: <313465.merged.1716366803@nixpkgs.nixlore.dev>
+In-Reply-To: <313465@nixpkgs.nixlore.dev>
+References: <313465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313408#issuecomment-2124170639
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313465
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@djacu wait, how did you get past the Python 2.7 EOL error? We have to evaluate derivations if we want to access `outPath`, and this is where the `allowInsecure` assertion will hit.
+Merged into master as 7e7a639f467fff539503f821cace0ee6fb8b39d0.

@@ -1,15 +1,27 @@
-From: "joshlupo" <joshlupo@users.noreply.github.com>
+From: "tobz619" <tobz619@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azuredatastudio package is missing libsecret.so in RPATH
-Date: Tue, 21 May 2024 18:05:48 +0000
-Message-ID: <294948.c2123165036@nixpkgs.nixlore.dev>
-In-Reply-To: <294948@nixpkgs.nixlore.dev>
-References: <294948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mediasynclite: init at 0.4.2
+Date: Wed, 22 May 2024 19:57:37 +0000
+Message-ID: <294716.rc1610571448@nixpkgs.nixlore.dev>
+In-Reply-To: <294716.rc1606061327@nixpkgs.nixlore.dev>
+References: <294716@nixpkgs.nixlore.dev> <294716.rc1606061327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294948#issuecomment-2123165036
-X-GitHub-Login: joshlupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294716#discussion_r1610571448
+X-GitHub-Login: tobz619
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Praise you for sharing this overlay that I did not have the skill to write, but works perfectly and improves my workflow immensely.
+> diff --git a/pkgs/by-name/me/mediasynclite/package.nix b/pkgs/by-name/me/mediasynclite/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +   curl
+> +   openssl.dev
+> +   jansson
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +   gtk3
+> +   glib
+
+I've added strictDeps: [earlier](https://github.com/NixOS/nixpkgs/pull/294716#discussion_r1554569226) you asked me to move them to `nativeBuildInputs`

@@ -1,15 +1,30 @@
-From: "SuperBo" <SuperBo@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ibus-engines.bamboo: 0.8.2-rc18 -> 0.8.4-rc3
-Date: Wed, 22 May 2024 16:41:16 +0000
-Message-ID: <313316.c2125270652@nixpkgs.nixlore.dev>
-In-Reply-To: <313316@nixpkgs.nixlore.dev>
-References: <313316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woof-doom: init at 14.5.0
+Date: Wed, 22 May 2024 16:42:18 +0000
+Message-ID: <313246.rc1610319837@nixpkgs.nixlore.dev>
+In-Reply-To: <313246.patch.3aebcc264927@nixpkgs.nixlore.dev>
+References: <313246@nixpkgs.nixlore.dev> <313246.patch.3aebcc264927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313316#issuecomment-2125270652
-X-GitHub-Login: SuperBo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313246#discussion_r1610319837
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbraud, I am very happy with @goatastronaut0212 work. I don't have access to a Linux machine anymore. So I think it would be better if we can remove my name out of maintainer list and let @goatastronaut0212 be the only maintainer.
+> diff --git a/pkgs/by-name/wo/woof-doom/package.nix b/pkgs/by-name/wo/woof-doom/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  meta = {
+> +    description = "Woof! is a continuation of the Boom/MBF bloodline of Doom source ports";
+> +    homepage = "https://github.com/fabiangreffrath/woof";
+> +    changelog = "https://github.com/fabiangreffrath/woof/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+> +    license = lib.licenses.gpl2Only;
+> +    maintainers = with lib.maintainers; [ keenanweaver ];
+> +    mainProgram = "woof";
+> +    platforms = lib.platforms.linux;
+
+```suggestion
+    platforms = with lib.platforms; darwin ++ linux ++ windows;
+```
+given that woof! should (in principle) run on those (and plausibly more)

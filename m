@@ -1,43 +1,49 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] btrfs-progs: backport fix build with e2fsprogs 1.47.1
-Date: Wed, 22 May 2024 11:39:01 +0000
-Message-ID: <313657.patch.35cdb4894217@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] e2fsprogs: 1.47.0 -> 1.47.1
+Date: Wed, 22 May 2024 11:39:02 +0000
+Message-ID: <313657.patch.767876986fa8@nixpkgs.nixlore.dev>
 In-Reply-To: <313657@nixpkgs.nixlore.dev>
 References: <313657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313657/commits/35cdb4894217a2a844c9b1a484f030a2a7f92c08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313657/commits/767876986fa8e507e23702cfffaeb628b42f4035
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/btrfs-progs/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-index 6e2bdaea8f9e..beaff7922e55 100644
---- a/pkgs/tools/filesystems/btrfs-progs/default.nix
-+++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl
-+{ lib, stdenv, fetchurl, fetchpatch
- , buildPackages
- , pkg-config
- , zstd
-@@ -17,6 +17,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-DkCgaKJsKWnLAqlbqf74iNemNW4/RX/5KtJHfQhzVng=";
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index a5ca282955f3..40a9da23f0b0 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "e2fsprogs";
+-  version = "1.47.0";
++  version = "1.47.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-Zmev3lbu8MavJmhJdEAOTSKI6knpRBv15iKRldUaNXg=";
++    hash = "sha256-mvzSAfOUKdLbJJKusT26XnXWzFBoK3MtyjVkO9XwkuM=";
    };
  
-+  patches = [
-+    # backport fix build with e2fsprogs 1.47.1
-+    (fetchpatch {
-+      url = "https://github.com/kdave/btrfs-progs/commit/bcb887a4de2c56426a7a7de8d440b6ad75579f10.patch";
-+      hash = "sha256-Ir5EiiU0E8GBnGex0Q/WTNexW9XTWFNceiLQvXygIoo=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-   ] ++ [
+   # fuse2fs adds 14mb of dependencies
+@@ -23,12 +23,6 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals withFuse [ fuse ];
+ 
+   patches = [
+-    (fetchpatch { # avoid using missing __GNUC_PREREQ(X,Y)
+-      url = "https://raw.githubusercontent.com/void-linux/void-packages/9583597eb3e6e6b33f61dbc615d511ce030bc443/srcpkgs/e2fsprogs/patches/fix-glibcism.patch";
+-      sha256 = "1gfcsr0i3q8q2f0lqza8na0iy4l4p3cbii51ds6zmj0y4hz2dwhb";
+-      excludes = [ "lib/ext2fs/hashmap.h" ];
+-      extraPrefix = "";
+-    })
+     # Avoid trouble with older systems like NixOS 23.05.
+     # TODO: most likely drop this at some point, e.g. when 23.05 loses support.
+     (fetchurl {

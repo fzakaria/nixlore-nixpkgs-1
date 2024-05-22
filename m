@@ -1,27 +1,22 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] boto,botocore: 1.34.58 -> 1.34.109; awscli 1.32.58 -> 1.32.109
-Date: Wed, 22 May 2024 02:13:22 +0000
-Message-ID: <313488.rc1609170309@nixpkgs.nixlore.dev>
-In-Reply-To: <313488.patch.491cafe46fad@nixpkgs.nixlore.dev>
-References: <313488@nixpkgs.nixlore.dev> <313488.patch.491cafe46fad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.{cov-core,nose-cov,dyn,pylti}: drop
+Date: Wed, 22 May 2024 02:14:43 +0000
+Message-ID: <313182.rc1609170961@nixpkgs.nixlore.dev>
+In-Reply-To: <313182.rc1608597862@nixpkgs.nixlore.dev>
+References: <313182@nixpkgs.nixlore.dev> <313182.rc1608597862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313488#discussion_r1609170309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313182#discussion_r1609170961
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-> @@ -13,7 +13,7 @@
->  
->  buildPythonPackage rec {
->    pname = "boto3";
-> -  version = "1.34.58"; # N.B: if you change this, change botocore and awscli to a matching version
-> +  version = "1.34.109"; # N.B: if you change this, change botocore and awscli to a matching version
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -142,6 +143,7 @@ mapAliases ({
+>    doctest-ignore-unicode = throw "doctest-ignore-unicode has been removed since it has been unmaintained for 11 years"; # added 2024-05-20
+>    dogpile_cache = dogpile-cache; # added 2021-10-28
+>    dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
+> +  dyn = throw "dyn has been removed because it is no longer maintained"; # added 2024-05-20
 
-```suggestion
-  inherit (botocore) version; # N.B: if you change this, change botocore and awscli to a matching version
-```
-Could you please use `botocore.version`?
-It helps to avoid version mismatches.
+Thanks for your work!

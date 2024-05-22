@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Wed, 22 May 2024 14:40:01 +0000
-Message-ID: <313539.rc1610124035@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 14:42:25 +0000
+Message-ID: <313539.rc1610128112@nixpkgs.nixlore.dev>
 In-Reply-To: <313539.rc1610120916@nixpkgs.nixlore.dev>
 References: <313539@nixpkgs.nixlore.dev> <313539.rc1610120916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610124035
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610128112
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >      + optionalString ((targetPlatform ? gcc.cpu) && (isClang || !(targetPlatform.isDarwin && targetPlatform.isAarch64))) ''
 >        echo "-mcpu=${targetPlatform.gcc.cpu}" >> $out/nix-support/cc-cflags-before
 
-Yes it should replace it too, ideally.
+Yes, I just didn't strip out the way things are done with `gcc.tune` and `gcc.cpu` because I didn't want to break too much. My initial goal was to just get this mechanism to work.

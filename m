@@ -1,27 +1,19 @@
-From: "gnuion" <gnuion@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] chart-releaser: init at v1.6.1
-Date: Wed, 22 May 2024 16:29:07 +0000
-Message-ID: <313376.rc1610301157@nixpkgs.nixlore.dev>
-In-Reply-To: <313376.rc1608748406@nixpkgs.nixlore.dev>
-References: <313376@nixpkgs.nixlore.dev> <313376.rc1608748406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raylib-python-cffi: init at 5.0.0.2, physac: init at 2.5-unstable-2024-05-21, raygui: init at 4.0-unstable-2024-05-21
+Date: Wed, 22 May 2024 16:29:29 +0000
+Message-ID: <313278.r2071780842@nixpkgs.nixlore.dev>
+In-Reply-To: <313278@nixpkgs.nixlore.dev>
+References: <313278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313376#discussion_r1610301157
-X-GitHub-Login: gnuion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313278#pullrequestreview-2071780842
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chart-releaser/package.nix b/pkgs/by-name/ch/chart-releaser/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +, makeWrapper
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "chart-releaser";
-> +  version = "1.6.1";
-> +
-> +  # 0102fa30dd78df0d0f8093c4607e6080972ff82d
+Approved.
 
-The comment is not needed. Sorry! I should have deleted it.
+LGTM.  Was the patch submitted upstream?
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

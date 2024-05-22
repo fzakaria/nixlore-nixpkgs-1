@@ -1,15 +1,33 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] gitlab: 16.10.5 -> 16.10.6
-Date: Wed, 22 May 2024 14:24:20 +0000
-Message-ID: <313673.merged.1716387860@nixpkgs.nixlore.dev>
-In-Reply-To: <313673@nixpkgs.nixlore.dev>
-References: <313673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.circus: disable failing tests
+Date: Wed, 22 May 2024 14:24:31 +0000
+Message-ID: <313692.c2124936438@nixpkgs.nixlore.dev>
+In-Reply-To: <313692@nixpkgs.nixlore.dev>
+References: <313692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313673
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313692#issuecomment-2124936438
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 796091cec8b16f2c07fe76279d4a49aa6537af4d.
+Result of `nixpkgs-review pr 313692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages marked as broken and skipped:
+
+- python311Packages.bentoml
+- python311Packages.bentoml.dist
+- python311Packages.openllm
+- python311Packages.openllm.dist
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+
+  6 packages built:
+
+- circus
+- circus.dist
+- python311Packages.circus
+- python311Packages.circus.dist
+- python312Packages.circus
+- python312Packages.circus.dist

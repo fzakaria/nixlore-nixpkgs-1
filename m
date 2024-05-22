@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpv: 0.37.0 -> 0.38.0
-Date: Wed, 22 May 2024 19:16:50 +0000
-Message-ID: <304349.rc1610527473@nixpkgs.nixlore.dev>
-In-Reply-To: <304349.patch.411126e1250f@nixpkgs.nixlore.dev>
-References: <304349@nixpkgs.nixlore.dev> <304349.patch.411126e1250f@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 20:18:02 +0000
+Message-ID: <304349.rc1610593835@nixpkgs.nixlore.dev>
+In-Reply-To: <304349.rc1610527473@nixpkgs.nixlore.dev>
+References: <304349@nixpkgs.nixlore.dev> <304349.rc1610527473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#discussion_r1610527473
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#discussion_r1610593835
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  # Wraps without triggering a rebuild
 > -  wrapMpv = callPackage ../applications/video/mpv/wrapper.nix { };
 
-Removal of wrapMpv breaks `pkgs/by-name/sv/svp/mvp.nix`
-
-```
-       error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "wrapMpv" at /home/scrumplex/.cache/nixpkgs-review/pr-304349/nixpkgs/pkgs/by-name/sv/svp/mpv.nix:3'
-```
+Fixed.

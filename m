@@ -1,130 +1,23 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpv: 0.37.0 -> 0.38.0
-Date: Wed, 22 May 2024 21:26:38 +0000
-Message-ID: <304349.c2125781771@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 21:30:51 +0000
+Message-ID: <304349.c2125787440@nixpkgs.nixlore.dev>
 In-Reply-To: <304349@nixpkgs.nixlore.dev>
 References: <304349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#issuecomment-2125781771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#issuecomment-2125787440
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+[ki.log](https://github.com/NixOS/nixpkgs/files/15408892/ki.log)
+[sublime-music.log](https://github.com/NixOS/nixpkgs/files/15408895/sublime-music.log)
 
-  4 packages failed to build:
+sublime-music might not be compatible with this mpv version. Root cause seems to be `ValueError: ('Invalid value for mpv parameter', -4, (<MpvHandle object at 0x7fffe988b1d0>, <mpv.LP_MpvNode object at 0x7fffe988bd10>, <mpv.LP_MpvNode object at 0x7fffe988bc80>))`
 
-- ki
-- ki.dist
-- sublime-music
-- sublime-music.dist
+`ki` has many failed tests.
 
-  105 packages built:
-
-- adl
-- ani-cli
-- anilibria-winmaclinux
-- anime-downloader
-- anime-downloader.dist
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- castero
-- castero.dist
-- celluloid
-- cplay-ng
-- cplay-ng.dist
-- curseradio
-- curseradio.dist
-- deepin.dde-gsettings-schemas
-- deepin.deepin-movie-reborn
-- deepin.deepin-movie-reborn.dev
-- delfin
-- dmlive
-- dra-cla
-- ff2mpv
-- ff2mpv-go
-- flet-client-flutter
-- flet-client-flutter.debug
-- flet-client-flutter.pubcache
-- gonic
-- gtk-pipe-viewer
-- gtk-pipe-viewer.devdoc
-- haruna
-- hydrus
-- hydrus.doc
-- hypnotix
-- invidtui
-- jellyfin-media-player
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- jftui
-- kdePackages.mpvqt
-- kdePackages.mpvqt.debug
-- kdePackages.mpvqt.dev
-- kdePackages.mpvqt.devtools
-- kdePackages.plasmatube
-- kdePackages.plasmatube.debug
-- kdePackages.plasmatube.dev
-- kdePackages.plasmatube.devtools
-- kdePackages.tokodon
-- kdePackages.tokodon.debug
-- kdePackages.tokodon.dev
-- kdePackages.tokodon.devtools
-- klipperscreen
-- libsForQt5.plasmatube
-- libsForQt5.tokodon
-- memento
-- minitube
-- mnemosyne
-- mnemosyne.dist
-- mov-cli
-- mov-cli.dist
-- mpc-qt
-- mpv
-- mpv-unwrapped
-- mpv-unwrapped.dev
-- mpv-unwrapped.doc
-- mpv-unwrapped.man
-- mpvScripts.acompressor
-- mpvScripts.autocrop
-- mpvScripts.autodeint
-- mpvScripts.autoload
-- mpvScripts.inhibit-gnome
-- mpvScripts.mpris
-- mpvpaper
-- photoqt
-- pipe-viewer
-- pipe-viewer.devdoc
-- plex-media-player
-- plex-mpv-shim
-- plex-mpv-shim.dist
-- python311Packages.flet
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
-- python311Packages.mpv
-- python311Packages.mpv.dist
-- python312Packages.flet
-- python312Packages.flet-runtime
-- python312Packages.flet-runtime.dist
-- python312Packages.flet.dist
-- python312Packages.mpv
-- python312Packages.mpv.dist
-- qimgv
-- radioboat
-- somafm-cli
-- spotube
-- stremio
-- subtitleedit
-- supersonic
-- supersonic-wayland
-- svp
-- tomato-c
-- wtwitch
-- youtube-tui
-- ytfzf
-- ytui-music
+Edit:
+When building off commit 9217de2956fe643360aa2ca846a0bce99ef89416 (current parent commit), ki fails to build, while sublime-music builds fine. So from the two, only the latter was broken by this PR.

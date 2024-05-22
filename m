@@ -1,22 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.{cov-core,nose-cov,dyn,pylti}: drop
-Date: Wed, 22 May 2024 02:14:43 +0000
-Message-ID: <313182.rc1609170961@nixpkgs.nixlore.dev>
-In-Reply-To: <313182.rc1608597862@nixpkgs.nixlore.dev>
-References: <313182@nixpkgs.nixlore.dev> <313182.rc1608597862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.dyn: refactor
+Date: Wed, 22 May 2024 02:15:47 +0000
+Message-ID: <313476.r2069977344@nixpkgs.nixlore.dev>
+In-Reply-To: <313476@nixpkgs.nixlore.dev>
+References: <313476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313182#discussion_r1609170961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313476#pullrequestreview-2069977344
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -142,6 +143,7 @@ mapAliases ({
->    doctest-ignore-unicode = throw "doctest-ignore-unicode has been removed since it has been unmaintained for 11 years"; # added 2024-05-20
->    dogpile_cache = dogpile-cache; # added 2021-10-28
->    dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
-> +  dyn = throw "dyn has been removed because it is no longer maintained"; # added 2024-05-20
+Approved.
 
-Thanks for your work!
+LGTM
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

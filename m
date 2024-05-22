@@ -1,15 +1,28 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-23.11] tailscale: 1.58.2 -> 1.66.4
-Date: Wed, 22 May 2024 17:02:08 +0000
-Message-ID: <313691.c2125328602@nixpkgs.nixlore.dev>
-In-Reply-To: <313691@nixpkgs.nixlore.dev>
-References: <313691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir-ls: 0.21.1 -> 0.21.3
+Date: Wed, 22 May 2024 17:04:07 +0000
+Message-ID: <313735.rc1610356769@nixpkgs.nixlore.dev>
+In-Reply-To: <313735.patch.4da6c3521ad9@nixpkgs.nixlore.dev>
+References: <313735@nixpkgs.nixlore.dev> <313735.patch.4da6c3521ad9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691#issuecomment-2125328602
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313735#discussion_r1610356769
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/beam-modules/elixir-ls/default.nix b/pkgs/development/beam-modules/elixir-ls/default.nix
+> @@ -4,12 +4,13 @@
+> [...]
+> +  version = "0.21.3";
+>    src = fetchFromGitHub {
+>      owner = "elixir-lsp";
+>      repo = "elixir-ls";
+>      rev = "v${version}";
+> -    hash = "sha256-OBLSj1nqv/p1FYg7DapCnr4EU2EW51MQM+YnZqDkcB4=";
+> +    hash = "sha256-IzHvJQ7UdGXFeSyNYKeHlDuY/o1y/E4fM+lG3t9J2HM=";
+> +
+
+```suggestion
+```

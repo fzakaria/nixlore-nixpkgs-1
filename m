@@ -1,15 +1,27 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.1.31 -> 0.1.38
-Date: Wed, 22 May 2024 03:36:10 +0000
-Message-ID: <312608.c2123806140@nixpkgs.nixlore.dev>
-In-Reply-To: <312608@nixpkgs.nixlore.dev>
-References: <312608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.rio-tiler: init at 6.6.1
+Date: Wed, 22 May 2024 06:47:46 +0000
+Message-ID: <312708.rc1609380470@nixpkgs.nixlore.dev>
+In-Reply-To: <312708.rc1608214455@nixpkgs.nixlore.dev>
+References: <312708@nixpkgs.nixlore.dev> <312708.rc1608214455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312608#issuecomment-2123806140
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312708#discussion_r1609380470
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got the update, working great for me so far GPU and all! 0.1.39 would be nice soon though, phi3 medium is broken because llama cpp version is not updated yet. Also, maybe seems maybe faster now? Which is nice
+> diff --git a/pkgs/development/python-modules/pystac/default.nix b/pkgs/development/python-modules/pystac/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  version = "1.10.1";
+> +  pyproject = true;
+> +  disabled = pythonOlder "3.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "stac-utils";
+> +    repo = "pystac";
+> +    rev = "v${version}";
+
+Sorry, I somehow overlooked it. Your are right.

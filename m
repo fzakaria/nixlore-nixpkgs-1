@@ -1,31 +1,30 @@
 From: "Alexey Novikov" <me@x3lfy.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bun: move to by-name
-Date: Wed, 22 May 2024 18:48:20 +0000
-Message-ID: <313760.patch.2056144e8092@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bun: add baseline release
+Date: Wed, 22 May 2024 18:48:21 +0000
+Message-ID: <313760.patch.a2783e43b740@nixpkgs.nixlore.dev>
 In-Reply-To: <313760@nixpkgs.nixlore.dev>
 References: <313760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313760/commits/2056144e8092d4728b3197fbd67a22936631075c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313760/commits/a2783e43b74054ab98ec935242fb99ed56024955
 X-GitHub-Login: x3lfyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/bun/package.nix      | 101 +++++++++++++++++++++++++++
- pkgs/development/web/bun/default.nix | 101 ---------------------------
- pkgs/top-level/all-packages.nix      |   2 -
- 3 files changed, 101 insertions(+), 103 deletions(-)
- create mode 100644 pkgs/by-name/bu/bun/package.nix
- delete mode 100644 pkgs/development/web/bun/default.nix
+ pkgs/by-name/bu/bun/bun.nix     |  87 ++++++++++++++++++++++++
+ pkgs/by-name/bu/bun/package.nix | 116 ++++++++------------------------
+ pkgs/top-level/all-packages.nix |   2 +
+ 3 files changed, 116 insertions(+), 89 deletions(-)
+ create mode 100644 pkgs/by-name/bu/bun/bun.nix
 
-diff --git a/pkgs/by-name/bu/bun/package.nix b/pkgs/by-name/bu/bun/package.nix
+diff --git a/pkgs/by-name/bu/bun/bun.nix b/pkgs/by-name/bu/bun/bun.nix
 new file mode 100644
-index 000000000000..0cc03477db96
+index 000000000000..c80ba655ae2b
 --- /dev/null
-+++ b/pkgs/by-name/bu/bun/package.nix
-@@ -0,0 +1,101 @@
++++ b/pkgs/by-name/bu/bun/bun.nix
+@@ -0,0 +1,87 @@
 +{ lib
 +, stdenvNoCC
 +, fetchurl
@@ -39,8 +38,10 @@ index 000000000000..0cc03477db96
 +, common-updater-scripts
 +}:
 +
++{ sources,  version, baseline ? null }:
++
 +stdenvNoCC.mkDerivation rec {
-+  version = "1.1.20";
++  inherit version;
 +  pname = "bun";
 +
 +  src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
@@ -76,24 +77,8 @@ index 000000000000..0cc03477db96
 +  '';
 +
 +  passthru = {
-+    sources = {
-+      "aarch64-darwin" = fetchurl {
-+        url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
-+        hash = "sha256-ErutjiXBjC9GDvb0F39AgbbsSo6zhRzpDEvDor/xRbI=";
-+      };
-+      "aarch64-linux" = fetchurl {
-+        url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
-+        hash = "sha256-vqL/H5t0elgT9fSk0Op7Td69eP9WPY2XVo1a8sraTwM=";
-+      };
-+      "x86_64-darwin" = fetchurl {
-+        url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64-baseline.zip";
-+        hash = "sha256-5PLk8q3di5TW8HUfo7P3xrPWLhleAiSv9jp2XeL47Kk=";
-+      };
-+      "x86_64-linux" = fetchurl {
-+        url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
-+        hash = "sha256-bLcK0DSaLOzJSrIRPNHQeld5qud8ccqxzyDIgawMB3U=";
-+      };
-+    };
++    inherit sources;
++    inherit baseline;
 +    updateScript = writeShellScript "update-bun" ''
 +      set -o errexit
 +      export PATH="${lib.makeBinPath [ curl jq common-updater-scripts ]}"
@@ -127,12 +112,11 @@ index 000000000000..0cc03477db96
 +    broken = stdenvNoCC.hostPlatform.isMusl;
 +  };
 +}
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-deleted file mode 100644
-index 0cc03477db96..000000000000
---- a/pkgs/development/web/bun/default.nix
-+++ /dev/null
-@@ -1,101 +0,0 @@
+diff --git a/pkgs/by-name/bu/bun/package.nix b/pkgs/by-name/bu/bun/package.nix
+index 0cc03477db96..10d2e7243678 100644
+--- a/pkgs/by-name/bu/bun/package.nix
++++ b/pkgs/by-name/bu/bun/package.nix
+@@ -1,101 +1,39 @@
 -{ lib
 -, stdenvNoCC
 -, fetchurl
@@ -145,9 +129,14 @@ index 0cc03477db96..000000000000
 -, jq
 -, common-updater-scripts
 -}:
--
++{ callPackage, fetchurl }:
+ 
 -stdenvNoCC.mkDerivation rec {
--  version = "1.1.20";
++let
++  buildBun = callPackage ./bun.nix { };
++in
++buildBun rec {
+   version = "1.1.20";
 -  pname = "bun";
 -
 -  src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
@@ -183,7 +172,27 @@ index 0cc03477db96..000000000000
 -  '';
 -
 -  passthru = {
--    sources = {
++  sources = {
++    "aarch64-darwin" = fetchurl {
++      url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
++      hash = "sha256-ErutjiXBjC9GDvb0F39AgbbsSo6zhRzpDEvDor/xRbI=";
++    };
++    "aarch64-linux" = fetchurl {
++      url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
++      hash = "sha256-vqL/H5t0elgT9fSk0Op7Td69eP9WPY2XVo1a8sraTwM=";
++    };
++    "x86_64-darwin" = fetchurl {
++      url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64.zip";
++      hash = "sha256-NIlpNEVTJdcRKvJbayIlMykEA1PDIcHj0uhBjX0xWqc=";
++    };
++    "x86_64-linux" = fetchurl {
++      url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
++      hash = "sha256-bLcK0DSaLOzJSrIRPNHQeld5qud8ccqxzyDIgawMB3U=";
++    };
++  };
++  baseline = buildBun {
++    inherit version;
+     sources = {
 -      "aarch64-darwin" = fetchurl {
 -        url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
 -        hash = "sha256-ErutjiXBjC9GDvb0F39AgbbsSo6zhRzpDEvDor/xRbI=";
@@ -192,15 +201,17 @@ index 0cc03477db96..000000000000
 -        url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
 -        hash = "sha256-vqL/H5t0elgT9fSk0Op7Td69eP9WPY2XVo1a8sraTwM=";
 -      };
--      "x86_64-darwin" = fetchurl {
--        url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64-baseline.zip";
--        hash = "sha256-5PLk8q3di5TW8HUfo7P3xrPWLhleAiSv9jp2XeL47Kk=";
--      };
--      "x86_64-linux" = fetchurl {
+       "x86_64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64-baseline.zip";
+         hash = "sha256-5PLk8q3di5TW8HUfo7P3xrPWLhleAiSv9jp2XeL47Kk=";
+       };
+       "x86_64-linux" = fetchurl {
 -        url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
 -        hash = "sha256-bLcK0DSaLOzJSrIRPNHQeld5qud8ccqxzyDIgawMB3U=";
--      };
--    };
++        url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64-baseline.zip";
++        hash = "sha256-KKPzGMTsH7mKo6VSDo7UCShpm5jvvER4MCXO30al1L8=";
+       };
+     };
 -    updateScript = writeShellScript "update-bun" ''
 -      set -o errexit
 -      export PATH="${lib.makeBinPath [ curl jq common-updater-scripts ]}"
@@ -232,18 +243,18 @@ index 0cc03477db96..000000000000
 -    # Broken for Musl at 2024-01-13, tracking issue:
 -    # https://github.com/NixOS/nixpkgs/issues/280716
 -    broken = stdenvNoCC.hostPlatform.isMusl;
--  };
--}
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80a71f731b9d..e2b4a5abbce4 100644
+index e2b4a5abbce4..b33a99812567 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14762,8 +14762,6 @@ with pkgs;
+@@ -14762,6 +14762,8 @@ with pkgs;
      gmp-static = gmp.override { withStatic = true; };
    };
  
--  bun = callPackage ../development/web/bun { };
--
++  bunBaseline = pkgs.bun.passthru.baseline;
++
    cakelisp = callPackage ../development/compilers/cakelisp { };
  
    ciao = callPackage ../development/compilers/ciao { };

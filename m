@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skjold: 0.6.1 -> 0.6.2
-Date: Wed, 22 May 2024 12:06:20 +0000
-Message-ID: <313662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skjold: 0.6.1 -> 0.6.2
+Date: Wed, 22 May 2024 12:06:21 +0000
+Message-ID: <313662.patch.c33d2738f6bf@nixpkgs.nixlore.dev>
+In-Reply-To: <313662@nixpkgs.nixlore.dev>
+References: <313662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313662/commits/c33d2738f6bf97a32316966301c7b45b0c5b45f4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +15,84 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/twu/skjold/compare/refs/tags/v0.6.1...v0.6.2
 
 Changelog: https://github.com/twu/skjold/releases/tag/v0.6.2
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/259534288)
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/skjold/default.nix | 43 +++++++++--------------
+ 1 file changed, 17 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313662
-base-commit: 0f18fa202025355fd21f239466fa6fc9fd68d312
+diff --git a/pkgs/development/tools/skjold/default.nix b/pkgs/development/tools/skjold/default.nix
+index e827e727a957..fdf640a22db9 100644
+--- a/pkgs/development/tools/skjold/default.nix
++++ b/pkgs/development/tools/skjold/default.nix
+@@ -3,47 +3,38 @@
+ , python3
+ }:
+ 
+-let
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-      packaging = super.packaging.overridePythonAttrs (oldAttrs: rec {
+-        version = "21.3";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          hash = "sha256-3UfEKSfYmrkR5gZRiQfMLTofOLvQJjhZcGQ/nFuOz+s=";
+-        };
+-        nativeBuildInputs = with python3.pkgs; [ setuptools ];
+-        propagatedBuildInputs = with python3.pkgs; [ pyparsing six ];
+-      });
+-    };
+-  };
+-in
+-with py.pkgs;
+-
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "skjold";
+-  version = "0.6.1";
+-  format = "pyproject";
++  version = "0.6.2";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "twu";
+-    repo = pname;
++    repo = "skjold";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-rsdstzNZvokYfTjEyPrWR+0SJpf9wL0HAesq8+A+tPY=";
++    hash = "sha256-/ltaRs2WZXbrG3cVez+QIwupJrsV550TjOALbHX9Z0I=";
+   };
+ 
+-  nativeBuildInputs = with py.pkgs; [
++  pythonRelaxDeps = [
++    "packaging"
++  ];
++
++  build-system = with python3.pkgs; [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = with py.pkgs; [
++  nativeBuildInputs = with python3.pkgs; [
++    pythonRelaxDepsHook
++  ];
++
++  dependencies = with python3.pkgs; [
+     click
+     packaging
+     pyyaml
+     toml
+   ];
+ 
+-  nativeCheckInputs = with py.pkgs; [
++  nativeCheckInputs = with python3.pkgs; [
+     pytest-mock
+     pytest-watch
+     pytestCheckHook
+@@ -75,7 +66,7 @@ buildPythonApplication rec {
+     description = "Tool to Python dependencies against security advisory databases";
+     homepage = "https://github.com/twu/skjold";
+     changelog = "https://github.com/twu/skjold/releases/tag/v${version}";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

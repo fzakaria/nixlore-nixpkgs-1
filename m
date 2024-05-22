@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvi: 7.5.28 -> 7.5.29
-Date: Wed, 22 May 2024 15:59:52 +0000
-Message-ID: <313414.merged.1716393592@nixpkgs.nixlore.dev>
-In-Reply-To: <313414@nixpkgs.nixlore.dev>
-References: <313414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.5.0 -> 7.6.0
+Date: Wed, 22 May 2024 16:00:18 +0000
+Message-ID: <313133.c2125153839@nixpkgs.nixlore.dev>
+In-Reply-To: <313133@nixpkgs.nixlore.dev>
+References: <313133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313414
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313133#issuecomment-2125153839
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f46451cf3d158323809a874a02b0d2892cb2a35.
+Result of `nixpkgs-review pr 313133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- authentik
+- openapi-generator-cli

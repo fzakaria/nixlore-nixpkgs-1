@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elixir-ls: 0.21.1 -> 0.21.3
-Date: Wed, 22 May 2024 17:04:07 +0000
-Message-ID: <313735.rc1610356769@nixpkgs.nixlore.dev>
-In-Reply-To: <313735.patch.4da6c3521ad9@nixpkgs.nixlore.dev>
-References: <313735@nixpkgs.nixlore.dev> <313735.patch.4da6c3521ad9@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 17:04:39 +0000
+Message-ID: <313735.rc1610358354@nixpkgs.nixlore.dev>
+In-Reply-To: <313735.rc1610356769@nixpkgs.nixlore.dev>
+References: <313735@nixpkgs.nixlore.dev> <313735.rc1610356769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313735#discussion_r1610356769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313735#discussion_r1610358354
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-IzHvJQ7UdGXFeSyNYKeHlDuY/o1y/E4fM+lG3t9J2HM=";
 > +
 
-```suggestion
-```
+Is `fetchSubmodules` really necessary?

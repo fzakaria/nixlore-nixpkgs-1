@@ -1,53 +1,44 @@
-From: "elliottneilclark" <elliottneilclark@users.noreply.github.com>
+From: "Elliott Clark" <elliott@batteriesincl.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir-ls: 0.21.1 -> 0.21.3
-Date: Wed, 22 May 2024 16:59:02 +0000
-Message-ID: <313735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir-ls: 0.21.1 -> 0.21.3
+Date: Wed, 22 May 2024 16:59:03 +0000
+Message-ID: <313735.patch.4da6c3521ad9@nixpkgs.nixlore.dev>
+In-Reply-To: <313735@nixpkgs.nixlore.dev>
+References: <313735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313735/commits/4da6c3521ad9bb187de0ef38af5828c03a9f137b
 X-GitHub-Login: elliottneilclark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Summary:
+0.21.3 contains a potential fix for memory leaks. This is the update.
 
-elixir-ls 0.21.3 contains a potential fix for memory leaks.  Discussed: elixir-lsp/elixir-ls#1101
-This is the update.
-
-## Things done
-
+Test Plan:
 `nix-build . -A elixir-ls`
 `nixpkgs-review wip`
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/beam-modules/elixir-ls/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313735
-base-commit: 1c91e55a2d36d39ce3997d537fe26edd0e38aa79
+diff --git a/pkgs/development/beam-modules/elixir-ls/default.nix b/pkgs/development/beam-modules/elixir-ls/default.nix
+index f918916a3a67..144ffb55e95e 100644
+--- a/pkgs/development/beam-modules/elixir-ls/default.nix
++++ b/pkgs/development/beam-modules/elixir-ls/default.nix
+@@ -4,13 +4,12 @@
+ 
+ let
+   pname = "elixir-ls";
+-  version = "0.21.1";
++  version = "0.21.3";
+   src = fetchFromGitHub {
+     owner = "elixir-lsp";
+     repo = "elixir-ls";
+     rev = "v${version}";
+-    hash = "sha256-OBLSj1nqv/p1FYg7DapCnr4EU2EW51MQM+YnZqDkcB4=";
+-    fetchSubmodules = true;
++    hash = "sha256-IzHvJQ7UdGXFeSyNYKeHlDuY/o1y/E4fM+lG3t9J2HM=";
+   };
+ in
+ mixRelease {

@@ -1,31 +1,75 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bombsquad: 1.7.34 -> 1.7.35
-Date: Wed, 22 May 2024 22:15:25 +0000
-Message-ID: <313805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bombsquad: fix updater script
+Date: Wed, 22 May 2024 22:15:26 +0000
+Message-ID: <313805.patch.dcb4b77bf9ab@nixpkgs.nixlore.dev>
+In-Reply-To: <313805@nixpkgs.nixlore.dev>
+References: <313805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313805/commits/dcb4b77bf9ab9be34aa79f4849651bd7e1290736
 X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the update script for the recently-merged `bombsquad` package (#309886) and includes a version bump.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/313805
-base-commit: 4469a8c99f67d87468fdcf5dbc38d315566fe448
+ pkgs/by-name/bo/bombsquad/package.nix | 32 ++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
+index 0813d02525aa..733ef565f995 100644
+--- a/pkgs/by-name/bo/bombsquad/package.nix
++++ b/pkgs/by-name/bo/bombsquad/package.nix
+@@ -16,6 +16,7 @@
+   copyDesktopItems,
+   writeShellApplication,
+   commandLineArgs ? "",
++  genericUpdater,
+ }:
+ let
+   archive =
+@@ -86,18 +87,20 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = lib.getExe (writeShellApplication {
+-    name = "bombsquad-versionLister";
+-    runtimeInputs = [
+-      curl
+-      gnugrep
+-    ];
+-    text = ''
+-      curl -sL "https://files.ballistica.net/bombsquad/builds/CHANGELOG.md" \
+-          | grep -oP '^### \K\d+\.\d+\.\d+' \
+-          | head -n 1
+-    '';
+-  });
++  passthru.updateScript = genericUpdater {
++    versionLister = lib.getExe (writeShellApplication {
++      name = "bombsquad-versionLister";
++      runtimeInputs = [
++        curl
++        gnugrep
++      ];
++      text = ''
++        curl -sL "https://files.ballistica.net/bombsquad/builds/CHANGELOG.md" \
++            | grep -oP '^### \K\d+\.\d+\.\d+' \
++            | head -n 1
++      '';
++    });
++  };
+ 
+   meta = {
+     description = "A free, multiplayer, arcade-style game for up to eight players that combines elements of fighting games and first-person shooters (FPS)";
+@@ -107,7 +110,10 @@ stdenv.mkDerivation (finalAttrs: {
+       mit
+       unfree
+     ];
+-    maintainers = with lib.maintainers; [ syedahkam coffeeispower ];
++    maintainers = with lib.maintainers; [
++      syedahkam
++      coffeeispower
++    ];
+     mainProgram = "bombsquad";
+     platforms = lib.platforms.linux;
+   };

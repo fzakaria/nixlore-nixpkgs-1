@@ -1,13 +1,13 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "rmgpinto" <rmgpinto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.neotree-nvim: init at 2024-05-22
-Date: Wed, 22 May 2024 07:58:28 +0000
-Message-ID: <313593.rc1609479268@nixpkgs.nixlore.dev>
-In-Reply-To: <313593.patch.6934083e6ab4@nixpkgs.nixlore.dev>
-References: <313593@nixpkgs.nixlore.dev> <313593.patch.6934083e6ab4@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 08:02:19 +0000
+Message-ID: <313593.rc1609484382@nixpkgs.nixlore.dev>
+In-Reply-To: <313593.rc1609479268@nixpkgs.nixlore.dev>
+References: <313593@nixpkgs.nixlore.dev> <313593.rc1609479268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313593#discussion_r1609479268
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313593#discussion_r1609484382
+X-GitHub-Login: rmgpinto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Does this have anything to do with the [neo-tree plugin](https://github.com/NixOS/nixpkgs/blob/543582d5e2c38f1577f59c6e75e9f97d748b1c07/pkgs/applications/editors/vim/plugins/generated.nix#L6482-L6492) we already have?
-https://github.com/NixOS/nixpkgs/blob/543582d5e2c38f1577f59c6e75e9f97d748b1c07/pkgs/applications/editors/vim/plugins/generated.nix#L6482-L6492
+You're right, I missed that on `search.nixos.org`

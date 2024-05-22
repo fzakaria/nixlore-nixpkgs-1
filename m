@@ -1,15 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frequest: fix desktop icon name
-Date: Wed, 22 May 2024 13:15:34 +0000
-Message-ID: <312920.merged.1716383734@nixpkgs.nixlore.dev>
-In-Reply-To: <312920@nixpkgs.nixlore.dev>
-References: <312920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.connectorx: init at 0.4.1
+Date: Wed, 22 May 2024 13:16:46 +0000
+Message-ID: <312884.r2071169908@nixpkgs.nixlore.dev>
+In-Reply-To: <312884@nixpkgs.nixlore.dev>
+References: <312884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312920
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312884#pullrequestreview-2071169908
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f365ba1e01189717ec1afc9b62b115a4de5250aa.
+Changes requested.
+
+Please use `python311Packages` instead of `pythonPackages`.
+`pythonPackages` means `python2` in nixpkgs.

@@ -1,41 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bc-detect-secrets: 1.5.10 -> 1.5.11
-Date: Wed, 22 May 2024 14:25:05 +0000
-Message-ID: <313693.patch.86401bef876a@nixpkgs.nixlore.dev>
-In-Reply-To: <313693@nixpkgs.nixlore.dev>
-References: <313693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] raycast: remove `with lib;` from meta; raycast: sort meta; raycast: refactor license in meta; raycast: format with nixfmt-rfc-style; raycast: 1.74.1 -> 1.75.1
+Date: Wed, 22 May 2024 14:29:10 +0000
+Message-ID: <313685.rc1610089020@nixpkgs.nixlore.dev>
+In-Reply-To: <313685.patch.8e26ccbdb4d3@nixpkgs.nixlore.dev>
+References: <313685@nixpkgs.nixlore.dev> <313685.patch.8e26ccbdb4d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313693/commits/86401bef876a5ef19381bc9e22f9c7d958d96ea1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313685#discussion_r1610089020
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/detect-secrets/compare/refs/tags/1.5.10...1.5.11
----
- pkgs/development/python-modules/bc-detect-secrets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
+> @@ -50,7 +50,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    meta = {
+>      description = "Control your tools with a few keystrokes";
+>      homepage = "https://raycast.app/";
+> -    license = with lib.licenses; [ unfree ];
+> +    license = lib.licenses.free;
 
-diff --git a/pkgs/development/python-modules/bc-detect-secrets/default.nix b/pkgs/development/python-modules/bc-detect-secrets/default.nix
-index 7e2a162df53f..a09cd1938fa9 100644
---- a/pkgs/development/python-modules/bc-detect-secrets/default.nix
-+++ b/pkgs/development/python-modules/bc-detect-secrets/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "bc-detect-secrets";
--  version = "1.5.10";
-+  version = "1.5.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "bridgecrewio";
-     repo = "detect-secrets";
-     rev = "refs/tags/${version}";
--    hash = "sha256-b0t5xv4fWiErQsYvDKTJuweiGLqS2WpR9ECGo/cpvQ8=";
-+    hash = "sha256-JUpeG3qSiMjQBo3p4AvSP7XgoYy+RJTw797IKhbmCu4=";
-   };
- 
-   build-system = [ setuptools ];
+This seems wrong, this is definitely unfree?

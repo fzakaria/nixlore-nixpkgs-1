@@ -1,17 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Test-Account666" <Test-Account666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] tinyproxy: 1.11.1 -> 1.11.2
-Date: Wed, 22 May 2024 13:22:08 +0000
-Message-ID: <313675.r2071188184@nixpkgs.nixlore.dev>
-In-Reply-To: <313675@nixpkgs.nixlore.dev>
-References: <313675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gale: init at 0.4.0
+Date: Wed, 22 May 2024 13:23:13 +0000
+Message-ID: <313653.c2124789932@nixpkgs.nixlore.dev>
+In-Reply-To: <313653@nixpkgs.nixlore.dev>
+References: <313653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313675#pullrequestreview-2071188184
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313653#issuecomment-2124789932
+X-GitHub-Login: Test-Account666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Nope... That's not how to do it...
 
-Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
+Is it okay if I just make a new PR?
+
+I think that would be cleaner

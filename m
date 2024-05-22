@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.amcrest: disable on Python 3.12
-Date: Wed, 22 May 2024 10:09:23 +0000
-Message-ID: <313629.c2124404895@nixpkgs.nixlore.dev>
-In-Reply-To: <313629@nixpkgs.nixlore.dev>
-References: <313629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: fix aarch64 build
+Date: Wed, 22 May 2024 10:11:50 +0000
+Message-ID: <313617.c2124409516@nixpkgs.nixlore.dev>
+In-Reply-To: <313617@nixpkgs.nixlore.dev>
+References: <313617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313629#issuecomment-2124404895
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313617#issuecomment-2124409516
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python311Packages.amcrest
-- python311Packages.amcrest.dist
+Seems good to me, thanks. Are you actively using n8n? I've mostly given up on it since the licensing situation, so if you want to maintain it, feel free to add yourself.

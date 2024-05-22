@@ -1,20 +1,24 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Connect Monero wallet with Trezor safe 3
-Date: Wed, 22 May 2024 14:47:04 +0000
-Message-ID: <313470.c2124992212@nixpkgs.nixlore.dev>
-In-Reply-To: <313470@nixpkgs.nixlore.dev>
-References: <313470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add CPU model support to target platform
+Date: Wed, 22 May 2024 14:48:45 +0000
+Message-ID: <313539.rc1610138972@nixpkgs.nixlore.dev>
+In-Reply-To: <313539@nixpkgs.nixlore.dev>
+References: <313539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313470#issuecomment-2124992212
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610138972
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Not sure if this is coming from Monero itself, or gui wallet code, but recently I had to do this: https://github.com/NixOS/nixpkgs/commit/45f06b5037f25c239ab3173dc8afc2eb8b260de3
-Perhaps same thing is now required in monero-gui?~ nah, monero-gui derivation already uses python3
+> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
+> @@ -64,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    };
+>  
+>    meta = {
+> +    # Zig does not support Apple Silicon on Linux yet.
+> +    # Ref: https://github.com/ziglang/zig/issues/16331
+> +    broken = stdenv.isLinux && targetPlatform.isAppleSilicon;
 
-Can you check if `/home/jiricmi/.cache/monero-project/monero-core/monero-wallet-gui.log` differs from stdout/err?
-
-btw. could you try using feather? I tested it with Ledger, but it would be awesome if you could confirm if it works with Trezor :)
+This is a conflation I don't think we should be making — whether Zig is broken doesn't depend on whether we're specifically building for Apple Silicon.  The package is equally broken on Apple Silicon when built with the generic CPU model.

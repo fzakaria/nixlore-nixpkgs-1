@@ -1,18 +1,17 @@
-From: "wuyoli" <wuyoli@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.39.1 -> 0.40.0; hyprwayland-scanner: init at 0.3.4
-Date: Tue, 21 May 2024 23:01:26 +0000
-Message-ID: <309075.c2123566797@nixpkgs.nixlore.dev>
-In-Reply-To: <309075@nixpkgs.nixlore.dev>
-References: <309075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix ebusd service argument passing
+Date: Wed, 22 May 2024 02:15:17 +0000
+Message-ID: <309517.r2069977018@nixpkgs.nixlore.dev>
+In-Reply-To: <309517@nixpkgs.nixlore.dev>
+References: <309517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309075#issuecomment-2123566797
-X-GitHub-Login: wuyoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309517#pullrequestreview-2069977018
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do screen lockers work fine?
+Approved.
 
-no very much not. hyprland crashes instantly (I'm using swaylock)
-(sorry I missed this comment previously)
+Reviewed-by: Gabriella439 <Gabriella439@users.noreply.github.com>

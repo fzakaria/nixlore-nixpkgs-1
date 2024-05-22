@@ -1,27 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
-Date: Wed, 22 May 2024 20:02:08 +0000
-Message-ID: <312426.rc1610576512@nixpkgs.nixlore.dev>
-In-Reply-To: <312426.patch.af9c962bec23@nixpkgs.nixlore.dev>
-References: <312426@nixpkgs.nixlore.dev> <312426.patch.af9c962bec23@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: virtualbox-modules 7.0.12-6.9
+Date: Wed, 22 May 2024 21:07:48 +0000
+Message-ID: <312336.c2125748070@nixpkgs.nixlore.dev>
+In-Reply-To: <312336@nixpkgs.nixlore.dev>
+References: <312336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#discussion_r1610576512
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312336#issuecomment-2125748070
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stackql/package.nix b/pkgs/by-name/st/stackql/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildMajorVersion=${builtins.elemAt (lib.splitVersion version) 0}"
-> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildMinorVersion=${builtins.elemAt (lib.splitVersion version) 1}"
-> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildPatchVersion=${builtins.elemAt (lib.splitVersion version) 2}"
-> +    "-X github.com/stackql/stackql/internal/stackql/cmd.BuildDate=2024-05-15T07:51:52Z" # date of commit hash
-> +    "-X stackql/internal/stackql/planbuilder.PlanCacheEnabled=true"
-> +  ];
-> +
-> +  # Don't run checks because of the following failure in sandbox
-
-this comment is no longer applicable
+As per the [VirtualBox Changelog](https://www.virtualbox.org/wiki/Changelog), version 7.0.16 adds support for kernel 6.9(see the [upstream bug report](https://www.virtualbox.org/ticket/22033)). Therefore, #311362 should resolve this, but it depends on #303790 being merged first. Once both of those are merged, the build should be fixed. For now, though, you should set `virtualisation.virtualbox.host.enable` to `false`.

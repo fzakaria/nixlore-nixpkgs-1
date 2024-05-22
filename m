@@ -1,15 +1,24 @@
-From: "yVieta" <yVieta@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] zsh-autocomplete: add license
-Date: Wed, 22 May 2024 19:37:31 +0000
-Message-ID: <313477.closed.1716406651@nixpkgs.nixlore.dev>
-In-Reply-To: <313477@nixpkgs.nixlore.dev>
-References: <313477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add CPU model support to target platform
+Date: Wed, 22 May 2024 20:16:55 +0000
+Message-ID: <313539.rc1610592618@nixpkgs.nixlore.dev>
+In-Reply-To: <313539.rc1610138972@nixpkgs.nixlore.dev>
+References: <313539@nixpkgs.nixlore.dev> <313539.rc1610138972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313477
-X-GitHub-Login: yVieta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610592618
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
+> @@ -64,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    };
+>  
+>    meta = {
+> +    # Zig does not support Apple Silicon on Linux yet.
+> +    # Ref: https://github.com/ziglang/zig/issues/16331
+> +    broken = stdenv.isLinux && targetPlatform.isAppleSilicon;
+
+So should we remove it from this PR or just keep it as is until a follow up PR is made to actually fix Zig?

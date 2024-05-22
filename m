@@ -1,87 +1,50 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-frr-exporter: init prometheus exporter module
-Date: Wed, 22 May 2024 11:28:13 +0000
-Message-ID: <313651.patch.578c5b6583b2@nixpkgs.nixlore.dev>
-In-Reply-To: <313651@nixpkgs.nixlore.dev>
-References: <313651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.thrift: disable on Python 3.12, python311Packages.pins: 0.8.4 -> 0.8.6
+Date: Wed, 22 May 2024 11:29:22 +0000
+Message-ID: <313652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313651/commits/578c5b6583b26bb8d93d08c91be821bbd148a078
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313652
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../monitoring/prometheus/exporters/frr.nix   | 49 +++++++++++++++++++
- 2 files changed, 50 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/frr.nix
+## Description of changes
+ZHF: https://github.com/NixOS/nixpkgs/issues/309482
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 1c2fdbd45d1d..f805920c5b87 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -40,6 +40,7 @@ let
-     "flow"
-     "fritz"
-     "fritzbox"
-+    "frr"
-     "graphite"
-     "idrac"
-     "imap-mailstat"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/frr.nix b/nixos/modules/services/monitoring/prometheus/exporters/frr.nix
-new file mode 100644
-index 000000000000..f2d3f5a031a6
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/frr.nix
-@@ -0,0 +1,49 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.prometheus.exporters.frr;
-+  inherit (lib)
-+    mkOption
-+    types
-+    concatStringsSep
-+    concatMapStringsSep
-+    ;
-+in
-+{
-+  port = 9342;
-+  extraOpts = {
-+    enabledCollectors = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      example = [ "vrrp" ];
-+      description = ''
-+        Collectors to enable. The collectors listed here are enabled in addition to the default ones.
-+      '';
-+    };
-+    disabledCollectors = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      example = [ "bfd" ];
-+      description = ''
-+        Collectors to disable which are enabled by default.
-+      '';
-+    };
-+  };
-+  serviceOpts = {
-+    serviceConfig = {
-+      DynamicUser = false;
-+      RuntimeDirectory = "prometheus-frr-exporter";
-+      ExecStart = ''
-+        ${lib.getExe pkgs.prometheus-frr-exporter} \
-+          ${concatMapStringsSep " " (x: "--collector." + x) cfg.enabledCollectors} \
-+          ${concatMapStringsSep " " (x: "--no-collector." + x) cfg.disabledCollectors} \
-+          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} ${concatStringsSep " " cfg.extraFlags}
-+      '';
-+    };
-+  };
-+}
+Depends on #313666
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313652
+base-commit: 6a7bddfff0ec94b6ef8048b81ae758530412d7e3

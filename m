@@ -1,22 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: format with nixfmt
-Date: Wed, 22 May 2024 13:56:36 +0000
-Message-ID: <313628.rc1610013107@nixpkgs.nixlore.dev>
-In-Reply-To: <313628.rc1609832172@nixpkgs.nixlore.dev>
-References: <313628@nixpkgs.nixlore.dev> <313628.rc1609832172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mutag: refactor
+Date: Wed, 22 May 2024 13:57:59 +0000
+Message-ID: <313687.c2124869597@nixpkgs.nixlore.dev>
+In-Reply-To: <313687@nixpkgs.nixlore.dev>
+References: <313687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313628#discussion_r1610013107
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313687#issuecomment-2124869597
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-> @@ -46,6 +46,7 @@ jobs:
->            NIX_FMT_PATHS_VSCODE_EXTS: pkgs/applications/editors/vscode/extensions
->            NIX_FMT_PATHS_PHP_PACKAGES: pkgs/development/php-packages
->            NIX_FMT_PATHS_BUILD_SUPPORT_PHP: pkgs/build-support/php
-> +          NIX_FMT_PATHS_PYTHON_PACKAGES: pkgs/development/python-modules
+Result of `nixpkgs-review pr 313687` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'd be fine with deferring the CI action for now, but going for the treewide reformat. I think that would get rid of most of the churn and your concerns about the CI action.
+  4 packages built:
+
+- python311Packages.mutag
+- python311Packages.mutag.dist
+- python312Packages.mutag
+- python312Packages.mutag.dist

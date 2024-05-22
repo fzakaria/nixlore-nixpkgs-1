@@ -1,40 +1,31 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] openssl: replace gcc.arch with cpu model
-Date: Wed, 22 May 2024 01:45:10 +0000
-Message-ID: <313539.patch.e72516fa26fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] libsForQt5.qt5.qtwebengine: replace gcc.arch with cpu model
+Date: Wed, 22 May 2024 01:45:11 +0000
+Message-ID: <313539.patch.e7c31809ac78@nixpkgs.nixlore.dev>
 In-Reply-To: <313539@nixpkgs.nixlore.dev>
 References: <313539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539/commits/e72516fa26fd68be530c52ba87f271afeb2c8eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539/commits/e7c31809ac786804a517d1cf12d365255b3ed84c
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 3dee6474adee..c9d03f9c1f70 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -162,7 +162,7 @@ let
-       # intent was that this would be configured properly automatically,
-       # but that doesn't appear to be the case.
-       ++ lib.optional stdenv.hostPlatform.isOpenBSD "no-devcryptoeng"
--      ++ lib.optionals (stdenv.hostPlatform.isMips && stdenv.hostPlatform ? gcc.arch) [
-+      ++ lib.optionals (stdenv.hostPlatform.isMips && stdenv.hostPlatform ? cpuModel) [
-       # This is necessary in order to avoid openssl adding -march
-       # flags which ultimately conflict with those added by
-       # cc-wrapper.  Openssl assumes that it can scan CFLAGS to
-@@ -173,7 +173,7 @@ let
-       # The following bogus CFLAGS environment variable triggers the
-       # the code above, inhibiting `./Configure` from adding the
-       # conflicting flags.
--      "CFLAGS=-march=${stdenv.hostPlatform.gcc.arch}"
-+      "CFLAGS=-march=${stdenv.hostPlatform.cpuModel.gnu}"
-     ];
- 
-     makeFlags = [
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 38ad37fc0364..cb79041536c2 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -167,7 +167,7 @@ qtModule ({
+         ] ++ lib.optionals stdenv.cc.isGNU [
+           # with gcc8, -Wclass-memaccess became part of -Wall and this exceeds the logging limit
+           "-Wno-class-memaccess"
+-        ] ++ lib.optionals (stdenv.hostPlatform.gcc.arch or "" == "sandybridge") [
++        ] ++ lib.optionals (stdenv.hostPlatform.cpuModel.gnu or "" == "sandybridge") [
+           # it fails when compiled with -march=sandybridge https://github.com/NixOS/nixpkgs/pull/59148#discussion_r276696940
+           # TODO: investigate and fix properly
+           "-march=westmere"

@@ -1,47 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jwt-hack: refactor
-Date: Wed, 22 May 2024 01:26:06 +0000
-Message-ID: <313534.patch.8e72404b6750@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jwt-hack: format with nixfmt
+Date: Wed, 22 May 2024 01:26:07 +0000
+Message-ID: <313534.patch.a2cea09bb512@nixpkgs.nixlore.dev>
 In-Reply-To: <313534@nixpkgs.nixlore.dev>
 References: <313534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313534/commits/8e72404b67504fdefb2281ea8009b8c556aaa857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313534/commits/a2cea09bb51292a31a46c00747f630834be8775f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/jwt-hack/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/tools/security/jwt-hack/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/security/jwt-hack/default.nix b/pkgs/tools/security/jwt-hack/default.nix
-index 3f87ed45b2e5..8beebfb80885 100644
+index 8beebfb80885..2b73d69249aa 100644
 --- a/pkgs/tools/security/jwt-hack/default.nix
 +++ b/pkgs/tools/security/jwt-hack/default.nix
-@@ -9,16 +9,22 @@ buildGoModule rec {
+@@ -1,6 +1,7 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "hahwul";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "jwt-hack";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-IHR+ItI4ToINLpkVc7yrgpNTS17nD02G6x3pNMEfIW4=";
-   };
- 
-   vendorHash = "sha256-YEH+epSvyy1j0s8AIJ5+BdF47H7KqgBRC4t81noOkjo=";
- 
-+  ldflags = [
-+    "-w"
-+    "-s"
-+  ];
-+
-   meta = with lib; {
-     description = "Tool for attacking JWT";
-     homepage = "https://github.com/hahwul/jwt-hack";
-+    changelog = "https://github.com/hahwul/jwt-hack/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "jwt-hack";
+ buildGoModule rec {

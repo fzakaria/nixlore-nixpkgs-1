@@ -1,71 +1,101 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] process-cpp: Refactor
-Date: Wed, 22 May 2024 18:47:29 +0000
-Message-ID: <313759.patch.d853de5189d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] process-cpp: unstable-2021-05-11 -> 3.0.1-unstable-2024-03-14
+Date: Wed, 22 May 2024 18:47:30 +0000
+Message-ID: <313759.patch.977a1f05286b@nixpkgs.nixlore.dev>
 In-Reply-To: <313759@nixpkgs.nixlore.dev>
 References: <313759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313759/commits/d853de5189d5b35e3ea01e35b21ee9f03a79be19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313759/commits/977a1f05286bbcd0e3450cefc8bab5192d2bce77
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Switch to finalAttrs pattern
-- Add pkgConfigModules & test
-- Add updateScript
-- Switch to src.hash
+- Enable tests
+- Enable strictDeps
+- Add outputs
 ---
- pkgs/by-name/pr/process-cpp/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/by-name/pr/process-cpp/package.nix | 42 ++++++++++++++++++-------
+ 1 file changed, 31 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/pr/process-cpp/package.nix b/pkgs/by-name/pr/process-cpp/package.nix
-index 96032483b4f7..068302370126 100644
+index 068302370126..407bb7a15a2f 100644
 --- a/pkgs/by-name/pr/process-cpp/package.nix
 +++ b/pkgs/by-name/pr/process-cpp/package.nix
-@@ -1,13 +1,15 @@
- { lib
- , stdenv
- , fetchFromGitLab
-+, testers
-+, unstableGitUpdater
+@@ -4,34 +4,43 @@
+ , testers
+ , unstableGitUpdater
  , cmake
++, coreutils
  , boost
++, gtest
++, lomiri
  , properties-cpp
  , pkg-config
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "process-cpp";
-   version = "unstable-2021-05-11";
+-  version = "unstable-2021-05-11";
++  version = "3.0.1-unstable-2024-03-14";
  
-@@ -16,7 +18,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitLab {
+     domain = "gitlab.com";
      owner = "ubports";
      repo = "development/core/lib-cpp/process-cpp";
-     rev = "ee6d99a3278343f5fdcec7ed3dad38763e257310";
--    sha256 = "sha256-jDYXKCzrg/ZGFC2xpyfkn/f7J3t0cdOwHK2mLlYWNN0=";
-+    hash = "sha256-jDYXKCzrg/ZGFC2xpyfkn/f7J3t0cdOwHK2mLlYWNN0=";
+-    rev = "ee6d99a3278343f5fdcec7ed3dad38763e257310";
+-    hash = "sha256-jDYXKCzrg/ZGFC2xpyfkn/f7J3t0cdOwHK2mLlYWNN0=";
++    rev = "7b0a829abcbcdd25d949e5f9e2c26bb985a58b31";
++    hash = "sha256-Az+lSJ7uVR4pAWvOeah5vFtIPb12eKp0nAFF1qsHZXA=";
    };
  
++  outputs = [
++    "out"
++    "dev"
++  ];
++
    postPatch = ''
-@@ -40,11 +42,17 @@ stdenv.mkDerivation rec {
+-    # Excludes tests from tainting nativeBuildInputs with their dependencies when not being run
+-    # Tests fail upon verifying OOM score adjustment via /proc/<pid>/oom_score
+-    # [ RUN      ] LinuxProcess.adjusting_proc_oom_score_adj_works
+-    # /build/source/tests/linux_process_test.cpp:83: Failure
+-    # Value of: is_approximately_equal(oom_score.value, core::posix::linux::proc::process::OomScoreAdj::max_value())
+-    #   Actual: false (333 > 10)
+-    # Expected: true
+-    sed -i '/tests/d' CMakeLists.txt
++    substituteInPlace data/process-cpp.pc.in \
++      --replace-fail 'libdir=''${exec_prefix}' 'libdir=''${prefix}' \
++      --replace-fail 'includedir=''${exec_prefix}' 'includedir=''${prefix}'
++
++    substituteInPlace tests/posix_process_test.cpp \
++      --replace-fail '/usr/bin/sleep' '${lib.getExe' coreutils "sleep"}' \
++      --replace-fail '/usr/bin/env' '${lib.getExe' coreutils "env"}'
+   '';
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -39,9 +48,20 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     boost
++    lomiri.cmake-extras
      properties-cpp
    ];
  
-+  passthru = {
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    updateScript = unstableGitUpdater { };
-+  };
++  checkInputs = [
++    gtest
++  ];
 +
-   meta = with lib; {
-     description = "A simple convenience library for handling processes in C++11";
-     homepage = "https://gitlab.com/ubports/development/core/lib-cpp/process-cpp";
-     license = with licenses; [ gpl3Only lgpl3Only ];
-     maintainers = with maintainers; [ onny OPNA2608 ];
-     platforms = platforms.linux;
-+    pkgConfigModules = [ "process-cpp" ];
-   };
--}
-+})
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
+   passthru = {
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     updateScript = unstableGitUpdater { };

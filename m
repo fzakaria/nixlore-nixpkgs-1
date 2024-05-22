@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `weechatScripts.weechat-matrix`: `/upload <file>` doesn't work
-Date: Wed, 22 May 2024 19:05:10 +0000
-Message-ID: <306551.closed.1716404710@nixpkgs.nixlore.dev>
-In-Reply-To: <306551@nixpkgs.nixlore.dev>
-References: <306551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_edgedb_4.1.1=E2=86=92_5.0.0?=
+Date: Wed, 22 May 2024 23:21:41 +0000
+Message-ID: <306455.c2125934528@nixpkgs.nixlore.dev>
+In-Reply-To: <306455@nixpkgs.nixlore.dev>
+References: <306455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306551
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306455#issuecomment-2125934528
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/commit/1970f0ffd6542851ab369fbc59d53d30f3da28ac

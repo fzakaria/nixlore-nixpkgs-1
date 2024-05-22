@@ -1,47 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.tololib: disable tests on darwin
-Date: Wed, 22 May 2024 09:54:57 +0000
-Message-ID: <313626.patch.24df8ccd27c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.tololib: format with nixfmt
+Date: Wed, 22 May 2024 09:54:58 +0000
+Message-ID: <313626.patch.4b5413d9b329@nixpkgs.nixlore.dev>
 In-Reply-To: <313626@nixpkgs.nixlore.dev>
 References: <313626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313626/commits/24df8ccd27c7844f02fa816690bae2248ba3b683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313626/commits/4b5413d9b329b147dac6d60b6f258c70235b4102
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tololib/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../python-modules/tololib/default.nix        | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tololib/default.nix b/pkgs/development/python-modules/tololib/default.nix
-index 6dbc402ff10f..07b7d49d0bec 100644
+index 07b7d49d0bec..2ab0dbd7c89a 100644
 --- a/pkgs/development/python-modules/tololib/default.nix
 +++ b/pkgs/development/python-modules/tololib/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchFromGitLab
- , fetchpatch
-@@ -33,15 +34,13 @@ buildPythonPackage rec {
+@@ -1,11 +1,12 @@
+-{ lib
+-, stdenv
+-, buildPythonPackage
+-, fetchFromGitLab
+-, fetchpatch
+-, pytestCheckHook
+-, pythonOlder
+-, setuptools-scm
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitLab,
++  fetchpatch,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools-scm,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,21 +23,15 @@ buildPythonPackage rec {
+     hash = "sha256-TxWKV2nrnCxZmj6+wBDMSdJRvKV+MsPFbOyIlUJYJ3Q=";
+   };
+ 
+-  build-system = [
+-    setuptools-scm
+-  ];
++  build-system = [ setuptools-scm ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   preCheck = ''
      export PATH="$PATH:$out/bin";
    '';
  
--  disabledTests = [
--    # Test requires network access
--    "test_discovery"
+-  pythonImportsCheck = [
+-    "tololib"
 -  ];
--
-   pythonImportsCheck = [
-     "tololib"
-   ];
++  pythonImportsCheck = [ "tololib" ];
  
-+  # Network discovery doesn't work in the sandbox for darwin
-+  doCheck = !stdenv.isDarwin;
-+
-   meta = with lib; {
-     description = "Python Library for Controlling TOLO Sauna/Steam Bath Devices";
-     homepage = "https://gitlab.com/MatthiasLohr/tololib";
+   # Network discovery doesn't work in the sandbox for darwin
+   doCheck = !stdenv.isDarwin;

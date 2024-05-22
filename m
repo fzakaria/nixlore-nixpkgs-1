@@ -1,45 +1,48 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n8n: fix aarch64 build
-Date: Wed, 22 May 2024 09:28:08 +0000
-Message-ID: <313617.patch.abbb4a7e2795@nixpkgs.nixlore.dev>
-In-Reply-To: <313617@nixpkgs.nixlore.dev>
-References: <313617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xeol: limit platform support
+Date: Wed, 22 May 2024 09:28:19 +0000
+Message-ID: <313618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313617/commits/abbb4a7e2795852dca65da51734d142c2d0d98f4
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313618
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/n8n/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+## Description of changes
+ZHF: https://github.com/NixOS/nixpkgs/issues/309482
 
-diff --git a/pkgs/applications/networking/n8n/default.nix b/pkgs/applications/networking/n8n/default.nix
-index 7677abfb0ccf..2fb3c47aa8f7 100644
---- a/pkgs/applications/networking/n8n/default.nix
-+++ b/pkgs/applications/networking/n8n/default.nix
-@@ -19,13 +19,17 @@ nodePackages.n8n.override {
-     pkgs.postgresql
-   ];
- 
--  # Oracle's official package on npm is binary only (WHY?!) and doesn't provide binaries for aarch64.
--  # This can supposedly be fixed by building a custom copy of the module from source, but that's way
--  # too much complexity for a setup no one would ever actually run.
--  #
--  # NB: If you _are_ actually running n8n on Oracle on aarch64, feel free to submit a patch.
-   preRebuild = lib.optionalString stdenv.isAarch64 ''
-+    # Oracle's official package on npm is binary only (WHY?!) and doesn't provide binaries for aarch64.
-+    # This can supposedly be fixed by building a custom copy of the module from source, but that's way
-+    # too much complexity for a setup no one would ever actually run.
-+    #
-+    # NB: If you _are_ actually running n8n on Oracle on aarch64, feel free to submit a patch.
-     rm -rf node_modules/oracledb
-+
-+    # This package tries to load a prebuilt binary for a different arch, and it doesn't provide the binary for aarch64.
-+    # It is marked as an optional dependency in pnpm-lock.yaml and there are no other references to it n8n.
-+    rm -rf node_modules/@sap/hana-client
-   '';
- 
-   # makes libmongocrypt bindings not look for static libraries in completely wrong places
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313618
+base-commit: a2ab4d5ae9cbda096b021273eb9faefbf0065e5e

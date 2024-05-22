@@ -1,23 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mkdocstrings-python: 1.10.2 -> 1.10.3
-Date: Wed, 22 May 2024 22:55:50 +0000
-Message-ID: <313814.c2125912645@nixpkgs.nixlore.dev>
-In-Reply-To: <313814@nixpkgs.nixlore.dev>
-References: <313814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] multipath-tools: 0.9.6 -> 0.9.8; backport build fix for musl libc 1.2.5
+Date: Wed, 22 May 2024 22:56:31 +0000
+Message-ID: <313682.rc1610766015@nixpkgs.nixlore.dev>
+In-Reply-To: <313682.rc1610751217@nixpkgs.nixlore.dev>
+References: <313682@nixpkgs.nixlore.dev> <313682.rc1610751217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313814#issuecomment-2125912645
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313682#discussion_r1610766015
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+> @@ -21,20 +22,29 @@
+> [...]
+> +
+>    postPatch = ''
+>      substituteInPlace create-config.mk \
+>        --replace /bin/echo ${coreutils}/bin/echo
+>  
+> -    substituteInPlace multipathd/multipathd.service \
+> +    substituteInPlace multipathd/multipathd.service.in \
+>        --replace /sbin/multipathd "$out/bin/multipathd"
 
-  5 packages built:
-
-- netbox (netbox_3_7)
-- python311Packages.mkdocstrings-python
-- python311Packages.mkdocstrings-python.dist
-- python312Packages.mkdocstrings-python
-- python312Packages.mkdocstrings-python.dist
+why is replace-fail not the default?

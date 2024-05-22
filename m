@@ -1,20 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clash-meta: 1.18.4 -> 1.18.5
-Date: Wed, 22 May 2024 17:41:46 +0000
-Message-ID: <312652.c2125406358@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 17:41:59 +0000
+Message-ID: <312652.merged.1716399719@nixpkgs.nixlore.dev>
 In-Reply-To: <312652@nixpkgs.nixlore.dev>
 References: <312652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312652#issuecomment-2125406358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312652
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312652` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- clash-meta
-- mihomo
+Merged into master as 372f1a521e61382921c760d8eb18eca4f7351c1c.

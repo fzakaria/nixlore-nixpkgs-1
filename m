@@ -1,78 +1,47 @@
-From: "tsandrini" <tsandrini@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Alias fern-vim is still in vim-plugins
-Date: Wed, 22 May 2024 08:12:42 +0000
-Message-ID: <313595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages.kwin: set TZDIR in the wrapper
+Date: Wed, 22 May 2024 08:15:23 +0000
+Message-ID: <313596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313595
-X-GitHub-Login: tsandrini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313596
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Building the [fern-vim](https://github.com/lambdalisue/vim-fern) vim plugin currently results in an error. 
+## Things done
 
-```shell
-❯ nix build github:NixOS/nixpkgs/master#vimPlugins.fern-vim
-error:
-       … while evaluating a branch condition
-         at /nix/store/vh4gqi59i4557jvndfsygkdv47pvrhng-source/pkgs/applications/editors/vim/plugins/aliases.nix:17:5:
-           16|   removeDistribute = alias: with lib;
-           17|     if isDerivation alias then
-             |     ^
-           18|       dontDistribute alias
-
-       … while evaluating a branch condition
-         at /nix/store/vh4gqi59i4557jvndfsygkdv47pvrhng-source/pkgs/applications/editors/vim/plugins/aliases.nix:10:5:
-            9|   removeRecurseForDerivations = alias: with lib;
-           10|     if alias.recurseForDerivations or false then
-             |     ^
-           11|       removeAttrs alias ["recurseForDerivations"]
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Alias fern-vim is still in vim-plugins
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build nixpkgs#vimPlugins.fern-vim`
-
-### Expected behavior
-
-`fern-vim` builds (or probably better, `vim-fern` builds)
-
-### Additional context
-
-This may possibly be related to the recent renaming `fern-vim -> vim-fern` (https://github.com/lambdalisue/vim-fern/commit/a675dff495a0a0fd15663ebbae585c19825a64c5), which seems to be reflected in https://github.com/NixOS/nixpkgs/blob/543582d5e2c38f1577f59c6e75e9f97d748b1c07/pkgs/applications/editors/vim/plugins/deprecated.json#L12 however, building `nixpkgs#vimPlugins.vim-fern` doesn't yield any result. Possibly similar issue as https://github.com/NixOS/nixpkgs/issues/184552?
-
-**Note**: This was tested on the current master with rev 543582d5e2c38f1577f59c6e75e9f97d748b1c07
-
-### Notify maintainers
-
-Probably @teto due to being an update script issue as well?
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05.20240327.2726f12`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.21.0`
- - nixpkgs: `/nix/store/y45vqv6pa8bhgag1dw86rvi6rk55xhxn-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/313595
+GitHub: https://github.com/NixOS/nixpkgs/pull/313596
+base-commit: 51532cbf39304bc39fad2ebf70f55468733d4e1d

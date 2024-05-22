@@ -1,69 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ics: disable failing test
-Date: Wed, 22 May 2024 14:12:20 +0000
-Message-ID: <313690.patch.17f73d6f9ade@nixpkgs.nixlore.dev>
-In-Reply-To: <313690@nixpkgs.nixlore.dev>
-References: <313690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] e2fsprogs: 1.47.0 -> 1.47.1
+Date: Wed, 22 May 2024 14:13:18 +0000
+Message-ID: <313657.c2124909632@nixpkgs.nixlore.dev>
+In-Reply-To: <313657@nixpkgs.nixlore.dev>
+References: <313657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313690/commits/17f73d6f9ade07a11baf897b902e99b43d41ebea
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313657#issuecomment-2124909632
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ics/default.nix            | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ics/default.nix b/pkgs/development/python-modules/ics/default.nix
-index c347b177587c..2f973a6dc981 100644
---- a/pkgs/development/python-modules/ics/default.nix
-+++ b/pkgs/development/python-modules/ics/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   version = "0.7.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ics-py";
-@@ -25,9 +25,14 @@ buildPythonPackage rec {
-     hash = "sha256-hdtnET7YfSb85+TGwpwzoxOfxPT7VSj9eKSiV6AXUS8=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace-fail "--pep8" ""
-+  '';
-+
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     attrs
-     arrow
-     tatsu
-@@ -38,18 +43,13 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    # 0.8 will move to python-dateutil
--    substituteInPlace requirements.txt \
--      --replace "arrow>=0.11,<0.15" "arrow"
--    substituteInPlace setup.cfg --replace "--pep8" ""
--  '';
--
-   disabledTests = [
-     # Failure seems to be related to arrow > 1.0
-     "test_event"
-     # Broke with TatSu 5.7:
-     "test_many_lines"
-+    # AssertionError: 'Europe/Berlin' not found in "tzfile('Atlantic/Jan_Mayen')"
-+    "test_timezone_not_dropped"
-   ];
- 
-   pythonImportsCheck = [ "ics" ];
+Sounds like e2fsprogs are deps of a few core things, thus this has to target staging.

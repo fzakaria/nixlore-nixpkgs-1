@@ -1,27 +1,20 @@
 From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] datatrove: init at 0.2.0
-Date: Wed, 22 May 2024 22:22:09 +0000
-Message-ID: <311867.rc1610738229@nixpkgs.nixlore.dev>
-In-Reply-To: <311867.rc1610737960@nixpkgs.nixlore.dev>
-References: <311867@nixpkgs.nixlore.dev> <311867.rc1610737960@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 22:22:21 +0000
+Message-ID: <311867.c2125873690@nixpkgs.nixlore.dev>
+In-Reply-To: <311867@nixpkgs.nixlore.dev>
+References: <311867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311867#discussion_r1610738229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311867#issuecomment-2125873690
 X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/datatrove/package.nix b/pkgs/by-name/da/datatrove/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  pythonImportsCheck = [ "datatrove" ];
-> +  meta = with lib; {
-> +    description = "Set of platform-agnostic customizable pipeline processing blocks for data processing";
-> +    homepage = "https://github.com/huggingface/datatrove";
-> +    changelog = "https://github.com/huggingface/datatrove/releases/tag/v${version}";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ luftmensch-luftmensch ];
-> +    platforms = platforms.all;
+Result of `nixpkgs-review pr 311867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-my only nitpick
+  2 packages built:
+
+- datatrove
+- datatrove.dist

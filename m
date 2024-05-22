@@ -1,32 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pappl-retrofit
-Date: Wed, 22 May 2024 16:31:16 +0000
-Message-ID: <313723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 125.0.6422.60-1 -> 125.0.6422.76-1
+Date: Wed, 22 May 2024 16:31:40 +0000
+Message-ID: <313694.c2125243420@nixpkgs.nixlore.dev>
+In-Reply-To: <313694@nixpkgs.nixlore.dev>
+References: <313694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313723
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313694#issuecomment-2125243420
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A library for converting legacy PPD/filter printer drivers to printer applications.
-
-**Metadata**
-
-* homepage URL: https://github.com/OpenPrinting/pappl-retrofit
-* source URL: https://github.com/OpenPrinting/pappl-retrofit
-* license: apache2
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/313723
+Git push to origin failed for release-23.11 with exitcode 1

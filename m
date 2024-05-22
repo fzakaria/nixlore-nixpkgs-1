@@ -1,17 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/steam: add option `extraPackages` `fontPackages`, fix CJK fonts on client
-Date: Wed, 22 May 2024 14:56:07 +0000
-Message-ID: <312268.c2125012925@nixpkgs.nixlore.dev>
-In-Reply-To: <312268@nixpkgs.nixlore.dev>
-References: <312268@nixpkgs.nixlore.dev>
+Subject: Re: zed-editor: Bus error (core dumped)
+Date: Wed, 22 May 2024 15:00:55 +0000
+Message-ID: <312266.c2125024898@nixpkgs.nixlore.dev>
+In-Reply-To: <312266@nixpkgs.nixlore.dev>
+References: <312266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312268#issuecomment-2125012925
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312266#issuecomment-2125024898
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please test that and we can reduce the scope of this PR to fixing the font setup.
-
-Though, the option `programs.steam.extraPackages` is needed insetad of override package, in case of user would like to do other things to steam.
+for me it opens but then it blocks many seconds until I can actually open a directory...

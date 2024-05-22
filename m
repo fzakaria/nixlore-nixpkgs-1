@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mfcl5750dw: init at 3.5.1-1
-Date: Tue, 21 May 2024 16:04:20 +0000
-Message-ID: <277781.c2122961908@nixpkgs.nixlore.dev>
-In-Reply-To: <277781@nixpkgs.nixlore.dev>
-References: <277781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.undetected-chromedriver: init at 3.5.4
+Date: Wed, 22 May 2024 03:26:12 +0000
+Message-ID: <277808.c2123799062@nixpkgs.nixlore.dev>
+In-Reply-To: <277808@nixpkgs.nixlore.dev>
+References: <277808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277781#issuecomment-2122961908
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277808#issuecomment-2123799062
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok im happy to do that, but any comment on why?
-
-It's now preferred over `pkgs/misc`.
+Would love to see this worked on again. Was looking for this exactly. Thanks for your hard work @liam-murphy14

@@ -1,17 +1,22 @@
-From: "reivilibre" <reivilibre@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_tailscale_1.58.2_=E2=86=92_1.66.4_on_23.11_?= =?utf-8?q?due_to_security_vulnerability?=
-Date: Wed, 22 May 2024 13:47:39 +0000
-Message-ID: <313678.c2124845746@nixpkgs.nixlore.dev>
-In-Reply-To: <313678@nixpkgs.nixlore.dev>
-References: <313678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages: format with nixfmt
+Date: Wed, 22 May 2024 13:48:15 +0000
+Message-ID: <313628.rc1609997951@nixpkgs.nixlore.dev>
+In-Reply-To: <313628.rc1609832172@nixpkgs.nixlore.dev>
+References: <313628@nixpkgs.nixlore.dev> <313628.rc1609832172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313678#issuecomment-2124845746
-X-GitHub-Login: reivilibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313628#discussion_r1609997951
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you try to do the obvious thing and just bump the numbers, it won't build because it needs Go 1.22.0 whilst this release of NixOS has 1.21.9 :(.
+> diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+> @@ -46,6 +46,7 @@ jobs:
+>            NIX_FMT_PATHS_VSCODE_EXTS: pkgs/applications/editors/vscode/extensions
+>            NIX_FMT_PATHS_PHP_PACKAGES: pkgs/development/php-packages
+>            NIX_FMT_PATHS_BUILD_SUPPORT_PHP: pkgs/build-support/php
+> +          NIX_FMT_PATHS_PYTHON_PACKAGES: pkgs/development/python-modules
 
-I'm not sure how or if I should be trying to work around that...
+I agree that the overall situation is unfortunate, but maybe this is less bad than having people reformat every file individually as they touch it?

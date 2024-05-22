@@ -1,17 +1,20 @@
-From: "mig4ng" <mig4ng@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevpn: 2.2.9 -> 2.2.10
-Date: Wed, 22 May 2024 10:06:41 +0000
-Message-ID: <313616.r2070752627@nixpkgs.nixlore.dev>
-In-Reply-To: <313616@nixpkgs.nixlore.dev>
-References: <313616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.amcrest: disable on Python 3.12
+Date: Wed, 22 May 2024 10:09:23 +0000
+Message-ID: <313629.c2124404895@nixpkgs.nixlore.dev>
+In-Reply-To: <313629@nixpkgs.nixlore.dev>
+References: <313629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313616#pullrequestreview-2070752627
-X-GitHub-Login: mig4ng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313629#issuecomment-2124404895
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 313629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: mig4ng <mig4ng@users.noreply.github.com>
+  2 packages built:
+
+- python311Packages.amcrest
+- python311Packages.amcrest.dist

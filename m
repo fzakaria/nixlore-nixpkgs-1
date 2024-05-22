@@ -1,20 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.5.0 -> 7.6.0
-Date: Wed, 22 May 2024 16:00:18 +0000
-Message-ID: <313133.c2125153839@nixpkgs.nixlore.dev>
-In-Reply-To: <313133@nixpkgs.nixlore.dev>
-References: <313133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
+Date: Wed, 22 May 2024 16:00:57 +0000
+Message-ID: <313440.c2125155247@nixpkgs.nixlore.dev>
+In-Reply-To: <313440@nixpkgs.nixlore.dev>
+References: <313440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313133#issuecomment-2125153839
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2125155247
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- authentik
-- openapi-generator-cli
+Not sure if this is the right place to report it, but my Hyprland seems to be crashing with this PR, whereas it works for Arch users with the new driver. Here are the logs (on v0.39.1, I also tried v0.40.0, and the xwayland-rewrite branch, but no luck): https://0x0.st/XZsN.log

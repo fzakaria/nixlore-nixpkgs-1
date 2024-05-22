@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/systemd-stage-1: Support resolved
-Date: Wed, 22 May 2024 10:37:30 +0000
-Message-ID: <304322.rc1609722174@nixpkgs.nixlore.dev>
-In-Reply-To: <304322.patch.072054ccb5d8@nixpkgs.nixlore.dev>
-References: <304322@nixpkgs.nixlore.dev> <304322.patch.072054ccb5d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frr: 9.1 -> 10.0
+Date: Wed, 22 May 2024 14:59:20 +0000
+Message-ID: <304232.r2071545118@nixpkgs.nixlore.dev>
+In-Reply-To: <304232@nixpkgs.nixlore.dev>
+References: <304232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304322#discussion_r1609722174
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304232#pullrequestreview-2071545118
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-> @@ -126,60 +140,87 @@ in
-> [...]
-> +        # https://www.freedesktop.org/software/systemd/man/systemd-resolved.html#/etc/resolv.conf
-> +        "resolv.conf".source = "/run/systemd/resolve/stub-resolv.conf";
-> +      } // optionalAttrs dnsmasqResolve {
-> +        "dnsmasq-resolv.conf".source = "/run/systemd/resolve/resolv.conf";
-> +      };
-> +
-> +      # If networkmanager is enabled, ask it to interface with resolved.
-> +      networking.networkmanager.dns = "systemd-resolved";
+Approved.
 
-networkmanager in initrd too? ;-)
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

@@ -1,35 +1,49 @@
 From: "Redhawk18" <redhawk76767676@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add redhawk
-Date: Wed, 22 May 2024 16:48:12 +0000
-Message-ID: <313732.patch.6cacd45bb6f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Plexamp: add redhawk as maintainer
+Date: Wed, 22 May 2024 16:48:13 +0000
+Message-ID: <313732.patch.32ec6013473d@nixpkgs.nixlore.dev>
 In-Reply-To: <313732@nixpkgs.nixlore.dev>
 References: <313732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313732/commits/6cacd45bb6f880ef68c36648f9235ef9c07c30ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313732/commits/32ec6013473d3b03dc4c9384fa28a0f4b379cb41
 X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/audio/plexamp/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1409fb743964..a591f15401e3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17103,6 +17103,12 @@
-     githubId = 1922770;
-     name = "Tim Engler";
+diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
+index 29f8dd929bad..a8cf7ef3b14d 100644
+--- a/pkgs/applications/audio/plexamp/default.nix
++++ b/pkgs/applications/audio/plexamp/default.nix
+@@ -6,14 +6,15 @@ let
+ 
+   src = fetchurl {
+     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
+-    name="${pname}-${version}.AppImage";
++    name = "${pname}-${version}.AppImage";
+     hash = "sha512-CrSXmRVatVSkMyB1QaNSL/tK60rQvT9JraRtYYLl0Fau3M1LJXK9yqvt77AjwIwIvi2Dm5SROG+c4rA1XtI4Yg==";
    };
-+  redhawk = {
-+    email = "redhawk76767676@gmail.com";
-+    github = "Redhawk18";
-+    githubId = 77415970;
-+    name = "Redhawk";
-+  };
-   redvers = {
-     email = "red@infect.me";
-     github = "redvers";
+ 
+   appimageContents = appimageTools.extractType2 {
+     inherit pname version src;
+   };
+-in appimageTools.wrapType2 {
++in
++appimageTools.wrapType2 {
+   inherit pname version src;
+ 
+   extraInstallCommands = ''
+@@ -31,7 +32,7 @@ in appimageTools.wrapType2 {
+     homepage = "https://plexamp.com/";
+     changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/53";
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ killercup synthetica ];
++    maintainers = with maintainers; [ killercup redhawk synthetica ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }

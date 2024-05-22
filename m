@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] websecprobe: limit platform support
-Date: Wed, 22 May 2024 11:55:15 +0000
-Message-ID: <313615.merged.1716378915@nixpkgs.nixlore.dev>
-In-Reply-To: <313615@nixpkgs.nixlore.dev>
-References: <313615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1151 -> 3.0.1152
+Date: Wed, 22 May 2024 11:55:33 +0000
+Message-ID: <313584.merged.1716378933@nixpkgs.nixlore.dev>
+In-Reply-To: <313584@nixpkgs.nixlore.dev>
+References: <313584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313615
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313584
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as decb77d80546271663eff69ce9cd2153aec09014.
+Merged into master as 359582a93d9945fac34181ec17aecae4b0a7d929.

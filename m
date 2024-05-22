@@ -1,15 +1,15 @@
-From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] async-profiler: 2.9 -> 3.0
-Date: Wed, 22 May 2024 10:31:36 +0000
-Message-ID: <297445.closed.1716373896@nixpkgs.nixlore.dev>
-In-Reply-To: <297445@nixpkgs.nixlore.dev>
-References: <297445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptfdisk: 1.0.9 -> 1.0.10
+Date: Wed, 22 May 2024 11:12:36 +0000
+Message-ID: <297099.merged.1716376356@nixpkgs.nixlore.dev>
+In-Reply-To: <297099@nixpkgs.nixlore.dev>
+References: <297099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297445
-X-GitHub-Login: AnatolyPopov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297099
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 462eb9cbf07354069808c628e1102a24dae23ddd.

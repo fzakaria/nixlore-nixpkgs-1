@@ -1,31 +1,40 @@
 From: "Jacek Generowicz" <jacg@my-post-office.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] Add TODO querying meaning of dwarf-fortress note
-Date: Wed, 22 May 2024 16:45:13 +0000
-Message-ID: <313730.patch.8798e735be0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Remove comments suggesting random item placement
+Date: Wed, 22 May 2024 16:45:14 +0000
+Message-ID: <313730.patch.a4e51402e0f3@nixpkgs.nixlore.dev>
 In-Reply-To: <313730@nixpkgs.nixlore.dev>
 References: <313730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313730/commits/8798e735be0a4a9de1661c2cff9dfe098d0f2e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313730/commits/a4e51402e0f3b65f6ea663920ec9ea1c75ae1e00
 X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index a9766a0b0ea3..d06f413897e8 100644
+index d06f413897e8..7d63dfe4b40b 100644
 --- a/nixos/doc/manual/release-notes/rl-2405.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -259,7 +259,7 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+@@ -6,8 +6,6 @@ Support is planned until the end of December 2024, handing over to 24.11.
  
- - `davfs2`'s `services.davfs2.extraConfig` setting has been deprecated and converted to the free-form type option named `services.davfs2.settings` according to RFC42.
+ In addition to numerous new and upgraded packages, this release has the following highlights:
  
--- `dwarf-fortress` has been updated to version 50, and its derivations continue to menace with spikes of Nix and bash. Version 50 is identical to the version on Steam, but without the paid elements like tilepacks.
-+- `dwarf-fortress` has been updated to version 50, and its derivations continue to menace with spikes of Nix and bash [TODO what does this mean?]. Version 50 is identical to the version on Steam, but without the paid elements like tilepacks.
-   dfhack and Dwarf Therapist still work, and older versions are still packaged in case you'd like to roll back. Note that DF 50 saves will not be compatible with DF 0.47 and earlier.
-   See [Bay 12 Games](http://www.bay12games.com/dwarves/) for more details on what's new in Dwarf Fortress.
+-<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+-
+ - The default kernel package has been updated from 6.1 to 6.6. All supported kernels remain available.
+ 
+ - For each supporting version of the Linux kernel, firmware blobs
+@@ -53,8 +51,6 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ ## New Services {#sec-release-24.05-new-services}
+ 
+-<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+-
+ - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
+ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the anki-sync-server software.
  

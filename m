@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno-chainsaw: 0.2.1 -> 0.2.2
+Subject: [PATCH 1/1] mollysocket: 1.3.0 -> 1.4.0
 Date: Wed, 22 May 2024 02:16:09 +0000
-Message-ID: <313541.patch.f3113177fc8a@nixpkgs.nixlore.dev>
-In-Reply-To: <313541@nixpkgs.nixlore.dev>
-References: <313541@nixpkgs.nixlore.dev>
+Message-ID: <313542.patch.5b6a12e96e2e@nixpkgs.nixlore.dev>
+In-Reply-To: <313542@nixpkgs.nixlore.dev>
+References: <313542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313541/commits/f3113177fc8a2abc3f174e7ec6b662fcc7dd1d19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313542/commits/5b6a12e96e2eb638964d2ce6e1137e00c24c1b10
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ky/kyverno-chainsaw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mo/mollysocket/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ky/kyverno-chainsaw/package.nix b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-index d20c7308b423..082781d02695 100644
---- a/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-+++ b/pkgs/by-name/ky/kyverno-chainsaw/package.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/by-name/mo/mollysocket/package.nix b/pkgs/by-name/mo/mollysocket/package.nix
+index 025bb34e8dd7..d2fd8ccbff0e 100644
+--- a/pkgs/by-name/mo/mollysocket/package.nix
++++ b/pkgs/by-name/mo/mollysocket/package.nix
+@@ -11,16 +11,16 @@
  
- buildGoModule rec {
-   pname = "kyverno-chainsaw";
--  version = "0.2.1";
-+  version = "0.2.2";
+ rustPlatform.buildRustPackage rec {
+   pname = "mollysocket";
+-  version = "1.3.0";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "chainsaw";
-     rev = "v${version}";
--    hash = "sha256-eQA4KiQH1tIbolQBKPId8hKCO0mcUnEyJ77+WSGYDjQ=";
-+    hash = "sha256-jTrASkIcvHQN8TcxyfAeYVN50L2cgZXrKJRI8BN9Muk=";
+     owner = "mollyim";
+     repo = "mollysocket";
+     rev = version;
+-    hash = "sha256-eFvRjGUQ1AU+kXUp6YALm1lqhTMY2DxvFuf+MHCL38c=";
++    hash = "sha256-wZIP4mmIrg8D70C8jLjPC/+TlOT+gP7YOkM1Ey44Tvk=";
    };
  
-   vendorHash = "sha256-3x1HAt08Tbs56vaT2tBS//FPRn4JdFOI00XmlXMbs3w=";
+-  cargoHash = "sha256-3UwvnbHH6v1fJyivdU55GmJ2/+RSqXfBKIcOARASWbE=";
++  cargoHash = "sha256-3yTbwbgOIm69Nf8stPMMhgR6g0sfenycx07by8AM01M=";
+ 
+   nativeBuildInputs = [
+     pkg-config

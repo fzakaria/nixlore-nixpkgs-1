@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
-Date: Wed, 22 May 2024 16:00:57 +0000
-Message-ID: <313440.c2125155247@nixpkgs.nixlore.dev>
-In-Reply-To: <313440@nixpkgs.nixlore.dev>
-References: <313440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.myst-parser: 2.0.0 -> 3.0.1
+Date: Wed, 22 May 2024 16:01:02 +0000
+Message-ID: <313349.r2071707503@nixpkgs.nixlore.dev>
+In-Reply-To: <313349@nixpkgs.nixlore.dev>
+References: <313349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2125155247
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313349#pullrequestreview-2071707503
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is the right place to report it, but my Hyprland seems to be crashing with this PR, whereas it works for Arch users with the new driver. Here are the logs (on v0.39.1, I also tried v0.40.0, and the xwayland-rewrite branch, but no luck): https://0x0.st/XZsN.log
+Change looks good, but needs to target `staging`

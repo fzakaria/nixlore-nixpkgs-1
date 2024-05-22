@@ -1,49 +1,69 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/8]_ocamlPackages.riot:_0.0.7_=E2=86=92_0.0.8?=
-Date: Wed, 22 May 2024 07:08:32 +0000
-Message-ID: <313583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] ocamlPackages.rio: init at 0.0.8
+Date: Wed, 22 May 2024 07:08:33 +0000
+Message-ID: <313583.patch.4f902831d59f@nixpkgs.nixlore.dev>
+In-Reply-To: <313583@nixpkgs.nixlore.dev>
+References: <313583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313583/commits/4f902831d59fb86e660cdccdb951395233143ace
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://raw.githubusercontent.com/riot-ml/riot/0.0.8/CHANGES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/ocaml-modules/rio/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/rio/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313583
-base-commit: 2b8f684307298b54565785fafe107977f91f4006
+diff --git a/pkgs/development/ocaml-modules/rio/default.nix b/pkgs/development/ocaml-modules/rio/default.nix
+new file mode 100644
+index 000000000000..853670be3528
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/rio/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildDunePackage
++, fetchurl
++, cstruct
++}:
++
++buildDunePackage rec {
++  pname = "rio";
++  version = "0.0.8";
++
++  minimalOCamlVersion = "5.1";
++
++  src = fetchurl {
++    url = "https://github.com/riot-ml/riot/releases/download/${version}/riot-${version}.tbz";
++    hash = "sha256-SsiDz53b9bMIT9Q3IwDdB3WKy98WSd9fiieU41qZpeE=";
++  };
++
++  propagatedBuildInputs = [
++    cstruct
++  ];
++
++  meta = {
++    description = "Ergonomic, composable, efficient read/write streams";
++    homepage = "https://github.com/riot-ml/riot";
++    changelog = "https://github.com/riot-ml/riot/blob/${version}/CHANGES.md";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++  };
++}
++
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 74aa545f2b85..3785a6b5ada6 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1634,6 +1634,8 @@ let
+ 
+     ringo = callPackage ../development/ocaml-modules/ringo { };
+ 
++    rio = callPackage ../development/ocaml-modules/rio { };
++
+     riot = callPackage ../development/ocaml-modules/riot { };
+ 
+     rock = callPackage ../development/ocaml-modules/rock { };

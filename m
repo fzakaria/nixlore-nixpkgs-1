@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lmstudio: 0.2.22 -> 0.2.23
-Date: Wed, 22 May 2024 19:58:17 +0000
-Message-ID: <310914.c2125643603@nixpkgs.nixlore.dev>
-In-Reply-To: <310914@nixpkgs.nixlore.dev>
-References: <310914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Arcan updates
+Date: Wed, 22 May 2024 22:37:52 +0000
+Message-ID: <310831.c2125888049@nixpkgs.nixlore.dev>
+In-Reply-To: <310831@nixpkgs.nixlore.dev>
+References: <310831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310914#issuecomment-2125643603
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2125888049
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no strong opinion on this. I don't really use LMStudio anymore.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Can I ask you if you could remove my name from the maintainers list?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3977

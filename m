@@ -1,42 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fblog: 4.9.0 -> 4.10.0
-Date: Wed, 22 May 2024 01:03:53 +0000
-Message-ID: <313529.patch.7c1ed28fa72e@nixpkgs.nixlore.dev>
-In-Reply-To: <313529@nixpkgs.nixlore.dev>
-References: <313529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildDotnetModule: fix cross-compilation and remove dotnet-test-sdk
+Date: Wed, 22 May 2024 01:10:20 +0000
+Message-ID: <313514.c2123693904@nixpkgs.nixlore.dev>
+In-Reply-To: <313514@nixpkgs.nixlore.dev>
+References: <313514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313529/commits/7c1ed28fa72e0b9d6f4e186ce99c77173e750977
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313514#issuecomment-2123693904
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fblog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 313514` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/fblog/default.nix b/pkgs/development/tools/fblog/default.nix
-index 001a1f5298d2..d940051a9a4e 100644
---- a/pkgs/development/tools/fblog/default.nix
-+++ b/pkgs/development/tools/fblog/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fblog";
--  version = "4.9.0";
-+  version = "4.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "brocode";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-9v8bn68anWB0vkRIixa6YvNl54z6X8u+MyYs38Zgc5A=";
-+    hash = "sha256-4Yg7gWVBG9GI1ailEbbcslM+XR8L7yjjjvf4dQq/87I=";
-   };
- 
--  cargoHash = "sha256-tXBXI0tlCdfxKscR4Vfw4okJw+jW3EqPz4Rp6xeCdIQ=";
-+  cargoHash = "sha256-8rnQllCne1q1uDpeJkqAdzNKSkEgVp+v9drXL8TaQmM=";
- 
-   meta = with lib; {
-     description = "A small command-line JSON log viewer";
+  1 package marked as broken and skipped:
+
+- naps2
+
+  61 packages built:
+
+- ArchiSteamFarm
+- BeatSaberModManager
+- am2rlauncher
+- audiobookshelf
+- avalonia-ilspy
+- bicep
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- depotdownloader
+- dotnet-outdated
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- git-credential-manager
+- github-runner
+- gitversion
+- ilspycmd
+- jackett
+- jellyfin
+- kavita
+- knossosnet
+- libation
+- lubelogger
+- lumafly
+- marksman
+- mqttmultimeter
+- msbuild
+- nbxplorer
+- netcoredbg
+- networkminer
+- omnisharp-roslyn
+- opentabletdriver
+- openutau
+- pablodraw
+- parabolic
+- pbm
+- pinta
+- pupdate
+- retrospy
+- roslyn
+- roslyn-ls
+- ryujinx
+- scarab
+- slskd
+- technitium-dns-server
+- tone
+- torrentstream

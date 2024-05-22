@@ -1,15 +1,27 @@
-From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
-Date: Wed, 22 May 2024 07:15:46 +0000
-Message-ID: <313440.c2124041230@nixpkgs.nixlore.dev>
-In-Reply-To: <313440@nixpkgs.nixlore.dev>
-References: <313440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/filesender: init
+Date: Wed, 22 May 2024 07:16:49 +0000
+Message-ID: <313473.rc1609423570@nixpkgs.nixlore.dev>
+In-Reply-To: <313473.rc1609280660@nixpkgs.nixlore.dev>
+References: <313473@nixpkgs.nixlore.dev> <313473.rc1609280660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2124041230
-X-GitHub-Login: SimonBrandner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313473#discussion_r1609423570
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(ended up using a suggestion from https://www.reddit.com/r/NixOS/comments/1cx9wsy/question_nvidia_555_beta_released_today/?share_id=lGvzMmqyul-ZSdV8mhKLD&utm_content=1&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=2&onetap_auto=true&one_tap=true and it works like charm - looking forward to this landing here!)
+> diff --git a/pkgs/by-name/fi/filesender/separate_mutable_paths.patch b/pkgs/by-name/fi/filesender/separate_mutable_paths.patch
+> @@ -0,0 +1,122 @@
+> [...]
+> +         // I found that leaving this with the _ as default
+> +         // caused the implicit token to be stripped
+> +diff --git a/includes/ConfigDefaults.php b/includes/ConfigDefaults.php
+> +index 733550e7..8d99b5f0 100644
+> +--- a/includes/ConfigDefaults.php
+> ++++ b/includes/ConfigDefaults.php
+> +@@ -224,7 +224,7 @@ $default = array(
+> +     'log_facilities' => array(
+
+Fair enough, I was reviewing this on the phone and didn't catch that.

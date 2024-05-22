@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpacks: 1.22.0 -> 1.23.0
-Date: Wed, 22 May 2024 03:58:48 +0000
-Message-ID: <313565.patch.fa8b81ca0825@nixpkgs.nixlore.dev>
-In-Reply-To: <313565@nixpkgs.nixlore.dev>
-References: <313565@nixpkgs.nixlore.dev>
+Subject: Syncthing Tray: fails to open web ui in new tab or embedded into the app
+Date: Wed, 22 May 2024 04:04:22 +0000
+Message-ID: <313566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313565/commits/fa8b81ca08259201e70c051c9532e60f4971a973
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313566
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/nixpacks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/applications/virtualization/nixpacks/default.nix b/pkgs/applications/virtualization/nixpacks/default.nix
-index 6d6fd23717e5..9da8b1fc1747 100644
---- a/pkgs/applications/virtualization/nixpacks/default.nix
-+++ b/pkgs/applications/virtualization/nixpacks/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nixpacks";
--  version = "1.22.0";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-O2A75cjTU72DGrg4PmEogN9aANYKIZWUkXfIJXs7CwA=";
-+    sha256 = "sha256-M4RZwcFiupZdePDkUWRTiTNA58siMsggTGpvHb8j88Y=";
-   };
- 
--  cargoHash = "sha256-FS38zqPtmtyV6oSjfxtNMe8n+LMTU1eBN6oX6CGph6k=";
-+  cargoHash = "sha256-hSzDboP2YJoPPzugb0ABiogKU7lauJNML8szThB2zqg=";
- 
-   # skip test due FHS dependency
-   doCheck = false;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install syncthingtray
+2. right click and click "open syncthing"
+3. nothing happens
+
+### Expected behavior
+For either the webui to open or the embeded web view to work
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/77415970/eb27ce6b-4e5d-414c-92a6-9def2cbe88c6)
+
+### Notify maintainers
+@doronbehar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.31, NixOS, 24.05 (Uakari), 24.05pre629267.3eaeaeb6b1e0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"home-manager, nix-ld, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313566

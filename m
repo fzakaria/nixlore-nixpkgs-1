@@ -1,52 +1,43 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `smplayer` and `vlc` do not run under GNOME Wayland
-Date: Wed, 22 May 2024 14:34:37 +0000
-Message-ID: <313695@nixpkgs.nixlore.dev>
+Subject: sysinit-reactivation.target takes ages on `nixos rebuild`
+Date: Wed, 22 May 2024 14:37:05 +0000
+Message-ID: <313696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313695
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313696
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-These two video players do not work under wayland. The application just closes immediately. For example:
-```
-$ vlc
-VLC media player 3.0.20 Vetinari (revision 3.0.20-0-g6f0d0ab126b)
-```
-And just closes.
 
-Other video players that do work fine are `umpv` or the Gnome Videos app. 
+As reported [here](https://discourse.nixos.org/t/nixos-switch-rebuild-quite-long-to-run-restarting-sysinit-reactivation-target/40955) and confirmed by others, when I run `nixos-rebuild switch` without anything new, it takes like 4s to start printing `setting up /etc` (so to finish building)… but then it takes 1mn40s just to run `restarting sysinit-reactivation.target`:
+```
+$ time sudo nixos-rebuild switch
+warning: Git tree '/etc/nixos' is dirty
+building the system configuration...
+warning: Git tree '/etc/nixos' is dirty
+activating the configuration...
+setting up /etc...
+reloading user units for leo...
+restarting sysinit-reactivation.target
+sudo nixos-rebuild switch  0,01s user 0,01s system 0% cpu 1:40,76 total
+```
+This is a really long time for not much, which is annoyingly long when we need to apply many changes to our configuration sequentially.
 
-I am using Wayland with Gnome. The programs work properly under Gnome with Xorg or other Xorg based desktop environments.
+Is it normal? Why is it taking so long? It seems like it would be more efficient to just reboot to apply the changes :-P Is there any plan to make this faster somehow?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nixos-rebuild switch`
 
 ### Expected behavior
-The program opens and works properly.
-
-
-
-### Notify maintainers
-
-@AndersonTorres
-@pcasaretto
+Not 2mn long for a no-op.
 
 ### Metadata
 
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.86, NixOS, 23.11 (Tapir), 23.11.6359.53a2c32bc66f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11, nixos-18.03-18.03, nixos-18.09-18.09, nixos-19.03-19.03, nixos-19.09-19.09, nixos-20.03-20.03, nixos-20.09-20.09, nixos-21.11-21.11, nixos-22.05-22.05, nixos-22.11-22.11, nixos-23.05-23.05, nixos-23.11-23.11, nixos-unstable"`
- - channels(raskolnikov): `"nixgl, nixpkgs"`
- - nixpkgs: `/home/raskolnikov/.nix-defexpr/channels/nixpkgs`
-
+Using b8697e57f10292a6165a20f03d2f42920dfaf973
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -55,4 +46,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/313695
+GitHub: https://github.com/NixOS/nixpkgs/issues/313696

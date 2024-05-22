@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jwt-hack: 1.1.2 -> 1.2.0
-Date: Wed, 22 May 2024 11:05:03 +0000
-Message-ID: <313534.c2124521155@nixpkgs.nixlore.dev>
-In-Reply-To: <313534@nixpkgs.nixlore.dev>
-References: <313534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: 0.40.0-unstable-2024-05-12 -> 0.40.0-unstable-2024-05-05, hyprwayland-scanner: 0.3.8 -> 0.3.4
+Date: Wed, 22 May 2024 11:27:56 +0000
+Message-ID: <313498.r2070921285@nixpkgs.nixlore.dev>
+In-Reply-To: <313498@nixpkgs.nixlore.dev>
+References: <313498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313534#issuecomment-2124521155
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313498#pullrequestreview-2070921285
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- jwt-hack
+Since `hyprwayland-scanner` is already in `pkgs/by-name`, can you move `hyprland` to it too?

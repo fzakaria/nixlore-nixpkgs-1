@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jwt-hack: 1.1.2 -> 1.2.0
-Date: Wed, 22 May 2024 07:06:48 +0000
-Message-ID: <313534.c2124026341@nixpkgs.nixlore.dev>
-In-Reply-To: <313534@nixpkgs.nixlore.dev>
-References: <313534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.8.3 -> 4.10.1
+Date: Wed, 22 May 2024 07:08:35 +0000
+Message-ID: <313499.rc1609410601@nixpkgs.nixlore.dev>
+In-Reply-To: <313499.rc1609323772@nixpkgs.nixlore.dev>
+References: <313499@nixpkgs.nixlore.dev> <313499.rc1609323772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313534#issuecomment-2124026341
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313499#discussion_r1609410601
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/plexamp/update-plexamp.sh b/pkgs/applications/audio/plexamp/update-plexamp.sh
+> @@ -42,7 +42,7 @@ if diff "$DEFAULT_NIX" "$WORKING_NIX"; then
+>  fi
+>  
+>  # update sha hash (convenietly provided)
+> -sed -i "s@sha.* = .*;@sha512 = \"$SHA512\";@g" "$WORKING_NIX"
+> +sed -i "s@hash.* = .*;@hash = \"sha512-$SHA512\";@g" "$WORKING_NIX"
 
-  1 package built:
-
-- jwt-hack
+See this SO answer for details: https://stackoverflow.com/questions/6217156/break-a-previous-commit-into-multiple-commits#6217314

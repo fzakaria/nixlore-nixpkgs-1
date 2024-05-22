@@ -1,38 +1,20 @@
-From: "TheBlackEntity" <36412486+TheBlackEntity@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gale: init add 0.4.0
-Date: Wed, 22 May 2024 11:29:40 +0000
-Message-ID: <313653.patch.3120b90cfcd3@nixpkgs.nixlore.dev>
-In-Reply-To: <313653@nixpkgs.nixlore.dev>
-References: <313653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] dbd: init at 1.50-unstable-2016-01-04
+Date: Wed, 22 May 2024 11:31:27 +0000
+Message-ID: <313654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313653/commits/3120b90cfcd3bf2f7020c0f1e587a8c3a418c867
-X-GitHub-Login: Test-Account666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313654
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maintainers: add Test-Account666
+Bot-based backport to `release-23.11`, triggered by a label in #288104.
 
-maintainers: add Test-Account666
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a36ed41634d6..c40b1c782a85 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20189,6 +20189,12 @@
-     githubId = 26417242;
-     name = "Mikolaj Galkowski";
-   };
-+  TestAccount666 = {
-+    email = "maintenance@iamableto.cyou";
-+    github = "Test-Account666";
-+    githubId = 36412486;
-+    name = "Daniel";
-+  };
-   TethysSvensson = {
-     email = "freaken@freaken.dk";
-     github = "TethysSvensson";
+GitHub: https://github.com/NixOS/nixpkgs/pull/313654
+base-commit: 0b983a3fb219d173346a6f4de0cd4afe7aad3ad4

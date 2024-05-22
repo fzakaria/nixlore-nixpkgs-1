@@ -1,22 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: format with nixfmt
-Date: Wed, 22 May 2024 12:07:10 +0000
-Message-ID: <313628.rc1609832172@nixpkgs.nixlore.dev>
-In-Reply-To: <313628@nixpkgs.nixlore.dev>
-References: <313628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.unifi-discovery: limit platform support
+Date: Wed, 22 May 2024 12:07:27 +0000
+Message-ID: <313635.merged.1716379647@nixpkgs.nixlore.dev>
+In-Reply-To: <313635@nixpkgs.nixlore.dev>
+References: <313635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313628#discussion_r1609832172
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313635
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-> @@ -46,6 +46,7 @@ jobs:
->            NIX_FMT_PATHS_VSCODE_EXTS: pkgs/applications/editors/vscode/extensions
->            NIX_FMT_PATHS_PHP_PACKAGES: pkgs/development/php-packages
->            NIX_FMT_PATHS_BUILD_SUPPORT_PHP: pkgs/build-support/php
-> +          NIX_FMT_PATHS_PYTHON_PACKAGES: pkgs/development/python-modules
-
-This is a little bit problematic for directories that frequently get PRs with new files, because those files are not formatted properly yet and would break master when merged
+Merged into master as 0126611ad8832abedd55031ecf0aadfd3e093e9a.

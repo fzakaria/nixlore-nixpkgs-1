@@ -1,19 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: 2.17.3 -> 2.18.0
-Date: Wed, 22 May 2024 08:15:35 +0000
-Message-ID: <313532.c2124154726@nixpkgs.nixlore.dev>
-In-Reply-To: <313532@nixpkgs.nixlore.dev>
-References: <313532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htcondor: 23.4.0 -> 23.7.2
+Date: Wed, 22 May 2024 08:15:43 +0000
+Message-ID: <313533.merged.1716365743@nixpkgs.nixlore.dev>
+In-Reply-To: <313533@nixpkgs.nixlore.dev>
+References: <313533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313532#issuecomment-2124154726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313533
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ginkgo
+Merged into master as 3ea577b886ded2eec399d2dc852f52f8a7c78768.

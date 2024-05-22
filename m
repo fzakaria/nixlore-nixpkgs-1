@@ -1,74 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.unifi-discovery: refactor
-Date: Wed, 22 May 2024 10:29:16 +0000
-Message-ID: <313635.patch.bfb89ba7b951@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.unifi-discovery: format with nixfmt
+Date: Wed, 22 May 2024 10:29:17 +0000
+Message-ID: <313635.patch.d916ccc8470a@nixpkgs.nixlore.dev>
 In-Reply-To: <313635@nixpkgs.nixlore.dev>
 References: <313635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313635/commits/bfb89ba7b951f817363ded3af657d6bfd0f234fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313635/commits/d916ccc8470aedd7818e7a637528b0c56548b140
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../unifi-discovery/default.nix               | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../unifi-discovery/default.nix               | 33 ++++++++-----------
+ 1 file changed, 14 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/development/python-modules/unifi-discovery/default.nix b/pkgs/development/python-modules/unifi-discovery/default.nix
-index 760b9f96c89b..04af933a7e42 100644
+index 04af933a7e42..35003343fcb0 100644
 --- a/pkgs/development/python-modules/unifi-discovery/default.nix
 +++ b/pkgs/development/python-modules/unifi-discovery/default.nix
-@@ -13,22 +13,27 @@
+@@ -1,13 +1,14 @@
+-{ lib
+-, aiohttp
+-, aioresponses
+-, buildPythonPackage
+-, fetchFromGitHub
+-, poetry-core
+-, pyroute2
+-, pytest-asyncio
+-, pytestCheckHook
+-, pythonOlder
++{
++  lib,
++  aiohttp,
++  aioresponses,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  pyroute2,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "unifi-discovery";
-   version = "1.1.8";
--  format = "pyproject";
-+  pyproject = true;
+@@ -29,9 +30,7 @@ buildPythonPackage rec {
+       --replace-fail "--cov=unifi_discovery --cov-report=term-missing:skip-covered" ""
+   '';
  
-   disabled = pythonOlder "3.9";
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
  
-   src = fetchFromGitHub {
-     owner = "bdraco";
--    repo = pname;
-+    repo = "unifi-discovery";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-gE/2awyhDACrc0nuTvTPOcK2lFbPIZAXDPRnVJtWFco=";
-   };
- 
--  nativeBuildInputs = [
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "--cov=unifi_discovery --cov-report=term-missing:skip-covered" ""
-+  '';
-+
-+  build-system = [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
+   dependencies = [
      aiohttp
-     pyroute2
-   ];
-@@ -43,11 +48,6 @@ buildPythonPackage rec {
-     "--asyncio-mode=auto"
+@@ -44,13 +43,9 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "--cov=unifi_discovery --cov-report=term-missing:skip-covered" ""
--  '';
--
-   pythonImportsCheck = [
-     "unifi_discovery"
-   ];
-@@ -55,6 +55,7 @@ buildPythonPackage rec {
+-  pytestFlagsArray = [
+-    "--asyncio-mode=auto"
+-  ];
++  pytestFlagsArray = [ "--asyncio-mode=auto" ];
+ 
+-  pythonImportsCheck = [
+-    "unifi_discovery"
+-  ];
++  pythonImportsCheck = [ "unifi_discovery" ];
+ 
    meta = with lib; {
      description = "Module to discover Unifi devices";
-     homepage = "https://github.com/bdraco/unifi-discovery";
-+    changelog = "https://github.com/bdraco/unifi-discovery/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };

@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "loic-roux-404" <loic-roux-404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inotify-info: 0.0.1 -> 0.0.2
-Date: Wed, 22 May 2024 20:48:42 +0000
-Message-ID: <313783.patch.4195b1829630@nixpkgs.nixlore.dev>
-In-Reply-To: <313783@nixpkgs.nixlore.dev>
-References: <313783@nixpkgs.nixlore.dev>
+Subject: Linux builder forced to host platform system instead of it's package variant
+Date: Wed, 22 May 2024 20:50:54 +0000
+Message-ID: <313784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313783/commits/4195b1829630da8f1a86b4b9c65f4ab8bd19b0c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313784
+X-GitHub-Login: loic-roux-404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inotify-info/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/by-name/in/inotify-info/package.nix b/pkgs/by-name/in/inotify-info/package.nix
-index ea7235917caf..de2d2efd97db 100644
---- a/pkgs/by-name/in/inotify-info/package.nix
-+++ b/pkgs/by-name/in/inotify-info/package.nix
-@@ -5,13 +5,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "inotify-info";
--  version = "0.0.1";
-+  version = "0.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "mikesart";
-     repo = "inotify-info";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-fsUvIXWnP6Iy9Db0wDG+ntSw6mUt0MQOTJA5vFxhH+U=";
-+    hash = "sha256-6EY2cyFWfMy1hPDdDGwIzSE92VkAPo0p5ZCG+B1wVYY=";
-   };
- 
-   installPhase = ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. On Mac Silicon, Utilizing with nix-darwin, i've the folllowing :
+
+```nix
+{
+    package = pkgs.darwin.linux-builder-x86_64;
+}
+```
+2. I always get qemu-system-aarch64 as qemu binary and then an aarch64 linux builder
+
+### Expected behavior
+- uname -a should give x86-64_linux
+- Qemu binary program in (https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/qemu-common.nix) should not be forced to hostPlatform system for this linux builder case
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@Enzime
+
+### Metadata
+
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.5.0, macOS 14.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.21.2`
+ - nixpkgs: `/Users/loic/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+
+Did not find any issues related to this qemu program choice.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313784

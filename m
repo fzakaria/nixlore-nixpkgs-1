@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Revert "Revert "neovim: 0.9.5 -> 0.10.0""
-Date: Wed, 22 May 2024 22:16:52 +0000
-Message-ID: <313725.c2125868493@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 22:17:06 +0000
+Message-ID: <313725.c2125868735@nixpkgs.nixlore.dev>
 In-Reply-To: <313725@nixpkgs.nixlore.dev>
 References: <313725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313725#issuecomment-2125868493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313725#issuecomment-2125868735
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 313725` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package marked as broken and skipped:
 
@@ -22,7 +22,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 
 - nvimpager
 
-  1778 packages built:
+  1809 packages built:
 
 - gnvim
 - lua51Packages.haskell-tools-nvim
@@ -44,6 +44,8 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - neovim-remote.dist
 - neovim-unwrapped
 - neovim-unwrapped.debug
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
 - vimPlugins.BetterLua-vim
 - vimPlugins.BufOnly-vim
 - vimPlugins.ChatGPT-nvim
@@ -134,6 +136,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.baleia-nvim
 - vimPlugins.bamboo-nvim
 - vimPlugins.barbar-nvim
+- vimPlugins.barbecue-nvim
 - vimPlugins.base16-nvim
 - vimPlugins.base16-vim
 - vimPlugins.base46
@@ -215,6 +218,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.cmp-snippy
 - vimPlugins.cmp-spell
 - vimPlugins.cmp-tabby
+- vimPlugins.cmp-tabnine
 - vimPlugins.cmp-tmux
 - vimPlugins.cmp-treesitter
 - vimPlugins.cmp-under-comparator
@@ -295,12 +299,14 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.committia-vim
 - vimPlugins.compe-conjure
 - vimPlugins.compe-latex-symbols
+- vimPlugins.compe-tabnine
 - vimPlugins.compe-zsh
 - vimPlugins.competitest-nvim
 - vimPlugins.compiler-explorer-nvim
 - vimPlugins.compiler-nvim
 - vimPlugins.completion-buffers
 - vimPlugins.completion-nvim
+- vimPlugins.completion-tabnine
 - vimPlugins.completion-treesitter
 - vimPlugins.concealedyank-vim
 - vimPlugins.conflict-marker-vim
@@ -348,6 +354,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.deoplete-greek
 - vimPlugins.deoplete-jedi
 - vimPlugins.deoplete-julia
+- vimPlugins.deoplete-khard
 - vimPlugins.deoplete-lsp
 - vimPlugins.deoplete-notmuch
 - vimPlugins.deoplete-nvim
@@ -393,10 +400,12 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.falcon
 - vimPlugins.far-vim
 - vimPlugins.fastfold
+- vimPlugins.fcitx-vim
 - vimPlugins.feline-nvim
 - vimPlugins.fennel-vim
 - vimPlugins.fern-vim
 - vimPlugins.ferret
+- vimPlugins.fidget-nvim
 - vimPlugins.file-line
 - vimPlugins.fileline-nvim
 - vimPlugins.firenvim
@@ -422,6 +431,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.fzf-checkout-vim
 - vimPlugins.fzf-hoogle-vim
 - vimPlugins.fzf-lsp-nvim
+- vimPlugins.fzf-lua
 - vimPlugins.fzf-vim
 - vimPlugins.fzfWrapper
 - vimPlugins.galaxyline-nvim
@@ -438,6 +448,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.gitignore-nvim
 - vimPlugins.gitignore-vim
 - vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
 - vimPlugins.gitv
 - vimPlugins.glance-nvim
 - vimPlugins.gleam-vim
@@ -471,6 +482,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.harpoon2
 - vimPlugins.haskell-scope-highlighting-nvim
 - vimPlugins.haskell-snippets-nvim
+- vimPlugins.haskell-tools-nvim
 - vimPlugins.haskell-vim
 - vimPlugins.haskell-with-unicode-vim
 - vimPlugins.hasksyn
@@ -495,6 +507,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.idris-vim
 - vimPlugins.idris2-nvim
 - vimPlugins.idris2-vim
+- vimPlugins.image-nvim
 - vimPlugins.impatient-nvim
 - vimPlugins.improved-search-nvim
 - vimPlugins.inc-rename-nvim
@@ -514,6 +527,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.iron-nvim
 - vimPlugins.is-vim
 - vimPlugins.jdaddy-vim
+- vimPlugins.jedi-vim
 - vimPlugins.jellybeans-nvim
 - vimPlugins.jellybeans-vim
 - vimPlugins.jinja-vim
@@ -577,7 +591,9 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.ltex_extra-nvim
 - vimPlugins.lualine-lsp-progress
 - vimPlugins.lualine-nvim
+- vimPlugins.luasnip
 - vimPlugins.luatab-nvim
+- vimPlugins.lush-nvim
 - vimPlugins.lushtags
 - vimPlugins.magma-nvim-goose
 - vimPlugins.mark-radar-nvim
@@ -652,6 +668,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.neosnippet-snippets
 - vimPlugins.neosnippet-vim
 - vimPlugins.neoterm
+- vimPlugins.neotest
 - vimPlugins.neotest-bash
 - vimPlugins.neotest-dart
 - vimPlugins.neotest-deno
@@ -706,6 +723,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.nordic-nvim
 - vimPlugins.notifier-nvim
 - vimPlugins.nterm-nvim
+- vimPlugins.nui-nvim
 - vimPlugins.null-ls-nvim
 - vimPlugins.numb-nvim
 - vimPlugins.nvchad
@@ -719,6 +737,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.nvim-bqf
 - vimPlugins.nvim-bufdel
 - vimPlugins.nvim-cm-racer
+- vimPlugins.nvim-cmp
 - vimPlugins.nvim-code-action-menu
 - vimPlugins.nvim-cokeline
 - vimPlugins.nvim-colorizer-lua
@@ -764,6 +783,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.nvim-navbuddy
 - vimPlugins.nvim-navic
 - vimPlugins.nvim-neoclip-lua
+- vimPlugins.nvim-nio
 - vimPlugins.nvim-nonicons
 - vimPlugins.nvim-notify
 - vimPlugins.nvim-nu
@@ -1125,6 +1145,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.plantuml-previewer-vim
 - vimPlugins.plantuml-syntax
 - vimPlugins.playground
+- vimPlugins.plenary-nvim
 - vimPlugins.poimandres-nvim
 - vimPlugins.pony-vim-syntax
 - vimPlugins.popfix
@@ -1161,6 +1182,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.remember-nvim
 - vimPlugins.renamer-nvim
 - vimPlugins.replacer-nvim
+- vimPlugins.rest-nvim
 - vimPlugins.restore-view-vim
 - vimPlugins.riv-vim
 - vimPlugins.rnvimr
@@ -1172,6 +1194,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.rtorrent-syntax-file
 - vimPlugins.rust-tools-nvim
 - vimPlugins.rust-vim
+- vimPlugins.rustaceanvim
 - vimPlugins.sad-vim
 - vimPlugins.salt-vim
 - vimPlugins.samodostal-image-nvim
@@ -1232,6 +1255,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.substrata-nvim
 - vimPlugins.supertab
 - vimPlugins.surround-nvim
+- vimPlugins.sved
 - vimPlugins.swayconfig-vim
 - vimPlugins.swift-vim
 - vimPlugins.switch-vim
@@ -1266,7 +1290,9 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.telescope-github-nvim
 - vimPlugins.telescope-live-grep-args-nvim
 - vimPlugins.telescope-lsp-handlers-nvim
+- vimPlugins.telescope-manix
 - vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
 - vimPlugins.telescope-project-nvim
 - vimPlugins.telescope-sg
 - vimPlugins.telescope-symbols-nvim
@@ -1326,6 +1352,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.unite-vim
 - vimPlugins.urlview-nvim
 - vimPlugins.utl-vim
+- vimPlugins.vCoolor-vim
 - vimPlugins.vader-vim
 - vimPlugins.venn-nvim
 - vimPlugins.verilog_systemverilog-vim
@@ -1700,6 +1727,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.vim-terraform-completion
 - vimPlugins.vim-test
 - vimPlugins.vim-textobj-comment
+- vimPlugins.vim-textobj-entire
 - vimPlugins.vim-textobj-function
 - vimPlugins.vim-textobj-haskell
 - vimPlugins.vim-textobj-multiblock
@@ -1749,6 +1777,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.vim2nix
 - vimPlugins.vim9-stargate
 - vimPlugins.vim_current_word
+- vimPlugins.vimacs
 - vimPlugins.vimade
 - vimPlugins.vimagit
 - vimPlugins.vimelette
@@ -1756,6 +1785,7 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.vimoutliner
 - vimPlugins.vimpreviewpandoc
 - vimPlugins.vimproc-vim
+- vimPlugins.vimsence
 - vimPlugins.vimshell-vim
 - vimPlugins.vimspector
 - vimPlugins.vimtex
@@ -1802,3 +1832,4 @@ Result of `nixpkgs-review pr 313725` run on aarch64-linux [1](https://github.com
 - vimPlugins.zoomwintab-vim
 - vimPlugins.zoxide-vim
 - vimPluginsUpdater
+- vimacs

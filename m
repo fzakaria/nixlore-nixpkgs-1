@@ -1,47 +1,140 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stalwart-mail: package und use upstream systemd unit
-Date: Wed, 22 May 2024 10:24:54 +0000
-Message-ID: <313634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/stalwart-mail: use upstream systemd unit
+Date: Wed, 22 May 2024 10:24:55 +0000
+Message-ID: <313634.patch.dfa130e828fc@nixpkgs.nixlore.dev>
+In-Reply-To: <313634@nixpkgs.nixlore.dev>
+References: <313634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313634/commits/dfa130e828fc1612621802c83618685a5b6dfe92
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/stalwart-mail.nix | 111 +++++++++---------
+ 1 file changed, 54 insertions(+), 57 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313634
-base-commit: 7eafeb43fc81defd0b88b6d305bcf8bb9c998d27
+diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
+index 477660e454b8..6a0725f32808 100644
+--- a/nixos/modules/services/mail/stalwart-mail.nix
++++ b/nixos/modules/services/mail/stalwart-mail.nix
+@@ -76,63 +76,60 @@ in {
+       };
+     };
+ 
+-    systemd.services.stalwart-mail = {
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "local-fs.target" "network.target" ];
+-
+-      preStart = if useLegacyStorage then ''
+-        mkdir -p ${dataDir}/{queue,reports,data/blobs}
+-      '' else ''
+-        mkdir -p ${dataDir}/{queue,reports,db}
+-      '';
+-
+-      serviceConfig = {
+-        ExecStart =
+-          "${cfg.package}/bin/stalwart-mail --config=${configFile}";
+-
+-        # Base from template resources/systemd/stalwart-mail.service
+-        Type = "simple";
+-        LimitNOFILE = 65536;
+-        KillMode = "process";
+-        KillSignal = "SIGINT";
+-        Restart = "on-failure";
+-        RestartSec = 5;
+-        StandardOutput = "journal";
+-        StandardError = "journal";
+-        SyslogIdentifier = "stalwart-mail";
+-
+-        User = "stalwart-mail";
+-        Group = "stalwart-mail";
+-        StateDirectory = "stalwart-mail";
+-
+-        # Bind standard privileged ports
+-        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+-        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+-
+-        # Hardening
+-        DeviceAllow = [ "" ];
+-        LockPersonality = true;
+-        MemoryDenyWriteExecute = true;
+-        PrivateDevices = true;
+-        PrivateUsers = false;  # incompatible with CAP_NET_BIND_SERVICE
+-        ProcSubset = "pid";
+-        PrivateTmp = true;
+-        ProtectClock = true;
+-        ProtectControlGroups = true;
+-        ProtectHome = true;
+-        ProtectHostname = true;
+-        ProtectKernelLogs = true;
+-        ProtectKernelModules = true;
+-        ProtectKernelTunables = true;
+-        ProtectProc = "invisible";
+-        ProtectSystem = "strict";
+-        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
+-        RestrictNamespaces = true;
+-        RestrictRealtime = true;
+-        RestrictSUIDSGID = true;
+-        SystemCallArchitectures = "native";
+-        SystemCallFilter = [ "@system-service" "~@privileged" ];
+-        UMask = "0077";
++    systemd = {
++      packages = [ cfg.package ];
++      services.stalwart-mail = {
++        wantedBy = [ "multi-user.target" ];
++        after = [ "local-fs.target" "network.target" ];
++        preStart = if useLegacyStorage then ''
++          mkdir -p ${dataDir}/{queue,reports,data/blobs}
++        '' else ''
++          mkdir -p ${dataDir}/{queue,reports,db}
++        '';
++        serviceConfig = {
++          ExecStart = [
++            ""
++            "${cfg.package}/bin/stalwart-mail --config=${configFile}"
++          ];
++
++          StandardOutput = "journal";
++          StandardError = "journal";
++
++          StateDirectory = "stalwart-mail";
++
++          # Bind standard privileged ports
++          AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
++          CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
++
++          # Hardening
++          DeviceAllow = [ "" ];
++          LockPersonality = true;
++          MemoryDenyWriteExecute = true;
++          PrivateDevices = true;
++          PrivateUsers = false;  # incompatible with CAP_NET_BIND_SERVICE
++          ProcSubset = "pid";
++          PrivateTmp = true;
++          ProtectClock = true;
++          ProtectControlGroups = true;
++          ProtectHome = true;
++          ProtectHostname = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = true;
++          ProtectKernelTunables = true;
++          ProtectProc = "invisible";
++          ProtectSystem = "strict";
++          RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          SystemCallArchitectures = "native";
++          SystemCallFilter = [ "@system-service" "~@privileged" ];
++          UMask = "0077";
++        };
++        unitConfig.ConditionPathExists = [
++          ""
++          "${configFile}"
++        ];
+       };
+     };
+ 

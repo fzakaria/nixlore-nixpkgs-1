@@ -1,17 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frequest: fix desktop icon name
-Date: Wed, 22 May 2024 12:32:29 +0000
-Message-ID: <312920.r2071055502@nixpkgs.nixlore.dev>
-In-Reply-To: <312920@nixpkgs.nixlore.dev>
-References: <312920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.netbox-documents: init at 0.7.0; python311Packages.drf-extra-fields: init at 3.7.0
+Date: Wed, 22 May 2024 12:40:40 +0000
+Message-ID: <312866.rc1609878267@nixpkgs.nixlore.dev>
+In-Reply-To: <312866.patch.75cedf7fb09d@nixpkgs.nixlore.dev>
+References: <312866@nixpkgs.nixlore.dev> <312866.patch.75cedf7fb09d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312920#pullrequestreview-2071055502
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312866#discussion_r1609878267
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/drf-extra-fields/default.nix b/pkgs/development/python-modules/drf-extra-fields/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "drf-extra-fields";
+> +  version = "3.7.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+How about using `fetchFromGitHub`? Using it makes it easier to track changes in the source code.

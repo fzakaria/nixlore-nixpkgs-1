@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxqt.{qtermwidget,qterminal}: 1.4.0 -> 2.0.0
-Date: Wed, 22 May 2024 12:33:26 +0000
-Message-ID: <313122.merged.1716381206@nixpkgs.nixlore.dev>
-In-Reply-To: <313122@nixpkgs.nixlore.dev>
-References: <313122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.sfepy: 2023.1 -> 2024.1
+Date: Wed, 22 May 2024 12:33:36 +0000
+Message-ID: <313314.c2124681193@nixpkgs.nixlore.dev>
+In-Reply-To: <313314@nixpkgs.nixlore.dev>
+References: <313314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313122
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313314#issuecomment-2124681193
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e393de829c248c7b6adb00ea49a40eed02c4ef26.
+> I'm waiting for the CI.
+
+Looks like everything is fine CI wise.

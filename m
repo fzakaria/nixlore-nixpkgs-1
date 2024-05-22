@@ -1,57 +1,100 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CoreFoundation: apply hook to correct platform
-Date: Wed, 22 May 2024 20:16:39 +0000
-Message-ID: <313773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CoreFoundation: apply hook to correct platform
+Date: Wed, 22 May 2024 20:16:40 +0000
+Message-ID: <313773.patch.57b36ea5c83a@nixpkgs.nixlore.dev>
+In-Reply-To: <313773@nixpkgs.nixlore.dev>
+References: <313773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313773/commits/57b36ea5c83a1841b174ec6cd5e423439fe9d7a0
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-> Cross-compiling from darwin to linux is broken if the derivation includes CoreFoundation somewhere in its (native) input deps. This change makes the cf-setup-hook aware of its platform role, replacing NIX_LDFLAGS with NIX_LDFLAGS_FOR_BUILD when necessary.
->
-> Fixes https://github.com/NixOS/nixpkgs/issues/278348 in `23.11` without getting rid of the hook in case anyone was relying on it.
->
-> In `unstable` we probably want to get rid of the hook entirely. See #284629.
-
-This was already merged into `23.11` a few months back as #284706, with the plan to remove the CoreFoundation hook entirely by `24.05` in #284629.
-
-Unfortunately #284629 didn't make it into 24.05, so this is now a regression. This PR is cherry-picked from `23.11`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../darwin/apple-sdk-11.0/apple_sdk.nix            |  5 ++++-
+ .../darwin/apple-sdk-11.0/cf-setup-hook.sh         | 14 +++++++++++---
+ pkgs/os-specific/darwin/apple-sdk/cf-setup-hook.sh | 14 +++++++++++---
+ pkgs/os-specific/darwin/apple-sdk/default.nix      |  5 ++++-
+ 4 files changed, 30 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313773
-base-commit: 3c80acabe4eef35d8662733c7e058907fa33a65d
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
+index fdc3bd45e55e..1ff9acde4d7f 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
+@@ -215,7 +215,10 @@ in rec {
+     # Overrides for framework derivations.
+     overrides = super: {
+       CoreFoundation = lib.overrideDerivation super.CoreFoundation (drv: {
+-        setupHook = ./cf-setup-hook.sh;
++        setupHooks = [
++          ../../../build-support/setup-hooks/role.bash
++          ./cf-setup-hook.sh
++        ];
+       });
+ 
+       # This framework doesn't exist in newer SDKs (somewhere around 10.13), but
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh b/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh
+index b64eb95f2ded..c4cb04420275 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh
+@@ -1,6 +1,14 @@
+ forceLinkCoreFoundationFramework() {
+-  NIX_CFLAGS_COMPILE="-F@out@/Library/Frameworks${NIX_CFLAGS_COMPILE:+ }${NIX_CFLAGS_COMPILE-}"
+-  NIX_LDFLAGS+=" @out@/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd"
++  local role_post
++  getHostRole
++
++  local cflags_compile_role_var="NIX_CFLAGS_COMPILE${role_post}"
++  local cflags_compile_role="${!cflags_compile_role_var-}"
++  export NIX_CFLAGS_COMPILE${role_post}="-F@out@/Library/Frameworks${cflags_compile_role:+ $cflags_compile_role}"
++
++  local ldflags_role_var="NIX_LDFLAGS${role_post}"
++  local ldflags_role="${!ldflags_role_var-}"
++  export NIX_LDFLAGS${role_post}+="${ldflags_role:+ }@out@/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd"
+ }
+ 
+-preConfigureHooks+=(forceLinkCoreFoundationFramework)
++forceLinkCoreFoundationFramework
+diff --git a/pkgs/os-specific/darwin/apple-sdk/cf-setup-hook.sh b/pkgs/os-specific/darwin/apple-sdk/cf-setup-hook.sh
+index 5d0f58f48b48..9ff99e58c4c4 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/cf-setup-hook.sh
++++ b/pkgs/os-specific/darwin/apple-sdk/cf-setup-hook.sh
+@@ -1,9 +1,17 @@
+ linkSystemCoreFoundationFramework() {
+-  NIX_CFLAGS_COMPILE="-F@out@/Library/Frameworks${NIX_CFLAGS_COMPILE:+ }${NIX_CFLAGS_COMPILE-}"
++  local role_post
++  getHostRole
++
++  local cflags_compile_role_var="NIX_CFLAGS_COMPILE${role_post}"
++  local cflags_compile_role="${!cflags_compile_role_var-}"
++  export NIX_CFLAGS_COMPILE${role_post}="-F@out@/Library/Frameworks${cflags_compile_role:+ $cflags_compile_role}"
++
+   # gross! many symbols (such as _OBJC_CLASS_$_NSArray) are defined in system CF, but not
+   # in the opensource release
+   # if the package needs private headers, we assume they also want to link with system CF
+-  NIX_LDFLAGS+=" @out@/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd"
++  local ldflags_role_var="NIX_LDFLAGS${role_post}"
++  local ldflags_role="${!ldflags_role_var-}"
++  export NIX_LDFLAGS${role_post}+="${ldflags_role:+ }@out@/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd"
+ }
+ 
+-preConfigureHooks+=(linkSystemCoreFoundationFramework)
++linkSystemCoreFoundationFramework
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index a3d1df0867a9..65d691da9af6 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -277,7 +277,10 @@ in rec {
+     });
+ 
+     CoreFoundation = lib.overrideDerivation super.CoreFoundation (drv: {
+-      setupHook = ./cf-setup-hook.sh;
++      setupHooks = [
++        ../../../build-support/setup-hooks/role.bash
++        ./cf-setup-hook.sh
++      ];
+     });
+ 
+     CoreMedia = lib.overrideDerivation super.CoreMedia (drv: {

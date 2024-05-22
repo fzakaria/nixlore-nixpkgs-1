@@ -1,15 +1,17 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] linuxKernel.kernels.linux_zen: 6.8.6-zen1 -> 6.9.1-zen1 ; linuxKernel.kernels.linux_lqx: 6.8.6-lqx2 -> 6.8.10-lqx1
-Date: Wed, 22 May 2024 15:24:12 +0000
-Message-ID: <313491.c2125078673@nixpkgs.nixlore.dev>
-In-Reply-To: <313491@nixpkgs.nixlore.dev>
-References: <313491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pypdf: 4.1.0 -> 4.2.0
+Date: Wed, 22 May 2024 15:36:18 +0000
+Message-ID: <313482.r2071646139@nixpkgs.nixlore.dev>
+In-Reply-To: <313482@nixpkgs.nixlore.dev>
+References: <313482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313491#issuecomment-2125078673
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313482#pullrequestreview-2071646139
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. What about you @thiagokokada?
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

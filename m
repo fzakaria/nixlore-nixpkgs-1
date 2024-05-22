@@ -1,15 +1,27 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] eduke32: migrate to pkgs/by-name, format with nixfmt-rfc-style, 0-unstable-2024-02-17 -> 0-unstable-2024-07-26, add ion fury and fix wrappers
-Date: Wed, 22 May 2024 11:18:39 +0000
-Message-ID: <311494.r2070901692@nixpkgs.nixlore.dev>
-In-Reply-To: <311494@nixpkgs.nixlore.dev>
-References: <311494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-butler: init at 0.11.7
+Date: Wed, 22 May 2024 11:29:12 +0000
+Message-ID: <311361.rc1609784800@nixpkgs.nixlore.dev>
+In-Reply-To: <311361.rc1609610755@nixpkgs.nixlore.dev>
+References: <311361@nixpkgs.nixlore.dev> <311361.rc1609610755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311494#pullrequestreview-2070901692
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311361#discussion_r1609784800
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/gi/git-butler/package.nix b/pkgs/by-name/gi/git-butler/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  pname = "git-butler";
+> +  version = "0.11.7";
+> +  build_version = "889";
+> +
+> +  src = {
+> +    x86_64-darwin = fetchurl {
+> +      url =
+> +        "https://releases.gitbutler.com/releases/release/${version}-${build_version}/macos/x86_64/GitButler_${version}_x64.dmg";
+
+I've updated the PR. I've made a mix between the two methods. Lets see what's happening next :+1:

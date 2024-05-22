@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bolives-hax" <bolives-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 125.0.6422.60-1 -> 125.0.6422.76-1
-Date: Wed, 22 May 2024 16:31:40 +0000
-Message-ID: <313694.c2125243420@nixpkgs.nixlore.dev>
-In-Reply-To: <313694@nixpkgs.nixlore.dev>
-References: <313694@nixpkgs.nixlore.dev>
+Subject: Re: dovecot2 can't run with various memory allocators that aren't libc
+Date: Wed, 22 May 2024 16:31:46 +0000
+Message-ID: <313721.c2125243693@nixpkgs.nixlore.dev>
+In-Reply-To: <313721@nixpkgs.nixlore.dev>
+References: <313721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313694#issuecomment-2125243420
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313721#issuecomment-2125243693
+X-GitHub-Login: bolives-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+since this is partially the fault of dovecot2 I will mention the issue on their mailinglist as well

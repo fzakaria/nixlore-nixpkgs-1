@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skjold: 0.6.1 -> 0.6.2
-Date: Wed, 22 May 2024 12:12:09 +0000
-Message-ID: <313662.c2124641207@nixpkgs.nixlore.dev>
-In-Reply-To: <313662@nixpkgs.nixlore.dev>
-References: <313662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages: format with nixfmt
+Date: Wed, 22 May 2024 12:12:29 +0000
+Message-ID: <313628.c2124641774@nixpkgs.nixlore.dev>
+In-Reply-To: <313628@nixpkgs.nixlore.dev>
+References: <313628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313662#issuecomment-2124641207
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313628#issuecomment-2124641774
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- skjold
-- skjold.dist
+A concrete but minor problem is that because https://github.com/NixOS/nixfmt/pull/201 (and potentially more like that) isn't merged yet (and more cases could exist), not all empty lines are preserved as the RFC specified. So formatting with the current version "loses" a bit of information

@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyproxy: 1.11.1 -> 1.11.2
-Date: Wed, 22 May 2024 13:17:58 +0000
-Message-ID: <313449.merged.1716383878@nixpkgs.nixlore.dev>
-In-Reply-To: <313449@nixpkgs.nixlore.dev>
-References: <313449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] xtensor & xsimd updates
+Date: Wed, 22 May 2024 13:18:12 +0000
+Message-ID: <313306.c2124778586@nixpkgs.nixlore.dev>
+In-Reply-To: <313306@nixpkgs.nixlore.dev>
+References: <313306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313449
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313306#issuecomment-2124778586
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d0adb4dac7ec7c14d7c87d1c47aa7ff526da253.
+I checked this change upon master at https://github.com/NixOS/nixpkgs/pull/312745, and CI is even green for x86_64-linux . I feel comfortable to let this cook in `staging`.

@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] raycast: remove `with lib;` from meta; raycast: sort meta; raycast: refactor license in meta; raycast: format with nixfmt-rfc-style; raycast: 1.74.1 -> 1.75.1
-Date: Wed, 22 May 2024 21:27:31 +0000
-Message-ID: <313685.merged.1716413251@nixpkgs.nixlore.dev>
-In-Reply-To: <313685@nixpkgs.nixlore.dev>
-References: <313685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pywlroots: 0.16.8 -> 0.17.0, python3Packages.qtile: 0.25.0 -> 0.26.0, python3Packages.qtile-extras: 0.25.0 -> 0.26.0
+Date: Wed, 22 May 2024 21:28:06 +0000
+Message-ID: <313604.c2125784072@nixpkgs.nixlore.dev>
+In-Reply-To: <313604@nixpkgs.nixlore.dev>
+References: <313604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313685
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313604#issuecomment-2125784072
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 519d61974f8a36a1d7cd2ac8779b411264fdc201.
+@ofborg build qtile-unwrapped.passthru.tests

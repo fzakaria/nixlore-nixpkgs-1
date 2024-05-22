@@ -1,15 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-meta: 1.18.4 -> 1.18.5
-Date: Wed, 22 May 2024 17:41:59 +0000
-Message-ID: <312652.merged.1716399719@nixpkgs.nixlore.dev>
-In-Reply-To: <312652@nixpkgs.nixlore.dev>
-References: <312652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulsar: 1.114.0 -> 1.117.0
+Date: Wed, 22 May 2024 17:46:10 +0000
+Message-ID: <312720.r2071946921@nixpkgs.nixlore.dev>
+In-Reply-To: <312720@nixpkgs.nixlore.dev>
+References: <312720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312720#pullrequestreview-2071946921
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 372f1a521e61382921c760d8eb18eca4f7351c1c.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

@@ -1,27 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: enable single-binary build on FreeBSD
-Date: Wed, 22 May 2024 09:25:49 +0000
-Message-ID: <313517.rc1609615649@nixpkgs.nixlore.dev>
-In-Reply-To: <313517.patch.52fd0f93dfff@nixpkgs.nixlore.dev>
-References: <313517@nixpkgs.nixlore.dev> <313517.patch.52fd0f93dfff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minetest: add update script
+Date: Wed, 22 May 2024 09:28:37 +0000
+Message-ID: <313091.rc1609619721@nixpkgs.nixlore.dev>
+In-Reply-To: <313091.patch.3907a5667373@nixpkgs.nixlore.dev>
+References: <313091@nixpkgs.nixlore.dev> <313091.patch.3907a5667373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313517#discussion_r1609615649
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313091#discussion_r1609619721
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -42,6 +42,12 @@ stdenv.mkDerivation rec {
-> [...]
->      # https://lists.gnu.org/archive/html/bug-coreutils/2024-03/msg00089.html
->      ./fix-test-failure-musl.patch
-> +  ] ++ [
-> +    # https://lists.gnu.org/archive/html/bug-coreutils/2024-05/msg00037.html
-> +    # This is not precisely the patch provided - this is a diff of the Makefile.in
-> +    # after the patch was applied and autoreconf was run, since adding autoreconf
-> +    # here causes infinite recursion.
-> +    ./fix-mix-flags-deps-libintl.patch
+> diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+> @@ -128,6 +129,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      mv $out/minetest.app $out/Applications
+>    '';
+>  
+> +  passthru.updateScript = gitUpdater {
+> +    ignoredVersions = "^[^.]+$|.*-android$";
+> +  };
 
-Unconditional patches usually go before conditional ones.
+Does this actually work with fetchFromGitHub? I think it needs an `url` parameter

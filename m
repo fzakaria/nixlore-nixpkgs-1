@@ -1,24 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Wed, 22 May 2024 14:52:19 +0000
-Message-ID: <313539.rc1610145620@nixpkgs.nixlore.dev>
-In-Reply-To: <313539.rc1610138972@nixpkgs.nixlore.dev>
-References: <313539@nixpkgs.nixlore.dev> <313539.rc1610138972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nexus: 3.52.0-01 -> 3.68.1-02
+Date: Wed, 22 May 2024 14:53:26 +0000
+Message-ID: <313141.r2071524517@nixpkgs.nixlore.dev>
+In-Reply-To: <313141@nixpkgs.nixlore.dev>
+References: <313141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610145620
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313141#pullrequestreview-2071524517
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-> @@ -64,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    meta = {
-> +    # Zig does not support Apple Silicon on Linux yet.
-> +    # Ref: https://github.com/ziglang/zig/issues/16331
-> +    broken = stdenv.isLinux && targetPlatform.isAppleSilicon;
+Approved.
 
-That is true but I don't see how we could determine the package is broken and the model is generic but being built on Apple Silicon. I mostly did it as a placeholder for writing a patch that makes Zig working on Apple Silicon and to test the `isAppleSilicon` attribute.
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepalived: 2.2.8 -> 2.3.0
-Date: Wed, 22 May 2024 13:29:20 +0000
-Message-ID: <313679.patch.d65713d7a6ca@nixpkgs.nixlore.dev>
-In-Reply-To: <313679@nixpkgs.nixlore.dev>
-References: <313679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: package und use upstream systemd unit
+Date: Wed, 22 May 2024 13:29:54 +0000
+Message-ID: <313634.rc1609960417@nixpkgs.nixlore.dev>
+In-Reply-To: <313634.patch.336232debdc9@nixpkgs.nixlore.dev>
+References: <313634@nixpkgs.nixlore.dev> <313634.patch.336232debdc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313679/commits/d65713d7a6ca0c30ad53238b45e805c4b5c92126
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313634#discussion_r1609960417
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/keepalived/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
+> @@ -73,61 +73,56 @@ in {
+> [...]
+> +            ""
+> +            "${cfg.package}/bin/stalwart-mail --config=${configFile}"
+> +          ];
+> +
+> +          StandardOutput = "journal";
+> +          StandardError = "journal";
+> +
+> +          DynamicUser = true;
 
-diff --git a/pkgs/tools/networking/keepalived/default.nix b/pkgs/tools/networking/keepalived/default.nix
-index 80059a664549..9ffa8d1ee09e 100644
---- a/pkgs/tools/networking/keepalived/default.nix
-+++ b/pkgs/tools/networking/keepalived/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "keepalived";
--  version = "2.2.8";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "acassen";
-     repo = "keepalived";
-     rev = "v${version}";
--    sha256 = "sha256-QkebGQCYE4ccUvcxKG3qQ4wqC+RzxGHim8kgHQbIr5Q=";
-+    sha256 = "sha256-FAmHhMBCG9sezCfp+WvY1klta2BvnGjztQ87arvJTE0=";
-   };
- 
-   buildInputs = [
+Running a service that stores a none negligible amount of data on disk as DynamicUser, is usually not a great idea. It takes longer to start the service and also when the service is stopped, the owner of the files is obfuscated.

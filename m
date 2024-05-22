@@ -1,26 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CoinMP: backport build fixes for musl-libc
-Date: Wed, 22 May 2024 12:25:44 +0000
-Message-ID: <313603.rc1609857322@nixpkgs.nixlore.dev>
-In-Reply-To: <313603.rc1609852490@nixpkgs.nixlore.dev>
-References: <313603@nixpkgs.nixlore.dev> <313603.rc1609852490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydy: fix build
+Date: Wed, 22 May 2024 12:26:13 +0000
+Message-ID: <313627.merged.1716380773@nixpkgs.nixlore.dev>
+In-Reply-To: <313627@nixpkgs.nixlore.dev>
+References: <313627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313603#discussion_r1609857322
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313627
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/CoinMP/default.nix b/pkgs/development/libraries/CoinMP/default.nix
-> @@ -9,6 +9,18 @@ stdenv.mkDerivation rec {
->      sha256 = "13d3j1sdcjzpijp4qks3n0zibk649ac3hhv88hkk8ffxrc6gnn9l";
->    };
->  
-> +  patches = [
-> +    # backport build fixes for pkgsMusl.CoinMP
-> +    # https://github.com/coin-or/Clp/commit/b637e1d633425ae21ec041bf7f9e06f56b741de0
-> +    ./0001-change-more-reinterpret_cast-from-NULL-to-C-cast-see.patch
-> +    # https://github.com/coin-or/Clp/commit/e749fe6b11a9patches/OpenMP/g006d744af2ca2691220862e3a59
-
-Fixed
+Merged into master as 0d374f621c985dfe38b305e77db74ebf5dcfac2b.

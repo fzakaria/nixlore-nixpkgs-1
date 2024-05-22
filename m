@@ -1,13 +1,13 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-butler: init at 0.11.7
-Date: Wed, 22 May 2024 09:39:57 +0000
-Message-ID: <311361.rc1609635940@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 09:41:40 +0000
+Message-ID: <311361.rc1609638532@nixpkgs.nixlore.dev>
 In-Reply-To: <311361.rc1609610755@nixpkgs.nixlore.dev>
 References: <311361@nixpkgs.nixlore.dev> <311361.rc1609610755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311361#discussion_r1609635940
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311361#discussion_r1609638532
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      url =
 > +        "https://releases.gitbutler.com/releases/release/${version}-${build_version}/macos/x86_64/GitButler_${version}_x64.dmg";
 
-Something like [this](https://github.com/NixOS/nixpkgs/blob/a2ab4d5ae9cbda096b021273eb9faefbf0065e5e/pkgs/by-name/av/avr-sim/package.nix#L24)
-
-[Archiving the page](https://web.archive.org/save) on the internet archive will provide a fallback if the gitbutler site should go down at some point.
+oh ok, I haven't seen this kind of pattern before. Updating right away

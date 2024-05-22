@@ -1,35 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.chromadb: limit platform support
-Date: Wed, 22 May 2024 12:20:42 +0000
-Message-ID: <313665.patch.b3f2b745c4e8@nixpkgs.nixlore.dev>
-In-Reply-To: <313665@nixpkgs.nixlore.dev>
-References: <313665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gale: init at 0.4.0
+Date: Wed, 22 May 2024 12:21:39 +0000
+Message-ID: <313653.rc1609851695@nixpkgs.nixlore.dev>
+In-Reply-To: <313653.patch.aea7d962d24e@nixpkgs.nixlore.dev>
+References: <313653@nixpkgs.nixlore.dev> <313653.patch.aea7d962d24e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313665/commits/b3f2b745c4e8ef8c04a4c707ab7152bf42c54738
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313653#discussion_r1609851695
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chromadb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/games/gale/default.nix b/pkgs/games/gale/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  version = "0.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner =  "Kesomannen";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-yo/Mcvrt/Kn1Zlz7lbL3n7eyT2L9dJA5PTGgWLuxJ9M=";
+> +  };
 
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 471b6111a93d..ed4c8d541a14 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -150,10 +150,11 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "The AI-native open-source embedding database";
--    mainProgram = "chroma";
-     homepage = "https://github.com/chroma-core/chroma";
-     changelog = "https://github.com/chroma-core/chroma/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "chroma";
-+    broken = stdenv.isLinux && stdenv.isAarch64;
-   };
- }
+```suggestion
+buildNpmPackage (finalAttrs: {
+
+  pname = "gale";
+  version = "0.4.0";
+
+  src = fetchFromGitHub {
+    owner = "Kesomannen";
+    repo = "${finalAttrs.pname}";
+    rev = "${finalAttrs.version}";
+    sha256 = "sha256-yo/Mcvrt/Kn1Zlz7lbL3n7eyT2L9dJA5PTGgWLuxJ9M=";
+  };
+```
+
+`rec` is apparently old-hat and `finalAttrs` is the future. [The manual shows otherwise for buildNpmPackage](https://nixos.org/manual/nixpkgs/unstable/#javascript-tool-specific), but this is a suggestion I always see in PRs.

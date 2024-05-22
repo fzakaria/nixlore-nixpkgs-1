@@ -1,49 +1,84 @@
-From: "crayor1" <crayor1@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Rebenstorf?= <joerg.rebenstorf@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autofs: 5.1.6 -> 5.1.9
-Date: Wed, 22 May 2024 12:39:45 +0000
-Message-ID: <313668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autofs: 5.1.6 -> 5.1.9
+Date: Wed, 22 May 2024 12:39:46 +0000
+Message-ID: <313668.patch.c88d8fe33471@nixpkgs.nixlore.dev>
+In-Reply-To: <313668@nixpkgs.nixlore.dev>
+References: <313668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313668/commits/c88d8fe3347138791660799bd4e3565710b521f0
 X-GitHub-Login: crayor1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The `CHANGELOG` file is included in the sources [archive](https://mirrors.edge.kernel.org/pub/linux/daemons/autofs/v5/autofs-5.1.9.tar.xz).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/autofs/default.nix | 28 ++++++++++++-----------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313668
-base-commit: 49ee1236deb8b7766e0968ff90efc5f08cf15e23
+diff --git a/pkgs/os-specific/linux/autofs/default.nix b/pkgs/os-specific/linux/autofs/default.nix
+index db0e7b48383f..d308ba6594e2 100644
+--- a/pkgs/os-specific/linux/autofs/default.nix
++++ b/pkgs/os-specific/linux/autofs/default.nix
+@@ -1,28 +1,33 @@
+ { lib, stdenv, fetchurl, flex, bison, linuxHeaders, libtirpc, mount, umount, nfs-utils, e2fsprogs
+-, libxml2, libkrb5, kmod, openldap, sssd, cyrus_sasl, openssl, rpcsvc-proto
++, libxml2, libkrb5, kmod, openldap, sssd, cyrus_sasl, openssl, rpcsvc-proto, pkgconf
+ , fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.1.6";
++  version = "5.1.9";
+   pname = "autofs";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/daemons/autofs/v5/autofs-${version}.tar.xz";
+-    sha256 = "1vya21mb4izj3khcr3flibv7xc15vvx2v0rjfk5yd31qnzcy7pnx";
++    sha256 = "sha256-h+avagN5S5Ri6lGXgeUOfSO198ks1Z4RQshdJJOzwks=";
+   };
+-
+   patches = [
+-    # glibc 2.34 compat
+     (fetchpatch {
+-      url = "https://src.fedoraproject.org/rpms/autofs/raw/cc745af5e42396d540d5b3b92fae486e232bf6bd/f/autofs-5.1.7-use-default-stack-size-for-threads.patch";
+-      sha256 = "sha256-6ETDFbW7EhHR03xFWF+6OJBgn9NX3WW3bGhTNGodaOc=";
+-      excludes = [ "CHANGELOG" ];
++      url = "mirror://kernel/linux/daemons/autofs/v5/patches-5.2.0/autofs-5.1.9-update-configure.patch";
++      hash = "sha256-BomhNw+lMHcgs5gQlzapZ6p/Ji3gJUVkrLpZssBmwbg=";
++    })
++    (fetchpatch {
++      url = "mirror://kernel/linux/daemons/autofs/v5/patches-5.2.0/autofs-5.1.9-fix-ldap_parse_page_control-check.patch";
++      hash = "sha256-W757LU9r9kuzLeThif2a1olRtxNrJy5suemLS7yfbIU=";
++    })
++   (fetchpatch {
++      url = "mirror://kernel/linux/daemons/autofs/v5/patches-5.2.0/autofs-5.1.9-fix-crash-in-make_options_string.patch";
++      hash = "sha256-YjTdJ50iNhJ2UjFdrKYEFNt04z0PfmElbFa4GuSskLA=";
+     })
+   ];
+ 
+   preConfigure = ''
+-    configureFlags="--enable-force-shutdown --enable-ignore-busy --with-path=$PATH"
++    configureFlags="--enable-force-shutdown --enable-ignore-busy --with-path=$PATH --with-libtirpc"
+     export sssldir="${sssd}/lib/sssd/modules"
+     export HAVE_SSS_AUTOFS=1
+ 
+@@ -37,9 +42,6 @@ stdenv.mkDerivation rec {
+     unset STRIP # Makefile.rules defines a usable STRIP only without the env var.
+   '';
+ 
+-  # configure script is not finding the right path
+-  env.NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
+-
+   installPhase = ''
+     make install SUBDIRS="lib daemon modules man" # all but samples
+     #make install SUBDIRS="samples" # impure!
+@@ -48,7 +50,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ linuxHeaders libtirpc libxml2 libkrb5 kmod openldap sssd
+                   openssl cyrus_sasl rpcsvc-proto ];
+ 
+-  nativeBuildInputs = [ flex bison ];
++  nativeBuildInputs = [ flex bison pkgconf ];
+ 
+   meta = {
+     description = "Kernel-based automounter";

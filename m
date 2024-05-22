@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
-Date: Wed, 22 May 2024 17:53:54 +0000
-Message-ID: <313440.c2125425398@nixpkgs.nixlore.dev>
-In-Reply-To: <313440@nixpkgs.nixlore.dev>
-References: <313440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.9.5 -> 0.10.0
+Date: Wed, 22 May 2024 17:58:56 +0000
+Message-ID: <313547.c2125433282@nixpkgs.nixlore.dev>
+In-Reply-To: <313547@nixpkgs.nixlore.dev>
+References: <313547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2125425398
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313547#issuecomment-2125433282
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For people running into this issue: it only happens on the mainline kernel, it doesn't with xanmod, and reportedly zen.
+https://github.com/NixOS/nixpkgs/pull/313725

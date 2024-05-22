@@ -1,21 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] azure-cli-extensions: update package set
-Date: Tue, 21 May 2024 18:34:15 +0000
-Message-ID: <306999.r2069350504@nixpkgs.nixlore.dev>
-In-Reply-To: <306999@nixpkgs.nixlore.dev>
-References: <306999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ringracers: init at 2.3
+Date: Wed, 22 May 2024 00:39:39 +0000
+Message-ID: <306820.c2123665893@nixpkgs.nixlore.dev>
+In-Reply-To: <306820@nixpkgs.nixlore.dev>
+References: <306820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999#pullrequestreview-2069350504
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306820#issuecomment-2123665893
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Ofborg failures seem unrelated
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Updated thanks!

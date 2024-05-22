@@ -1,49 +1,54 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <git@xaviermaso.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.telescope-emoji-nvim: init at 2022-12-08
-Date: Wed, 22 May 2024 16:47:38 +0000
-Message-ID: <313731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.telescope-emoji-nvim: init at 2022-12-08
+Date: Wed, 22 May 2024 16:47:39 +0000
+Message-ID: <313731.patch.a9ae4b4b6793@nixpkgs.nixlore.dev>
+In-Reply-To: <313731@nixpkgs.nixlore.dev>
+References: <313731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313731/commits/a9ae4b4b67939b0980b0a27555edbf1e41e65ca9
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding a VIM plugins that let users interactively search for emojis using `telescope`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313731
-base-commit: bf7e3c9e982ab4a5e15ae8023c913e154d6c02f1
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d6089e70b84d..a115470f18a8 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10593,6 +10593,18 @@ final: prev:
+     meta.homepage = "https://github.com/nvim-telescope/telescope-dap.nvim/";
+   };
+ 
++  telescope-emoji-nvim = buildVimPlugin {
++    pname = "telescope-emoji.nvim";
++    version = "2022-12-08";
++    src = fetchFromGitHub {
++      owner = "xiyaowong";
++      repo = "telescope-emoji.nvim";
++      rev = "86248d97be84a1ce83f0541500ef9edc99ea2aa1";
++      sha256 = "18m46gj68xv6basaqzbschr60sc9xzi4dx21cvnx401bk97cqpgi";
++    };
++    meta.homepage = "https://github.com/xiyaowong/telescope-emoji.nvim/";
++  };
++
+   telescope-file-browser-nvim = buildVimPlugin {
+     pname = "telescope-file-browser.nvim";
+     version = "2024-04-23";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 7637b8d34ef2..e0aafcc99f92 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -890,6 +890,7 @@ https://github.com/GustavoKatel/telescope-asynctasks.nvim/,,
+ https://github.com/nvim-telescope/telescope-cheat.nvim/,,
+ https://github.com/fannheyward/telescope-coc.nvim/,,
+ https://github.com/nvim-telescope/telescope-dap.nvim/,,
++https://github.com/xiyaowong/telescope-emoji.nvim/,HEAD,
+ https://github.com/nvim-telescope/telescope-file-browser.nvim/,,
+ https://github.com/nvim-telescope/telescope-frecency.nvim/,,
+ https://github.com/nvim-telescope/telescope-fzf-native.nvim/,,

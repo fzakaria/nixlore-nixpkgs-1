@@ -1,73 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.weconnect-mqtt: refactor
-Date: Wed, 22 May 2024 09:37:39 +0000
-Message-ID: <313620.patch.a9e84f8a8aa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.weconnect-mqtt: format with nixfmt
+Date: Wed, 22 May 2024 09:37:40 +0000
+Message-ID: <313620.patch.ce98385ced47@nixpkgs.nixlore.dev>
 In-Reply-To: <313620@nixpkgs.nixlore.dev>
 References: <313620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313620/commits/a9e84f8a8aa43ed9f972342df8501a01f95bc170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313620/commits/ce98385ced4791213d78494884dd15888e98cd77
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/weconnect-mqtt/default.nix | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ .../python-modules/weconnect-mqtt/default.nix | 41 ++++++++-----------
+ 1 file changed, 16 insertions(+), 25 deletions(-)
 
 diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-index ffbddd623a7c..10cbfb2071ce 100644
+index 10cbfb2071ce..30e5accbb3cf 100644
 --- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
 +++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-@@ -1,12 +1,13 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
+@@ -1,13 +1,14 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, paho-mqtt
 -, pytestCheckHook
+-, python-dateutil
 -, pythonOlder
- , paho-mqtt
-+, pytestCheckHook
- , python-dateutil
+-, pythonRelaxDepsHook
+-, setuptools
 -, weconnect
-+, pythonOlder
-+, pythonRelaxDepsHook
- , setuptools
-+, weconnect
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  paho-mqtt,
++  pytestCheckHook,
++  python-dateutil,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  setuptools,
++  weconnect,
  }:
  
  buildPythonPackage rec {
-@@ -33,11 +34,19 @@ buildPythonPackage rec {
+@@ -34,17 +35,11 @@ buildPythonPackage rec {
        --replace-fail "pytest-cov" ""
    '';
  
--  nativeBuildInputs = [
-+  pythonRelaxDeps = [
-+    "python-dateutil"
-+  ];
-+
-+  build-system = [
-     setuptools
-   ];
+-  pythonRelaxDeps = [
+-    "python-dateutil"
+-  ];
++  pythonRelaxDeps = [ "python-dateutil" ];
  
--  propagatedBuildInputs = [
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  dependencies = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
+ 
+   dependencies = [
      paho-mqtt
-     python-dateutil
+@@ -52,13 +47,9 @@ buildPythonPackage rec {
      weconnect
-@@ -53,10 +62,10 @@ buildPythonPackage rec {
+   ] ++ weconnect.optional-dependencies.Images;
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "weconnect_mqtt"
+-  ];
++  pythonImportsCheck = [ "weconnect_mqtt" ];
  
    meta = with lib; {
      description = "Python client that publishes data from Volkswagen WeConnect";
--    mainProgram = "weconnect-mqtt";
-     homepage = "https://github.com/tillsteinbach/WeConnect-mqtt";
-     changelog = "https://github.com/tillsteinbach/WeConnect-mqtt/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "weconnect-mqtt";
-   };
- }

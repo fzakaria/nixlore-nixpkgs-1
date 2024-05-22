@@ -1,57 +1,27 @@
-From: "loic-roux-404" <loic-roux-404@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Linux builder forced to host platform system instead of it's package variant
-Date: Wed, 22 May 2024 20:50:54 +0000
-Message-ID: <313784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber-lang: init at 0.3.1-alpha
+Date: Wed, 22 May 2024 20:55:05 +0000
+Message-ID: <313774.rc1610637068@nixpkgs.nixlore.dev>
+In-Reply-To: <313774@nixpkgs.nixlore.dev>
+References: <313774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313784
-X-GitHub-Login: loic-roux-404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313774#discussion_r1610637068
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+> diff --git a/pkgs/by-name/am/amber-lang/bash-path.patch b/pkgs/by-name/am/amber-lang/bash-path.patch
+> @@ -0,0 +1,146 @@
+> [...]
+> ++            .wait()
+> ++            .unwrap();
+> +     }
+> +
+> +     #[allow(dead_code)]
+> +     pub fn test_eval(&mut self) -> Result<String, Message> {
+> +         self.compile().map_or_else(Err, |(_, code)| {
+> +             let child = Command::new("/bin/bash")
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. On Mac Silicon, Utilizing with nix-darwin, i've the folllowing :
-
-```nix
-{
-    package = pkgs.darwin.linux-builder-x86_64;
-}
-```
-2. I always get qemu-system-aarch64 as qemu binary and then an aarch64 linux builder
-
-### Expected behavior
-- uname -a should give x86-64_linux
-- Qemu binary program in (https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/qemu-common.nix) should not be forced to hostPlatform system for this linux builder case
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@Enzime
-
-### Metadata
-
-```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.5.0, macOS 14.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.21.2`
- - nixpkgs: `/Users/loic/.nix-defexpr/channels/nixpkgs`
-```
-
----
-
-Did not find any issues related to this qemu program choice.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/313784
+Does this also not need to be changed to `/usr/bin/env`?

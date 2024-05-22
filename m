@@ -1,84 +1,66 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] fider: init at 0.21.1
-Date: Wed, 22 May 2024 15:51:58 +0000
-Message-ID: <313713.patch.ec4811e2b3de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] fider-frontend: fix playwright and esbuild
+Date: Wed, 22 May 2024 15:51:59 +0000
+Message-ID: <313713.patch.5c60e1fe207a@nixpkgs.nixlore.dev>
 In-Reply-To: <313713@nixpkgs.nixlore.dev>
 References: <313713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313713/commits/ec4811e2b3dedf9be51fad62af83243a3bdd18c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313713/commits/5c60e1fe207ae95620154ddcd28d054757cf485c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/fider/package.nix | 59 +++++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/fi/fider/package.nix
+ pkgs/by-name/fi/fider/package.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/pkgs/by-name/fi/fider/package.nix b/pkgs/by-name/fi/fider/package.nix
-new file mode 100644
-index 000000000000..6e357272792b
---- /dev/null
+index 6e357272792b..38cf86259d7d 100644
+--- a/pkgs/by-name/fi/fider/package.nix
 +++ b/pkgs/by-name/fi/fider/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  buildNpmPackage,
-+}:
-+
-+let
-+  version = "0.21.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "getfider";
-+    repo = "fider";
-+    rev = "v${version}";
-+    hash = "sha256-kxOorXlLkBpqWrYqLz0PbWePtdmBnL6tw1eE6g7H6dM=";
+@@ -4,6 +4,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   buildNpmPackage,
++  esbuild,
+ }:
+ 
+ let
+@@ -28,11 +29,35 @@ let
+     ];
+   };
+ 
++  esbuild' = esbuild.override {
++    buildGoModule = args: buildGoModule (args // rec {
++      version = "0.14.38";
++      src = fetchFromGitHub {
++        owner = "evanw";
++        repo = "esbuild";
++        rev = "v${version}";
++        hash = "sha256-rvMi1oC7qGidvi4zrm9KCMMntu6LJGVOGN6VmU2ivQE=";
++      };
++      vendorHash = "sha256-QPkBR+FscUc3jOvH7olcGUhM6OW4vxawmNJuRQxPuGs=";
++    });
 +  };
 +
-+  server = buildGoModule {
-+    inherit src version;
-+    pname = "fider-server";
+   frontend = buildNpmPackage {
+     inherit src version;
+     pname = "fider-frontend";
+ 
++    dontNpmBuild = true;
 +
-+    vendorHash = "sha256-cgUBuExQ/RTcfnWlbcCja+kF3f5CLgoQJqqJg+d5ZzA=";
-+
-+    ldflags = [
-+      "-s"
-+      "-w"
++    nativeBuildInputs = [
++      esbuild'
 +    ];
-+  };
 +
-+  frontend = buildNpmPackage {
-+    inherit src version;
-+    pname = "fider-frontend";
+     npmDepsHash = "sha256-YsWRJab/dPiZxBwvE0B3cf/L8CJpdTrOD+bWU4OSX+o=";
 +
-+    npmDepsHash = "sha256-YsWRJab/dPiZxBwvE0B3cf/L8CJpdTrOD+bWU4OSX+o=";
-+  };
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "fider";
-+  inherit version;
-+
-+  dontUnpack = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    ls -la ${server} ${frontend}
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Open platform to collect and prioritize feedback";
-+    homepage = "https://github.com/getfider/fider";
-+    license = lib.licenses.agpl3Only;
-+    mainProgram = "fider";
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+})
++    env = {
++      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = 1;
++      ESBUILD_BINARY_PATH = lib.getExe esbuild';
++    };
+   };
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {

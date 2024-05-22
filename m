@@ -1,33 +1,15 @@
-From: "V3ntus" <V3ntus@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: attribute 'inputs' missing.
-Date: Wed, 22 May 2024 13:45:57 +0000
-Message-ID: <312026.c2124841933@nixpkgs.nixlore.dev>
-In-Reply-To: <312026@nixpkgs.nixlore.dev>
-References: <312026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: build on darwin
+Date: Wed, 22 May 2024 14:08:20 +0000
+Message-ID: <311919.c2124896078@nixpkgs.nixlore.dev>
+In-Reply-To: <311919@nixpkgs.nixlore.dev>
+References: <311919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312026#issuecomment-2124841933
-X-GitHub-Login: V3ntus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311919#issuecomment-2124896078
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I had this same issue as you where I tried to pass `inputs` to `extraSpecialArgs`. This comment helped though: https://github.com/nix-community/home-manager/issues/1698#issuecomment-832545025
-
-Basically, instead of passing `inputs` broadly, just inherit the specific inputs you would like:
-```nix
-{
-	inputs = {
-		apple-fonts = { #... };
-	};
-	outputs = {self, nixpkgs, home-manager, apple-fonts, ...} @ inputs: nixosConfigurations = {
-		user = nixpkgs.lib.nixosSystem {
-			modules = [
-				home-manager.nixosModules.home-manager {
-					home-manager.extraSpecialArgs = {inherit apple-fonts;};
-				}
-			];
-		};
-	};
-}
-```
+This needs to be rebased because my PR did get merged but I will try to take a look at this as soon as I can, hopefully today or tomorrow. I've been busy and I don't have my Mac set up right now.

@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromedriver,chromium: 125.0.6422.60 -> 125.0.6422.76
-Date: Wed, 22 May 2024 13:17:03 +0000
-Message-ID: <313527.r2071170657@nixpkgs.nixlore.dev>
-In-Reply-To: <313527@nixpkgs.nixlore.dev>
-References: <313527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-cli: 1.33.3 -> 1.33.4
+Date: Wed, 22 May 2024 13:17:21 +0000
+Message-ID: <313522.c2124776778@nixpkgs.nixlore.dev>
+In-Reply-To: <313522@nixpkgs.nixlore.dev>
+References: <313522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313527#pullrequestreview-2071170657
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313522#issuecomment-2124776778
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

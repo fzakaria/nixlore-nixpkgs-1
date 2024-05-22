@@ -1,15 +1,15 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frr-exporter: init at 1.2.0
-Date: Wed, 22 May 2024 11:22:25 +0000
-Message-ID: <309442.merged.1716376945@nixpkgs.nixlore.dev>
-In-Reply-To: <309442@nixpkgs.nixlore.dev>
-References: <309442@nixpkgs.nixlore.dev>
+Subject: Re: Package request: prometheus-frr-exporter
+Date: Wed, 22 May 2024 11:22:26 +0000
+Message-ID: <309155.closed.1716376946@nixpkgs.nixlore.dev>
+In-Reply-To: <309155@nixpkgs.nixlore.dev>
+References: <309155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309155
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 441ad6ecb68b402a872f7f7db9a7d86b173609c4.
+Closed.

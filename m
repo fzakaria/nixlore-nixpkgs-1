@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtmultimedia: fix build on darwin
-Date: Wed, 22 May 2024 11:01:27 +0000
-Message-ID: <313637.merged.1716375687@nixpkgs.nixlore.dev>
-In-Reply-To: <313637@nixpkgs.nixlore.dev>
-References: <313637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brainstem: remove package
+Date: Wed, 22 May 2024 11:02:59 +0000
+Message-ID: <313643.r2070866898@nixpkgs.nixlore.dev>
+In-Reply-To: <313643@nixpkgs.nixlore.dev>
+References: <313643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313637
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313643#pullrequestreview-2070866898
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea2970e99c74b95398b0f7b2caadb3f97dc50484.
+Approved.
+
+LGTM
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

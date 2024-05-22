@@ -1,83 +1,46 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] share-preview: init at 0.5.0
-Date: Wed, 22 May 2024 13:21:40 +0000
-Message-ID: <313676.patch.7d2316c7c884@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] share-preview: fix build on darwin
+Date: Wed, 22 May 2024 13:21:41 +0000
+Message-ID: <313676.patch.bc26aacc972c@nixpkgs.nixlore.dev>
 In-Reply-To: <313676@nixpkgs.nixlore.dev>
 References: <313676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313676/commits/7d2316c7c884c01c0126e56b482f4dcb8b23e42e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313676/commits/bc26aacc972c84bd936aa896783eb3d0a2679e8a
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/share-preview/package.nix | 58 +++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/sh/share-preview/package.nix
+ pkgs/by-name/sh/share-preview/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/sh/share-preview/package.nix b/pkgs/by-name/sh/share-preview/package.nix
-new file mode 100644
-index 000000000000..6e621efa39c6
---- /dev/null
+index 6e621efa39c6..093bbaf33270 100644
+--- a/pkgs/by-name/sh/share-preview/package.nix
 +++ b/pkgs/by-name/sh/share-preview/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  rustc,
-+  cargo,
-+  wrapGAppsHook4,
-+  desktop-file-utils,
-+  libadwaita,
-+  openssl,
-+}:
+@@ -12,6 +12,7 @@
+   desktop-file-utils,
+   libadwaita,
+   openssl,
++  darwin,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -45,8 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     libadwaita
+     openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Foundation
++    darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals stdenv.isDarwin [ "-Wno-error=incompatible-function-pointer-types" ]
++  );
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "share-preview";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rafaelmardojai";
-+    repo = "share-preview";
-+    rev = finalAttrs.version;
-+    hash = "sha256-FqualaTkirB+gBcgkThQpSBHhM4iaXkiGujwBUnUX0E=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit (finalAttrs) src;
-+    name = "share-preview-${finalAttrs.version}";
-+    hash = "sha256-Gh6bQZD1mlkj3XeGp+fF/NShC4PZCZSEqymrsSdX4Ec=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustc
-+    cargo
-+    wrapGAppsHook4
-+    desktop-file-utils
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+    openssl
-+  ];
-+
-+  meta = {
-+    description = "Preview and debug websites metadata tags for social media share";
-+    homepage = "https://apps.gnome.org/SharePreview";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "share-preview";
-+    maintainers = with lib.maintainers; [ aleksana ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+   meta = {
+     description = "Preview and debug websites metadata tags for social media share";
+     homepage = "https://apps.gnome.org/SharePreview";

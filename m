@@ -1,20 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reivilibre" <reivilibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pywlroots: 0.16.8 -> 0.17.0, python3Packages.qtile: 0.25.0 -> 0.26.0, python3Packages.qtile-extras: 0.25.0 -> 0.26.0
-Date: Wed, 22 May 2024 13:47:19 +0000
-Message-ID: <313604.rc1609996386@nixpkgs.nixlore.dev>
-In-Reply-To: <313604.patch.e36811bdcf3e@nixpkgs.nixlore.dev>
-References: <313604@nixpkgs.nixlore.dev> <313604.patch.e36811bdcf3e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_tailscale_1.58.2_=E2=86=92_1.66.4_on_23.11_?= =?utf-8?q?due_to_security_vulnerability?=
+Date: Wed, 22 May 2024 13:47:39 +0000
+Message-ID: <313678.c2124845746@nixpkgs.nixlore.dev>
+In-Reply-To: <313678@nixpkgs.nixlore.dev>
+References: <313678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313604#discussion_r1609996386
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313678#issuecomment-2124845746
+X-GitHub-Login: reivilibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-> @@ -70,6 +71,7 @@ buildPythonPackage rec {
->      dbus-next
->      dbus-python
+If you try to do the obvious thing and just bump the numbers, it won't build because it needs Go 1.22.0 whilst this release of NixOS has 1.21.9 :(.
 
-I think dbus-python is unused and can be removed.
+I'm not sure how or if I should be trying to work around that...

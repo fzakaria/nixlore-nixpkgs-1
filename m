@@ -1,23 +1,19 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: Add redhawk as a maintainer to Plexamp
-Date: Wed, 22 May 2024 17:10:56 +0000
-Message-ID: <313732.rc1610366315@nixpkgs.nixlore.dev>
-In-Reply-To: <313732.rc1610360943@nixpkgs.nixlore.dev>
-References: <313732@nixpkgs.nixlore.dev> <313732.rc1610360943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutterVersions.stable: pin to flutterVersions.v3_19
+Date: Wed, 22 May 2024 17:11:54 +0000
+Message-ID: <313711.c2125356468@nixpkgs.nixlore.dev>
+In-Reply-To: <313711@nixpkgs.nixlore.dev>
+References: <313711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313732#discussion_r1610366315
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313711#issuecomment-2125356468
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-> @@ -31,7 +32,7 @@ in appimageTools.wrapType2 {
->      homepage = "https://plexamp.com/";
->      changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/53";
->      license = licenses.unfree;
-> -    maintainers = with maintainers; [ killercup synthetica ];
-> +    maintainers = with maintainers; [ killercup redhawk synthetica ];
+When flutter 3.22.0 came out it became both the latest and stable version of flutter. it doesn't make sense to mark 3.19.X as stable. If a package in nixpkgs needs flutter 3.19 then it should use the package named `flutter319`, and not `flutter`.
 
-This pr doesn't build anything because I've had to split hairs over multiple pr's. Resolved
+If packages like `yubioath-flutter` and `flet-client-flutter` only work on flutter 3.19, then they should use `flutter319.buildFlutterApplication` rather than `flutter.buildFlutterApplication`. 
+
+I've also mentioned it in the matrix room for flutter+nix: I think flutter apps in nixpkgs should be required to specify a flutter version. like `flutter319` and `flutter322` instead of using `flutter`.

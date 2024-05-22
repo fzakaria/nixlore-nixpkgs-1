@@ -1,42 +1,42 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inotify-info: v0.0.1 -> v0.0.2
-Date: Wed, 22 May 2024 05:11:19 +0000
-Message-ID: <313572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inotify-info: v0.0.1 -> v0.0.2
+Date: Wed, 22 May 2024 05:11:20 +0000
+Message-ID: <313572.patch.7d5d4ed7f02e@nixpkgs.nixlore.dev>
+In-Reply-To: <313572@nixpkgs.nixlore.dev>
+References: <313572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313572/commits/7d5d4ed7f02ecf257ca6f9a9fed6e72940f2a46e
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Chore version bump
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/313572
-base-commit: d36cb226a5ad228d1e6a7f2e3d635964d4193772
+ pkgs/by-name/in/inotify-info/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/in/inotify-info/package.nix b/pkgs/by-name/in/inotify-info/package.nix
+index ea7235917caf..0405400b7f6d 100644
+--- a/pkgs/by-name/in/inotify-info/package.nix
++++ b/pkgs/by-name/in/inotify-info/package.nix
+@@ -5,15 +5,17 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "inotify-info";
+-  version = "0.0.1";
++  version = "0.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mikesart";
+     repo = "inotify-info";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-fsUvIXWnP6Iy9Db0wDG+ntSw6mUt0MQOTJA5vFxhH+U=";
++    hash = "sha256-6EY2cyFWfMy1hPDdDGwIzSE92VkAPo0p5ZCG+B1wVYY=";
+   };
+ 
++  buildFlags = ["INOTIFYINFO_VERSION=v${finalAttrs.version}"];
++
+   installPhase = ''
+     runHook preInstall
+     install -Dm755 _release/inotify-info $out/bin/inotify-info

@@ -1,24 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperBo" <SuperBo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Wed, 22 May 2024 16:38:27 +0000
-Message-ID: <313539.rc1610312536@nixpkgs.nixlore.dev>
-In-Reply-To: <313539.rc1610138972@nixpkgs.nixlore.dev>
-References: <313539@nixpkgs.nixlore.dev> <313539.rc1610138972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ibus-engines.bamboo: 0.8.2-rc18 -> 0.8.4-rc3
+Date: Wed, 22 May 2024 16:41:16 +0000
+Message-ID: <313316.c2125270652@nixpkgs.nixlore.dev>
+In-Reply-To: <313316@nixpkgs.nixlore.dev>
+References: <313316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1610312536
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313316#issuecomment-2125270652
+X-GitHub-Login: SuperBo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-> @@ -64,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    meta = {
-> +    # Zig does not support Apple Silicon on Linux yet.
-> +    # Ref: https://github.com/ziglang/zig/issues/16331
-> +    broken = stdenv.isLinux && targetPlatform.isAppleSilicon;
-
-I agree, but I'm bringing it up because I don't think that isAppleSilicon has really been justified.  Simplifying specifying CPU-specific compiler flags seems good, but I don't think it's ever really going to be the right thing to have conditionals based on them.
+@nbraud, I am very happy with @goatastronaut0212 work. I don't have access to a Linux machine anymore. So I think it would be better if we can remove my name out of maintainer list and let @goatastronaut0212 be the only maintainer.

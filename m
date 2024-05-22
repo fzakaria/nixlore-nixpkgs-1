@@ -1,15 +1,15 @@
-From: "Andreas02-dev" <Andreas02-dev@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Beeper 3.104.7 broken on unstable
-Date: Wed, 22 May 2024 08:17:27 +0000
-Message-ID: <313338.closed.1716365847@nixpkgs.nixlore.dev>
-In-Reply-To: <313338@nixpkgs.nixlore.dev>
-References: <313338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcrwallet: 1.8.1 -> 2.0.0
+Date: Wed, 22 May 2024 08:18:08 +0000
+Message-ID: <313523.merged.1716365888@nixpkgs.nixlore.dev>
+In-Reply-To: <313523@nixpkgs.nixlore.dev>
+References: <313523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313338
-X-GitHub-Login: Andreas02-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313523
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as db9aa6341c587c1198b651bed9d4ff5aaaa1e850.

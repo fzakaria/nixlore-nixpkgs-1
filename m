@@ -1,12 +1,12 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] todesk: init at 4.7.2.0
-Date: Wed, 22 May 2024 10:38:34 +0000
-Message-ID: <310474.rc1609723586@nixpkgs.nixlore.dev>
+Date: Wed, 22 May 2024 10:40:47 +0000
+Message-ID: <310474.rc1609726492@nixpkgs.nixlore.dev>
 In-Reply-To: <310474.patch.1c77c14c21d4@nixpkgs.nixlore.dev>
 References: <310474@nixpkgs.nixlore.dev> <310474.patch.1c77c14c21d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1609723586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1609726492
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,22 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/todesk.nix b/nixos/modules/services/monitoring/todesk.nix
 > @@ -0,0 +1,47 @@
 > [...]
-> +    services.todesk.enable = mkEnableOption "ToDesk daemon";
-> +    services.todesk.user = mkOption { description = "Todesk daemon user"; type = types.str; };
+> +      description = "ToDesk Daemon Service";
 > +
-> +  };
-> +
-> +  ###### implementation
-> +
-> +  config = mkIf (cfg.enable) {
+> +      wantedBy = [ "multi-user.target" ];
+> +      wants = [ "network-online.target" "nss-lookup.target" ];
+> +      after = [ "network-online.target" ];
+> +      before = [ "nss-lookup.target" ];
+> +      requires = [ "dbus.service" ];
+> +      preStart = "install ${pkgs.todesk}/opt/todesk/start.sh /opt/todesk/bin/start.sh&&cp -rf ${pkgs.todesk}/opt/todesk/* /opt/todesk&&chown ${cfg.user} /opt/todesk &&chmod +x /opt/todesk/start.sh&&sed -i 's#sudo#${pkgs.sudo}/bin/sudo#g' /opt/todesk/start.sh";
 
-```suggestion
-  config = mkIf cfg.enable {
+真的完全没必要搞得这么复杂…… 而且/opt一般来讲不存在，不是很懂这段是在做什么
+```nix
+      preStart = ''
+      	install ${pkgs.todesk}/opt/todesk/start.sh /opt/todesk/bin/start.sh && \
+      	cp -rf ${pkgs.todesk}/opt/todesk/* /opt/todesk && \
+      	chown ${cfg.user} /opt/todesk && \
+      	chmod +x /opt/todesk/start.sh && \
+      	sed -i 's#sudo#${pkgs.sudo}/bin/sudo#g' /opt/todesk/start.sh
+     ‘’;
 ```

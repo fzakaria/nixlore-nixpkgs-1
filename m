@@ -1,15 +1,26 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: 0.100.0 -> 0.101.0
-Date: Wed, 22 May 2024 06:52:43 +0000
-Message-ID: <313544.merged.1716360763@nixpkgs.nixlore.dev>
-In-Reply-To: <313544@nixpkgs.nixlore.dev>
-References: <313544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.10.14 -> 2.10.16
+Date: Wed, 22 May 2024 06:53:28 +0000
+Message-ID: <313549.c2124004798@nixpkgs.nixlore.dev>
+In-Reply-To: <313549@nixpkgs.nixlore.dev>
+References: <313549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313544
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313549#issuecomment-2124004798
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99ff99d686bd285a99842f5bdbb0fd3f239c191d.
+Result of `nixpkgs-review pr 313549` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python311Packages.nats-py
+- python311Packages.nats-py.dist
+- python312Packages.nats-py
+- python312Packages.nats-py.dist
+
+  1 package built:
+
+- nats-server

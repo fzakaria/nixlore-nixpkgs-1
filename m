@@ -1,34 +1,35 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s9fes: fix build on darwin
-Date: Thu, 23 May 2024 07:06:38 +0000
-Message-ID: <313894.patch.cbcb982a1d38@nixpkgs.nixlore.dev>
-In-Reply-To: <313894@nixpkgs.nixlore.dev>
-References: <313894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.meta: refactor to use doc-comments
+Date: Thu, 23 May 2024 07:07:05 +0000
+Message-ID: <313589.rc1611117554@nixpkgs.nixlore.dev>
+In-Reply-To: <313589.patch.f6a6d80cd2b4@nixpkgs.nixlore.dev>
+References: <313589@nixpkgs.nixlore.dev> <313589.patch.f6a6d80cd2b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313894/commits/cbcb982a1d3847afa69deed5aad0ade9efd85c49
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313589#discussion_r1611117554
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/s9fes/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/lib/meta.nix b/lib/meta.nix
+> @@ -11,86 +13,221 @@ in
+> [...]
+> +    Set the nix-env priority of the package.
+> +
+> +
+> +    # Inputs
+> +
+> +    `priority`
+> +
+> +    : 1\. Function argument
 
-diff --git a/pkgs/development/interpreters/s9fes/default.nix b/pkgs/development/interpreters/s9fes/default.nix
-index 7cf60b00eb9b..4107b28e1cf9 100644
---- a/pkgs/development/interpreters/s9fes/default.nix
-+++ b/pkgs/development/interpreters/s9fes/default.nix
-@@ -22,7 +22,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [ ncurses ];
-+  preBuild = ''
-+    makeFlagsArray+=(CFLAGS="-O2 -std=c89")
-+  '';
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "PREFIX=$(out)" ];
-+
-   enableParallelBuilding = true;
-   # ...-bash-5.2-p15/bin/bash: line 1: ...-s9fes-20181205/bin/s9help: No such file or directory
-   # make: *** [Makefile:157: install-util] Error 1
+```suggestion
+    `priority`
+
+    : 1\. Function argument
+
+    `drv`
+
+    : 2\. Function argument
+```

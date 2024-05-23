@@ -1,29 +1,15 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "cig0" <cig0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Thu, 23 May 2024 20:00:41 +0000
-Message-ID: <310701.rc1612237966@nixpkgs.nixlore.dev>
-In-Reply-To: <310701.rc1605124568@nixpkgs.nixlore.dev>
-References: <310701@nixpkgs.nixlore.dev> <310701.rc1605124568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lmstudio: 0.2.22 -> 0.2.23
+Date: Thu, 23 May 2024 22:11:56 +0000
+Message-ID: <310914.c2128110308@nixpkgs.nixlore.dev>
+In-Reply-To: <310914@nixpkgs.nixlore.dev>
+References: <310914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1612237966
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310914#issuecomment-2128110308
+X-GitHub-Login: cig0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    owner = "zotify-dev";
-> +    repo = "zotify";
-> +    # repository has no version tags
-> +    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
-> +    hash = "sha256-KA+Q4sk+riaFTybRQ3aO5lgPg4ECZE6G+By+x2uP/VM=";
-> +  };
-> +
-> +  build-system = [ python3Packages.setuptools ];
-
-Link to the actual issue: https://github.com/NixOS/nixpkgs/issues/211340.
-
-This still is not really documented, though
+@eeedean, I addressed the issues you pointed out (thanks!); let me know what you think.

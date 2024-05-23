@@ -1,27 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
-Date: Thu, 23 May 2024 12:45:12 +0000
-Message-ID: <309595.rc1611630155@nixpkgs.nixlore.dev>
-In-Reply-To: <309595.rc1611218407@nixpkgs.nixlore.dev>
-References: <309595@nixpkgs.nixlore.dev> <309595.rc1611218407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauche: remove dependency onto gaucheBootstrap
+Date: Thu, 23 May 2024 13:27:25 +0000
+Message-ID: <309794.r2073980252@nixpkgs.nixlore.dev>
+In-Reply-To: <309794@nixpkgs.nixlore.dev>
+References: <309794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#discussion_r1611630155
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309794#pullrequestreview-2073980252
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-> @@ -28,21 +28,18 @@ assert !cppSupport || !mpiSupport;
-> [...]
-> -      in
-> -      "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${majorMinor}/hdf5-${majorMinorPatch}/src/hdf5-${version}.tar.bz2";
-> -    sha256 = "sha256-lCXyJO110SgLtG1vJpI92Tj5BA5+rr9X5m7HNXwI+Rc=";
-> +  src = fetchFromGitHub {
-> +    owner = "HDFGroup";
-> +    repo = "hdf5";
-> +    rev = "hdf5_${version}";
-> +    sha256 = "sha256-nKrKGL/bMphJAm8OxvMV5hpBWBhHVNXANqtNv7ouvV0=";
+Approved.
 
-I could have changed, but simply forgot. In general, I think this should be done by automatic tooling and a tree-wide cleanup action.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

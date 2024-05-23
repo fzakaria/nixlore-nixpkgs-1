@@ -1,17 +1,20 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] qgis+qgis-ltr: update qgis to 3.36.3 and qgis-ltr to 3.34.7
-Date: Thu, 23 May 2024 08:37:50 +0000
-Message-ID: <313887.r2073277419@nixpkgs.nixlore.dev>
-In-Reply-To: <313887@nixpkgs.nixlore.dev>
-References: <313887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/kea: make ctrl-agent want network-online.target
+Date: Thu, 23 May 2024 08:37:58 +0000
+Message-ID: <313922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313887#pullrequestreview-2073277419
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313922
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #313919.
 
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313922
+base-commit: 440ffcf90ddea6fb0127f8d58650b9df728c7eab

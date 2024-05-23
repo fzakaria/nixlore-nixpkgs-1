@@ -1,32 +1,48 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pytorch-lightning: update meta
-Date: Thu, 23 May 2024 16:21:44 +0000
-Message-ID: <314032.patch.1de24ea8429e@nixpkgs.nixlore.dev>
-In-Reply-To: <314032@nixpkgs.nixlore.dev>
-References: <314032@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber extraConfig & extraPackages doesn't seem to be working
+Date: Thu, 23 May 2024 16:24:34 +0000
+Message-ID: <314029.c2127574681@nixpkgs.nixlore.dev>
+In-Reply-To: <314029@nixpkgs.nixlore.dev>
+References: <314029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314032/commits/1de24ea8429e0c50f20b91287ae35a3a885cf1b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314029#issuecomment-2127574681
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytorch-lightning/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I think what's happening in this case is that your matchers are not matching anything. POSIX extended regular expression matchers need to start with a `~`, otherwise WirePlumber will try to match characters like `.*` literally. See https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/modifying_configuration.html#working-with-rules.
+I think you'd want
+```
+services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    jack.enable = true;
+    wireplumber.enable = true;
 
-diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
-index 6a1d8c524132..80462a073b47 100644
---- a/pkgs/development/python-modules/pytorch-lightning/default.nix
-+++ b/pkgs/development/python-modules/pytorch-lightning/default.nix
-@@ -63,7 +63,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Lightweight PyTorch wrapper for machine learning researchers";
--    homepage = "https://pytorch-lightning.readthedocs.io";
-+    homepage = "https://github.com/Lightning-AI/pytorch-lightning";
-+    changelog = "https://github.com/Lightning-AI/pytorch-lightning/releases/tag/${src.rev}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ tbenst ];
-   };
+    wireplumber.extraConfig = {
+      "98-alsa-low-latency" = {
+        "monitor.alsa.rules" = [
+          {
+            matches = [
+              { "node.name" = "~alsa_input.usb-Focusrite_Scarlett_4i4_4th_Gen_S49C91841831EB-00.*"; }
+              { "node.name" = "~alsa_output.usb-Focusrite_Scarlett_4i4_4th_Gen_S49C91841831EB-00.*"; }
+            ];
+            actions = {
+              update-props = {
+                "audio.rate" = 192000;
+                "api.alsa.period-size" = 512;
+                "api.alsa.period-num" = 3;
+              };
+            };
+          }
+        ];
+      };
+    };
+  };
+```
+[
+Sadly WirePlumber doesn't have a config dump feature yet](https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/589), unlike PipeWire. You can find out if you're configs are being used though by determining the PID of the WirePlumber daemon with `systemctl --user status wireplumber.service` and then looking at the environment variables with `tr '\0' '\n' < /proc/<pid>/environ`. `XDG_DATA_DIRS` is the environment variable with which your config files will be passed to WirePlumber. `nix why-depends <store-path>` or `nix-tree /run/current-system/` searching for `wireplumber` could also help.

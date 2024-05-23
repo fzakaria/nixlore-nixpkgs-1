@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amber-lang: init at 0.3.1-alpha
-Date: Thu, 23 May 2024 11:08:35 +0000
-Message-ID: <313774.rc1611482135@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 11:11:15 +0000
+Message-ID: <313774.rc1611487219@nixpkgs.nixlore.dev>
 In-Reply-To: <313774.rc1611073718@nixpkgs.nixlore.dev>
 References: <313774@nixpkgs.nixlore.dev> <313774.rc1611073718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313774#discussion_r1611482135
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313774#discussion_r1611487219
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ bc bash ];
 
-Then maybe we should use `nativeCheckInputs`?
+`nativeCheckInputs` seems to fix the issue. Sounds good to me.

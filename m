@@ -1,34 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] junest: init at 7.4.8
-Date: Thu, 23 May 2024 09:48:35 +0000
-Message-ID: <306644.c2126688044@nixpkgs.nixlore.dev>
-In-Reply-To: <306644@nixpkgs.nixlore.dev>
-References: <306644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apptainer, singularity: refactor defaultPath substitution
+Date: Thu, 23 May 2024 14:06:24 +0000
+Message-ID: <306716.rc1611765910@nixpkgs.nixlore.dev>
+In-Reply-To: <306716.patch.2ab024029523@nixpkgs.nixlore.dev>
+References: <306716@nixpkgs.nixlore.dev> <306716.patch.2ab024029523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#issuecomment-2126688044
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306716#discussion_r1611765910
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i get eval error during nixpkgs review
+> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
 
-```
-nix log /nix/store/wc345ipf7gfhk7y04blyf7sx4isx9hl4-junest-7.4.8.drv
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/wc345ipf7gfhk7y04blyf7sx4isx9hl4-junest-7.4.8.drv^*'
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/yrix7jhz9ni8rb2sfvm3phg39qj507m7-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "installPhase" }
-Running phase: installPhase
-/nix/store/rg6agzlb4gcl4w2126m16qm4mgr8jgi6-stdenv-linux/setup: eval: line 1583: syntax error near unexpected token `
-```
+Whoops, the branch-off... I'll be in support of backporting these changes: 1) I think it's very important to have a working singularity in the release, 2) singularity is more or less a leaf package

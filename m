@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM Greeter crashes in some combination used with kwin
-Date: Thu, 23 May 2024 12:32:36 +0000
-Message-ID: <311450.c2126993531@nixpkgs.nixlore.dev>
-In-Reply-To: <311450@nixpkgs.nixlore.dev>
-References: <311450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: fix tailscale ssh
+Date: Thu, 23 May 2024 12:40:11 +0000
+Message-ID: <311176.r2073851904@nixpkgs.nixlore.dev>
+In-Reply-To: <311176@nixpkgs.nixlore.dev>
+References: <311176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311450#issuecomment-2126993531
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311176#pullrequestreview-2073851904
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You probably need to dig into this yourself which will require a a good knowledge of the linux stack because we are kinda out of ideas.
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

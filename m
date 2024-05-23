@@ -1,23 +1,27 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/shells: remove licenses.gpl2
-Date: Thu, 23 May 2024 15:17:45 +0000
-Message-ID: <313924.rc1611891386@nixpkgs.nixlore.dev>
-In-Reply-To: <313924.rc1611299266@nixpkgs.nixlore.dev>
-References: <313924@nixpkgs.nixlore.dev> <313924.rc1611299266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgen: init at 0-unstable-2023-07-02
+Date: Thu, 23 May 2024 15:19:05 +0000
+Message-ID: <313991.rc1611895058@nixpkgs.nixlore.dev>
+In-Reply-To: <313991.r2074307804@nixpkgs.nixlore.dev>
+References: <313991@nixpkgs.nixlore.dev> <313991.r2074307804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313924#discussion_r1611891386
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313991#discussion_r1611895058
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/grml-zsh-config/default.nix b/pkgs/shells/zsh/grml-zsh-config/default.nix
-> @@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
->    meta = with lib; {
->      description = "grml's zsh setup";
->      homepage = "https://grml.org/zsh/";
-> -    license = licenses.gpl2;
-> +    license = licenses.gpl2Plus;
+> diff --git a/pkgs/development/tools/xgen/default.nix b/pkgs/development/tools/xgen/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  # This is a pseudoversion including the fetch date and git hash.
+> +  # The upstream project does not provide official releases or version tags.
+> +  version = "v0.0.0-20240523172100-db840e1a460537cf4f90c2a88cffe11ef354dd9f";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "xuri";
+> +    repo = pname;
 
-This does mention gpl2Plus, so I reckon we need both https://github.com/grml/grml-etc-core/blob/bdc51f9788c98839cfcb248b9a16d87c8f99c3e2/etc/grml/screen_multisession#L5
+`repo = pname` is an anti pattern.

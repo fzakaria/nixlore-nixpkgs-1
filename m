@@ -1,33 +1,20 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rockbox-utility: add mainProgram
-Date: Thu, 23 May 2024 19:41:54 +0000
-Message-ID: <314074.patch.489b9be436a7@nixpkgs.nixlore.dev>
-In-Reply-To: <314074@nixpkgs.nixlore.dev>
-References: <314074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.05] python312Packages.faraday-agent-parameters-types: 1.5.1 -> 1.6.0, python312Packages.faraday-plugins: 1.17.0 -> 1.18.0
+Date: Thu, 23 May 2024 19:42:26 +0000
+Message-ID: <314075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314074/commits/489b9be436a73352045bdbf145e8755ff812923f
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314075
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables usage of lib.getExe and nix run etc. As the binary name is
-different from the pname, the defaulting-to-the-pname behaviour doesn't
-work in this case.
----
- pkgs/tools/misc/rockbox-utility/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.05`, triggered by a label in #314008.
 
-diff --git a/pkgs/tools/misc/rockbox-utility/default.nix b/pkgs/tools/misc/rockbox-utility/default.nix
-index b5762fd651ab..ac5012275cbb 100644
---- a/pkgs/tools/misc/rockbox-utility/default.nix
-+++ b/pkgs/tools/misc/rockbox-utility/default.nix
-@@ -74,6 +74,7 @@ stdenv.mkDerivation  rec {
-     description = "Open source firmware for digital music players";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ AndersonTorres goibhniu ];
-+    mainProgram = "RockboxUtility";
-     platforms = platforms.linux;
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314075
+base-commit: a459b32b865b7ab497189da233de6c0203a5396d

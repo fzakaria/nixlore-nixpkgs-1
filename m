@@ -1,80 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zlepper" <zlepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.aioquic: 0.9.25 -> 1.0.0
-Date: Thu, 23 May 2024 09:28:37 +0000
-Message-ID: <313909.c2126650182@nixpkgs.nixlore.dev>
-In-Reply-To: <313909@nixpkgs.nixlore.dev>
-References: <313909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains: 2024.1 EAP -> 2024.1.3
+Date: Thu, 23 May 2024 09:29:38 +0000
+Message-ID: <313940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313909#issuecomment-2126650182
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313940
+X-GitHub-Login: zlepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  62 packages built:
+jetbrains.datagrip: 2024.1.2 -> 2024.1.3
+jetbrains.gateway: 2024.1.1 -> 2024.1.2
+jetbrains.goland: 2024.1.1 -> 2024.1.2
+jetbrains.idea-community: 2024.1.1 -> 2024.1.2
+jetbrains.idea-ultimate: 2024.1.1 -> 2024.1.2
+jetbrains.rider: 2024.1.1 -> 2024.1.2
+jetbrains.ruby-mine: 2024.1.1 -> 2024.1.2
+jetbrains.rust-rover: 2024.1 EAP -> 2024.1
+jetbrains.webstorm: 2024.1.2 -> 2024.1.3
 
-- dyndnsc
-- dyndnsc.dist
-- mitmproxy (python311Packages.mitmproxy)
-- mitmproxy.dist (python311Packages.mitmproxy.dist)
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- python311Packages.aiocache
-- python311Packages.aiocache.dist
-- python311Packages.aioquic
-- python311Packages.aioquic.dist
-- python311Packages.cloudevents
-- python311Packages.cloudevents.dist
-- python311Packages.elastic-apm
-- python311Packages.elastic-apm.dist
-- python311Packages.entrance
-- python311Packages.entrance-with-router-features
-- python311Packages.entrance-with-router-features.dist
-- python311Packages.entrance.dist
-- python311Packages.json-logging
-- python311Packages.json-logging.dist
-- python311Packages.kserve
-- python311Packages.kserve.dist
-- python311Packages.sanic
-- python311Packages.sanic-auth
-- python311Packages.sanic-auth.dist
-- python311Packages.sanic-testing
-- python311Packages.sanic-testing.dist
-- python311Packages.sanic-testing.testsout
-- python311Packages.sanic.dist
-- python311Packages.slack-bolt
-- python311Packages.slack-bolt.dist
-- python311Packages.strawberry-graphql
-- python311Packages.strawberry-graphql.dist
-- python312Packages.aiocache
-- python312Packages.aiocache.dist
-- python312Packages.aioquic
-- python312Packages.aioquic.dist
-- python312Packages.cloudevents
-- python312Packages.cloudevents.dist
-- python312Packages.elastic-apm
-- python312Packages.elastic-apm.dist
-- python312Packages.entrance
-- python312Packages.entrance-with-router-features
-- python312Packages.entrance-with-router-features.dist
-- python312Packages.entrance.dist
-- python312Packages.json-logging
-- python312Packages.json-logging.dist
-- python312Packages.mitmproxy
-- python312Packages.mitmproxy.dist
-- python312Packages.sanic
-- python312Packages.sanic-auth
-- python312Packages.sanic-auth.dist
-- python312Packages.sanic-testing
-- python312Packages.sanic-testing.dist
-- python312Packages.sanic-testing.testsout
-- python312Packages.sanic.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.strawberry-graphql
-- python312Packages.strawberry-graphql.dist
-- wapiti
-- wapiti.dist
+and updated plugins.
+
+via running `./bin/update_bin.py`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313940
+base-commit: a73df7dc951cdc1dd7060340a524f0124cec4986

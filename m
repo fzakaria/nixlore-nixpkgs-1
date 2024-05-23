@@ -1,67 +1,52 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "offby0point5" <offby0point5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpressPackages.themes.proton: init at 1.0.1
-Date: Thu, 23 May 2024 11:26:51 +0000
-Message-ID: <313958.patch.ef13f279d1f9@nixpkgs.nixlore.dev>
-In-Reply-To: <313958@nixpkgs.nixlore.dev>
-References: <313958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloudPackages: update
+Date: Thu, 23 May 2024 11:27:47 +0000
+Message-ID: <313959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313958/commits/ef13f279d1f970b555c31efc84faf2b122973f16
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313959
+X-GitHub-Login: offby0point5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../wordpress/packages/thirdparty.nix         | 37 ++++++++++++++-----
- 1 file changed, 28 insertions(+), 9 deletions(-)
+## Description of changes
+Update all Nextcloud app packages using the `./generate.sh` script
+Mainly done because the apps 'tasks' and 'groupfolders' had incompatible versions for Nextcloud 29.
 
-diff --git a/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix b/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-index 24836f3ac42c..764408470064 100644
---- a/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-+++ b/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-@@ -10,16 +10,35 @@
-     };
-     meta.license = lib.licenses.agpl3Only;
-   };
--  themes.geist = stdenv.mkDerivation rec {
--    pname = "geist";
--    version = "2.0.3";
--    src = fetchzip {
--      inherit version;
--      name = pname;
--      url = "https://github.com/christophery/geist/archive/refs/tags/${version}.zip";
--      hash = "sha256-c85oRhqu5E5IJlpgqKJRQITur1W7x40obOvHZbPevzU=";
-+  themes = {
-+    geist = stdenv.mkDerivation rec {
-+      pname = "geist";
-+      version = "2.0.3";
-+      src = fetchzip {
-+        inherit version;
-+        name = pname;
-+        url = "https://github.com/christophery/geist/archive/refs/tags/${version}.zip";
-+        hash = "sha256-c85oRhqu5E5IJlpgqKJRQITur1W7x40obOvHZbPevzU=";
-+      };
-+      meta.license = lib.licenses.gpl2Only;
-+    };
-+    proton = stdenv.mkDerivation rec {
-+      pname = "proton";
-+      version = "1.0.1";
-+      src = fetchzip {
-+        inherit version;
-+        name = pname;
-+        url = "https://github.com/christophery/proton/archive/refs/tags/${version}.zip";
-+        hash = "sha256-JgKyLJ3dRqh1uwlsNuffCOM7LPBigGkLVFqftjFAiP4=";
-+      };
-+      installPhase = ''
-+        runHook preInstall
-+        mkdir -p $out
-+        cp -r ./* $out/
-+        runHook postInstall
-+      '';
-+      meta.license = lib.licenses.mit;
-     };
--    meta.license = lib.licenses.gpl2Only;
-   };
- }
- 
+Closes #314051
+Supersedes #311115
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313959
+base-commit: 6dfb3fb9ef01c6f3c5914a321dd177af28a32dce

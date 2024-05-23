@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jorsn" <jorsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-app2: 2.2.2 -> 2.3.0, unpin pynitrokey
-Date: Thu, 23 May 2024 11:57:12 +0000
-Message-ID: <312723.c2126928627@nixpkgs.nixlore.dev>
-In-Reply-To: <312723@nixpkgs.nixlore.dev>
-References: <312723@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_openlp_2.4.6_=E2=86=92_3.1.1?=
+Date: Thu, 23 May 2024 13:58:25 +0000
+Message-ID: <312624.c2127192586@nixpkgs.nixlore.dev>
+In-Reply-To: <312624@nixpkgs.nixlore.dev>
+References: <312624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312723#issuecomment-2126928627
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312624#issuecomment-2127192586
+X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #313961
+Hi, I will try to port to the new version 3.1.1 at the weekend. However, I don't use OpenLP any more, so I wouldn't mind if someone took over the package.

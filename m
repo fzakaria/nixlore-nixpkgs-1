@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 125.0.6422.60 -> 125.0.6422.76
-Date: Thu, 23 May 2024 19:01:53 +0000
-Message-ID: <314033.r2074788951@nixpkgs.nixlore.dev>
-In-Reply-To: <314033@nixpkgs.nixlore.dev>
-References: <314033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.qgrid: fix python 3.12 compatibility
+Date: Thu, 23 May 2024 19:02:05 +0000
+Message-ID: <314010.merged.1716490925@nixpkgs.nixlore.dev>
+In-Reply-To: <314010@nixpkgs.nixlore.dev>
+References: <314010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314033#pullrequestreview-2074788951
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314010
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Merged into master as 852091bb10b758aa6a92d41ef4b5ffb719389c5b.

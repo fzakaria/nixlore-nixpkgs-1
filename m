@@ -1,15 +1,17 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] akkoma: 3.13.1 -> 3.13.2
-Date: Thu, 23 May 2024 08:58:27 +0000
-Message-ID: <313794.c2126588202@nixpkgs.nixlore.dev>
-In-Reply-To: <313794@nixpkgs.nixlore.dev>
-References: <313794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roave-backward-compatibility-check: init at 8.8.0
+Date: Thu, 23 May 2024 09:00:52 +0000
+Message-ID: <313907.r2073334254@nixpkgs.nixlore.dev>
+In-Reply-To: <313907@nixpkgs.nixlore.dev>
+References: <313907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313794#issuecomment-2126588202
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313907#pullrequestreview-2073334254
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test akkoma
+Approved.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
-Date: Thu, 23 May 2024 12:54:57 +0000
-Message-ID: <313886.c2127037741@nixpkgs.nixlore.dev>
-In-Reply-To: <313886@nixpkgs.nixlore.dev>
-References: <313886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-switch: 0.3.0 -> 0.4.0
+Date: Thu, 23 May 2024 12:55:56 +0000
+Message-ID: <313913.merged.1716468956@nixpkgs.nixlore.dev>
+In-Reply-To: <313913@nixpkgs.nixlore.dev>
+References: <313913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2127037741
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313913
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build zed-editor
+Merged into master as 0989d93c00d66d2b12e1dbdf8c041705c9481823.

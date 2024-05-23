@@ -1,42 +1,40 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] openjdk: 11.0.19+7 -> 11.0.23+9
-Date: Thu, 23 May 2024 08:42:35 +0000
-Message-ID: <313925.patch.fd875d904c23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openjfx: 11.0.18+1 -> 11.0.20+1
+Date: Thu, 23 May 2024 08:42:36 +0000
+Message-ID: <313925.patch.6c26092a0ed9@nixpkgs.nixlore.dev>
 In-Reply-To: <313925@nixpkgs.nixlore.dev>
 References: <313925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313925/commits/fd875d904c2309d0ef8150f19325cea400d34162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313925/commits/6c26092a0ed9f2aea770426074e0a83d99b1d8e1
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/11.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/openjdk/openjfx/11.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
-index e9b8961d5e59..04df2d28a45c 100644
---- a/pkgs/development/compilers/openjdk/11.nix
-+++ b/pkgs/development/compilers/openjdk/11.nix
-@@ -11,8 +11,8 @@
+diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+index 424c41ce3c78..463e0e2d7cac 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/11.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
+@@ -7,7 +7,7 @@
+ 
  let
    major = "11";
-   minor = "0";
--  update = "19";
--  build = "7";
-+  update = "23";
-+  build = "9";
- 
-   # when building a headless jdk, also bootstrap it with a headless jdk
-   openjdk-bootstrap = openjdk11-bootstrap.override { gtkSupport = !headless; };
-@@ -25,7 +25,7 @@ let
+-  update = ".0.18";
++  update = ".0.20";
+   build = "1";
+   repover = "${major}${update}+${build}";
+   gradle_ = (gradle_7.override {
+@@ -31,7 +31,7 @@ let
        owner = "openjdk";
-       repo = "jdk${major}u";
-       rev = "jdk-${version}";
--      sha256 = "sha256-mp8toB1dWcwOtMqNFd7UwRg8pLJckovqD/LD5p9zUoA=";
-+      sha256 = "sha256-6y6wge8ZuSKBpb5QNihvAlD4Pv/0d3AQCPOkxUm/sJk=";
+       repo = "jfx${major}u";
+       rev = repover;
+-      sha256 = "sha256-46DjIzcBHkmp5vnhYnLu78CG72bIBRM4A6mgk2OLOko=";
++      sha256 = "sha256-BbBP2DiPZTSn1SBYMCgyiNdF9GD+NqR6YjeVNOQHHn4=";
      };
  
-     nativeBuildInputs = [ pkg-config autoconf unzip ];
+     buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless ];

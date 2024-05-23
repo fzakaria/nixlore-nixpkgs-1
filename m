@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ppscore: fix build with pandas 2
-Date: Thu, 23 May 2024 04:25:00 +0000
-Message-ID: <313166.c2126204795@nixpkgs.nixlore.dev>
-In-Reply-To: <313166@nixpkgs.nixlore.dev>
-References: <313166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.74.0 -> 1.75.0
+Date: Thu, 23 May 2024 04:58:53 +0000
+Message-ID: <313125.c2126235125@nixpkgs.nixlore.dev>
+In-Reply-To: <313125@nixpkgs.nixlore.dev>
+References: <313125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313166#issuecomment-2126204795
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313125#issuecomment-2126235125
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #313860
+FYI it looks like this update causes some kind of build issues on *-darwin:
+https://hydra.nixos.org/eval/1806457?filter=circt

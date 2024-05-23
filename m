@@ -1,24 +1,34 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] meson: replace hardcoded python command
-Date: Thu, 23 May 2024 19:23:57 +0000
-Message-ID: <313977.rc1612199202@nixpkgs.nixlore.dev>
-In-Reply-To: <313977@nixpkgs.nixlore.dev>
-References: <313977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.fastparquet: 2024.2.0 -> 2024.5.0
+Date: Thu, 23 May 2024 19:25:22 +0000
+Message-ID: <314041.c2127875114@nixpkgs.nixlore.dev>
+In-Reply-To: <314041@nixpkgs.nixlore.dev>
+References: <314041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977#discussion_r1612199202
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314041#issuecomment-2127875114
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-> @@ -118,7 +118,7 @@ python3.pkgs.buildPythonApplication rec {
->      ''test cases/osx/7 bitcode''
->    ])
->    ++ [
-> -    ''HOME="$TMPDIR" python ./run_project_tests.py''
-> +    ''HOME="$TMPDIR" ${python3.interpreter} ./run_project_tests.py''
+Result of `nixpkgs-review pr 314041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Shouldn’t this be using `python3.executable` instead to support cross-compilation?
-I can’t really test this though because sadly pypy itself is broken :(
+  16 packages built:
+
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.fastparquet
+- python311Packages.fastparquet.dist
+- python311Packages.intake
+- python311Packages.intake-parquet
+- python311Packages.intake-parquet.dist
+- python311Packages.intake.dist
+- python311Packages.pins
+- python311Packages.pins.dist
+- python312Packages.fastparquet
+- python312Packages.fastparquet.dist
+- python312Packages.intake-parquet
+- python312Packages.intake-parquet.dist
+- python312Packages.pins
+- python312Packages.pins.dist

@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] minify: 2.20.35 -> 2.20.37
-Date: Thu, 23 May 2024 12:48:19 +0000
-Message-ID: <313977.patch.50336ef94e87@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] yanic: set version variable during build
+Date: Thu, 23 May 2024 12:48:20 +0000
+Message-ID: <313977.patch.81f62b817fd5@nixpkgs.nixlore.dev>
 In-Reply-To: <313977@nixpkgs.nixlore.dev>
 References: <313977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/50336ef94e87a13b0cba82d7381c1a85373bc1e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/81f62b817fd57f6f51512218576adf78f581d627
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Setting this allows `yanic version` to report the package version.
 ---
- pkgs/development/web/minify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ya/yanic/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/web/minify/default.nix b/pkgs/development/web/minify/default.nix
-index bff154879034..9227793f506a 100644
---- a/pkgs/development/web/minify/default.nix
-+++ b/pkgs/development/web/minify/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/ya/yanic/package.nix b/pkgs/by-name/ya/yanic/package.nix
+index 4784d98dccc3..cf314e90a575 100644
+--- a/pkgs/by-name/ya/yanic/package.nix
++++ b/pkgs/by-name/ya/yanic/package.nix
+@@ -17,7 +17,11 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "minify";
--  version = "2.20.35";
-+  version = "2.20.37";
+   vendorHash = "sha256-6UiiajKLzW5e7y0F6GMYDZP6xTyOiccLIKlwvOY7LRo=";
  
-   src = fetchFromGitHub {
-     owner = "tdewolff";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-eSU+AxCy7FIfMfKJXb3x4Iv1T7IgU0EHwDKHEBOW674=";
-+    hash = "sha256-sBq1RlvyTelPS3gUgucWnyKV93npxvHetB4ezxnhIbU=";
-   };
+-  ldflags = [ "-s" "-w" ];
++  ldflags = [
++    "-X github.com/FreifunkBremen/yanic/cmd.VERSION=${version}"
++    "-s"
++    "-w"
++  ];
  
-   vendorHash = "sha256-LT39GYDcFL3hjiYwvbSYjV8hcg0KNgQmLMRWcdz4T48=";
+   nativeBuildInputs = [ installShellFiles ];
+ 

@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] imgui: ship vcpkg' (cmake) distribution info
-Date: Thu, 23 May 2024 11:39:58 +0000
-Message-ID: <303682.rc1611522248@nixpkgs.nixlore.dev>
-In-Reply-To: <303682.patch.6156a117b118@nixpkgs.nixlore.dev>
-References: <303682@nixpkgs.nixlore.dev> <303682.patch.6156a117b118@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 11:40:35 +0000
+Message-ID: <303682.rc1611523111@nixpkgs.nixlore.dev>
+In-Reply-To: <303682.rc1573382671@nixpkgs.nixlore.dev>
+References: <303682@nixpkgs.nixlore.dev> <303682.rc1573382671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#discussion_r1611522248
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#discussion_r1611523111
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/implot/demos/default.nix b/pkgs/by-name/im/implot/demos/default.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/by-name/im/implot/package.nix b/pkgs/by-name/im/implot/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +      hash = "sha256-jYdM8NuwbZk7INKo2wqMAbjLMTPdrAdM4Kr3xmtquIY=";
-> +    })
+> +    repo = "implot";
+> +    rev = "v${version}";
+> +    hash = "sha256-/wkVsgz3wiUVZBCgRl2iDD6GWb+AoHN+u0aeqHHgem0=";
+> +  };
 > +
-> +    # CMake: link libGL from the "app" target
-> +    (fetchpatch {
-> +      url = "https://github.com/epezent/implot_demos/commit/6742e4202858eb85bd0d67ca5fa15a7a07e6b618.patch";
-> +      hash = "sha256-h4EJ9u1iHLYkGHgxSynskkuCGmY6mmvKdZSRwHJKerY=";
-> +    })
+> +  cmakeRules = "${vcpkg.src}/ports/implot";
+> +  postPatch = ''
+> +    cp "$cmakeRules"/CMakeLists.txt ./
 
-vcpkg' CMakeLists.txt for imgui doesn't `target_link_libraries(... OpenGL::GL)`. I wasn't sure if it should, so for now I made the demo link libGL explicitly
+You should be able to use finalAttrs to allow overrides like that, too.

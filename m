@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.aioquic: 0.9.25 -> 1.0.0
-Date: Thu, 23 May 2024 19:45:59 +0000
-Message-ID: <313909.c2127903880@nixpkgs.nixlore.dev>
-In-Reply-To: <313909@nixpkgs.nixlore.dev>
-References: <313909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: 1.16.15 -> 1.17.2
+Date: Thu, 23 May 2024 19:46:06 +0000
+Message-ID: <313963.merged.1716493566@nixpkgs.nixlore.dev>
+In-Reply-To: <313963@nixpkgs.nixlore.dev>
+References: <313963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313909#issuecomment-2127903880
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314077
+Merged into master as 37de455272d619d1aab9b6de567de3b3aac32aa3.

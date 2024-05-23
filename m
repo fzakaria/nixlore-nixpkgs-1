@@ -1,15 +1,17 @@
-From: "matj1" <matj1@users.noreply.github.com>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_openlp_2.4.6_=E2=86=92_3.1.1?=
-Date: Thu, 23 May 2024 14:09:37 +0000
-Message-ID: <312624.c2127224985@nixpkgs.nixlore.dev>
-In-Reply-To: <312624@nixpkgs.nixlore.dev>
-References: <312624@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mqtt-explorer
+Date: Thu, 23 May 2024 14:51:47 +0000
+Message-ID: <312716.c2127336320@nixpkgs.nixlore.dev>
+In-Reply-To: <312716@nixpkgs.nixlore.dev>
+References: <312716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312624#issuecomment-2127224985
-X-GitHub-Login: matj1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312716#issuecomment-2127336320
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would update it if it is just that I increase the version number and check that it builds. But I don't have any experience with Nix package maintenance, and there is also #296477 seeming independent of version numbers, so I still would rather let you update this because I don't know how to solve #296477.
+> I use this one https://github.com/sikmir/nur-packages/blob/master/pkgs/mqtt/mqtt-explorer/default.nix
+
+That package looks great. Maybe even worth to try to contribute to nixpkgs.

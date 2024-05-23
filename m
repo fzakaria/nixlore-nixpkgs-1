@@ -1,36 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: darwin is not supported
-Date: Thu, 23 May 2024 07:47:52 +0000
-Message-ID: <313905.patch.0411b99f79ea@nixpkgs.nixlore.dev>
-In-Reply-To: <313905@nixpkgs.nixlore.dev>
-References: <313905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
+Date: Thu, 23 May 2024 07:52:06 +0000
+Message-ID: <313886.c2126459594@nixpkgs.nixlore.dev>
+In-Reply-To: <313886@nixpkgs.nixlore.dev>
+References: <313886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313905/commits/0411b99f79ea1d3133292ccbd74ea6ea6d2adacf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2126459594
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 313886` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 9cf0dc6653b4..ad78d8bf5dc9 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   python3,
- }:
-@@ -171,5 +172,6 @@ python3.pkgs.buildPythonApplication rec {
-       anhdle14
-       fab
-     ];
-+    broken = stdenv.isDarwin;
-   };
- }
+  1 package marked as broken and skipped:
+
+- zed-editor

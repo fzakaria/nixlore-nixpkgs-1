@@ -1,40 +1,92 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Konstantin Astafurov" <konstantin.astafurov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python312Packages.weaviate-client: 4.6.5 -> 4.6.7
-Date: Thu, 23 May 2024 12:48:50 +0000
-Message-ID: <313977.patch.da35ec2c07f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] chickenPackages.chickenEggs: format
+Date: Thu, 23 May 2024 12:48:51 +0000
+Message-ID: <313977.patch.dacbe420fbc1@nixpkgs.nixlore.dev>
 In-Reply-To: <313977@nixpkgs.nixlore.dev>
 References: <313977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/da35ec2c07f8dae7c3ddfd24f05cccda7ab8313a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/dacbe420fbc1d32d27a63fe6fcfca6e74d4ad25d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weaviate-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../compilers/chicken/5/egg2nix.nix           |  3 ++-
+ .../compilers/chicken/5/eggDerivation.nix     | 27 ++++++++++---------
+ .../compilers/chicken/5/overrides.nix         |  3 ++-
+ 3 files changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
-index fc9aa1050f51..4050296e5042 100644
---- a/pkgs/development/python-modules/weaviate-client/default.nix
-+++ b/pkgs/development/python-modules/weaviate-client/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/compilers/chicken/5/egg2nix.nix b/pkgs/development/compilers/chicken/5/egg2nix.nix
+index 3e2cc49a2669..dfef7c6cd236 100644
+--- a/pkgs/development/compilers/chicken/5/egg2nix.nix
++++ b/pkgs/development/compilers/chicken/5/egg2nix.nix
+@@ -16,7 +16,8 @@ eggDerivation {
  
- buildPythonPackage rec {
-   pname = "weaviate-client";
--  version = "4.6.5";
-+  version = "4.6.7";
-   pyproject = true;
+   name = "egg2nix-${version}";
+   buildInputs = with chickenEggs; [
+-    args matchable
++    args
++    matchable
+   ];
  
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "weaviate";
-     repo = "weaviate-python-client";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mlM3fzjKwWvIfqH3LxAiRL3MgqT6RbMuAUzzEwLhlZs=";
-+    hash = "sha256-Y+KX9ZJhQgXGdweLtnh7vQO7U7WBvT9RR94ro9kw7qg=";
-   };
+   meta = {
+diff --git a/pkgs/development/compilers/chicken/5/eggDerivation.nix b/pkgs/development/compilers/chicken/5/eggDerivation.nix
+index 2d2462355928..05a51f7bf91a 100644
+--- a/pkgs/development/compilers/chicken/5/eggDerivation.nix
++++ b/pkgs/development/compilers/chicken/5/eggDerivation.nix
+@@ -1,18 +1,21 @@
+ { callPackage, lib, stdenv, chicken, makeWrapper }:
+-{ name, src
+-, buildInputs ? []
+-, chickenInstallFlags ? []
+-, cscOptions          ? []
+-, ...} @ args:
++{ name
++, src
++, buildInputs ? [ ]
++, chickenInstallFlags ? [ ]
++, cscOptions ? [ ]
++, ...
++} @ args:
  
-   pythonRelaxDeps = [
+ let
+   overrides = callPackage ./overrides.nix { };
+   baseName = lib.getName name;
+-  override = if builtins.hasAttr baseName overrides
+-   then
+-     builtins.getAttr baseName overrides
+-   else
+-     lib.id;
++  override =
++    if builtins.hasAttr baseName overrides
++    then
++      builtins.getAttr baseName overrides
++    else
++      lib.id;
+ in
+ (stdenv.mkDerivation ({
+   name = "chicken-${name}";
+@@ -52,5 +55,5 @@ in
+ 
+   meta = {
+     inherit (chicken.meta) platforms;
+-  } // args.meta or {};
+-} // builtins.removeAttrs args ["name" "buildInputs" "meta"]) ).overrideAttrs override
++  } // args.meta or { };
++} // builtins.removeAttrs args [ "name" "buildInputs" "meta" ])).overrideAttrs override
+diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+index d29f52661bb7..f6c46c94006d 100644
+--- a/pkgs/development/compilers/chicken/5/overrides.nix
++++ b/pkgs/development/compilers/chicken/5/overrides.nix
+@@ -122,7 +122,8 @@ in
+   taglib = old:
+     (addToBuildInputs [ pkgs.zlib pkgs.taglib ] old) // (
+       # needed for tablib-config to be in PATH
+-      addToNativeBuildInputs pkgs.taglib old);
++      addToNativeBuildInputs pkgs.taglib old
++    );
+   uuid-lib = addToBuildInputs pkgs.libuuid;
+   ws-client = addToBuildInputs pkgs.zlib;
+   xlib = addToPropagatedBuildInputs pkgs.xorg.libX11;

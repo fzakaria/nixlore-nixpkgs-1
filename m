@@ -1,28 +1,28 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CoreFoundation: apply hook to correct platform
-Date: Thu, 23 May 2024 10:38:28 +0000
-Message-ID: <313773.rc1611445295@nixpkgs.nixlore.dev>
-In-Reply-To: <313773.patch.57b36ea5c83a@nixpkgs.nixlore.dev>
-References: <313773@nixpkgs.nixlore.dev> <313773.patch.57b36ea5c83a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aiosasl: fix broken tests on Python 3.12
+Date: Thu, 23 May 2024 10:38:42 +0000
+Message-ID: <313944.c2126786021@nixpkgs.nixlore.dev>
+In-Reply-To: <313944@nixpkgs.nixlore.dev>
+References: <313944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313773#discussion_r1611445295
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313944#issuecomment-2126786021
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh b/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh
-> @@ -1,6 +1,14 @@
-> [...]
-> +
-> +  local cflags_compile_role_var="NIX_CFLAGS_COMPILE${role_post}"
-> +  local cflags_compile_role="${!cflags_compile_role_var-}"
-> +  export NIX_CFLAGS_COMPILE${role_post}="-F@out@/Library/Frameworks${cflags_compile_role:+ $cflags_compile_role}"
-> +
-> +  local ldflags_role_var="NIX_LDFLAGS${role_post}"
-> +  local ldflags_role="${!ldflags_role_var-}"
-> +  export NIX_LDFLAGS${role_post}+="${ldflags_role:+ }@out@/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd"
+Result of `nixpkgs-review pr 313944` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Aren't we appending here already due to the `+=` assignment?
-I think this'll end up duplicating the contents of `NIX_LDFLAGS${role_post}`.
+  10 packages built:
+
+- moodle-dl
+- moodle-dl.dist
+- python311Packages.aiosasl
+- python311Packages.aiosasl.dist
+- python311Packages.aioxmpp
+- python311Packages.aioxmpp.dist
+- python312Packages.aiosasl
+- python312Packages.aiosasl.dist
+- python312Packages.aioxmpp
+- python312Packages.aioxmpp.dist

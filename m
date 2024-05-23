@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-23.11] tailscale: 1.58.2 -> 1.66.4
-Date: Thu, 23 May 2024 12:40:37 +0000
-Message-ID: <313691.c2127009109@nixpkgs.nixlore.dev>
-In-Reply-To: <313691@nixpkgs.nixlore.dev>
-References: <313691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "ruff: 0.4.4 -> 0.4.5"
+Date: Thu, 23 May 2024 12:41:06 +0000
+Message-ID: <313972.closed.1716468066@nixpkgs.nixlore.dev>
+In-Reply-To: <313972@nixpkgs.nixlore.dev>
+References: <313972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691#issuecomment-2127009109
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313972
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-approved, can't merge :)
+Closed without merging.

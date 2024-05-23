@@ -1,62 +1,49 @@
-From: "Infinidoge" <infinidoge@inx.moe>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] corretto: 17.0.8.8.1 -> 17.0.11.9.1
-Date: Thu, 23 May 2024 08:44:49 +0000
-Message-ID: <313927.patch.09b0b53e3cce@nixpkgs.nixlore.dev>
-In-Reply-To: <313927@nixpkgs.nixlore.dev>
-References: <313927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openjdk21, openjfx21: update
+Date: Thu, 23 May 2024 08:47:03 +0000
+Message-ID: <313928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313927/commits/09b0b53e3ccef45457a5d2d248067e5d0d5b7693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313928
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes the FixNullPtrCast patch, as it failed to apply.
-Need to investigate whether the patch needs to be updated for this
-version, or if the patch was backported into corretto's JDK source.
----
- pkgs/development/compilers/corretto/17.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/corretto/17.nix b/pkgs/development/compilers/corretto/17.nix
-index be79aef0c244..c3c55a93f020 100644
---- a/pkgs/development/compilers/corretto/17.nix
-+++ b/pkgs/development/compilers/corretto/17.nix
-@@ -1,4 +1,5 @@
- { fetchFromGitHub
-+, fetchurl
- , gradle_7
- , jdk17
- , lib
-@@ -9,17 +10,25 @@
- }:
- 
- let
--  corretto = import ./mk-corretto.nix {
-+  corretto = import ./mk-corretto.nix rec {
-     inherit lib stdenv rsync runCommand testers;
-     jdk = jdk17;
-     gradle = gradle_7;
--    version = "17.0.8.8.1";
-+    version = "17.0.11.9.1";
-     src = fetchFromGitHub {
-       owner = "corretto";
-       repo = "corretto-17";
--      rev = "9a3cc984f76cb5f90598bdb43215bad20e0f7319";
--      sha256 = "sha256-/VuB3ocD5VvDqCU7BoTG+fQ0aKvK1TejegRYmswInqQ=";
-+      rev = version;
-+      sha256 = "sha256-LxZSFILFfyh8oBiYEnuBQ0Og2i713qdK2jIiCBnrlj0=";
-     };
-   };
- in
--corretto
-+corretto.overrideAttrs (final: prev: {
-+  # HACK: Removes the FixNullPtrCast patch, as it fails to apply. Need to figure out what causes it to fail to apply.
-+  patches = lib.remove
-+    (fetchurl {
-+      url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=41e78a067953e0b13d062d632bae6c4f8028d91c";
-+      sha256 = "sha256-LzmSew51+DyqqGyyMw2fbXeBluCiCYsS1nCjt9hX6zo=";
-+    })
-+    prev.patches;
-+})
+Split from #286267.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313928
+base-commit: d84394f4f3a5a788abfc10e4e99b6d0bdeb989e0

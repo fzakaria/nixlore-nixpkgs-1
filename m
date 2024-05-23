@@ -1,48 +1,114 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.mapclassify: init at 2.6.1
-Date: Thu, 23 May 2024 21:33:37 +0000
-Message-ID: <314101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pyogrio: init at 0.8.0
+Date: Thu, 23 May 2024 21:33:38 +0000
+Message-ID: <314101.patch.7b3f4fcdb2c4@nixpkgs.nixlore.dev>
+In-Reply-To: <314101@nixpkgs.nixlore.dev>
+References: <314101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314101/commits/7b3f4fcdb2c487a73c58b1e6702b40676a7d9173
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #260099 (cc @nanophilip)
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyogrio/default.nix        | 75 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyogrio/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314101
-base-commit: 640005c53c9e9e0923d527e437b5cc45d673337d
+diff --git a/pkgs/development/python-modules/pyogrio/default.nix b/pkgs/development/python-modules/pyogrio/default.nix
+new file mode 100644
+index 000000000000..551fde29bafe
+--- /dev/null
++++ b/pkgs/development/python-modules/pyogrio/default.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  pythonOlder,
++
++  certifi,
++  cython,
++  gdal,
++  numpy,
++  packaging,
++  setuptools,
++  versioneer,
++  wheel,
++}:
++
++buildPythonPackage rec {
++  pname = "pyogrio";
++  version = "0.8.0";
++  pyproject = true;
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "geopandas";
++    repo = "pyogrio";
++    rev = "v${version}";
++    hash = "sha256-h4Rv5xOWSJSv0nLbosviz5EiF/IsZO5wzBel9YRd0Bg=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "versioneer[toml]==0.28" "versioneer[toml]"
++  '' + lib.optionalString (!pythonOlder "3.12") ''
++    substituteInPlace setup.py \
++      --replace-fail "distutils" "setuptools._distutils"
++  '';
++
++  nativeBuildInputs = [
++    cython
++    gdal # for gdal-config
++    setuptools
++    versioneer
++    wheel
++  ] ++ versioneer.optional-dependencies.toml;
++
++  buildInputs = [ gdal ];
++
++  propagatedBuildInputs = [
++    certifi
++    numpy
++    packaging
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  preCheck = ''
++    python setup.py build_ext --inplace
++  '';
++
++  pytestFlagsArray = [
++    # disable tests which require network access
++    "-m 'not network'"
++  ];
++
++  pythonImportsCheck = [ "pyogrio" ];
++
++  meta = {
++    description = "Vectorized spatial vector file format I/O using GDAL/OGR";
++    homepage = "https://pyogrio.readthedocs.io/";
++    changelog = "https://github.com/geopandas/pyogrio/blob/${src.rev}/CHANGES.md";
++    license = lib.licenses.mit;
++    maintainers = lib.teams.geospatial.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2134664da533..b7375332a38d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9998,6 +9998,8 @@ self: super: with self; {
+ 
+   pynx584 = callPackage ../development/python-modules/pynx584 { };
+ 
++  pyogrio = callPackage ../development/python-modules/pyogrio { };
++
+   pyorthanc = callPackage ../development/python-modules/pyorthanc { };
+ 
+   pyoutbreaksnearme = callPackage ../development/python-modules/pyoutbreaksnearme { };

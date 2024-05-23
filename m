@@ -1,41 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.faraday-agent-parameters-types: 1.5.1 -> 1.6.0
-Date: Thu, 23 May 2024 14:35:07 +0000
-Message-ID: <314008.patch.cd71793bb2e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.faraday-agent-parameters-types: refactor
+Date: Thu, 23 May 2024 14:35:08 +0000
+Message-ID: <314008.patch.f3b254dae286@nixpkgs.nixlore.dev>
 In-Reply-To: <314008@nixpkgs.nixlore.dev>
 References: <314008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314008/commits/cd71793bb2e146b673329269c4e40ad5ee310daa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314008/commits/f3b254dae286f477ec7cee9841af86f274392240
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/infobyte/faraday_agent_parameters_types/blob/1.6.0/CHANGELOG.md
 ---
- .../python-modules/faraday-agent-parameters-types/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../faraday-agent-parameters-types/default.nix              | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-index 4970f246fab9..f21f66dc0680 100644
+index f21f66dc0680..ac88fb2249be 100644
 --- a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
 +++ b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-@@ -11,7 +11,7 @@
+@@ -27,9 +27,9 @@ buildPythonPackage rec {
+       --replace-warn '"pytest-runner",' ""
+   '';
  
- buildPythonPackage rec {
-   pname = "faraday-agent-parameters-types";
--  version = "1.5.1";
-+  version = "1.6.0";
-   pyproject = true;
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "faraday_agent_parameters_types";
-     inherit version;
--    hash = "sha256-Bh1s0IeUEa4EnGElQn5ruBxFSbcOqsrDqbw1nVjdi5s=";
-+    hash = "sha256-yw4u1xhfY9WYLSf9CNAsiDpY7y2Llf8j4gDoNZjACw0=";
+-  propagatedBuildInputs = [
++  dependencies = [
+     marshmallow
+     packaging
+   ];
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
+     description = "Collection of Faraday agent parameters types";
+     homepage = "https://github.com/infobyte/faraday_agent_parameters_types";
+     changelog = "https://github.com/infobyte/faraday_agent_parameters_types/blob/${version}/CHANGELOG.md";
+-    license = with licenses; [ gpl3Plus ];
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   postPatch = ''
+ }

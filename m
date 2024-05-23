@@ -1,52 +1,31 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nginx: make geoip optional
-Date: Thu, 23 May 2024 01:06:38 +0000
-Message-ID: <313844.patch.e3e087e9ead7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/doc/rl-2411: nginx now has gd, geoip as an optional
+Date: Thu, 23 May 2024 01:06:39 +0000
+Message-ID: <313844.patch.f2a202ff38bd@nixpkgs.nixlore.dev>
 In-Reply-To: <313844@nixpkgs.nixlore.dev>
 References: <313844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313844/commits/e3e087e9ead7aa8892f38a5fa7443cbc9a0f5cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313844/commits/f2a202ff38bdca293e8b96de05e983f1f603365a
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/nginx/generic.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 11171a331ba9..bc97c4972be7 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -4,6 +4,7 @@ outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib, pcre, libxml2, libxslt
- , nixosTests
- , installShellFiles, substituteAll, removeReferencesTo, gd, geoip, perl
- , withDebug ? false
-+, withGeoIP ? false
- , withImageFilter ? false
- , withKTLS ? true
- , withStream ? true
-@@ -65,9 +66,10 @@ stdenv.mkDerivation {
-     removeReferencesTo
-   ] ++ nativeBuildInputs;
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 343c1fc5933d..2338cf6e6fee 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -12,6 +12,8 @@
  
--  buildInputs = [ openssl zlib pcre libxml2 libxslt geoip perl ]
-+  buildInputs = [ openssl zlib pcre libxml2 libxslt perl ]
-     ++ buildInputs
-     ++ mapModules "inputs"
-+    ++ lib.optional withGeoIP geoip
-     ++ lib.optional withImageFilter gd;
+ ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
  
-   configureFlags = [
-@@ -116,8 +118,7 @@ stdenv.mkDerivation {
-     "--with-perl_modules_path=lib/perl5"
-   ] ++ lib.optional withImageFilter "--with-http_image_filter_module"
-     ++ lib.optional withSlice "--with-http_slice_module"
--    ++ lib.optional (geoip != null) "--with-http_geoip_module"
--    ++ lib.optional (withStream && geoip != null) "--with-stream_geoip_module"
-+    ++ lib.optionals withGeoIP ([ "--with-http_geoip_module" ] ++ lib.optional withStream "--with-stream_geoip_module")
-     ++ lib.optional (with stdenv.hostPlatform; isLinux || isFreeBSD) "--with-file-aio"
-     ++ configureFlags
-     ++ map (mod: "--add-module=${mod.src}") modules;
++- `nginx` package no longer includes `gd` and `geoip` dependencies. For enabling it, override `nginx` package with the optionals `withImageFilter` and `withGeoIP`.
++
+ - `nvimpager` was updated to version 0.13.0, which changes the order of user and
+   nvimpager settings: user commands in `-c` and `--cmd` now override the
+   respective default settings because they are executed later.

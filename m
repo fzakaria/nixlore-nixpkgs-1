@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] graphite-gtk-theme: 2024-04-28 -> 2024-07-15
-Date: Thu, 23 May 2024 12:48:31 +0000
-Message-ID: <313977.patch.1a3545dbce07@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] CODEOWNERS: remove migrated lxc path
+Date: Thu, 23 May 2024 12:48:32 +0000
+Message-ID: <313977.patch.58111a1c3b49@nixpkgs.nixlore.dev>
 In-Reply-To: <313977@nixpkgs.nixlore.dev>
 References: <313977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/1a3545dbce079f0e8b5da45c8d060755de76b396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/58111a1c3b4933094f90da4b4c10e05be58c78ea
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/graphite-gtk-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/CODEOWNERS | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/data/themes/graphite-gtk-theme/default.nix b/pkgs/data/themes/graphite-gtk-theme/default.nix
-index 5fadc70d1181..e0edd1f76d92 100644
---- a/pkgs/data/themes/graphite-gtk-theme/default.nix
-+++ b/pkgs/data/themes/graphite-gtk-theme/default.nix
-@@ -27,13 +27,13 @@ lib.checkListOfEnum "${pname}: grub screens" [ "1080p" "2k" "4k" ] grubScreens
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index e2bd963249bc..5b19f29f2611 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -371,7 +371,6 @@ nixos/tests/lxd/                        @adamcstephens
+ pkgs/by-name/in/incus/                  @adamcstephens
+ pkgs/by-name/lx/lxc*                    @adamcstephens
+ pkgs/by-name/lx/lxd*                    @adamcstephens
+-pkgs/os-specific/linux/lxc/             @adamcstephens
  
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2024-04-28";
-+  version = "2024-07-15";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-7P8dTPk0LwXU3e44TeechCNsxtzw+w01B56IWtCUcCI=";
-+    hash = "sha256-k93l/7DF0HSKPfiIxzBLz0mBflgbdYJyGLEmWZx3q7o=";
-   };
- 
-   nativeBuildInputs = [
+ # ExpidusOS, Flutter
+ /pkgs/development/compilers/flutter @RossComputerGuy

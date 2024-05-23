@@ -1,49 +1,34 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: update the file `.git-blame-ignore-revs`
-Date: Thu, 23 May 2024 08:37:39 +0000
-Message-ID: <313921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .git-blame-ignore-revs: add PHP packages reformating
+Date: Thu, 23 May 2024 08:37:40 +0000
+Message-ID: <313921.patch.85c301252a5d@nixpkgs.nixlore.dev>
+In-Reply-To: <313921@nixpkgs.nixlore.dev>
+References: <313921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313921/commits/85c301252a5d34e749bf13282a346ddddcf52f9e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Related to https://github.com/NixOS/nixpkgs/pull/309112
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .git-blame-ignore-revs | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313921
-base-commit: b1fa96345e5b7c2fd126d813223285a797a96da0
+diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
+index 3ce4c34c30f3..f079fba5eaac 100644
+--- a/.git-blame-ignore-revs
++++ b/.git-blame-ignore-revs
+@@ -109,6 +109,10 @@ fb0e5be84331188a69b3edd31679ca6576edb75a
+ # postgresql: move packages.nix to ext/default.nix
+ 719034f6f6749d624faa28dff259309fc0e3e730
+ 
++# php ecosystem: reformat with nixfmt-rfc-style
++75ae7621330ff8db944ce4dff4374e182d5d151f
++c759efa5e7f825913f9a69ef20f025f50f56dc4d
++
+ # pkgs/os-specific/bsd: Reformat with nixfmt-rfc-style 2024-03-01
+ 3fe3b055adfc020e6a923c466b6bcd978a13069a
+ 

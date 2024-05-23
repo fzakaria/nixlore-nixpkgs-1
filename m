@@ -1,45 +1,23 @@
-From: "Infinidoge" <infinidoge@inx.moe>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] openjfx: 22+30 -> 22.0.1-ga
-Date: Thu, 23 May 2024 08:37:23 +0000
-Message-ID: <313920.patch.82ee71385897@nixpkgs.nixlore.dev>
-In-Reply-To: <313920@nixpkgs.nixlore.dev>
-References: <313920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kea: make ctrl-agent want network-online.target
+Date: Thu, 23 May 2024 08:37:28 +0000
+Message-ID: <313919.c2126547088@nixpkgs.nixlore.dev>
+In-Reply-To: <313919@nixpkgs.nixlore.dev>
+References: <313919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313920/commits/82ee713858979434baab31f0d6cc2caf86096123
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313919#issuecomment-2126547088
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/openjfx/22.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/compilers/openjdk/openjfx/22.nix b/pkgs/development/compilers/openjdk/openjfx/22.nix
-index d585dbdf0141..4b5e8ff77933 100644
---- a/pkgs/development/compilers/openjdk/openjfx/22.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/22.nix
-@@ -26,8 +26,8 @@
- 
- let
-   major = "22";
--  update = "";
--  build = "+30";
-+  update = ".0.1";
-+  build = "-ga";
-   repover = "${major}${update}${build}";
- 
-   icuVersionWithSep = s: "73${s}1";
-@@ -45,9 +45,9 @@ let
- 
-     src = fetchFromGitHub {
-       owner = "openjdk";
--      repo = "jfx";
-+      repo = "jfx22u";
-       rev = repover;
--      hash = "sha256-sZF7ZPC0kgTTxWgtkxmGtOlfroGPGVZcMw0/wSTJUxQ=";
-+      hash = "sha256-VoEufSO+LciUCvoAM86MG1iMjCA3FSb60Ik4OP2Rk/Q=";
-     };
- 
-     buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4 ];
+```
+/nix/store/xl1pvpx9vfbqpnxgnj06ybkqanvh33wp-vm-test-run-kea
+/nix/store/gvl5skj0l6qa684n9wsigvrmp43zjy8p-vm-test-run-useDHCP-by-default-Networking-Networkd
+/nix/store/3qm5p1q2wlv3nvgfjh7j1j9bzis3il7q-vm-test-run-OneInterfaceDHCP-Networking-Networkd
+/nix/store/aw3zys1y54b1k9vsfy2sq5v9ahnsvliz-vm-test-run-SimpleDHCP-Networking-Networkd
+/nix/store/g82z88249vrh8rr45rar9s11af3vp17k-vm-test-run-useDHCP-by-default-Networking-Scripted
+/nix/store/3bx7zb580ngvb918dkgplzbrd7pp2avn-vm-test-run-OneInterfaceDHCP-Networking-Scripted
+/nix/store/34pzk40x3pd4jrhl22wjvbj11kf8skyn-vm-test-run-SimpleDHCP-Networking-Scripted
+/nix/store/aiykccznjnlx46shbcz7c1z5rbddvsad-vm-test-run-systemd-networkd-ipv6-prefix-delegation

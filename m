@@ -1,96 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] dyndnsc: format with nixfmt
-Date: Thu, 23 May 2024 19:46:01 +0000
-Message-ID: <314077.patch.1258ede19923@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python312Packages.aiocache: disable performance tests
+Date: Thu, 23 May 2024 19:46:02 +0000
+Message-ID: <314077.patch.90791b1d9b01@nixpkgs.nixlore.dev>
 In-Reply-To: <314077@nixpkgs.nixlore.dev>
 References: <314077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314077/commits/1258ede1992364482f0e845f539ac4bde452e877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314077/commits/90791b1d9b0189106d6563c10e6bc79dcf905d4f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3b69628898f5389f57142b4343ed8e602029c8b)
+(cherry picked from commit 310727880651a6f954400c58d808871ee60103cc)
 ---
- .../networking/dyndns/dyndnsc/default.nix     | 53 +++++++++----------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+ pkgs/development/python-modules/aiocache/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/dyndns/dyndnsc/default.nix b/pkgs/applications/networking/dyndns/dyndnsc/default.nix
-index 1e4e3fde1e39..930fc3460319 100644
---- a/pkgs/applications/networking/dyndns/dyndnsc/default.nix
-+++ b/pkgs/applications/networking/dyndns/dyndnsc/default.nix
-@@ -1,7 +1,8 @@
--{ lib
--, stdenv
--, python3Packages
--, fetchPypi
-+{
-+  lib,
-+  stdenv,
-+  python3Packages,
-+  fetchPypi,
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -19,17 +20,11 @@ python3Packages.buildPythonApplication rec {
-       --replace-fail '"pytest-runner"' ""
-   '';
- 
--  pythonRelaxDeps = [
--    "bottle"
--  ];
-+  pythonRelaxDeps = [ "bottle" ];
- 
--  build-system = with python3Packages; [
--    setuptools
--  ];
-+  build-system = with python3Packages; [ setuptools ];
- 
--  nativeBuildInputs = with python3Packages; [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = with python3Packages; [ pythonRelaxDepsHook ];
- 
-   dependencies = with python3Packages; [
-     daemonocle
-@@ -46,21 +41,23 @@ python3Packages.buildPythonApplication rec {
-     pytestCheckHook
+diff --git a/pkgs/development/python-modules/aiocache/default.nix b/pkgs/development/python-modules/aiocache/default.nix
+index 17e60970e4fa..54a2bfb88ef7 100644
+--- a/pkgs/development/python-modules/aiocache/default.nix
++++ b/pkgs/development/python-modules/aiocache/default.nix
+@@ -58,10 +58,15 @@ buildPythonPackage rec {
    ];
  
--  disabledTests = [
--    # dnswanip connects to an external server to discover the
--    # machine's IP address.
--    "dnswanip"
--    # AssertionError
--    "test_null_dummy"
--  ] ++ lib.optionals stdenv.isDarwin [
--    # The tests that spawn a server using Bottle cannot be run on
--    # macOS or Windows as the default multiprocessing start method
--    # on those platforms is 'spawn', which requires the code to be
--    # run to be picklable, which this code isn't.
--    # Additionaly, other start methods are unsafe and prone to failure
--    # on macOS; see https://bugs.python.org/issue33725.
--    "BottleServer"
--  ];
-+  disabledTests =
-+    [
-+      # dnswanip connects to an external server to discover the
-+      # machine's IP address.
-+      "dnswanip"
-+      # AssertionError
-+      "test_null_dummy"
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      # The tests that spawn a server using Bottle cannot be run on
-+      # macOS or Windows as the default multiprocessing start method
-+      # on those platforms is 'spawn', which requires the code to be
-+      # run to be picklable, which this code isn't.
-+      # Additionaly, other start methods are unsafe and prone to failure
-+      # on macOS; see https://bugs.python.org/issue33725.
-+      "BottleServer"
-+    ];
-   # Allow tests that bind or connect to localhost on macOS.
-   __darwinAllowLocalNetworking = true;
+   disabledTests = [
+-    # calls apache benchmark and fails, no usable output
++    # Test calls apache benchmark and fails, no usable output
+     "test_concurrency_error_rates"
+   ];
  
++  disabledTestPaths = [
++    # Benchmark and performance tests are not relevant for Nixpkgs
++    "tests/performance/"
++  ];
++
+   preCheck = ''
+     ${lib.getBin pkgs.redis}/bin/redis-server &
+     REDIS_PID=$!
+@@ -83,7 +88,7 @@ buildPythonPackage rec {
+     description = "Python API Rate Limit Decorator";
+     homepage = "https://github.com/aio-libs/aiocache";
+     changelog = "https://github.com/aio-libs/aiocache/releases/tag/v${version}";
+-    license = with licenses; [ bsd3 ];
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

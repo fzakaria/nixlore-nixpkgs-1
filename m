@@ -1,47 +1,117 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams-for-linux: add darwin support
-Date: Thu, 23 May 2024 12:27:39 +0000
-Message-ID: <313973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams-for-linux: add darwin support
+Date: Thu, 23 May 2024 12:27:40 +0000
+Message-ID: <313973.patch.b14eba68e5ef@nixpkgs.nixlore.dev>
+In-Reply-To: <313973@nixpkgs.nixlore.dev>
+References: <313973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313973/commits/b14eba68e5ef8be383a95da13a917590c1544ea1
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../teams-for-linux/default.nix               | 56 +++++++++++++------
+ 1 file changed, 39 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313973
-base-commit: 6a985b3b1a1fe470ec814cd5cc8385b665c1f2ea
+diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
+index b5ac402921d2..9c606da581c5 100644
+--- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
+@@ -15,6 +15,9 @@
+ , teams-for-linux
+ }:
+ 
++let
++  electronDist = electron + (if stdenv.isDarwin then "/Applications" else "/libexec/electron");
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "teams-for-linux";
+   version = "1.4.27";
+@@ -31,7 +34,17 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-jBwyIyiWeqNmOnxmVOr7c4oMWwHElEjM25sShhTMi78=";
+   };
+ 
+-  nativeBuildInputs = [ yarn fixup-yarn-lock nodejs copyDesktopItems makeWrapper ];
++  nativeBuildInputs = [
++    yarn
++    fixup-yarn-lock
++    nodejs
++    makeWrapper
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    copyDesktopItems
++  ];
++
++  # disable code signing on Darwin
++  env.CSC_IDENTITY_AUTO_DISCOVERY = lib.optionalString stdenv.isDarwin "false";
+ 
+   configurePhase = ''
+     runHook preConfigure
+@@ -48,9 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
++    # make electron directory writable (requirement for Darwin)
++    cp -r ${electronDist} electron-dist
++    chmod -R u+w electron-dist
++
+     yarn --offline electron-builder \
+       --dir ${if stdenv.isDarwin then "--macos" else "--linux"} ${if stdenv.hostPlatform.isAarch64 then "--arm64" else "--x64"} \
+-      -c.electronDist=${electron}/libexec/electron \
++      -c.electronDist=electron-dist \
+       -c.electronVersion=${electron.version}
+ 
+     runHook postBuild
+@@ -59,23 +76,29 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/{applications,teams-for-linux}
+-    cp dist/${if stdenv.isDarwin then "darwin-" else "linux-"}${lib.optionalString stdenv.hostPlatform.isAarch64 "arm64-"}unpacked/resources/app.asar $out/share/teams-for-linux/
++    ${lib.optionalString (!stdenv.isDarwin) ''
++      mkdir -p $out/share/{applications,teams-for-linux}
++      cp dist/*-unpacked/resources/app.asar $out/share/teams-for-linux/
+ 
+-    pushd build/icons
+-    for image in *png; do
+-      mkdir -p $out/share/icons/hicolor/''${image%.png}/apps
+-      cp -r $image $out/share/icons/hicolor/''${image%.png}/apps/teams-for-linux.png
+-    done
+-    popd
++      pushd build/icons
++      for image in *png; do
++        mkdir -p $out/share/icons/hicolor/''${image%.png}/apps
++        cp -r $image $out/share/icons/hicolor/''${image%.png}/apps/teams-for-linux.png
++      done
++      popd
+ 
+-    # Linux needs 'aplay' for notification sounds
+-    makeWrapper '${electron}/bin/electron' "$out/bin/teams-for-linux" \
+-      ${lib.optionalString stdenv.isLinux ''
++      # Linux needs 'aplay' for notification sounds
++      makeWrapper '${electron}/bin/electron' "$out/bin/teams-for-linux" \
+         --prefix PATH : ${lib.makeBinPath [ alsa-utils which ]} \
+-      ''} \
+-      --add-flags "$out/share/teams-for-linux/app.asar" \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++        --add-flags "$out/share/teams-for-linux/app.asar" \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++    ''}
++
++    ${lib.optionalString stdenv.isDarwin ''
++      mkdir -p $out/Applications
++      cp -r dist/mac*/teams-for-linux.app $out/Applications
++      makeWrapper $out/Applications/teams-for-linux.app/Contents/MacOS/teams-for-linux $out/bin/teams-for-linux
++    ''}
+ 
+     runHook postInstall
+   '';
+@@ -102,6 +125,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ muscaln qjoly chvp ];
+     platforms = lib.platforms.unix;
+-    broken = stdenv.isDarwin;
+   };
+ })

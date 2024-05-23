@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: 0.8.0 -> 0.8.1
-Date: Thu, 23 May 2024 21:12:36 +0000
-Message-ID: <314036.c2128028397@nixpkgs.nixlore.dev>
-In-Reply-To: <314036@nixpkgs.nixlore.dev>
-References: <314036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vesktop: add darwin support
+Date: Thu, 23 May 2024 21:25:37 +0000
+Message-ID: <313797.c2128044377@nixpkgs.nixlore.dev>
+In-Reply-To: <313797@nixpkgs.nixlore.dev>
+References: <313797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314036#issuecomment-2128028397
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313797#issuecomment-2128044377
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314098
+i've explicitly disabled code signing with the `CSC_IDENTITY_AUTO_DISCOVERY` env var from https://www.electron.build/code-signing.html#how-to-disable-code-signing-during-the-build-process-on-macos, which *should* fix this

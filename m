@@ -1,17 +1,19 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] museum: init at 0-unstable-2024-03-02
-Date: Thu, 23 May 2024 16:07:15 +0000
-Message-ID: <292813.c2127525445@nixpkgs.nixlore.dev>
-In-Reply-To: <292813@nixpkgs.nixlore.dev>
-References: <292813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ondsel: init at 2024.1.0
+Date: Thu, 23 May 2024 21:31:08 +0000
+Message-ID: <292995.c2128051431@nixpkgs.nixlore.dev>
+In-Reply-To: <292995@nixpkgs.nixlore.dev>
+References: <292995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292813#issuecomment-2127525445
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292995#issuecomment-2128051431
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've took back what you've did with a more recent version and tried it. For me it fails completely because it's searching for a configurations/local.yaml. I tried to dig up a bit and found out that it's searching for this file here : [ente-io/ente@`photos-v0.8.94`/server/pkg/utils/config/config.go#L44](https://github.com/ente-io/ente/blob/photos-v0.8.94/server/pkg/utils/config/config.go?rgh-link-date=2024-05-23T15%3A36%3A26Z#L44). I'm not an expert in development but for me it does not look that good to have it like that. I'm not sure it can work within Nix right ? I tried to do a symlink from the share/configurations to bin/configurations to have it alongside the binary but even there it has to be run from the same folder. I'm not sure you can fix it with Nix but maybe I'm wrong.
+> @b-eyselein @adrianinsaval I've added the branding and defaults and now the UI looks as expected 🥳 !
+> 
+> Not sure how to add the additional addons though, maybe someone can help out. Is it only the first run wizard from [here](https://github.com/Ondsel-Development/FreeCAD-Bundle/blob/458e637ab6bbceeb5fa7ab8faabb987a329ae9c4/conda/scripts/install_addons.py#L26) ?
 
-looks like it uses the directory in which you were before executing the binary file, it should *just work* inside a systemd service, I really need to get back to this soon
+it apparently first installs firstrun, and then installs everything under it — https://github.com/Ondsel-Development/Ondsel-FirstRun/blob/main/mods.json

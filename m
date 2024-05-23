@@ -1,17 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-lang: init at 0.3.1-alpha
+Subject: Re: [PATCH 0/1] protobuf_27: init at 27.0
 Date: Thu, 23 May 2024 15:05:59 +0000
-Message-ID: <313774.r2074265872@nixpkgs.nixlore.dev>
-In-Reply-To: <313774@nixpkgs.nixlore.dev>
-References: <313774@nixpkgs.nixlore.dev>
+Message-ID: <314011.c2127376618@nixpkgs.nixlore.dev>
+In-Reply-To: <314011@nixpkgs.nixlore.dev>
+References: <314011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313774#pullrequestreview-2074265872
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314011#issuecomment-2127376618
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 314011` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+  1 package built:
+
+- protobuf_27

@@ -1,15 +1,16 @@
-From: "andrewbaxter" <andrewbaxter@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JACK applications can no longer connect to pipewire with JACK support
-Date: Sat, 18 May 2024 17:48:46 +0000
-Message-ID: <265128.c2118899457@nixpkgs.nixlore.dev>
-In-Reply-To: <265128@nixpkgs.nixlore.dev>
-References: <265128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkd-dispatcher: don't patch conf file path, add extraArgs option
+Date: Thu, 23 May 2024 18:36:17 +0000
+Message-ID: <265348.c2127803509@nixpkgs.nixlore.dev>
+In-Reply-To: <265348@nixpkgs.nixlore.dev>
+References: <265348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265128#issuecomment-2118899457
-X-GitHub-Login: andrewbaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265348#issuecomment-2127803509
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I think I lost my own thread, but I guess basically you're saying the reason `jack.pc` isn't provided in the pipewire package is because in order for everything to be compatible the expectation is to link to `libjack2` then use `pw-jack` on systems that use pipewire.
+- Rebased on latest `master`.
+- Removed `mdDoc` usages.

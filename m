@@ -1,30 +1,20 @@
-From: "Infinidoge" <infinidoge@inx.moe>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql-workbench: use latest jre
-Date: Thu, 23 May 2024 08:48:35 +0000
-Message-ID: <313929.patch.f6376745deb5@nixpkgs.nixlore.dev>
-In-Reply-To: <313929@nixpkgs.nixlore.dev>
-References: <313929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/wyoming*: depend on network-online.target
+Date: Thu, 23 May 2024 08:48:41 +0000
+Message-ID: <313930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313929/commits/f6376745deb50a25fbf39474cd4477f7516319ac
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313930
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #313926.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fdb2b6e0f0a9..0065eb6024a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39840,7 +39840,6 @@ with pkgs;
-     };
-     mysql = mysql;
-     pcre = pcre-cpp;
--    jre = openjdk19; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   });
- 
-   r128gain = callPackage ../applications/audio/r128gain { };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313930
+base-commit: b0db6df90bd8eda2ab023d8aaf36525387e93d81

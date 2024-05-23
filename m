@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.datashape: fix
-Date: Thu, 23 May 2024 11:17:46 +0000
-Message-ID: <313855.c2126855973@nixpkgs.nixlore.dev>
-In-Reply-To: <313855@nixpkgs.nixlore.dev>
-References: <313855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik-radius-outpost: init 2024.2.2
+Date: Thu, 23 May 2024 11:26:23 +0000
+Message-ID: <313912.rc1611506378@nixpkgs.nixlore.dev>
+In-Reply-To: <313912.rc1611304581@nixpkgs.nixlore.dev>
+References: <313912@nixpkgs.nixlore.dev> <313912.rc1611304581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313855#issuecomment-2126855973
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313912#discussion_r1611506378
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/au/authentik/radius.nix b/pkgs/by-name/au/authentik/radius.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +  vendorHash = "sha256-UIJBCTq7AJGUDIlZtJaWCovyxlMPzj2BCJQqthyb1z4=";
+> +
+> +  CGO_ENABLED = 0;
+> +
+> +  subPackages = [ "cmd/radius" ];
+> +
+> +  meta = authentik.meta // {
+> +    description = "The authentik radius outpost. Needed for the extendal ldap API.";
 
-  6 packages built:
-
-- python311Packages.datashader
-- python311Packages.datashader.dist
-- python311Packages.datashape
-- python311Packages.datashape.dist
-- python312Packages.datashape
-- python312Packages.datashape.dist
+thx, fixed

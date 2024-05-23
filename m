@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/portunus: add note about allowed characters to id
-Date: Thu, 23 May 2024 18:11:22 +0000
-Message-ID: <304893.c2127766014@nixpkgs.nixlore.dev>
-In-Reply-To: <304893@nixpkgs.nixlore.dev>
-References: <304893@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_ollama_0.1.31_=E2=86=92_0.1.32?=
+Date: Thu, 23 May 2024 19:31:10 +0000
+Message-ID: <304823.c2127883175@nixpkgs.nixlore.dev>
+In-Reply-To: <304823@nixpkgs.nixlore.dev>
+References: <304823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304893#issuecomment-2127766014
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304823#issuecomment-2127883175
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314046
+Thanks for your great work @abysssol! 🙏

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kai-tub" <kai-tub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcs: 5.20.4 -> 5.21.0
-Date: Tue, 21 May 2024 14:45:34 +0000
-Message-ID: <305728.merged.1716302734@nixpkgs.nixlore.dev>
-In-Reply-To: <305728@nixpkgs.nixlore.dev>
-References: <305728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-go: refactor linker data
+Date: Thu, 23 May 2024 11:03:34 +0000
+Message-ID: <305699.c2126829829@nixpkgs.nixlore.dev>
+In-Reply-To: <305699@nixpkgs.nixlore.dev>
+References: <305699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305728
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305699#issuecomment-2126829829
+X-GitHub-Login: kai-tub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc414c2bc6001bbdbdc14f01b9df242637e863bf.
+Was included in #313310

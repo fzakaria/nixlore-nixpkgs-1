@@ -1,69 +1,58 @@
-From: "Pavel Sobolev" <contact@paveloom.dev>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] undetected-chromedriver: init at 126.0.6478.126
-Date: Thu, 23 May 2024 12:48:44 +0000
-Message-ID: <313977.patch.6f69acaa23bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] emacsPackages.isearch-plus: trivialBuild -> melpaBuild
+Date: Thu, 23 May 2024 12:48:45 +0000
+Message-ID: <313977.patch.a070ab32b7a7@nixpkgs.nixlore.dev>
 In-Reply-To: <313977@nixpkgs.nixlore.dev>
 References: <313977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/6f69acaa23bfbcaa5d91723bb49f58a7924077e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/a070ab32b7a7774ed73f2b187d1862f0ad636bec
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../un/undetected-chromedriver/package.nix    | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/un/undetected-chromedriver/package.nix
+ .../manual-packages/isearch-plus/default.nix  | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/un/undetected-chromedriver/package.nix b/pkgs/by-name/un/undetected-chromedriver/package.nix
-new file mode 100644
-index 000000000000..3976f3cc685b
---- /dev/null
-+++ b/pkgs/by-name/un/undetected-chromedriver/package.nix
-@@ -0,0 +1,44 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix
+index d4f60c609381..6c12d37664ae 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix
+@@ -1,11 +1,12 @@
+-{ lib
+-, trivialBuild
+-, fetchFromGitHub
+-, emacs
 +{
 +  lib,
-+  stdenv,
-+
-+  chromedriver,
-+  python3,
-+
-+  testers,
-+  undetected-chromedriver,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "undetected-chromedriver";
-+  inherit (chromedriver) version;
-+
-+  nativeBuildInputs = [ (python3.withPackages (ps: [ ps.undetected-chromedriver ])) ];
-+
-+  buildCommand = ''
-+    export HOME=$(mktemp -d)
-+
-+    cp ${chromedriver}/bin/chromedriver .
-+    chmod +w chromedriver
-+
-+    python <<EOF
-+    import logging
-+    from undetected_chromedriver.patcher import Patcher
-+
-+    logging.basicConfig(level=logging.DEBUG)
-+
-+    success = Patcher(executable_path="chromedriver").patch()
-+    assert success, "Failed to patch ChromeDriver"
-+    EOF
-+
-+    install -D -m 0555 chromedriver $out/bin/undetected-chromedriver
-+  '';
-+
-+  passthru.tests.version = testers.testVersion { package = undetected-chromedriver; };
-+
-+  meta = chromedriver.meta // {
-+    description = "Custom Selenium ChromeDriver that passes all bot mitigation systems";
-+    mainProgram = "undetected-chromedriver";
-+    maintainers = with lib.maintainers; [ paveloom ];
-+  };
-+}
++  melpaBuild,
++  fetchFromGitHub,
+ }:
+ 
+-trivialBuild {
++melpaBuild {
+   pname = "isearch-plus";
++  ename = "isearch+";
+   version = "3434-unstable-2021-08-23";
+ 
+   src = fetchFromGitHub {
+@@ -15,11 +16,13 @@ trivialBuild {
+     hash = "sha256-kD+Fyps3fc5YK6ATU1nrkKHazGMYJnU2gRcpQZf6A1E=";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.emacswiki.org/emacs/IsearchPlus";
+     description = "Extensions to isearch";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ leungbk AndersonTorres ];
+-    inherit (emacs.meta) platforms;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      leungbk
++      AndersonTorres
++    ];
+   };
+ }

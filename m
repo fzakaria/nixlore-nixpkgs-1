@@ -1,29 +1,29 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pyogrio: init at 0.8.0
-Date: Thu, 23 May 2024 21:33:38 +0000
-Message-ID: <314101.patch.7b3f4fcdb2c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.geodatasets: init at 2023.12.0
+Date: Thu, 23 May 2024 21:33:39 +0000
+Message-ID: <314101.patch.535a575606cd@nixpkgs.nixlore.dev>
 In-Reply-To: <314101@nixpkgs.nixlore.dev>
 References: <314101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314101/commits/7b3f4fcdb2c487a73c58b1e6702b40676a7d9173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314101/commits/535a575606cd8d5046acd35c44881df17da997fd
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyogrio/default.nix        | 75 +++++++++++++++++++
+ .../python-modules/geodatasets/default.nix    | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyogrio/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/geodatasets/default.nix
 
-diff --git a/pkgs/development/python-modules/pyogrio/default.nix b/pkgs/development/python-modules/pyogrio/default.nix
+diff --git a/pkgs/development/python-modules/geodatasets/default.nix b/pkgs/development/python-modules/geodatasets/default.nix
 new file mode 100644
-index 000000000000..551fde29bafe
+index 000000000000..306c152dffa9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyogrio/default.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/python-modules/geodatasets/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,84 +31,63 @@ index 000000000000..551fde29bafe
 +  pytestCheckHook,
 +  pythonOlder,
 +
-+  certifi,
-+  cython,
-+  gdal,
-+  numpy,
-+  packaging,
-+  setuptools,
-+  versioneer,
-+  wheel,
++  geopandas,
++  pooch,
++  pyogrio,
++  setuptools-scm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyogrio";
-+  version = "0.8.0";
++  pname = "geodatasets";
++  version = "2023.12.0";
 +  pyproject = true;
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "geopandas";
-+    repo = "pyogrio";
-+    rev = "v${version}";
-+    hash = "sha256-h4Rv5xOWSJSv0nLbosviz5EiF/IsZO5wzBel9YRd0Bg=";
++    repo = "geodatasets";
++    rev = version;
++    hash = "sha256-yecAky3lCKcSgW4kkYTBNnyKyIWnGSBL600wVgGN8CE=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "versioneer[toml]==0.28" "versioneer[toml]"
-+  '' + lib.optionalString (!pythonOlder "3.12") ''
-+    substituteInPlace setup.py \
-+      --replace-fail "distutils" "setuptools._distutils"
-+  '';
++  build-system = [ setuptools-scm ];
 +
-+  nativeBuildInputs = [
-+    cython
-+    gdal # for gdal-config
-+    setuptools
-+    versioneer
-+    wheel
-+  ] ++ versioneer.optional-dependencies.toml;
++  propagatedBuildInputs = [ pooch ];
 +
-+  buildInputs = [ gdal ];
-+
-+  propagatedBuildInputs = [
-+    certifi
-+    numpy
-+    packaging
++  nativeCheckInputs = [
++    geopandas
++    pyogrio
++    pytestCheckHook
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
 +  preCheck = ''
-+    python setup.py build_ext --inplace
++    export HOME=$TMPDIR
 +  '';
 +
 +  pytestFlagsArray = [
 +    # disable tests which require network access
-+    "-m 'not network'"
++    "-m 'not request'"
 +  ];
 +
-+  pythonImportsCheck = [ "pyogrio" ];
++  pythonImportsCheck = [ "geodatasets" ];
 +
 +  meta = {
-+    description = "Vectorized spatial vector file format I/O using GDAL/OGR";
-+    homepage = "https://pyogrio.readthedocs.io/";
-+    changelog = "https://github.com/geopandas/pyogrio/blob/${src.rev}/CHANGES.md";
-+    license = lib.licenses.mit;
++    description = "Spatial data examples";
++    homepage = "https://geodatasets.readthedocs.io/";
++    license = lib.licenses.bsd3;
 +    maintainers = lib.teams.geospatial.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2134664da533..b7375332a38d 100644
+index b7375332a38d..008357d55ba3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9998,6 +9998,8 @@ self: super: with self; {
+@@ -4713,6 +4713,8 @@ self: super: with self; {
  
-   pynx584 = callPackage ../development/python-modules/pynx584 { };
+   geocoder = callPackage ../development/python-modules/geocoder { };
  
-+  pyogrio = callPackage ../development/python-modules/pyogrio { };
++  geodatasets = callPackage ../development/python-modules/geodatasets { };
 +
-   pyorthanc = callPackage ../development/python-modules/pyorthanc { };
+   geographiclib = callPackage ../development/python-modules/geographiclib { };
  
-   pyoutbreaksnearme = callPackage ../development/python-modules/pyoutbreaksnearme { };
+   geoip2 = callPackage ../development/python-modules/geoip2 { };

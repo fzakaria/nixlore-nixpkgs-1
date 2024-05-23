@@ -1,27 +1,15 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CoreFoundation: apply hook to correct platform
-Date: Thu, 23 May 2024 10:44:10 +0000
-Message-ID: <313773.rc1611452947@nixpkgs.nixlore.dev>
-In-Reply-To: <313773.patch.57b36ea5c83a@nixpkgs.nixlore.dev>
-References: <313773@nixpkgs.nixlore.dev> <313773.patch.57b36ea5c83a@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 10:44:39 +0000
+Message-ID: <313773.r2073571321@nixpkgs.nixlore.dev>
+In-Reply-To: <313773@nixpkgs.nixlore.dev>
+References: <313773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313773#discussion_r1611452947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313773#pullrequestreview-2073571321
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk/cf-setup-hook.sh b/pkgs/os-specific/darwin/apple-sdk/cf-setup-hook.sh
-> @@ -1,9 +1,17 @@
-> [...]
-> +
-> +  local cflags_compile_role_var="NIX_CFLAGS_COMPILE${role_post}"
-> +  local cflags_compile_role="${!cflags_compile_role_var-}"
-> +  export NIX_CFLAGS_COMPILE${role_post}="-F@out@/Library/Frameworks${cflags_compile_role:+ $cflags_compile_role}"
-> +
->    # gross! many symbols (such as _OBJC_CLASS_$_NSArray) are defined in system CF, but not
->    # in the opensource release
->    # if the package needs private headers, we assume they also want to link with system CF
-
-Is the CF aliasing already a thing? Then we might be able to drop this comment.
+Any particularly suitable targets to test build?

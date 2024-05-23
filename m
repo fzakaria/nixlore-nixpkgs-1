@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.10.0 -> 7.12.2
-Date: Thu, 23 May 2024 11:45:03 +0000
-Message-ID: <312447.merged.1716464703@nixpkgs.nixlore.dev>
-In-Reply-To: <312447@nixpkgs.nixlore.dev>
-References: <312447@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_imgbrd-grabber_7.10.0_=E2=86=92_7.12.2?=
+Date: Thu, 23 May 2024 11:45:04 +0000
+Message-ID: <312422.closed.1716464704@nixpkgs.nixlore.dev>
+In-Reply-To: <312422@nixpkgs.nixlore.dev>
+References: <312422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312422
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc2ac5f4eab2600e3179d5c0ea57f09ce1f4c4dd.
+Closed.

@@ -1,94 +1,44 @@
-From: "Moraxyc" <i@qaq.li>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scikits-samplerate: remove
-Date: Thu, 23 May 2024 15:47:00 +0000
-Message-ID: <314024.patch.cb8e62b899d9@nixpkgs.nixlore.dev>
-In-Reply-To: <314024@nixpkgs.nixlore.dev>
-References: <314024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-icon-theme: 7.3.1 -> 8.0.0
+Date: Thu, 23 May 2024 15:47:02 +0000
+Message-ID: <314025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314024/commits/cb8e62b899d94611841e30a709af741b03db8d6b
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314025
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../scikits-samplerate/default.nix            | 40 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  4 --
- 3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/scikits-samplerate/default.nix
+https://github.com/elementary/icons/compare/7.3.1...8.0.0
 
-diff --git a/pkgs/development/python-modules/scikits-samplerate/default.nix b/pkgs/development/python-modules/scikits-samplerate/default.nix
-deleted file mode 100644
-index b2cd98d477de..000000000000
---- a/pkgs/development/python-modules/scikits-samplerate/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  numpy,
--  libsamplerate,
--  fetchFromGitHub,
--}:
--
--buildPythonPackage {
--  pname = "scikits-samplerate";
--  version = "0.3.3";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "cournape";
--    repo = "samplerate";
--    rev = "a536c97eb2d6195b5f266ea3cc3a35364c4c2210";
--    hash = "sha256-7x03Q6VXfP9p8HCk15IDZ9HeqTyi5F1AlGX/otdh8VU=";
--  };
--
--  buildInputs = [ libsamplerate ];
--
--  propagatedBuildInputs = [ numpy ];
--
--  preConfigure = ''
--    cat > site.cfg << END
--    [samplerate]
--    library_dirs=${libsamplerate.out}/lib
--    include_dirs=${lib.getDev libsamplerate}/include
--    END
--  '';
--
--  doCheck = false;
--
--  meta = with lib; {
--    homepage = "https://github.com/cournape/samplerate";
--    description = "High quality sampling rate convertion from audio data in numpy arrays";
--    license = licenses.gpl2;
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 53a63162091c..206b08ad509b 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -486,6 +486,7 @@ mapAliases ({
-   sapi-python-client = kbcstorage; # added 2022-04-20
-   scikitimage = scikit-image; # added 2023-05-14
-   scikitlearn = scikit-learn; # added 2021-07-21
-+  scikits-samplerate = throw "scikits-samplerate has been removed, it was unsed and unmaintained since 2015"; # added 2024-05-23
-   selectors34 = throw "selectors34 has been removed: functionality provided by Python itself; archived by upstream."; # added 2021-06-10
-   sequoia = throw "python3Packages.sequoia was replaced by pysequoia - built from a dedicated repository, with a new API."; # added 2023-06-24
-   setuptools_dso = setuptools-dso; # added 2024-03-03
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6725e7d1a152..6f9ae3db44f1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13631,10 +13631,6 @@ self: super: with self; {
- 
-   scikits-odes = callPackage ../development/python-modules/scikits-odes { };
- 
--  scikits-samplerate = callPackage ../development/python-modules/scikits-samplerate {
--    inherit (pkgs) libsamplerate;
--  };
--
-   scikit-tda = callPackage ../development/python-modules/scikit-tda { };
- 
-   scipy = callPackage ../development/python-modules/scipy { };
+Picked from #312449, I checked the icon removals, other than https://github.com/elementary/icons/commit/302d5e4a644127b3e53ed36ea3f23c4d74153b2d needs wingpanel-indicator-bluetooth 7.0.0 I don't aware of other prerequisite
+
+You will get new cursor theme with this
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314025
+base-commit: 4731605e889c7062907f1fd9bb3bc6cb198144be

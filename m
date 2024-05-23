@@ -1,986 +1,1095 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages: remove unused fetchpath arguments
-Date: Thu, 23 May 2024 13:04:50 +0000
-Message-ID: <313980.patch.ddfeae5217ab@nixpkgs.nixlore.dev>
-In-Reply-To: <313980@nixpkgs.nixlore.dev>
-References: <313980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] KDE Gear 24.05
+Date: Thu, 23 May 2024 13:05:22 +0000
+Message-ID: <313978.c2127058609@nixpkgs.nixlore.dev>
+In-Reply-To: <313978@nixpkgs.nixlore.dev>
+References: <313978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313980/commits/ddfeae5217ab2e052547ac254d26a8ea2ede4528
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313978#issuecomment-2127058609
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioitertools/default.nix       | 1 -
- pkgs/development/python-modules/aiorecollect/default.nix       | 1 -
- pkgs/development/python-modules/argh/default.nix               | 1 -
- pkgs/development/python-modules/autopep8/default.nix           | 1 -
- pkgs/development/python-modules/bash-kernel/default.nix        | 1 -
- pkgs/development/python-modules/broadbean/default.nix          | 1 -
- pkgs/development/python-modules/camelot/default.nix            | 2 --
- pkgs/development/python-modules/cartopy/default.nix            | 1 -
- pkgs/development/python-modules/cnvkit/default.nix             | 1 -
- pkgs/development/python-modules/datasets/default.nix           | 1 -
- .../development/python-modules/django-cryptography/default.nix | 1 -
- pkgs/development/python-modules/django-js-reverse/default.nix  | 1 -
- .../python-modules/django-pattern-library/default.nix          | 1 -
- pkgs/development/python-modules/django-silk/default.nix        | 1 -
- pkgs/development/python-modules/django/5.nix                   | 1 -
- pkgs/development/python-modules/dot2tex/default.nix            | 1 -
- pkgs/development/python-modules/ed25519/default.nix            | 1 -
- pkgs/development/python-modules/elkm1-lib/default.nix          | 1 -
- pkgs/development/python-modules/envisage/default.nix           | 1 -
- pkgs/development/python-modules/envoy-reader/default.nix       | 1 -
- pkgs/development/python-modules/flask-babel/default.nix        | 1 -
- pkgs/development/python-modules/fontbakery/default.nix         | 1 -
- pkgs/development/python-modules/fontfeatures/default.nix       | 1 -
- pkgs/development/python-modules/hdbscan/default.nix            | 1 -
- .../python-modules/insteon-frontend-home-assistant/default.nix | 1 -
- pkgs/development/python-modules/kivy/default.nix               | 1 -
- pkgs/development/python-modules/ledgerwallet/default.nix       | 1 -
- pkgs/development/python-modules/mahotas/default.nix            | 1 -
- .../python-modules/mdx-truly-sane-lists/default.nix            | 1 -
- pkgs/development/python-modules/mpi4py/default.nix             | 1 -
- pkgs/development/python-modules/opensfm/default.nix            | 1 -
- pkgs/development/python-modules/parso/default.nix              | 1 -
- pkgs/development/python-modules/plux/default.nix               | 1 -
- pkgs/development/python-modules/plyer/default.nix              | 1 -
- pkgs/development/python-modules/proxy-py/default.nix           | 1 -
- .../development/python-modules/py-sr25519-bindings/default.nix | 1 -
- pkgs/development/python-modules/pyahocorasick/default.nix      | 1 -
- pkgs/development/python-modules/pyfireservicerota/default.nix  | 1 -
- pkgs/development/python-modules/pyinfra/default.nix            | 1 -
- pkgs/development/python-modules/pyiqvia/default.nix            | 1 -
- pkgs/development/python-modules/pymongo-inmemory/default.nix   | 1 -
- pkgs/development/python-modules/pyopencl/default.nix           | 2 --
- pkgs/development/python-modules/pyregion/default.nix           | 1 -
- pkgs/development/python-modules/pyrtlsdr/default.nix           | 1 -
- pkgs/development/python-modules/pysigma/default.nix            | 1 -
- .../python-modules/pytest-astropy-header/default.nix           | 2 --
- pkgs/development/python-modules/python-daemon/default.nix      | 2 --
- pkgs/development/python-modules/python-mapnik/default.nix      | 1 -
- .../python-modules/python-u2flib-server/default.nix            | 1 -
- pkgs/development/python-modules/pythran/default.nix            | 1 -
- pkgs/development/python-modules/pyvis/default.nix              | 1 -
- pkgs/development/python-modules/pyvo/default.nix               | 1 -
- pkgs/development/python-modules/qiskit-aer/default.nix         | 3 ---
- pkgs/development/python-modules/requests/default.nix           | 1 -
- pkgs/development/python-modules/riscv-config/default.nix       | 1 -
- pkgs/development/python-modules/rollbar/default.nix            | 1 -
- pkgs/development/python-modules/rpy2/default.nix               | 1 -
- pkgs/development/python-modules/ruyaml/default.nix             | 1 -
- pkgs/development/python-modules/sanic/default.nix              | 1 -
- pkgs/development/python-modules/scalene/default.nix            | 1 -
- pkgs/development/python-modules/scikit-misc/default.nix        | 1 -
- pkgs/development/python-modules/single-version/default.nix     | 1 -
- pkgs/development/python-modules/slicer/default.nix             | 1 -
- .../python-modules/sphinxcontrib-openapi/default.nix           | 1 -
- pkgs/development/python-modules/sqlalchemy-utils/default.nix   | 1 -
- pkgs/development/python-modules/sqlite-utils/default.nix       | 1 -
- pkgs/development/python-modules/tololib/default.nix            | 1 -
- pkgs/development/python-modules/uarray/default.nix             | 1 -
- pkgs/development/python-modules/urwid-mitmproxy/default.nix    | 3 ---
- pkgs/development/python-modules/vllm/default.nix               | 1 -
- pkgs/development/python-modules/watchdog/default.nix           | 1 -
- pkgs/development/python-modules/xdis/default.nix               | 2 --
- 72 files changed, 81 deletions(-)
+Result of `nixpkgs-review pr 313978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aioitertools/default.nix b/pkgs/development/python-modules/aioitertools/default.nix
-index 3f4870df41ad..6d59d99d14c8 100644
---- a/pkgs/development/python-modules/aioitertools/default.nix
-+++ b/pkgs/development/python-modules/aioitertools/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchpatch,
-   fetchPypi,
-   pythonOlder,
- 
-diff --git a/pkgs/development/python-modules/aiorecollect/default.nix b/pkgs/development/python-modules/aiorecollect/default.nix
-index 9cb3cca5d666..57a59497bbc6 100644
---- a/pkgs/development/python-modules/aiorecollect/default.nix
-+++ b/pkgs/development/python-modules/aiorecollect/default.nix
-@@ -4,7 +4,6 @@
-   aresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   freezegun,
-   poetry-core,
-   pytest-asyncio,
-diff --git a/pkgs/development/python-modules/argh/default.nix b/pkgs/development/python-modules/argh/default.nix
-index 145682871993..ee3a26f91ee0 100644
---- a/pkgs/development/python-modules/argh/default.nix
-+++ b/pkgs/development/python-modules/argh/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   flit-core,
-   iocapture,
-   mock,
-diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
-index 316d9edc1a1d..005e97875c14 100644
---- a/pkgs/development/python-modules/autopep8/default.nix
-+++ b/pkgs/development/python-modules/autopep8/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   glibcLocales,
-   pycodestyle,
-   pytestCheckHook,
-diff --git a/pkgs/development/python-modules/bash-kernel/default.nix b/pkgs/development/python-modules/bash-kernel/default.nix
-index 8ed6a8c79cfe..0df270f8a2b7 100644
---- a/pkgs/development/python-modules/bash-kernel/default.nix
-+++ b/pkgs/development/python-modules/bash-kernel/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   flit-core,
-   ipykernel,
-   python,
-diff --git a/pkgs/development/python-modules/broadbean/default.nix b/pkgs/development/python-modules/broadbean/default.nix
-index 50bc96bdea6d..e1c47cea6d31 100644
---- a/pkgs/development/python-modules/broadbean/default.nix
-+++ b/pkgs/development/python-modules/broadbean/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   pythonOlder,
-   setuptools,
-   versioningit,
-diff --git a/pkgs/development/python-modules/camelot/default.nix b/pkgs/development/python-modules/camelot/default.nix
-index 4331d564b716..08b73672bcae 100644
---- a/pkgs/development/python-modules/camelot/default.nix
-+++ b/pkgs/development/python-modules/camelot/default.nix
-@@ -1,12 +1,10 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   chardet,
-   openpyxl,
-   charset-normalizer,
-   fetchPypi,
--  fetchpatch,
-   pythonOlder,
-   pandas,
-   tabulate,
-diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
-index 9df147a45c5f..d37818d00be7 100644
---- a/pkgs/development/python-modules/cartopy/default.nix
-+++ b/pkgs/development/python-modules/cartopy/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchPypi,
--  fetchpatch,
-   cython,
-   setuptools-scm,
-   geos,
-diff --git a/pkgs/development/python-modules/cnvkit/default.nix b/pkgs/development/python-modules/cnvkit/default.nix
-index 4769bd2e57c6..1667a010a40e 100644
---- a/pkgs/development/python-modules/cnvkit/default.nix
-+++ b/pkgs/development/python-modules/cnvkit/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   rPackages,
-   buildPythonPackage,
-   biopython,
-diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
-index 4ba7b08c0fb0..76f53b224e16 100644
---- a/pkgs/development/python-modules/datasets/default.nix
-+++ b/pkgs/development/python-modules/datasets/default.nix
-@@ -4,7 +4,6 @@
-   buildPythonPackage,
-   dill,
-   fetchFromGitHub,
--  fetchpatch,
-   fsspec,
-   huggingface-hub,
-   importlib-metadata,
-diff --git a/pkgs/development/python-modules/django-cryptography/default.nix b/pkgs/development/python-modules/django-cryptography/default.nix
-index 74ede8be539e..d5849498ecfd 100644
---- a/pkgs/development/python-modules/django-cryptography/default.nix
-+++ b/pkgs/development/python-modules/django-cryptography/default.nix
-@@ -4,7 +4,6 @@
-   django,
-   django-appconf,
-   fetchFromGitHub,
--  fetchpatch,
-   lib,
-   python,
-   pythonOlder,
-diff --git a/pkgs/development/python-modules/django-js-reverse/default.nix b/pkgs/development/python-modules/django-js-reverse/default.nix
-index 9fedef235c11..3e344f881395 100644
---- a/pkgs/development/python-modules/django-js-reverse/default.nix
-+++ b/pkgs/development/python-modules/django-js-reverse/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   pythonAtLeast,
--  fetchpatch,
-   fetchFromGitHub,
-   python,
-   django,
-diff --git a/pkgs/development/python-modules/django-pattern-library/default.nix b/pkgs/development/python-modules/django-pattern-library/default.nix
-index 79fb13d7fa18..0aaa35f940dc 100644
---- a/pkgs/development/python-modules/django-pattern-library/default.nix
-+++ b/pkgs/development/python-modules/django-pattern-library/default.nix
-@@ -1,7 +1,6 @@
- {
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   lib,
- 
-   # build-system
-diff --git a/pkgs/development/python-modules/django-silk/default.nix b/pkgs/development/python-modules/django-silk/default.nix
-index a5cbf8e8aa2a..796e07c93a3e 100644
---- a/pkgs/development/python-modules/django-silk/default.nix
-+++ b/pkgs/development/python-modules/django-silk/default.nix
-@@ -5,7 +5,6 @@
-   django,
-   factory-boy,
-   fetchFromGitHub,
--  fetchpatch,
-   freezegun,
-   gprof2dot,
-   jinja2,
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index ba599684fd71..233fa7532235 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch2,
-   pythonAtLeast,
-   pythonOlder,
-   substituteAll,
-diff --git a/pkgs/development/python-modules/dot2tex/default.nix b/pkgs/development/python-modules/dot2tex/default.nix
-index 5fbe44c98d55..acd9bbc34a1f 100644
---- a/pkgs/development/python-modules/dot2tex/default.nix
-+++ b/pkgs/development/python-modules/dot2tex/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchpatch,
-   fetchPypi,
-   substituteAll,
-   pyparsing,
-diff --git a/pkgs/development/python-modules/ed25519/default.nix b/pkgs/development/python-modules/ed25519/default.nix
-index ca34e5dcfeb9..1f10b9be005d 100644
---- a/pkgs/development/python-modules/ed25519/default.nix
-+++ b/pkgs/development/python-modules/ed25519/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pythonOlder,
-   setuptools,
-   versioneer,
-diff --git a/pkgs/development/python-modules/elkm1-lib/default.nix b/pkgs/development/python-modules/elkm1-lib/default.nix
-index cf8c39c308dd..a1c04262a5bb 100644
---- a/pkgs/development/python-modules/elkm1-lib/default.nix
-+++ b/pkgs/development/python-modules/elkm1-lib/default.nix
-@@ -3,7 +3,6 @@
-   async-timeout,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   poetry-core,
-   pyserial-asyncio-fast,
-   pytest-asyncio,
-diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
-index 5eab0a1a3dda..94964c9a581a 100644
---- a/pkgs/development/python-modules/envisage/default.nix
-+++ b/pkgs/development/python-modules/envisage/default.nix
-@@ -3,7 +3,6 @@
-   apptools,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   ipython,
-   pytestCheckHook,
-   pythonAtLeast,
-diff --git a/pkgs/development/python-modules/envoy-reader/default.nix b/pkgs/development/python-modules/envoy-reader/default.nix
-index 53d67fba4506..3f91c0c69e6a 100644
---- a/pkgs/development/python-modules/envoy-reader/default.nix
-+++ b/pkgs/development/python-modules/envoy-reader/default.nix
-@@ -4,7 +4,6 @@
-   buildPythonPackage,
-   envoy-utils,
-   fetchFromGitHub,
--  fetchpatch,
-   httpx,
-   pyjwt,
-   pytest-asyncio,
-diff --git a/pkgs/development/python-modules/flask-babel/default.nix b/pkgs/development/python-modules/flask-babel/default.nix
-index f1e911f0e321..dfeda89807aa 100644
---- a/pkgs/development/python-modules/flask-babel/default.nix
-+++ b/pkgs/development/python-modules/flask-babel/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
- 
-   # build-system
-   poetry-core,
-diff --git a/pkgs/development/python-modules/fontbakery/default.nix b/pkgs/development/python-modules/fontbakery/default.nix
-index 89de0dbe6831..d98575536419 100644
---- a/pkgs/development/python-modules/fontbakery/default.nix
-+++ b/pkgs/development/python-modules/fontbakery/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   callPackage,
--  fetchpatch,
-   fetchPypi,
-   axisregistry,
-   babelfont,
-diff --git a/pkgs/development/python-modules/fontfeatures/default.nix b/pkgs/development/python-modules/fontfeatures/default.nix
-index 8902a962a910..b6a4482b4ba4 100644
---- a/pkgs/development/python-modules/fontfeatures/default.nix
-+++ b/pkgs/development/python-modules/fontfeatures/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   beziers,
-   fonttools,
-   fs,
-diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
-index 99194c06e2ee..2fedf4792c64 100644
---- a/pkgs/development/python-modules/hdbscan/default.nix
-+++ b/pkgs/development/python-modules/hdbscan/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchpatch,
-   cython,
-   numpy,
-   pytestCheckHook,
-diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-index 29420769833e..e52ce4a2ea18 100644
---- a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-+++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchpatch,
-   fetchPypi,
-   pythonOlder,
-   setuptools,
-diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
-index 9b39aa1fd058..a4a5da1640a6 100644
---- a/pkgs/development/python-modules/kivy/default.nix
-+++ b/pkgs/development/python-modules/kivy/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pkg-config,
-   cython_0,
-   docutils,
-diff --git a/pkgs/development/python-modules/ledgerwallet/default.nix b/pkgs/development/python-modules/ledgerwallet/default.nix
-index b24d831b1e8f..ebf686427df3 100644
---- a/pkgs/development/python-modules/ledgerwallet/default.nix
-+++ b/pkgs/development/python-modules/ledgerwallet/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   buildPythonPackage,
-   cryptography,
-   click,
-diff --git a/pkgs/development/python-modules/mahotas/default.nix b/pkgs/development/python-modules/mahotas/default.nix
-index 419c1c572de1..144aae89c79d 100644
---- a/pkgs/development/python-modules/mahotas/default.nix
-+++ b/pkgs/development/python-modules/mahotas/default.nix
-@@ -1,7 +1,6 @@
- {
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pillow,
-   scipy,
-   numpy,
-diff --git a/pkgs/development/python-modules/mdx-truly-sane-lists/default.nix b/pkgs/development/python-modules/mdx-truly-sane-lists/default.nix
-index 07dc9f00277c..61e7408c96ad 100644
---- a/pkgs/development/python-modules/mdx-truly-sane-lists/default.nix
-+++ b/pkgs/development/python-modules/mdx-truly-sane-lists/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   markdown,
-   python,
- }:
-diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
-index 1c3d0a2f850f..43c4040fba72 100644
---- a/pkgs/development/python-modules/mpi4py/default.nix
-+++ b/pkgs/development/python-modules/mpi4py/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchPypi,
--  fetchpatch,
-   python,
-   buildPythonPackage,
-   mpi,
-diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-index dc7f6d4163a8..bd5b97ab2852 100644
---- a/pkgs/development/python-modules/opensfm/default.nix
-+++ b/pkgs/development/python-modules/opensfm/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   opencv4,
-   ceres-solver,
-diff --git a/pkgs/development/python-modules/parso/default.nix b/pkgs/development/python-modules/parso/default.nix
-index bb0bf239d95a..2030f7969790 100644
---- a/pkgs/development/python-modules/parso/default.nix
-+++ b/pkgs/development/python-modules/parso/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   pythonAtLeast,
-   pythonOlder,
-   pytestCheckHook,
-diff --git a/pkgs/development/python-modules/plux/default.nix b/pkgs/development/python-modules/plux/default.nix
-index 5c0d6d1fb28c..c88994374800 100644
---- a/pkgs/development/python-modules/plux/default.nix
-+++ b/pkgs/development/python-modules/plux/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pytestCheckHook,
-   setuptools,
-   stevedore,
-diff --git a/pkgs/development/python-modules/plyer/default.nix b/pkgs/development/python-modules/plyer/default.nix
-index 1bc2ff92675e..6a77e4a56005 100644
---- a/pkgs/development/python-modules/plyer/default.nix
-+++ b/pkgs/development/python-modules/plyer/default.nix
-@@ -3,7 +3,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   keyring,
-   mock,
-   pytestCheckHook,
-diff --git a/pkgs/development/python-modules/proxy-py/default.nix b/pkgs/development/python-modules/proxy-py/default.nix
-index 384dd6c1ec08..6a09b16a5cd9 100644
---- a/pkgs/development/python-modules/proxy-py/default.nix
-+++ b/pkgs/development/python-modules/proxy-py/default.nix
-@@ -4,7 +4,6 @@
-   bash,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   gnumake,
-   h2,
-   hpack,
-diff --git a/pkgs/development/python-modules/py-sr25519-bindings/default.nix b/pkgs/development/python-modules/py-sr25519-bindings/default.nix
-index 04a037cd9a9b..51915de513a7 100644
---- a/pkgs/development/python-modules/py-sr25519-bindings/default.nix
-+++ b/pkgs/development/python-modules/py-sr25519-bindings/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   buildPythonPackage,
-   pythonOlder,
-   pytestCheckHook,
-diff --git a/pkgs/development/python-modules/pyahocorasick/default.nix b/pkgs/development/python-modules/pyahocorasick/default.nix
-index 9ae189019fcb..51ec19016c77 100644
---- a/pkgs/development/python-modules/pyahocorasick/default.nix
-+++ b/pkgs/development/python-modules/pyahocorasick/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pytestCheckHook,
-   pythonOlder,
- }:
-diff --git a/pkgs/development/python-modules/pyfireservicerota/default.nix b/pkgs/development/python-modules/pyfireservicerota/default.nix
-index 741b11edfcff..4042c0a235c5 100644
---- a/pkgs/development/python-modules/pyfireservicerota/default.nix
-+++ b/pkgs/development/python-modules/pyfireservicerota/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchPypi,
--  fetchpatch2,
-   pdm-backend,
-   pytz,
-   oauthlib,
-diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
-index 4bea65f82511..80b1d43ef6ed 100644
---- a/pkgs/development/python-modules/pyinfra/default.nix
-+++ b/pkgs/development/python-modules/pyinfra/default.nix
-@@ -6,7 +6,6 @@
-   configparser,
-   distro,
-   fetchFromGitHub,
--  fetchpatch,
-   gevent,
-   jinja2,
-   paramiko,
-diff --git a/pkgs/development/python-modules/pyiqvia/default.nix b/pkgs/development/python-modules/pyiqvia/default.nix
-index 2af120b22c2e..dbc41c1c7851 100644
---- a/pkgs/development/python-modules/pyiqvia/default.nix
-+++ b/pkgs/development/python-modules/pyiqvia/default.nix
-@@ -6,7 +6,6 @@
-   backoff,
-   certifi,
-   fetchFromGitHub,
--  fetchpatch,
-   poetry-core,
-   pytest-aiohttp,
-   pytest-asyncio,
-diff --git a/pkgs/development/python-modules/pymongo-inmemory/default.nix b/pkgs/development/python-modules/pymongo-inmemory/default.nix
-index da76c5d01df3..2b9d9b924369 100644
---- a/pkgs/development/python-modules/pymongo-inmemory/default.nix
-+++ b/pkgs/development/python-modules/pymongo-inmemory/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
--  fetchpatch,
-   poetry-core,
-   pymongo,
-   pytestCheckHook,
-diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index d0a3ffba5c71..ffce3a97b0c6 100644
---- a/pkgs/development/python-modules/pyopencl/default.nix
-+++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchPypi,
-   buildPythonPackage,
--  fetchpatch,
-   appdirs,
-   cffi,
-   decorator,
-@@ -15,7 +14,6 @@
-   opencl-headers,
-   platformdirs,
-   pybind11,
--  pytest,
-   pytestCheckHook,
-   pytools,
-   setuptools,
-diff --git a/pkgs/development/python-modules/pyregion/default.nix b/pkgs/development/python-modules/pyregion/default.nix
-index 50d66c8e7319..d096a5d0c7b8 100644
---- a/pkgs/development/python-modules/pyregion/default.nix
-+++ b/pkgs/development/python-modules/pyregion/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   # needed to build
-   cython,
-   oldest-supported-numpy,
-diff --git a/pkgs/development/python-modules/pyrtlsdr/default.nix b/pkgs/development/python-modules/pyrtlsdr/default.nix
-index 4097cfddbdfe..21a3b1b4bd1a 100644
---- a/pkgs/development/python-modules/pyrtlsdr/default.nix
-+++ b/pkgs/development/python-modules/pyrtlsdr/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   rtl-sdr,
-   setuptools,
-   pythonOlder,
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index 5816b43926ac..e089421eb7ad 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   jinja2,
-   packaging,
-   poetry-core,
-diff --git a/pkgs/development/python-modules/pytest-astropy-header/default.nix b/pkgs/development/python-modules/pytest-astropy-header/default.nix
-index edaa756b7870..8b87d4422b57 100644
---- a/pkgs/development/python-modules/pytest-astropy-header/default.nix
-+++ b/pkgs/development/python-modules/pytest-astropy-header/default.nix
-@@ -2,9 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   pytest,
--  pytest-cov,
-   pytestCheckHook,
-   numpy,
-   setuptools-scm,
-diff --git a/pkgs/development/python-modules/python-daemon/default.nix b/pkgs/development/python-modules/python-daemon/default.nix
-index 802abf87d086..bb6cf5d94ea1 100644
---- a/pkgs/development/python-modules/python-daemon/default.nix
-+++ b/pkgs/development/python-modules/python-daemon/default.nix
-@@ -8,9 +8,7 @@
-   testscenarios,
-   testtools,
-   twine,
--  python,
-   pythonOlder,
--  fetchpatch,
- }:
- 
- buildPythonPackage rec {
-diff --git a/pkgs/development/python-modules/python-mapnik/default.nix b/pkgs/development/python-modules/python-mapnik/default.nix
-index a68a618ccd46..c93adc9f09db 100644
---- a/pkgs/development/python-modules/python-mapnik/default.nix
-+++ b/pkgs/development/python-modules/python-mapnik/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   substituteAll,
-   isPyPy,
-   python,
-diff --git a/pkgs/development/python-modules/python-u2flib-server/default.nix b/pkgs/development/python-modules/python-u2flib-server/default.nix
-index d64370a3e095..e1b44777dfee 100644
---- a/pkgs/development/python-modules/python-u2flib-server/default.nix
-+++ b/pkgs/development/python-modules/python-u2flib-server/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
- 
-   # propagates
-   cryptography,
-diff --git a/pkgs/development/python-modules/pythran/default.nix b/pkgs/development/python-modules/pythran/default.nix
-index dbf1f0f50527..e99283bc49ae 100644
---- a/pkgs/development/python-modules/pythran/default.nix
-+++ b/pkgs/development/python-modules/pythran/default.nix
-@@ -3,7 +3,6 @@
-   python,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   isPy3k,
-   substituteAll,
- 
-diff --git a/pkgs/development/python-modules/pyvis/default.nix b/pkgs/development/python-modules/pyvis/default.nix
-index d7bc582a551c..ae152c2286ac 100644
---- a/pkgs/development/python-modules/pyvis/default.nix
-+++ b/pkgs/development/python-modules/pyvis/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   buildPythonPackage,
-   setuptools,
-   networkx,
-diff --git a/pkgs/development/python-modules/pyvo/default.nix b/pkgs/development/python-modules/pyvo/default.nix
-index 382877c477d8..dd6e670e7823 100644
---- a/pkgs/development/python-modules/pyvo/default.nix
-+++ b/pkgs/development/python-modules/pyvo/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   astropy,
-   pillow,
-   pythonOlder,
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index 7106f74578a3..18bd47bf5bf7 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -1,10 +1,8 @@
- {
--  stdenv,
-   lib,
-   pythonOlder,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   # C Inputs
-   blas,
-   catch2,
-@@ -26,7 +24,6 @@
-   fixtures,
-   pytest-timeout,
-   qiskit-terra,
--  setuptools,
-   testtools,
- }:
- 
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index 3c4be1f8c1f6..ef4526a70918 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -7,7 +7,6 @@
-   chardet,
-   charset-normalizer,
-   fetchPypi,
--  fetchpatch,
-   idna,
-   pysocks,
-   pytest-mock,
-diff --git a/pkgs/development/python-modules/riscv-config/default.nix b/pkgs/development/python-modules/riscv-config/default.nix
-index dbbf8f7b29d6..120f9fd5c537 100644
---- a/pkgs/development/python-modules/riscv-config/default.nix
-+++ b/pkgs/development/python-modules/riscv-config/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   cerberus,
-   fetchFromGitHub,
--  fetchpatch,
-   pythonOlder,
-   pyyaml,
-   ruamel-yaml,
-diff --git a/pkgs/development/python-modules/rollbar/default.nix b/pkgs/development/python-modules/rollbar/default.nix
-index 323f123377e6..40e97073c7bc 100644
---- a/pkgs/development/python-modules/rollbar/default.nix
-+++ b/pkgs/development/python-modules/rollbar/default.nix
-@@ -4,7 +4,6 @@
-   blinker,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   httpx,
-   mock,
-   pytestCheckHook,
-diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-index 65ae9652cd06..ba1c265afe42 100644
---- a/pkgs/development/python-modules/rpy2/default.nix
-+++ b/pkgs/development/python-modules/rpy2/default.nix
-@@ -3,7 +3,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   isPyPy,
-   R,
-   rWrapper,
-diff --git a/pkgs/development/python-modules/ruyaml/default.nix b/pkgs/development/python-modules/ruyaml/default.nix
-index 6256f3556107..0bcd0dd7a71d 100644
---- a/pkgs/development/python-modules/ruyaml/default.nix
-+++ b/pkgs/development/python-modules/ruyaml/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   distro,
-   fetchFromGitHub,
--  fetchpatch,
-   pytestCheckHook,
-   pythonOlder,
-   setuptools-scm,
-diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-index 33779a6f6191..939d68c5f3fe 100644
---- a/pkgs/development/python-modules/sanic/default.nix
-+++ b/pkgs/development/python-modules/sanic/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pythonAtLeast,
- 
-   # build-system
-diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
-index 2abf29f66205..1d635edbedd9 100644
---- a/pkgs/development/python-modules/scalene/default.nix
-+++ b/pkgs/development/python-modules/scalene/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   hypothesis,
--  fetchpatch,
-   fetchPypi,
-   setuptools,
-   setuptools-scm,
-diff --git a/pkgs/development/python-modules/scikit-misc/default.nix b/pkgs/development/python-modules/scikit-misc/default.nix
-index 483acaa5de96..5b6e9f347b3c 100644
---- a/pkgs/development/python-modules/scikit-misc/default.nix
-+++ b/pkgs/development/python-modules/scikit-misc/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   cython,
-   gfortran,
-   git,
-diff --git a/pkgs/development/python-modules/single-version/default.nix b/pkgs/development/python-modules/single-version/default.nix
-index 72f1c003f99e..e08878e89f58 100644
---- a/pkgs/development/python-modules/single-version/default.nix
-+++ b/pkgs/development/python-modules/single-version/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   poetry-core,
-   pytestCheckHook,
- }:
-diff --git a/pkgs/development/python-modules/slicer/default.nix b/pkgs/development/python-modules/slicer/default.nix
-index 8f7a27e31c53..79e514f7ee9b 100644
---- a/pkgs/development/python-modules/slicer/default.nix
-+++ b/pkgs/development/python-modules/slicer/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   dos2unix,
--  fetchpatch,
-   fetchPypi,
-   pytestCheckHook,
-   pythonOlder,
-diff --git a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-index eebc7ed12ba0..1076db106fcb 100644
---- a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   deepmerge,
-   fetchPypi,
--  fetchpatch,
-   isPy27,
-   setuptools-scm,
-   jsonschema,
-diff --git a/pkgs/development/python-modules/sqlalchemy-utils/default.nix b/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-index 36f8b3ad9c92..e4865cd091af 100644
---- a/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   pythonOlder,
- 
-   # runtime
-diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
-index 4719a7d71417..99800ceadbcf 100644
---- a/pkgs/development/python-modules/sqlite-utils/default.nix
-+++ b/pkgs/development/python-modules/sqlite-utils/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
-   pythonOlder,
-   click,
-   click-default-group,
-diff --git a/pkgs/development/python-modules/tololib/default.nix b/pkgs/development/python-modules/tololib/default.nix
-index 2ab0dbd7c89a..03bb2f2ea81e 100644
---- a/pkgs/development/python-modules/tololib/default.nix
-+++ b/pkgs/development/python-modules/tololib/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitLab,
--  fetchpatch,
-   pytestCheckHook,
-   pythonOlder,
-   setuptools-scm,
-diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
-index 57dbc81c632d..731da3b75fbe 100644
---- a/pkgs/development/python-modules/uarray/default.nix
-+++ b/pkgs/development/python-modules/uarray/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   setuptools,
-   setuptools-scm,
-   matchpy,
-diff --git a/pkgs/development/python-modules/urwid-mitmproxy/default.nix b/pkgs/development/python-modules/urwid-mitmproxy/default.nix
-index f830a9906617..09e28d283963 100644
---- a/pkgs/development/python-modules/urwid-mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/urwid-mitmproxy/default.nix
-@@ -2,10 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
--  glibcLocales,
-   pythonOlder,
--  unittestCheckHook,
- }:
- 
- buildPythonPackage rec {
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 8b06a66c1d01..e2bbe12c639c 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   which,
-   ninja,
-   packaging,
-diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-index f7879285e19f..16be1cf5b48c 100644
---- a/pkgs/development/python-modules/watchdog/default.nix
-+++ b/pkgs/development/python-modules/watchdog/default.nix
-@@ -4,7 +4,6 @@
-   buildPythonPackage,
-   CoreServices,
-   eventlet,
--  fetchpatch,
-   fetchPypi,
-   flaky,
-   pytest-timeout,
-diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
-index 20169ea57e7a..ebbad75f8408 100644
---- a/pkgs/development/python-modules/xdis/default.nix
-+++ b/pkgs/development/python-modules/xdis/default.nix
-@@ -3,9 +3,7 @@
-   buildPythonPackage,
-   click,
-   fetchFromGitHub,
--  fetchpatch,
-   pytestCheckHook,
--  pythonAtLeast,
-   pythonOlder,
-   six,
- }:
+  96 packages marked as broken and skipped:
+
+- kdePackages.artikulate
+- kdePackages.artikulate.debug
+- kdePackages.artikulate.dev
+- kdePackages.artikulate.devtools
+- kdePackages.cantor
+- kdePackages.cantor.debug
+- kdePackages.cantor.dev
+- kdePackages.cantor.devtools
+- kdePackages.cervisia
+- kdePackages.cervisia.debug
+- kdePackages.cervisia.dev
+- kdePackages.cervisia.devtools
+- kdePackages.kajongg
+- kdePackages.kajongg.debug
+- kdePackages.kajongg.dev
+- kdePackages.kajongg.devtools
+- kdePackages.kamoso
+- kdePackages.kamoso.debug
+- kdePackages.kamoso.dev
+- kdePackages.kamoso.devtools
+- kdePackages.kdev-php
+- kdePackages.kdev-php.debug
+- kdePackages.kdev-php.dev
+- kdePackages.kdev-php.devtools
+- kdePackages.kdev-python
+- kdePackages.kdev-python.debug
+- kdePackages.kdev-python.dev
+- kdePackages.kdev-python.devtools
+- kdePackages.kdevelop
+- kdePackages.kdevelop.debug
+- kdePackages.kdevelop.dev
+- kdePackages.kdevelop.devtools
+- kdePackages.kig
+- kdePackages.kig.debug
+- kdePackages.kig.dev
+- kdePackages.kig.devtools
+- kdePackages.kipi-plugins
+- kdePackages.kipi-plugins.debug
+- kdePackages.kipi-plugins.dev
+- kdePackages.kipi-plugins.devtools
+- kdePackages.kirigami-gallery
+- kdePackages.kirigami-gallery.debug
+- kdePackages.kirigami-gallery.dev
+- kdePackages.kirigami-gallery.devtools
+- kdePackages.kmix
+- kdePackages.kmix.debug
+- kdePackages.kmix.dev
+- kdePackages.kmix.devtools
+- kdePackages.kompare
+- kdePackages.kompare.debug
+- kdePackages.kompare.dev
+- kdePackages.kompare.devtools
+- kdePackages.kqtquickcharts
+- kdePackages.kqtquickcharts.debug
+- kdePackages.kqtquickcharts.dev
+- kdePackages.kqtquickcharts.devtools
+- kdePackages.kross-interpreters
+- kdePackages.kross-interpreters.debug
+- kdePackages.kross-interpreters.dev
+- kdePackages.kross-interpreters.devtools
+- kdePackages.ktouch
+- kdePackages.ktouch.debug
+- kdePackages.ktouch.dev
+- kdePackages.ktouch.devtools
+- kdePackages.kwave
+- kdePackages.kwave.debug
+- kdePackages.kwave.dev
+- kdePackages.kwave.devtools
+- kdePackages.libkipi
+- kdePackages.libkipi.debug
+- kdePackages.libkipi.dev
+- kdePackages.libkipi.devtools
+- kdePackages.libkomparediff2
+- kdePackages.libkomparediff2.debug
+- kdePackages.libkomparediff2.dev
+- kdePackages.libkomparediff2.devtools
+- kdePackages.lokalize
+- kdePackages.lokalize.debug
+- kdePackages.lokalize.dev
+- kdePackages.lokalize.devtools
+- kdePackages.marble
+- kdePackages.marble.debug
+- kdePackages.marble.dev
+- kdePackages.marble.devtools
+- kdePackages.poxml
+- kdePackages.poxml.debug
+- kdePackages.poxml.dev
+- kdePackages.poxml.devtools
+- kdePackages.rocs
+- kdePackages.rocs.debug
+- kdePackages.rocs.dev
+- kdePackages.rocs.devtools
+- kdePackages.umbrello
+- kdePackages.umbrello.debug
+- kdePackages.umbrello.dev
+- kdePackages.umbrello.devtools
+
+  2 packages failed to build:
+
+- cutter
+- cutterPlugins.rz-ghidra
+
+  973 packages built:
+
+- comic-mandown
+- comic-mandown.dist
+- flashgbx
+- flashgbx.dist
+- haruna
+- kdePackages.accessibility-inspector
+- kdePackages.accessibility-inspector.debug
+- kdePackages.accessibility-inspector.dev
+- kdePackages.accessibility-inspector.devtools
+- kdePackages.akonadi
+- kdePackages.akonadi-calendar
+- kdePackages.akonadi-calendar-tools
+- kdePackages.akonadi-calendar-tools.debug
+- kdePackages.akonadi-calendar-tools.dev
+- kdePackages.akonadi-calendar-tools.devtools
+- kdePackages.akonadi-calendar.debug
+- kdePackages.akonadi-calendar.dev
+- kdePackages.akonadi-calendar.devtools
+- kdePackages.akonadi-contacts
+- kdePackages.akonadi-contacts.debug
+- kdePackages.akonadi-contacts.dev
+- kdePackages.akonadi-contacts.devtools
+- kdePackages.akonadi-import-wizard
+- kdePackages.akonadi-import-wizard.debug
+- kdePackages.akonadi-import-wizard.dev
+- kdePackages.akonadi-import-wizard.devtools
+- kdePackages.akonadi-mime
+- kdePackages.akonadi-mime.debug
+- kdePackages.akonadi-mime.dev
+- kdePackages.akonadi-mime.devtools
+- kdePackages.akonadi-notes
+- kdePackages.akonadi-notes.debug
+- kdePackages.akonadi-notes.dev
+- kdePackages.akonadi-notes.devtools
+- kdePackages.akonadi-search
+- kdePackages.akonadi-search.debug
+- kdePackages.akonadi-search.dev
+- kdePackages.akonadi-search.devtools
+- kdePackages.akonadi.debug
+- kdePackages.akonadi.dev
+- kdePackages.akonadi.devtools
+- kdePackages.akonadiconsole
+- kdePackages.akonadiconsole.debug
+- kdePackages.akonadiconsole.dev
+- kdePackages.akonadiconsole.devtools
+- kdePackages.akregator
+- kdePackages.akregator.debug
+- kdePackages.akregator.dev
+- kdePackages.akregator.devtools
+- kdePackages.alligator
+- kdePackages.alligator.debug
+- kdePackages.alligator.dev
+- kdePackages.alligator.devtools
+- kdePackages.analitza
+- kdePackages.analitza.debug
+- kdePackages.analitza.dev
+- kdePackages.analitza.devtools
+- kdePackages.angelfish
+- kdePackages.angelfish.debug
+- kdePackages.angelfish.dev
+- kdePackages.angelfish.devtools
+- kdePackages.arianna
+- kdePackages.arianna.debug
+- kdePackages.arianna.dev
+- kdePackages.arianna.devtools
+- kdePackages.ark
+- kdePackages.ark.debug
+- kdePackages.ark.dev
+- kdePackages.ark.devtools
+- kdePackages.audex
+- kdePackages.audex.debug
+- kdePackages.audex.dev
+- kdePackages.audex.devtools
+- kdePackages.audiocd-kio
+- kdePackages.audiocd-kio.debug
+- kdePackages.audiocd-kio.dev
+- kdePackages.audiocd-kio.devtools
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- kdePackages.baloo
+- kdePackages.baloo-widgets
+- kdePackages.baloo-widgets.debug
+- kdePackages.baloo-widgets.dev
+- kdePackages.baloo-widgets.devtools
+- kdePackages.baloo.debug
+- kdePackages.baloo.dev
+- kdePackages.baloo.devtools
+- kdePackages.blinken
+- kdePackages.blinken.debug
+- kdePackages.blinken.dev
+- kdePackages.blinken.devtools
+- kdePackages.bomber
+- kdePackages.bomber.debug
+- kdePackages.bomber.dev
+- kdePackages.bomber.devtools
+- kdePackages.bovo
+- kdePackages.bovo.debug
+- kdePackages.bovo.dev
+- kdePackages.bovo.devtools
+- kdePackages.calendarsupport
+- kdePackages.calendarsupport.debug
+- kdePackages.calendarsupport.dev
+- kdePackages.calendarsupport.devtools
+- kdePackages.calindori
+- kdePackages.calindori.debug
+- kdePackages.calindori.dev
+- kdePackages.calindori.devtools
+- kdePackages.colord-kde
+- kdePackages.colord-kde.debug
+- kdePackages.colord-kde.dev
+- kdePackages.colord-kde.devtools
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- kdePackages.dolphin
+- kdePackages.dolphin-plugins
+- kdePackages.dolphin-plugins.debug
+- kdePackages.dolphin-plugins.dev
+- kdePackages.dolphin-plugins.devtools
+- kdePackages.dolphin.debug
+- kdePackages.dolphin.dev
+- kdePackages.dolphin.devtools
+- kdePackages.dragon
+- kdePackages.dragon.debug
+- kdePackages.dragon.dev
+- kdePackages.dragon.devtools
+- kdePackages.elisa
+- kdePackages.elisa.debug
+- kdePackages.elisa.dev
+- kdePackages.elisa.devtools
+- kdePackages.eventviews
+- kdePackages.eventviews.debug
+- kdePackages.eventviews.dev
+- kdePackages.eventviews.devtools
+- kdePackages.falkon
+- kdePackages.falkon.debug
+- kdePackages.falkon.dev
+- kdePackages.falkon.devtools
+- kdePackages.ffmpegthumbs
+- kdePackages.ffmpegthumbs.debug
+- kdePackages.ffmpegthumbs.dev
+- kdePackages.ffmpegthumbs.devtools
+- kdePackages.filelight
+- kdePackages.filelight.debug
+- kdePackages.filelight.dev
+- kdePackages.filelight.devtools
+- kdePackages.francis
+- kdePackages.francis.debug
+- kdePackages.francis.dev
+- kdePackages.francis.devtools
+- kdePackages.ghostwriter
+- kdePackages.ghostwriter.debug
+- kdePackages.ghostwriter.dev
+- kdePackages.ghostwriter.devtools
+- kdePackages.granatier
+- kdePackages.granatier.debug
+- kdePackages.granatier.dev
+- kdePackages.granatier.devtools
+- kdePackages.grantlee-editor
+- kdePackages.grantlee-editor.debug
+- kdePackages.grantlee-editor.dev
+- kdePackages.grantlee-editor.devtools
+- kdePackages.grantleetheme
+- kdePackages.grantleetheme.debug
+- kdePackages.grantleetheme.dev
+- kdePackages.grantleetheme.devtools
+- kdePackages.gwenview
+- kdePackages.gwenview.debug
+- kdePackages.gwenview.dev
+- kdePackages.gwenview.devtools
+- kdePackages.incidenceeditor
+- kdePackages.incidenceeditor.debug
+- kdePackages.incidenceeditor.dev
+- kdePackages.incidenceeditor.devtools
+- kdePackages.isoimagewriter
+- kdePackages.isoimagewriter.debug
+- kdePackages.isoimagewriter.dev
+- kdePackages.isoimagewriter.devtools
+- kdePackages.itinerary
+- kdePackages.itinerary.debug
+- kdePackages.itinerary.dev
+- kdePackages.itinerary.devtools
+- kdePackages.juk
+- kdePackages.juk.debug
+- kdePackages.juk.dev
+- kdePackages.juk.devtools
+- kdePackages.k3b
+- kdePackages.k3b.debug
+- kdePackages.k3b.dev
+- kdePackages.k3b.devtools
+- kdePackages.kaccounts-integration
+- kdePackages.kaccounts-integration.debug
+- kdePackages.kaccounts-integration.dev
+- kdePackages.kaccounts-integration.devtools
+- kdePackages.kaccounts-providers
+- kdePackages.kaccounts-providers.debug
+- kdePackages.kaccounts-providers.dev
+- kdePackages.kaccounts-providers.devtools
+- kdePackages.kaddressbook
+- kdePackages.kaddressbook.debug
+- kdePackages.kaddressbook.dev
+- kdePackages.kaddressbook.devtools
+- kdePackages.kalarm
+- kdePackages.kalarm.debug
+- kdePackages.kalarm.dev
+- kdePackages.kalarm.devtools
+- kdePackages.kalgebra
+- kdePackages.kalgebra.debug
+- kdePackages.kalgebra.dev
+- kdePackages.kalgebra.devtools
+- kdePackages.kalk
+- kdePackages.kalk.debug
+- kdePackages.kalk.dev
+- kdePackages.kalk.devtools
+- kdePackages.kalm
+- kdePackages.kalm.debug
+- kdePackages.kalm.dev
+- kdePackages.kalm.devtools
+- kdePackages.kalzium
+- kdePackages.kalzium.debug
+- kdePackages.kalzium.dev
+- kdePackages.kalzium.devtools
+- kdePackages.kamera
+- kdePackages.kamera.debug
+- kdePackages.kamera.dev
+- kdePackages.kamera.devtools
+- kdePackages.kanagram
+- kdePackages.kanagram.debug
+- kdePackages.kanagram.dev
+- kdePackages.kanagram.devtools
+- kdePackages.kapman
+- kdePackages.kapman.debug
+- kdePackages.kapman.dev
+- kdePackages.kapman.devtools
+- kdePackages.kapptemplate
+- kdePackages.kapptemplate.debug
+- kdePackages.kapptemplate.dev
+- kdePackages.kapptemplate.devtools
+- kdePackages.kasts
+- kdePackages.kasts.debug
+- kdePackages.kasts.dev
+- kdePackages.kasts.devtools
+- kdePackages.kate
+- kdePackages.kate.debug
+- kdePackages.kate.dev
+- kdePackages.kate.devtools
+- kdePackages.katomic
+- kdePackages.katomic.debug
+- kdePackages.katomic.dev
+- kdePackages.katomic.devtools
+- kdePackages.kbackup
+- kdePackages.kbackup.debug
+- kdePackages.kbackup.dev
+- kdePackages.kbackup.devtools
+- kdePackages.kblackbox
+- kdePackages.kblackbox.debug
+- kdePackages.kblackbox.dev
+- kdePackages.kblackbox.devtools
+- kdePackages.kblocks
+- kdePackages.kblocks.debug
+- kdePackages.kblocks.dev
+- kdePackages.kblocks.devtools
+- kdePackages.kbounce
+- kdePackages.kbounce.debug
+- kdePackages.kbounce.dev
+- kdePackages.kbounce.devtools
+- kdePackages.kbreakout
+- kdePackages.kbreakout.debug
+- kdePackages.kbreakout.dev
+- kdePackages.kbreakout.devtools
+- kdePackages.kbruch
+- kdePackages.kbruch.debug
+- kdePackages.kbruch.dev
+- kdePackages.kbruch.devtools
+- kdePackages.kcachegrind
+- kdePackages.kcachegrind.debug
+- kdePackages.kcachegrind.dev
+- kdePackages.kcachegrind.devtools
+- kdePackages.kcalc
+- kdePackages.kcalc.debug
+- kdePackages.kcalc.dev
+- kdePackages.kcalc.devtools
+- kdePackages.kcalutils
+- kdePackages.kcalutils.debug
+- kdePackages.kcalutils.dev
+- kdePackages.kcalutils.devtools
+- kdePackages.kcharselect
+- kdePackages.kcharselect.debug
+- kdePackages.kcharselect.dev
+- kdePackages.kcharselect.devtools
+- kdePackages.kclock
+- kdePackages.kclock.debug
+- kdePackages.kclock.dev
+- kdePackages.kclock.devtools
+- kdePackages.kcolorchooser
+- kdePackages.kcolorchooser.debug
+- kdePackages.kcolorchooser.dev
+- kdePackages.kcolorchooser.devtools
+- kdePackages.kcron
+- kdePackages.kcron.debug
+- kdePackages.kcron.dev
+- kdePackages.kcron.devtools
+- kdePackages.kde-dev-scripts
+- kdePackages.kde-dev-scripts.debug
+- kdePackages.kde-dev-scripts.dev
+- kdePackages.kde-dev-scripts.devtools
+- kdePackages.kde-dev-utils
+- kdePackages.kde-dev-utils.debug
+- kdePackages.kde-dev-utils.dev
+- kdePackages.kde-dev-utils.devtools
+- kdePackages.kde-inotify-survey
+- kdePackages.kde-inotify-survey.debug
+- kdePackages.kde-inotify-survey.dev
+- kdePackages.kde-inotify-survey.devtools
+- kdePackages.kdebugsettings
+- kdePackages.kdebugsettings.debug
+- kdePackages.kdebugsettings.dev
+- kdePackages.kdebugsettings.devtools
+- kdePackages.kdeconnect-kde
+- kdePackages.kdeconnect-kde.debug
+- kdePackages.kdeconnect-kde.dev
+- kdePackages.kdeconnect-kde.devtools
+- kdePackages.kdeedu-data
+- kdePackages.kdeedu-data.debug
+- kdePackages.kdeedu-data.dev
+- kdePackages.kdeedu-data.devtools
+- kdePackages.kdegraphics-mobipocket
+- kdePackages.kdegraphics-mobipocket.debug
+- kdePackages.kdegraphics-mobipocket.dev
+- kdePackages.kdegraphics-mobipocket.devtools
+- kdePackages.kdegraphics-thumbnailers
+- kdePackages.kdegraphics-thumbnailers.debug
+- kdePackages.kdegraphics-thumbnailers.dev
+- kdePackages.kdegraphics-thumbnailers.devtools
+- kdePackages.kdenetwork-filesharing
+- kdePackages.kdenetwork-filesharing.debug
+- kdePackages.kdenetwork-filesharing.dev
+- kdePackages.kdenetwork-filesharing.devtools
+- kdePackages.kdenlive
+- kdePackages.kdenlive.debug
+- kdePackages.kdenlive.dev
+- kdePackages.kdenlive.devtools
+- kdePackages.kdepim-addons
+- kdePackages.kdepim-addons.debug
+- kdePackages.kdepim-addons.dev
+- kdePackages.kdepim-addons.devtools
+- kdePackages.kdepim-runtime
+- kdePackages.kdepim-runtime.debug
+- kdePackages.kdepim-runtime.dev
+- kdePackages.kdepim-runtime.devtools
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.kdesdk-kio
+- kdePackages.kdesdk-kio.debug
+- kdePackages.kdesdk-kio.dev
+- kdePackages.kdesdk-kio.devtools
+- kdePackages.kdesdk-thumbnailers
+- kdePackages.kdesdk-thumbnailers.debug
+- kdePackages.kdesdk-thumbnailers.dev
+- kdePackages.kdesdk-thumbnailers.devtools
+- kdePackages.kdf
+- kdePackages.kdf.debug
+- kdePackages.kdf.dev
+- kdePackages.kdf.devtools
+- kdePackages.kdialog
+- kdePackages.kdialog.debug
+- kdePackages.kdialog.dev
+- kdePackages.kdialog.devtools
+- kdePackages.kdiamond
+- kdePackages.kdiamond.debug
+- kdePackages.kdiamond.dev
+- kdePackages.kdiamond.devtools
+- kdePackages.keditbookmarks
+- kdePackages.keditbookmarks.debug
+- kdePackages.keditbookmarks.dev
+- kdePackages.keditbookmarks.devtools
+- kdePackages.keysmith
+- kdePackages.keysmith.debug
+- kdePackages.keysmith.dev
+- kdePackages.keysmith.devtools
+- kdePackages.kfilemetadata
+- kdePackages.kfilemetadata.debug
+- kdePackages.kfilemetadata.dev
+- kdePackages.kfilemetadata.devtools
+- kdePackages.kfind
+- kdePackages.kfind.debug
+- kdePackages.kfind.dev
+- kdePackages.kfind.devtools
+- kdePackages.kfourinline
+- kdePackages.kfourinline.debug
+- kdePackages.kfourinline.dev
+- kdePackages.kfourinline.devtools
+- kdePackages.kgeography
+- kdePackages.kgeography.debug
+- kdePackages.kgeography.dev
+- kdePackages.kgeography.devtools
+- kdePackages.kget
+- kdePackages.kget.debug
+- kdePackages.kget.dev
+- kdePackages.kget.devtools
+- kdePackages.kgoldrunner
+- kdePackages.kgoldrunner.debug
+- kdePackages.kgoldrunner.dev
+- kdePackages.kgoldrunner.devtools
+- kdePackages.kgpg
+- kdePackages.kgpg.debug
+- kdePackages.kgpg.dev
+- kdePackages.kgpg.devtools
+- kdePackages.khangman
+- kdePackages.khangman.debug
+- kdePackages.khangman.dev
+- kdePackages.khangman.devtools
+- kdePackages.khealthcertificate
+- kdePackages.khealthcertificate.debug
+- kdePackages.khealthcertificate.dev
+- kdePackages.khealthcertificate.devtools
+- kdePackages.khelpcenter
+- kdePackages.khelpcenter.debug
+- kdePackages.khelpcenter.dev
+- kdePackages.khelpcenter.devtools
+- kdePackages.kidentitymanagement
+- kdePackages.kidentitymanagement.debug
+- kdePackages.kidentitymanagement.dev
+- kdePackages.kidentitymanagement.devtools
+- kdePackages.kigo
+- kdePackages.kigo.debug
+- kdePackages.kigo.dev
+- kdePackages.kigo.devtools
+- kdePackages.killbots
+- kdePackages.killbots.debug
+- kdePackages.killbots.dev
+- kdePackages.killbots.devtools
+- kdePackages.kimagemapeditor
+- kdePackages.kimagemapeditor.debug
+- kdePackages.kimagemapeditor.dev
+- kdePackages.kimagemapeditor.devtools
+- kdePackages.kimap
+- kdePackages.kimap.debug
+- kdePackages.kimap.dev
+- kdePackages.kimap.devtools
+- kdePackages.kio-admin
+- kdePackages.kio-admin.debug
+- kdePackages.kio-admin.dev
+- kdePackages.kio-admin.devtools
+- kdePackages.kio-extras
+- kdePackages.kio-extras.debug
+- kdePackages.kio-extras.dev
+- kdePackages.kio-extras.devtools
+- kdePackages.kio-gdrive
+- kdePackages.kio-gdrive.debug
+- kdePackages.kio-gdrive.dev
+- kdePackages.kio-gdrive.devtools
+- kdePackages.kio-zeroconf
+- kdePackages.kio-zeroconf.debug
+- kdePackages.kio-zeroconf.dev
+- kdePackages.kio-zeroconf.devtools
+- kdePackages.kiriki
+- kdePackages.kiriki.debug
+- kdePackages.kiriki.dev
+- kdePackages.kiriki.devtools
+- kdePackages.kiten
+- kdePackages.kiten.debug
+- kdePackages.kiten.dev
+- kdePackages.kiten.devtools
+- kdePackages.kitinerary
+- kdePackages.kitinerary.debug
+- kdePackages.kitinerary.dev
+- kdePackages.kitinerary.devtools
+- kdePackages.kjournald
+- kdePackages.kjournald.debug
+- kdePackages.kjournald.dev
+- kdePackages.kjournald.devtools
+- kdePackages.kjumpingcube
+- kdePackages.kjumpingcube.debug
+- kdePackages.kjumpingcube.dev
+- kdePackages.kjumpingcube.devtools
+- kdePackages.kldap
+- kdePackages.kldap.debug
+- kdePackages.kldap.dev
+- kdePackages.kldap.devtools
+- kdePackages.kleopatra
+- kdePackages.kleopatra.debug
+- kdePackages.kleopatra.dev
+- kdePackages.kleopatra.devtools
+- kdePackages.klettres
+- kdePackages.klettres.debug
+- kdePackages.klettres.dev
+- kdePackages.klettres.devtools
+- kdePackages.klickety
+- kdePackages.klickety.debug
+- kdePackages.klickety.dev
+- kdePackages.klickety.devtools
+- kdePackages.klines
+- kdePackages.klines.debug
+- kdePackages.klines.dev
+- kdePackages.klines.devtools
+- kdePackages.kmag
+- kdePackages.kmag.debug
+- kdePackages.kmag.dev
+- kdePackages.kmag.devtools
+- kdePackages.kmahjongg
+- kdePackages.kmahjongg.debug
+- kdePackages.kmahjongg.dev
+- kdePackages.kmahjongg.devtools
+- kdePackages.kmail
+- kdePackages.kmail-account-wizard
+- kdePackages.kmail-account-wizard.debug
+- kdePackages.kmail-account-wizard.dev
+- kdePackages.kmail-account-wizard.devtools
+- kdePackages.kmail.debug
+- kdePackages.kmail.dev
+- kdePackages.kmail.devtools
+- kdePackages.kmailtransport
+- kdePackages.kmailtransport.debug
+- kdePackages.kmailtransport.dev
+- kdePackages.kmailtransport.devtools
+- kdePackages.kmbox
+- kdePackages.kmbox.debug
+- kdePackages.kmbox.dev
+- kdePackages.kmbox.devtools
+- kdePackages.kmime
+- kdePackages.kmime.debug
+- kdePackages.kmime.dev
+- kdePackages.kmime.devtools
+- kdePackages.kmines
+- kdePackages.kmines.debug
+- kdePackages.kmines.dev
+- kdePackages.kmines.devtools
+- kdePackages.kmousetool
+- kdePackages.kmousetool.debug
+- kdePackages.kmousetool.dev
+- kdePackages.kmousetool.devtools
+- kdePackages.kmouth
+- kdePackages.kmouth.debug
+- kdePackages.kmouth.dev
+- kdePackages.kmouth.devtools
+- kdePackages.kmplot
+- kdePackages.kmplot.debug
+- kdePackages.kmplot.dev
+- kdePackages.kmplot.devtools
+- kdePackages.knavalbattle
+- kdePackages.knavalbattle.debug
+- kdePackages.knavalbattle.dev
+- kdePackages.knavalbattle.devtools
+- kdePackages.knetwalk
+- kdePackages.knetwalk.debug
+- kdePackages.knetwalk.dev
+- kdePackages.knetwalk.devtools
+- kdePackages.knights
+- kdePackages.knights.debug
+- kdePackages.knights.dev
+- kdePackages.knights.devtools
+- kdePackages.knotes
+- kdePackages.knotes.debug
+- kdePackages.knotes.dev
+- kdePackages.knotes.devtools
+- kdePackages.koko
+- kdePackages.koko.debug
+- kdePackages.koko.dev
+- kdePackages.koko.devtools
+- kdePackages.kolf
+- kdePackages.kolf.debug
+- kdePackages.kolf.dev
+- kdePackages.kolf.devtools
+- kdePackages.kollision
+- kdePackages.kollision.debug
+- kdePackages.kollision.dev
+- kdePackages.kollision.devtools
+- kdePackages.kolourpaint
+- kdePackages.kolourpaint.debug
+- kdePackages.kolourpaint.dev
+- kdePackages.kolourpaint.devtools
+- kdePackages.kongress
+- kdePackages.kongress.debug
+- kdePackages.kongress.dev
+- kdePackages.kongress.devtools
+- kdePackages.konqueror
+- kdePackages.konqueror.debug
+- kdePackages.konqueror.dev
+- kdePackages.konqueror.devtools
+- kdePackages.konquest
+- kdePackages.konquest.debug
+- kdePackages.konquest.dev
+- kdePackages.konquest.devtools
+- kdePackages.konsole
+- kdePackages.konsole.debug
+- kdePackages.konsole.dev
+- kdePackages.konsole.devtools
+- kdePackages.kontact
+- kdePackages.kontact.debug
+- kdePackages.kontact.dev
+- kdePackages.kontact.devtools
+- kdePackages.kontactinterface
+- kdePackages.kontactinterface.debug
+- kdePackages.kontactinterface.dev
+- kdePackages.kontactinterface.devtools
+- kdePackages.kontrast
+- kdePackages.kontrast.debug
+- kdePackages.kontrast.dev
+- kdePackages.kontrast.devtools
+- kdePackages.konversation
+- kdePackages.konversation.debug
+- kdePackages.konversation.dev
+- kdePackages.konversation.devtools
+- kdePackages.kopeninghours
+- kdePackages.kopeninghours.debug
+- kdePackages.kopeninghours.dev
+- kdePackages.kopeninghours.devtools
+- kdePackages.korganizer
+- kdePackages.korganizer.debug
+- kdePackages.korganizer.dev
+- kdePackages.korganizer.devtools
+- kdePackages.kosmindoormap
+- kdePackages.kosmindoormap.debug
+- kdePackages.kosmindoormap.dev
+- kdePackages.kosmindoormap.devtools
+- kdePackages.kpat
+- kdePackages.kpat.debug
+- kdePackages.kpat.dev
+- kdePackages.kpat.devtools
+- kdePackages.kpimtextedit
+- kdePackages.kpimtextedit.debug
+- kdePackages.kpimtextedit.dev
+- kdePackages.kpimtextedit.devtools
+- kdePackages.kpkpass
+- kdePackages.kpkpass.debug
+- kdePackages.kpkpass.dev
+- kdePackages.kpkpass.devtools
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.kpublictransport
+- kdePackages.kpublictransport.debug
+- kdePackages.kpublictransport.dev
+- kdePackages.kpublictransport.devtools
+- kdePackages.krdc
+- kdePackages.krdc.debug
+- kdePackages.krdc.dev
+- kdePackages.krdc.devtools
+- kdePackages.krecorder
+- kdePackages.krecorder.debug
+- kdePackages.krecorder.dev
+- kdePackages.krecorder.devtools
+- kdePackages.kreversi
+- kdePackages.kreversi.debug
+- kdePackages.kreversi.dev
+- kdePackages.kreversi.devtools
+- kdePackages.krfb
+- kdePackages.krfb.debug
+- kdePackages.krfb.dev
+- kdePackages.krfb.devtools
+- kdePackages.kruler
+- kdePackages.kruler.debug
+- kdePackages.kruler.dev
+- kdePackages.kruler.devtools
+- kdePackages.ksanecore
+- kdePackages.ksanecore.debug
+- kdePackages.ksanecore.dev
+- kdePackages.ksanecore.devtools
+- kdePackages.kshisen
+- kdePackages.kshisen.debug
+- kdePackages.kshisen.dev
+- kdePackages.kshisen.devtools
+- kdePackages.ksirk
+- kdePackages.ksirk.debug
+- kdePackages.ksirk.dev
+- kdePackages.ksirk.devtools
+- kdePackages.ksmtp
+- kdePackages.ksmtp.debug
+- kdePackages.ksmtp.dev
+- kdePackages.ksmtp.devtools
+- kdePackages.ksnakeduel
+- kdePackages.ksnakeduel.debug
+- kdePackages.ksnakeduel.dev
+- kdePackages.ksnakeduel.devtools
+- kdePackages.kspaceduel
+- kdePackages.kspaceduel.debug
+- kdePackages.kspaceduel.dev
+- kdePackages.kspaceduel.devtools
+- kdePackages.ksquares
+- kdePackages.ksquares.debug
+- kdePackages.ksquares.dev
+- kdePackages.ksquares.devtools
+- kdePackages.ksudoku
+- kdePackages.ksudoku.debug
+- kdePackages.ksudoku.dev
+- kdePackages.ksudoku.devtools
+- kdePackages.ksystemlog
+- kdePackages.ksystemlog.debug
+- kdePackages.ksystemlog.dev
+- kdePackages.ksystemlog.devtools
+- kdePackages.kteatime
+- kdePackages.kteatime.debug
+- kdePackages.kteatime.dev
+- kdePackages.kteatime.devtools
+- kdePackages.ktimer
+- kdePackages.ktimer.debug
+- kdePackages.ktimer.dev
+- kdePackages.ktimer.devtools
+- kdePackages.ktnef
+- kdePackages.ktnef.debug
+- kdePackages.ktnef.dev
+- kdePackages.ktnef.devtools
+- kdePackages.ktorrent
+- kdePackages.ktorrent.debug
+- kdePackages.ktorrent.dev
+- kdePackages.ktorrent.devtools
+- kdePackages.ktrip
+- kdePackages.ktrip.debug
+- kdePackages.ktrip.dev
+- kdePackages.ktrip.devtools
+- kdePackages.ktuberling
+- kdePackages.ktuberling.debug
+- kdePackages.ktuberling.dev
+- kdePackages.ktuberling.devtools
+- kdePackages.kturtle
+- kdePackages.kturtle.debug
+- kdePackages.kturtle.dev
+- kdePackages.kturtle.devtools
+- kdePackages.kubrick
+- kdePackages.kubrick.debug
+- kdePackages.kubrick.dev
+- kdePackages.kubrick.devtools
+- kdePackages.kwalletmanager
+- kdePackages.kwalletmanager.debug
+- kdePackages.kwalletmanager.dev
+- kdePackages.kwalletmanager.devtools
+- kdePackages.kweather
+- kdePackages.kweather.debug
+- kdePackages.kweather.dev
+- kdePackages.kweather.devtools
+- kdePackages.kwordquiz
+- kdePackages.kwordquiz.debug
+- kdePackages.kwordquiz.dev
+- kdePackages.kwordquiz.devtools
+- kdePackages.libgravatar
+- kdePackages.libgravatar.debug
+- kdePackages.libgravatar.dev
+- kdePackages.libgravatar.devtools
+- kdePackages.libkcddb
+- kdePackages.libkcddb.debug
+- kdePackages.libkcddb.dev
+- kdePackages.libkcddb.devtools
+- kdePackages.libkcompactdisc
+- kdePackages.libkcompactdisc.debug
+- kdePackages.libkcompactdisc.dev
+- kdePackages.libkcompactdisc.devtools
+- kdePackages.libkdcraw
+- kdePackages.libkdcraw.debug
+- kdePackages.libkdcraw.dev
+- kdePackages.libkdcraw.devtools
+- kdePackages.libkdegames
+- kdePackages.libkdegames.debug
+- kdePackages.libkdegames.dev
+- kdePackages.libkdegames.devtools
+- kdePackages.libkdepim
+- kdePackages.libkdepim.debug
+- kdePackages.libkdepim.dev
+- kdePackages.libkdepim.devtools
+- kdePackages.libkeduvocdocument
+- kdePackages.libkeduvocdocument.debug
+- kdePackages.libkeduvocdocument.dev
+- kdePackages.libkeduvocdocument.devtools
+- kdePackages.libkexiv2
+- kdePackages.libkexiv2.debug
+- kdePackages.libkexiv2.dev
+- kdePackages.libkexiv2.devtools
+- kdePackages.libkgapi
+- kdePackages.libkgapi.debug
+- kdePackages.libkgapi.dev
+- kdePackages.libkgapi.devtools
+- kdePackages.libkleo
+- kdePackages.libkleo.debug
+- kdePackages.libkleo.dev
+- kdePackages.libkleo.devtools
+- kdePackages.libkmahjongg
+- kdePackages.libkmahjongg.debug
+- kdePackages.libkmahjongg.dev
+- kdePackages.libkmahjongg.devtools
+- kdePackages.libksane
+- kdePackages.libksane.debug
+- kdePackages.libksane.dev
+- kdePackages.libksane.devtools
+- kdePackages.libksieve
+- kdePackages.libksieve.debug
+- kdePackages.libksieve.dev
+- kdePackages.libksieve.devtools
+- kdePackages.libktorrent
+- kdePackages.libktorrent.debug
+- kdePackages.libktorrent.dev
+- kdePackages.libktorrent.devtools
+- kdePackages.lskat
+- kdePackages.lskat.debug
+- kdePackages.lskat.dev
+- kdePackages.lskat.devtools
+- kdePackages.mailcommon
+- kdePackages.mailcommon.debug
+- kdePackages.mailcommon.dev
+- kdePackages.mailcommon.devtools
+- kdePackages.mailimporter
+- kdePackages.mailimporter.debug
+- kdePackages.mailimporter.dev
+- kdePackages.mailimporter.devtools
+- kdePackages.markdownpart
+- kdePackages.markdownpart.debug
+- kdePackages.markdownpart.dev
+- kdePackages.markdownpart.devtools
+- kdePackages.mbox-importer
+- kdePackages.mbox-importer.debug
+- kdePackages.mbox-importer.dev
+- kdePackages.mbox-importer.devtools
+- kdePackages.merkuro
+- kdePackages.merkuro.debug
+- kdePackages.merkuro.dev
+- kdePackages.merkuro.devtools
+- kdePackages.messagelib
+- kdePackages.messagelib.debug
+- kdePackages.messagelib.dev
+- kdePackages.messagelib.devtools
+- kdePackages.mimetreeparser
+- kdePackages.mimetreeparser.debug
+- kdePackages.mimetreeparser.dev
+- kdePackages.mimetreeparser.devtools
+- kdePackages.minuet
+- kdePackages.minuet.debug
+- kdePackages.minuet.dev
+- kdePackages.minuet.devtools
+- kdePackages.neochat
+- kdePackages.neochat.debug
+- kdePackages.neochat.dev
+- kdePackages.neochat.devtools
+- kdePackages.okular
+- kdePackages.okular.debug
+- kdePackages.okular.dev
+- kdePackages.okular.devtools
+- kdePackages.palapeli
+- kdePackages.palapeli.debug
+- kdePackages.palapeli.dev
+- kdePackages.palapeli.devtools
+- kdePackages.parley
+- kdePackages.parley.debug
+- kdePackages.parley.dev
+- kdePackages.parley.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- kdePackages.picmi
+- kdePackages.picmi.debug
+- kdePackages.picmi.dev
+- kdePackages.picmi.devtools
+- kdePackages.pim-data-exporter
+- kdePackages.pim-data-exporter.debug
+- kdePackages.pim-data-exporter.dev
+- kdePackages.pim-data-exporter.devtools
+- kdePackages.pim-sieve-editor
+- kdePackages.pim-sieve-editor.debug
+- kdePackages.pim-sieve-editor.dev
+- kdePackages.pim-sieve-editor.devtools
+- kdePackages.pimcommon
+- kdePackages.pimcommon.debug
+- kdePackages.pimcommon.dev
+- kdePackages.pimcommon.devtools
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kdePackages.purpose
+- kdePackages.purpose.debug
+- kdePackages.purpose.dev
+- kdePackages.purpose.devtools
+- kdePackages.qmlkonsole
+- kdePackages.qmlkonsole.debug
+- kdePackages.qmlkonsole.dev
+- kdePackages.qmlkonsole.devtools
+- kdePackages.signon-kwallet-extension
+- kdePackages.signon-kwallet-extension.debug
+- kdePackages.signon-kwallet-extension.dev
+- kdePackages.signon-kwallet-extension.devtools
+- kdePackages.skanlite
+- kdePackages.skanlite.debug
+- kdePackages.skanlite.dev
+- kdePackages.skanlite.devtools
+- kdePackages.skanpage
+- kdePackages.skanpage.debug
+- kdePackages.skanpage.dev
+- kdePackages.skanpage.devtools
+- kdePackages.skladnik
+- kdePackages.skladnik.debug
+- kdePackages.skladnik.dev
+- kdePackages.skladnik.devtools
+- kdePackages.spectacle
+- kdePackages.spectacle.debug
+- kdePackages.spectacle.dev
+- kdePackages.spectacle.devtools
+- kdePackages.step
+- kdePackages.step.debug
+- kdePackages.step.dev
+- kdePackages.step.devtools
+- kdePackages.svgpart
+- kdePackages.svgpart.debug
+- kdePackages.svgpart.dev
+- kdePackages.svgpart.devtools
+- kdePackages.sweeper
+- kdePackages.sweeper.debug
+- kdePackages.sweeper.dev
+- kdePackages.sweeper.devtools
+- kdePackages.telly-skout
+- kdePackages.telly-skout.debug
+- kdePackages.telly-skout.dev
+- kdePackages.telly-skout.devtools
+- kdePackages.tokodon
+- kdePackages.tokodon.debug
+- kdePackages.tokodon.dev
+- kdePackages.tokodon.devtools
+- kdePackages.yakuake
+- kdePackages.yakuake.debug
+- kdePackages.yakuake.dev
+- kdePackages.yakuake.devtools
+- kdePackages.zanshin
+- kdePackages.zanshin.debug
+- kdePackages.zanshin.dev
+- kdePackages.zanshin.devtools
+- kile
+- nitrokey-app2
+- nitrokey-app2.dist
+- normcap
+- normcap.dist
+- onedrivegui
+- onedrivegui.dist
+- onionshare
+- onionshare-gui
+- onionshare-gui.dist
+- onionshare.dist
+- openusd
+- python311Packages.pyside6
+- python312Packages.pyside6
+- retool
+- retool.dist
+- smb3-foundry
+- streamdeck-ui
+- streamdeck-ui.dist
+- syncplay

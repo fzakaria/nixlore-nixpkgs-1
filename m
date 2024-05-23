@@ -1,27 +1,16 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Cloudef" <Cloudef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gettext: adopt and update
-Date: Thu, 23 May 2024 03:36:21 +0000
-Message-ID: <299647.rc1610921942@nixpkgs.nixlore.dev>
-In-Reply-To: <299647.rc1606224678@nixpkgs.nixlore.dev>
-References: <299647@nixpkgs.nixlore.dev> <299647.rc1606224678@nixpkgs.nixlore.dev>
+Subject: Re: ncdu on Darwin unexpectedly depends on zig as runtime input
+Date: Thu, 23 May 2024 09:02:35 +0000
+Message-ID: <299680.c2126596436@nixpkgs.nixlore.dev>
+In-Reply-To: <299680@nixpkgs.nixlore.dev>
+References: <299680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299647#discussion_r1610921942
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299680#issuecomment-2126596436
+X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gettext/package.nix b/pkgs/by-name/ge/gettext/package.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +    # fix reproducibile output, in particular in the grub2 build
-> +    # https://savannah.gnu.org/bugs/index.php?59658
-> +    ./002-msginit-do-not-use-pot-creation-date.patch
-> +  ]
-> +  ++ lib.optionals enableCoreServices [
-> +    # prevent infinite recursion for the darwin stdenv
-> +    ./003-revert-avoid-crash-on-macos-14.patch
-> +  ];
-
-Modifications to the existing gettext package? I can open a PR (or PRs, depending) for those.
+Zig compiles and links against its own libcs (stubs on glibc case) which might be the reason, the references has to be nuked from the binaries
+https://github.com/Cloudef/zig2nix/blob/b4ad6db38dfa47b262a1459f652950c095263d4b/src/package.nix#L94

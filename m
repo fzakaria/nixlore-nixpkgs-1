@@ -1,37 +1,20 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 125.0.6422.60 -> 125.0.6422.76
-Date: Thu, 23 May 2024 19:27:43 +0000
-Message-ID: <314068.patch.988e8b242c94@nixpkgs.nixlore.dev>
-In-Reply-To: <314068@nixpkgs.nixlore.dev>
-References: <314068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] google-chrome: 125.0.6422.60 -> 125.0.6422.76
+Date: Thu, 23 May 2024 19:28:02 +0000
+Message-ID: <314069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314068/commits/988e8b242c944ad8f1f46b7eb33284336cc052fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314069
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cddbd427672e9e99bb9a8bf02b42ff59ee064bf3)
----
- pkgs/by-name/go/google-chrome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314033.
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index bd0a31aadf3b..4d3ece104a78 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -64,11 +64,11 @@ let
- 
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "google-chrome";
--  version = "125.0.6422.60";
-+  version = "125.0.6422.76";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-Q0QMPthJLVquJp7fm6QN+lDb0quZsT7hv6KRXfdBMl4=";
-+    hash = "sha256-hLGEwaTx11tqiS7skoNVwCEw+1GZ0pNHpfe11IFjTFc=";
-   };
- 
-   nativeBuildInputs = [ patchelf makeWrapper ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314069
+base-commit: 47658d6cda3f2aa2ca925f99d00fe83f622ee938

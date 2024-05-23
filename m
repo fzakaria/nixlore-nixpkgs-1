@@ -1,27 +1,19 @@
-From: "imalsogreg" <imalsogreg@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgen: init at 0-unstable-2023-07-02
-Date: Thu, 23 May 2024 17:05:06 +0000
-Message-ID: <313991.rc1612045087@nixpkgs.nixlore.dev>
-In-Reply-To: <313991.rc1611895058@nixpkgs.nixlore.dev>
-References: <313991@nixpkgs.nixlore.dev> <313991.rc1611895058@nixpkgs.nixlore.dev>
+Subject: Re: Plex: access to media libraries not working anymore
+Date: Thu, 23 May 2024 17:06:43 +0000
+Message-ID: <313879.c2127658199@nixpkgs.nixlore.dev>
+In-Reply-To: <313879@nixpkgs.nixlore.dev>
+References: <313879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313991#discussion_r1612045087
-X-GitHub-Login: imalsogreg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313879#issuecomment-2127658199
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/xgen/default.nix b/pkgs/development/tools/xgen/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  # This is a pseudoversion including the fetch date and git hash.
-> +  # The upstream project does not provide official releases or version tags.
-> +  version = "v0.0.0-20240523172100-db840e1a460537cf4f90c2a88cffe11ef354dd9f";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "xuri";
-> +    repo = pname;
-
-Fixed, thank you.
+Think you may also be able alter this setting on your system by something like
+```
+systemd.services.plex.serviceConfig.ProtectHome = lib.mkForce false;
+```
+where `false` could also be `"read-only"` or any other valid choice.

@@ -1,41 +1,38 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/89] util-linux: backport patch for CVE-2024-28085
-Date: Thu, 23 May 2024 12:20:49 +0000
-Message-ID: <313968.patch.598c18484377@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/89] go_1_21: 1.21.9 -> 1.21.10
+Date: Thu, 23 May 2024 12:20:50 +0000
+Message-ID: <313968.patch.6e702d902b90@nixpkgs.nixlore.dev>
 In-Reply-To: <313968@nixpkgs.nixlore.dev>
 References: <313968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313968/commits/598c18484377fae420ba23c7a2cf94fcd0a5d92b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313968/commits/6e702d902b90a20e732d816ec5a8729fb3a70dbf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://go.dev/doc/devel/release#go1.21
+(cherry picked from commit e1c1b1bd76bf1326568c05044287071bada8cb4a)
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/go/1.21.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index d710fabb7ace..58213e194745 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, zlib, shadow
-+{ lib, stdenv, fetchurl, fetchpatch, pkg-config, zlib, shadow
- , capabilitiesSupport ? stdenv.isLinux
- , libcap_ng
- , libxcrypt
-@@ -30,6 +30,12 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./rtcwake-search-PATH-for-shutdown.patch
-     ./bcachefs-patch-set.patch
-+
-+    (fetchpatch {
-+      name = "CVE-2024-28085.patch";
-+      url = "https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git/patch/?id=f4f0782f66692112311659086fd552d40d7a6f59";
-+      hash = "sha256-1OQ/FG/gCeGKF+FpeNABMuv+dLhMhFclTfk/vB3Y1N0=";
-+    })
-   ];
+diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+index e793cfebbe41..55ce65ba1a7c 100644
+--- a/pkgs/development/compilers/go/1.21.nix
++++ b/pkgs/development/compilers/go/1.21.nix
+@@ -46,11 +46,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.21.9";
++  version = "1.21.10";
  
-   # We separate some of the utilities into their own outputs. This
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-WPDFztRaABK84v96nfA+Eoq8yIGOur5QJ7uSuv4g5CE=";
++    hash = "sha256-kA4K/okAwe5lqKjE8MWjygLc+FwdHLE6ZSviLCE5k5Q=";
+   };
+ 
+   strictDeps = true;

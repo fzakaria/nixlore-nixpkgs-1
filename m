@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python311Packages.python-ironicclient: fix dependencies after #310075
-Date: Thu, 23 May 2024 19:46:18 +0000
-Message-ID: <313976.r2074867365@nixpkgs.nixlore.dev>
-In-Reply-To: <313976@nixpkgs.nixlore.dev>
-References: <313976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.5.7 -> 3.5.8
+Date: Thu, 23 May 2024 19:48:12 +0000
+Message-ID: <313956.c2127906977@nixpkgs.nixlore.dev>
+In-Reply-To: <313956@nixpkgs.nixlore.dev>
+References: <313956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313976#pullrequestreview-2074867365
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313956#issuecomment-2127906977
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 313956` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- hmcl

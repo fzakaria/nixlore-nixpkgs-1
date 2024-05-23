@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] pleroma: 2.6.2 -> 2.6.3
-Date: Thu, 23 May 2024 15:01:37 +0000
-Message-ID: <313943.merged.1716476497@nixpkgs.nixlore.dev>
-In-Reply-To: <313943@nixpkgs.nixlore.dev>
-References: <313943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add aduh95
+Date: Thu, 23 May 2024 15:01:47 +0000
+Message-ID: <314017.r2074253464@nixpkgs.nixlore.dev>
+In-Reply-To: <314017@nixpkgs.nixlore.dev>
+References: <314017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313943
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314017#pullrequestreview-2074253464
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 3450eed3a2b9104cda51f5d737c5782fb0f05d73.
+Changes requested.
+
+looks good other than the syntax error!
+
+EDIT: and the commit metadata is wrong, check that you have `user.name` and `user.email` set correctly in Git and run `git commit --amend --reset-author`

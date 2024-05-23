@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ds4drv: fix build
-Date: Thu, 23 May 2024 20:27:28 +0000
-Message-ID: <313856.c2127963967@nixpkgs.nixlore.dev>
-In-Reply-To: <313856@nixpkgs.nixlore.dev>
-References: <313856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: fix markdown_inline tree-sitter parser
+Date: Thu, 23 May 2024 20:38:23 +0000
+Message-ID: <313890.merged.1716496703@nixpkgs.nixlore.dev>
+In-Reply-To: <313890@nixpkgs.nixlore.dev>
+References: <313890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313856#issuecomment-2127963967
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313890
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314088
+Merged into master as 0bc1816966d327362657509361a70f3d8ad332f7.

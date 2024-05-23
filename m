@@ -1,38 +1,125 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bruno: 1.17.0 -> 1.18.0
-Date: Thu, 23 May 2024 07:43:43 +0000
-Message-ID: <313904.patch.307db81bb7a6@nixpkgs.nixlore.dev>
-In-Reply-To: <313904@nixpkgs.nixlore.dev>
-References: <313904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.bluetooth-sensor-state-data: 1.6.2 -> 1.7.0
+Date: Thu, 23 May 2024 07:44:34 +0000
+Message-ID: <313902.c2126444572@nixpkgs.nixlore.dev>
+In-Reply-To: <313902@nixpkgs.nixlore.dev>
+References: <313902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313904/commits/307db81bb7a66f450a4db0b375e59e0df7809ca6
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313902#issuecomment-2126444572
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/bruno/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 313902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 3e9cf6b51fdc..76b895ebbc90 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -27,13 +27,13 @@ let
- in
- buildNpmPackage' rec {
-   pname = "bruno";
--  version = "1.17.0";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "usebruno";
-     repo = "bruno";
-     rev = "v${version}";
--    hash = "sha256-z4KL6CX1jtuC4lxqYA6Mg1zPSc9/OpRb530jPIQK3Is=";
-+    hash = "sha256-vYN245vMt/NjISaaFSXOkELONVld6knaKbi5FiN/0tA=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+  107 packages built:
+
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- python311Packages.atc-ble
+- python311Packages.atc-ble.dist
+- python311Packages.bluemaestro-ble
+- python311Packages.bluemaestro-ble.dist
+- python311Packages.bluetooth-sensor-state-data
+- python311Packages.bluetooth-sensor-state-data.dist
+- python311Packages.bthome-ble
+- python311Packages.bthome-ble.dist
+- python311Packages.govee-ble
+- python311Packages.govee-ble.dist
+- python311Packages.inkbird-ble
+- python311Packages.inkbird-ble.dist
+- python311Packages.kegtron-ble
+- python311Packages.kegtron-ble.dist
+- python311Packages.moat-ble
+- python311Packages.moat-ble.dist
+- python311Packages.mopeka-iot-ble
+- python311Packages.mopeka-iot-ble.dist
+- python311Packages.ninebot-ble
+- python311Packages.ninebot-ble.dist
+- python311Packages.oralb-ble
+- python311Packages.oralb-ble.dist
+- python311Packages.pysnooz
+- python311Packages.pysnooz.dist
+- python311Packages.qingping-ble
+- python311Packages.qingping-ble.dist
+- python311Packages.rapt-ble
+- python311Packages.rapt-ble.dist
+- python311Packages.ruuvitag-ble
+- python311Packages.ruuvitag-ble.dist
+- python311Packages.sensirion-ble
+- python311Packages.sensirion-ble.dist
+- python311Packages.sensorpro-ble
+- python311Packages.sensorpro-ble.dist
+- python311Packages.sensorpush-ble
+- python311Packages.sensorpush-ble.dist
+- python311Packages.thermobeacon-ble
+- python311Packages.thermobeacon-ble.dist
+- python311Packages.thermopro-ble
+- python311Packages.thermopro-ble.dist
+- python311Packages.tilt-ble
+- python311Packages.tilt-ble.dist
+- python311Packages.xiaomi-ble
+- python311Packages.xiaomi-ble.dist
+- python312Packages.atc-ble
+- python312Packages.atc-ble.dist
+- python312Packages.bluemaestro-ble
+- python312Packages.bluemaestro-ble.dist
+- python312Packages.bluetooth-sensor-state-data
+- python312Packages.bluetooth-sensor-state-data.dist
+- python312Packages.bthome-ble
+- python312Packages.bthome-ble.dist
+- python312Packages.govee-ble
+- python312Packages.govee-ble.dist
+- python312Packages.inkbird-ble
+- python312Packages.inkbird-ble.dist
+- python312Packages.kegtron-ble
+- python312Packages.kegtron-ble.dist
+- python312Packages.moat-ble
+- python312Packages.moat-ble.dist
+- python312Packages.mopeka-iot-ble
+- python312Packages.mopeka-iot-ble.dist
+- python312Packages.ninebot-ble
+- python312Packages.ninebot-ble.dist
+- python312Packages.oralb-ble
+- python312Packages.oralb-ble.dist
+- python312Packages.pysnooz
+- python312Packages.pysnooz.dist
+- python312Packages.qingping-ble
+- python312Packages.qingping-ble.dist
+- python312Packages.rapt-ble
+- python312Packages.rapt-ble.dist
+- python312Packages.ruuvitag-ble
+- python312Packages.ruuvitag-ble.dist
+- python312Packages.sensirion-ble
+- python312Packages.sensirion-ble.dist
+- python312Packages.sensorpro-ble
+- python312Packages.sensorpro-ble.dist
+- python312Packages.sensorpush-ble
+- python312Packages.sensorpush-ble.dist
+- python312Packages.thermobeacon-ble
+- python312Packages.thermobeacon-ble.dist
+- python312Packages.thermopro-ble
+- python312Packages.thermopro-ble.dist
+- python312Packages.tilt-ble
+- python312Packages.tilt-ble.dist
+- python312Packages.xiaomi-ble
+- python312Packages.xiaomi-ble.dist

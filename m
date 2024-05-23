@@ -1,43 +1,23 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.11.33 -> 3.11.34
-Date: Thu, 23 May 2024 23:24:01 +0000
-Message-ID: <314126.patch.3a23a3ac34e8@nixpkgs.nixlore.dev>
-In-Reply-To: <314126@nixpkgs.nixlore.dev>
-References: <314126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-sliding-sync: 0.99.17 -> 0.99.18
+Date: Thu, 23 May 2024 23:35:43 +0000
+Message-ID: <314059.r2075304364@nixpkgs.nixlore.dev>
+In-Reply-To: <314059@nixpkgs.nixlore.dev>
+References: <314059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314126/commits/3a23a3ac34e89ad5c28f2098c6288aa9ddc0e708
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314059#pullrequestreview-2075304364
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.11.33...v3.11.34
+Approved.
 
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.11.34
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Both the diff here and the upstream diff lgtm.
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index b2349dff44cf..8f65d33b429f 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.11.33";
-+  version = "3.11.34";
-   pyproject = true;
- 
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-kgTlz3cUztIUKKqmUpUpEwu5qyjE0fCarG/EKJ1PoPc=";
-+    hash = "sha256-g5TmjR3N/21JgXoRy56PN5A+Jbow2DFaAu0ammLtPxw=";
-   };
- 
-   postPatch = ''
+https://github.com/matrix-org/sliding-sync/compare/v0.99.17...v0.99.18
+
+changelog: https://github.com/matrix-org/sliding-sync/releases/tag/v0.99.18
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

@@ -1,25 +1,27 @@
-From: "ali-abrar" <ali-abrar@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openbsd: init at 7.5
-Date: Thu, 23 May 2024 02:31:19 +0000
-Message-ID: <311836.rc1610886719@nixpkgs.nixlore.dev>
-In-Reply-To: <311836.rc1606051316@nixpkgs.nixlore.dev>
-References: <311836@nixpkgs.nixlore.dev> <311836.rc1606051316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wideriver: init at 1.1.0
+Date: Thu, 23 May 2024 02:37:18 +0000
+Message-ID: <311935.rc1610889788@nixpkgs.nixlore.dev>
+In-Reply-To: <311935.patch.4697088fc0c3@nixpkgs.nixlore.dev>
+References: <311935@nixpkgs.nixlore.dev> <311935.patch.4697088fc0c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1610886719
-X-GitHub-Login: ali-abrar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311935#discussion_r1610889788
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/18/default.nix b/pkgs/development/compilers/llvm/18/default.nix
-> @@ -396,7 +396,12 @@ in let
->      # so: we use the clang from this LLVM package set instead of the regular
->      # stdenv's compiler.
->      libcxx = callPackage ../common/libcxx {
-> -      patches = lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
-> +      patches = [
-> +        (fetchpatch {
-> +          url = "https://github.com/llvm/llvm-project/commit/24ef89b6a3c2513221dc2e154642ce379cd701f6.patch";
+> diff --git a/pkgs/by-name/wi/wideriver/package.nix b/pkgs/by-name/wi/wideriver/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "sha256-Jn3DfflDlMSZMlSRBfzQeEUKgYLctd/PiQRWH8uwtlU=";
+> +  };
+> +
+> +  buildInputs = [
+> +    wayland-scanner
+> +    wayland
+> +    pkg-config
 
-done
+pkg-config shouldn't be in buildInputs but rather `nativeBuildInputs`

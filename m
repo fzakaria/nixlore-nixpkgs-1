@@ -1,58 +1,57 @@
-From: "purrpurrn" <scrcpynovideoaudiocodecraw+hdmzwl@gmail.com>
+From: "varappdev" <varappdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayfreeze: init at 0-unstable-2024-05-23
-Date: Thu, 23 May 2024 22:14:02 +0000
-Message-ID: <314114.patch.b49599be7220@nixpkgs.nixlore.dev>
-In-Reply-To: <314114@nixpkgs.nixlore.dev>
-References: <314114@nixpkgs.nixlore.dev>
+Subject: Floorp PWA desktop files assume floorp is installed to /usr/bin
+Date: Thu, 23 May 2024 22:17:02 +0000
+Message-ID: <314115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314114/commits/b49599be7220e2745382a4f6f75dd9015baf6815
-X-GitHub-Login: purrpurrn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314115
+X-GitHub-Login: varappdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayfreeze/package.nix | 33 +++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/wa/wayfreeze/package.nix
+### Describe the bug
+When installing a PWA using the Floorp browser (experimental toggle in settings), the installed desktop file uses /usr/bin/floorp as the path for the browser to run said PWA.
 
-diff --git a/pkgs/by-name/wa/wayfreeze/package.nix b/pkgs/by-name/wa/wayfreeze/package.nix
-new file mode 100644
-index 000000000000..41be346327b6
---- /dev/null
-+++ b/pkgs/by-name/wa/wayfreeze/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  libxkbcommon
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "wayfreeze";
-+  version = "0-unstable-2024-05-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "Jappie3";
-+    repo = "wayfreeze";
-+    rev = "069dea0b832bd5b7a7872a57bd53f51cd377f206";
-+    hash = "sha256-3btFzZbkHT6kBBA3M7OwFsD710VpMiHSXIpHmvCD/es=";
-+  };
-+
-+  cargoHash = "sha256-3OjZhWAgfmMZ0OGeRawk3KZpPqz1QCVkwsyGM+E7o88=";
-+
-+  buildInputs = [
-+    libxkbcommon
-+  ];
-+
-+  meta = with lib; {
-+    description = "A tool to freeze the screen of a Wayland compositor";
-+    homepage = "https://github.com/Jappie3/wayfreeze";
-+    license = licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ purrpurrn ];
-+    mainProgram = "wayfreeze";
-+    platforms = platforms.linux;
-+  };
-+}
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Floorp
+2. Enable experimental PWAs in settings
+3. Install a PWA, e.g. Github or Excalidraw
+4. Close the newly spawned PWA window
+5. Try to launch the same PWA from your DE's application launcher
+
+### Expected behavior
+The PWA opens.
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/51715529/daf4e414-622d-485a-9a0f-bcd721e6c581)
+
+### Additional context
+[upstream bug report](https://github.com/Floorp-Projects/Floorp/issues/1176), using flakes, installed via `home.packages`
+
+### Notify maintainers
+
+@christoph-heiss
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.1-zen1, NixOS, 24.05 (Uakari), 24.05.20240521.5710852`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/qzjidyx3fip413vg7by6ibl22lwizc68-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314115

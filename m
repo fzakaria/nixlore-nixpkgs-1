@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "volfyd" <volfyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] nodejs: make buildNpmPackage git dep lockfile fixup fail gracefully when no lockfile exists and git deps forced
-Date: Thu, 23 May 2024 08:47:01 +0000
-Message-ID: <304883.c2126565712@nixpkgs.nixlore.dev>
-In-Reply-To: <304883@nixpkgs.nixlore.dev>
-References: <304883@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_ollama_0.1.31_=E2=86=92_0.1.32?=
+Date: Thu, 23 May 2024 13:29:06 +0000
+Message-ID: <304823.c2127113326@nixpkgs.nixlore.dev>
+In-Reply-To: <304823@nixpkgs.nixlore.dev>
+References: <304823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304883#issuecomment-2126565712
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304823#issuecomment-2127113326
+X-GitHub-Login: volfyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg eval
+Can this be closed now that https://github.com/NixOS/nixpkgs/pull/312608 has been merged?

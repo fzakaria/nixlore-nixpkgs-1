@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] electron{,-bin}: add passthru.dist attribute and use treewide
-Date: Thu, 23 May 2024 09:55:18 +0000
-Message-ID: <313442.c2126700938@nixpkgs.nixlore.dev>
-In-Reply-To: <313442@nixpkgs.nixlore.dev>
-References: <313442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.huggingface-hub: 0.23.0 -> 0.23.1, python311Packages.transformers: 4.41.0 -> 4.41.1
+Date: Thu, 23 May 2024 10:52:01 +0000
+Message-ID: <313480.merged.1716461521@nixpkgs.nixlore.dev>
+In-Reply-To: <313480@nixpkgs.nixlore.dev>
+References: <313480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313442#issuecomment-2126700938
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313480
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bruno drawio youtube-music feishin
+Merged into master as c5dbc3de0afbc335212bd6b5556e2cd90c58b149.

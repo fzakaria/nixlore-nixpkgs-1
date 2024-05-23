@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_tailscale_1.58.2_=E2=86=92_1.66.4_on_23.11_?= =?utf-8?q?due_to_security_vulnerability?=
-Date: Thu, 23 May 2024 12:19:01 +0000
-Message-ID: <313678.c2126967917@nixpkgs.nixlore.dev>
-In-Reply-To: <313678@nixpkgs.nixlore.dev>
-References: <313678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.psrpcore: marks as broken on darwin
+Date: Thu, 23 May 2024 12:19:02 +0000
+Message-ID: <313633.r2073802661@nixpkgs.nixlore.dev>
+In-Reply-To: <313633@nixpkgs.nixlore.dev>
+References: <313633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313678#issuecomment-2126967917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313633#pullrequestreview-2073802661
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can probably set [services.tailscale.package](https://search.nixos.org/options?channel=23.11&size=50&sort=relevance&type=packages&query=tailscale) to the package from unstable in the meantime
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flannel: 0.25.1 -> 0.25.2
-Date: Thu, 23 May 2024 16:35:30 +0000
-Message-ID: <314034.patch.a47f6dfa9f4e@nixpkgs.nixlore.dev>
-In-Reply-To: <314034@nixpkgs.nixlore.dev>
-References: <314034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astyle: 3.4.15 -> 3.4.16
+Date: Thu, 23 May 2024 16:35:54 +0000
+Message-ID: <313798.r2074507959@nixpkgs.nixlore.dev>
+In-Reply-To: <313798@nixpkgs.nixlore.dev>
+References: <313798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314034/commits/a47f6dfa9f4eea4f7fe1b4b0f63369452c8b5e3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313798#pullrequestreview-2074507959
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/flannel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
-index b4f632722b0b..a2654b90d3e1 100644
---- a/pkgs/tools/networking/flannel/default.nix
-+++ b/pkgs/tools/networking/flannel/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "flannel";
--  version = "0.25.1";
-+  version = "0.25.2";
-   rev = "v${version}";
- 
--  vendorHash = "sha256-hitYX6Y2ElDhjwgoX5feSNwpTUA6PXqpH70ZnIW9RaM=";
-+  vendorHash = "sha256-Oo5vguQJOV0rh9gjFO9WdDWZFep3tdUg0ItMo8x4Lkk=";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "flannel-io";
-     repo = "flannel";
--    sha256 = "sha256-Aa+LPn5fRrv7vzCqqbHzNaVn5nU6/mi09t6y/5nx0+s=";
-+    sha256 = "sha256-OyYZMSQGsJaYvGwMC2JpJDosYSjIP7c4/CgwcmYEr5Q=";
-   };
- 
-   ldflags = [ "-X github.com/flannel-io/flannel/pkg/version.Version=${rev}" ];
+Reviewed-by: karstx <karstx@users.noreply.github.com>

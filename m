@@ -1,59 +1,47 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sd-switch: 0.3.0 -> 0.4.0
-Date: Thu, 23 May 2024 08:19:14 +0000
-Message-ID: <313913.patch.0fce182eaafe@nixpkgs.nixlore.dev>
-In-Reply-To: <313913@nixpkgs.nixlore.dev>
-References: <313913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.110 -> 1.34.111
+Date: Thu, 23 May 2024 08:22:18 +0000
+Message-ID: <313914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313913/commits/0fce182eaafe091999ae52c765d891a2d5226bdc
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313914
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, switch home page to sourcehut one and add update script
-passthru.
----
- pkgs/os-specific/linux/sd-switch/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/sd-switch/default.nix b/pkgs/os-specific/linux/sd-switch/default.nix
-index 7750862c34c2..4f80ce5d6b2b 100644
---- a/pkgs/os-specific/linux/sd-switch/default.nix
-+++ b/pkgs/os-specific/linux/sd-switch/default.nix
-@@ -1,6 +1,6 @@
--{ lib, fetchFromSourcehut, rustPlatform, pkg-config, dbus }:
-+{ lib, fetchFromSourcehut, rustPlatform, nix-update-script }:
- 
--let version = "0.3.0";
-+let version = "0.4.0";
- in rustPlatform.buildRustPackage {
-   pname = "sd-switch";
-   inherit version;
-@@ -9,18 +9,20 @@ in rustPlatform.buildRustPackage {
-     owner = "~rycee";
-     repo = "sd-switch";
-     rev = version;
--    hash = "sha256-mWrLbCUnoJ3hVtpSU/7dw91U5TLyw5kNchX5nmP9asA=";
-+    hash = "sha256-PPFYH34HAD/vC+9jpA1iPQRVNR6MX8ncSPC+7bl2oHY=";
-   };
- 
--  cargoHash = "sha256-VK+kPX1pGhowbWKkUs1PL0DXIhDXJOFVoIHTtWQcWEs=";
-+  cargoHash = "sha256-zUoa7nPNFvnYekbEZwtnJKZ6qd47Sb4LZGEkaKVQ9ZQ=";
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ dbus ];
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = with lib; {
-     description = "A systemd unit switcher for Home Manager";
-     mainProgram = "sd-switch";
--    homepage = "https://gitlab.com/rycee/sd-switch";
-+    homepage = "https://git.sr.ht/~rycee/sd-switch";
-+    changelog = "https://git.sr.ht/~rycee/sd-switch/refs/${version}";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ rycee ];
-     platforms = platforms.linux;
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313914
+base-commit: 3305b2b25e4ae4baee872346eae133cf6f611783

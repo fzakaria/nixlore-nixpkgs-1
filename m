@@ -1,32 +1,17 @@
-From: "Jan van Esdonk" <jan+dev@vanesdonk.de>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.dask-expr: fix src hash
-Date: Thu, 23 May 2024 06:08:26 +0000
-Message-ID: <313873.patch.afe7dabb9c47@nixpkgs.nixlore.dev>
-In-Reply-To: <313873@nixpkgs.nixlore.dev>
-References: <313873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobang: unbreak, modernize
+Date: Thu, 23 May 2024 06:08:29 +0000
+Message-ID: <313729.c2126306108@nixpkgs.nixlore.dev>
+In-Reply-To: <313729@nixpkgs.nixlore.dev>
+References: <313729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313873/commits/afe7dabb9c470f103c0ecec7a7faa8f3bb4d80d1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313729#issuecomment-2126306108
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8212628254fceb6242130da9eedba952ba306962)
----
- pkgs/development/python-modules/dask-expr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Could you better describe the steps you took to bump sqlx? The problem is this patch file is effectively unreviewable at face value.
 
-diff --git a/pkgs/development/python-modules/dask-expr/default.nix b/pkgs/development/python-modules/dask-expr/default.nix
-index 457a2b5ddf33..ea2de99a21e2 100644
---- a/pkgs/development/python-modules/dask-expr/default.nix
-+++ b/pkgs/development/python-modules/dask-expr/default.nix
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = "dask-expr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ltsRKbb/p+qHeNiX0oeZUKbbjPoPxSM4uFnWUFqoqhc=";
-+    hash = "sha256-N+hvalSn8mwlAaN3Xhu+YxECORfLN4UHutwmeiGR9WI=";
-   };
- 
-   postPatch = ''
+Well, I just updated Cargo.toml to use sqlx 0.5.13 instead of 0.5.6, and ran `cargo check` to rebuild the lock file. I apologize that the diff is this big but apparently the sqlx people change a lot of their deps on minor version bumps 😅 I'll try to find a version that produces a smaller diff

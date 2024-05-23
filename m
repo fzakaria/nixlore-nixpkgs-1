@@ -1,49 +1,69 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam-play-none: init at 0-unstable-2022-12-15
-Date: Thu, 23 May 2024 22:21:17 +0000
-Message-ID: <314116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam-play-none: init at 0-unstable-2022-12-15
+Date: Thu, 23 May 2024 22:21:18 +0000
+Message-ID: <314116.patch.0f463229ec19@nixpkgs.nixlore.dev>
+In-Reply-To: <314116@nixpkgs.nixlore.dev>
+References: <314116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314116/commits/0f463229ec199bae3b84e81f7a5a5a0ad1b97685
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-For using things like steamvr without them crashing in unexpected ways
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sefa Eyeoglu <contact@scrumplex.net>
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
+ pkgs/by-name/st/steam-play-none/package.nix | 42 +++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/st/steam-play-none/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314116
-base-commit: 721023740b39d69a6cc2b541495c75bf87d709dc
+diff --git a/pkgs/by-name/st/steam-play-none/package.nix b/pkgs/by-name/st/steam-play-none/package.nix
+new file mode 100644
+index 000000000000..7cca9fe29b7f
+--- /dev/null
++++ b/pkgs/by-name/st/steam-play-none/package.nix
+@@ -0,0 +1,42 @@
++{ fetchFromGitHub
++, stdenvNoCC
++, lib
++, bash
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "steam-play-none";
++  version = "0-unstable-2022-12-15";
++  src = fetchFromGitHub {
++    repo = finalAttrs.pname;
++    owner = "Scrumplex";
++    rev = "42e38706eb37fdaaedbe9951d59ef44148fcacbf";
++    hash = "sha256-sSHLrB5TlGMKpztTnbh5oIOhcrRd+ke2OUUbiQUqoh0=";
++  };
++  buildInputs = [ bash ];
++  strictDeps = true;
++  outputs = [ "out" "steamcompattool" ];
++  installPhase = ''
++    runHook preInstall
++
++    # Make it impossible to add to an environment. You should use the appropriate NixOS option.
++    # Also leave some breadcrumbs in the file.
++    echo "${finalAttrs.pname} should not be installed into environments. Please use programs.steam.extraCompatPackages instead." > $out
++
++    install -Dt $steamcompattool compatibilitytool.vdf toolmanifest.vdf
++    install -Dt $steamcompattool -m755 launch.sh
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = ''
++      Steam Play Compatibility Tool to run games as-is
++
++      (This is intended for use in the `programs.steam.extraCompatPackages` option only.)
++    '';
++    homepage = "https://github.com/Scrumplex/Steam-Play-None";
++    license = lib.licenses.cc0;
++    maintainers = with lib.maintainers; [ matthewcroughan Scrumplex ];
++    platforms = [ "x86_64-linux" ];
++  };
++})

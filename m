@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyedimax: refactor
-Date: Thu, 23 May 2024 19:40:52 +0000
-Message-ID: <314016.merged.1716493252@nixpkgs.nixlore.dev>
-In-Reply-To: <314016@nixpkgs.nixlore.dev>
-References: <314016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-ld: add `cfg.package` to `environment.systemPackages`
+Date: Thu, 23 May 2024 19:41:04 +0000
+Message-ID: <313859.c2127896919@nixpkgs.nixlore.dev>
+In-Reply-To: <313859@nixpkgs.nixlore.dev>
+References: <313859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313859#issuecomment-2127896919
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7655dd98dc278611181d1ba669fd0cb3deab54b3.
+> Why exactly? `nix-ld` isn't meant to be run directly, hence it's in `$out/libexec`, and this PR wouldn't put `nix-ld` on `PATH`
+
+Oh, my! It seems that I misunderstood how `nix-ld` operates. Closing!

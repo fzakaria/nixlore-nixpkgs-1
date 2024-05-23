@@ -1,110 +1,77 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] wapiti: format with nixfmt
-Date: Thu, 23 May 2024 08:01:38 +0000
-Message-ID: <313909.patch.aa7a7a91eda0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python312Packages.strawberry-graphql: refactor
+Date: Thu, 23 May 2024 08:01:39 +0000
+Message-ID: <313909.patch.e05e1737b39e@nixpkgs.nixlore.dev>
 In-Reply-To: <313909@nixpkgs.nixlore.dev>
 References: <313909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313909/commits/aa7a7a91eda0c9923ff5bb0cf04c97dec7cdbfda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313909/commits/e05e1737b39e6dcb35b25e1795bd58ec7d597a2a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/wapiti/default.nix | 68 +++++++++++++-------------
- 1 file changed, 33 insertions(+), 35 deletions(-)
+ .../strawberry-graphql/default.nix            | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/security/wapiti/default.nix b/pkgs/tools/security/wapiti/default.nix
-index d87f3b45cf61..1ddfbb703b96 100644
---- a/pkgs/tools/security/wapiti/default.nix
-+++ b/pkgs/tools/security/wapiti/default.nix
-@@ -1,6 +1,7 @@
--{ lib
--, fetchFromGitHub
--, python3
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
- }:
+diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
+index 92658dce5086..a791d1e6ebf6 100644
+--- a/pkgs/development/python-modules/strawberry-graphql/default.nix
++++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
+@@ -44,7 +44,7 @@
+ buildPythonPackage rec {
+   pname = "strawberry-graphql";
+   version = "0.219.2";
+-  format = "pyproject";
++  pyproject = true;
  
- python3.pkgs.buildPythonApplication rec {
-@@ -23,37 +24,36 @@ python3.pkgs.buildPythonApplication rec {
+   disabled = pythonOlder "3.8";
  
-   pythonRelaxDeps = true;
+@@ -62,22 +62,16 @@ buildPythonPackage rec {
+       url = "https://github.com/strawberry-graphql/strawberry/commit/710bb96f47c244e78fc54c921802bcdb48f5f421.patch";
+       hash = "sha256-ekUZ2hDPCqwXp9n0YjBikwSkhCmVKUzQk7LrPECcD7Y=";
+     })
+-    (fetchpatch {
+-      # https://github.com/strawberry-graphql/strawberry/pull/3255
+-      name = "fix-tests-with-pydantic_2.patch";
+-      url = "https://github.com/strawberry-graphql/strawberry/commit/0a0dc284ee6d31d4e82ac7ff1ed9fea4dff39fa6.patch";
+-      hash = "sha256-LACWD7XA6YL/apJwhpx3LPCKxKUfa+XWyTLK+Zkxlaw=";
+-    })
+   ];
  
--  build-system = with python3.pkgs; [
--    setuptools
--  ];
-+  build-system = with python3.pkgs; [ setuptools ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "--emoji --mypy-ini-file=mypy.ini" "" \
++      --replace-fail "--emoji --mypy-ini-file=mypy.ini" "" \
+   '';
  
--  nativeBuildInputs = with python3.pkgs; [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = with python3.pkgs; [ pythonRelaxDepsHook ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
  
--  dependencies = with python3.pkgs; [
--    aiocache
--    aiohttp
--    aiosqlite
--    arsenic
--    beautifulsoup4
--    browser-cookie3
--    dnspython
--    h11
--    httpcore
--    httpx
--    httpx-ntlm
--    loguru
--    mako
--    markupsafe
--    mitmproxy
--    pyasn1
--    six
--    sqlalchemy
--    tld
--    yaswfp
--  ] ++ httpx.optional-dependencies.brotli
--  ++ httpx.optional-dependencies.socks;
-+  dependencies =
-+    with python3.pkgs;
-+    [
-+      aiocache
-+      aiohttp
-+      aiosqlite
-+      arsenic
-+      beautifulsoup4
-+      browser-cookie3
-+      dnspython
-+      h11
-+      httpcore
-+      httpx
-+      httpx-ntlm
-+      loguru
-+      mako
-+      markupsafe
-+      mitmproxy
-+      pyasn1
-+      six
-+      sqlalchemy
-+      tld
-+      yaswfp
-+    ]
-+    ++ httpx.optional-dependencies.brotli
-+    ++ httpx.optional-dependencies.socks;
+-  propagatedBuildInputs = [
++  dependencies = [
+     graphql-core
+     python-dateutil
+     typing-extensions
+@@ -169,16 +163,17 @@ buildPythonPackage rec {
+     "tests/test_dataloaders.py"
+     "tests/utils/test_pretty_print.py"
+     "tests/websockets/test_graphql_transport_ws.py"
++    "tests/litestar/"
+   ];
  
    __darwinAllowLocalNetworking = true;
  
-@@ -140,9 +140,7 @@ python3.pkgs.buildPythonApplication rec {
-     "tests/attack/test_mod_ssl.py"
-   ];
- 
--  pythonImportsCheck = [
--    "wapitiCore"
--  ];
-+  pythonImportsCheck = [ "wapitiCore" ];
- 
    meta = with lib; {
-     description = "Web application vulnerability scanner";
+     description = "A GraphQL library for Python that leverages type annotations";
+-    mainProgram = "strawberry";
+     homepage = "https://strawberry.rocks";
+     changelog = "https://github.com/strawberry-graphql/strawberry/blob/${version}/CHANGELOG.md";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ izorkin ];
++    mainProgram = "strawberry";
+   };
+ }

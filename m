@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mesa 24.1
-Date: Thu, 23 May 2024 08:40:42 +0000
-Message-ID: <306791.c2126553212@nixpkgs.nixlore.dev>
-In-Reply-To: <306791@nixpkgs.nixlore.dev>
-References: <306791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] junest: init at 7.4.8
+Date: Thu, 23 May 2024 09:48:35 +0000
+Message-ID: <306644.c2126688044@nixpkgs.nixlore.dev>
+In-Reply-To: <306644@nixpkgs.nixlore.dev>
+References: <306644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306791#issuecomment-2126553212
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#issuecomment-2126688044
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 24.1.0 release, no issues here.
+i get eval error during nixpkgs review
+
+```
+nix log /nix/store/wc345ipf7gfhk7y04blyf7sx4isx9hl4-junest-7.4.8.drv
+warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/wc345ipf7gfhk7y04blyf7sx4isx9hl4-junest-7.4.8.drv^*'
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+Running phase: unpackPhase
+unpacking source archive /nix/store/yrix7jhz9ni8rb2sfvm3phg39qj507m7-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+Running phase: configurePhase
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "installPhase" }
+Running phase: installPhase
+/nix/store/rg6agzlb4gcl4w2126m16qm4mgr8jgi6-stdenv-linux/setup: eval: line 1583: syntax error near unexpected token `
+```

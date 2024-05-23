@@ -1,48 +1,64 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heptabase: init at 1.35.3
-Date: Thu, 23 May 2024 08:29:05 +0000
-Message-ID: <313918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heptabase: init at 1.35.3
+Date: Thu, 23 May 2024 08:29:06 +0000
+Message-ID: <313918.patch.35342f72d701@nixpkgs.nixlore.dev>
+In-Reply-To: <313918@nixpkgs.nixlore.dev>
+References: <313918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313918/commits/35342f72d701b095e017857e2eeca5af98d2a535
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes  #313853
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/he/heptabase/package.nix | 39 +++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/he/heptabase/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313918
-base-commit: ca17c446da9fca6379364f408edd66949e1058f5
+diff --git a/pkgs/by-name/he/heptabase/package.nix b/pkgs/by-name/he/heptabase/package.nix
+new file mode 100644
+index 000000000000..0051ade78809
+--- /dev/null
++++ b/pkgs/by-name/he/heptabase/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++}:
++let
++  pname = "heptabase";
++  version = "1.35.3";
++  src = fetchurl {
++    url = "https://github.com/heptameta/project-meta/releases/download/v${version}/Heptabase-${version}.AppImage";
++    hash = "sha256-2HEBQI+C/LKrIUb+6qNmm+xjvTOxS+vk5WTsOZKz3+s=";
++  };
++
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    install -Dm444 ${appimageContents}/project-meta.desktop -T $out/share/applications/heptabase.desktop
++    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/0x0/apps/project-meta.png $out/share/icons/hicolor/512x512/apps/${pname}.png
++
++    substituteInPlace $out/share/applications/heptabase.desktop \
++      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=heptabase %U' \
++      --replace-fail 'Icon=project-meta' 'Icon=${pname}'
++
++  '';
++
++  meta = {
++    changelog = "https://github.com/heptameta/project-meta/releases/tag/v${version}";
++    description = "A visual note-taking tool for learning complex topics";
++    homepage = "https://heptabase.com/";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
++    mainProgram = "heptabase";
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++}

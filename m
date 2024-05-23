@@ -1,51 +1,32 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.ms-vscode.cpptools: Use the bundled interpreter for cpptools*
-Date: Thu, 23 May 2024 14:41:36 +0000
-Message-ID: <314009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.ms-vscode-cpptools: Remove unused LLVM directory
+Date: Thu, 23 May 2024 14:41:37 +0000
+Message-ID: <314009.patch.437f15f5cd9e@nixpkgs.nixlore.dev>
+In-Reply-To: <314009@nixpkgs.nixlore.dev>
+References: <314009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314009/commits/437f15f5cd9e84801e00aa0bc0afbbc1ebebf446
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Previously `autoPatchelfHook` would stomp on the interpreter for the bundled cpptools* executables. Here we manually run the hook and then explicitly patch the interpreter.
-
-Fixes #311425
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Saves some bytes
 ---
+ .../editors/vscode/extensions/ms-vscode.cpptools/default.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314009
-base-commit: 75f6bcff2c5d0801aa12feab336a037da64d79f8
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix
+index 0e23614a166d..76112cd46efc 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix
+@@ -87,7 +87,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     touch "./install.lock"
+ 
+     # Clang-format from nix package.
+-    mv ./LLVM/ ./LLVM_orig
++    rm -rf ./LLVM
+     mkdir "./LLVM/"
+     find "${clang-tools}" -mindepth 1 -maxdepth 1 | xargs ln -s -t "./LLVM"
+ 

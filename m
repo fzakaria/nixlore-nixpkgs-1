@@ -1,26 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
-Date: Thu, 23 May 2024 15:39:55 +0000
-Message-ID: <309585.rc1611926745@nixpkgs.nixlore.dev>
-In-Reply-To: <309585.rc1611456387@nixpkgs.nixlore.dev>
-References: <309585@nixpkgs.nixlore.dev> <309585.rc1611456387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.80.0 -> 2.80.2
+Date: Thu, 23 May 2024 17:42:20 +0000
+Message-ID: <309952.c2127720974@nixpkgs.nixlore.dev>
+In-Reply-To: <309952@nixpkgs.nixlore.dev>
+References: <309952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#discussion_r1611926745
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309952#issuecomment-2127720974
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -20,6 +22,11 @@ let
->        Exec=${steam-gamescope}/bin/steam-gamescope
->        Type=Application
->      '').overrideAttrs (_: { passthru.providedSessions = [ "steam" ]; });
-> +
-> +  protontricks = cfg.protontricks.package.overrideAttrs (prev: {
-> +    makeWrapperArgs = prev.makeWrapperArgs ++
-> +      (lib.optional (cfg.extraCompatPackages != [ ]) "--set STEAM_EXTRA_COMPAT_TOOLS_PATHS ${extraCompatPaths}");
-> +  });
-
-Yup that's precisely it. You'd basically define an API that's quite a bit more stable than overrideAttrs.
+This also broke some packages for the Lomiri DE. Bisected to https://gitlab.gnome.org/GNOME/glib/-/commit/747e3af9987b37847d7d5acbf882d1ee4a6bd91b, https://gitlab.gnome.org/GNOME/glib/-/merge_requests/4073 fixes the issues.

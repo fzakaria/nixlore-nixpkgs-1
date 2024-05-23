@@ -1,47 +1,31 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stirling-pdf: 0.23.1 -> 0.24.6
-Date: Thu, 23 May 2024 10:10:54 +0000
-Message-ID: <313948.patch.d2f2ba01b33f@nixpkgs.nixlore.dev>
-In-Reply-To: <313948@nixpkgs.nixlore.dev>
-References: <313948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
+Date: Thu, 23 May 2024 10:11:42 +0000
+Message-ID: <313886.c2126732521@nixpkgs.nixlore.dev>
+In-Reply-To: <313886@nixpkgs.nixlore.dev>
+References: <313886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313948/commits/d2f2ba01b33f3255a8c2248af5394d54a3c2695b
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2126732521
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stirling-pdf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```console
+error: builder for '/nix/store/gf5hnwkm36d8r4l77nz3i8bz2v1fy6fj-zed-0.136.2.drv' failed with exit code 101;
+       last 10 log lines:
+       > assertion failed: workspace.left_dock().read(cx).is_open()
+       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+       >
+       >
+       > failures:
+       >     zed::tests::test_open_paths_action
+       >
+       > test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.04s
+       >
+       > error: test failed, to rerun pass `--bin Zed`
+       For full logs, run 'nix-store -l /nix/store/gf5hnwkm36d8r4l77nz3i8bz2v1fy6fj-zed-0.136.2.drv'.
+```
 
-diff --git a/pkgs/by-name/st/stirling-pdf/package.nix b/pkgs/by-name/st/stirling-pdf/package.nix
-index dcd4f61d8102..9a7ef232c01f 100644
---- a/pkgs/by-name/st/stirling-pdf/package.nix
-+++ b/pkgs/by-name/st/stirling-pdf/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stirling-pdf";
--  version = "0.23.1";
-+  version = "0.24.6";
- 
-   src = fetchFromGitHub {
-     owner = "Stirling-Tools";
-     repo = "Stirling-PDF";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-71caSM4J0sNMqWX0ok8aO3wdpVcjfrn/yVGLWeO5fOk=";
-+    hash = "sha256-QYoQaRerXLjF3D4S+HSTeaLz12Kxo2emBxSEpWVXUS0=";
-   };
- 
-   patches = [
-@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "sha256-8suWAX1+GGMvMUaymZnze7cBL701P/381dGqnyfha7s=";
-+    outputHash = "sha256-w1H1YgMyVjd/9lSRt8zZCRgcYDXarr/C+KBrsjI/jYY=";
-   };
- 
-   nativeBuildInputs = [
+There's also *a lot* of error messages from passing tests (mainly about not finding svg files for icons and sqlite data insertions?)

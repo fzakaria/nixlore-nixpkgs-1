@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gauche: remove dependency onto gaucheBootstrap
-Date: Thu, 23 May 2024 13:27:40 +0000
-Message-ID: <309794.merged.1716470860@nixpkgs.nixlore.dev>
-In-Reply-To: <309794@nixpkgs.nixlore.dev>
-References: <309794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
+Date: Thu, 23 May 2024 13:44:16 +0000
+Message-ID: <309595.c2127146558@nixpkgs.nixlore.dev>
+In-Reply-To: <309595@nixpkgs.nixlore.dev>
+References: <309595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309794
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#issuecomment-2127146558
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afb3d6b219883c128b1b499dbeef2080e099cc65.
+Thank you for considering the suggestions, @markuskowa, and taking the time to respond. I'm happy to put up a refactor PR, unless you as a maintainer feel inclined to do so.

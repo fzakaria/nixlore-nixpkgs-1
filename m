@@ -1,37 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.psrpcore: marks as broken on darwin
-Date: Thu, 23 May 2024 12:19:36 +0000
-Message-ID: <313967.patch.264619035812@nixpkgs.nixlore.dev>
-In-Reply-To: <313967@nixpkgs.nixlore.dev>
-References: <313967@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/89] staging-next-23.11 iteration 9 - 2023-05-23
+Date: Thu, 23 May 2024 12:20:08 +0000
+Message-ID: <313968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313967/commits/264619035812da4f55ce8ff28889d19d004293c0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313968
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 710b4eab66725c6840d76f1816c72551b55e11fd)
----
- pkgs/development/python-modules/psrpcore/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.11/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-23.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-23.11 PR: https://github.com/NixOS/nixpkgs/pull/307168
+- - - 
+##### Significant breakages
+(will be edited based on progress)
 
-diff --git a/pkgs/development/python-modules/psrpcore/default.nix b/pkgs/development/python-modules/psrpcore/default.nix
-index 102d9ce9b7c0..72c8da5f5407 100644
---- a/pkgs/development/python-modules/psrpcore/default.nix
-+++ b/pkgs/development/python-modules/psrpcore/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   cryptography,
-   fetchFromGitHub,
-@@ -42,5 +43,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/jborean93/psrpcore/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-+    broken = stdenv.isDarwin;
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313968
+base-commit: 83f832443c258d751d22f16b0346e593fa1121d5

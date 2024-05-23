@@ -1,20 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "cjshearer" <cjshearer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.sphinxcontrib-ditaa: init at 1.0.2
-Date: Thu, 23 May 2024 11:05:41 +0000
-Message-ID: <309426.r2073626033@nixpkgs.nixlore.dev>
-In-Reply-To: <309426@nixpkgs.nixlore.dev>
-References: <309426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ideamaker: init at 4.3.3
+Date: Thu, 23 May 2024 12:33:10 +0000
+Message-ID: <309130.c2126994538@nixpkgs.nixlore.dev>
+In-Reply-To: <309130@nixpkgs.nixlore.dev>
+References: <309130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309426#pullrequestreview-2073626033
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309130#issuecomment-2126994538
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-Could you reformat with `nixfmt-rfc-style`? ref. https://github.com/NixOS/nixpkgs/pull/313628
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Sorry for push. I synced my fork and realized too late I was stupid and made this PR off my fork's `master` branch.

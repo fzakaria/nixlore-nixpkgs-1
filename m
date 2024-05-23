@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1152 -> 3.0.1153
-Date: Thu, 23 May 2024 01:16:59 +0000
-Message-ID: <313803.merged.1716427019@nixpkgs.nixlore.dev>
-In-Reply-To: <313803@nixpkgs.nixlore.dev>
-References: <313803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatekeeper: 3.16.0 -> 3.16.2
+Date: Thu, 23 May 2024 01:18:00 +0000
+Message-ID: <313799.r2072656132@nixpkgs.nixlore.dev>
+In-Reply-To: <313799@nixpkgs.nixlore.dev>
+References: <313799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313799#pullrequestreview-2072656132
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ff0aaddffe2fd164f3f19e21a9b0964f7443bad.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

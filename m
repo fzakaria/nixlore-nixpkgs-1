@@ -1,73 +1,49 @@
-From: "Jussi Kuokkanen" <jussi.kuokkanen@protonmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/shells: remove licenses.gpl2
-Date: Thu, 23 May 2024 08:39:15 +0000
-Message-ID: <313924.patch.f57d95541284@nixpkgs.nixlore.dev>
-In-Reply-To: <313924@nixpkgs.nixlore.dev>
-References: <313924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openjdk11, openjfx11, corretto11: update
+Date: Thu, 23 May 2024 08:42:34 +0000
+Message-ID: <313925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313924/commits/f57d95541284634a64704d29ecac6f1593901acb
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313925
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/dash/default.nix                | 2 +-
- pkgs/shells/fish/default.nix                | 2 +-
- pkgs/shells/murex/default.nix               | 2 +-
- pkgs/shells/zsh/grml-zsh-config/default.nix | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
-index 6bdbd1798e3d..00857a5cd958 100644
---- a/pkgs/shells/dash/default.nix
-+++ b/pkgs/shells/dash/default.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://gondor.apana.org.au/~herbert/dash/";
-     description = "A POSIX-compliant implementation of /bin/sh that aims to be as small as possible";
-     platforms = platforms.unix;
--    license = with licenses; [ bsd3 gpl2 ];
-+    license = with licenses; [ bsd3 gpl2Plus ];
-     mainProgram = "dash";
-   };
- })
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index 0013c205f31f..921e0fc6d7fe 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -299,7 +299,7 @@ let
-       description = "Smart and user-friendly command line shell";
-       homepage = "https://fishshell.com/";
-       changelog = "https://github.com/fish-shell/fish-shell/releases/tag/${version}";
--      license = licenses.gpl2;
-+      license = licenses.gpl2Only;
-       platforms = platforms.unix;
-       maintainers = with maintainers; [ adamcstephens cole-h winter ];
-       mainProgram = "fish";
-diff --git a/pkgs/shells/murex/default.nix b/pkgs/shells/murex/default.nix
-index 4e44b6bd7ecf..b6a802b8c8c5 100644
---- a/pkgs/shells/murex/default.nix
-+++ b/pkgs/shells/murex/default.nix
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     description = "Bash-like shell and scripting environment with advanced features designed for safety and productivity";
-     mainProgram = "murex";
-     homepage = "https://murex.rocks";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Only;
-     maintainers = with maintainers; [ dit7ya kashw2 ];
-   };
- }
-diff --git a/pkgs/shells/zsh/grml-zsh-config/default.nix b/pkgs/shells/zsh/grml-zsh-config/default.nix
-index cff5a814bd13..ed7e81fd88d6 100644
---- a/pkgs/shells/zsh/grml-zsh-config/default.nix
-+++ b/pkgs/shells/zsh/grml-zsh-config/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "grml's zsh setup";
-     homepage = "https://grml.org/zsh/";
--    license = licenses.gpl2;
-+    license = with licenses; [ gpl2Plus gpl2Only ];
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ msteen rvolosatovs ];
-   };
+Split from #286267.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313925
+base-commit: 93a707cfe2ae99647059a17ff6daace3c2e5d5a4

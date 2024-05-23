@@ -1,29 +1,18 @@
-From: "danjujan" <danjujan@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openmpi: 4.1.6 -> 5.0.3
-Date: Mon, 13 May 2024 08:34:46 +0000
-Message-ID: <275796.rc1598084352@nixpkgs.nixlore.dev>
-In-Reply-To: <275796.patch.2b1202279df9@nixpkgs.nixlore.dev>
-References: <275796@nixpkgs.nixlore.dev> <275796.patch.2b1202279df9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw: 5.19 -> 6.7
+Date: Thu, 23 May 2024 00:04:48 +0000
+Message-ID: <275964.c2125966726@nixpkgs.nixlore.dev>
+In-Reply-To: <275964@nixpkgs.nixlore.dev>
+References: <275964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275796#discussion_r1598084352
-X-GitHub-Login: danjujan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275964#issuecomment-2125966726
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-> @@ -88,34 +109,28 @@ stdenv.mkDerivation rec {
-> [...]
-> -    echo "$dev/share/openmpi/ortecc-wrapper-data.txt"
-> -    sed -i 's:compiler=.*:compiler=${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}cc:' \
-> -       $dev/share/openmpi/ortecc-wrapper-data.txt
-> -
-> -    echo "$dev/share/openmpi/mpic++-wrapper-data.txt"
-> -    sed -i 's:compiler=.*:compiler=${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}c++:' \
-> -       $dev/share/openmpi/mpic++-wrapper-data.txt
-> +    # default compilers should be indentical to the compilers at build time
+Closing to avoid whoopsies.
 
-```suggestion
-    # default compilers should be identical to the compilers at build time
-```
+New PR:
+https://github.com/NixOS/nixpkgs/pull/313835

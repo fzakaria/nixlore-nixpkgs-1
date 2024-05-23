@@ -1,38 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] gh-dash: 4.3.0 -> 4.4.0
-Date: Thu, 23 May 2024 12:48:40 +0000
-Message-ID: <313977.patch.194b0db036f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] chromedriver: use autoPatchelfHook, clean up deps
+Date: Thu, 23 May 2024 12:48:41 +0000
+Message-ID: <313977.patch.372fac0e5630@nixpkgs.nixlore.dev>
 In-Reply-To: <313977@nixpkgs.nixlore.dev>
 References: <313977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/194b0db036f5e840e6e648d21c34b65293286e99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/372fac0e5630120997c28283129c57ff9ff9379f
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/gh-dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/selenium/chromedriver/default.nix   | 28 +++++--------------
+ 1 file changed, 7 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/tools/misc/gh-dash/default.nix b/pkgs/tools/misc/gh-dash/default.nix
-index d9ca5eb8ae5c..9fd5298abf29 100644
---- a/pkgs/tools/misc/gh-dash/default.nix
-+++ b/pkgs/tools/misc/gh-dash/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index 41982c3d7d3e..1f9590ee5d1b 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -1,7 +1,5 @@
+-{ lib, stdenv, fetchurl, unzip, makeWrapper
+-, cairo, fontconfig, freetype, gdk-pixbuf, glib
+-, glibc, gtk2, libX11, nspr, nss, pango
+-, libxcb, libXi, libXrender, libXext, dbus
++{ lib, stdenv, fetchurl, unzip, autoPatchelfHook
++, glib, nspr, nss, libxcb
+ , testers, chromedriver
+ }:
  
- buildGoModule rec {
-   pname = "gh-dash";
--  version = "4.3.0";
-+  version = "4.4.0";
+@@ -26,16 +24,6 @@ let
  
-   src = fetchFromGitHub {
-     owner = "dlvhdr";
-     repo = "gh-dash";
-     rev = "v${version}";
--    hash = "sha256-hH5GEVGwnX7i+WFrvHrt379CTQLeCiPQ/eLnQ5oVeec=";
-+    hash = "sha256-HNGg3e6QoAkcio/78u2U1u0EhX707yXmA4fyGIqJHX0=";
+   spec = allSpecs.${stdenv.hostPlatform.system}
+     or (throw "missing chromedriver binary for ${stdenv.hostPlatform.system}");
+-
+-  libs = lib.makeLibraryPath [
+-    stdenv.cc.cc.lib
+-    cairo fontconfig freetype
+-    gdk-pixbuf glib gtk2
+-    libX11 nspr nss pango libXrender
+-    libxcb libXext libXi
+-    dbus
+-  ];
+-
+ in stdenv.mkDerivation rec {
+   pname = "chromedriver";
+   version = upstream-info.version;
+@@ -45,15 +33,13 @@ in stdenv.mkDerivation rec {
+     hash = spec.hash;
    };
  
-   vendorHash = "sha256-JOd2czYWVgE1jBfeuoVRp+oE/asyk50o5Pf021jD5mY=";
+-  nativeBuildInputs = [ unzip makeWrapper ];
+-
+-  unpackPhase = "unzip $src";
++  nativeBuildInputs = [ unzip autoPatchelfHook ];
++  buildInputs = lib.optionals (!stdenv.isDarwin) [
++    glib nspr nss libxcb
++  ];
+ 
+   installPhase = ''
+-    install -m755 -D "chromedriver-${spec.system}/chromedriver" $out/bin/chromedriver
+-  '' + lib.optionalString (!stdenv.isDarwin) ''
+-    patchelf --set-interpreter ${glibc.out}/lib/ld-linux-x86-64.so.2 $out/bin/chromedriver
+-    wrapProgram "$out/bin/chromedriver" --prefix LD_LIBRARY_PATH : "${libs}"
++    install -m555 -D "chromedriver" $out/bin/chromedriver
+   '';
+ 
+   passthru.tests.version = testers.testVersion { package = chromedriver; };

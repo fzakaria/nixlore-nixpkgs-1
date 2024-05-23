@@ -1,97 +1,51 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.mapclassify: init at 2.6.1
-Date: Thu, 23 May 2024 21:33:41 +0000
-Message-ID: <314101.patch.c01eae87e24d@nixpkgs.nixlore.dev>
-In-Reply-To: <314101@nixpkgs.nixlore.dev>
-References: <314101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] soju: 0.7.0 -> 0.8.0, adopt
+Date: Thu, 23 May 2024 21:36:14 +0000
+Message-ID: <314102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314101/commits/c01eae87e24d5be1443b75c2a1ed9d25a77a7845
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314102
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mapclassify/default.nix    | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/mapclassify/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mapclassify/default.nix b/pkgs/development/python-modules/mapclassify/default.nix
-new file mode 100644
-index 000000000000..0045daf1bd9f
---- /dev/null
-+++ b/pkgs/development/python-modules/mapclassify/default.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+
-+  geopandas,
-+  libpysal,
-+  networkx,
-+  numpy,
-+  pandas,
-+  scikit-learn,
-+  scipy,
-+  setuptools-scm,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mapclassify";
-+  version = "2.6.1";
-+  pyproject = true;
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "pysal";
-+    repo = "mapclassify";
-+    rev = "v${version}";
-+    hash = "sha256-lb2Ui6zdx6MQBtBrL/Xj9k7cm6De8aLEuBLZDhPPDnE=";
-+  };
-+
-+  build-system = [ setuptools-scm ];
-+
-+  propagatedBuildInputs = [
-+    networkx
-+    numpy
-+    pandas
-+    scikit-learn
-+    scipy
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    geopandas
-+    libpysal
-+  ];
-+
-+  # requires network access
-+  disabledTestPaths = [ "mapclassify/tests/test_greedy.py" ];
-+
-+  pythonImportsCheck = [ "mapclassify" ];
-+
-+  meta = {
-+    description = "Classification Schemes for Choropleth Maps";
-+    homepage = "https://pysal.org/mapclassify/";
-+    license = lib.licenses.bsd3;
-+    maintainers = lib.teams.geospatial.members;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16b919659fc3..86f67234fae6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7176,6 +7176,8 @@ self: super: with self; {
- 
-   mapbox-earcut = callPackage ../development/python-modules/mapbox-earcut { };
- 
-+  mapclassify = callPackage ../development/python-modules/mapclassify { };
-+
-   mariadb = callPackage ../development/python-modules/mariadb { };
- 
-   marimo = callPackage ../development/python-modules/marimo { };
+https://git.sr.ht/~emersion/soju/refs/v0.8.0
+
+Also adopt and migrate to pkgs/by-name.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314102
+base-commit: ccda8b5e02c1acd5d25ab0d63fe16d2570f575d7

@@ -1,17 +1,15 @@
-From: "cjshearer" <cjshearer@users.noreply.github.com>
+From: "Rconybea" <Rconybea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ideamaker: init at 4.3.3
-Date: Thu, 23 May 2024 15:46:40 +0000
-Message-ID: <309130.rc1611936372@nixpkgs.nixlore.dev>
-In-Reply-To: <309130.rc1611698212@nixpkgs.nixlore.dev>
-References: <309130@nixpkgs.nixlore.dev> <309130.rc1611698212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.sphinxcontrib-ditaa: init at 1.0.2
+Date: Thu, 23 May 2024 16:44:24 +0000
+Message-ID: <309426.c2127617729@nixpkgs.nixlore.dev>
+In-Reply-To: <309426@nixpkgs.nixlore.dev>
+References: <309426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309130#discussion_r1611936372
-X-GitHub-Login: cjshearer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309426#issuecomment-2127617729
+X-GitHub-Login: Rconybea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ideamaker/default.nix b/pkgs/applications/misc/ideamaker/default.nix
-
-I learned some stuff since then and I've got it building locally without the need for `libsForQt5.callPackage`, so I can make this work.
+format regularized with nixfmt from pkgs.nixfmt-rfc-style

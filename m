@@ -1,13 +1,13 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amber-lang: init at 0.3.1-alpha
-Date: Thu, 23 May 2024 11:04:03 +0000
-Message-ID: <313774.rc1611477036@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 11:06:56 +0000
+Message-ID: <313774.rc1611480328@nixpkgs.nixlore.dev>
 In-Reply-To: <313774.rc1611073718@nixpkgs.nixlore.dev>
 References: <313774@nixpkgs.nixlore.dev> <313774.rc1611073718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313774#discussion_r1611477036
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313774#discussion_r1611480328
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ bc bash ];
 
-Removing `bc` from the `nativeBuildInputs` seems to make the tests fail, and leads to the `infinite_loop` test to well infinitely loop.
+Oh okay, seems I missed that

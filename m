@@ -1,17 +1,27 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] frr: 9.1 -> 10.0
-Date: Thu, 23 May 2024 10:20:26 +0000
-Message-ID: <304232.c2126747514@nixpkgs.nixlore.dev>
-In-Reply-To: <304232@nixpkgs.nixlore.dev>
-References: <304232@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 10:53:07 +0000
+Message-ID: <304232.rc1611463339@nixpkgs.nixlore.dev>
+In-Reply-To: <304232.patch.0b2fd04c0cc5@nixpkgs.nixlore.dev>
+References: <304232@nixpkgs.nixlore.dev> <304232.patch.0b2fd04c0cc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304232#issuecomment-2126747514
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304232#discussion_r1611463339
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @thillux What's the plan to address the security issues in 23.11?
+> diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+> @@ -86,24 +86,15 @@ lib.warnIf (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
+> [...]
+>      rev = "${pname}-${version}";
+> -    hash = "sha256-oDPr51vI+tlT1IiUPufmZh/UE0TNKWrn4RqpnGoGxNo=";
+> +    hash = "sha256-vvh9z2hmjvAA7OXgrUmlcrrTE5MRedZzfmhX5FEDKwE=";
+>    };
+>  
+> -  patches = [
+> -    # fixes crash in OSPF TE parsing
+> -    (fetchpatch {
 
-The plan is to address the security issues in 23.11 and unstable/24.05 when they have landed upstream. See e.g. https://github.com/FRRouting/frr/pull/15674 which is an unmerged fix for [CVE-2024-31951](https://nvd.nist.gov/vuln/detail/CVE-2024-31951).
+Not a pressing issue but it was forgotten to remove fetchpatch from the inputs.

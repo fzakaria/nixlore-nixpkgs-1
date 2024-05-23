@@ -1,15 +1,19 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plex: access to media libraries not working anymore
-Date: Thu, 23 May 2024 14:06:07 +0000
-Message-ID: <313879.c2127216602@nixpkgs.nixlore.dev>
-In-Reply-To: <313879@nixpkgs.nixlore.dev>
-References: <313879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plattenalbum: 1.11.0 -> 2.1.0; renamed from mpdevil
+Date: Thu, 23 May 2024 14:06:23 +0000
+Message-ID: <313623.r2074080295@nixpkgs.nixlore.dev>
+In-Reply-To: <313623@nixpkgs.nixlore.dev>
+References: <313623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313879#issuecomment-2127216602
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313623#pullrequestreview-2074080295
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why would I want to have it outside home?
+Approved.
+
+Code looks good. Builds and runs on my machine. Thanks for taking care of plattenalbum.
+
+Reviewed-by: zebreus <zebreus@users.noreply.github.com>

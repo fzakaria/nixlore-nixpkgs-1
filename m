@@ -1,39 +1,98 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] todesk: init at 4.7.2.0
-Date: Thu, 23 May 2024 03:50:46 +0000
-Message-ID: <310474.rc1610928802@nixpkgs.nixlore.dev>
-In-Reply-To: <310474.rc1609726492@nixpkgs.nixlore.dev>
-References: <310474@nixpkgs.nixlore.dev> <310474.rc1609726492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpc: 2.2.6 -> 2.2.7
+Date: Thu, 23 May 2024 21:35:01 +0000
+Message-ID: <310475.c2128056407@nixpkgs.nixlore.dev>
+In-Reply-To: <310475@nixpkgs.nixlore.dev>
+References: <310475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1610928802
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310475#issuecomment-2128056407
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/todesk.nix b/nixos/modules/services/monitoring/todesk.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +      description = "ToDesk Daemon Service";
-> +
-> +      wantedBy = [ "multi-user.target" ];
-> +      wants = [ "network-online.target" "nss-lookup.target" ];
-> +      after = [ "network-online.target" ];
-> +      before = [ "nss-lookup.target" ];
-> +      requires = [ "dbus.service" ];
-> +      preStart = "install ${pkgs.todesk}/opt/todesk/start.sh /opt/todesk/bin/start.sh&&cp -rf ${pkgs.todesk}/opt/todesk/* /opt/todesk&&chown ${cfg.user} /opt/todesk &&chmod +x /opt/todesk/start.sh&&sed -i 's#sudo#${pkgs.sudo}/bin/sudo#g' /opt/todesk/start.sh";
+Result of `nixpkgs-review pr 310475` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> 真的完全没必要搞得这么复杂…… 而且/opt一般来讲不存在，不是很懂这段是在做什么
-> 
-> ```nix
->       preStart = ''
->       	install ${pkgs.todesk}/opt/todesk/start.sh /opt/todesk/bin/start.sh && \
->       	cp -rf ${pkgs.todesk}/opt/todesk/* /opt/todesk && \
->       	chown ${cfg.user} /opt/todesk && \
->       	chmod +x /opt/todesk/start.sh && \
->       	sed -i 's#sudo#${pkgs.sudo}/bin/sudo#g' /opt/todesk/start.sh
->      ‘’;
-> ```
+  6 packages marked as broken and skipped:
 
-ToDesk_Service并不能在root下正常执行，可能需要指定一个用户完成。
+- aeon
+- bitcoin-unlimited
+- bitcoind-unlimited
+- groestlcoin
+- pivx
+- pivxd
+
+  2 packages failed to build:
+
+- haven-cli
+- haven-cli.source
+
+  64 packages built:
+
+- aerc
+- alephone
+- alephone.icons
+- atomic-swap
+- bitcoin
+- bitcoin-abc
+- bitcoind
+- bitcoind-abc
+- bitcoind-knots
+- dante
+- dolphin-emu
+- dolphin-emu-primehack
+- drawpile
+- eiskaltdcpp
+- elements
+- elementsd
+- elementsd-simplicity
+- flycast
+- fragments
+- gridcoin-research
+- groestlcoind
+- hydrus
+- hydrus.doc
+- i2pd
+- libtransmission
+- libtransmission.apparmor
+- libtransmission_4
+- libtransmission_4.apparmor
+- litecoin
+- litecoind
+- lutris
+- lutris-free
+- masari
+- miniupnpc
+- monero-cli
+- monero-cli.source
+- monero-gui
+- namecoind
+- particl-core
+- pshs
+- qodem
+- retroshare
+- sunshine
+- swiften
+- torrential
+- transmission
+- transmission-gtk
+- transmission-gtk.apparmor
+- transmission-qt
+- transmission-qt.apparmor
+- transmission.apparmor
+- transmission_4
+- transmission_4-gtk
+- transmission_4-gtk.apparmor
+- transmission_4-qt (transmission_4-qt5)
+- transmission_4-qt.apparmor (transmission_4-qt5.apparmor)
+- transmission_4-qt6
+- transmission_4-qt6.apparmor
+- transmission_4.apparmor
+- transmission_noSystemd
+- transmission_noSystemd.apparmor
+- warzone2100
+- yaup
+- zeroadPackages.zeroad-unwrapped
+
+haven-cli is broken on hydra

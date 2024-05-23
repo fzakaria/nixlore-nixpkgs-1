@@ -1,15 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gi-crystal: remove package
-Date: Thu, 23 May 2024 14:38:17 +0000
-Message-ID: <305484.closed.1716475097@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 16:02:08 +0000
+Message-ID: <305484.c2127513666@nixpkgs.nixlore.dev>
 In-Reply-To: <305484@nixpkgs.nixlore.dev>
 References: <305484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305484
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305484#issuecomment-2127513666
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Why close?

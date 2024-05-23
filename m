@@ -1,51 +1,46 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.graph-tool: 2.45 -> 2.65
-Date: Thu, 23 May 2024 17:20:31 +0000
-Message-ID: <314037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.graph-tool: 2.45 -> 2.65
+Date: Thu, 23 May 2024 17:20:32 +0000
+Message-ID: <314037.patch.f56901a0977d@nixpkgs.nixlore.dev>
+In-Reply-To: <314037@nixpkgs.nixlore.dev>
+References: <314037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314037/commits/f56901a0977d930f1a036e9d2640662b89699834
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fix build (https://hydra.nixos.org/build/260944696)
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/graph-tool/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314037
-base-commit: 3bea02fa06b3e56f68d98ad3ecb71fe634c45027
+diff --git a/pkgs/development/python-modules/graph-tool/default.nix b/pkgs/development/python-modules/graph-tool/default.nix
+index 460adeaa54e5..c23fcff68c04 100644
+--- a/pkgs/development/python-modules/graph-tool/default.nix
++++ b/pkgs/development/python-modules/graph-tool/default.nix
+@@ -24,12 +24,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "graph-tool";
++  version = "2.65";
+   format = "other";
+-  version = "2.45";
+ 
+   src = fetchurl {
+     url = "https://downloads.skewed.de/graph-tool/graph-tool-${version}.tar.bz2";
+-    hash = "sha256-+S2nrM/aArKXke/k8LPtkzKfJyMq9NOvwHySQh7Ghmg=";
++    hash = "sha256-ozpFv9rri2toG8BeNTqzoJdkwB06GdJ69XjtPkjUKZw=";
+   };
+ 
+   configureFlags = [
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+   ];
+ 
+   # https://git.skewed.de/count0/graph-tool/-/wikis/installation-instructions#manual-compilation
+-  propagatedBuildInputs = [
++  dependencies = [
+     boost
+     cairomm
+     cgal

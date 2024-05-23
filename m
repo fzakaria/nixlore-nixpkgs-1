@@ -1,15 +1,21 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audible-cli: 0.3.1 -> 0.3.2b3
-Date: Thu, 23 May 2024 12:24:42 +0000
-Message-ID: <313970.closed.1716467082@nixpkgs.nixlore.dev>
-In-Reply-To: <313970@nixpkgs.nixlore.dev>
-References: <313970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "ruff: 0.4.4 -> 0.4.5"
+Date: Thu, 23 May 2024 12:25:40 +0000
+Message-ID: <313972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313970
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313972
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reverts NixOS/nixpkgs#313870
+
+Fixes #313962
+
+Proper fix at #313974
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313972
+base-commit: ad667f0be3495139048a3efd4cb4ba9ff7c1046d

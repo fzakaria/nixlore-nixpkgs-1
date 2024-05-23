@@ -1,22 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: services.netbox.plugins
-Date: Thu, 09 May 2024 07:36:44 +0000
-Message-ID: <261522.c2102122201@nixpkgs.nixlore.dev>
-In-Reply-To: <261522@nixpkgs.nixlore.dev>
-References: <261522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espeak-ng: disable mbrola by default because it is very big
+Date: Thu, 23 May 2024 01:25:26 +0000
+Message-ID: <261281.c2126026670@nixpkgs.nixlore.dev>
+In-Reply-To: <261281@nixpkgs.nixlore.dev>
+References: <261281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261522#issuecomment-2102122201
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261281#issuecomment-2126026670
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's currently two PRs in progress:
+> "A solution to this extreme closure size increase would be to split mbrola-voices into one package per language and make that depended on the configured locale. I do not have time to work on this, so I'd rather like to revert this than that every firefox user downloads a potential unused 0.7 GB." The proposed solution you had last time (on the revert pr) seems to be the best solution imo.
 
-- https://github.com/NixOS/nixpkgs/pull/301273
-- https://github.com/NixOS/nixpkgs/pull/307786
-
-Plugins seems to be quite similar, packaging wise. I have a bunch of them currently on my working tree, but I'm discussing with my colleagues to see which one we want, so which one I'd be willing to maintain. But so far, packaging each NetBox plugin has been pretty much copying pasting.
-
-Another I think I'll propose, is to rename `services.netbox.plugins` -> `services.netbox.extraPackages`, so that it's clearer on what it does. It may be more obvious that `settings.PLUGINS` needs to be set.
+Is anyone working on this? :P

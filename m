@@ -1,52 +1,49 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] zfs: move maintainer adamcstephens to 2.2 only
-Date: Thu, 23 May 2024 12:48:34 +0000
-Message-ID: <313977.patch.a65001e9994e@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] consul: 1.19.0 -> 1.19.1
+Date: Thu, 23 May 2024 12:48:35 +0000
+Message-ID: <313977.patch.dab6fd1b2a18@nixpkgs.nixlore.dev>
 In-Reply-To: <313977@nixpkgs.nixlore.dev>
 References: <313977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/a65001e9994e9c54ecd4c3e54f01b39c27834e2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/dab6fd1b2a1816c9a71f4de629d1808e8ffde0af
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/zfs/2_2.nix     | 3 +++
- pkgs/os-specific/linux/zfs/generic.nix | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/co/consul/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
-index 14c88f195dbf..cc4a3490a197 100644
---- a/pkgs/os-specific/linux/zfs/2_2.nix
-+++ b/pkgs/os-specific/linux/zfs/2_2.nix
-@@ -1,6 +1,7 @@
- { callPackage
- , kernel ? null
- , stdenv
-+, lib
- , linuxKernel
- , nixosTests
- , ...
-@@ -26,5 +27,7 @@ callPackage ./generic.nix args {
-     nixosTests.zfs.series_2_2
+diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
+index 5dc8d88afe34..74f1ccbad672 100644
+--- a/pkgs/by-name/co/consul/package.nix
++++ b/pkgs/by-name/co/consul/package.nix
+@@ -8,7 +8,7 @@
+ 
+ buildGoModule rec {
+   pname = "consul";
+-  version = "1.19.0";
++  version = "1.19.1";
+ 
+   # Note: Currently only release tags are supported, because they have the Consul UI
+   # vendored. See
+@@ -22,7 +22,7 @@ buildGoModule rec {
+     owner = "hashicorp";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-GO2BfdozsAo1r4iSyQdAEG8Tm6OkJhSUrH3bZ9lWuO8=";
++    hash = "sha256-UMKXI16QQHV9I+kH62KRbZCEcQLXkBwB6o/lqtCZa78=";
+   };
+ 
+   # This corresponds to paths with package main - normally unneeded but consul
+@@ -32,7 +32,7 @@ buildGoModule rec {
+     "connect/certgen"
    ];
  
-+  maintainers = with lib.maintainers; [ adamcstephens amarshall ];
-+
-   hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
- }
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index ac32f034b7cd..3adcb97f6a69 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -30,7 +30,7 @@ let
-   , isUnstable ? false
-   , latestCompatibleLinuxPackages
-   , kernelCompatible ? null
--  , maintainers ? (with lib.maintainers; [ amarshall adamcstephens ])
-+  , maintainers ? (with lib.maintainers; [ amarshall ])
-   , tests
-   }@innerArgs:
+-  vendorHash = "sha256-h3eTCj/0FPiY/Dj4cMj9VqKBs28ArnTPjRIC3LT06j0=";
++  vendorHash = "sha256-l1+KVygh0TuvN45UmU/bXksjHBTZZ6jt54nZtR9f+II=";
+ 
+   doCheck = false;
  

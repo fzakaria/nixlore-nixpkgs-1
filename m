@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lse: init at 4.14nw
-Date: Thu, 23 May 2024 19:44:47 +0000
-Message-ID: <314073.c2127902136@nixpkgs.nixlore.dev>
-In-Reply-To: <314073@nixpkgs.nixlore.dev>
-References: <314073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-24.05] python312Packages.aioquic: 0.9.25 -> 1.0.0
+Date: Thu, 23 May 2024 19:45:58 +0000
+Message-ID: <314077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314073#issuecomment-2127902136
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314077
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #313909.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- lse
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314077
+base-commit: 3054c6c4922a1617dc05f4d230c7da3ce291509e

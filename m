@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobang: unbreak, modernize
-Date: Thu, 23 May 2024 22:02:37 +0000
-Message-ID: <313729.c2128092057@nixpkgs.nixlore.dev>
-In-Reply-To: <313729@nixpkgs.nixlore.dev>
-References: <313729@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_radicle-node:_1.0.0-rc.9_=E2=86=92_1.0.0-rc.10,?= =?utf-8?q?_wrappers_and_a_better_package_test?=
+Date: Thu, 23 May 2024 22:25:21 +0000
+Message-ID: <313740.r2075239746@nixpkgs.nixlore.dev>
+In-Reply-To: <313740@nixpkgs.nixlore.dev>
+References: <313740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313729#issuecomment-2128092057
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313740#pullrequestreview-2075239746
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314110
+Approved.
+
+Reviewed-by: amesgen <amesgen@users.noreply.github.com>

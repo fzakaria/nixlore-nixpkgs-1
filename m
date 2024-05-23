@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frr: 9.1 -> 10.0
-Date: Thu, 23 May 2024 10:53:07 +0000
-Message-ID: <304232.rc1611463339@nixpkgs.nixlore.dev>
-In-Reply-To: <304232.patch.0b2fd04c0cc5@nixpkgs.nixlore.dev>
-References: <304232@nixpkgs.nixlore.dev> <304232.patch.0b2fd04c0cc5@nixpkgs.nixlore.dev>
+Subject: Re: `fetchCargoTarball` fails with MITM proxy
+Date: Thu, 23 May 2024 17:03:03 +0000
+Message-ID: <304483.c2127651884@nixpkgs.nixlore.dev>
+In-Reply-To: <304483@nixpkgs.nixlore.dev>
+References: <304483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304232#discussion_r1611463339
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304483#issuecomment-2127651884
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
-> @@ -86,24 +86,15 @@ lib.warnIf (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
-> [...]
->      rev = "${pname}-${version}";
-> -    hash = "sha256-oDPr51vI+tlT1IiUPufmZh/UE0TNKWrn4RqpnGoGxNo=";
-> +    hash = "sha256-vvh9z2hmjvAA7OXgrUmlcrrTE5MRedZzfmhX5FEDKwE=";
->    };
->  
-> -  patches = [
-> -    # fixes crash in OSPF TE parsing
-> -    (fetchpatch {
+The issue seems to be `CARGO_HTTP_CAINFO` being set to nixpkgs cacert. It probably should be set to honor nix's `ssl-cert-file` configuration option if possible
 
-Not a pressing issue but it was forgotten to remove fetchpatch from the inputs.
+ran with `set -x` under a `nix develop` to pick out the env var.
+```
+$ nix develop /nix/store/flc8rvyw15ds0d8ypk6896xj5b86lxyb-package-vendor.tar.gz.drv
+$ genericBuild
+<SNIP>
+Running phase: buildPhase
+    Updating crates.io index
+error: failed to sync
+<SNIP>
+
+$ export CARGO_HTTP_CAINFO=/nix/store/3yj2bifa5d0jkv68v4izdxl6kqcg9xzy-nss-cacert-3.98/etc/ssl/certs/ca-bundle.crt
+$ cargo vendor package-vendor.tar.gz-env --respect-source-config
+    Updating crates.io index
+error: failed to sync
+<SNIP>
+$ export CARGO_HTTP_CAINFO=/etc/ssl/certs/ca-certificates.crt
+$ cargo vendor package-vendor.tar.gz-env --respect-source-config    # succeeds
+```

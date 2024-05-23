@@ -1,15 +1,19 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs: run JS test suite as part of the checks
-Date: Thu, 23 May 2024 15:32:57 +0000
-Message-ID: <313982.c2127435295@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 15:33:41 +0000
+Message-ID: <313982.r2074347039@nixpkgs.nixlore.dev>
 In-Reply-To: <313982@nixpkgs.nixlore.dev>
 References: <313982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982#issuecomment-2127435295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982#pullrequestreview-2074347039
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like you rebased on staging (as opposed to the merge base of staging) before changing the target branch -- the rebase on staging shouldn't happen until _after_ the target branch change -- but thankfully this didn't result in a huge amount of notifications so I think we can keep this PR rather than opening a new one (sorry to the unrelated requested reviewers!).
+Approved.
+
+Looks good, will merge if the builds pass
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>

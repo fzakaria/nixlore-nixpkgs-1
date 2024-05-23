@@ -1,29 +1,29 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/89] gst_all_1.gst-plugins-bad: 1.22.8 -> 1.22.12
-Date: Thu, 23 May 2024 12:21:23 +0000
-Message-ID: <313968.patch.a6933ba7a616@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/89] gst_all_1.gst-plugins-ugly: 1.22.8 -> 1.22.12
+Date: Thu, 23 May 2024 12:21:24 +0000
+Message-ID: <313968.patch.00000f5e2c21@nixpkgs.nixlore.dev>
 In-Reply-To: <313968@nixpkgs.nixlore.dev>
 References: <313968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313968/commits/a6933ba7a616921a0e1b339ae5f73f53eff9e3d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313968/commits/00000f5e2c2199f193511b389832c844e090a09b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/ugly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 7706975ca056..09c0d02aeb65 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -109,13 +109,13 @@
+diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
+index cc78a6ec0f80..643bc9e61f12 100644
+--- a/pkgs/development/libraries/gstreamer/ugly/default.nix
++++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
+@@ -26,13 +26,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gst-plugins-bad";
+   pname = "gst-plugins-ugly";
 -  version = "1.22.8";
 +  version = "1.22.12";
  
@@ -31,8 +31,8 @@ index 7706975ca056..09c0d02aeb65 100644
  
    src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-RYeD+CNgaJkePilu3Wccjt24vm+skzwcLhUDRihk6g8=";
-+    hash = "sha256-OItMRBL0LjajixfMNBGbwRh5vU2fvU/20Dssf8a01JQ=";
+-    hash = "sha256-B2HZa6UI4BwCcYgbJoKMK//X2K/VCHIhnwiPdVslLKc=";
++    hash = "sha256-1Zoar43SzEFtxbXAt67NArGBG/Eimqck5sKlA9N5kIM=";
    };
  
-   patches = [
+   nativeBuildInputs = [

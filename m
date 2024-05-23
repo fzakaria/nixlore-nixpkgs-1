@@ -1,51 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.faraday-plugins: refactor
-Date: Thu, 23 May 2024 14:35:10 +0000
-Message-ID: <314008.patch.1c64a2fb1102@nixpkgs.nixlore.dev>
-In-Reply-To: <314008@nixpkgs.nixlore.dev>
-References: <314008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iw: 5.19 -> 6.7
+Date: Thu, 23 May 2024 14:39:46 +0000
+Message-ID: <313835.c2127303338@nixpkgs.nixlore.dev>
+In-Reply-To: <313835@nixpkgs.nixlore.dev>
+References: <313835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314008/commits/1c64a2fb1102be96303282a17f613ad7caeb72b7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313835#issuecomment-2127303338
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/faraday-plugins/default.nix         | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
-index 187fefb9124b..7668dd48da54 100644
---- a/pkgs/development/python-modules/faraday-plugins/default.nix
-+++ b/pkgs/development/python-modules/faraday-plugins/default.nix
-@@ -34,12 +34,12 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace-warn "version=version," "version='${version}',"
-+      --replace-fail "version=version," "version='${version}',"
-   '';
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     beautifulsoup4
-     click
-     colorama
-@@ -73,10 +73,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Security tools report parsers for Faraday";
--    mainProgram = "faraday-plugins";
-     homepage = "https://github.com/infobyte/faraday_plugins";
-     changelog = "https://github.com/infobyte/faraday_plugins/releases/tag/${version}";
--    license = with licenses; [ gpl3Only ];
-+    license = licenses.gpl3Only;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "faraday-plugins";
-   };
- }
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3980

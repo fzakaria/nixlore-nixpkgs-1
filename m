@@ -1,19 +1,15 @@
-From: "cig0" <cig0@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LunarVim: `nvim-treesitter` error
-Date: Thu, 23 May 2024 00:08:28 +0000
-Message-ID: <312971.c2125969822@nixpkgs.nixlore.dev>
-In-Reply-To: <312971@nixpkgs.nixlore.dev>
-References: <312971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-web: 10.9.1 -> 10.9.2
+Date: Thu, 23 May 2024 05:44:37 +0000
+Message-ID: <313009.merged.1716443077@nixpkgs.nixlore.dev>
+In-Reply-To: <313009@nixpkgs.nixlore.dev>
+References: <313009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312971#issuecomment-2125969822
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313009
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I believe it's worth sharing this other bit:
-
-![image](https://github.com/NixOS/nixpkgs/assets/394089/1131cbc0-d481-4708-b78e-7b61d34f0448)
-
-Salim's response to https://www.reddit.com/r/lunarvim/comments/1cafb7v/lunarvim_has_been_abandoned_by_maintainers/
+Merged into master as 75c98670c030a70d544bddc416440ef59562d7c7.

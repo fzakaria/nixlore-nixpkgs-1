@@ -1,51 +1,157 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "Jeremy Baxter" <jtbx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] soju: 0.7.0 -> 0.8.0, adopt
-Date: Thu, 23 May 2024 21:36:14 +0000
-Message-ID: <314102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] soju: migrate to pkgs/by-name
+Date: Thu, 23 May 2024 21:36:15 +0000
+Message-ID: <314102.patch.8bdc233bb4f7@nixpkgs.nixlore.dev>
+In-Reply-To: <314102@nixpkgs.nixlore.dev>
+References: <314102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314102/commits/8bdc233bb4f79f61e1defada6756c3ba703d4c65
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://git.sr.ht/~emersion/soju/refs/v0.8.0
-
-Also adopt and migrate to pkgs/by-name.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/soju/default.nix | 55 -------------------
+ pkgs/by-name/so/soju/package.nix              | 55 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 55 insertions(+), 57 deletions(-)
+ delete mode 100644 pkgs/applications/networking/soju/default.nix
+ create mode 100644 pkgs/by-name/so/soju/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314102
-base-commit: ccda8b5e02c1acd5d25ab0d63fe16d2570f575d7
+diff --git a/pkgs/applications/networking/soju/default.nix b/pkgs/applications/networking/soju/default.nix
+deleted file mode 100644
+index f8d6e3044314..000000000000
+--- a/pkgs/applications/networking/soju/default.nix
++++ /dev/null
+@@ -1,55 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromSourcehut
+-, installShellFiles
+-, scdoc
+-}:
+-
+-buildGoModule rec {
+-  pname = "soju";
+-  version = "0.7.0";
+-
+-  src = fetchFromSourcehut {
+-    owner = "~emersion";
+-    repo = "soju";
+-    rev = "v${version}";
+-    hash = "sha256-nzaYa4h+UZcP6jqFHxVjgQ/F3q9aOeOPgVKFWBy6Fag=";
+-  };
+-
+-  vendorHash = "sha256-JLght6bOrtc/VP3tfQboASa68VL2GGBTdK02DOC5EQk=";
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-    scdoc
+-  ];
+-
+-  ldflags = [ "-s" "-w" ];
+-
+-  postBuild = ''
+-    make doc/soju.1 doc/sojuctl.1
+-  '';
+-
+-  postInstall = ''
+-    installManPage doc/soju.1 doc/sojuctl.1
+-  '';
+-
+-  preCheck = ''
+-    # Disable a test that requires an additional service.
+-    rm database/postgres_test.go
+-  '';
+-
+-  meta = with lib; {
+-    description = "A user-friendly IRC bouncer";
+-    longDescription = ''
+-      soju is a user-friendly IRC bouncer. soju connects to upstream IRC servers
+-      on behalf of the user to provide extra functionality. soju supports many
+-      features such as multiple users, numerous IRCv3 extensions, chat history
+-      playback and detached channels. It is well-suited for both small and large
+-      deployments.
+-    '';
+-    homepage = "https://soju.im";
+-    changelog = "https://git.sr.ht/~emersion/soju/refs/${src.rev}";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ azahi malte-v ];
+-  };
+-}
+diff --git a/pkgs/by-name/so/soju/package.nix b/pkgs/by-name/so/soju/package.nix
+new file mode 100644
+index 000000000000..f8d6e3044314
+--- /dev/null
++++ b/pkgs/by-name/so/soju/package.nix
+@@ -0,0 +1,55 @@
++{ lib
++, buildGoModule
++, fetchFromSourcehut
++, installShellFiles
++, scdoc
++}:
++
++buildGoModule rec {
++  pname = "soju";
++  version = "0.7.0";
++
++  src = fetchFromSourcehut {
++    owner = "~emersion";
++    repo = "soju";
++    rev = "v${version}";
++    hash = "sha256-nzaYa4h+UZcP6jqFHxVjgQ/F3q9aOeOPgVKFWBy6Fag=";
++  };
++
++  vendorHash = "sha256-JLght6bOrtc/VP3tfQboASa68VL2GGBTdK02DOC5EQk=";
++
++  nativeBuildInputs = [
++    installShellFiles
++    scdoc
++  ];
++
++  ldflags = [ "-s" "-w" ];
++
++  postBuild = ''
++    make doc/soju.1 doc/sojuctl.1
++  '';
++
++  postInstall = ''
++    installManPage doc/soju.1 doc/sojuctl.1
++  '';
++
++  preCheck = ''
++    # Disable a test that requires an additional service.
++    rm database/postgres_test.go
++  '';
++
++  meta = with lib; {
++    description = "A user-friendly IRC bouncer";
++    longDescription = ''
++      soju is a user-friendly IRC bouncer. soju connects to upstream IRC servers
++      on behalf of the user to provide extra functionality. soju supports many
++      features such as multiple users, numerous IRCv3 extensions, chat history
++      playback and detached channels. It is well-suited for both small and large
++      deployments.
++    '';
++    homepage = "https://soju.im";
++    changelog = "https://git.sr.ht/~emersion/soju/refs/${src.rev}";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ azahi malte-v ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3ec0b320ab5..26059dc282d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6194,8 +6194,6 @@ with pkgs;
+ 
+   socklog = callPackage ../tools/system/socklog { };
+ 
+-  soju = callPackage ../applications/networking/soju { };
+-
+   spacevim = callPackage ../applications/editors/spacevim { };
+ 
+   srvc = callPackage ../applications/version-management/srvc { };

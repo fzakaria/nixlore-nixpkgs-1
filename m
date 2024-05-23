@@ -1,17 +1,17 @@
-From: "julius-boettger" <julius-boettger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitnuro: add libGL
-Date: Wed, 22 May 2024 20:07:59 +0000
-Message-ID: <278514.c2125658859@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 00:19:11 +0000
+Message-ID: <278514.c2125978690@nixpkgs.nixlore.dev>
 In-Reply-To: <278514@nixpkgs.nixlore.dev>
 References: <278514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278514#issuecomment-2125658859
-X-GitHub-Login: julius-boettger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278514#issuecomment-2125978690
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also: Why was #298099 merged recently, but this PR here is still open?
+I go between a lot of PRs, i'm sorry i didn't connect the two.
 
-This PR has the desperately needed fix for #278507 / #302550, which #298099 doesn't. I can't run the Gitnuro that is currently in nixpkgs `unstable` (v1.3.1 from #298099) because of said issues, so I would really like to see this PR merged :smiley: @zendo @pbsds
+Can this PR be rebased to include the fix? Would love to have it in time for the 24.05 release.

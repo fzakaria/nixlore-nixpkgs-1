@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: Add nixpkgs-merge-bot usage paragraph
-Date: Thu, 23 May 2024 08:10:22 +0000
-Message-ID: <305553.merged.1716451822@nixpkgs.nixlore.dev>
-In-Reply-To: <305553@nixpkgs.nixlore.dev>
-References: <305553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gi-crystal: remove package
+Date: Thu, 23 May 2024 14:33:15 +0000
+Message-ID: <305484.c2127283509@nixpkgs.nixlore.dev>
+In-Reply-To: <305484@nixpkgs.nixlore.dev>
+References: <305484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305553
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305484#issuecomment-2127283509
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3305b2b25e4ae4baee872346eae133cf6f611783.
+@ofborg eval

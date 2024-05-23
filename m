@@ -1,29 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] doc: autogenerate python interpreter table
-Date: Thu, 23 May 2024 11:37:49 +0000
-Message-ID: <313408.rc1611519705@nixpkgs.nixlore.dev>
-In-Reply-To: <313408.rc1608538286@nixpkgs.nixlore.dev>
-References: <313408@nixpkgs.nixlore.dev> <313408.rc1608538286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development/libraries: remove unused fetchpatch and other arguments
+Date: Thu, 23 May 2024 11:43:35 +0000
+Message-ID: <313402.merged.1716464615@nixpkgs.nixlore.dev>
+In-Reply-To: <313402@nixpkgs.nixlore.dev>
+References: <313402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313408#discussion_r1611519705
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/doc-support/python-interpreter-table/collect-data/nix/toComparable.nix b/doc/doc-support/python-interpreter-table/collect-data/nix/toComparable.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +- `toComparable "CPython 3.10"` returns `[ "CPython" 3 10 ]`
-> +*/
-> +{ lib }:
-> +str:
-> +let
-> +  inherit (lib.lists) head length map tail;
-> +  inherit (lib.strings) splitString toInt;
-> +  inherit (lib.versions) splitVersion;
-
-No the namespacing into sublibraries isn't internal (if it was, you couldn't access it from the outside!). Most functions are accessible from the top-level namespace though, so it's not a problem to mostly ignore the namespacing unless you need functions that aren't exposed from the top-level, or if you want to make the code a bit clearer.
-
-This might change in the future with a `lib` namespace refactoring.
+Merged into master as d20a86ccc104e906c057019e69fca4416ecb0258.

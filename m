@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.faraday-agent-parameters-types: 1.5.1 -> 1.6.0, python312Packages.faraday-plugins: 1.17.0 -> 1.18.0
-Date: Thu, 23 May 2024 19:41:22 +0000
-Message-ID: <314008.merged.1716493282@nixpkgs.nixlore.dev>
-In-Reply-To: <314008@nixpkgs.nixlore.dev>
-References: <314008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pywlroots: 0.16.8 -> 0.17.0, python3Packages.qtile: 0.25.0 -> 0.26.0, python3Packages.qtile-extras: 0.25.0 -> 0.26.0
+Date: Thu, 23 May 2024 19:42:27 +0000
+Message-ID: <313604.c2127898779@nixpkgs.nixlore.dev>
+In-Reply-To: <313604@nixpkgs.nixlore.dev>
+References: <313604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314008
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313604#issuecomment-2127898779
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffd6b4f099528c40f8094a459d8e35612d63e5b6.
+The nixos-vm test should be changed to only work on linux platforms, will do in another pr

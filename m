@@ -1,41 +1,41 @@
 From: "Jacek Generowicz" <jacg@my-post-office.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] Move watchdogd to correct section
-Date: Thu, 23 May 2024 04:05:25 +0000
-Message-ID: <313858.patch.c7af578f9820@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] Move FileSender to correct position
+Date: Thu, 23 May 2024 04:05:26 +0000
+Message-ID: <313858.patch.79a8f28f1fdf@nixpkgs.nixlore.dev>
 In-Reply-To: <313858@nixpkgs.nixlore.dev>
 References: <313858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313858/commits/c7af578f9820e0cdb6b87fb0f4f2d9b28a52ac8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313858/commits/79a8f28f1fdff1de749b6487d252d3c1a8c699ee
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5d3750270226efca82feea123eebfc3a44887f3)
+(cherry picked from commit 4ae89257e94dacaeafec7340e9266252f9a1675e)
 ---
  nixos/doc/manual/release-notes/rl-2405.section.md | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 7ac0fc579bb0..893533788ace 100644
+index 893533788ace..58ab6e230c0b 100644
 --- a/nixos/doc/manual/release-notes/rl-2405.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -187,6 +187,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+@@ -85,6 +85,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
  
- - [wastebin](https://github.com/matze/wastebin), a pastebin server written in rust. Available as [services.wastebin](#opt-services.wastebin.enable).
+ - [FCast Receiver](https://fcast.org), an open-source alternative to Chromecast and AirPlay. Available as [programs.fcast-receiver](#opt-programs.fcast-receiver.enable).
  
-+- [watchdogd](https://troglobit.com/projects/watchdogd/), a system and process supervisor using watchdog timers. Available as [services.watchdogd](#opt-services.watchdogd.enable).
++- [FileSender](https://filesender.org/), a file sharing software. Available as [services.filesender](#opt-services.filesender.enable).
 +
- - [Workout-tracker](https://github.com/jovandeginste/workout-tracker), a workout tracking web application for personal use.
+ - [Firefly-iii](https://www.firefly-iii.org), a free and open source personal finance manager. Available as [services.firefly-iii](#opt-services.firefly-iii.enable).
  
- - [wyoming-satellite](https://github.com/rhasspy/wyoming-satellite), a voice assistant satellite for Home Assistant using the Wyoming protocol. Available as [services.wyoming.satellite](#opt-services.wyoming.satellite.enable).
-@@ -552,8 +554,6 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
+ - [Flarum](https://flarum.org/), a delightfully simple discussion platform for your website. Available as [services.flarum](#opt-services.flarum.enable).
+@@ -199,8 +201,6 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
  
- - `virtialisation.incus` now defaults to the newly-added `incus-lts` release (v6.0.x). Users who wish to continue using the non-LTS release will need to set `virtualisation.incus.package = pkgs.incus`. Stable release users are encouraged to stay on the LTS release as non-LTS releases will by default not be backported.
+ - [your_spotify](https://github.com/Yooooomi/your_spotify), a self hosted Spotify tracking dashboard. Available as [services.your_spotify](#opt-services.your_spotify.enable)
  
--- [watchdogd](https://troglobit.com/projects/watchdogd/), a system and process supervisor using watchdog timers. Available as [services.watchdogd](#opt-services.watchdogd.enable).
+-- [FileSender](https://filesender.org/), a file sharing software. Available as [services.filesender](#opt-services.filesender.enable).
 -
- - `woodpecker-*` packages have been updated to v2 which includes [breaking changes](https://woodpecker-ci.org/docs/next/migrations#200).
+ ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
  
- - `wpaperd` has been updated to 1.0.1, which has a breaking change: previous version 0.3.0 had 2 different configuration files, one for wpaperd and one for the wallpapers. Remove the former and move the latter (`wallpaper.toml`) to `config.toml`.
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->

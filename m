@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 125.0.6422.60 -> 125.0.6422.76
-Date: Thu, 23 May 2024 19:28:03 +0000
-Message-ID: <314033.c2127879064@nixpkgs.nixlore.dev>
-In-Reply-To: <314033@nixpkgs.nixlore.dev>
-References: <314033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/portunus: add note about allowed characters to id
+Date: Thu, 23 May 2024 19:29:22 +0000
+Message-ID: <314046.merged.1716492562@nixpkgs.nixlore.dev>
+In-Reply-To: <314046@nixpkgs.nixlore.dev>
+References: <314046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314033#issuecomment-2127879064
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314046
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314069
+Merged into release-24.05 as cc746d0cf86af6fa83b28053848800b31a94145b.

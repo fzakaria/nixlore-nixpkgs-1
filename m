@@ -1,27 +1,17 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik-radius-outpost: init 2024.2.2
-Date: Thu, 23 May 2024 11:45:23 +0000
-Message-ID: <313912.rc1611545839@nixpkgs.nixlore.dev>
-In-Reply-To: <313912.patch.1a4fef851a70@nixpkgs.nixlore.dev>
-References: <313912@nixpkgs.nixlore.dev> <313912.patch.1a4fef851a70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] akkoma: 3.13.1 -> 3.13.2
+Date: Thu, 23 May 2024 11:46:31 +0000
+Message-ID: <313794.c2126909110@nixpkgs.nixlore.dev>
+In-Reply-To: <313794@nixpkgs.nixlore.dev>
+References: <313794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313912#discussion_r1611545839
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313794#issuecomment-2126909110
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/radius.nix b/pkgs/by-name/au/authentik/radius.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +  vendorHash = "sha256-UIJBCTq7AJGUDIlZtJaWCovyxlMPzj2BCJQqthybEz4=";
-> +
-> +  CGO_ENABLED = 0;
-> +
-> +  subPackages = [ "cmd/radius" ];
-> +
-> +  meta = authentik.meta // {
-> +    description = "The authentik radius outpost. Needed for the extendal radius API.";
+I confirmed that there is no change in dependencies and successfully ran the unconfined module tests on Linux x86-64.
 
-typo
+The confined test fails because `pleroma_ctl` is called with `RUNTIME_DIRECTORY=/run/akkoma:/run/confinement/akkoma`.

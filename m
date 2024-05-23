@@ -1,47 +1,75 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.sphinxawesome-theme: init at 5.1.4
-Date: Thu, 23 May 2024 21:06:45 +0000
-Message-ID: <314095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.sphinxawesome-theme: init at 5.1.4
+Date: Thu, 23 May 2024 21:06:46 +0000
+Message-ID: <314095.patch.f9f7de76ecea@nixpkgs.nixlore.dev>
+In-Reply-To: <314095@nixpkgs.nixlore.dev>
+References: <314095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314095/commits/f9f7de76ecea842c58d93f059009da7d4b4f7db4
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sphinxawesome-theme/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxawesome-theme/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314095
-base-commit: 5da922e0d7add926413d1aa293c9721d6dcecc04
+diff --git a/pkgs/development/python-modules/sphinxawesome-theme/default.nix b/pkgs/development/python-modules/sphinxawesome-theme/default.nix
+new file mode 100644
+index 000000000000..ed68975765ad
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxawesome-theme/default.nix
+@@ -0,0 +1,36 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  lib,
++  poetry-core,
++  sphinx,
++  beautifulsoup4,
++  pythonRelaxDepsHook
++}:
++
++buildPythonPackage rec {
++  pname = "sphinxawesome-theme";
++  version = "5.1.4";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "sphinxawesome_theme";
++    hash = "sha256-OwikuKJrPo4vNaud/9JToYYJePV6Kew8izYbr/qKTtQ=";
++  };
++
++  build-system = [ poetry-core pythonRelaxDepsHook ];
++  dependencies = [
++    sphinx
++    beautifulsoup4
++  ];
++
++  pythonRelaxDeps = [ "sphinx" ];
++
++  meta = {
++    description = "Awesome Sphinx Theme";
++    homepage = "https://sphinxawesome.xyz/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [sigmanificient];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6725e7d1a152..74c639a6851d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14299,6 +14299,8 @@ self: super: with self; {
+ 
+   sphinx-togglebutton = callPackage ../development/python-modules/sphinx-togglebutton { };
+ 
++  sphinxawesome-theme = callPackage ../development/python-modules/sphinxawesome-theme { };
++
+   sphinxcontrib-actdiag = callPackage ../development/python-modules/sphinxcontrib-actdiag { };
+ 
+   sphinxcontrib-apidoc = callPackage ../development/python-modules/sphinxcontrib-apidoc { };

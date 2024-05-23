@@ -1,19 +1,27 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] authentik-radius-outpost: init 2024.2.2
-Date: Thu, 23 May 2024 11:39:19 +0000
-Message-ID: <313912.c2126894622@nixpkgs.nixlore.dev>
-In-Reply-To: <313912@nixpkgs.nixlore.dev>
-References: <313912@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 11:45:23 +0000
+Message-ID: <313912.rc1611545839@nixpkgs.nixlore.dev>
+In-Reply-To: <313912.patch.1a4fef851a70@nixpkgs.nixlore.dev>
+References: <313912@nixpkgs.nixlore.dev> <313912.patch.1a4fef851a70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313912#issuecomment-2126894622
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313912#discussion_r1611545839
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/au/authentik/radius.nix b/pkgs/by-name/au/authentik/radius.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +  vendorHash = "sha256-UIJBCTq7AJGUDIlZtJaWCovyxlMPzj2BCJQqthybEz4=";
+> +
+> +  CGO_ENABLED = 0;
+> +
+> +  subPackages = [ "cmd/radius" ];
+> +
+> +  meta = authentik.meta // {
+> +    description = "The authentik radius outpost. Needed for the extendal radius API.";
 
-  1 package built:
-
-- authentik-outposts.radius
+typo

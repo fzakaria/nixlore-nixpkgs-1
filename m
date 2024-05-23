@@ -1,28 +1,28 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-lang: init at 0.3.1-alpha
-Date: Thu, 23 May 2024 10:51:19 +0000
-Message-ID: <313774.rc1611461146@nixpkgs.nixlore.dev>
-In-Reply-To: <313774.rc1611070980@nixpkgs.nixlore.dev>
-References: <313774@nixpkgs.nixlore.dev> <313774.rc1611070980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castxml: fix build on darwin
+Date: Thu, 23 May 2024 10:51:37 +0000
+Message-ID: <313656.c2126808712@nixpkgs.nixlore.dev>
+In-Reply-To: <313656@nixpkgs.nixlore.dev>
+References: <313656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313774#discussion_r1611461146
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313656#issuecomment-2126808712
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amber-lang/package.nix b/pkgs/by-name/am/amber-lang/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    substituteInPlace src/compiler.rs \
-> +      --replace "/bin/bash" "${bash}/bin/bash"
-> +  '';
-> +
-> +  # FIXME: currently most tests are broken, this program is still under active
-> +  # development, so this is /okay/, but we should occasionally check if the
-> +  # situation improves.
-> +  checkFlags =
+Result of `nixpkgs-review pr 313656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-with the suggested change from https://github.com/NixOS/nixpkgs/pull/313774#discussion_r1611077318, I can remove all the `checkFlags` and have the tests pass successfully.
-![image](https://github.com/NixOS/nixpkgs/assets/71222764/08fc19c0-cdf4-4a2b-8853-2b7a8349d26d)
+  10 packages built:
+
+- castxml
+- gnss-sdr
+- gnuradio
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- ns-3
+- python311Packages.pygccxml
+- python311Packages.pygccxml.dist
+- python312Packages.pygccxml
+- python312Packages.pygccxml.dist

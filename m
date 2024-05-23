@@ -1,93 +1,69 @@
 From: "Pavel Sobolev" <contact@paveloom.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.undetected-chromedriver: init at 3.5.5
-Date: Thu, 23 May 2024 12:48:43 +0000
-Message-ID: <313977.patch.859f3466f867@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] undetected-chromedriver: init at 126.0.6478.126
+Date: Thu, 23 May 2024 12:48:44 +0000
+Message-ID: <313977.patch.6f69acaa23bf@nixpkgs.nixlore.dev>
 In-Reply-To: <313977@nixpkgs.nixlore.dev>
 References: <313977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/859f3466f86783158dffbdc35d4a9b5cf4af2212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/6f69acaa23bfbcaa5d91723bb49f58a7924077e7
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../undetected-chromedriver/default.nix       | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/undetected-chromedriver/default.nix
+ .../un/undetected-chromedriver/package.nix    | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/un/undetected-chromedriver/package.nix
 
-diff --git a/pkgs/development/python-modules/undetected-chromedriver/default.nix b/pkgs/development/python-modules/undetected-chromedriver/default.nix
+diff --git a/pkgs/by-name/un/undetected-chromedriver/package.nix b/pkgs/by-name/un/undetected-chromedriver/package.nix
 new file mode 100644
-index 000000000000..bcb349bfe36d
+index 000000000000..3976f3cc685b
 --- /dev/null
-+++ b/pkgs/development/python-modules/undetected-chromedriver/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/un/undetected-chromedriver/package.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
++  stdenv,
 +
-+  setuptools,
++  chromedriver,
++  python3,
 +
-+  looseversion,
-+  requests,
-+  selenium,
-+  websockets,
++  testers,
++  undetected-chromedriver,
 +}:
 +
-+buildPythonPackage {
++stdenv.mkDerivation {
 +  pname = "undetected-chromedriver";
-+  version = "3.5.5";
-+  pyproject = true;
++  inherit (chromedriver) version;
 +
-+  src = fetchFromGitHub {
-+    owner = "ultrafunkamsterdam";
-+    repo = "undetected-chromedriver";
-+    # Upstream uses the summaries of commits for specifying versions
-+    rev = "0aa5fbe252370b4cb2b95526add445392cad27ba";
-+    hash = "sha256-Qe+GrsUPnhjJMDgjdUCloapjj0ggFlm/Dr42WLcmb1o=";
-+  };
++  nativeBuildInputs = [ (python3.withPackages (ps: [ ps.undetected-chromedriver ])) ];
 +
-+  build-system = [ setuptools ];
++  buildCommand = ''
++    export HOME=$(mktemp -d)
 +
-+  dependencies = [
-+    looseversion
-+    requests
-+    selenium
-+    websockets
-+  ];
++    cp ${chromedriver}/bin/chromedriver .
++    chmod +w chromedriver
 +
-+  # No tests
-+  doCheck = false;
++    python <<EOF
++    import logging
++    from undetected_chromedriver.patcher import Patcher
 +
-+  pythonImportsCheck = [ "undetected_chromedriver" ];
++    logging.basicConfig(level=logging.DEBUG)
 +
-+  postPatch = ''
-+    substituteInPlace undetected_chromedriver/patcher.py \
-+      --replace-fail \
-+        "from distutils.version import LooseVersion" \
-+        "from looseversion import LooseVersion"
++    success = Patcher(executable_path="chromedriver").patch()
++    assert success, "Failed to patch ChromeDriver"
++    EOF
++
++    install -D -m 0555 chromedriver $out/bin/undetected-chromedriver
 +  '';
 +
-+  meta = with lib; {
-+    description = "Python library for the custom Selenium ChromeDriver that passes all bot mitigation systems";
-+    homepage = "https://github.com/ultrafunkamsterdam/undetected-chromedriver";
-+    license = licenses.gpl3Only;
++  passthru.tests.version = testers.testVersion { package = undetected-chromedriver; };
++
++  meta = chromedriver.meta // {
++    description = "Custom Selenium ChromeDriver that passes all bot mitigation systems";
++    mainProgram = "undetected-chromedriver";
 +    maintainers = with lib.maintainers; [ paveloom ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b31e805460b6..c0342015c5ae 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16738,6 +16738,8 @@ self: super: with self; {
- 
-   undefined = callPackage ../development/python-modules/undefined { };
- 
-+  undetected-chromedriver = callPackage ../development/python-modules/undetected-chromedriver { };
-+
-   unearth = callPackage ../development/python-modules/unearth { };
- 
-   unicodecsv = callPackage ../development/python-modules/unicodecsv { };

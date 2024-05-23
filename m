@@ -1,38 +1,88 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] files-cli: 2.13.49 -> 2.13.50
-Date: Thu, 23 May 2024 06:40:05 +0000
-Message-ID: <313888.patch.3ec93b0dbdb3@nixpkgs.nixlore.dev>
-In-Reply-To: <313888@nixpkgs.nixlore.dev>
-References: <313888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.4 -> 0.4.5
+Date: Thu, 23 May 2024 06:43:29 +0000
+Message-ID: <313870.c2126348837@nixpkgs.nixlore.dev>
+In-Reply-To: <313870@nixpkgs.nixlore.dev>
+References: <313870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313888/commits/3ec93b0dbdb3eaf31545d94580516e2ff81029b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313870#issuecomment-2126348837
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/files-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 313870` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
-index 853d30f3e4a5..1bc90b5420cf 100644
---- a/pkgs/by-name/fi/files-cli/package.nix
-+++ b/pkgs/by-name/fi/files-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "files-cli";
--  version = "2.13.49";
-+  version = "2.13.50";
- 
-   src = fetchFromGitHub {
-     repo = "files-cli";
-     owner = "files-com";
-     rev = "v${version}";
--    hash = "sha256-QQ2UzWGodQASHJVfnTIp/BUNkAPAV0q8UpTk7qBYgc0=";
-+    hash = "sha256-UeRB+vmnLr85oGwaiuyfe5pVCN1EmEQqyoU5tY2hst8=";
-   };
- 
-   vendorHash = "sha256-L6UnKbqS6aO8+XSPt5KaKGYr30y9RE+l4U3hapPHHvA=";
+  31 packages marked as broken and skipped:
+
+- emacsPackages.lsp-bridge
+- khoj
+- khoj.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- shell-gpt
+- shell-gpt.dist
+
+  18 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- sasview
+- sasview.dist
+
+  15 packages built:
+
+- nbqa
+- nbqa.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- vunnel
+- vunnel.dist

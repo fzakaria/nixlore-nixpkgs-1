@@ -1,51 +1,35 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "matthiasdotsh" <git@matthias.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.soundcard init at 0.4.3
-Date: Thu, 23 May 2024 13:59:11 +0000
-Message-ID: <313995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add matthiasdotsh
+Date: Thu, 23 May 2024 13:59:12 +0000
+Message-ID: <313995.patch.29c6f7dbcfc8@nixpkgs.nixlore.dev>
+In-Reply-To: <313995@nixpkgs.nixlore.dev>
+References: <313995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313995/commits/29c6f7dbcfc8b4e562f9285ec516f83a6ffed97e
 X-GitHub-Login: matthiasdotsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/bastibe/SoundCard
-
-A python package to interact with your soundcard.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313995
-base-commit: eb442d9081240434e95f175d3b665966eec159ac
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b670176d03ea..c6c4b4c47b61 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12686,6 +12686,12 @@
+     githubId = 427866;
+     name = "Matthias Beyer";
+   };
++  matthiasdotsh = {
++    email = "git@matthias.sh";
++    name = "Matthias";
++    github = "matthiasdotsh";
++    githubId = 142118899;
++  };
+   matthiasq = {
+     email = "matthias.queitsch@mailbox.org";
+     github = "matthias-Q";

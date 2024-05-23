@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] nanovna-saver: 0.6.3 -> 0.6.4
-Date: Thu, 23 May 2024 12:48:23 +0000
-Message-ID: <313977.patch.29a369911943@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] koboldcpp: lib.optionalString -> lib.optionals (cublasSupport)
+Date: Thu, 23 May 2024 12:48:24 +0000
+Message-ID: <313977.patch.fd54fe25e06e@nixpkgs.nixlore.dev>
 In-Reply-To: <313977@nixpkgs.nixlore.dev>
 References: <313977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/29a369911943263322cf298c1e6543cb5fa01f98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/fd54fe25e06e763cf15549a5877f808e0553450e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/nanovna-saver/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Refs: https://github.com/NixOS/nixpkgs/pull/325540#discussion_r1677129629
 
-diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-index dd58794ed182..8ab2ba14f663 100644
---- a/pkgs/applications/science/electronics/nanovna-saver/default.nix
-+++ b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-@@ -6,13 +6,13 @@
- }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "nanovna-saver";
--  version = "0.6.3";
-+  version = "0.6.4";
+Co-authored-by: SomeoneSerge <sergei.kozlukov@aalto.fi>
+---
+ pkgs/by-name/ko/koboldcpp/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+index c096948565b0..bc64a8d9e0fe 100644
+--- a/pkgs/by-name/ko/koboldcpp/package.nix
++++ b/pkgs/by-name/ko/koboldcpp/package.nix
+@@ -129,7 +129,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (makeBool "LLAMA_CLBLAST" clblastSupport)
+     (makeBool "LLAMA_VULKAN" vulkanSupport)
+     (makeBool "LLAMA_METAL" metalSupport)
+-    (lib.optionalString cublasSupport "CUDA_DOCKER_ARCH=sm_${builtins.head cudaArches}")
++    (lib.optionals cublasSupport "CUDA_DOCKER_ARCH=sm_${builtins.head cudaArches}")
+   ];
  
-   src = fetchFromGitHub {
-     owner = "NanoVNA-Saver";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-lL6n3hcsIbLmrRKPi/ckWW2XUAtmBqvMSplkWOF4VKQ=";
-+    sha256 = "sha256-fAVsjknhLhsrGdHu2Q6JWLoFoxZoc+wDCNja+ySCsR4=";
-   };
- 
-    nativeBuildInputs = [
+   installPhase = ''

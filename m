@@ -1,84 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.nanobind: 1.9.2 -> 2.0.0
-Date: Thu, 23 May 2024 22:40:31 +0000
-Message-ID: <314119.patch.c1cc67a913fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.islpy: 2023.2.5 -> 2024.1
+Date: Thu, 23 May 2024 22:40:32 +0000
+Message-ID: <314119.patch.2444fbd96610@nixpkgs.nixlore.dev>
 In-Reply-To: <314119@nixpkgs.nixlore.dev>
 References: <314119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314119/commits/c1cc67a913fd36a1ae6f54e022242ef017610fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314119/commits/2444fbd966109a5a25437d01e8dca7ffa7054f0f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wjakob/nanobind/compare/v1.9.2...v2.0.0
-
-Changelog: https://github.com/wjakob/nanobind/blob/v2.0.0/docs/changelog.rst
+Diff: https://github.com/inducer/islpy/compare/v2023.2.5...v2024.1
 ---
- .../python-modules/nanobind/default.nix       | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/islpy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-index 9e632ff0f1b2..b02f229ec136 100644
---- a/pkgs/development/python-modules/nanobind/default.nix
-+++ b/pkgs/development/python-modules/nanobind/default.nix
-@@ -18,25 +18,26 @@
- }:
+diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
+index 83f0b26c0047..d111e6b523d2 100644
+--- a/pkgs/development/python-modules/islpy/default.nix
++++ b/pkgs/development/python-modules/islpy/default.nix
+@@ -17,7 +17,7 @@
+ 
  buildPythonPackage rec {
-   pname = "nanobind";
--  version = "1.9.2";
-+  version = "2.0.0";
+   pname = "islpy";
+-  version = "2023.2.5";
++  version = "2024.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "wjakob";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-6swDqw7sEYOawQbNWD8VfSQoi+9wjhOhOOwPPkahDas=";
-+    repo = "nanobind";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-yDFrhSIWywWw7ri5aHRPigi9ujDeazpJa4AVrkLx5BI=";
-     fetchSubmodules = true;
-   };
- 
    disabled = pythonOlder "3.8";
- 
--  nativeBuildInputs = [
-+  build-system = [
-     cmake
-     ninja
-     scikit-build
-     setuptools
-   ];
-+
-   buildInputs = [ eigen ];
-   dontUseCmakeBuildDir = true;
- 
-@@ -51,13 +52,11 @@ buildPythonPackage rec {
-     scipy
-     torch
-     tensorflow
--    # Uncomment at next release (1.9.3)
--    # See https://github.com/wjakob/nanobind/issues/578
--    # jax
--    # jaxlib
-+    jax
-+    jaxlib
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/wjakob/nanobind";
-     changelog = "https://github.com/wjakob/nanobind/blob/${src.rev}/docs/changelog.rst";
-     description = "Tiny and efficient C++/Python bindings";
-@@ -68,7 +67,7 @@ buildPythonPackage rec {
-       more efficient: bindings compile in a shorter amount of time, produce
-       smaller binaries, and have better runtime performance.
-     '';
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ parras ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ parras ];
+@@ -25,8 +25,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "inducer";
+     repo = "islpy";
+-    rev = "v${version}";
+-    hash = "sha256-0m41G5HlPrgt4rDY3Y9cKBJGHSnLg/R+IywBO1anRpQ=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-N5XI6V3BvNobCh7NAvtzVejtDMnlcb31S5gseyab1T0=";
    };
- }
+ 
+   postPatch = ''

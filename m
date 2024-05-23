@@ -1,28 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Arcan updates
-Date: Thu, 23 May 2024 11:37:43 +0000
-Message-ID: <310831.c2126891686@nixpkgs.nixlore.dev>
-In-Reply-To: <310831@nixpkgs.nixlore.dev>
-References: <310831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
+Date: Thu, 23 May 2024 20:00:41 +0000
+Message-ID: <310701.rc1612237966@nixpkgs.nixlore.dev>
+In-Reply-To: <310701.rc1605124568@nixpkgs.nixlore.dev>
+References: <310701@nixpkgs.nixlore.dev> <310701.rc1605124568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2126891686
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1612237966
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    owner = "zotify-dev";
+> +    repo = "zotify";
+> +    # repository has no version tags
+> +    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
+> +    hash = "sha256-KA+Q4sk+riaFTybRQ3aO5lgPg4ECZE6G+By+x2uP/VM=";
+> +  };
+> +
+> +  build-system = [ python3Packages.setuptools ];
 
-  10 packages built:
+Link to the actual issue: https://github.com/NixOS/nixpkgs/issues/211340.
 
-- arcan
-- arcan-all-wrapped
-- arcan-wrapped
-- cat9
-- cat9-wrapped
-- durden
-- durden-wrapped
-- pipeworld-wrapped
-- prio-wrapped
-- xarcan
+This still is not really documented, though

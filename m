@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares-nixos-extensions: 0.3.15 -> 0.3.16
-Date: Thu, 23 May 2024 09:10:16 +0000
-Message-ID: <313916.c2126613820@nixpkgs.nixlore.dev>
-In-Reply-To: <313916@nixpkgs.nixlore.dev>
-References: <313916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.gssapi: disable tests on darwin
+Date: Thu, 23 May 2024 09:13:14 +0000
+Message-ID: <313666.merged.1716455594@nixpkgs.nixlore.dev>
+In-Reply-To: <313666@nixpkgs.nixlore.dev>
+References: <313666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313916#issuecomment-2126613820
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313666
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-313916-to-release-24.05 origin/release-24.05
-cd .worktree/backport-313916-to-release-24.05
-git switch --create backport-313916-to-release-24.05
-git cherry-pick -x 50857283418492f3ecbd43ab5034dedf79c7409a
-```
+Merged into master as 1a38124e60b089fe9cef554625184a3a607b8e6c.

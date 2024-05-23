@@ -1,19 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] microsoft-edge: 124.0.2478.97 -> 125.0.2535.51
-Date: Thu, 23 May 2024 22:53:06 +0000
-Message-ID: <313339.r2075264253@nixpkgs.nixlore.dev>
-In-Reply-To: <313339@nixpkgs.nixlore.dev>
-References: <313339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspellDicts.ro-ro: init at 3.3.10
+Date: Thu, 23 May 2024 23:16:02 +0000
+Message-ID: <313374.c2128180360@nixpkgs.nixlore.dev>
+In-Reply-To: <313374@nixpkgs.nixlore.dev>
+References: <313374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313339#pullrequestreview-2075264253
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313374#issuecomment-2128180360
+X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Browsing looks good
-
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+@Aleksanaa can this be merged now?

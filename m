@@ -1,87 +1,71 @@
 From: "daru" <mica.tui@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.locust: init at 2.28.0
-Date: Thu, 23 May 2024 07:11:00 +0000
-Message-ID: <313895.patch.732ab13a2937@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.tinytag: init at 1.10.1
+Date: Thu, 23 May 2024 07:11:01 +0000
+Message-ID: <313895.patch.91258a6673fa@nixpkgs.nixlore.dev>
 In-Reply-To: <313895@nixpkgs.nixlore.dev>
 References: <313895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313895/commits/732ab13a2937824fc27b3ba7efe77723afaffcad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313895/commits/91258a6673fa8fd21b0ccebc437ac75c0b186e4f
 X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/locust/default.nix         | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/locust/default.nix
+ .../python-modules/tinytag/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tinytag/default.nix
 
-diff --git a/pkgs/development/python-modules/locust/default.nix b/pkgs/development/python-modules/locust/default.nix
+diff --git a/pkgs/development/python-modules/tinytag/default.nix b/pkgs/development/python-modules/tinytag/default.nix
 new file mode 100644
-index 000000000000..9c1dc067d05e
+index 000000000000..cadd777f9750
 --- /dev/null
-+++ b/pkgs/development/python-modules/locust/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/tinytag/default.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
-+  python3,
++  buildPythonPackage,
 +  fetchFromGitHub,
++  setuptools,
++  wheel,
 +}:
 +
-+python3.pkgs.buildPythonPackage rec {
-+  pname = "locust";
-+  version = "2.28.0";
++buildPythonPackage rec {
++  pname = "tinytag";
++  version = "1.10.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "locustio";
-+    repo = "locust";
++    owner = "devsnd";
++    repo = "tinytag";
 +    rev = version;
-+    hash = "sha256-xy4k2stZY1JAxOtyHWfE2KlPAGufTP0un0Pol3Akysg=";
++    hash = "sha256-Kg67EwDIi/Io7KKnNiqPzQKginrfuE6FAeOCjFgEJkY=";
 +  };
 +
 +  nativeBuildInputs = [
-+    python3.pkgs.setuptools
-+    python3.pkgs.setuptools-scm
-+    python3.pkgs.wheel
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    configargparse
-+    flask
-+    flask-cors
-+    flask-login
-+    gevent
-+    geventhttpclient
-+    msgpack
-+    psutil
-+    pyzmq
-+    requests
-+    tomli
-+    werkzeug
++    setuptools
++    wheel
 +  ];
 +
 +  meta = with lib; {
-+    description = "Write scalable load tests in plain Python";
-+    homepage = "https://github.com/locustio/locust";
-+    changelog = "https://github.com/locustio/locust/blob/${src.rev}/CHANGELOG.md";
++    description = "Python library for reading audio file metadata, duration of MP3, OGG, OPUS, MP4, M4A, FLAC, WMA, Wave, AIFF and a few more";
++    homepage = "https://github.com/devsnd/tinytag";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ daru-san ];
-+    mainProgram = "locust";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c36921da991d..175866d0fa95 100644
+index 175866d0fa95..557a2e54808f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6982,6 +6982,8 @@ self: super: with self; {
+@@ -15169,6 +15169,8 @@ self: super: with self; {
  
-   lockfile = callPackage ../development/python-modules/lockfile { };
+   tiny-proxy = callPackage ../development/python-modules/tiny-proxy { };
  
-+  locust = callPackage ../development/python-modules/locust { };
++  tinytag = callPackage ../development/python-modules/tinytag { };
 +
-   log-symbols = callPackage ../development/python-modules/log-symbols { };
+   tinycss2 = callPackage ../development/python-modules/tinycss2 { };
  
-   logbook = callPackage ../development/python-modules/logbook { };
+   tinycss = callPackage ../development/python-modules/tinycss { };

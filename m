@@ -1,17 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namespace-cli: 0.0.371 -> 0.0.372
-Date: Thu, 23 May 2024 18:13:43 +0000
-Message-ID: <313906.r2074708214@nixpkgs.nixlore.dev>
-In-Reply-To: <313906@nixpkgs.nixlore.dev>
-References: <313906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swego: 1.0 -> 1.1
+Date: Thu, 23 May 2024 18:14:13 +0000
+Message-ID: <313875.merged.1716488053@nixpkgs.nixlore.dev>
+In-Reply-To: <313875@nixpkgs.nixlore.dev>
+References: <313875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313906#pullrequestreview-2074708214
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313875
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Merged into master as f5e30d6c146d4f4276ae9afaed0ee2122aa22b8d.

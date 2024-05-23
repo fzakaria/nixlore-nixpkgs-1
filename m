@@ -1,57 +1,49 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] f3d: add withManual option, by default disabled on darwin
-Date: Thu, 23 May 2024 09:18:48 +0000
-Message-ID: <313938.patch.dc4209a00a5e@nixpkgs.nixlore.dev>
-In-Reply-To: <313938@nixpkgs.nixlore.dev>
-References: <313938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.eio_*: inherit patches from eio
+Date: Thu, 23 May 2024 09:21:16 +0000
+Message-ID: <313939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313938/commits/dc4209a00a5e37407039e42e84e675c482ed72ad
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313939
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should fix darwin
----
- pkgs/applications/graphics/f3d/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-index 5edbd078cd01..dd893ba9a976 100644
---- a/pkgs/applications/graphics/f3d/default.nix
-+++ b/pkgs/applications/graphics/f3d/default.nix
-@@ -10,13 +10,14 @@
- , libGL
- , Cocoa
- , OpenGL
-+, withManual ? !stdenv.isDarwin
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "f3d";
-   version = "2.4.0";
- 
--  outputs = [ "out" "man" ];
-+  outputs = [ "out" ] ++ lib.optionals withManual [ "man" ];
- 
-   src = fetchFromGitHub {
-     owner = "f3d-app";
-@@ -27,6 +28,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cmake
-+  ] ++ lib.optionals withManual [
-+    # manpage
-     help2man
-     gzip
-   ] ++ lib.optionals stdenv.hostPlatform.isElf [
-@@ -42,7 +45,7 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-     "-DCMAKE_INSTALL_BINDIR=bin"
--
-+  ] ++ lib.optionals withManual [
-     "-DF3D_LINUX_GENERATE_MAN=ON"
-   ];
- 
+If we're inheriting src from eio to use the same source tree, it makes sense to inherit patches as well.  Currently we don't apply patches to eio, but this is useful for overlays, and will help avoid a potential oversight if we do need a patch in future.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/313939
+base-commit: 1a38124e60b089fe9cef554625184a3a607b8e6c

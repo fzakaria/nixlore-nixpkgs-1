@@ -1,19 +1,20 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ideamaker: init at 4.3.3
-Date: Thu, 23 May 2024 06:42:11 +0000
-Message-ID: <309130.r2072994033@nixpkgs.nixlore.dev>
-In-Reply-To: <309130@nixpkgs.nixlore.dev>
-References: <309130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.sphinxcontrib-ditaa: init at 1.0.2
+Date: Thu, 23 May 2024 11:05:41 +0000
+Message-ID: <309426.r2073626033@nixpkgs.nixlore.dev>
+In-Reply-To: <309426@nixpkgs.nixlore.dev>
+References: <309426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309130#pullrequestreview-2072994033
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309426#pullrequestreview-2073626033
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM
+LGTM.
+Could you reformat with `nixfmt-rfc-style`? ref. https://github.com/NixOS/nixpkgs/pull/313628
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

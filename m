@@ -1,34 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Antares0982" <Antares0982@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.fastparquet: 2024.2.0 -> 2024.5.0
-Date: Thu, 23 May 2024 19:25:22 +0000
-Message-ID: <314041.c2127875114@nixpkgs.nixlore.dev>
-In-Reply-To: <314041@nixpkgs.nixlore.dev>
-References: <314041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix haruna crash at start
+Date: Thu, 23 May 2024 19:25:48 +0000
+Message-ID: <314042.c2127875728@nixpkgs.nixlore.dev>
+In-Reply-To: <314042@nixpkgs.nixlore.dev>
+References: <314042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314041#issuecomment-2127875114
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314042#issuecomment-2127875728
+X-GitHub-Login: Antares0982
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Hi, thanks for the PR. Can you explain more about the actual issue and why you believe this will address it? `haruna` seems to start just fine on my machine, for example.
 
-  16 packages built:
-
-- python311Packages.datashader
-- python311Packages.datashader.dist
-- python311Packages.fastparquet
-- python311Packages.fastparquet.dist
-- python311Packages.intake
-- python311Packages.intake-parquet
-- python311Packages.intake-parquet.dist
-- python311Packages.intake.dist
-- python311Packages.pins
-- python311Packages.pins.dist
-- python312Packages.fastparquet
-- python312Packages.fastparquet.dist
-- python312Packages.intake-parquet
-- python312Packages.intake-parquet.dist
-- python312Packages.pins
-- python312Packages.pins.dist
+I have reported a bug here https://bugs.kde.org/show_bug.cgi?id=485704

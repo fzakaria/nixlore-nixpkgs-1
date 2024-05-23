@@ -1,36 +1,20 @@
-From: =?utf-8?q?Jo=C3=A9_Dupuis?= <joe@dupuis.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rexml: 3.2.6 -> 3.2.8
-Date: Thu, 23 May 2024 19:11:58 +0000
-Message-ID: <314063.patch.4ddb741a66ac@nixpkgs.nixlore.dev>
-In-Reply-To: <314063@nixpkgs.nixlore.dev>
-References: <314063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] rexml: 3.2.6 -> 3.2.8
+Date: Thu, 23 May 2024 19:12:10 +0000
+Message-ID: <314064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314063/commits/4ddb741a66ac39ad947f2a1aebe8e3ea02f33d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314064
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0062a1d3305118b17c3854e92db78b464313b799)
----
- pkgs/top-level/ruby-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #312320.
 
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index 28e508b03005..6c9a06c8fa1e 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -3157,10 +3157,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "05i8518ay14kjbma550mv0jm8a6di8yp5phzrd8rj44z9qnrlrp0";
-+      sha256 = "sha256-CQioY4HZ+XOCRoDfTgp1QidmJy8DscDknbfnnCPbETU=";
-       type = "gem";
-     };
--    version = "3.2.6";
-+    version = "3.2.8";
-   };
-   rmagick = {
-     dependencies = ["pkg-config"];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314064
+base-commit: 47658d6cda3f2aa2ca925f99d00fe83f622ee938

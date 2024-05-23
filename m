@@ -1,15 +1,15 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: migrate lib.fixedPoints to doc-comment format
-Date: Thu, 23 May 2024 07:03:19 +0000
-Message-ID: <312393.merged.1716447799@nixpkgs.nixlore.dev>
-In-Reply-To: <312393@nixpkgs.nixlore.dev>
-References: <312393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
+Date: Thu, 23 May 2024 07:21:51 +0000
+Message-ID: <312426.merged.1716448911@nixpkgs.nixlore.dev>
+In-Reply-To: <312426@nixpkgs.nixlore.dev>
+References: <312426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312393
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43e364791b9563ac95b06f2bb33850a162fd2b89.
+Merged into master as e8ce04a9ff23a7aa634d9f6ff47d7034675ac899.

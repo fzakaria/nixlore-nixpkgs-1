@@ -1,26 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.17.0 -> 1.18.0
-Date: Thu, 23 May 2024 16:03:22 +0000
-Message-ID: <313904.c2127516543@nixpkgs.nixlore.dev>
-In-Reply-To: <313904@nixpkgs.nixlore.dev>
-References: <313904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcm: 202403 -> 202405
+Date: Thu, 23 May 2024 16:06:34 +0000
+Message-ID: <314019.r2074424762@nixpkgs.nixlore.dev>
+In-Reply-To: <314019@nixpkgs.nixlore.dev>
+References: <314019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313904#issuecomment-2127516543
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314019#pullrequestreview-2074424762
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I got a hash mismatch building on `aarch64-darwin`.
-> 
-> ```
-> specified: sha256-vYN245vMt/NjISaaFSXOkELONVld6knaKbi5FiN/0tA=
-> got:    sha256-RwTJhMMdJHgsJYaFSRgdyFEOOosgIkQArUs+6iYXNnE=
-> ```
-> 
-> Not sure why...
+Approved.
 
-We have to generate the hashes of package.lock on build, that may be the reason. 
+Tested pcm and pcm-core tool on an i7-8565U. Works as expected.
 
-I already tried fixing it upstream tho but it seems they just don't care.
+Reviewed-by: roosemberth <roosemberth@users.noreply.github.com>

@@ -1,19 +1,50 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.nixos-test-driver: fix ruff check
-Date: Thu, 23 May 2024 13:10:32 +0000
-Message-ID: <313974.c2127073548@nixpkgs.nixlore.dev>
-In-Reply-To: <313974@nixpkgs.nixlore.dev>
-References: <313974@nixpkgs.nixlore.dev>
+Subject: Tracking issue: Removal of uneeded argument
+Date: Thu, 23 May 2024 13:12:12 +0000
+Message-ID: <313981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313974#issuecomment-2127073548
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313981
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This build failure had not been caught by `nixpkgs-review`.
+## Issue description
 
-I think it is worth investigating the root issue as a test procedure failure. If the test process is not fixed, this failure may happen again.
+There are many unneeded argument that lies around due to the update/refactor made over the years.
+Let's try to clean this up!
 
-I guess [without checking, heh] that the test that tests `nixos-test-driver` might be at fault. And it shouldn't rely on `nixos-test-driver` and it's dependencies. Such that, it won't break together. I'm not pointing a specific problem here. I'm saying: There is something else wrong too.
+- `fetchpatch`: `397`
+- `fetchurl`: `81`
+- `fetchFromGitHub`: `64`
+- `fetchgit`: `16`
+- `fetchPypi`: `13`
+- `fetchFromGitLab`: `9`
+- `fetchNuGet`: `5`
+- `fetchsvn`: `2`
+
+I will break these down to chunk of 100 than a hundred file, to make the pr review process easier
+
+### Steps to reproduce
+
+```
+nix run nixpkgs#deadnix -- . -o json | grep 'Unused lambda pattern:'
+```
+
+## Technical details
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240521.5710852`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-23.05"`
+ - channels(sigmanificient): `""`
+ - nixpkgs: `/nix/store/qzjidyx3fip413vg7by6ibl22lwizc68-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313981

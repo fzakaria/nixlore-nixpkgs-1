@@ -1,17 +1,22 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astyle: 3.4.15 -> 3.4.16
-Date: Thu, 23 May 2024 16:35:54 +0000
-Message-ID: <313798.r2074507959@nixpkgs.nixlore.dev>
-In-Reply-To: <313798@nixpkgs.nixlore.dev>
-References: <313798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyedimax: refactor
+Date: Thu, 23 May 2024 16:39:09 +0000
+Message-ID: <314016.c2127608096@nixpkgs.nixlore.dev>
+In-Reply-To: <314016@nixpkgs.nixlore.dev>
+References: <314016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313798#pullrequestreview-2074507959
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314016#issuecomment-2127608096
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 314016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+  4 packages built:
+
+- python311Packages.pyedimax
+- python311Packages.pyedimax.dist
+- python312Packages.pyedimax
+- python312Packages.pyedimax.dist

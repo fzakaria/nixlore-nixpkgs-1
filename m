@@ -1,40 +1,15 @@
 From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxPackages.ena: 2.12.0 -> 2.12.3; general maintenance
-Date: Thu, 23 May 2024 10:22:33 +0000
-Message-ID: <313941.c2126751144@nixpkgs.nixlore.dev>
-In-Reply-To: <313941@nixpkgs.nixlore.dev>
-References: <313941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: init at 1.12.3
+Date: Thu, 23 May 2024 10:25:14 +0000
+Message-ID: <313949.c2126755766@nixpkgs.nixlore.dev>
+In-Reply-To: <313949@nixpkgs.nixlore.dev>
+References: <313949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313941#issuecomment-2126751144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313949#issuecomment-2126755766
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  22 packages built:
-
-- linuxKernel.packages.linux_4_19.ena
-- linuxKernel.packages.linux_4_19_hardened.ena
-- linuxKernel.packages.linux_5_10.ena
-- linuxKernel.packages.linux_5_10_hardened.ena
-- linuxKernel.packages.linux_5_15.ena
-- linuxKernel.packages.linux_5_15_hardened.ena
-- linuxKernel.packages.linux_5_4.ena
-- linuxKernel.packages.linux_5_4_hardened.ena
-- linuxKernel.packages.linux_6_1.ena
-- linuxKernel.packages.linux_6_1_hardened.ena
-- linuxKernel.packages.linux_6_6.ena
-- linuxKernel.packages.linux_hardened.ena (linuxKernel.packages.linux_6_6_hardened.ena)
-- linuxKernel.packages.linux_6_8.ena
-- linuxKernel.packages.linux_6_8_hardened.ena
-- linuxKernel.packages.linux_6_9.ena
-- linuxKernel.packages.linux_6_9_hardened.ena
-- linuxKernel.packages.linux_latest_libre.ena
-- linuxKernel.packages.linux_libre.ena
-- linuxKernel.packages.linux_lqx.ena
-- linuxKernel.packages.linux_xanmod.ena
-- linuxKernel.packages.linux_xanmod_latest.ena (linuxKernel.packages.linux_xanmod_stable.ena)
-- linuxKernel.packages.linux_zen.ena
+I added basedpyright on https://github.com/NixOS/nixpkgs/pull/308503, and was going to update it to 1.12.3 now :smile:

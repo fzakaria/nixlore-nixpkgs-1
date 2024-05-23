@@ -1,49 +1,56 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] openjdk{16,18,19,20}, openjfx{20,22}: update
-Date: Thu, 23 May 2024 08:37:17 +0000
-Message-ID: <313920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] openjdk: 16+36 -> 16.0.2-ga
+Date: Thu, 23 May 2024 08:37:18 +0000
+Message-ID: <313920.patch.dede7feaa773@nixpkgs.nixlore.dev>
+In-Reply-To: <313920@nixpkgs.nixlore.dev>
+References: <313920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313920/commits/dede7feaa7730c8b43d0f06fd295b865da9a1e6a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Build number is set to 1, as this was the last release and thus had no
+build number.
 
-Split from #286267.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Additionally, this update is made despite the fact that the package is
+marked as insecure, to pull in the small number of accumulated fixes.
 ---
+ pkgs/development/compilers/openjdk/16.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313920
-base-commit: 0cb467431976ffba7c2cb31020756c1ba764fa4a
+diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
+index 4b0874a03a41..12ba5c9c16db 100644
+--- a/pkgs/development/compilers/openjdk/16.nix
++++ b/pkgs/development/compilers/openjdk/16.nix
+@@ -11,8 +11,8 @@
+ let
+   version = {
+     feature = "16";
+-    interim = "0";
+-    build = "36";
++    interim = ".0.2-ga";
++    build = "1";
+   };
+ 
+   # when building a headless jdk, also bootstrap it with a headless jdk
+@@ -20,13 +20,14 @@ let
+ 
+   openjdk = stdenv.mkDerivation {
+     pname = "openjdk" + lib.optionalString headless "-headless";
+-    version = "${version.feature}+${version.build}";
++    version = "${version.feature}${version.interim}+${version.build}";
+ 
+     src = fetchFromGitHub {
+       owner = "openjdk";
+       repo = "jdk${version.feature}u";
+-      rev = "jdk-${version.feature}+${version.build}";
+-      sha256 = "165nr15dqfcxzsl5z95g4iklln4rlfkgdigdma576mx8813ldi44";
++      rev = "jdk-${version.feature}${version.interim}";
++      # rev = "jdk-${version.feature}${version.interim}+${version.build}";
++      sha256 = "sha256-/8XHNrf9joCCXMCyPncT54JhqlF+KBL7eAf8hUW/BxU=";
+     };
+ 
+     nativeBuildInputs = [ pkg-config autoconf unzip ];

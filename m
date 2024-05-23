@@ -1,42 +1,38 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] openjdk: 16+36 -> 16.0.2-ga
-Date: Thu, 23 May 2024 08:37:18 +0000
-Message-ID: <313920.patch.dede7feaa773@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] openjdk: 18+36 -> 18.0.2.1+1
+Date: Thu, 23 May 2024 08:37:19 +0000
+Message-ID: <313920.patch.0611f7c61bc0@nixpkgs.nixlore.dev>
 In-Reply-To: <313920@nixpkgs.nixlore.dev>
 References: <313920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313920/commits/dede7feaa7730c8b43d0f06fd295b865da9a1e6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313920/commits/0611f7c61bc095c3d96777c9ae40c4eaee6c1d47
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build number is set to 1, as this was the last release and thus had no
-build number.
-
-Additionally, this update is made despite the fact that the package is
-marked as insecure, to pull in the small number of accumulated fixes.
+This bump was made to match the last available version of OpenJDK 18,
+despite the package being marked as insecure due to End of Life.
 ---
- pkgs/development/compilers/openjdk/16.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/openjdk/18.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
-index 4b0874a03a41..12ba5c9c16db 100644
---- a/pkgs/development/compilers/openjdk/16.nix
-+++ b/pkgs/development/compilers/openjdk/16.nix
-@@ -11,8 +11,8 @@
+diff --git a/pkgs/development/compilers/openjdk/18.nix b/pkgs/development/compilers/openjdk/18.nix
+index 2c496721be07..5ce4ff8f5467 100644
+--- a/pkgs/development/compilers/openjdk/18.nix
++++ b/pkgs/development/compilers/openjdk/18.nix
+@@ -11,7 +11,8 @@
  let
    version = {
-     feature = "16";
--    interim = "0";
+     feature = "18";
 -    build = "36";
-+    interim = ".0.2-ga";
++    interim = ".0.2.1";
 +    build = "1";
    };
  
    # when building a headless jdk, also bootstrap it with a headless jdk
-@@ -20,13 +20,14 @@ let
+@@ -19,13 +20,13 @@ let
  
    openjdk = stdenv.mkDerivation {
      pname = "openjdk" + lib.optionalString headless "-headless";
@@ -47,10 +43,9 @@ index 4b0874a03a41..12ba5c9c16db 100644
        owner = "openjdk";
        repo = "jdk${version.feature}u";
 -      rev = "jdk-${version.feature}+${version.build}";
--      sha256 = "165nr15dqfcxzsl5z95g4iklln4rlfkgdigdma576mx8813ldi44";
-+      rev = "jdk-${version.feature}${version.interim}";
-+      # rev = "jdk-${version.feature}${version.interim}+${version.build}";
-+      sha256 = "sha256-/8XHNrf9joCCXMCyPncT54JhqlF+KBL7eAf8hUW/BxU=";
+-      sha256 = "sha256-yGPC8VA983Ml6Fv/oiEgRrcVe4oe+Q4oCHbzOmFbZq8=";
++      rev = "jdk-${version.feature}${version.interim}+${version.build}";
++      sha256 = "sha256-L6dsN0kqWcfemM8LBg62qtHQdymwRQoV1ndc8r+0qn8=";
      };
  
      nativeBuildInputs = [ pkg-config autoconf unzip ];

@@ -1,44 +1,67 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-icon-theme: 7.3.1 -> 8.0.0
-Date: Thu, 23 May 2024 15:47:02 +0000
-Message-ID: <314025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-icon-theme: 7.3.1 -> 8.0.0
+Date: Thu, 23 May 2024 15:47:03 +0000
+Message-ID: <314025.patch.a5979ef22554@nixpkgs.nixlore.dev>
+In-Reply-To: <314025@nixpkgs.nixlore.dev>
+References: <314025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314025/commits/a5979ef2255447bfd60d043bfc38c70944a31ae1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/elementary/icons/compare/7.3.1...8.0.0
-
-Picked from #312449, I checked the icon removals, other than https://github.com/elementary/icons/commit/302d5e4a644127b3e53ed36ea3f23c4d74153b2d needs wingpanel-indicator-bluetooth 7.0.0 I don't aware of other prerequisite
-
-You will get new cursor theme with this
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/314025
-base-commit: 4731605e889c7062907f1fd9bb3bc6cb198144be
+ .../artwork/elementary-icon-theme/default.nix         | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+index ff93bb62379d..8f875620141f 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , nix-update-script
+ , meson
+-, python3
+ , ninja
+ , hicolor-icon-theme
+ , gtk3
+@@ -13,13 +12,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "elementary-icon-theme";
+-  version = "7.3.1";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "icons";
+     rev = version;
+-    sha256 = "sha256-3qvbpY1O8E3sX+66yBoZXEOeWQrgyNu2rOT6PPbli58=";
++    sha256 = "sha256-EPmQgE33+HBI78SlCBV3WlyLCP6AggvqsQa7gZuOMRM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,7 +26,6 @@ stdenvNoCC.mkDerivation rec {
+     librsvg
+     meson
+     ninja
+-    python3
+     xcursorgen
+   ];
+ 
+@@ -42,11 +40,6 @@ stdenvNoCC.mkDerivation rec {
+     "-Dpalettes=false" # Don't install gimp and inkscape palette files
+   ];
+ 
+-  postPatch = ''
+-    chmod +x meson/symlink.py
+-    patchShebangs meson/symlink.py
+-  '';
+-
+   postFixup = "gtk-update-icon-cache $out/share/icons/elementary";
+ 
+   passthru = {

@@ -1,15 +1,15 @@
-From: "DamitusThyYeetus123" <DamitusThyYeetus123@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openttd: 13.4 -> 14.1
-Date: Wed, 22 May 2024 21:38:27 +0000
-Message-ID: <303969.c2125799070@nixpkgs.nixlore.dev>
-In-Reply-To: <303969@nixpkgs.nixlore.dev>
-References: <303969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doom64ex-minus: init at 1
+Date: Thu, 23 May 2024 02:09:08 +0000
+Message-ID: <303690.c2126062104@nixpkgs.nixlore.dev>
+In-Reply-To: <303690@nixpkgs.nixlore.dev>
+References: <303690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303969#issuecomment-2125799070
-X-GitHub-Login: DamitusThyYeetus123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303690#issuecomment-2126062104
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mainly decided to stick with the zip fetcher as it keeps the hashes consistent between command line with nix-hash and using the package. I’ve also made this change on my local overlays, not too sure why it’s held back so long.
+[4.0.0.0 ](https://github.com/atsb/Doom64EX-Plus/releases/tag/4.0.0.0 )is out but it uses SDL3 which is not in nixpkgs yet.

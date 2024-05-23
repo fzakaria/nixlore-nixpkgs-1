@@ -1,36 +1,37 @@
-From: "QuarterHeaven" <liaotx2@gmail.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfram-engine: add 14.0.0
-Date: Thu, 23 May 2024 02:06:25 +0000
-Message-ID: <313851.patch.12b9e8836578@nixpkgs.nixlore.dev>
-In-Reply-To: <313851@nixpkgs.nixlore.dev>
-References: <313851@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_teller_1.5.6_=E2=86=92_2.0.7?=
+Date: Thu, 23 May 2024 02:33:22 +0000
+Message-ID: <313852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313851/commits/12b9e8836578dbad20cf854ed39b6542f69ef4af
-X-GitHub-Login: QuarterHeaven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313852
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/wolfram-engine/l10ns.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+- Package name: teller
+- Latest released version: [2.0.7](https://github.com/tellerops/teller/releases/tag/v2.0.7)
 
-diff --git a/pkgs/applications/science/math/wolfram-engine/l10ns.nix b/pkgs/applications/science/math/wolfram-engine/l10ns.nix
-index ae1886bae154..8c3e9c5cc239 100644
---- a/pkgs/applications/science/math/wolfram-engine/l10ns.nix
-+++ b/pkgs/applications/science/math/wolfram-engine/l10ns.nix
-@@ -7,6 +7,13 @@
- let allVersions = with lib; flip map
-   # N.B. Versions in this list should be ordered from newest to oldest.
-   [
-+    {
-+      version = "14.0.0";
-+      lang = "en";
-+      language = "English";
-+      sha256 = "19e87e5dfa6a1b3f822a8f4ffb53aab1b5bd6f016607b2eb29c63a03406d2cda";
-+      installer = "WolframEngine_14.0.0_LINUX.sh";
-+    }
-     {
-       version = "13.3.0";
-       lang = "en";
+- Current version on the unstable channel: 1.5.6
+- Current version on the stable/release channel: 1.5.6
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@wahtique
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313852

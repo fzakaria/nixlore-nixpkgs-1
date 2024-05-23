@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckstation: 0.1-6292 -> 0.1-6658
-Date: Thu, 23 May 2024 06:26:15 +0000
-Message-ID: <309064.c2126326425@nixpkgs.nixlore.dev>
-In-Reply-To: <309064@nixpkgs.nixlore.dev>
-References: <309064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ideamaker: init at 4.3.3
+Date: Thu, 23 May 2024 06:42:11 +0000
+Message-ID: <309130.r2072994033@nixpkgs.nixlore.dev>
+In-Reply-To: <309130@nixpkgs.nixlore.dev>
+References: <309130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309064#issuecomment-2126326425
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309130#pullrequestreview-2072994033
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Who added that "Check that Nix files are formatted" without telling it to everyone???
+Approved.
 
-Where?
+Diff LGTM
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.faraday-agent-parameters-types: 1.5.1 -> 1.6.0, python312Packages.faraday-plugins: 1.17.0 -> 1.18.0
-Date: Thu, 23 May 2024 19:42:27 +0000
-Message-ID: <314008.c2127898786@nixpkgs.nixlore.dev>
-In-Reply-To: <314008@nixpkgs.nixlore.dev>
-References: <314008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aiosasl: fix broken tests on Python 3.12
+Date: Thu, 23 May 2024 19:42:47 +0000
+Message-ID: <313944.merged.1716493367@nixpkgs.nixlore.dev>
+In-Reply-To: <313944@nixpkgs.nixlore.dev>
+References: <313944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314008#issuecomment-2127898786
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313944
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314075
+Merged into master as fc538a5ed9ab7b5fd17e2ad3f86f69018aec7214.

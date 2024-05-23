@@ -1,51 +1,139 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: run JS test suite as part of the checks
-Date: Thu, 23 May 2024 13:17:41 +0000
-Message-ID: <313982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: run JS test suite as part of the checks
+Date: Thu, 23 May 2024 13:17:42 +0000
+Message-ID: <313982.patch.b26563aae2a1@nixpkgs.nixlore.dev>
+In-Reply-To: <313982@nixpkgs.nixlore.dev>
+References: <313982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982/commits/b26563aae2a1fce011ac52e28ff23a460866e82f
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I noticed the JS test suite of Node.js wasn't run as part of the check phase, so I spent some time making it work. I've opened https://github.com/nodejs/node/pull/53105 and https://github.com/nodejs/node/pull/53104 to land the fixes upstream.
-
-I've only the changes with `nix-build -A nodejs-slim_20`. I think there are some improvements that could be made (e.g. currently the list of skip tests is shared for all versions, it would probably make more sense to have per-version specific lists instead).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/nodejs.nix        | 10 ++++++--
+ .../web/nodejs/use-correct-env-in-tests.patch | 24 +++++++++++++++++++
+ pkgs/development/web/nodejs/v18.nix           |  7 +++++-
+ pkgs/development/web/nodejs/v20.nix           |  7 +++++-
+ pkgs/development/web/nodejs/v22.nix           |  7 +++++-
+ 5 files changed, 50 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/web/nodejs/use-correct-env-in-tests.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313982
-base-commit: a21afc1d92e0361bb52b8fae4954c6110ab87c21
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 91038467914d..6f6fb4718c81 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -137,10 +137,16 @@ let
+       "build-node-api-tests"
+       "tooltest"
+       "cctest"
++      "test-ci-js"
+     ];
+ 
+-    # Do not create __pycache__ when running tests.
+-    checkFlags = [ "PYTHONDONTWRITEBYTECODE=1" ];
++    checkFlags = [
++      # Do not create __pycache__ when running tests.
++      "PYTHONDONTWRITEBYTECODE=1"
++      "FLAKY_TESTS=skip"
++      # Skip some tests that are not passing in this context
++      "CI_SKIP_TESTS=test-setproctitle,test-tls-cli-max-version-1.3,test-tls-client-auth,test-child-process-exec-env,test-fs-write-stream-eagain,test-tls-sni-option,test-https-foafssl,test-child-process-uid-gid,test-process-euid-egid,test-process-initgroups,test-process-uid-gid,test-process-setgroups"
++    ];
+ 
+     postInstall = ''
+       HOST_PATH=$out/bin patchShebangs --host $out
+diff --git a/pkgs/development/web/nodejs/use-correct-env-in-tests.patch b/pkgs/development/web/nodejs/use-correct-env-in-tests.patch
+new file mode 100644
+index 000000000000..d2fda8d2cead
+--- /dev/null
++++ b/pkgs/development/web/nodejs/use-correct-env-in-tests.patch
+@@ -0,0 +1,24 @@
++`/usr/bin/env` is not available.
++
++--- old/test/common/assertSnapshot.js
+++++ new/test/common/assertSnapshot.js
++@@ -81,2 +81,2 @@ async function spawnAndAssert(filename, transform = (x) => x, { tty = false, ...
++-  const executable = tty ? 'tools/pseudo-tty.py' : process.execPath;
++-  const args = tty ? [process.execPath, ...flags, filename] : [...flags, filename];
+++  const executable = tty ? 'python3' : process.execPath;
+++  const args = tty ? ['tools/pseudo-tty.py', process.execPath, ...flags, filename] : [...flags, filename];
++--- old/test/parallel/test-child-process-default-options.js
+++++ new/test/parallel/test-child-process-default-options.js
++@@ -35 +35 @@ if (isWindows) {
++-  child = spawn('/usr/bin/env', [], {});
+++  child = spawn('env', [], {});
++--- old/test/parallel/test-child-process-env.js
+++++ new/test/parallel/test-child-process-env.js
++@@ -51 +51 @@ if (isWindows) {
++-  child = spawn('/usr/bin/env', [], { env });
+++  child = spawn('env', [], { env });
++--- old/test/parallel/test-child-process-exec-env.js
+++++ new/test/parallel/test-child-process-exec-env.js
++@@ -47 +47 @@ if (!isWindows) {
++-  child = exec('/usr/bin/env', { env: { 'HELLO': 'WORLD' } }, after);
+++  child = exec('env', { env: { 'HELLO': 'WORLD' } }, after);
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 6b3ca7635e43..7f80e2070f38 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python3, enableNpm ? true }:
++{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python3, fetchpatch2, enableNpm ? true }:
+ 
+ let
+   # Clang 16+ cannot build Node v18 due to -Wenum-constexpr-conversion errors.
+@@ -27,5 +27,10 @@ buildNodejs {
+     ./revert-arm64-pointer-auth.patch
+     ./node-npm-build-npm-package-logic.patch
+     ./trap-handler-backport.patch
++    ./use-correct-env-in-tests.patch
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
++      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
++    })
+   ];
+ }
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index b716f9bdd1ed..b72018290a07 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, openssl, python3, enableNpm ? true }:
++{ callPackage, fetchpatch2, openssl, python3, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -15,5 +15,10 @@ buildNodejs {
+     ./disable-darwin-v8-system-instrumentation-node19.patch
+     ./bypass-darwin-xcrun-node16.patch
+     ./node-npm-build-npm-package-logic.patch
++    ./use-correct-env-in-tests.patch
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
++      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
++    })
+   ];
+ }
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 676ef1c7e545..5a2dc68ad16e 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, openssl, python3, enableNpm ? true }:
++{ callPackage, fetchpatch2, openssl, python3, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -14,5 +14,10 @@ buildNodejs {
+     ./disable-darwin-v8-system-instrumentation-node19.patch
+     ./bypass-darwin-xcrun-node16.patch
+     ./node-npm-build-npm-package-logic.patch
++    ./use-correct-env-in-tests.patch
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
++      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
++    })
+   ];
+ }

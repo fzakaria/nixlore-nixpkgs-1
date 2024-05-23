@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_27: init at 27.0
-Date: Thu, 23 May 2024 15:11:44 +0000
-Message-ID: <314011.c2127389626@nixpkgs.nixlore.dev>
-In-Reply-To: <314011@nixpkgs.nixlore.dev>
-References: <314011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: run JS test suite as part of the checks
+Date: Thu, 23 May 2024 15:13:05 +0000
+Message-ID: <313982.c2127392487@nixpkgs.nixlore.dev>
+In-Reply-To: <313982@nixpkgs.nixlore.dev>
+References: <313982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314011#issuecomment-2127389626
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982#issuecomment-2127392487
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314011` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Diff looks good, but this should go to `staging` rather than straight to master since it causes a lot of rebuilds. See the [contributing docs section](https://github.com/NixOS/nixpkgs/blob/ac5cb0b650c56e0ca4e7427d5db221c11bd7190c/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) for how (just changing the target branch will notify a bunch of unrelated people due to github weirdness).
 
-  1 package built:
-
-- protobuf_27
+The commit metadata also seems wrong, check your Git `user.name` and `user.email` and use `git commit --amend --reset-author` to fix that.

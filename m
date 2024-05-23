@@ -1,19 +1,19 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add aduh95
-Date: Thu, 23 May 2024 15:01:47 +0000
-Message-ID: <314017.r2074253464@nixpkgs.nixlore.dev>
-In-Reply-To: <314017@nixpkgs.nixlore.dev>
-References: <314017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.svgelements: fix tests
+Date: Thu, 23 May 2024 15:05:23 +0000
+Message-ID: <314018.r2074263722@nixpkgs.nixlore.dev>
+In-Reply-To: <314018@nixpkgs.nixlore.dev>
+References: <314018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314017#pullrequestreview-2074253464
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314018#pullrequestreview-2074263722
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-looks good other than the syntax error!
+Thank you! Looks good.
 
-EDIT: and the commit metadata is wrong, check that you have `user.name` and `user.email` set correctly in Git and run `git commit --amend --reset-author`
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

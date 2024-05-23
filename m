@@ -1,37 +1,15 @@
-From: "Laurent Arnoud" <laurent.arnoud@platform.sh>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] platformsh: add postInstallCheck
-Date: Thu, 23 May 2024 13:01:41 +0000
-Message-ID: <313979.patch.4ce8fa57dfd7@nixpkgs.nixlore.dev>
-In-Reply-To: <313979@nixpkgs.nixlore.dev>
-References: <313979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.13.1 -> 2.13.2
+Date: Thu, 23 May 2024 13:03:25 +0000
+Message-ID: <313965.c2127054618@nixpkgs.nixlore.dev>
+In-Reply-To: <313965@nixpkgs.nixlore.dev>
+References: <313965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313979/commits/4ce8fa57dfd7d61edd61b08d137bcdaff96c308f
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313965#issuecomment-2127054618
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-avoid regression fixed on https://github.com/NixOS/nixpkgs/pull/312610
-package name is platformsh but main program is `platform`
----
- pkgs/by-name/pl/platformsh/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/pl/platformsh/package.nix b/pkgs/by-name/pl/platformsh/package.nix
-index 6bf7a9a9c9b4..3b0d70e2d75e 100644
---- a/pkgs/by-name/pl/platformsh/package.nix
-+++ b/pkgs/by-name/pl/platformsh/package.nix
-@@ -50,6 +50,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  doInstallCheck = true;
-+
-+  postInstallCheck = ''
-+    stat "''${!outputBin}/bin/${finalAttrs.meta.mainProgram}"
-+  '';
-+
-   passthru = {
-     tests.version = testers.testVersion {
-       inherit (finalAttrs) version;
+We're on 2.13.1, need to update commit message.

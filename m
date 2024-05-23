@@ -1,15 +1,17 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] build-support/php: init `buildComposerProject2` and `mkComposerRepository2`
-Date: Thu, 23 May 2024 12:35:15 +0000
-Message-ID: <308059.c2126998920@nixpkgs.nixlore.dev>
-In-Reply-To: <308059@nixpkgs.nixlore.dev>
-References: <308059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.truststore: 0.8.0 -> 0.9.1
+Date: Thu, 23 May 2024 15:37:07 +0000
+Message-ID: <308060.r2074354795@nixpkgs.nixlore.dev>
+In-Reply-To: <308060@nixpkgs.nixlore.dev>
+References: <308060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308059#issuecomment-2126998920
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308060#pullrequestreview-2074354795
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah then I misunderstood it. That makes sense then!
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

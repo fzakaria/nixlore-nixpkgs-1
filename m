@@ -1,19 +1,15 @@
-From: "NukaDuka" <NukaDuka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/proxmox-image: qemu 7.2.1 -> 8.1.5, add cloud-init
-Date: Thu, 23 May 2024 08:30:17 +0000
-Message-ID: <307287.r2073247023@nixpkgs.nixlore.dev>
-In-Reply-To: <307287@nixpkgs.nixlore.dev>
-References: <307287@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/bitwarden-directory-connector-cli:_add_de?= =?utf-8?q?pendsOn_network-online=E2=80=A6?=
+Date: Thu, 23 May 2024 18:47:06 +0000
+Message-ID: <307499.merged.1716490026@nixpkgs.nixlore.dev>
+In-Reply-To: <307499@nixpkgs.nixlore.dev>
+References: <307499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307287#pullrequestreview-2073247023
-X-GitHub-Login: NukaDuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307499
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: NukaDuka <NukaDuka@users.noreply.github.com>
+Merged into master as d836a3e678084140b951392a4e2d76f92cd97ff1.

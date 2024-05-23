@@ -1,88 +1,82 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.4.4 -> 0.4.5
-Date: Thu, 23 May 2024 06:21:07 +0000
-Message-ID: <313870.c2126320617@nixpkgs.nixlore.dev>
-In-Reply-To: <313870@nixpkgs.nixlore.dev>
-References: <313870@nixpkgs.nixlore.dev>
+Subject: Plex: access to media libraries not working anymore
+Date: Thu, 23 May 2024 06:21:55 +0000
+Message-ID: <313879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313870#issuecomment-2126320617
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313879
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313870` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+I updated nixos-unstable yesterday and now I get error from the front end, that all media files are unavailable.
 
-  2 packages marked as broken and skipped:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Setup plex
+2. Setup some media library
+3. journalctl will tell that plex can't access files:
 
-- khoj
-- khoj.dist
+```
+May 23 05:29:26 servi PlexMediaServer[53327]: Couldn't check for the existence of file "/home/plex/Movies/.grab": boost::filesystem::status: Permission denied [system:13]: "/home/plex/Movies/.grab"
+```
 
-  4 packages failed to build:
+### Expected behavior
+Before updateing nixos-unstable it worked fine. Now it doesn't. Reverting back to previous generation (from beginning of may) also makes it work fine.
 
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
+### Additional context
+By default I set ownership to plex:users of the `/home/plex/` folder and files. Folders have 0755 permissions, files have 0644.
 
-  58 packages built:
+I tried also adjusting the group to `plex` with same result.
 
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- maigret
-- maigret.dist
-- nbqa
-- nbqa.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- sasview
-- sasview.dist
-- shell-gpt
-- shell-gpt.dist
-- vunnel
-- vunnel.dist
+I also tried ACLs
+
+```
+getfacl /home/plex/Movies
+getfacl: Removing leading '/' from absolute path names
+# file: home/plex/Movies
+# owner: plex
+# group: users
+user::rwx
+user:plex:rwx
+group::rwx
+group:plex:rwx
+mask::rwx
+other::rwx
+default:user::rwx
+default:user:plex:rwx
+default:group::rwx
+default:group:plex:rwx
+default:mask::rwx
+default:other::rwx
+```
+
+None of this helped.
+
+I reverted now back to an older generation and it works fine again.
+
+
+
+### Notify maintainers
+@badmutex @Forkk @thoughtpolice @MayNiklas 
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.git.07ea48392271`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313879

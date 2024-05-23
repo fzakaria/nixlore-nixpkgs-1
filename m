@@ -1,45 +1,25 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "clebs" <clebs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-mail: 0.8.0 -> 0.8.1
-Date: Thu, 23 May 2024 16:56:14 +0000
-Message-ID: <314036.patch.72d5d19b5789@nixpkgs.nixlore.dev>
-In-Reply-To: <314036@nixpkgs.nixlore.dev>
-References: <314036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.11] fluent-bit: 2.2.0 -> 2.2.3
+Date: Thu, 23 May 2024 17:00:07 +0000
+Message-ID: <313994.c2127646898@nixpkgs.nixlore.dev>
+In-Reply-To: <313994@nixpkgs.nixlore.dev>
+References: <313994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314036/commits/72d5d19b5789b5dd92c31fbe4cf6dd26704f62db
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313994#issuecomment-2127646898
+X-GitHub-Login: clebs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-mail/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `aarch64-linux`
+  Result of `nixpkgs-review pr 313994` run on `aarch64-linux`
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index 8fb02098f0b5..d021afe01f64 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -22,7 +22,7 @@ let
-   # See upstream issue for rocksdb 9.X support
-   # https://github.com/stalwartlabs/mail-server/issues/407
-   rocksdb = rocksdb_8_11;
--  version = "0.8.0";
-+  version = "0.8.1";
- in
- rustPlatform.buildRustPackage {
-   pname = "stalwart-mail";
-@@ -32,11 +32,11 @@ rustPlatform.buildRustPackage {
-     owner = "stalwartlabs";
-     repo = "mail-server";
-     rev = "v${version}";
--    hash = "sha256-V6Gl59938AplFW7pbrbGWB42+zRQBEaTUSW0+TMBo8I=";
-+    hash = "sha256-al2+/+HPbjJ30rju2ih/yFZgmTdO2bQ6jDv+dtoIqsc=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-LWA08GNCrDlSwcSAlAi58OkoLs41fL6J5DPCsacozsM=";
-+  cargoHash = "sha256-ek9vPo/M4peDcDkfzjXoKlJ+gFZUiREwNflOKEJNaWQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+     2 packages built
+
+- fluent-bit
+- fluent-bit.dev
+
+- [x] executables tested on `aarch64-linux`

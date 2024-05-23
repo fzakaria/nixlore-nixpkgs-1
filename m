@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-23.11] tailscale: 1.58.2 -> 1.66.4
-Date: Thu, 23 May 2024 12:24:12 +0000
-Message-ID: <313691.c2126977656@nixpkgs.nixlore.dev>
-In-Reply-To: <313691@nixpkgs.nixlore.dev>
-References: <313691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audible-cli: 0.3.1 -> 0.3.2b3
+Date: Thu, 23 May 2024 12:24:42 +0000
+Message-ID: <313970.closed.1716467082@nixpkgs.nixlore.dev>
+In-Reply-To: <313970@nixpkgs.nixlore.dev>
+References: <313970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691#issuecomment-2126977656
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313970
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We also need to backport https://github.com/NixOS/nixpkgs/pull/311176 to fix tailscale ssh or just don't backport the combined binary commit.
-
-Also please review and merge the linked PR.
+Closed without merging.

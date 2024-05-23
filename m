@@ -1,30 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: init at 1.12.3
-Date: Thu, 23 May 2024 10:17:40 +0000
-Message-ID: <313949.c2126742872@nixpkgs.nixlore.dev>
-In-Reply-To: <313949@nixpkgs.nixlore.dev>
-References: <313949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.ena: 2.12.0 -> 2.12.3; general maintenance
+Date: Thu, 23 May 2024 10:22:33 +0000
+Message-ID: <313941.c2126751144@nixpkgs.nixlore.dev>
+In-Reply-To: <313941@nixpkgs.nixlore.dev>
+References: <313941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313949#issuecomment-2126742872
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313941#issuecomment-2126751144
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails with:
-```
-Installing dependencies
-npm ERR! code ENOTCACHED
-npm ERR! request to https://registry.npmjs.org/yocto-queue failed: cache mode is 'only-if-cached' but no cached response is available.
+Result of `nixpkgs-review pr 313941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-npm ERR! Log files were not written due to an error writing to the directory: /nix/store/5k05wfrrcwzw8ckrhyr7f3dgsykps7da-basedpyright-1.12.3-npm-deps/_logs
-npm ERR! You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
+  22 packages built:
 
-ERROR: npm failed to install dependencies
-
-Here are a few things you can try, depending on the error:
-1. Set `makeCacheWritable = true`
-  Note that this won't help if npm is complaining about not being able to write to the logs directory -- look above that for the actual error.
-2. Set `npmFlags = [ "--legacy-peer-deps" ]`
-```
+- linuxKernel.packages.linux_4_19.ena
+- linuxKernel.packages.linux_4_19_hardened.ena
+- linuxKernel.packages.linux_5_10.ena
+- linuxKernel.packages.linux_5_10_hardened.ena
+- linuxKernel.packages.linux_5_15.ena
+- linuxKernel.packages.linux_5_15_hardened.ena
+- linuxKernel.packages.linux_5_4.ena
+- linuxKernel.packages.linux_5_4_hardened.ena
+- linuxKernel.packages.linux_6_1.ena
+- linuxKernel.packages.linux_6_1_hardened.ena
+- linuxKernel.packages.linux_6_6.ena
+- linuxKernel.packages.linux_hardened.ena (linuxKernel.packages.linux_6_6_hardened.ena)
+- linuxKernel.packages.linux_6_8.ena
+- linuxKernel.packages.linux_6_8_hardened.ena
+- linuxKernel.packages.linux_6_9.ena
+- linuxKernel.packages.linux_6_9_hardened.ena
+- linuxKernel.packages.linux_latest_libre.ena
+- linuxKernel.packages.linux_libre.ena
+- linuxKernel.packages.linux_lqx.ena
+- linuxKernel.packages.linux_xanmod.ena
+- linuxKernel.packages.linux_xanmod_latest.ena (linuxKernel.packages.linux_xanmod_stable.ena)
+- linuxKernel.packages.linux_zen.ena

@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-monitor-config: init at 0-unstable-2023-09-26
-Date: Thu, 23 May 2024 15:09:26 +0000
-Message-ID: <313993.c2127384429@nixpkgs.nixlore.dev>
-In-Reply-To: <313993@nixpkgs.nixlore.dev>
-References: <313993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_27: init at 27.0
+Date: Thu, 23 May 2024 15:11:44 +0000
+Message-ID: <314011.c2127389626@nixpkgs.nixlore.dev>
+In-Reply-To: <314011@nixpkgs.nixlore.dev>
+References: <314011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313993#issuecomment-2127384429
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314011#issuecomment-2127389626
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there is also https://github.com/NixOS/nixpkgs/pull/290444
+Result of `nixpkgs-review pr 314011` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- protobuf_27

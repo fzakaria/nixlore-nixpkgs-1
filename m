@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.80.0 -> 2.80.2
-Date: Thu, 23 May 2024 18:03:44 +0000
-Message-ID: <309952.c2127753095@nixpkgs.nixlore.dev>
-In-Reply-To: <309952@nixpkgs.nixlore.dev>
-References: <309952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
+Date: Thu, 23 May 2024 18:28:57 +0000
+Message-ID: <309585.c2127792457@nixpkgs.nixlore.dev>
+In-Reply-To: <309585@nixpkgs.nixlore.dev>
+References: <309585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309952#issuecomment-2127753095
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#issuecomment-2127792457
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/314043
+Looks like your suggestion fails the documentation CI (and not just the CI, my system config errors too), apparently option descriptions can't rely on config/pkgs.

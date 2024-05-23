@@ -1,17 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] meson: replace hardcoded python command
-Date: Thu, 23 May 2024 20:09:08 +0000
-Message-ID: <313977.r2074903755@nixpkgs.nixlore.dev>
-In-Reply-To: <313977@nixpkgs.nixlore.dev>
-References: <313977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.13.1 -> 2.13.2
+Date: Thu, 23 May 2024 20:15:57 +0000
+Message-ID: <313965.c2127947657@nixpkgs.nixlore.dev>
+In-Reply-To: <313965@nixpkgs.nixlore.dev>
+References: <313965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977#pullrequestreview-2074903755
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313965#issuecomment-2127947657
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tie <tie@users.noreply.github.com>
+forgot that when doing the rebase

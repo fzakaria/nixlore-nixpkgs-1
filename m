@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-hl3170cdw: init at 1.1.4-0
-Date: Wed, 22 May 2024 16:18:12 +0000
-Message-ID: <305014.r2071753671@nixpkgs.nixlore.dev>
-In-Reply-To: <305014@nixpkgs.nixlore.dev>
-References: <305014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] nodejs: make buildNpmPackage git dep lockfile fixup fail gracefully when no lockfile exists and git deps forced
+Date: Thu, 23 May 2024 08:47:01 +0000
+Message-ID: <304883.c2126565712@nixpkgs.nixlore.dev>
+In-Reply-To: <304883@nixpkgs.nixlore.dev>
+References: <304883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305014#pullrequestreview-2071753671
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304883#issuecomment-2126565712
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff still LGTM
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+@ofBorg eval

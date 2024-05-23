@@ -1,50 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking issue: Removal of uneeded argument
-Date: Thu, 23 May 2024 13:12:12 +0000
-Message-ID: <313981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: add postInstallCheck
+Date: Thu, 23 May 2024 13:12:52 +0000
+Message-ID: <313979.rc1611670591@nixpkgs.nixlore.dev>
+In-Reply-To: <313979.patch.4ce8fa57dfd7@nixpkgs.nixlore.dev>
+References: <313979@nixpkgs.nixlore.dev> <313979.patch.4ce8fa57dfd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313981
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313979#discussion_r1611670591
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/by-name/pl/platformsh/package.nix b/pkgs/by-name/pl/platformsh/package.nix
+> @@ -50,6 +50,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  doInstallCheck = true;
+> +
+> +  postInstallCheck = ''
+> +    stat "''${!outputBin}/bin/${finalAttrs.meta.mainProgram}"
 
-There are many unneeded argument that lies around due to the update/refactor made over the years.
-Let's try to clean this up!
-
-- `fetchpatch`: `397`
-- `fetchurl`: `81`
-- `fetchFromGitHub`: `64`
-- `fetchgit`: `16`
-- `fetchPypi`: `13`
-- `fetchFromGitLab`: `9`
-- `fetchNuGet`: `5`
-- `fetchsvn`: `2`
-
-I will break these down to chunk of 100 than a hundred file, to make the pr review process easier
-
-### Steps to reproduce
-
-```
-nix run nixpkgs#deadnix -- . -o json | grep 'Unused lambda pattern:'
-```
-
-## Technical details
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240521.5710852`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos-23.05"`
- - channels(sigmanificient): `""`
- - nixpkgs: `/nix/store/qzjidyx3fip413vg7by6ibl22lwizc68-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/313981
+The tester in passthru should be enough as it does kinda --version on that expected binary

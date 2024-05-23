@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] pleroma: 2.6.2 -> 2.6.3
-Date: Thu, 23 May 2024 09:45:09 +0000
-Message-ID: <313943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pleroma: 2.6.2 -> 2.6.3
+Date: Thu, 23 May 2024 09:45:10 +0000
+Message-ID: <313943.patch.555d4451fc54@nixpkgs.nixlore.dev>
+In-Reply-To: <313943@nixpkgs.nixlore.dev>
+References: <313943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313943/commits/555d4451fc54e14f5b792cbdb652ca7052000be3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #313800.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://pleroma.social/announcements/2024/05/22/pleroma-security-release-2.6.3/
+(cherry picked from commit 8028253b54c4af722a409397bdbbb6e6e4063d59)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/313943
-base-commit: f750e84bf11870aaed028567ff95880eaed25417
+ pkgs/servers/pleroma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
+index 4f695b400893..15382071602f 100644
+--- a/pkgs/servers/pleroma/default.nix
++++ b/pkgs/servers/pleroma/default.nix
+@@ -7,14 +7,14 @@
+ 
+ beamPackages.mixRelease rec {
+   pname = "pleroma";
+-  version = "2.6.2";
++  version = "2.6.3";
+ 
+   src = fetchFromGitLab {
+     domain = "git.pleroma.social";
+     owner = "pleroma";
+     repo = "pleroma";
+     rev = "v${version}";
+-    sha256 = "sha256-KVB6e/B6DJbylpfR8QTZJ1GOJrAqF6shqoU/zIndi1U=";
++    sha256 = "sha256-ZiupcCu6ES/G9rsdNo5+JXOIPhb4CHT2YhKThWiLisw=";
+   };
+ 
+   patches = [

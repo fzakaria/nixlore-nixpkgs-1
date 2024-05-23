@@ -1,43 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-web: 10.9.1 -> 10.9.2
-Date: Thu, 23 May 2024 05:45:21 +0000
-Message-ID: <313865.patch.7b46ae0078bf@nixpkgs.nixlore.dev>
-In-Reply-To: <313865@nixpkgs.nixlore.dev>
-References: <313865@nixpkgs.nixlore.dev>
+Subject: Package request: EveBox
+Date: Thu, 23 May 2024 05:46:38 +0000
+Message-ID: <313866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313865/commits/7b46ae0078bfac50c4fbbf56ca64c8b94564f2c6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313866
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10813396d3c0fb2b08db2d51ccaf51c479d53fb6)
----
- pkgs/servers/jellyfin/web.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
-index a2437af14ee4..73bae649e834 100644
---- a/pkgs/servers/jellyfin/web.nix
-+++ b/pkgs/servers/jellyfin/web.nix
-@@ -26,16 +26,16 @@ let
- in
- buildNpmPackage' rec {
-   pname = "jellyfin-web";
--  version = "10.9.1";
-+  version = "10.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-web";
-     rev = "v${version}";
--    hash = "sha256-KkPZ8OvGN/0gdoSVh9q0qEilae3tccgHRQQvrTsvycA=";
-+    hash = "sha256-0MBVcMajRk+CR0nZ8Dtd3Mg4tKdLiHGs3AhI8BEqZyE=";
-   };
- 
--  npmDepsHash = "sha256-LmbygyCYSp0gtjU2pNCV17WEyEoaIzPs7H9UoMFV+PU=";
-+  npmDepsHash = "sha256-aN+EXHRXez26oS4Ad1d9HSBkwVKnvYQMJvJVypDCk+0=";
- 
-   npmBuildScript = [ "build:production" ];
- 
+EveBox is a Suricata alert and event management tool for the Suricata IDS/NSM Engine.
+
+**Metadata**
+
+* homepage URL: https://evebox.org/
+* source URL: https://github.com/jasonish/evebox
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313866

@@ -1,13 +1,13 @@
-From: "malteneuss" <malteneuss@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add nextjs ollama llm UI frontend for Ollama
-Date: Thu, 23 May 2024 21:50:26 +0000
-Message-ID: <313146.rc1612353113@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 21:53:18 +0000
+Message-ID: <313146.rc1612356350@nixpkgs.nixlore.dev>
 In-Reply-To: <313146.rc1612342126@nixpkgs.nixlore.dev>
 References: <313146@nixpkgs.nixlore.dev> <313146.rc1612342126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313146#discussion_r1612353113
-X-GitHub-Login: malteneuss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313146#discussion_r1612356350
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +buildNpmPackage {
 
-Done. Although i have no clue how that value is used or can/should be tested. Can you recommend a checklist/guide on all the things people should think about to avoid this back-and-forth?
+No I don't but it would be super great to do. Thanks for your patience and for all the changes, I don't have anything else to add here.

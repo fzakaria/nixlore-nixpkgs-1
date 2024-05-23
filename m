@@ -1,15 +1,24 @@
-From: "matj1" <matj1@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure:OpenLP
-Date: Thu, 23 May 2024 14:15:48 +0000
-Message-ID: <296477.c2127238761@nixpkgs.nixlore.dev>
-In-Reply-To: <296477@nixpkgs.nixlore.dev>
-References: <296477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.15.1 -> 8.15.2
+Date: Thu, 23 May 2024 15:19:15 +0000
+Message-ID: <296536.c2127406915@nixpkgs.nixlore.dev>
+In-Reply-To: <296536@nixpkgs.nixlore.dev>
+References: <296536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296477#issuecomment-2127238761
-X-GitHub-Login: matj1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296536#issuecomment-2127406915
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems independent of version OpenLP's version because it is a failure of an other package. So how would you fix this?
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-296536-to-release-23.11 origin/release-23.11
+cd .worktree/backport-296536-to-release-23.11
+git switch --create backport-296536-to-release-23.11
+git cherry-pick -x e588cd4ec273d4081bb2d36d55740668b1677902
+```

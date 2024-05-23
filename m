@@ -1,49 +1,109 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] iw: 5.19 -> 6.7
-Date: Thu, 23 May 2024 00:04:04 +0000
-Message-ID: <313835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] iw: migrate to by-name
+Date: Thu, 23 May 2024 00:04:05 +0000
+Message-ID: <313835.patch.ea012b09640e@nixpkgs.nixlore.dev>
+In-Reply-To: <313835@nixpkgs.nixlore.dev>
+References: <313835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313835/commits/ea012b09640eb951b7bdcd3276a8cb8f275a88cf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/275964
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/iw/iw/package.nix        | 31 +++++++++++++++++++++++++++
+ pkgs/os-specific/linux/iw/default.nix | 31 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 31 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/by-name/iw/iw/package.nix
+ delete mode 100644 pkgs/os-specific/linux/iw/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/313835
-base-commit: 06b2dd21c06a753983a26ecfee51e8662c930ec7
+diff --git a/pkgs/by-name/iw/iw/package.nix b/pkgs/by-name/iw/iw/package.nix
+new file mode 100644
+index 000000000000..4c1d94f02e6b
+--- /dev/null
++++ b/pkgs/by-name/iw/iw/package.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchurl, pkg-config, libnl }:
++
++stdenv.mkDerivation rec {
++  pname = "iw";
++  version = "5.19";
++
++  src = fetchurl {
++    url = "https://www.kernel.org/pub/software/network/${pname}/${pname}-${version}.tar.xz";
++    sha256 = "sha256-8We76UfdU7uevAwdzvXbatc6wdYITyxvk3bFw2DMTU4=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ libnl ];
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  meta = {
++    description = "Tool to use nl80211";
++    mainProgram = "iw";
++    longDescription = ''
++      iw is a new nl80211 based CLI configuration utility for wireless devices.
++      It supports all new drivers that have been added to the kernel recently.
++      The old tool iwconfig, which uses Wireless Extensions interface, is
++      deprecated and it's strongly recommended to switch to iw and nl80211.
++    '';
++    homepage = "https://wireless.wiki.kernel.org/en/users/Documentation/iw";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ viric primeos ];
++    platforms = with lib.platforms; linux;
++  };
++}
+diff --git a/pkgs/os-specific/linux/iw/default.nix b/pkgs/os-specific/linux/iw/default.nix
+deleted file mode 100644
+index 4c1d94f02e6b..000000000000
+--- a/pkgs/os-specific/linux/iw/default.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, libnl }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "iw";
+-  version = "5.19";
+-
+-  src = fetchurl {
+-    url = "https://www.kernel.org/pub/software/network/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-8We76UfdU7uevAwdzvXbatc6wdYITyxvk3bFw2DMTU4=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libnl ];
+-
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+-
+-  meta = {
+-    description = "Tool to use nl80211";
+-    mainProgram = "iw";
+-    longDescription = ''
+-      iw is a new nl80211 based CLI configuration utility for wireless devices.
+-      It supports all new drivers that have been added to the kernel recently.
+-      The old tool iwconfig, which uses Wireless Extensions interface, is
+-      deprecated and it's strongly recommended to switch to iw and nl80211.
+-    '';
+-    homepage = "https://wireless.wiki.kernel.org/en/users/Documentation/iw";
+-    license = lib.licenses.isc;
+-    maintainers = with lib.maintainers; [ viric primeos ];
+-    platforms = with lib.platforms; linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ac2f98ab11d..3da3940b9e52 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27190,8 +27190,6 @@ with pkgs;
+ 
+   itpp = callPackage ../development/libraries/science/math/itpp { };
+ 
+-  iw = callPackage ../os-specific/linux/iw { };
+-
+   iwd = callPackage ../os-specific/linux/iwd { };
+ 
+   jool-cli = callPackage ../os-specific/linux/jool/cli.nix { };

@@ -1,31 +1,49 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] stalwart-mail: disable tests on aarch64
-Date: Thu, 23 May 2024 12:48:37 +0000
-Message-ID: <313977.patch.aa80dd4fc07b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] mautrix-whatsapp: 0.10.7 -> 0.10.9
+Date: Thu, 23 May 2024 12:48:38 +0000
+Message-ID: <313977.patch.2b68ca0090d8@nixpkgs.nixlore.dev>
 In-Reply-To: <313977@nixpkgs.nixlore.dev>
 References: <313977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/aa80dd4fc07b194e95485ae9ae09a4f4da47e0e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977/commits/2b68ca0090d890516caeb8811f5d33370e1b2861
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-mail/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ChangeLogs:
+* https://github.com/mautrix/whatsapp/releases/tag/v0.10.8
+* https://github.com/mautrix/whatsapp/releases/tag/v0.10.9
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index 642c3823049c..871305321b1e 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -124,6 +124,8 @@ rustPlatform.buildRustPackage {
-     "--skip=backend::sqlite::pool::SqliteConnectionManager::with_init"
-   ];
+Closes #320405
+---
+ pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
+index f7108c69a535..d7bad1c9c79b 100644
+--- a/pkgs/servers/mautrix-whatsapp/default.nix
++++ b/pkgs/servers/mautrix-whatsapp/default.nix
+@@ -2,18 +2,18 @@
  
-+  doCheck = !(stdenv.isLinux && stdenv.isAarch64);
-+
-   passthru = {
-     update-script = nix-update-script { };
-     tests.stalwart-mail = nixosTests.stalwart-mail;
+ buildGoModule rec {
+   pname = "mautrix-whatsapp";
+-  version = "0.10.7";
++  version = "0.10.9";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "whatsapp";
+     rev = "v${version}";
+-    hash = "sha256-GpeMzcWckh8q/Sh9YYV+qAdEvQ1XolhBw6+vgpACU20=";
++    hash = "sha256-iVILI6OGndnxIVmgNcIwHA64tkv9V3OTH3YtrCyeYx4=";
+   };
+ 
+   buildInputs = [ olm ];
+ 
+-  vendorHash = "sha256-XhqrgRCW9HTPaTO9gMqDzEW22h53oprOYPAvMSGbcS4=";
++  vendorHash = "sha256-DpgkSXSLF+U6zIzJ4AF2uTcFWQQYsRgkaUTG9F+bnVk=";
+ 
+   doCheck = false;
+ 

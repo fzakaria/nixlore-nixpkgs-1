@@ -1,24 +1,19 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] meson: replace hardcoded python command
-Date: Thu, 23 May 2024 19:49:09 +0000
-Message-ID: <313977.rc1612226396@nixpkgs.nixlore.dev>
-In-Reply-To: <313977.rc1612199202@nixpkgs.nixlore.dev>
-References: <313977@nixpkgs.nixlore.dev> <313977.rc1612199202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vesktop: add darwin support
+Date: Thu, 23 May 2024 19:51:24 +0000
+Message-ID: <313797.c2127911579@nixpkgs.nixlore.dev>
+In-Reply-To: <313797@nixpkgs.nixlore.dev>
+References: <313797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977#discussion_r1612226396
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313797#issuecomment-2127911579
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-> @@ -118,7 +118,7 @@ python3.pkgs.buildPythonApplication rec {
->      ''test cases/osx/7 bitcode''
->    ])
->    ++ [
-> -    ''HOME="$TMPDIR" python ./run_project_tests.py''
-> +    ''HOME="$TMPDIR" ${python3.interpreter} ./run_project_tests.py''
+> @uncenter do you have `sandbox = true` set in nix.conf? my best guess here is that it can see you have some code signing certs available on your machine but nix can't access them during the build; other than that i'm not sure what's going on
+> 
+> ofborg for example builds this just fine: [logs.ofborg.org/?key=nixos/nixpkgs.313797&attempt_id=a85c9296-0aea-499e-97e2-df30a2959a87](https://logs.ofborg.org/?key=nixos/nixpkgs.313797&attempt_id=a85c9296-0aea-499e-97e2-df30a2959a87)
 
-Ah, that’s in the `checkPhase`, should be fine-ish then, unless someone takes the herculean effort of making `doCheck = true` by default in stdenv instead of always disabling it for build ≠ host case.
-FWIW `python.interpreter` is an alias for `${python}/bin/${executable}`, so I *think* using `executable` would be better, assuming that `python` is already in PATH/nativeBuildInputs. Otherwise LGTM 👍
+Yeah I do have sandboxing on. Should I disable it? Not sure how to fix.

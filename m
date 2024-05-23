@@ -1,63 +1,80 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.eio_*: inherit patches from eio
-Date: Thu, 23 May 2024 09:21:17 +0000
-Message-ID: <313939.patch.37a8c87c32ba@nixpkgs.nixlore.dev>
-In-Reply-To: <313939@nixpkgs.nixlore.dev>
-References: <313939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.aioquic: 0.9.25 -> 1.0.0
+Date: Thu, 23 May 2024 09:28:37 +0000
+Message-ID: <313909.c2126650182@nixpkgs.nixlore.dev>
+In-Reply-To: <313909@nixpkgs.nixlore.dev>
+References: <313909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313939/commits/37a8c87c32baf32f9037d3f992f6256fbdf5918e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313909#issuecomment-2126650182
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we're inheriting src from eio to use the same source tree, it makes
-sense to inherit patches as well.  Currently we don't apply patches to
-eio, but this is useful for overlays, and will help avoid a potential
-oversight if we do need a patch in future.
----
- pkgs/development/ocaml-modules/eio/linux.nix | 2 +-
- pkgs/development/ocaml-modules/eio/main.nix  | 2 +-
- pkgs/development/ocaml-modules/eio/posix.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 313909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/eio/linux.nix b/pkgs/development/ocaml-modules/eio/linux.nix
-index b376f709794a..f6ed30d4e80d 100644
---- a/pkgs/development/ocaml-modules/eio/linux.nix
-+++ b/pkgs/development/ocaml-modules/eio/linux.nix
-@@ -7,7 +7,7 @@
- 
- buildDunePackage {
-   pname = "eio_linux";
--  inherit (eio) meta src version;
-+  inherit (eio) meta src patches version;
- 
-   minimalOCamlVersion = "5.0";
- 
-diff --git a/pkgs/development/ocaml-modules/eio/main.nix b/pkgs/development/ocaml-modules/eio/main.nix
-index 410e53551275..a65b27b8db41 100644
---- a/pkgs/development/ocaml-modules/eio/main.nix
-+++ b/pkgs/development/ocaml-modules/eio/main.nix
-@@ -8,7 +8,7 @@
- 
- buildDunePackage {
-   pname = "eio_main";
--  inherit (eio) meta src version;
-+  inherit (eio) meta src patches version;
- 
-   minimalOCamlVersion = "5.0";
- 
-diff --git a/pkgs/development/ocaml-modules/eio/posix.nix b/pkgs/development/ocaml-modules/eio/posix.nix
-index cba34a0d6389..c18cdd506141 100644
---- a/pkgs/development/ocaml-modules/eio/posix.nix
-+++ b/pkgs/development/ocaml-modules/eio/posix.nix
-@@ -10,7 +10,7 @@
- 
- buildDunePackage {
-   pname = "eio_posix";
--  inherit (eio) meta src version;
-+  inherit (eio) meta src patches version;
- 
-   minimalOCamlVersion = "5.0";
- 
+  62 packages built:
+
+- dyndnsc
+- dyndnsc.dist
+- mitmproxy (python311Packages.mitmproxy)
+- mitmproxy.dist (python311Packages.mitmproxy.dist)
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
+- python311Packages.aiocache
+- python311Packages.aiocache.dist
+- python311Packages.aioquic
+- python311Packages.aioquic.dist
+- python311Packages.cloudevents
+- python311Packages.cloudevents.dist
+- python311Packages.elastic-apm
+- python311Packages.elastic-apm.dist
+- python311Packages.entrance
+- python311Packages.entrance-with-router-features
+- python311Packages.entrance-with-router-features.dist
+- python311Packages.entrance.dist
+- python311Packages.json-logging
+- python311Packages.json-logging.dist
+- python311Packages.kserve
+- python311Packages.kserve.dist
+- python311Packages.sanic
+- python311Packages.sanic-auth
+- python311Packages.sanic-auth.dist
+- python311Packages.sanic-testing
+- python311Packages.sanic-testing.dist
+- python311Packages.sanic-testing.testsout
+- python311Packages.sanic.dist
+- python311Packages.slack-bolt
+- python311Packages.slack-bolt.dist
+- python311Packages.strawberry-graphql
+- python311Packages.strawberry-graphql.dist
+- python312Packages.aiocache
+- python312Packages.aiocache.dist
+- python312Packages.aioquic
+- python312Packages.aioquic.dist
+- python312Packages.cloudevents
+- python312Packages.cloudevents.dist
+- python312Packages.elastic-apm
+- python312Packages.elastic-apm.dist
+- python312Packages.entrance
+- python312Packages.entrance-with-router-features
+- python312Packages.entrance-with-router-features.dist
+- python312Packages.entrance.dist
+- python312Packages.json-logging
+- python312Packages.json-logging.dist
+- python312Packages.mitmproxy
+- python312Packages.mitmproxy.dist
+- python312Packages.sanic
+- python312Packages.sanic-auth
+- python312Packages.sanic-auth.dist
+- python312Packages.sanic-testing
+- python312Packages.sanic-testing.dist
+- python312Packages.sanic-testing.testsout
+- python312Packages.sanic.dist
+- python312Packages.slack-bolt
+- python312Packages.slack-bolt.dist
+- python312Packages.strawberry-graphql
+- python312Packages.strawberry-graphql.dist
+- wapiti
+- wapiti.dist

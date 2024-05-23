@@ -1,79 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.aioquic: 0.9.25 -> 1.0.0
-Date: Thu, 23 May 2024 08:15:48 +0000
-Message-ID: <313909.c2126504483@nixpkgs.nixlore.dev>
-In-Reply-To: <313909@nixpkgs.nixlore.dev>
-References: <313909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "systemd: enable debug info"
+Date: Thu, 23 May 2024 08:16:56 +0000
+Message-ID: <313897.c2126506581@nixpkgs.nixlore.dev>
+In-Reply-To: <313897@nixpkgs.nixlore.dev>
+References: <313897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313909#issuecomment-2126504483
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313897#issuecomment-2126506581
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I initially did a local cherry-pick to master, but `bpftools` doesn't seem to be fixed there yet:
 
-  8 packages failed to build:
+```
+[466/1864] Generating src/core/bpf/restrict_fs/restrict-fs.bpf.unstripped.o with a custom command
+clang: warning: argument unused during compilation: '--gcc-toolchain=/nix/store/mn98jbwm09026dzh8vf8hn7hvm2iiqs4-gcc-13.2.0' [-Wunused-comma
+nd-line-argument]
+[467/1864] Generating src/core/bpf/restrict_fs/restrict-fs.bpf.o with a custom command
+FAILED: src/core/bpf/restrict_fs/restrict-fs.bpf.o 
+/nix/store/lvj61gdnla51sr84fjxvf2rnzya2400a-bpftools-6.7/bin/bpftool gen object src/core/bpf/restrict_fs/restrict-fs.bpf.o src/core/bpf/rest
+rict_fs/restrict-fs.bpf.unstripped.o
+Error: failed to link 'src/core/bpf/restrict_fs/restrict-fs.bpf.unstripped.o': Invalid argument (22)
+```
 
-- dyndnsc
-- dyndnsc.dist
-- python311Packages.strawberry-graphql
-- python311Packages.strawberry-graphql.dist
-- python312Packages.strawberry-graphql
-- python312Packages.strawberry-graphql.dist
-- wapiti
-- wapiti.dist
-
-  50 packages built:
-
-- mitmproxy (python311Packages.mitmproxy)
-- mitmproxy.dist (python311Packages.mitmproxy.dist)
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- python311Packages.aioquic
-- python311Packages.aioquic.dist
-- python311Packages.cloudevents
-- python311Packages.cloudevents.dist
-- python311Packages.elastic-apm
-- python311Packages.elastic-apm.dist
-- python311Packages.entrance
-- python311Packages.entrance-with-router-features
-- python311Packages.entrance-with-router-features.dist
-- python311Packages.entrance.dist
-- python311Packages.json-logging
-- python311Packages.json-logging.dist
-- python311Packages.kserve
-- python311Packages.kserve.dist
-- python311Packages.sanic
-- python311Packages.sanic-auth
-- python311Packages.sanic-auth.dist
-- python311Packages.sanic-testing
-- python311Packages.sanic-testing.dist
-- python311Packages.sanic-testing.testsout
-- python311Packages.sanic.dist
-- python311Packages.slack-bolt
-- python311Packages.slack-bolt.dist
-- python312Packages.aioquic
-- python312Packages.aioquic.dist
-- python312Packages.cloudevents
-- python312Packages.cloudevents.dist
-- python312Packages.elastic-apm
-- python312Packages.elastic-apm.dist
-- python312Packages.entrance
-- python312Packages.entrance-with-router-features
-- python312Packages.entrance-with-router-features.dist
-- python312Packages.entrance.dist
-- python312Packages.json-logging
-- python312Packages.json-logging.dist
-- python312Packages.mitmproxy
-- python312Packages.mitmproxy.dist
-- python312Packages.sanic
-- python312Packages.sanic-auth
-- python312Packages.sanic-auth.dist
-- python312Packages.sanic-testing
-- python312Packages.sanic-testing.dist
-- python312Packages.sanic-testing.testsout
-- python312Packages.sanic.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
+A quick search on what to cherry-pick on the staging branch didn't find anything obvious (like a `bpftools` bump). Is there a commit you can point me at that I can cherry-pick to test this without rebuilding the world?

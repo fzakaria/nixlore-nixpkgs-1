@@ -1,25 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/shells: remove licenses.gpl2
-Date: Thu, 23 May 2024 09:02:16 +0000
-Message-ID: <313924.rc1611299266@nixpkgs.nixlore.dev>
-In-Reply-To: <313924.patch.f57d95541284@nixpkgs.nixlore.dev>
-References: <313924@nixpkgs.nixlore.dev> <313924.patch.f57d95541284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.110 -> 1.34.111
+Date: Thu, 23 May 2024 09:03:44 +0000
+Message-ID: <313914.c2126598697@nixpkgs.nixlore.dev>
+In-Reply-To: <313914@nixpkgs.nixlore.dev>
+References: <313914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313924#discussion_r1611299266
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313914#issuecomment-2126598697
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/grml-zsh-config/default.nix b/pkgs/shells/zsh/grml-zsh-config/default.nix
-> @@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
->    meta = with lib; {
->      description = "grml's zsh setup";
->      homepage = "https://grml.org/zsh/";
-> -    license = licenses.gpl2;
-> +    license = licenses.gpl2Plus;
+Result of `nixpkgs-review pr 313914` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Both `$out/etc/zsh/keephack` and `$out/etc/zsh/zshrc` look gpl2Only:
+  6 packages built:
 
-https://github.com/grml/grml-etc-core/blob/bdc51f9788c98839cfcb248b9a16d87c8f99c3e2/etc/zsh/zshrc#L5
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

@@ -1,32 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: SatDump
-Date: Thu, 23 May 2024 14:19:33 +0000
-Message-ID: <314003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [Backport release-23.11] tailscale: 1.58.2 -> 1.66.4
+Date: Thu, 23 May 2024 14:19:59 +0000
+Message-ID: <313691.c2127248548@nixpkgs.nixlore.dev>
+In-Reply-To: <313691@nixpkgs.nixlore.dev>
+References: <313691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314003
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691#issuecomment-2127248548
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A generic satellite data processing software.
-
-**Metadata**
-
-* homepage URL: https://www.satdump.org/
-* source URL: https://github.com/SatDump/SatDump
-* license: gpl3
-* platforms: unix
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/314003
+I've dropped the combine commit for the backport

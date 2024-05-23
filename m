@@ -1,19 +1,24 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: 3.5.7 -> 3.5.8
-Date: Thu, 23 May 2024 19:48:12 +0000
-Message-ID: <313956.c2127906977@nixpkgs.nixlore.dev>
-In-Reply-To: <313956@nixpkgs.nixlore.dev>
-References: <313956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] meson: replace hardcoded python command
+Date: Thu, 23 May 2024 19:49:09 +0000
+Message-ID: <313977.rc1612226396@nixpkgs.nixlore.dev>
+In-Reply-To: <313977.rc1612199202@nixpkgs.nixlore.dev>
+References: <313977@nixpkgs.nixlore.dev> <313977.rc1612199202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313956#issuecomment-2127906977
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977#discussion_r1612226396
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313956` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+> @@ -118,7 +118,7 @@ python3.pkgs.buildPythonApplication rec {
+>      ''test cases/osx/7 bitcode''
+>    ])
+>    ++ [
+> -    ''HOME="$TMPDIR" python ./run_project_tests.py''
+> +    ''HOME="$TMPDIR" ${python3.interpreter} ./run_project_tests.py''
 
-  1 package built:
-
-- hmcl
+Ah, that’s in the `checkPhase`, should be fine-ish then, unless someone takes the herculean effort of making `doCheck = true` by default in stdenv instead of always disabling it for build ≠ host case.
+FWIW `python.interpreter` is an alias for `${python}/bin/${executable}`, so I *think* using `executable` would be better, assuming that `python` is already in PATH/nativeBuildInputs. Otherwise LGTM 👍

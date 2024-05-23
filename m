@@ -1,17 +1,22 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dolphin-emu: 5.0-21088 -> 5.0-21460
-Date: Wed, 22 May 2024 15:17:26 +0000
-Message-ID: <307975.c2125063694@nixpkgs.nixlore.dev>
-In-Reply-To: <307975@nixpkgs.nixlore.dev>
-References: <307975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oauth2_proxy_nginx: fix proxy_set_header
+Date: Thu, 23 May 2024 05:34:52 +0000
+Message-ID: <307766.r2072872713@nixpkgs.nixlore.dev>
+In-Reply-To: <307766@nixpkgs.nixlore.dev>
+References: <307766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307975#issuecomment-2125063694
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307766#pullrequestreview-2072872713
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> x86_64-darwin is regressing
+Approved.
 
-@wegank, since you made Darwin related PRs on Dolphin, can you investigate this?
+Hit by the issue https://github.com/NixOS/nixpkgs/issues/305266 when upgrading to 24.05 (added the backport flag)
+Deployed and tested, works as expected.
+
+Thanks @SuperSandro2000 !
+
+Reviewed-by: lblasc <lblasc@users.noreply.github.com>

@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.faraday-agent-parameters-types: refactor
-Date: Thu, 23 May 2024 14:35:08 +0000
-Message-ID: <314008.patch.f3b254dae286@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.faraday-plugins: 1.17.0 -> 1.18.0
+Date: Thu, 23 May 2024 14:35:09 +0000
+Message-ID: <314008.patch.2864759231ca@nixpkgs.nixlore.dev>
 In-Reply-To: <314008@nixpkgs.nixlore.dev>
 References: <314008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314008/commits/f3b254dae286f477ec7cee9841af86f274392240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314008/commits/2864759231ca861b876bda3a083788b784cefad3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../faraday-agent-parameters-types/default.nix              | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/infobyte/faraday_plugins/compare/refs/tags/1.17.0...1.18.0
 
-diff --git a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-index f21f66dc0680..ac88fb2249be 100644
---- a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-+++ b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-@@ -27,9 +27,9 @@ buildPythonPackage rec {
-       --replace-warn '"pytest-runner",' ""
-   '';
+Changelog: https://github.com/infobyte/faraday_plugins/releases/tag/1.18.0
+---
+ pkgs/development/python-modules/faraday-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
+index ec509ea3841b..187fefb9124b 100644
+--- a/pkgs/development/python-modules/faraday-plugins/default.nix
++++ b/pkgs/development/python-modules/faraday-plugins/default.nix
+@@ -20,7 +20,7 @@
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+ buildPythonPackage rec {
+   pname = "faraday-plugins";
+-  version = "1.17.0";
++  version = "1.18.0";
+   pyproject = true;
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     marshmallow
-     packaging
-   ];
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     description = "Collection of Faraday agent parameters types";
-     homepage = "https://github.com/infobyte/faraday_agent_parameters_types";
-     changelog = "https://github.com/infobyte/faraday_agent_parameters_types/blob/${version}/CHANGELOG.md";
--    license = with licenses; [ gpl3Plus ];
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ fab ];
+   disabled = pythonOlder "3.7";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "infobyte";
+     repo = "faraday_plugins";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-EE61RPantD1u9NNhyPRjoRkBifM3u16b0BC2aQC8UBA=";
++    hash = "sha256-oYE7Iik0+CbOfxF9IeeZotpGqV8TTz15MxJEC4VBrhk=";
    };
- }
+ 
+   postPatch = ''

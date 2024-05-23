@@ -1,39 +1,68 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.nixos-test-driver: fix ruff check
-Date: Thu, 23 May 2024 12:31:17 +0000
-Message-ID: <313974.patch.622ccf42c2cf@nixpkgs.nixlore.dev>
-In-Reply-To: <313974@nixpkgs.nixlore.dev>
-References: <313974@nixpkgs.nixlore.dev>
+Subject: Build failure: pypi310.pkgs.meson
+Date: Thu, 23 May 2024 12:32:11 +0000
+Message-ID: <313975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313974/commits/622ccf42c2cf98553c7a79522b718a16a37a3ec3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313975
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/test_driver/logger.py | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/nixos/lib/test-driver/test_driver/logger.py b/nixos/lib/test-driver/test_driver/logger.py
-index 6fb8a3cf4e5d..484829254b81 100644
---- a/nixos/lib/test-driver/test_driver/logger.py
-+++ b/nixos/lib/test-driver/test_driver/logger.py
-@@ -53,7 +53,6 @@ class AbstractLogger(ABC):
- 
- 
- class JunitXMLLogger(AbstractLogger):
--
-     class TestCaseState:
-         def __init__(self) -> None:
-             self.stdout = ""
-@@ -227,7 +226,7 @@ class XMLLogger(AbstractLogger):
-     def __init__(self, outfile: str) -> None:
-         self.logfile_handle = codecs.open(outfile, "wb")
-         self.xml = XMLGenerator(self.logfile_handle, encoding="utf-8")
--        self.queue: "Queue[Dict[str, str]]" = Queue()
-+        self.queue: Queue[dict[str, str]] = Queue()
- 
-         self._print_serial_logs = True
- 
+Steps to reproduce the behavior:
+1. build *pypy310.pkgs.meson*
+
+### Build log
+
+```
+error: builder for '/nix/store/7fhrbqp9hknmzlh2jymx654jglkjfmzq-meson-1.4.0.drv' failed with exit code 127;
+       last 10 log lines:
+       > removed 'test cases/linuxlike/14 static dynamic linkage/meson.build'
+       > removed 'test cases/linuxlike/14 static dynamic linkage/main.c'
+       > removed directory 'test cases/linuxlike/14 static dynamic linkage'
+       > removed 'test cases/osx/7 bitcode/meson.build'
+       > removed 'test cases/osx/7 bitcode/libbar.mm'
+       > removed 'test cases/osx/7 bitcode/libfoo.m'
+       > removed 'test cases/osx/7 bitcode/vis.h'
+       > removed 'test cases/osx/7 bitcode/libfile.c'
+       > removed directory 'test cases/osx/7 bitcode'
+       > /nix/store/xfhkjnpqjwlf6hlk1ysmq3aaq80f3bjj-stdenv-linux/setup: line 1591: python: command not found
+       For full logs, run 'nix log /nix/store/7fhrbqp9hknmzlh2jymx654jglkjfmzq-meson-1.4.0.drv'.
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@FRidh 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240521.5710852`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-23.05"`
+ - channels(sigmanificient): `""`
+ - nixpkgs: `/nix/store/qzjidyx3fip413vg7by6ibl22lwizc68-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/313975

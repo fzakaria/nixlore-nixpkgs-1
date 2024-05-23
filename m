@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stackql: init at 0.5.643
-Date: Thu, 23 May 2024 07:22:40 +0000
-Message-ID: <312426.c2126406570@nixpkgs.nixlore.dev>
-In-Reply-To: <312426@nixpkgs.nixlore.dev>
-References: <312426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruler: refactor
+Date: Thu, 23 May 2024 07:33:56 +0000
+Message-ID: <312388.merged.1716449636@nixpkgs.nixlore.dev>
+In-Reply-To: <312388@nixpkgs.nixlore.dev>
+References: <312388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312426#issuecomment-2126406570
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312388
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #313899
+Merged into master as 372105c418c1d1e175aa2fde64009025baa0d04a.

@@ -1,19 +1,19 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plex: access to media libraries not working anymore
-Date: Thu, 23 May 2024 17:06:43 +0000
-Message-ID: <313879.c2127658199@nixpkgs.nixlore.dev>
-In-Reply-To: <313879@nixpkgs.nixlore.dev>
-References: <313879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber-lang: init at 0.3.1-alpha
+Date: Thu, 23 May 2024 17:17:34 +0000
+Message-ID: <313774.r2074599571@nixpkgs.nixlore.dev>
+In-Reply-To: <313774@nixpkgs.nixlore.dev>
+References: <313774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313879#issuecomment-2127658199
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313774#pullrequestreview-2074599571
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Think you may also be able alter this setting on your system by something like
-```
-systemd.services.plex.serviceConfig.ProtectHome = lib.mkForce false;
-```
-where `false` could also be `"read-only"` or any other valid choice.
+Approved.
+
+Builds and runs on aarch64-darwin
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

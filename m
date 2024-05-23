@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.72.0 -> 1.73.0
-Date: Thu, 23 May 2024 18:24:02 +0000
-Message-ID: <313883.merged.1716488642@nixpkgs.nixlore.dev>
-In-Reply-To: <313883@nixpkgs.nixlore.dev>
-References: <313883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] govulncheck: 1.1.0 -> 1.1.1
+Date: Thu, 23 May 2024 18:25:31 +0000
+Message-ID: <314039.c2127787337@nixpkgs.nixlore.dev>
+In-Reply-To: <314039@nixpkgs.nixlore.dev>
+References: <314039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313883
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314039#issuecomment-2127787337
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27d6a780a4eac9e75ceec4d279267e475e904812.
+Git push to origin failed for release-24.05 with exitcode 1

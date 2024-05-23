@@ -1,12 +1,12 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
-Date: Thu, 23 May 2024 08:11:50 +0000
-Message-ID: <309595.rc1611218407@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 08:13:50 +0000
+Message-ID: <309595.rc1611221198@nixpkgs.nixlore.dev>
 In-Reply-To: <309595.patch.38c661b1aad5@nixpkgs.nixlore.dev>
 References: <309595@nixpkgs.nixlore.dev> <309595.patch.38c661b1aad5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#discussion_r1611218407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#discussion_r1611221198
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
 > @@ -28,21 +28,18 @@ assert !cppSupport || !mpiSupport;
-> [...]
-> -      in
-> -      "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${majorMinor}/hdf5-${majorMinorPatch}/src/hdf5-${version}.tar.bz2";
-> -    sha256 = "sha256-lCXyJO110SgLtG1vJpI92Tj5BA5+rr9X5m7HNXwI+Rc=";
-> +  src = fetchFromGitHub {
-> +    owner = "HDFGroup";
-> +    repo = "hdf5";
-> +    rev = "hdf5_${version}";
-> +    sha256 = "sha256-nKrKGL/bMphJAm8OxvMV5hpBWBhHVNXANqtNv7ouvV0=";
+>  let inherit (lib) optional optionals; in
 
-ℹ️ There seems to be a preference for `src.hash` over `src.sha256`
-```suggestion
-    hash = "sha256-nKrKGL/bMphJAm8OxvMV5hpBWBhHVNXANqtNv7ouvV0=";
-```
+Use of the `optional` and `optionals` defined here is inconsistent within this package as there are also uses of `lib.optional` and `lib.optionals`. I'd like to recommend to remove this definition here and replace uses `optional` and `optionals` with `lib.optional` and `lib.optionals`.

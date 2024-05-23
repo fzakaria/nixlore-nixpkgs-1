@@ -1,19 +1,20 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2024.1 EAP -> 2024.1.3
-Date: Thu, 23 May 2024 16:43:07 +0000
-Message-ID: <313940.c2127615590@nixpkgs.nixlore.dev>
-In-Reply-To: <313940@nixpkgs.nixlore.dev>
-References: <313940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] vips: 8.15.0 -> 8.15.1
+Date: Thu, 23 May 2024 16:44:42 +0000
+Message-ID: <314035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313940#issuecomment-2127615590
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314035
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! Note to all Jetbrains users:
+Bot-based backport to `release-23.11`, triggered by a label in #277810.
 
-Starting with this version (and the corresponding plugins), one has to
-- pay for the Rust plugin to use it in CLion: https://plugins.jetbrains.com/plugin/22407-rust/pricing?fromIDE=&lang=en-us#tabs
-- use RustRover either with the non-commercial free license or buy a commercial license: https://www.jetbrains.com/rust/buy/?billing=yearly
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314035
+base-commit: bea35f40af16d5d5697a1733b91958596f0fad94

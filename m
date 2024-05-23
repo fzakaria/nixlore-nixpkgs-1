@@ -1,31 +1,27 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
-Date: Thu, 23 May 2024 12:43:38 +0000
-Message-ID: <309595.c2127014861@nixpkgs.nixlore.dev>
-In-Reply-To: <309595@nixpkgs.nixlore.dev>
-References: <309595@nixpkgs.nixlore.dev>
+Date: Thu, 23 May 2024 12:45:12 +0000
+Message-ID: <309595.rc1611630155@nixpkgs.nixlore.dev>
+In-Reply-To: <309595.rc1611218407@nixpkgs.nixlore.dev>
+References: <309595@nixpkgs.nixlore.dev> <309595.rc1611218407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#issuecomment-2127014861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#discussion_r1611630155
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you @markuskowa for putting up this PR for review.
-> 
-> Please find attached a few suggestions for general improvement. I've summarised a few additional points below where I wasn't able to comment on the code directly:
-> 
-> * ` ++ lib.optionals mpiSupport [ "-DHDF5_ENABLE_PARALLEL=ON" ]`
->   could be simplifed to ` ++ lib.optional mpiSupport "-DHDF5_ENABLE_PARALLEL=ON"`
+> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+> @@ -28,21 +28,18 @@ assert !cppSupport || !mpiSupport;
+> [...]
+> -      in
+> -      "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${majorMinor}/hdf5-${majorMinorPatch}/src/hdf5-${version}.tar.bz2";
+> -    sha256 = "sha256-lCXyJO110SgLtG1vJpI92Tj5BA5+rr9X5m7HNXwI+Rc=";
+> +  src = fetchFromGitHub {
+> +    owner = "HDFGroup";
+> +    repo = "hdf5";
+> +    rev = "hdf5_${version}";
+> +    sha256 = "sha256-nKrKGL/bMphJAm8OxvMV5hpBWBhHVNXANqtNv7ouvV0=";
 
-
-Thanks for your feedback. However, I think your suggestions are beyond the scope of this PR and are better suited for a "refactor PR". 
-
-> * `with lib;` should probably be removed from `meta` (see [Tracking issue: remove overuses of `with lib;` #208242](https://github.com/NixOS/nixpkgs/issues/208242))
-
-I  think that the in the context of `meta` it is not an overuse. It is limited to the very small scope of `meta` and such is an appropriate use of `with`.
-
-> * Updating this package provides an opportunity to move it to `pkgs/by-name/hd/hdf5/package.nix`
-
-From my understanding existing packages should remain where they are. They will me moved to pkgs/by-name in the future by means of automatic tooling.
+I could have changed, but simply forgot. In general, I think this should be done by automatic tooling and a tree-wide cleanup action.

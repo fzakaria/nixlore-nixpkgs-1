@@ -1,51 +1,15 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/89] python3Packages.python-jose: add patches for CVE-2024-33663 and CVE-2024-33664
-Date: Thu, 23 May 2024 12:20:31 +0000
-Message-ID: <313968.patch.4d5f1b178bd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/89] Merge pull request #310137 from NixOS/backport-309943-to-staging-23.11
+Date: Thu, 23 May 2024 12:20:32 +0000
+Message-ID: <313968.patch.50598ca77ddf@nixpkgs.nixlore.dev>
 In-Reply-To: <313968@nixpkgs.nixlore.dev>
 References: <313968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313968/commits/4d5f1b178bd9c5a52b97eafcd8dc2aa843eea920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313968/commits/50598ca77ddf1d0ac45c831c7890936943f3144b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f05f40d64fefa2ff1308f8b28677875f963accf3)
----
- .../python-modules/python-jose/default.nix         | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/development/python-modules/python-jose/default.nix b/pkgs/development/python-modules/python-jose/default.nix
-index 6e3f406fe5a3..edd545b3511c 100644
---- a/pkgs/development/python-modules/python-jose/default.nix
-+++ b/pkgs/development/python-modules/python-jose/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- 
- # build-system
- , setuptools
-@@ -31,6 +32,19 @@ buildPythonPackage rec {
-     hash = "sha256-6VGC6M5oyGCOiXcYp6mpyhL+JlcYZKIqOQU9Sm/TkKM=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2024-33663.patch";
-+      url  = "https://build.opensuse.org/public/source/openSUSE:Factory/python-python-jose/CVE-2024-33663.patch?rev=36cd8815411620042f56a3b81599b341";
-+      hash = "sha256-uxOCa7Lg82zY2nuHzw6CbcymCKUodITrFU3lLY1XMFU=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2024-33664.patch";
-+      url  = "https://build.opensuse.org/public/source/openSUSE:Factory/python-python-jose/CVE-2024-33664.patch?rev=36cd8815411620042f56a3b81599b341";
-+      hash = "sha256-wx/U1T7t7TloP+dMXxGxEVB3bMC7e6epmN8RE8FKksM=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace '"pytest-runner",' ""
+[nixlore: commit 50598ca77ddf1d0ac45c831c7890936943f3144b is a merge and has no patch of its own.]

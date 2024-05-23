@@ -1,32 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prosody: don't wrap prosodyctl
-Date: Thu, 23 May 2024 18:20:20 +0000
-Message-ID: <314050.patch.59530dbdbce1@nixpkgs.nixlore.dev>
-In-Reply-To: <314050@nixpkgs.nixlore.dev>
-References: <314050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.110 -> 1.34.111
+Date: Thu, 23 May 2024 18:20:41 +0000
+Message-ID: <313914.r2074719671@nixpkgs.nixlore.dev>
+In-Reply-To: <313914@nixpkgs.nixlore.dev>
+References: <313914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314050/commits/59530dbdbce1133173e8e1c18bec7b9572629dd2
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313914#pullrequestreview-2074719671
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This overwrites the PROSODY_CONFIG and breaks other --config args
----
- pkgs/servers/xmpp/prosody/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-index 4f4e349fe09c..c9e606c5128b 100644
---- a/pkgs/servers/xmpp/prosody/default.nix
-+++ b/pkgs/servers/xmpp/prosody/default.nix
-@@ -75,8 +75,6 @@ stdenv.mkDerivation rec {
-       ${concatMapStringsSep "\n" (module: ''
-         cp -r $communityModules/mod_${module} $out/lib/prosody/modules/
-       '') (lib.lists.unique(nixosModuleDeps ++ withCommunityModules ++ withOnlyInstalledCommunityModules))}
--      wrapProgram $out/bin/prosodyctl \
--        --add-flags '--config "/etc/prosody/prosody.cfg.lua"'
-       make -C tools/migration install
-     '';
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

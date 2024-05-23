@@ -1,17 +1,19 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plex: access to media libraries not working anymore
-Date: Thu, 23 May 2024 14:18:18 +0000
-Message-ID: <313879.c2127244616@nixpkgs.nixlore.dev>
-In-Reply-To: <313879@nixpkgs.nixlore.dev>
-References: <313879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.datashape: fix
+Date: Thu, 23 May 2024 14:19:01 +0000
+Message-ID: <313855.r2074125673@nixpkgs.nixlore.dev>
+In-Reply-To: <313855@nixpkgs.nixlore.dev>
+References: <313855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313879#issuecomment-2127244616
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313855#pullrequestreview-2074125673
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why would I want to have it outside home?
+Approved.
 
-So that Plex can see it. At the moment the systemd rules prevent Plex from looking inside your home directory. You can still have the files inside your home dir for convenience, just that they also need to be (bind-mounted) in a location outside for Plex.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

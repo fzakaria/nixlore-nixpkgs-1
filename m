@@ -1,15 +1,17 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
-Date: Thu, 23 May 2024 18:28:57 +0000
-Message-ID: <309585.c2127792457@nixpkgs.nixlore.dev>
-In-Reply-To: <309585@nixpkgs.nixlore.dev>
-References: <309585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
+Date: Thu, 23 May 2024 18:43:47 +0000
+Message-ID: <309595.c2127814396@nixpkgs.nixlore.dev>
+In-Reply-To: <309595@nixpkgs.nixlore.dev>
+References: <309595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#issuecomment-2127792457
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#issuecomment-2127814396
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like your suggestion fails the documentation CI (and not just the CI, my system config errors too), apparently option descriptions can't rely on config/pkgs.
+ℹ️ [HDF5 14.4.3](https://github.com/HDFGroup/hdf5/releases/tag/hdf5_1.14.4.3) was recently released. Would you be okay with updating this PR accordingly, @markuskowa?
+
+I'll put up a refactoring PR, once this has landed, unless someone can tell me how I can create a PR here that will have `markuskowa:upd-hdf5` as the merge target.

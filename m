@@ -1,27 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "tsheinen" <tsheinen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.smart-copy-paste-2: init at 0-unstable-2023-11-25
-Date: Fri, 24 May 2024 11:37:09 +0000
-Message-ID: <311388.rc1613330673@nixpkgs.nixlore.dev>
-In-Reply-To: <311388.rc1613152519@nixpkgs.nixlore.dev>
-References: <311388@nixpkgs.nixlore.dev> <311388.rc1613152519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cvc5: add python package
+Date: Fri, 24 May 2024 11:49:46 +0000
+Message-ID: <311171.c2129337667@nixpkgs.nixlore.dev>
+In-Reply-To: <311171@nixpkgs.nixlore.dev>
+References: <311171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311388#discussion_r1613330673
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311171#issuecomment-2129337667
+X-GitHub-Login: tsheinen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/smart-copy-paste-2.nix b/pkgs/applications/video/mpv/scripts/smart-copy-paste-2.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Eisa01";
-> +    repo = "mpv-scripts";
-> +    rev = "48d68283cea47ff8e904decc9003b3abc3e2123e";
-> +    hash = "sha256-95CAKjBRELX2f7oWSHFWJnI0mikAoxhfUphe9k51Qf4=";
-> +  };
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-I didn't mean to add it, I forgot to remove it while pushing the new changes...
+Ah wait this breaks darwin tests in OfBorg looks like? Maybe?  It's unclear to me why "all checks pass" with an explicit error `error: cycle detected in build of '/nix/store/6ixhxkn3hmyi6y4dz2hwfx3i5vy199ns-cvc5-1.1.2.drv' in the references of output 'lib' from output 'out'` -- but it looks like it did not do this before so i will investigate further

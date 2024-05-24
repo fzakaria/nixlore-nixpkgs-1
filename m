@@ -1,42 +1,39 @@
-From: "Vladyslav Pekker" <agilesteel@gmail.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bloop: 1.5.17 -> 1.5.18
-Date: Fri, 24 May 2024 16:16:10 +0000
-Message-ID: <314322.patch.4cce0a1ef9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <314322@nixpkgs.nixlore.dev>
-References: <314322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules: add mkForAllItems
+Date: Fri, 24 May 2024 16:17:06 +0000
+Message-ID: <314058.c2129924976@nixpkgs.nixlore.dev>
+In-Reply-To: <314058@nixpkgs.nixlore.dev>
+References: <314058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314322/commits/4cce0a1ef9bbf15e7920c8da1c372906d3e42c33
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314058#issuecomment-2129924976
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/bloop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> It'd help to quantify that impact.
 
-diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
-index b7ff801c24ec..b0be15f16201 100644
---- a/pkgs/development/tools/build-managers/bloop/default.nix
-+++ b/pkgs/development/tools/build-managers/bloop/default.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bloop";
--  version = "1.5.17";
-+  version = "1.5.18";
- 
-   platform =
-     if stdenv.isLinux && stdenv.isx86_64 then "x86_64-pc-linux"
-@@ -35,8 +35,8 @@ stdenv.mkDerivation rec {
-   bloop-binary = fetchurl rec {
-     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bloop-${platform}";
-     sha256 =
--      if stdenv.isLinux && stdenv.isx86_64 then "sha256-lP7j7pPG7wC36sG+d80F2E6ZHPZcOZN/M/j6CniaNGY="
--      else if stdenv.isDarwin && stdenv.isx86_64 then "sha256-awSBYSN4do4w9dAx6JwoexiptfC01vW1/o53Tp13xj0="
-+      if stdenv.isLinux && stdenv.isx86_64 then "sha256-gfmsroHyr/xrbQ72x6LNRvIYaxgUjBOxYsyKqc0c9Oo="
-+      else if stdenv.isDarwin && stdenv.isx86_64 then "sha256-fluOkbpVy895YyWisfTaDP2yXbqF+gToc1KbVL8Mon8="
-       else throw "unsupported platform";
-   };
- 
+Not sure how representative this'll be, but I ran this command before and after the patch:
+```
+NIX_SHOW_STATS=1 NIX_PATH=nixpkgs=$PWD:nixos-config=/etc/nixos/configuration.nix nix-instantiate '<nixpkgs/nixos>' -A system --eval
+```
+Selected results:
+
+| | Before | After | Δ |
+|--|--:|--:|--|
+|`cpuTime`| 5.008959770202637 | 5.019791126251221 | +0.22%
+|`envs.bytes`| 191776744 | 192550400 | +0.4%
+|`envs.elements`| 9965909 | 10008938 | +0.43%
+|`envs.number`| 7003092 | 7029931 |  +0.38%
+|`gc.totalBytes`| 1315467280 | 1318265568 | +0.21%
+|`list.bytes`| 19593080 | 19662352 | +0.35%
+|`list.concats`| 375631 | 382919 | +1.9%
+|`list.elements`| 2449135 | 2457794 | +0.35%
+|`nrFunctionCalls`| 6312840 | 6334283 | +0.34%
+|`nrThunks`| 10340995 | 10380775 | +0.38%
+|`sets.bytes`| 480846832 | 481106752 | +0.054%
+|`sets.elements`| 28250011 | 28260856 | +0.038%
+|`sets.number`| 1802916 | 1808316 | +0.3%
+|`values.bytes`| 362088648 | 363302568 |  +0.34%
+|`values.number`| 15087027 | 15137607 | +0.34%

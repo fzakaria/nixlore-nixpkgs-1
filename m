@@ -1,55 +1,40 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages: add `asl20-llvm` to licenses for v19+
-Date: Fri, 24 May 2024 18:58:23 +0000
-Message-ID: <314347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages: add `asl20-llvm` to licenses for v19+
+Date: Fri, 24 May 2024 18:58:24 +0000
+Message-ID: <314347.patch.6853d8fdb7ad@nixpkgs.nixlore.dev>
+In-Reply-To: <314347@nixpkgs.nixlore.dev>
+References: <314347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314347/commits/6853d8fdb7ad1ca299ae9d13278b34423fccc8b8
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+As per llvm/llvm-project#92394 contributions made after June 1st, 2024 are
+licensed exclusively under `Apache-2.0 WITH LLVM-exception` rather than dual
+licensed.
 
-As per llvm/llvm-project#92394 contributions made after June 1st, 2024 are licensed exclusively under `Apache-2.0 WITH LLVM-exception` rather than dual licensed.
-
-As per [this post](https://discourse.llvm.org/t/relicensing-next-step-dropping-requirement-to-contribute-also-under-the-legacy-license/78351), this change is timed so that it only affects version 19 and newer.
-
-If I'm understanding correctly, I think this means we should _add_ `licenses.asl20-llvm` to `llvm_meta.license` for `release_version >= 19`.
-
-Previously: #217906.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As per this post, this change is timed so that it only affects version 19 and
+newer: https://discourse.llvm.org/t/relicensing-next-step-dropping-requirement-to-contribute-also-under-the-legacy-license/78351
 ---
+ pkgs/development/compilers/llvm/common/common-let.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314347
-base-commit: 95bdd7fc6cb47a43ef1716bf4e9beb30c6ca364b
+diff --git a/pkgs/development/compilers/llvm/common/common-let.nix b/pkgs/development/compilers/llvm/common/common-let.nix
+index 31360f5b98b9..828f83bd9959 100644
+--- a/pkgs/development/compilers/llvm/common/common-let.nix
++++ b/pkgs/development/compilers/llvm/common/common-let.nix
+@@ -8,7 +8,10 @@
+ 
+ rec {
+   llvm_meta = {
+-    license = lib.licenses.ncsa;
++    license = with lib.licenses; [ ncsa ] ++
++      # Contributions after June 1st, 2024 are only licensed under asl20-llvm:
++      # https://github.com/llvm/llvm-project/pull/92394
++      lib.optional (lib.versionAtLeast release_version "19") asl20-llvm;
+     maintainers = lib.teams.llvm.members;
+ 
+     # See llvm/cmake/config-ix.cmake.

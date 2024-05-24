@@ -1,18 +1,19 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <bas@van.dijk.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wasmtime: fix build on aarch64
-Date: Fri, 24 May 2024 22:19:28 +0000
-Message-ID: <314409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wasmtime: fix build on aarch64-darwin
+Date: Fri, 24 May 2024 22:19:29 +0000
+Message-ID: <314409.patch.cca07f139dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <314409@nixpkgs.nixlore.dev>
+References: <314409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314409/commits/cca07f139dc2b01fee4f241d43b450a8df4b2e89
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The check phase fails on aarch64-darwin because of:
 
-The check phase failed on `aarch64` because of:
 ```
 $ nix-build -A wasmtime
 ...
@@ -27,38 +28,46 @@ Executing cargoCheckHook
        >
        >   error: could not compile `wasi-preview1-component-adapter` (lib) due to 1 previous error
 ```
-## Things done
 
-I tried to bring `lld` into scope and set `RUSTFLAGS = "-C linker=lld` but I couldn't get the tests to build. So I just disabled them on `aarch64`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I tried to bring `lld` into scope and set `RUSTFLAGS = "-C linker=lld`
+but I couldn't get the tests to build. So I just disabled them on aarch64-darwin.
 ---
+ .../interpreters/wasmtime/default.nix         | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314409
-base-commit: 1a9df4f74273f90d04e621e8516777efcec2802a
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index afa65741892c..06bff777ddbf 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -1,4 +1,4 @@
+-{ rustPlatform, fetchFromGitHub, Security, lib, stdenv }:
++{ rustPlatform, rustfmt, fetchFromGitHub, Security, lib, stdenv }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmtime";
+@@ -21,11 +21,20 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = lib.optional stdenv.isDarwin Security;
+ 
+-  # SIMD tests are only executed on platforms that support all
+-  # required processor features (e.g. SSE3, SSSE3 and SSE4.1 on x86_64):
+-  # https://github.com/bytecodealliance/wasmtime/blob/v9.0.0/cranelift/codegen/src/isa/x64/mod.rs#L220
+-  doCheck = with stdenv.buildPlatform; (isx86_64 -> sse3Support && ssse3Support && sse4_1Support);
+-  cargoTestFlags = ["--package" "wasmtime-runtime"];
++  # rustfmt is brought into scope to fix the following
++  #   warning: cranelift-codegen@0.108.0:
++  #   Failed to run `rustfmt` on ISLE-generated code: Os
++  #   { code: 2, kind: NotFound, message: "No such file or directory" }
++  nativeBuildInputs = [ rustfmt ];
++
++  doCheck = with stdenv.buildPlatform;
++    # SIMD tests are only executed on platforms that support all
++    # required processor features (e.g. SSE3, SSSE3 and SSE4.1 on x86_64):
++    # https://github.com/bytecodealliance/wasmtime/blob/v9.0.0/cranelift/codegen/src/isa/x64/mod.rs#L220
++    (isx86_64 -> sse3Support && ssse3Support && sse4_1Support) &&
++    # The dependency `wasi-preview1-component-adapter` fails to build because of:
++    # error: linker `rust-lld` not found
++    !(isAarch64 && stdenv.isDarwin);
+ 
+   postInstall = ''
+     # move libs from out to dev

@@ -1,17 +1,30 @@
-From: "MyGitHubBlueberry" <MyGitHubBlueberry@users.noreply.github.com>
+From: "imcom" <imcom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pywal16: init at 3.5.3
-Date: Fri, 24 May 2024 08:20:43 +0000
-Message-ID: <312684.c2128889242@nixpkgs.nixlore.dev>
-In-Reply-To: <312684@nixpkgs.nixlore.dev>
-References: <312684@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kitty
+Date: Fri, 24 May 2024 08:32:47 +0000
+Message-ID: <312692.c2128927691@nixpkgs.nixlore.dev>
+In-Reply-To: <312692@nixpkgs.nixlore.dev>
+References: <312692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312684#issuecomment-2128889242
-X-GitHub-Login: MyGitHubBlueberry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312692#issuecomment-2128927691
+X-GitHub-Login: imcom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Qyriad there is no rash, thank you for your time.
-You sent reviews, so can I tick the box `aarch64-darwin`?
-And still, do I need to do anything, or should I just wait for the package to be merged?
+```bash
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.4.0, macOS 14.4.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.20.5`
+ - nixpkgs: `/nix/store/0kl2p60mvnpscnza21p8583sz3f60jxf-source`
+```
+
+I believe it is not about Kitty. I cannot switch my `home-manager` now.
+
+```
+error: Package ‘python3.11-k5test-0.10.4’ in /nix/store/0kl2p60mvnpscnza21p8583sz3f60jxf-source/pkgs/development/python-modules/k5test/default.nix:45 is marked as broken, refusing to evaluate.
+```
+
+This is so frustrating ...

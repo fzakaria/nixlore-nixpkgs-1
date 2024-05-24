@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] dbeaver-bin: fix aarch64 build, add update script
-Date: Fri, 24 May 2024 14:30:42 +0000
-Message-ID: <314297.merged.1716561042@nixpkgs.nixlore.dev>
-In-Reply-To: <314297@nixpkgs.nixlore.dev>
-References: <314297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip: uniqify files by inode number before stripping
+Date: Fri, 24 May 2024 14:32:47 +0000
+Message-ID: <314175.c2129675094@nixpkgs.nixlore.dev>
+In-Reply-To: <314175@nixpkgs.nixlore.dev>
+References: <314175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314297
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314175#issuecomment-2129675094
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f97b5c6d304d6ae3c5463eaff7ff359801c6c997.
+Mesa changes are going to need to go through staging anyway, and this does fix the root cause as also suggested.
+
+However, fixing Mesa might be easier to review. I'll investigate, we should quite possibly do both anyway.

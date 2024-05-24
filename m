@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box64: 0.2.6 -> 0.2.8
-Date: Fri, 24 May 2024 20:10:41 +0000
-Message-ID: <313955.r2077851392@nixpkgs.nixlore.dev>
-In-Reply-To: <313955@nixpkgs.nixlore.dev>
-References: <313955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
+Date: Fri, 24 May 2024 20:23:23 +0000
+Message-ID: <313886.c2130303863@nixpkgs.nixlore.dev>
+In-Reply-To: <313886@nixpkgs.nixlore.dev>
+References: <313886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313955#pullrequestreview-2077851392
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2130303863
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, need this to run Steam on Asahi NixOS.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+That's the same test that failed for me on ubuntu -- which curiously enough I'm not getting on nixos-unstable.

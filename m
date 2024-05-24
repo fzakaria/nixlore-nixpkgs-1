@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
-Date: Fri, 24 May 2024 12:48:49 +0000
-Message-ID: <313886.c2129455958@nixpkgs.nixlore.dev>
-In-Reply-To: <313886@nixpkgs.nixlore.dev>
-References: <313886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] govulncheck: 1.1.0 -> 1.1.1
+Date: Fri, 24 May 2024 12:51:17 +0000
+Message-ID: <314048.merged.1716555077@nixpkgs.nixlore.dev>
+In-Reply-To: <314048@nixpkgs.nixlore.dev>
+References: <314048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2129455958
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314048
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- zed-editor
+Merged into release-24.05 as 15dec6c8d19b9d0d8b02b3616b971badeb1fcbc7.

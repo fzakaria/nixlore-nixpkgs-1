@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: package und use upstream systemd unit
-Date: Fri, 24 May 2024 19:56:47 +0000
-Message-ID: <313634.rc1613961494@nixpkgs.nixlore.dev>
-In-Reply-To: <313634.rc1609960417@nixpkgs.nixlore.dev>
-References: <313634@nixpkgs.nixlore.dev> <313634.rc1609960417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hicolor-icon-theme: 0.17 -> 0.18, adopt, refactor
+Date: Fri, 24 May 2024 20:04:28 +0000
+Message-ID: <313716.c2130280811@nixpkgs.nixlore.dev>
+In-Reply-To: <313716@nixpkgs.nixlore.dev>
+References: <313716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313634#discussion_r1613961494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313716#issuecomment-2130280811
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-> @@ -73,61 +73,56 @@ in {
-> [...]
-> +            ""
-> +            "${cfg.package}/bin/stalwart-mail --config=${configFile}"
-> +          ];
-> +
-> +          StandardOutput = "journal";
-> +          StandardError = "journal";
-> +
-> +          DynamicUser = true;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> we might indeed have to reserve an UID
-
-We don't need to do that. The automatic allocation is good enough unless the program hardcodes the UID in source code.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3983

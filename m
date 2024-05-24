@@ -1,15 +1,16 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
-Date: Fri, 24 May 2024 22:26:20 +0000
-Message-ID: <309585.c2130444901@nixpkgs.nixlore.dev>
-In-Reply-To: <309585@nixpkgs.nixlore.dev>
-References: <309585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: fix linking with `lld` 17+
+Date: Fri, 24 May 2024 23:46:21 +0000
+Message-ID: <309887.c2130522678@nixpkgs.nixlore.dev>
+In-Reply-To: <309887@nixpkgs.nixlore.dev>
+References: <309887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#issuecomment-2130444901
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309887#issuecomment-2130522678
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, thanks
+Successfully created backport PR for `release-24.05`:
+- #314426

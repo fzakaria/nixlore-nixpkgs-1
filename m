@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncthing Tray: fails to open web ui in new tab or embedded into the app
-Date: Fri, 24 May 2024 09:27:40 +0000
-Message-ID: <313566.c2129063537@nixpkgs.nixlore.dev>
-In-Reply-To: <313566@nixpkgs.nixlore.dev>
-References: <313566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openjdk{16,18,19,20}, openjfx{20,22}: update
+Date: Fri, 24 May 2024 09:29:19 +0000
+Message-ID: <313920.c2129066806@nixpkgs.nixlore.dev>
+In-Reply-To: <313920@nixpkgs.nixlore.dev>
+References: <313920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313566#issuecomment-2129063537
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313920#issuecomment-2129066806
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also unsubscribing from this issue.
+@ofborg build openjfx19 openjfx20 openjfx21 openjfx22

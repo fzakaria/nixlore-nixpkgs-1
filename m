@@ -1,31 +1,38 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nvidia-settings: add aidalgol as maintainer
-Date: Fri, 24 May 2024 21:57:22 +0000
-Message-ID: <314403.patch.8abdd97edcc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/nvidia: revert libXNVCtrl changes
+Date: Fri, 24 May 2024 21:57:23 +0000
+Message-ID: <314403.patch.46397a86abbc@nixpkgs.nixlore.dev>
 In-Reply-To: <314403@nixpkgs.nixlore.dev>
 References: <314403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314403/commits/8abdd97edcc681c52e1fddea85dbea9df4fd4d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314403/commits/46397a86abbc04987142a9f131737ab72da7eba2
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8c66dc41dd95c70718ba9f5ab34e9ebe23e49c4)
----
- pkgs/os-specific/linux/nvidia-x11/settings.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This library does not actually need to match the Nvidia driver version,
+so we do not need to make it available impurely.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-index 8c328581f786..d0a372fe8afc 100644
---- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-@@ -147,6 +147,6 @@ stdenv.mkDerivation {
-     license = licenses.unfreeRedistributable;
-     platforms = nvidia_x11.meta.platforms;
-     mainProgram = "nvidia-settings";
--    maintainers = with maintainers; [ abbradar ];
-+    maintainers = with maintainers; [ abbradar aidalgol ];
-   };
- }
+This reverts the following commits.
+9b3461e7ae40cfab93ff21e5ca263b97fa05888e
+4e353b67f667766b1c6489f23c20b920ab0c82f5
+
+(cherry picked from commit 19960c426dc6797ec7341a04ee3287bb29f95c08)
+---
+ nixos/modules/hardware/video/nvidia.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 6042522dcaed..c76883b656d4 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -287,7 +287,6 @@ in {
+         hardware.opengl = {
+           extraPackages = [
+             nvidia_x11.out
+-            nvidia_x11.settings.libXNVCtrl
+           ];
+           extraPackages32 = [
+             nvidia_x11.lib32

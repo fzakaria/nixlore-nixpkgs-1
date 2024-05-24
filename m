@@ -1,31 +1,27 @@
-From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] isabelle: mark as broken on darwin
-Date: Fri, 24 May 2024 14:07:29 +0000
-Message-ID: <314295.patch.ed0f599b4fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <314295@nixpkgs.nixlore.dev>
-References: <314295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] adguard-exporter: init at 0-unstable-2020-11-07, add service
+Date: Fri, 24 May 2024 14:07:30 +0000
+Message-ID: <314291.rc1613544238@nixpkgs.nixlore.dev>
+In-Reply-To: <314291.patch.842849b4e6ae@nixpkgs.nixlore.dev>
+References: <314291@nixpkgs.nixlore.dev> <314291.patch.842849b4e6ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314295/commits/ed0f599b4fd080228cd4ef966dd2637c106a528c
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314291#discussion_r1613544238
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no dedicated darwin maintainer for isabelle
----
- pkgs/by-name/is/isabelle/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ad/adguard-exporter/package.nix b/pkgs/by-name/ad/adguard-exporter/package.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule {
+> +  name = "adguard-exporter";
 
-diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index bbe76c68180b..3adf58f467a3 100644
---- a/pkgs/by-name/is/isabelle/package.nix
-+++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -221,6 +221,7 @@ in stdenv.mkDerivation (finalAttrs: rec {
-     license = licenses.bsd3;
-     maintainers = [ maintainers.jwiegley maintainers.jvanbruegge ];
-     platforms = platforms.unix;
-+    broken = stdenv.isDarwin;
-   };
- 
-   passthru.withComponents = f:
+```suggestion
+  pname = "adguard-exporter";
+  version = "0-unstable-2020-11-07";
+```
+
+See https://github.com/NixOS/nixpkgs/tree/master/pkgs#package-naming

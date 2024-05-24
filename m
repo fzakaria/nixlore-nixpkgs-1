@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sherlock: 0-unstable-2024-05-15 -> 0-unstable-2024-05-22
-Date: Fri, 24 May 2024 02:48:16 +0000
-Message-ID: <314156.patch.0fcdadf73a2a@nixpkgs.nixlore.dev>
-In-Reply-To: <314156@nixpkgs.nixlore.dev>
-References: <314156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfreeze: init at 0-unstable-2024-05-23
+Date: Fri, 24 May 2024 02:49:13 +0000
+Message-ID: <314114.r2075539013@nixpkgs.nixlore.dev>
+In-Reply-To: <314114@nixpkgs.nixlore.dev>
+References: <314114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314156/commits/0fcdadf73a2acdc4ebc3b49a0470878a4871e93d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314114#pullrequestreview-2075539013
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sherlock/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/sherlock/default.nix b/pkgs/tools/security/sherlock/default.nix
-index 2a475e13d3d5..17cb861024dc 100644
---- a/pkgs/tools/security/sherlock/default.nix
-+++ b/pkgs/tools/security/sherlock/default.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sherlock";
--  version = "0-unstable-2024-05-15";
-+  version = "0-unstable-2024-05-22";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "sherlock-project";
-     repo = "sherlock";
--    rev = "0ecb496ae91bc36476e3e6800aa3928c5dcd82f8";
--    hash = "sha256-CikQaQsiwKz0yEk3rA6hi570LIobEaxxgQ5I/B6OxWk=";
-+    rev = "ab5fcbb90f592ea97239ceab5e8ca3a8d3f7f08b";
-+    hash = "sha256-F793Co7CdpNrMFM7SHy/hrmzPKo5hiSHF3BqGtjmJbc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>

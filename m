@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] imagemagick: fix passthru.tests.pkg-config
-Date: Fri, 24 May 2024 07:02:47 +0000
-Message-ID: <314204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: fix passthru.tests.pkg-config
+Date: Fri, 24 May 2024 07:02:48 +0000
+Message-ID: <314204.patch.bb7972a3408f@nixpkgs.nixlore.dev>
+In-Reply-To: <314204@nixpkgs.nixlore.dev>
+References: <314204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314204/commits/bb7972a3408f214164ceef23317b8c8f7c794fd4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #311820.
+The version suffix starting with "-" is not present in the pkg-config
+file.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7f301eab1b3989fefb49f6c1f4edd7eb7b274756)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/314204
-base-commit: cb0e3947ca20b9c17e1f937dc9d1d0281e47bc5f
+ pkgs/applications/graphics/ImageMagick/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index c15af9d94fb2..608e7bc50612 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -135,7 +135,10 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit nixos-icons;
+     inherit (perlPackages) ImageMagick;
+     inherit (python3.pkgs) img2pdf;
+-    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      version = lib.head (lib.splitString "-" finalAttrs.version);
++    };
+   };
+ 
+   meta = with lib; {

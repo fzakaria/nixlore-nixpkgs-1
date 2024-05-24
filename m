@@ -1,58 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] semgrep: 1.73.0 -> 1.74.0
-Date: Fri, 24 May 2024 06:04:41 +0000
-Message-ID: <314195.patch.5e7a0de3b626@nixpkgs.nixlore.dev>
-In-Reply-To: <314195@nixpkgs.nixlore.dev>
-References: <314195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.wallbox: 0.6.0 -> 0.7.0
+Date: Fri, 24 May 2024 06:12:01 +0000
+Message-ID: <314187.rc1612871211@nixpkgs.nixlore.dev>
+In-Reply-To: <314187.patch.3b72de99ab61@nixpkgs.nixlore.dev>
+References: <314187@nixpkgs.nixlore.dev> <314187.patch.3b72de99ab61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314195/commits/5e7a0de3b626bfae65d2be1eb0aba3aa14ed260d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314187#discussion_r1612871211
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/semgrep/common.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/wallbox/default.nix b/pkgs/development/python-modules/wallbox/default.nix
+> @@ -10,14 +10,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "wallbox";
+> -  version = "0.6.0";
+> +  version = "0.7.0";
+>    format = "setuptools";
 
-diff --git a/pkgs/tools/security/semgrep/common.nix b/pkgs/tools/security/semgrep/common.nix
-index 1ae95ed6572a..d51853953bf4 100644
---- a/pkgs/tools/security/semgrep/common.nix
-+++ b/pkgs/tools/security/semgrep/common.nix
-@@ -1,9 +1,9 @@
- { lib }:
- 
- rec {
--  version = "1.73.0";
-+  version = "1.74.0";
- 
--  srcHash = "sha256-INgc1rTN5K5mcV3u4Jktn7cqu87Z5sLnn70CxuZlbPA=";
-+  srcHash = "sha256-PH0fTT6n6o3Jtuq+cyyRb048Tuv3VGNduCZCEKTXMrE=";
- 
-   # submodule dependencies
-   # these are fetched so we:
-@@ -25,19 +25,19 @@ rec {
-   core = {
-     x86_64-linux = {
-       platform = "any";
--      hash = "sha256-NSleztCh9+VEsezypbIS74Ll+KP/Nb/zqAWum7tdoMc=";
-+      hash = "sha256-ZA5KlbSLkC0IJGqyK0XhuDKRx53987vf53vSM0zwD9k=";
-     };
-     aarch64-linux = {
-       platform = "musllinux_1_0_aarch64.manylinux2014_aarch64";
--      hash = "sha256-tySsh+CLciJRXpr4oJa/h6Zh0Fw8c+EDdSNNRwOfKpg=";
-+      hash = "sha256-aHq87uzk9TtnlMDfAS6492ocXRJSHdBinng0hu2xLas=";
-     };
-     x86_64-darwin = {
-       platform = "macosx_10_14_x86_64";
--      hash = "sha256-jO8H0wSjW34ynx+WN0oP8mpuAsfMva7H86gg72WrsBY=";
-+      hash = "sha256-OorDXQ0oYHV8aPu9o1dQAd22u78/EjpUWA2yPYG0S9E=";
-     };
-     aarch64-darwin = {
-       platform = "macosx_11_0_arm64";
--      hash = "sha256-EizxrTI7b4qSp8nLwXCnvJqKwZje7+WXyw5z+Yk6bvQ=";
-+      hash = "sha256-g8sFLh2V9NDIvAZOaDhMpFxKqbS/S1eKep4v1vlOOo8=";
-     };
-   };
- 
+```suggestion
+  pyproject = true;
+```

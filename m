@@ -1,50 +1,50 @@
-From: "Woynert" <Woynert@users.noreply.github.com>
+From: "woynert" <woynertgamer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feat: update conan 2.0.17 -> 2.3.1
-Date: Fri, 24 May 2024 14:07:57 +0000
-Message-ID: <314296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feat: update conan 2.0.17 -> 2.3.1
+Date: Fri, 24 May 2024 14:07:58 +0000
+Message-ID: <314296.patch.ec7a02f6ca3c@nixpkgs.nixlore.dev>
+In-Reply-To: <314296@nixpkgs.nixlore.dev>
+References: <314296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314296/commits/ec7a02f6ca3c867a28465bd4024972a5692ca9e1
 X-GitHub-Login: Woynert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Compare 2.0.17 ... 2.3.1](https://github.com/conan-io/conan/compare/2.0.17...2.3.1)
-[Conan 2.3.1 Release](https://github.com/conan-io/conan/releases/tag/2.3.1)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/conan/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314296
-base-commit: 50a867f7df806ad7910dcae1285f483279b18c10
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index a2f007a0fcf4..8958cb87c10d 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -10,14 +10,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "conan";
+-  version = "2.0.17";
++  version = "2.3.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "conan-io";
+     repo = "conan";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-liCeGe0WBW+tOjW81cqrFUiOEWYhlqsBVgns6SxjPNM=";
++    hash = "sha256-jFiOFJRe3t7I45I+JliNEAEdEdbr49n2ZcWtITRizAg=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
+@@ -103,6 +103,10 @@ python3.pkgs.buildPythonApplication rec {
+     "conans/test/functional/util/test_cmd_args_to_string.py"
+     "conans/test/integration/command_v2/list_test.py"
+     "conans/test/unittests/tools/env/test_env_files.py"
++    "conans/test/functional/test_local_recipes_index.py" # requires cmake
++    "conans/test/functional/test_profile_detect_api.py" # requires /usr/bin/ldd
++    "conans/test/performance/test_large_graph.py" # can't find default profile
++    "conans/test/integration/command/runner_test.py" # requires docker
+   ];
+ 
+   meta = with lib; {

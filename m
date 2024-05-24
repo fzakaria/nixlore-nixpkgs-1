@@ -1,15 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "justanotherariel" <justanotherariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-wot: init at 0.11.0
-Date: Fri, 24 May 2024 16:09:21 +0000
-Message-ID: <313490.c2129905520@nixpkgs.nixlore.dev>
-In-Reply-To: <313490@nixpkgs.nixlore.dev>
-References: <313490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero-beta: 7.0.0-65 -> 7.0.0-83
+Date: Fri, 24 May 2024 16:16:15 +0000
+Message-ID: <313107.c2129923221@nixpkgs.nixlore.dev>
+In-Reply-To: <313107@nixpkgs.nixlore.dev>
+References: <313107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313490#issuecomment-2129905520
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313107#issuecomment-2129923221
+X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I sign the commit and re-push? Or I could just waiting, doing nothing needed.
+Also closes #306353

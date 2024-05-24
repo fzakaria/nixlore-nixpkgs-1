@@ -1,17 +1,15 @@
-From: "tlaurion" <tlaurion@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qemu: enable canokey by default
-Date: Fri, 24 May 2024 13:26:50 +0000
-Message-ID: <311914.c2129537276@nixpkgs.nixlore.dev>
-In-Reply-To: <311914@nixpkgs.nixlore.dev>
-References: <311914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: 2.6.0 -> 2.7.0.post2
+Date: Fri, 24 May 2024 18:18:20 +0000
+Message-ID: <311744.c2130120810@nixpkgs.nixlore.dev>
+In-Reply-To: <311744@nixpkgs.nixlore.dev>
+References: <311744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311914#issuecomment-2129537276
-X-GitHub-Login: tlaurion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311744#issuecomment-2130120810
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixpk.gs/pr-tracker.html?pr=311914
-
-Still new to nix so not sure how to track when things are part of nixos-unstable
+seems like `2.7.0.post2` was meant as a temporary tag, it doesn't exist anymore upstream.

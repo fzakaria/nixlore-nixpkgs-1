@@ -1,35 +1,19 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] havn: init at 0.1.11
-Date: Fri, 24 May 2024 13:39:13 +0000
-Message-ID: <314290.c2129565614@nixpkgs.nixlore.dev>
-In-Reply-To: <314290@nixpkgs.nixlore.dev>
-References: <314290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langsmith: 0.1.60 -> 0.1.63
+Date: Fri, 24 May 2024 13:40:19 +0000
+Message-ID: <314212.r2076969723@nixpkgs.nixlore.dev>
+In-Reply-To: <314212@nixpkgs.nixlore.dev>
+References: <314212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314290#issuecomment-2129565614
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314212#pullrequestreview-2076969723
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> nix build .#havn
-> tree result/
- result
-└──  bin
-   └──  havn
-```
+Approved.
 
-Tested with:
-```
-> ./result/bin/havn  www.google.com
-═════════════════════════════════════════
-|__|  /\  \  / |\ | 142.251.209.36:1-1000
-|  | /--\  \/  | \| www.google.com
-═════════════════════════════════════════
-Other IPs: 2a00:1450:4002:416::2004
-2 open, 998 closed, took 4.085s
-PORT  DESCRIPTION
-80    http
-443   https
-```
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] WIP: Add prometheus-adguardhome-exporter test
-Date: Fri, 24 May 2024 13:44:38 +0000
-Message-ID: <314291.patch.0b8dd23313cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] adguard-exporter: Rename to prometheus-adguardhome-exporter
+Date: Fri, 24 May 2024 13:44:39 +0000
+Message-ID: <314291.patch.842849b4e6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <314291@nixpkgs.nixlore.dev>
 References: <314291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314291/commits/0b8dd23313cdf82f1bec95c702d2ad462fdc67e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314291/commits/842849b4e6ae032f30ed6ac334c04d4c81915eed
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,48 +14,65 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- nixos/tests/prometheus-exporters.nix | 31 ++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ pkgs/by-name/ad/adguard-exporter/package.nix  | 22 -------------------
+ .../package.nix                               | 22 +++++++++++++++++++
+ 2 files changed, 22 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/by-name/ad/adguard-exporter/package.nix
+ create mode 100644 pkgs/by-name/ad/prometheus-adguardhome-exporter/package.nix
 
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 56569c4de2c8..2223ad431e41 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -59,6 +59,37 @@ let
-   */
- 
-   exporterTests = {
-+    adguard =
-+    let
-+      testUsername = "test";
-+      testPassword = "testpass";
-+      exporterPort = 9899;
-+    in
-+    {
-+      exporterConfig = {
-+        enable = true;
-+        port = exporterPort;
-+        extraOpts.username = testUsername;
-+      };
-+      metricProvider = {
-+        services.adguardhome = {
-+          enable = true;
-+          settings.bind_port = 3000;
-+          settings.bind_host = "0.0.0.0";
-+          settings.users = [
-+            { name = testUsername; password = testPassword; }
-+          ];
-+        };
-+      };
-+      exporterTest = ''
-+        wait_for_unit("adguardhome.service")
-+        wait_for_open_port(3000)
-+        wait_for_unit("prometheus-adguard-exporter.service")
-+        wait_for_open_port(${toString exporterPort})
-+        succeed("curl -sSf http://localhost:${toString exporterPort}/metrics | grep 'adguardhome_info'")
-+      '';
-+    };
+diff --git a/pkgs/by-name/ad/adguard-exporter/package.nix b/pkgs/by-name/ad/adguard-exporter/package.nix
+deleted file mode 100644
+index 75b64d916e42..000000000000
+--- a/pkgs/by-name/ad/adguard-exporter/package.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule {
+-  name = "adguard-exporter";
+-  version = "0-unstable-2020-11-07";
+-
+-  src = fetchFromGitHub {
+-    owner = "Griffen8280";
+-    repo = "adguard-exporter";
+-    rev = "5c18890cdce3dd3068904846df8a7d25aa0e4bf5";
+-    sha256 = "sha256-mrZ8I2KCd32XXDZoN3SuuhkF5ePpsUGDMAkcPO4qPs8=";
+-  };
+-
+-  vendorHash = "sha256-nm+B7Qjtx/NHqGuaqVKt2kM9ZvSNYHhTfLxHeu4hlT4=";
+-
+-  meta = with lib; {
+-    description = "Adguard exporter based on eko/pihole-exporter";
+-    homepage = "https://github.com/Griffen8280/adguard-exporter";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ matthiasbeyer ];
+-  };
+-}
+diff --git a/pkgs/by-name/ad/prometheus-adguardhome-exporter/package.nix b/pkgs/by-name/ad/prometheus-adguardhome-exporter/package.nix
+new file mode 100644
+index 000000000000..75b64d916e42
+--- /dev/null
++++ b/pkgs/by-name/ad/prometheus-adguardhome-exporter/package.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
 +
-     apcupsd = {
-       exporterConfig = {
-         enable = true;
++buildGoModule {
++  name = "adguard-exporter";
++  version = "0-unstable-2020-11-07";
++
++  src = fetchFromGitHub {
++    owner = "Griffen8280";
++    repo = "adguard-exporter";
++    rev = "5c18890cdce3dd3068904846df8a7d25aa0e4bf5";
++    sha256 = "sha256-mrZ8I2KCd32XXDZoN3SuuhkF5ePpsUGDMAkcPO4qPs8=";
++  };
++
++  vendorHash = "sha256-nm+B7Qjtx/NHqGuaqVKt2kM9ZvSNYHhTfLxHeu4hlT4=";
++
++  meta = with lib; {
++    description = "Adguard exporter based on eko/pihole-exporter";
++    homepage = "https://github.com/Griffen8280/adguard-exporter";
++    license = licenses.mit;
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
++}

@@ -1,58 +1,124 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "Cameron Smith" <cameron.ray.smith@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teller: 1.5.6 -> 2.0.7
-Date: Fri, 24 May 2024 15:06:22 +0000
-Message-ID: <314308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teller: 1.5.6 -> 2.0.7 Signed-off-by: Cameron Smith <cameron.ray.smith@gmail.com>
+Date: Fri, 24 May 2024 15:06:23 +0000
+Message-ID: <314308.patch.fca39cfa44c4@nixpkgs.nixlore.dev>
+In-Reply-To: <314308@nixpkgs.nixlore.dev>
+References: <314308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314308/commits/fca39cfa44c472e644a318acee872da33c2985ce
 X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-From 1.5.6 to 2.0.7 teller, previously written in go, was rewritten in rust.
-https://github.com/tellerops/teller/compare/v1.5.6...v2.0.7
-https://github.com/tellerops/teller/issues/216
-This PR updates the derivation to account for this change.
-
-As [noted in the teller docs](https://github.com/tellerops/teller/blame/04f099a56105e83d01f2fe30c84a5fc06d7183c9/README.md#L329-L335), the teller test suite depends on node and docker. It was disabled in favor of a "smoke test" installCheckPhase, but it would obviously be better to attempt to reenable the upstream tests in the future.
-
-- [x] resolves #313852
-
-I also added myself as a maintainer in addition to @wahtique .
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/teller/default.nix | 75 ++++++++++-------------
+ 1 file changed, 31 insertions(+), 44 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314308
-base-commit: 0c770bd8b2bf99d440626f5c71015e9042922ae7
+diff --git a/pkgs/development/tools/teller/default.nix b/pkgs/development/tools/teller/default.nix
+index a918e6759bfe..16e44c4637c6 100644
+--- a/pkgs/development/tools/teller/default.nix
++++ b/pkgs/development/tools/teller/default.nix
+@@ -1,70 +1,57 @@
+-{ lib, buildGoModule, fetchFromGitHub, nix-update-script }:
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  protobuf,
++  stdenv,
++  darwin,
++  pkg-config,
++  openssl,
++}:
+ let
+   pname = "teller";
+-  version = "1.5.6";
+-  date = "2022-10-13";
++  version = "2.0.7";
++  date = "2024-05-19";
+ in
+-buildGoModule {
++rustPlatform.buildRustPackage {
+   inherit pname version;
+ 
+   src = fetchFromGitHub {
+     owner = "tellerops";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-vgrfWKKXf4C4qkbGiB3ndtJy1VyTx2NJs2QiOSFFZkE=";
++    hash = "sha256-CI74nMMTIPwjJfy7ASR19V6EbYZ62NoAOxlP3Xt2BuI=";
+   };
+ 
+-  vendorHash = null;
++  cargoHash = "sha256-iqZX+9l3TWrFuaQreNz4RrCgPQCyKJt6RJ1UeKYaNRs=";
+ 
+-  # use make instead of default checks because e2e does not work with `buildGoDir`
+-  checkPhase = ''
+-    runHook preCheck
+-    HOME="$(mktemp -d)"
+-    # We do not set trimpath for tests, in case they reference test assets
+-    export GOFLAGS=''${GOFLAGS//-trimpath/}
+-
+-    make test
+-
+-    # e2e tests can fail on first try
++  nativeBuildInputs = [
++    protobuf
++    pkg-config
++  ];
+ 
+-    max_iteration=3
+-    for i in $(seq 1 $max_iteration)
+-    do
+-      make e2e
+-      result=$?
+-      if [[ $result -eq 0 ]]
+-      then
+-        echo "e2e tests passed"
+-        break
+-      else
+-        echo "e2e tests failed, retrying..."
+-        sleep 1
+-      fi
+-    done
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
+ 
+-    if [[ $result -ne 0 ]]
+-    then
+-      echo "e2e tests failed after $max_iteration attempts"
+-    fi
++  doCheck = false;
+ 
+-    runHook postCheck
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/teller --version 2>&1 | grep ${version};
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.version=${version}"
+-    "-X main.commit=${version}"
+-    "-X main.date=${date}"
+-  ];
+-
+   meta = with lib; {
+     homepage = "https://github.com/tellerops/teller/";
+     description = "Cloud native secrets management for developers";
+     mainProgram = "teller";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ wahtique ];
++    maintainers = with maintainers; [
++      cameronraysmith
++      wahtique
++    ];
+   };
+ }

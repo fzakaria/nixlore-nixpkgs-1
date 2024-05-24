@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ome_zarr: 0.8.3 -> 0.9.0
-Date: Fri, 24 May 2024 17:15:10 +0000
-Message-ID: <314333.patch.8986eb40ec7b@nixpkgs.nixlore.dev>
-In-Reply-To: <314333@nixpkgs.nixlore.dev>
-References: <314333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] goimports-reviser: 3.6.4 -> 3.6.5
+Date: Fri, 24 May 2024 17:25:59 +0000
+Message-ID: <314317.merged.1716571559@nixpkgs.nixlore.dev>
+In-Reply-To: <314317@nixpkgs.nixlore.dev>
+References: <314317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314333/commits/8986eb40ec7b2a0b934072720d4efdcdc259b94f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314317
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ome-zarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ome-zarr/default.nix b/pkgs/development/python-modules/ome-zarr/default.nix
-index d14f7a7cca0d..05786117dc9e 100644
---- a/pkgs/development/python-modules/ome-zarr/default.nix
-+++ b/pkgs/development/python-modules/ome-zarr/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "ome-zarr";
--  version = "0.8.3";
-+  version = "0.9.0";
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "ome";
-     repo = "ome-zarr-py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JuNXVse/n/lFbNaLwMcir8NBHiRxcbYvtbxePwI6YoY=";
-+    hash = "sha256-YOG9+ONf2OnkSZBL/Vb8Inebx4XDSGJb2fqypaWebhY=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into release-24.05 as de03ca596fc973a8d74f966f04c124ed3b763dcc.

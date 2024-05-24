@@ -1,53 +1,69 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] ibus-engines.mozc-ut: init at 2.30.5544.102
-Date: Fri, 24 May 2024 10:20:19 +0000
-Message-ID: <314248@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] jp-zip-codes: init at 0-unstable-2024-08-01
+Date: Fri, 24 May 2024 10:20:20 +0000
+Message-ID: <314248.patch.633055a2bd74@nixpkgs.nixlore.dev>
+In-Reply-To: <314248@nixpkgs.nixlore.dev>
+References: <314248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314248/commits/633055a2bd74b4ed53e6130e32dead37db7ff7bf
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This is an attempt to package ibus-engines.mozc-ut which enables a new UT dictionaries option.
-
-It copies a lot of the work in #296035 but changes every dictionary as an derivation. By making every dictionary a derivation each update to the dictionary will keep the IME up to date.
-
-I am still unsure if this is the right way to implement it, so I will put this up as a draft for now.
-Edit: changed the title so it only shows the mozc-ut
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/jp/jp-zip-codes/package.nix | 44 ++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/jp/jp-zip-codes/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314248
-base-commit: 418918ebb1024b8cb401d7386fcc99fc8d77ac1e
+diff --git a/pkgs/by-name/jp/jp-zip-codes/package.nix b/pkgs/by-name/jp/jp-zip-codes/package.nix
+new file mode 100644
+index 000000000000..617841bc8837
+--- /dev/null
++++ b/pkgs/by-name/jp/jp-zip-codes/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "jp-zip-code";
++  version = "0-unstable-2024-08-01";
++
++  src = fetchFromGitHub {
++    owner = "musjj";
++    repo = "jp-zip-codes";
++    rev = "94139331b79d8e23cd089fb9ad511ce55079154a";
++    hash = "sha256-e+wsJv2cP2wUwVNimWy0eYr32pr7YUy8pJAYDYbk0zo=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++    install -Dt $out ken_all.zip
++    install -Dt $out jigyosyo.zip
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version"
++      "branch"
++    ];
++  };
++
++  meta = {
++    description = "Zip files containing japanese zip codes";
++    longDescription = "Zip files with japanese zip codes for japanese IME dictionaries";
++    homepage = "https://github.com/musjj/jp-zip-codes";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ pineapplehunter ];
++    platforms = lib.platforms.all;
++    # this does not need to be separately built
++    # it only provides some zip files
++    hydraPlatforms = [ ];
++  };
++}

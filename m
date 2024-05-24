@@ -1,15 +1,16 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.17.0 -> 1.18.0
-Date: Fri, 24 May 2024 13:56:02 +0000
-Message-ID: <313904.c2129603576@nixpkgs.nixlore.dev>
-In-Reply-To: <313904@nixpkgs.nixlore.dev>
-References: <313904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik-radius-outpost: init 2024.2.2
+Date: Fri, 24 May 2024 14:19:02 +0000
+Message-ID: <313912.c2129646318@nixpkgs.nixlore.dev>
+In-Reply-To: <313912@nixpkgs.nixlore.dev>
+References: <313912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313904#issuecomment-2129603576
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313912#issuecomment-2129646318
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I just rebuilt on `aarch64-darwin` off of `master` post merge of this PR and it worked. I'm confused, but not disappointed.
+I've also updated authentik now to the latest version here: https://github.com/NixOS/nixpkgs/pull/313989
+If you want to, I can add another commit there to add the radius outpost

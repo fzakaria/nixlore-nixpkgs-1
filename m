@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wdt: 1.27.1612021-unstable-2024-02-05 -> 1.27.1612021-unstable-2024-05-21
-Date: Fri, 24 May 2024 10:48:04 +0000
-Message-ID: <314251.patch.f16a0602c438@nixpkgs.nixlore.dev>
-In-Reply-To: <314251@nixpkgs.nixlore.dev>
-References: <314251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add ashgoldofficial
+Date: Fri, 24 May 2024 10:48:26 +0000
+Message-ID: <314241.rc1613279743@nixpkgs.nixlore.dev>
+In-Reply-To: <314241.patch.6cf2c0ac077f@nixpkgs.nixlore.dev>
+References: <314241@nixpkgs.nixlore.dev> <314241.patch.6cf2c0ac077f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314251/commits/f16a0602c438ba568b386cac088df3d6e441a8ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314241#discussion_r1613279743
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/wdt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1787,6 +1787,11 @@
+>      githubId = 816777;
+>      name = "Ashley Gillman";
+>    };
+> +  ashgoldofficial = {
+> +    github = "ASHGOLDOFFICIAL";
+> +    githubId = 104313094;
+> +    name = "Andrey Shaat";
 
-diff --git a/pkgs/applications/networking/sync/wdt/default.nix b/pkgs/applications/networking/sync/wdt/default.nix
-index 34eef64b9f79..ccf3e05138f7 100644
---- a/pkgs/applications/networking/sync/wdt/default.nix
-+++ b/pkgs/applications/networking/sync/wdt/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation {
-   pname = "wdt";
--  version = "1.27.1612021-unstable-2024-02-05";
-+  version = "1.27.1612021-unstable-2024-05-21";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "wdt";
--    rev = "d94b2d5df6f1c803f9f3b8ed9247b752fa853865";
--    sha256 = "sha256-9TeJbZZq9uQ6KaEBFGDyIGcXgxi2y1aj55vxv5dAIzw=";
-+    rev = "6263fee3bebc8bb0012e095723170f70b99ff67d";
-+    sha256 = "sha256-CxwRfjPkR7d+Poe+8+TbBGcsK90EwupCyLqUkxUlITs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+It would be better to add an email entry so others can contact with you when your GitHub account isn't available.

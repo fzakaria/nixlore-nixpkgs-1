@@ -1,33 +1,60 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: package und use upstream systemd unit
-Date: Fri, 24 May 2024 16:49:45 +0000
-Message-ID: <313634.rc1613766326@nixpkgs.nixlore.dev>
-In-Reply-To: <313634.rc1609960417@nixpkgs.nixlore.dev>
-References: <313634@nixpkgs.nixlore.dev> <313634.rc1609960417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vips: 8.15.0 -> 8.15.1
+Date: Fri, 24 May 2024 17:05:02 +0000
+Message-ID: <314035.c2130007650@nixpkgs.nixlore.dev>
+In-Reply-To: <314035@nixpkgs.nixlore.dev>
+References: <314035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313634#discussion_r1613766326
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314035#issuecomment-2130007650
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-> @@ -73,61 +73,56 @@ in {
-> [...]
-> +            ""
-> +            "${cfg.package}/bin/stalwart-mail --config=${configFile}"
-> +          ];
-> +
-> +          StandardOutput = "journal";
-> +          StandardError = "journal";
-> +
-> +          DynamicUser = true;
+Result of `nixpkgs-review pr 314035` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The issue with DynamicUser, as I understand it, is that it runs `chown` each time the service starts and stops, which can be problematic for services storing a large number of files on disk (regardless of their byte size).
+  1 package marked as broken and skipped:
 
-As configured by default in the module, Stalwart will use:
-- an sqlite database, generating a single (big) file, which is not an issue,
-- but also a blob store with one file on disk for each message, which is going to be an issue.
+- rubyPackages_2_7.ruby-vips
 
-Therefore, we might indeed have to reserve an UID and move to a static user for this service. This can be treated in another PR not to block this one though.
+  38 packages built:
+
+- btc-rpc-explorer
+- faircamp
+- haskellPackages.gi-vips
+- haskellPackages.gi-vips.doc
+- imaginary
+- imgproxy
+- joplin
+- lemmy-ui
+- nip2
+- psitransfer
+- python310Packages.pyvips
+- python310Packages.pyvips.dist
+- python310Packages.pyvista
+- python310Packages.pyvista.dist
+- python310Packages.scooby
+- python310Packages.scooby.dist
+- python310Packages.sfepy
+- python310Packages.sfepy.dist
+- python311Packages.pyvips
+- python311Packages.pyvips.dist
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.scooby
+- python311Packages.scooby.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- qq
+- rubyPackages.ruby-vips (rubyPackages_3_1.ruby-vips)
+- rubyPackages_3_2.ruby-vips
+- rubyPackages_3_3.ruby-vips
+- ueberzugpp
+- vips
+- vips.bin
+- vips.dev
+- vips.devdoc
+- vips.man
+- vipsdisp
+- ytfzf

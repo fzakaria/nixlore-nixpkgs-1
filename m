@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-24.05] pipewire: 1.0.6 -> 1.0.7
-Date: Fri, 24 May 2024 20:06:02 +0000
-Message-ID: <314363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 1.0.6 -> 1.0.7
+Date: Fri, 24 May 2024 20:06:03 +0000
+Message-ID: <314249.c2130282480@nixpkgs.nixlore.dev>
+In-Reply-To: <314249@nixpkgs.nixlore.dev>
+References: <314249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314249#issuecomment-2130282480
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-24.05`, triggered by a label in #314249.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314363
-base-commit: 5d7d5e05c5d562352e3fbc4fdbb46ce698cc7297
+Successfully created backport PR for `staging-24.05`:
+- #314363

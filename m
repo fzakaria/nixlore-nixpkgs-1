@@ -1,16 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jshort" <jshort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.05.14.08.01.stable_04 -> 0.2024.05.21.16.09.stable_02
+Subject: Re: Debug curl calls during a build
 Date: Fri, 24 May 2024 20:22:46 +0000
-Message-ID: <314336.c2130302613@nixpkgs.nixlore.dev>
-In-Reply-To: <314336@nixpkgs.nixlore.dev>
-References: <314336@nixpkgs.nixlore.dev>
+Message-ID: <314364.c2130302611@nixpkgs.nixlore.dev>
+In-Reply-To: <314364@nixpkgs.nixlore.dev>
+References: <314364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314336#issuecomment-2130302613
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314364#issuecomment-2130302611
+X-GitHub-Login: jshort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314368
+Oh yuck:
+
+```
+https_proxy=myproxy:8080 /usr/bin/curl -4 https://sources.debian.org/data/main/s/sharutils/1:4.15.2-2+deb9u1/debian/patches/01-fix-heap-buffer-overflow-cve-2018-1000097.patch
+curl: (5) Could not resolve proxy: myproxy
+```
+So it seems that `nix-build` is passing `-4` to force ipv4.  Is there a way to override this?

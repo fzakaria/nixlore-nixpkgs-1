@@ -1,19 +1,17 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caligula: 0.4.6 -> 0.4.7
-Date: Fri, 24 May 2024 15:51:24 +0000
-Message-ID: <314316.r2077300666@nixpkgs.nixlore.dev>
-In-Reply-To: <314316@nixpkgs.nixlore.dev>
-References: <314316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] havn: init at 0.1.11
+Date: Fri, 24 May 2024 15:56:24 +0000
+Message-ID: <314290.c2129882414@nixpkgs.nixlore.dev>
+In-Reply-To: <314290@nixpkgs.nixlore.dev>
+References: <314290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314316#pullrequestreview-2077300666
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314290#issuecomment-2129882414
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks reasonable to me at a glance.
-
-Reviewed-by: sodiboo <sodiboo@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/1016/129

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hicolor-icon-theme: 0.17 -> 0.18, adopt, refactor
-Date: Fri, 24 May 2024 20:04:28 +0000
-Message-ID: <313716.c2130280811@nixpkgs.nixlore.dev>
-In-Reply-To: <313716@nixpkgs.nixlore.dev>
-References: <313716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] box64: 0.2.6 -> 0.2.8
+Date: Fri, 24 May 2024 20:10:41 +0000
+Message-ID: <313955.r2077851392@nixpkgs.nixlore.dev>
+In-Reply-To: <313955@nixpkgs.nixlore.dev>
+References: <313955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313716#issuecomment-2130280811
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313955#pullrequestreview-2077851392
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3983
+LGTM, need this to run Steam on Asahi NixOS.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

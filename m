@@ -1,30 +1,15 @@
-From: "vieta" <tng@bode.bio>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlivePackages: add homepage
-Date: Fri, 24 May 2024 19:37:08 +0000
-Message-ID: <314355.patch.d11ca0e2e66b@nixpkgs.nixlore.dev>
-In-Reply-To: <314355@nixpkgs.nixlore.dev>
-References: <314355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip: uniqify files by inode number before stripping
+Date: Fri, 24 May 2024 19:41:05 +0000
+Message-ID: <314175.c2130247901@nixpkgs.nixlore.dev>
+In-Reply-To: <314175@nixpkgs.nixlore.dev>
+References: <314175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314355/commits/d11ca0e2e66b6cc91fcea6df3739a0da6a03721a
-X-GitHub-Login: yVieta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314175#issuecomment-2130247901
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-index c5a55cf0f9c9..7ff5f2d82a1a 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-@@ -58,6 +58,7 @@ let
-   # common metadata
-   name = "${pname}-${version}${extraVersion}";
-   meta = {
-+    homepage = "https://ctan.org/pkg/${pname}";
-     license = map (x: lib.licenses.${x}) license;
-     # TeX Live packages should not be installed directly into the user profile
-     outputsToInstall = [ ];
+The way I understand this, is that possibly other store paths might also be affected by this, not just mesa, if they use hardlinks and stripping strips in parallell from two places.

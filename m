@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.05] edk2: cross-compilation fix
-Date: Fri, 24 May 2024 08:38:49 +0000
-Message-ID: <314227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] edk2: building of `antlr` and `dlg` should be built with native architecture.
+Date: Fri, 24 May 2024 08:38:50 +0000
+Message-ID: <314227.patch.b22f57319722@nixpkgs.nixlore.dev>
+In-Reply-To: <314227@nixpkgs.nixlore.dev>
+References: <314227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314227/commits/b22f57319722923f75c96cb921fc76e1ec39a44a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #311317.
+They should be built with native architecture
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 560957bae1ee123b43d6534eebf2a5917a78e0a2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/314227
-base-commit: 3a90e87c0bc8257725f2a92f1b5464a63019cecd
+ pkgs/development/compilers/edk2/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index 17151cf9f947..b448a9c51406 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -82,6 +82,13 @@ edk2 = stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" "fortify" ];
+ 
++  # Fix cross-compilation issue, use build cc/c++ for building antlr and dlg
++  postPatch = ''
++    substituteInPlace BaseTools/Source/C/VfrCompile/GNUmakefile \
++      --replace '$(MAKE) -C Pccts/antlr' '$(MAKE) -C Pccts/antlr CC=cc CXX=c++' \
++      --replace '$(MAKE) -C Pccts/dlg' '$(MAKE) -C Pccts/dlg CC=cc CXX=c++'
++  '';
++
+   installPhase = ''
+     mkdir -vp $out
+     mv -v BaseTools $out

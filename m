@@ -1,19 +1,20 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] f3d: unbreak on darwin
-Date: Fri, 24 May 2024 17:34:28 +0000
-Message-ID: <313938.c2130057394@nixpkgs.nixlore.dev>
-In-Reply-To: <313938@nixpkgs.nixlore.dev>
-References: <313938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/auto-upgrade: add optional `onFailure` service
+Date: Fri, 24 May 2024 18:17:26 +0000
+Message-ID: <314002.c2130119819@nixpkgs.nixlore.dev>
+In-Reply-To: <314002@nixpkgs.nixlore.dev>
+References: <314002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313938#issuecomment-2130057394
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314002#issuecomment-2130119819
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313938` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- f3d
+> For the record, you can already do this with
+>
+> ```nix
+> systemd.services.nixos-upgrade.onFailure = <...>;
+> ```
+Thanks, i wasn't aware of that. I still think that adding this option would be a good idea because it would be discoverable and more approachable by less knowledgeable users like me.

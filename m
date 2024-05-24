@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphical installer fails LUKS encrypted installation
-Date: Fri, 24 May 2024 16:33:14 +0000
-Message-ID: <314324.c2129956377@nixpkgs.nixlore.dev>
-In-Reply-To: <314324@nixpkgs.nixlore.dev>
-References: <314324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomacs: fix build with CUDA support
+Date: Fri, 24 May 2024 16:33:36 +0000
+Message-ID: <314186.c2129957551@nixpkgs.nixlore.dev>
+In-Reply-To: <314186@nixpkgs.nixlore.dev>
+References: <314186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314324#issuecomment-2129956377
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314186#issuecomment-2129957551
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please provide more detail. What do you mean it fails? At what point does it fail and what error is given?
+CC maintainer: @AndersonTorres @Mindavi

@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] everforest-gtk-theme: init at 0-unstable-2023-03-20
-Date: Fri, 24 May 2024 09:20:25 +0000
-Message-ID: <313761.rc1613163725@nixpkgs.nixlore.dev>
-In-Reply-To: <313761.rc1613093144@nixpkgs.nixlore.dev>
-References: <313761@nixpkgs.nixlore.dev> <313761.rc1613093144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Added dot-cursor package: https://github.com/id-ekaagr/dot-cursor
+Date: Fri, 24 May 2024 09:20:55 +0000
+Message-ID: <313588.c2129049762@nixpkgs.nixlore.dev>
+In-Reply-To: <313588@nixpkgs.nixlore.dev>
+References: <313588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313761#discussion_r1613163725
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313588#issuecomment-2129049762
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/everforest-gtk-theme/default.nix b/pkgs/data/themes/everforest-gtk-theme/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    cp -r themes/* $out/share/themes/
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Everforest theme for GTK based desktop environments";
-> +    homepage = "https://github.com/Fausto-Korpsvart/Everforest-GTK-Theme";
-> +    license = licenses.gpl3Only;
-> +    platforms = platforms.unix;
+Please change your commit message(s) to match the [commit message conventions of nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)!
 
-That is definitely wrong, gtk themes can be used on macOS and other unix-like distributions, and even kinda work on Windows.
+Also, please rebase and remove the merges of nixpkgs/master.

@@ -1,48 +1,51 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] edk2: fix cross-compilation by using an upstream patch
-Date: Fri, 24 May 2024 08:38:53 +0000
-Message-ID: <314227.patch.cf8a414d2b8c@nixpkgs.nixlore.dev>
-In-Reply-To: <314227@nixpkgs.nixlore.dev>
-References: <314227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] icloudpd: 1.17.5 -> 1.17.6
+Date: Fri, 24 May 2024 08:40:44 +0000
+Message-ID: <314228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314227/commits/cf8a414d2b8c5d02a2feb6f56de7aedc7f7191d0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314228
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e2c76bb84c4cd7cccf07a3ef645c14516f09b6b)
----
- pkgs/development/compilers/edk2/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-index 302d5611c19e..cd15f29e370c 100644
---- a/pkgs/development/compilers/edk2/default.nix
-+++ b/pkgs/development/compilers/edk2/default.nix
-@@ -41,6 +41,11 @@ edk2 = stdenv.mkDerivation rec {
-       url = "https://src.fedoraproject.org/rpms/edk2/raw/08f2354cd280b4ce5a7888aa85cf520e042955c3/f/0021-Tweak-the-tools_def-to-support-cross-compiling.patch";
-       hash = "sha256-E1/fiFNVx0aB1kOej2DJ2DlBIs9tAAcxoedym2Zhjxw=";
-     })
-+    # https://github.com/tianocore/edk2/pull/5658
-+    (fetchpatch {
-+      url = "https://github.com/tianocore/edk2/commit/a34ff4a8f69a7b8a52b9b299153a8fac702c7df1.patch";
-+      hash = "sha256-u+niqwjuLV5tNPykW4xhb7PW2XvUmXhx5uvftG1UIbU=";
-+    })
-   ];
- 
-   srcWithVendoring = fetchFromGitHub {
-@@ -82,12 +87,6 @@ edk2 = stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" "fortify" ];
- 
--  # For cross-compilation we need to build antlr and dlg for the build arch
--  preBuild = ''
--    BIN_DIR='.' make -C BaseTools/Source/C/VfrCompile/Pccts/antlr CC=$CC_FOR_BUILD CXX=$CXX_FOR_BUILD -j$NIX_BUILD_CORES
--    BIN_DIR='.' make -C BaseTools/Source/C/VfrCompile/Pccts/dlg CC=$CC_FOR_BUILD CXX=$CXX_FOR_BUILD -j$NIX_BUILD_CORES
--  '';
--
-   installPhase = ''
-     mkdir -vp $out
-     mv -v BaseTools $out
+Bumps to upstream release, and includes a new required dependency: https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.17.6.
+
+Also added myself as a maintainer, until quite recently I was packaging this in my own flake so I'm pretty familiar and happy to help keep up to date :)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314228
+base-commit: da028a293679fe4444382a0e66817bfb0795becc

@@ -1,18 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/auto-upgrade: add optional `onFailure` service
-Date: Fri, 24 May 2024 08:09:54 +0000
-Message-ID: <314002.c2128870728@nixpkgs.nixlore.dev>
-In-Reply-To: <314002@nixpkgs.nixlore.dev>
-References: <314002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CoinMP: backport build fixes for musl-libc
+Date: Fri, 24 May 2024 08:10:54 +0000
+Message-ID: <313603.merged.1716538254@nixpkgs.nixlore.dev>
+In-Reply-To: <313603@nixpkgs.nixlore.dev>
+References: <313603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314002#issuecomment-2128870728
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313603
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record, you can already do this with
-```nix
-systemd.services.nixos-upgrade.onFailure = <...>;
-```
+Merged into master as f90996a6df21f237e11fc772b8e0e0a850f39f6d.

@@ -1,32 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: TDengine
-Date: Fri, 24 May 2024 10:53:10 +0000
-Message-ID: <314254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] boehmgc: disable tests on aarch64-linux
+Date: Fri, 24 May 2024 10:54:28 +0000
+Message-ID: <314255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314254
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314255
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-24.05`, triggered by a label in #309418.
 
-TDengine is an open source, high-performance, cloud native time-series database optimized for Internet of Things (IoT), Connected Cars, Industrial IoT and DevOps.
-
-**Metadata**
-
-* homepage URL: https://tdengine.com/
-* source URL: https://github.com/taosdata/TDengine
-* license: agpl30
-* platforms: unix
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/314254
+GitHub: https://github.com/NixOS/nixpkgs/pull/314255
+base-commit: d12251ef6e8e6a46e05689eeccd595bdbd3c9e60

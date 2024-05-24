@@ -1,40 +1,15 @@
-From: "emilylange" <git@emilylange.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromium: 125.0.6422.76 -> 125.0.6422.112
-Date: Fri, 24 May 2024 01:11:48 +0000
-Message-ID: <314144.patch.fc37fd1ae241@nixpkgs.nixlore.dev>
-In-Reply-To: <314144@nixpkgs.nixlore.dev>
-References: <314144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] githooks.tests: fix eval
+Date: Fri, 24 May 2024 01:13:19 +0000
+Message-ID: <314131.merged.1716513199@nixpkgs.nixlore.dev>
+In-Reply-To: <314131@nixpkgs.nixlore.dev>
+References: <314131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314144/commits/fc37fd1ae241815479b438efa0e2369d40ad0405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314131
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/05/stable-channel-update-for-desktop_23.html
-
-This update includes 1 security fix. Google is aware that an exploit for
-CVE-2024-5274 exists in the wild.
-
-CVEs:
-CVE-2024-5274
----
- .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 2c78950e3ff1..fe0e6ec6c41c 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,8 +15,8 @@
-         version = "2024-04-10";
-       };
-     };
--    hash = "sha256-m7WeRloS6tGH2AwhkNicpqThUQmS+9w2xFS2dbmu1vw=";
--    version = "125.0.6422.76";
-+    hash = "sha256-EA8TzemtndFb8qAp4XWNjwWmNRz/P4Keh3k1Cn9qLEU=";
-+    version = "125.0.6422.112";
-   };
-   ungoogled-chromium = {
-     deps = {
+Merged into release-24.05 as 5581031cba1765483f12ddf2eed92198daa4ef09.

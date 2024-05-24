@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] openjdk8: 8u362-ga -> 8u412-ga
-Date: Fri, 24 May 2024 16:40:50 +0000
-Message-ID: <314328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk: 8u362-ga -> 8u412-ga
+Date: Fri, 24 May 2024 16:40:51 +0000
+Message-ID: <314328.patch.9380e731b3da@nixpkgs.nixlore.dev>
+In-Reply-To: <314328@nixpkgs.nixlore.dev>
+References: <314328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314328/commits/9380e731b3dadf3e96afbfde2690c4e2846be267
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #313923.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1962ef0f77ca770dc1ddb198a58deeae08ef8753)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/314328
-base-commit: 5f4f61d9763bdf9c75a030a33f09c2a50a0b61bb
+ pkgs/development/compilers/openjdk/8.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+index aebfceeccb78..093050be5b80 100644
+--- a/pkgs/development/compilers/openjdk/8.nix
++++ b/pkgs/development/compilers/openjdk/8.nix
+@@ -20,7 +20,7 @@ let
+     powerpc64le-linux = "ppc64le";
+   }.${stdenv.system} or (throw "Unsupported platform ${stdenv.system}");
+ 
+-  update = "362";
++  update = "412";
+   build = "ga";
+ 
+   # when building a headless jdk, also bootstrap it with a headless jdk
+@@ -34,7 +34,7 @@ let
+       owner = "openjdk";
+       repo = "jdk8u";
+       rev = "jdk${version}";
+-      sha256 = "sha256-C5dQwfIIpIrLeO3JWERyFCQHUSgG8gARuc3qXAeLkJ4=";
++      sha256 = "sha256-o+H5n5p6JG1giJj9OADgMbQPaoKMzLMFquKH536SHhM=";
+     };
+     outputs = [ "out" "jre" ];
+ 

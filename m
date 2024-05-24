@@ -1,38 +1,38 @@
 From: "Greaka" <git@greaka.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add greaka
-Date: Fri, 24 May 2024 05:25:19 +0000
-Message-ID: <314189.patch.b847f3078aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] maintainers: add lpostula
+Date: Fri, 24 May 2024 05:25:20 +0000
+Message-ID: <314189.patch.8ab3d77d283c@nixpkgs.nixlore.dev>
 In-Reply-To: <314189@nixpkgs.nixlore.dev>
 References: <314189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314189/commits/b847f3078aeb7d5bcac931818e6173810f46ae23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314189/commits/8ab3d77d283c8394029fcbff6fed7f83f9ea8386
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7bda925dacb26d2207c5e3c4b23f7e12d6f4e497)
+(cherry picked from commit 8d6f8c9ed75a8900b6bd91b2a54c305c38b4cf40)
 ---
  maintainers/maintainer-list.nix | 8 ++++++++
  1 file changed, 8 insertions(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d3118edf4fd4..c2e77eef35f8 100644
+index c2e77eef35f8..afe506275a97 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -7731,6 +7731,14 @@
-       fingerprint = "7FC7 98AB 390E 1646 ED4D  8F1F 797F 6238 68CD 00C2";
-     }];
+@@ -11934,6 +11934,14 @@
+     githubId = 10626;
+     name = "Andreas Wagner";
    };
-+  greaka = {
-+    email = "git@greaka.de";
-+    github = "greaka";
-+    githubId = 2805834;
-+    name = "Greaka";
++  lpostula = {
++    email = "lois@postu.la";
++    github = "loispostula";
++    githubId = 1423612;
++    name = "Loïs Postula";
 +    keys =
-+      [{ fingerprint = "6275 FB5C C9AC 9D85 FF9E  44C5 EE92 A5CD C367 118C"; }];
++      [{ fingerprint = "0B4A E7C7 D3B7 53F5 3B3D  774C 3819 3C6A 09C3 9ED1"; }];
 +  };
-   greg = {
-     email = "greg.hellings@gmail.com";
-     github = "greg-hellings";
+   lrewega = {
+     email = "lrewega@c32.ca";
+     github = "lrewega";

@@ -1,27 +1,27 @@
 From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] mozcdic-ut-edict2: init at 0-unstable-2024-07-28
-Date: Fri, 24 May 2024 10:20:23 +0000
-Message-ID: <314248.patch.d148df37bbe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] mozcdic-ut-jawiki: init at 0-unstable-2024-08-23
+Date: Fri, 24 May 2024 10:20:24 +0000
+Message-ID: <314248.patch.6d471318dd50@nixpkgs.nixlore.dev>
 In-Reply-To: <314248@nixpkgs.nixlore.dev>
 References: <314248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314248/commits/d148df37bbe4348c4bfab2ceeb19f905fc4e1d99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314248/commits/6d471318dd50db95726484e7b9772ac45f7fc2e1
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/mozcdic-ut-edict2/package.nix | 47 +++++++++++++++++++
+ pkgs/by-name/mo/mozcdic-ut-jawiki/package.nix | 47 +++++++++++++++++++
  1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/mo/mozcdic-ut-edict2/package.nix
+ create mode 100644 pkgs/by-name/mo/mozcdic-ut-jawiki/package.nix
 
-diff --git a/pkgs/by-name/mo/mozcdic-ut-edict2/package.nix b/pkgs/by-name/mo/mozcdic-ut-edict2/package.nix
+diff --git a/pkgs/by-name/mo/mozcdic-ut-jawiki/package.nix b/pkgs/by-name/mo/mozcdic-ut-jawiki/package.nix
 new file mode 100644
-index 000000000000..37551d7e0d04
+index 000000000000..6dcc2f803106
 --- /dev/null
-+++ b/pkgs/by-name/mo/mozcdic-ut-edict2/package.nix
++++ b/pkgs/by-name/mo/mozcdic-ut-jawiki/package.nix
 @@ -0,0 +1,47 @@
 +{
 +  lib,
@@ -31,20 +31,20 @@ index 000000000000..37551d7e0d04
 +}:
 +
 +stdenvNoCC.mkDerivation {
-+  pname = "mozcdic-ut-edict2";
-+  version = "0-unstable-2024-07-28";
++  pname = "mozcdic-ut-jawiki";
++  version = "0-unstable-2024-08-23";
 +
 +  src = fetchFromGitHub {
 +    owner = "utuhiro78";
-+    repo = "mozcdic-ut-edict2";
-+    rev = "b2112277d0d479b9218f42772356da3601b3e8cf";
-+    hash = "sha256-DIIp8FooWxyHMrQmq+2KUGEmYHKy+H6NtHrvRldxXqc=";
++    repo = "mozcdic-ut-jawiki";
++    rev = "08814f70cc0cc9b0f4757fa46f40d918dfd7073d";
++    hash = "sha256-Sfw5cNXuno3aSUUPy9c3HODIu9cVSmskTwibD8w8jaM=";
 +  };
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -Dt $out mozcdic-ut-edict2.txt.tar.bz2
++    install -Dt $out mozcdic-ut-jawiki.txt.tar.bz2
 +
 +    runHook postInstall
 +  '';
@@ -57,8 +57,8 @@ index 000000000000..37551d7e0d04
 +  };
 +
 +  meta = {
-+    description = "Mozc UT EDICT2 Dictionary is a dictionary converted from EDICT2 for Mozc.";
-+    homepage = "https://github.com/utuhiro78/mozcdic-ut-sudachidict";
++    description = "Mozc UT Jawiki Dictionary is a dictionary generated from the Japanese Wikipedia for Mozc.";
++    homepage = "https://github.com/utuhiro78/mozcdic-ut-jawiki";
 +    license = with lib.licenses; [
 +      asl20
 +      cc-by-sa-40

@@ -1,31 +1,39 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/healthchecks: add settingsFile option
-Date: Fri, 24 May 2024 07:11:20 +0000
-Message-ID: <314173.rc1612968417@nixpkgs.nixlore.dev>
-In-Reply-To: <314173.patch.7826b9f24ece@nixpkgs.nixlore.dev>
-References: <314173@nixpkgs.nixlore.dev> <314173.patch.7826b9f24ece@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.langchain: 0.1.52 -> 0.2.1; add updateScript
+Date: Fri, 24 May 2024 07:11:55 +0000
+Message-ID: <314161.c2128760317@nixpkgs.nixlore.dev>
+In-Reply-To: <314161@nixpkgs.nixlore.dev>
+References: <314161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314173#discussion_r1612968417
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314161#issuecomment-2128760317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-> @@ -186,7 +193,7 @@ in
->            WorkingDirectory = cfg.dataDir;
->            User = cfg.user;
->            Group = cfg.group;
-> -          EnvironmentFile = [ environmentFile ];
-> +          EnvironmentFile = [ cfg.settingsFile ];
+Result of `nixpkgs-review pr 314161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> This option may be specified more than once in which case all specified files are read.
-[source](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#EnvironmentFile=:~:text=This%20option%20may%20be%20specified%20more%20than%20once%20in%20which%20case%20all%20specified%20files%20are%20read.)
-```suggestion
-          EnvironmentFile = [
-            environmentFile
-            cfg.settingsFile
-          ];
+  2 packages marked as broken and skipped:
 
-```
+- khoj
+- khoj.dist
+
+  16 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python312Packages.langchain
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist

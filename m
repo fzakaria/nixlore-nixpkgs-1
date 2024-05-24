@@ -1,65 +1,27 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cachix: 1.7.3 -> 1.7.4
-Date: Fri, 24 May 2024 11:25:40 +0000
-Message-ID: <314264.patch.6a289d26e070@nixpkgs.nixlore.dev>
-In-Reply-To: <314264@nixpkgs.nixlore.dev>
-References: <314264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] ibus-engines.mozc-ut: init at 2.30.5544.102
+Date: Fri, 24 May 2024 11:27:05 +0000
+Message-ID: <314248.rc1613319963@nixpkgs.nixlore.dev>
+In-Reply-To: <314248.rc1613247434@nixpkgs.nixlore.dev>
+References: <314248@nixpkgs.nixlore.dev> <314248.rc1613247434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314264/commits/6a289d26e070713b866efed5b5f249ac11673467
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314248#discussion_r1613319963
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/by-name/ja/jawiki-all-titles-in-ns0/package.nix b/pkgs/by-name/ja/jawiki-all-titles-in-ns0/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  unpackPhase = "true";
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir $out
+> +    cp ${jawiki} $out/jawiki-all-titles-in-ns0.gz
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5e99af26502f..552e5309cdb6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -423,22 +423,22 @@ self: super: {
- 
-   # Manually maintained
-   cachix-api = overrideCabal (drv: {
--    version = "1.7.3";
-+    version = "1.7.4";
-     src = pkgs.fetchFromGitHub {
-       owner = "cachix";
-       repo = "cachix";
--      rev = "v1.7.3";
--      sha256 = "sha256-BBhOFK4OuCD7ilNrdfeAILBR2snxl29gBk58szZ4460=";
-+      rev = "v1.7.4";
-+      sha256 = "sha256-lHy5kgx6J8uD+16SO47dPrbob98sh+W1tf4ceSqPVK4=";
-     };
-     postUnpack = "sourceRoot=$sourceRoot/cachix-api";
-   }) super.cachix-api;
-   cachix = (overrideCabal (drv: {
--    version = "1.7.3";
-+    version = "1.7.4";
-     src = pkgs.fetchFromGitHub {
-       owner = "cachix";
-       repo = "cachix";
--      rev = "v1.7.3";
--      sha256 = "sha256-BBhOFK4OuCD7ilNrdfeAILBR2snxl29gBk58szZ4460=";
-+      rev = "v1.7.4";
-+      sha256 = "sha256-lHy5kgx6J8uD+16SO47dPrbob98sh+W1tf4ceSqPVK4=";
-     };
-     postUnpack = "sourceRoot=$sourceRoot/cachix";
-   }) (lib.pipe
-@@ -448,13 +448,6 @@ self: super: {
-         [
-          (addBuildTool self.hercules-ci-cnix-store.nixPackage)
-          (addBuildTool pkgs.buildPackages.pkg-config)
--         (addBuildDepend self.immortal)
--         # should be removed once hackage packages catch up
--         (addBuildDepend self.crypton)
--         (addBuildDepend self.generic-lens)
--         (addBuildDepend self.amazonka)
--         (addBuildDepend self.amazonka-core)
--         (addBuildDepend self.amazonka-s3)
-         ]
-   ));
- 
+Now that I think about it, I made every dictionary a derivation so it can be updated easily with auto-update scripts, but there is no easy way to update this automatically. So maybe it is better to add it to merge-ut-dictionaries.

@@ -1,47 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno: 1.12.1 -> 1.12.2
-Date: Fri, 24 May 2024 01:26:35 +0000
-Message-ID: <314149.patch.e0718495d1c5@nixpkgs.nixlore.dev>
-In-Reply-To: <314149@nixpkgs.nixlore.dev>
-References: <314149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfreeze: init at 0-unstable-2024-05-23
+Date: Fri, 24 May 2024 01:27:54 +0000
+Message-ID: <314114.rc1612557949@nixpkgs.nixlore.dev>
+In-Reply-To: <314114.patch.b49599be7220@nixpkgs.nixlore.dev>
+References: <314114@nixpkgs.nixlore.dev> <314114.patch.b49599be7220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314149/commits/e0718495d1c5e3815cad780d5acce5506f4e8e06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314114#discussion_r1612557949
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kyverno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/wa/wayfreeze/package.nix b/pkgs/by-name/wa/wayfreeze/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    rev = "069dea0b832bd5b7a7872a57bd53f51cd377f206";
+> +    hash = "sha256-3btFzZbkHT6kBBA3M7OwFsD710VpMiHSXIpHmvCD/es=";
+> +  };
+> +
+> +  cargoHash = "sha256-3OjZhWAgfmMZ0OGeRawk3KZpPqz1QCVkwsyGM+E7o88=";
+> +
+> +  cargoLock.lockFile = ./Cargo.lock;
+> +
 
-diff --git a/pkgs/applications/networking/cluster/kyverno/default.nix b/pkgs/applications/networking/cluster/kyverno/default.nix
-index b80e2726bffc..92c36cce4ec2 100644
---- a/pkgs/applications/networking/cluster/kyverno/default.nix
-+++ b/pkgs/applications/networking/cluster/kyverno/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kyverno";
--  version = "1.12.1";
-+  version = "1.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${version}";
--    hash = "sha256-2x5xLh+v1/RXG3h93Ff49pT9NwHWNx4tubnmCf0SAdY=";
-+    hash = "sha256-gR/gpoldtwW0bVjWr5xwbfcKb6VJ43otWnSFrcYerII=";
-   };
- 
-   ldflags = [
-@@ -18,7 +18,7 @@ buildGoModule rec {
-     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
--  vendorHash = "sha256-5tBHmHfBHTsAVDk3i0z2R2amTfOvWHJutTNW2ofGZuQ=";
-+  vendorHash = "sha256-sSsLs3EedStYlMYKFXIMdNHtrG8ijyu9+2MCYjjzZR4=";
- 
-   subPackages = [ "cmd/cli/kubectl-kyverno" ];
- 
+```suggestion
+  cargoHash = "sha256-3OjZhWAgfmMZ0OGeRawk3KZpPqz1QCVkwsyGM+E7o88=";
+
+```
+
+You don't need both `cargoHash` and `cargoLock.lockFile`.
+`cargoLock.lockFile` is needed when the upstream `Cargo.lock` lists git dependencies, because those aren't supported by `cargoHash` (yet).
+
+But this isn't the case here, so please remove `cargoLock.lockFile` and your vendored `Cargo.lock`.

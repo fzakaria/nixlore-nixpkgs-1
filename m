@@ -1,15 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maa-assistant-arknights: add dependency EmulatorExtras
-Date: Fri, 24 May 2024 01:07:04 +0000
-Message-ID: <311279.closed.1716512824@nixpkgs.nixlore.dev>
-In-Reply-To: <311279@nixpkgs.nixlore.dev>
-References: <311279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/localsend: init
+Date: Fri, 24 May 2024 05:39:39 +0000
+Message-ID: <311189.c2128571819@nixpkgs.nixlore.dev>
+In-Reply-To: <311189@nixpkgs.nixlore.dev>
+References: <311189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311279
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189#issuecomment-2128571819
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Also please reword to `nixos/localsend: init`

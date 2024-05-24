@@ -1,15 +1,15 @@
-From: "jshort" <jshort@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bzip2: update patch URL
-Date: Fri, 24 May 2024 21:04:36 +0000
-Message-ID: <272640.c2130354682@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2024 23:54:50 +0000
+Message-ID: <272640.merged.1716594890@nixpkgs.nixlore.dev>
 In-Reply-To: <272640@nixpkgs.nixlore.dev>
 References: <272640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272640#issuecomment-2130354682
-X-GitHub-Login: jshort
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272640
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this or if we don't like the ftp url, just grab the source and make it a source controlled patch to remove the network call?
+Merged into master as 0e39493035168b22fe01b1732ce298fcb361fa9a.

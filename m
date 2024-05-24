@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: don't pass buildFlagsArray as file
-Date: Fri, 24 May 2024 13:56:53 +0000
-Message-ID: <305908.c2129605106@nixpkgs.nixlore.dev>
-In-Reply-To: <305908@nixpkgs.nixlore.dev>
-References: <305908@nixpkgs.nixlore.dev>
+Subject: Re: uv: jemalloc error on MacOS x86_64
+Date: Fri, 24 May 2024 14:00:06 +0000
+Message-ID: <306045.c2129611163@nixpkgs.nixlore.dev>
+In-Reply-To: <306045@nixpkgs.nixlore.dev>
+References: <306045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305908#issuecomment-2129605106
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306045#issuecomment-2129611163
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1679
+@GaetanLepage Could you also look into this? I don't have a macOS machine.

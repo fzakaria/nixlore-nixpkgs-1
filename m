@@ -1,80 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python311Packages.llama-index-core: 0.10.38 -> 0.10.38
-Date: Fri, 24 May 2024 21:01:50 +0000
-Message-ID: <314386.patch.1e8f54cc5f2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python311Packages.llama-index-readers-s3: 0.1.7 -> 0.1.8
+Date: Fri, 24 May 2024 21:01:51 +0000
+Message-ID: <314386.patch.aaacfab05be8@nixpkgs.nixlore.dev>
 In-Reply-To: <314386@nixpkgs.nixlore.dev>
 References: <314386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314386/commits/1e8f54cc5f2c436f1dcd6f1e865e749a3d6e3687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314386/commits/aaacfab05be893b1dfc33595965ce0ad4348bbfc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.38...v0.10.38
-
-Changelog: https://github.com/run-llama/llama_index/blob/0.10.38/CHANGELOG.md
 ---
- .../python-modules/llama-index-core/default.nix        | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/llama-index-readers-s3/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index c5043d3d4a05..7122c4aba058 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -8,6 +8,7 @@
-   fetchFromGitHub,
-   fetchzip,
-   fsspec,
-+  jsonpath-ng,
-   llamaindex-py-client,
-   nest-asyncio,
-   networkx,
-@@ -23,10 +24,11 @@
-   pythonOlder,
-   pyyaml,
-   requests,
--  tree-sitter,
-+  spacy,
-   sqlalchemy,
-   tenacity,
-   tiktoken,
-+  tree-sitter,
-   typing-inspect,
- }:
- 
-@@ -44,7 +46,7 @@ in
+diff --git a/pkgs/development/python-modules/llama-index-readers-s3/default.nix b/pkgs/development/python-modules/llama-index-readers-s3/default.nix
+index b43eb933ff78..893ea6338ee7 100644
+--- a/pkgs/development/python-modules/llama-index-readers-s3/default.nix
++++ b/pkgs/development/python-modules/llama-index-readers-s3/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.36";
-+  version = "0.10.38";
+   pname = "llama-index-readers-s3";
+-  version = "0.1.7";
++  version = "0.1.8";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -53,7 +55,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yP/60DLg43UOOogxbDvb1p5n8dnfBUjGhcfO5g5g0gA=";
-+    hash = "sha256-A5wOQE8WK8Mt7TvquSfgPorr39lap2n8AVQP7rr6y/Y=";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_readers_s3";
+     inherit version;
+-    hash = "sha256-xj7uRsc56Wv/SF4OPo/jc+43PabJ4vaM5HcxhnxTzY8=";
++    hash = "sha256-O8V9b52gcsWm0bfHlNThIvxPox7d+qK4KzvPWT0fkGc=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
-@@ -80,6 +82,7 @@ buildPythonPackage rec {
-     deprecated
-     dirtyjson
-     fsspec
-+    jsonpath-ng
-     llamaindex-py-client
-     nest-asyncio
-     networkx
-@@ -90,6 +93,7 @@ buildPythonPackage rec {
-     pillow
-     pyyaml
-     requests
-+    spacy
-     sqlalchemy
-     tenacity
-     tiktoken
+   build-system = [ poetry-core ];

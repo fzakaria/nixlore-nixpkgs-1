@@ -1,15 +1,15 @@
-From: "magistau" <magistau@users.noreply.github.com>
+From: "feynmanliang" <feynmanliang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_buildRustPackage:_fallback_to_`package.default-?= =?utf-8?q?run`_for_`meta.mainPro=E2=80=A6?=
-Date: Fri, 24 May 2024 13:55:21 +0000
-Message-ID: <310273.closed.1716558921@nixpkgs.nixlore.dev>
-In-Reply-To: <310273@nixpkgs.nixlore.dev>
-References: <310273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adding mirrord dev tool
+Date: Fri, 24 May 2024 17:38:48 +0000
+Message-ID: <310241.c2130062606@nixpkgs.nixlore.dev>
+In-Reply-To: <310241@nixpkgs.nixlore.dev>
+References: <310241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310273
-X-GitHub-Login: magistau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310241#issuecomment-2130062606
+X-GitHub-Login: feynmanliang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixes #305383

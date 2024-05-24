@@ -1,15 +1,15 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
-Date: Fri, 24 May 2024 19:21:02 +0000
-Message-ID: <313886.c2130218250@nixpkgs.nixlore.dev>
-In-Reply-To: <313886@nixpkgs.nixlore.dev>
-References: <313886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openjdk11, openjfx11, corretto11: update
+Date: Fri, 24 May 2024 19:55:17 +0000
+Message-ID: <313925.c2130263385@nixpkgs.nixlore.dev>
+In-Reply-To: <313925@nixpkgs.nixlore.dev>
+References: <313925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2130218250
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313925#issuecomment-2130263385
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage looks like some unit tests failed on ci?
+I think there's a hash mismatch in corretto11.

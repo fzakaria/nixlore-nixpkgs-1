@@ -1,38 +1,40 @@
 From: "Greaka" <git@greaka.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: add lpostula
-Date: Fri, 24 May 2024 05:25:20 +0000
-Message-ID: <314189.patch.8ab3d77d283c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers/team-list: add fslabs
+Date: Fri, 24 May 2024 05:25:21 +0000
+Message-ID: <314189.patch.21c744b44575@nixpkgs.nixlore.dev>
 In-Reply-To: <314189@nixpkgs.nixlore.dev>
 References: <314189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314189/commits/8ab3d77d283c8394029fcbff6fed7f83f9ea8386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314189/commits/21c744b445757dfb7bcdcb7798a76135270b4aab
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d6f8c9ed75a8900b6bd91b2a54c305c38b4cf40)
+(cherry picked from commit 0e5f44658ee645b05322c221f0e00b840991a8d2)
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ maintainers/team-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c2e77eef35f8..afe506275a97 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11934,6 +11934,14 @@
-     githubId = 10626;
-     name = "Andreas Wagner";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index e0c1629a6f23..b2539cf31c82 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -345,6 +345,16 @@ with lib.maintainers; {
+     shortName = "freedesktop.org packaging";
    };
-+  lpostula = {
-+    email = "lois@postu.la";
-+    github = "loispostula";
-+    githubId = 1423612;
-+    name = "Loïs Postula";
-+    keys =
-+      [{ fingerprint = "0B4A E7C7 D3B7 53F5 3B3D  774C 3819 3C6A 09C3 9ED1"; }];
+ 
++  fslabs = {
++    # Verify additions to this team with at least one already existing member of the team.
++    members = [
++      greaka
++      lpostula
++    ];
++    scope = "Group registration for packages maintained by Foresight Spatial Labs.";
++    shortName = "Foresight Spatial Labs employees";
 +  };
-   lrewega = {
-     email = "lrewega@c32.ca";
-     github = "lrewega";
++
+   gcc = {
+     members = [
+       synthetica

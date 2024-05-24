@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frigate: drop BindPaths from systemd service
-Date: Fri, 24 May 2024 09:24:09 +0000
-Message-ID: <309341.c2129055022@nixpkgs.nixlore.dev>
-In-Reply-To: <309341@nixpkgs.nixlore.dev>
-References: <309341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: disable tests on aarch64-linux
+Date: Fri, 24 May 2024 10:54:01 +0000
+Message-ID: <309418.merged.1716548041@nixpkgs.nixlore.dev>
+In-Reply-To: <309418@nixpkgs.nixlore.dev>
+References: <309418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309341#issuecomment-2129055022
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309418
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the bind mount is entirely unnecessary, because migrations have been working even with the misconfigured `BindPaths`. Please remove it.
+Merged into staging as 1447e055900c69e18fe0a7512a248758ca0aefc0.

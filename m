@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-katex: 0.8.1 -> 0.9.0
-Date: Fri, 24 May 2024 08:07:39 +0000
-Message-ID: <314103.c2128864736@nixpkgs.nixlore.dev>
-In-Reply-To: <314103@nixpkgs.nixlore.dev>
-References: <314103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] share-preview: init at 0.5.0
+Date: Fri, 24 May 2024 08:07:47 +0000
+Message-ID: <314199.merged.1716538067@nixpkgs.nixlore.dev>
+In-Reply-To: <314199@nixpkgs.nixlore.dev>
+References: <314199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314103#issuecomment-2128864736
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314199
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314103` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mdbook-katex
+Merged into release-24.05 as cefd03fa0c0a75740d3e11d3f96abfbe4a679ea0.

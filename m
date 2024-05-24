@@ -1,100 +1,47 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ark-pixel-font: unbreak by suppressing debug logs, and remove extraneous builds
-Date: Fri, 24 May 2024 22:43:53 +0000
-Message-ID: <314417.patch.35aa5e7bf820@nixpkgs.nixlore.dev>
-In-Reply-To: <314417@nixpkgs.nixlore.dev>
-References: <314417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mopidy: add wants network-online.target to fix warning
+Date: Fri, 24 May 2024 22:46:04 +0000
+Message-ID: <314418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314417/commits/35aa5e7bf8206f3a932451507531405e2ffad020
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314418
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason build.py builds a lot of stuff that is completely
-unrelated to the fonts themselves. Let's remove that!
+## Description of changes
 
-Also the script is generating so much debug output that Hydra refuses to
-evaluate the package — my fix is to pipe the output through grep to
-filter out any log message below INFO, but I wish the script has a
-built-in way to set the log level so that I don't have to do this hack
+## Things done
 
-(cherry picked from commit aa7ba46ebb42558cb541d1b2f1b57f1583a76ad6)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../ar/ark-pixel-font/limit-builds.patch      | 34 +++++++++++++++++++
- pkgs/by-name/ar/ark-pixel-font/package.nix    | 10 +++++-
- 2 files changed, 43 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ar/ark-pixel-font/limit-builds.patch
 
-diff --git a/pkgs/by-name/ar/ark-pixel-font/limit-builds.patch b/pkgs/by-name/ar/ark-pixel-font/limit-builds.patch
-new file mode 100644
-index 000000000000..c63798e071c9
---- /dev/null
-+++ b/pkgs/by-name/ar/ark-pixel-font/limit-builds.patch
-@@ -0,0 +1,34 @@
-+diff --git a/build.py b/build.py
-+index 48bc757d..88b9ed9b 100644
-+--- a/build.py
-++++ b/build.py
-+@@ -1,6 +1,5 @@
-+ from scripts import configs
-+ from scripts.configs import path_define
-+-from scripts.services import publish_service, info_service, template_service, image_service
-+ from scripts.services.font_service import DesignContext, FontContext
-+ from scripts.utils import fs_util
-+ 
-+@@ -21,21 +20,6 @@ def main():
-+             font_context.make_pcf()
-+             font_context.make_otc()
-+             font_context.make_ttc()
-+-            publish_service.make_release_zips(font_config, width_mode)
-+-            info_service.make_info_file(design_context, width_mode)
-+-            info_service.make_alphabet_txt_file(design_context, width_mode)
-+-            template_service.make_alphabet_html_file(design_context, width_mode)
-+-        template_service.make_demo_html_file(design_context)
-+-        image_service.make_preview_image_file(font_config)
-+-    template_service.make_index_html_file()
-+-    template_service.make_playground_html_file()
-+-    image_service.make_readme_banner()
-+-    image_service.make_github_banner()
-+-    image_service.make_itch_io_banner()
-+-    image_service.make_itch_io_background()
-+-    image_service.make_itch_io_cover()
-+-    image_service.make_afdian_cover()
-+-
-+ 
-+ if __name__ == '__main__':
-+     main()
-+
-diff --git a/pkgs/by-name/ar/ark-pixel-font/package.nix b/pkgs/by-name/ar/ark-pixel-font/package.nix
-index 578552a03f13..e93cccf68420 100644
---- a/pkgs/by-name/ar/ark-pixel-font/package.nix
-+++ b/pkgs/by-name/ar/ark-pixel-font/package.nix
-@@ -28,10 +28,15 @@ python312Packages.buildPythonPackage rec {
-     gitpython
-   ];
- 
-+  # By default build.py builds a LOT of extraneous artifacts we don't need.
-+  patches = [ ./limit-builds.patch ];
-+
-   buildPhase = ''
-     runHook preBuild
- 
--    python build.py
-+    # Too much debug output would break Hydra, so this jankness has to be here for it to build at all.
-+    # I wish there's a builtin way to set the log level without modifying the script itself...
-+    python3 build.py 2>&1 >/dev/null | grep -E '^(INFO|WARN|ERROR)'
- 
-     runHook postBuild
-   '';
-@@ -43,6 +48,9 @@ python312Packages.buildPythonPackage rec {
-     install -Dm444 build/outputs/*.otf -t $out/share/fonts/opentype
-     install -Dm444 build/outputs/*.ttf -t $out/share/fonts/truetype
-     install -Dm444 build/outputs/*.woff2 -t $out/share/fonts/woff2
-+    install -Dm444 build/outputs/*.pcf -t $out/share/fonts/pcf
-+    install -Dm444 build/outputs/*.otc -t $out/share/fonts/otc
-+    install -Dm444 build/outputs/*.ttc -t $out/share/fonts/ttc
- 
-     runHook postInstall
-   '';
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314418
+base-commit: 3c653f105f18c91e9a472301781e8e6e38deb115

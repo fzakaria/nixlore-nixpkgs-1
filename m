@@ -1,75 +1,38 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] raycast: format with nixfmt-rfc-style
-Date: Fri, 24 May 2024 12:07:17 +0000
-Message-ID: <314269.patch.4abd2a83aba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] raycast: 1.74.1 -> 1.75.1
+Date: Fri, 24 May 2024 12:07:18 +0000
+Message-ID: <314269.patch.38ce655e24df@nixpkgs.nixlore.dev>
 In-Reply-To: <314269@nixpkgs.nixlore.dev>
 References: <314269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314269/commits/4abd2a83aba30f4b6046686c18761e1f4888ab35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314269/commits/38ce655e24df198c7c967ea050cfb0881ec31eed
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ba6d73dfd3ac5784b2a4c3ebc353d239b18bb2e)
+(cherry picked from commit 8e26ccbdb4d33d91081c481d7e781e6c38470a6d)
 ---
- pkgs/os-specific/darwin/raycast/default.nix | 34 ++++++++++++++-------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index 671f62d988fe..07e570c95283 100644
+index 07e570c95283..bcb3b93c21ae 100644
 --- a/pkgs/os-specific/darwin/raycast/default.nix
 +++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -1,11 +1,12 @@
--{ lib
--, stdenvNoCC
--, fetchurl
--, writeShellApplication
--, curl
--, jq
--, common-updater-scripts
--, undmg
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  writeShellApplication,
-+  curl,
-+  jq,
-+  common-updater-scripts,
-+  undmg,
- }:
+@@ -11,12 +11,12 @@
  
  stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -38,7 +39,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "raycast";
+-  version = "1.74.1";
++  version = "1.75.1";
  
-   passthru.updateScript = lib.getExe (writeShellApplication {
-     name = "raycast-update-script";
--    runtimeInputs = [ curl jq common-updater-scripts ];
-+    runtimeInputs = [
-+      curl
-+      jq
-+      common-updater-scripts
-+    ];
-     text = ''
-       set -eo pipefail
-       url=$(curl --silent "https://releases.raycast.com/releases/latest?build=universal")
-@@ -51,8 +56,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Control your tools with a few keystrokes";
-     homepage = "https://raycast.app/";
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ lovesegfault stepbrobd donteatoreo ];
--    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
-+    maintainers = with lib.maintainers; [
-+      lovesegfault
-+      stepbrobd
-+      donteatoreo
-+    ];
-+    platforms = [
-+      "aarch64-darwin"
-+      "x86_64-darwin"
-+    ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   src = fetchurl {
+     name = "Raycast.dmg";
+     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
+-    hash = "sha256-vIhuXZ9FxpWLPoOciyl4Qe0G8vXY+to+CGxp+nRmyp8=";
++    hash = "sha256-lHGKWj4nn0GsviV83MKgCaQ6HW/CfeP8gg4VXlVXaXg=";
    };
- })
+ 
+   dontPatch = true;

@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caligula: 0.4.6 -> 0.4.7
-Date: Fri, 24 May 2024 15:40:05 +0000
-Message-ID: <314316.patch.8f0a46d4a87c@nixpkgs.nixlore.dev>
-In-Reply-To: <314316@nixpkgs.nixlore.dev>
-References: <314316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] goimports-reviser: 3.6.4 -> 3.6.5
+Date: Fri, 24 May 2024 15:43:13 +0000
+Message-ID: <314317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314316/commits/8f0a46d4a87c12ed84f000fc8dcb49899b1aa294
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314317
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caligula/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314012.
 
-diff --git a/pkgs/by-name/ca/caligula/package.nix b/pkgs/by-name/ca/caligula/package.nix
-index 0109720abe98..a97fa34fd020 100644
---- a/pkgs/by-name/ca/caligula/package.nix
-+++ b/pkgs/by-name/ca/caligula/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "caligula";
--  version = "0.4.6";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "ifd3f";
-     repo = "caligula";
-     rev = "v${version}";
--    hash = "sha256-nLt+PDPdW7oEMoWqW0iO4nXGlwk7UymWShn0azQt2ro=";
-+    hash = "sha256-fi4W7Z32S30kzKNVEDbV8PRyTW9fZxumBGtLn8SkI5Y=";
-   };
- 
--  cargoHash = "sha256-8K3twPL7lNUmUUjD+nKATGgcjgoCuFO+bvlujVySXj0=";
-+  cargoHash = "sha256-ma7JVbWSiKfkCXCDwA8DFm2+KPrWR+8nSdgGSqehNg8=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin (
-     with darwin.apple_sdk.frameworks; [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314317
+base-commit: 5f4f61d9763bdf9c75a030a33f09c2a50a0b61bb

@@ -1,25 +1,20 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/healthchecks: add settingsFile option
-Date: Fri, 24 May 2024 08:46:30 +0000
-Message-ID: <314173.rc1613108072@nixpkgs.nixlore.dev>
-In-Reply-To: <314173.patch.7826b9f24ece@nixpkgs.nixlore.dev>
-References: <314173@nixpkgs.nixlore.dev> <314173.patch.7826b9f24ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] python311Packages.weatherflow4py: init at 0.2.20
+Date: Fri, 24 May 2024 08:46:34 +0000
+Message-ID: <314229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314173#discussion_r1613108072
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314229
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-> @@ -21,6 +21,7 @@ let
->        sudo='exec /run/wrappers/bin/sudo -u ${cfg.user} --preserve-env --preserve-env=PYTHONPATH'
->      fi
->      export $(cat ${environmentFile} | xargs)
-> +    ${lib.optionals (cfg.settingsFile != null) "export $(cat ${cfg.settingsFile} | xargs)"}
+Bot-based backport to `release-24.05`, triggered by a label in #294274.
 
-`lib.optionals` expects list, use `lib.optionalString` instead.
-```suggestion
-    ${lib.optionalString (cfg.settingsFile != null) "export $(cat ${cfg.settingsFile} | xargs)"}
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314229
+base-commit: 3a90e87c0bc8257725f2a92f1b5464a63019cecd

@@ -1,19 +1,19 @@
-From: "katrinafyi" <katrinafyi@users.noreply.github.com>
+From: "estka" <estka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch2pr: 0.24.0 -> 0.25.0
-Date: Fri, 24 May 2024 11:34:13 +0000
-Message-ID: <314152.r2076651681@nixpkgs.nixlore.dev>
-In-Reply-To: <314152@nixpkgs.nixlore.dev>
-References: <314152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kube-state-metrics: init at 2.12.0
+Date: Fri, 24 May 2024 11:34:16 +0000
+Message-ID: <314208.c2129308204@nixpkgs.nixlore.dev>
+In-Reply-To: <314208@nixpkgs.nixlore.dev>
+References: <314208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314152#pullrequestreview-2076651681
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208#issuecomment-2129308204
+X-GitHub-Login: estka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 314208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff lgtm, only minor changes
+  1 package built:
 
-Reviewed-by: katrinafyi <katrinafyi@users.noreply.github.com>
+- kube-state-metrics

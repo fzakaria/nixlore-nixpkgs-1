@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-23.11] tailscale: 1.58.2 -> 1.66.4
-Date: Fri, 24 May 2024 15:36:24 +0000
-Message-ID: <313691.c2129844454@nixpkgs.nixlore.dev>
-In-Reply-To: <313691@nixpkgs.nixlore.dev>
-References: <313691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
+Date: Fri, 24 May 2024 15:39:10 +0000
+Message-ID: <313886.c2129852457@nixpkgs.nixlore.dev>
+In-Reply-To: <313886@nixpkgs.nixlore.dev>
+References: <313886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691#issuecomment-2129844454
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2129852457
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tailscale
+@GaetanLepage ok builds now with `perl` in `nativeBuildInputs`!

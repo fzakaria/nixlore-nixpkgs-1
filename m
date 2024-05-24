@@ -1,31 +1,15 @@
-From: "vieta" <tng@bode.bio>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwarf-fortress-packages.themes: set license to unfree
-Date: Fri, 24 May 2024 20:30:48 +0000
-Message-ID: <314372.patch.e40e70341169@nixpkgs.nixlore.dev>
-In-Reply-To: <314372@nixpkgs.nixlore.dev>
-References: <314372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenlib: 0.3.1 -> 2.0.0
+Date: Fri, 24 May 2024 20:30:53 +0000
+Message-ID: <314282.merged.1716582653@nixpkgs.nixlore.dev>
+In-Reply-To: <314282@nixpkgs.nixlore.dev>
+References: <314282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314372/commits/e40e703411690d4072bba2afb9eba892b126f67a
-X-GitHub-Login: yVieta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314282
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/dwarf-fortress/themes/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/games/dwarf-fortress/themes/default.nix b/pkgs/games/dwarf-fortress/themes/default.nix
-index ad033b043a46..279c816211ee 100644
---- a/pkgs/games/dwarf-fortress/themes/default.nix
-+++ b/pkgs/games/dwarf-fortress/themes/default.nix
-@@ -23,7 +23,7 @@ listToAttrs (map
-       meta = {
-         platforms = platforms.all;
-         maintainers = [ maintainers.matthewbauer maintainers.shazow ];
--        license = licenses.free;
-+        license = licenses.unfree;
-       };
-     };
-   })
+Merged into master as 5a9159a5b8013735c655415f9f00fbce950fa71b.

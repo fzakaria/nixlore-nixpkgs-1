@@ -1,15 +1,50 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-jmx-javaagent: init at 0.20.0
-Date: Fri, 24 May 2024 10:52:24 +0000
-Message-ID: <311908.r2067993861@nixpkgs.nixlore.dev>
-In-Reply-To: <311908@nixpkgs.nixlore.dev>
-References: <311908@nixpkgs.nixlore.dev>
+Subject: Re: error: attribute 'inputs' missing.
+Date: Fri, 24 May 2024 11:24:19 +0000
+Message-ID: <312026.c2129292665@nixpkgs.nixlore.dev>
+In-Reply-To: <312026@nixpkgs.nixlore.dev>
+References: <312026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311908#pullrequestreview-2067993861
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312026#issuecomment-2129292665
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Sorry, this seems to be a skill issue, not an issue with nixpkgs or home-manager. In short, `specialArgs` in `inputs.nixpkgs.lib.nixosSystem` defines which arguments you want to pass to each separated modules. You may need something like
+
+```nix
+{
+	inputs = {
+		nixpkgs.url = "...";
+		home-manager.url = "...";
+	};
+
+	outputs = inputs: {
+		nixosConfigurations = {
+			nixos-machine = inputs.nixpkgs.lib.nixosSystem {
+				system = "x86_64-linux";
+				# ...
+				specialArgs = {
+					inherit inputs;
+				};
+			};
+		};
+	};
+}
+```
+
+So you can write
+
+```nix
+{ inputs, ... }:
+
+{
+	# ...
+}
+```
+
+in modules.
+
+It is worth noting that here or the nix repo issues are not very suitable places to ask questions. You can go to https://discourse.nixos.org or https://matrix.to/#/#users:nixos.org to get more help.

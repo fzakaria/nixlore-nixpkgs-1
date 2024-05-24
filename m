@@ -1,27 +1,17 @@
-From: "estka" <estka@users.noreply.github.com>
+From: "tlaurion" <tlaurion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-squid-exporter: init at 1.11.0
-Date: Fri, 24 May 2024 11:56:52 +0000
-Message-ID: <311903.rc1613364701@nixpkgs.nixlore.dev>
-In-Reply-To: <311903.patch.4e39b22db313@nixpkgs.nixlore.dev>
-References: <311903@nixpkgs.nixlore.dev> <311903.patch.4e39b22db313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qemu: enable canokey by default
+Date: Fri, 24 May 2024 13:26:50 +0000
+Message-ID: <311914.c2129537276@nixpkgs.nixlore.dev>
+In-Reply-To: <311914@nixpkgs.nixlore.dev>
+References: <311914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311903#discussion_r1613364701
-X-GitHub-Login: estka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311914#issuecomment-2129537276
+X-GitHub-Login: tlaurion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prometheus-squid-exporter/package.nix b/pkgs/by-name/pr/prometheus-squid-exporter/package.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    repo = "squid-exporter";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-43f6952IqUHoB5CN0p5R5J/sMKbTe2msF9FGqykwMBo=";
-> +  };
-> +
-> +  vendorHash = null;
-> +
-> +  meta = with lib; {
+https://nixpk.gs/pr-tracker.html?pr=311914
 
-please reduce [`with lib;`](https://github.com/NixOS/nixpkgs/issues/208242)
+Still new to nix so not sure how to track when things are part of nixos-unstable

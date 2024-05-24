@@ -1,33 +1,20 @@
-From: "aleksana" <me@aleksana.moe>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.uv: init
-Date: Fri, 24 May 2024 04:59:11 +0000
-Message-ID: <314183.patch.9d1625dd1bd8@nixpkgs.nixlore.dev>
-In-Reply-To: <314183@nixpkgs.nixlore.dev>
-References: <314183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] plattenalbum: 1.11.0 -> 2.1.0; renamed from mpdevil
+Date: Fri, 24 May 2024 05:01:32 +0000
+Message-ID: <314184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314183/commits/9d1625dd1bd85bd4aaa98fda5e2c052acaf4723d
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314184
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-24.05`, triggered by a label in #313623.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 150965f1d205..b76852344036 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16564,6 +16564,10 @@ self: super: with self; {
- 
-   utils = callPackage ../development/python-modules/utils { };
- 
-+  uv = toPythonModule (pkgs.uv.override {
-+    python3Packages = self;
-+  });
-+
-   uvcclient = callPackage ../development/python-modules/uvcclient { };
- 
-   uvicorn = callPackage ../development/python-modules/uvicorn { };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314184
+base-commit: f9b3e1d917d2085864c21c2c7be4efcfec64207b

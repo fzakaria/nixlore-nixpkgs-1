@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.fastparquet: 2024.2.0 -> 2024.5.0
-Date: Fri, 24 May 2024 06:59:28 +0000
-Message-ID: <314041.c2128719274@nixpkgs.nixlore.dev>
-In-Reply-To: <314041@nixpkgs.nixlore.dev>
-References: <314041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 9.8.6 -> 9.8.7
+Date: Fri, 24 May 2024 07:01:00 +0000
+Message-ID: <314044.r2075997015@nixpkgs.nixlore.dev>
+In-Reply-To: <314044@nixpkgs.nixlore.dev>
+References: <314044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314041#issuecomment-2128719274
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314044#pullrequestreview-2075997015
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314201
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

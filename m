@@ -1,15 +1,19 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfslicer: work around incompatibility with GCC 13
-Date: Fri, 24 May 2024 21:21:32 +0000
-Message-ID: <314340.c2130380198@nixpkgs.nixlore.dev>
-In-Reply-To: <314340@nixpkgs.nixlore.dev>
-References: <314340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.51.2 -> 0.51.4
+Date: Fri, 24 May 2024 21:25:08 +0000
+Message-ID: <314393.c2130383286@nixpkgs.nixlore.dev>
+In-Reply-To: <314393@nixpkgs.nixlore.dev>
+References: <314393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314340#issuecomment-2130380198
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314393#issuecomment-2130383286
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated; I like the idea of narrowing this so I’ll suggest that unless I hear otherwise. Also I [learned](https://discourse.nixos.org/t/env-nix-cflags-compile-vs-cxxflags/39192) about `CXXFLAGS`.
+Result of `nixpkgs-review pr 314393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- trivy

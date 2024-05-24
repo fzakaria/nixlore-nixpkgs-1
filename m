@@ -1,98 +1,116 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python311Packages.langchain-core: add updateScript
-Date: Fri, 24 May 2024 03:02:59 +0000
-Message-ID: <314161.patch.536e6566ffe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.langchain-core: 0.1.52 -> 0.2.1
+Date: Fri, 24 May 2024 03:03:00 +0000
+Message-ID: <314161.patch.bcbfcb8a177c@nixpkgs.nixlore.dev>
 In-Reply-To: <314161@nixpkgs.nixlore.dev>
 References: <314161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314161/commits/536e6566ffe1edea82d4cdca537d38bd9e4930a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314161/commits/bcbfcb8a177cab0682f5cb3efd91e309a9bea7b4
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/langchain-ai/langchain/compare/langchain-core==0.1.52...langchain-core==0.2.1
 ---
- .../python-modules/langchain-community/default.nix |  4 ++++
- .../python-modules/langchain-core/default.nix      | 14 ++++++++++++++
- .../langchain-text-splitters/default.nix           |  4 ++++
- .../python-modules/langchain/default.nix           |  4 ++++
- 4 files changed, 26 insertions(+)
+ .../python-modules/langchain-core/default.nix | 42 +++++++++++++------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index e8e028570abd..947d23fb21fd 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -52,6 +52,10 @@ buildPythonPackage rec {
-   # PyPI source does not have tests
-   doCheck = false;
- 
-+  passthru = {
-+    updateScript = langchain-core.updateScript;
-+  };
-+
-   meta = with lib; {
-     description = "Community contributed LangChain integrations";
-     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/community";
 diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index 8cfa8cafd9ee..d2ee9ee504cf 100644
+index d2ee9ee504cf..cf919d3404da 100644
 --- a/pkgs/development/python-modules/langchain-core/default.nix
 +++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -13,6 +13,7 @@
+@@ -1,34 +1,43 @@
+ {
+   lib,
+-  anyio,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  freezegun,
++  grandalf,
+   jsonpatch,
+   langsmith,
++  numpy,
+   packaging,
+   poetry-core,
+   pydantic,
++  pytest-asyncio,
++  pytest-mock,
++  pytest-xdist,
++  pytestCheckHook,
+   pythonOlder,
+   pythonRelaxDepsHook,
    pyyaml,
-   requests,
+-  requests,
++  syrupy,
    tenacity,
-+  writeScript,
+   writeScript,
  }:
  
  buildPythonPackage rec {
-@@ -53,6 +54,19 @@ buildPythonPackage rec {
-   # PyPI source does not have tests
-   doCheck = false;
+   pname = "langchain-core";
+-  version = "0.1.52";
++  version = "0.2.1";
+   pyproject = true;
  
-+  passthru = {
-+    updateScript = writeScript "update.sh" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p nix-update
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    pname = "langchain_core";
+-    inherit version;
+-    hash = "sha256-CEw/xFL1ppZsKKs+xdvIuNJvw/YzeAc5KPTinZC2OT8=";
++  src = fetchFromGitHub {
++    owner = "langchain-ai";
++    repo = "langchain";
++    rev = "langchain-core==${version}";
++    hash = "sha256-D0y6kW5bWcCKW2TwVPlZcAUxqADgsOm9fWySAjHYYIg=";
+   };
+ 
++  sourceRoot = "${src.name}/libs/core";
 +
-+      set -eu -o pipefail
-+      nix-update --commit --version-regex 'langchain-core==(.*)' python3Packages.langchain-core
-+      nix-update --commit --version-regex 'langchain-text-splitters==(.*)' python3Packages.langchain-text-splitters
-+      nix-update --commit --version-regex 'langchain==(.*)' python3Packages.langchain
-+      nix-update --commit --version-regex 'langchain-community==(.*)' python3Packages.langchain-community
-+    '';
-+  };
+   pythonRelaxDeps = [
+     "langsmith"
+     "packaging"
+@@ -39,20 +48,28 @@ buildPythonPackage rec {
+   nativeBuildInputs = [ pythonRelaxDepsHook ];
+ 
+   dependencies = [
+-    anyio
+     jsonpatch
+     langsmith
+     packaging
+     pydantic
+     pyyaml
+-    requests
+     tenacity
+   ];
+ 
+   pythonImportsCheck = [ "langchain_core" ];
+ 
+-  # PyPI source does not have tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    freezegun
++    grandalf
++    numpy
++    pytest-asyncio
++    pytest-mock
++    pytest-xdist
++    pytestCheckHook
++    syrupy
++  ];
 +
++  pytestFlagsArray = [ "tests/unit_tests" ];
+ 
+   passthru = {
+     updateScript = writeScript "update.sh" ''
+@@ -70,6 +87,7 @@ buildPythonPackage rec {
    meta = with lib; {
      description = "Building applications with LLMs through composability";
      homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/core";
-diff --git a/pkgs/development/python-modules/langchain-text-splitters/default.nix b/pkgs/development/python-modules/langchain-text-splitters/default.nix
-index 3f8fa837af7a..6084bbf5ee0b 100644
---- a/pkgs/development/python-modules/langchain-text-splitters/default.nix
-+++ b/pkgs/development/python-modules/langchain-text-splitters/default.nix
-@@ -33,6 +33,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "langchain_text_splitters" ];
- 
-+  passthru = {
-+    inherit (langchain-core) updateScript;
-+  };
-+
-   meta = with lib; {
-     description = "Build context-aware reasoning applications";
-     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/text-splitters";
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index 804f63a88e9f..7b085b2cde6f 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -166,6 +166,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "langchain" ];
- 
-+  passthru = {
-+    updateScript = langchain-core.updateScript;
-+  };
-+
-   meta = with lib; {
-     description = "Building applications with LLMs through composability";
-     homepage = "https://github.com/langchain-ai/langchain";
++    changelog = "https://github.com/langchain-ai/langchain/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ natsukium ];
+   };

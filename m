@@ -1,43 +1,23 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mizani: 0.11.3 -> 0.11.4
-Date: Fri, 24 May 2024 13:16:53 +0000
-Message-ID: <314287.patch.8c3c48d0eda5@nixpkgs.nixlore.dev>
-In-Reply-To: <314287@nixpkgs.nixlore.dev>
-References: <314287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenlib: 0.3.1 -> 2.0.0
+Date: Fri, 24 May 2024 13:17:22 +0000
+Message-ID: <314282.c2129516065@nixpkgs.nixlore.dev>
+In-Reply-To: <314282@nixpkgs.nixlore.dev>
+References: <314282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314287/commits/8c3c48d0eda5e976bf531f57eac183d36e30a2f5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314282#issuecomment-2129516065
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/has2k1/mizani/compare/refs/tags/v0.11.3...v0.11.4
+Result of `nixpkgs-review pr 314282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/has2k1/mizani/releases/tag/v0.11.4
----
- pkgs/development/python-modules/mizani/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
-index 1442938bea0c..ecc1667175c2 100644
---- a/pkgs/development/python-modules/mizani/default.nix
-+++ b/pkgs/development/python-modules/mizani/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "mizani";
--  version = "0.11.3";
-+  version = "0.11.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "has2k1";
-     repo = "mizani";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-aEataiB432yKnQ80TxJvsU9DO9wI4ZVGq1k73qeuEv0=";
-+    hash = "sha256-2XBvjlVSEjeNc7UlPZ00cNrWVuHh/FgDwkvWus7ndr4=";
-   };
- 
-   build-system = [ setuptools-scm ];
+- python311Packages.tokenlib
+- python311Packages.tokenlib.dist
+- python312Packages.tokenlib
+- python312Packages.tokenlib.dist
+- syncstorage-rs

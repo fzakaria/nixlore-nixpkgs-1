@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s9fes: fix build on darwin
-Date: Fri, 24 May 2024 07:03:25 +0000
-Message-ID: <313894.merged.1716534205@nixpkgs.nixlore.dev>
-In-Reply-To: <313894@nixpkgs.nixlore.dev>
-References: <313894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaralyzer: 0.9.3 -> 0.9.4
+Date: Fri, 24 May 2024 07:03:41 +0000
+Message-ID: <314026.c2128724970@nixpkgs.nixlore.dev>
+In-Reply-To: <314026@nixpkgs.nixlore.dev>
+References: <314026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313894
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314026#issuecomment-2128724970
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 835297d87f7ba1350c0fd0368c042a3cfb62fc61.
+Result of `nixpkgs-review pr 314026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- yaralyzer
+- yaralyzer.dist

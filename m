@@ -1,17 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] meson: replace hardcoded python command
-Date: Fri, 24 May 2024 03:23:06 +0000
-Message-ID: <313977.r2075577493@nixpkgs.nixlore.dev>
-In-Reply-To: <313977@nixpkgs.nixlore.dev>
-References: <313977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.05] python312Packages.psrpcore: marks as broken on darwin
+Date: Fri, 24 May 2024 03:32:39 +0000
+Message-ID: <313967.merged.1716521559@nixpkgs.nixlore.dev>
+In-Reply-To: <313967@nixpkgs.nixlore.dev>
+References: <313967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313977#pullrequestreview-2075577493
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313967
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Merged into staging-24.05 as 5d7d5e05c5d562352e3fbc4fdbb46ce698cc7297.

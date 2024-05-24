@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symengine: 0.11.2 -> 0.12.0
-Date: Fri, 24 May 2024 03:07:16 +0000
-Message-ID: <314163.patch.d33016aecc71@nixpkgs.nixlore.dev>
-In-Reply-To: <314163@nixpkgs.nixlore.dev>
-References: <314163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.langchain: 0.1.52 -> 0.2.1; add updateScript
+Date: Fri, 24 May 2024 03:08:25 +0000
+Message-ID: <314161.c2128429733@nixpkgs.nixlore.dev>
+In-Reply-To: <314161@nixpkgs.nixlore.dev>
+References: <314161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314163/commits/d33016aecc71f8e6514aab87412aba7e406acf1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314161#issuecomment-2128429733
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/symengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 314161` at 3f5b5e6e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/symengine/default.nix b/pkgs/development/libraries/symengine/default.nix
-index cc08b7ff3c2e..8bd5b7055a59 100644
---- a/pkgs/development/libraries/symengine/default.nix
-+++ b/pkgs/development/libraries/symengine/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "symengine";
--  version = "0.11.2";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "symengine";
-     repo = "symengine";
-     rev = "v${version}";
--    hash = "sha256-CwVDpDbx00r7Fys+5r1n0m/E86zTx1i4ti5JCcVp20g=";
-+    hash = "sha256-SfifujR2VM1OlPN0ZRUC3hWImXO/8PuiyrBdpyNoKW4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  1 package marked as broken and skipped:
+
+- khoj
+
+  8 packages built successfully:
+
+- pentestgpt
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-core
+- python311Packages.langchain-text-splitters
+- python312Packages.langchain
+- python312Packages.langchain-core
+- python312Packages.langchain-text-splitters
+
+--------
+
+Result of `nixpkgs-review pr 314161` at 3f5b5e6e run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- khoj
+
+  1 package failed to build:
+
+- python311Packages.langchain-community <https://gist.github.com/natsukium/64c2269fd1429726a654985385dc1fe5>
+
+  7 packages built successfully:
+
+- pentestgpt
+- python311Packages.langchain
+- python311Packages.langchain-core
+- python311Packages.langchain-text-splitters
+- python312Packages.langchain
+- python312Packages.langchain-core
+- python312Packages.langchain-text-splitters

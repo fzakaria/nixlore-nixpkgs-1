@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] nfs-ganesha: 5.7 -> 5.9
-Date: Fri, 24 May 2024 20:25:16 +0000
-Message-ID: <314369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ntirpc: 5.0 -> 5.8
+Date: Fri, 24 May 2024 20:25:17 +0000
+Message-ID: <314369.patch.bd578db421be@nixpkgs.nixlore.dev>
+In-Reply-To: <314369@nixpkgs.nixlore.dev>
+References: <314369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314369/commits/bd578db421bec12dd56d9c0aae9be20b281f65b9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #314078.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c9022ee2635f4b32ebe32747b304000924414fbe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/314369
-base-commit: 97abf11bbad37982df6e42f744b715206a67b684
+ pkgs/development/libraries/ntirpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ntirpc/default.nix b/pkgs/development/libraries/ntirpc/default.nix
+index 39acba13d73e..5ae6380849c8 100644
+--- a/pkgs/development/libraries/ntirpc/default.nix
++++ b/pkgs/development/libraries/ntirpc/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ntirpc";
+-  version = "5.0";
++  version = "5.8";
+ 
+   src = fetchFromGitHub {
+     owner = "nfs-ganesha";
+     repo = "ntirpc";
+     rev = "v${version}";
+-    sha256 = "sha256-xqnfo07EHwendzibIz187vdaenHwxg078D6zJvoyewc=";
++    sha256 = "sha256-t9InlnlwVts9mlrH8sHaaTYSrjJKlkFlGs1YCmZzjdE=";
+   };
+ 
+   postPatch = ''

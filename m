@@ -1,21 +1,32 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: cleanup xtask binaries
-Date: Fri, 24 May 2024 02:12:31 +0000
-Message-ID: <314132.c2128359931@nixpkgs.nixlore.dev>
-In-Reply-To: <314132@nixpkgs.nixlore.dev>
-References: <314132@nixpkgs.nixlore.dev>
+Subject: Package request: havn
+Date: Fri, 24 May 2024 02:18:55 +0000
+Message-ID: <314155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314132#issuecomment-2128359931
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314155
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  3 packages built:
+A fast & configurable port scanner with sane defaults, written in Rust.
 
-- llm-ls
-- shellclear
-- tokio-console
+**Metadata**
+
+* homepage URL: https://github.com/mrjackwills/havn
+* source URL: https://github.com/mrjackwills/havn
+* license: MIT
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314155

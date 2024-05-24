@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "billyb2" <billyb2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fido2: refactor
-Date: Fri, 24 May 2024 21:23:25 +0000
-Message-ID: <313458.merged.1716585805@nixpkgs.nixlore.dev>
-In-Reply-To: <313458@nixpkgs.nixlore.dev>
-References: <313458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flyctl: 0.2.52 -> 0.2.55
+Date: Fri, 24 May 2024 21:25:35 +0000
+Message-ID: <313157.c2130383860@nixpkgs.nixlore.dev>
+In-Reply-To: <313157@nixpkgs.nixlore.dev>
+References: <313157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313458
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313157#issuecomment-2130383860
+X-GitHub-Login: billyb2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b64987ff75142db5e924ebb3749e4c521d566405.
+hi, i'm upstream :). why would `TestToTestMachineConfig` require network access? We're reading from a toml file and making sure it's producing a specific output.

@@ -1,55 +1,59 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "Qyriad" <qyriad@qyriad.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/installer: include git in environment.systemPackages
-Date: Fri, 24 May 2024 23:27:38 +0000
-Message-ID: <314424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/installer: include git in the base profile
+Date: Fri, 24 May 2024 23:27:39 +0000
+Message-ID: <314424.patch.c90aff345685@nixpkgs.nixlore.dev>
+In-Reply-To: <314424@nixpkgs.nixlore.dev>
+References: <314424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314424/commits/c90aff345685ccd75f50c0fe3a5ea380b34f0ddc
 X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This adds the minimal version of Git in the minimal NixOS installation
+CD, and otherwise uses the default value of `programs.git.package`
 
-This adds the minimal version of Git in the minimal NixOS installation CD, and otherwise uses the default value of `programs.git.package`
-
-The GUI installer live CDs will now have `pkgs.git`, and the minimal live CDs will now have `pkgs.gitMinimal`.
-
-Closes #325924
-
-## Things done
-
-I have tested both the minimal and graphical installation CDs with this change.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Effectively, the GUI installer live CDs will now have pkgs.git, and the
+minimal live CDs will now have pkgs.gitMinimal.
 ---
+ nixos/modules/installer/cd-dvd/installation-cd-minimal.nix | 4 +++-
+ nixos/modules/profiles/base.nix                            | 2 ++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314424
-base-commit: 2baa58d3488bd9cc4d53d6812509edc34a1c7e2a
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
+index 1932f90d4c36..5c8499c1160e 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
+@@ -1,7 +1,7 @@
+ # This module defines a small NixOS installation CD.  It does not
+ # contain any graphical stuff.
+ 
+-{ lib, ... }:
++{ lib, pkgs, ... }:
+ 
+ {
+   imports = [
+@@ -9,6 +9,8 @@
+     ./installation-cd-base.nix
+   ];
+ 
++  programs.git.package = lib.mkOverride 500 pkgs.gitMinimal;
++
+   # Causes a lot of uncached builds for a negligible decrease in size.
+   environment.noXlibs = lib.mkOverride 500 false;
+ 
+diff --git a/nixos/modules/profiles/base.nix b/nixos/modules/profiles/base.nix
+index 9f32f85a61ec..3d0ee3aa11a5 100644
+--- a/nixos/modules/profiles/base.nix
++++ b/nixos/modules/profiles/base.nix
+@@ -46,6 +46,8 @@
+     # Some compression/archiver tools.
+     pkgs.unzip
+     pkgs.zip
++
++    config.programs.git.package
+   ];
+ 
+   # Include support for various filesystems and tools to create / manipulate them.

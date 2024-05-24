@@ -1,54 +1,32 @@
 From: "paparodeo" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.ibis-framework: 9.0.0 -> 9.0.0-unstable-2024-06-03
-Date: Fri, 24 May 2024 11:06:40 +0000
-Message-ID: <314259.patch.8b7d1a382183@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] duckdb: 0.10.2 -> 1.0.0
+Date: Fri, 24 May 2024 11:06:41 +0000
+Message-ID: <314259.patch.8aa2062c3a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <314259@nixpkgs.nixlore.dev>
 References: <314259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314259/commits/8b7d1a382183c2504516c1527001f21cef33a312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314259/commits/8aa2062c3a0ecccb070aa3018665a723fdbc1e6c
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add duckdb 1.0.0 support
-https://github.com/ibis-project/ibis/compare/9.0.0..395c8b539bcd541d36892d95f413dcc3f93ca0bc
+https://github.com/duckdb/duckdb/releases/tag/v1.0.0
 ---
- .../python-modules/ibis-framework/default.nix            | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/duckdb/versions.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-index 596bba56f0ae..53e96f9dfbd4 100644
---- a/pkgs/development/python-modules/ibis-framework/default.nix
-+++ b/pkgs/development/python-modules/ibis-framework/default.nix
-@@ -80,7 +80,7 @@ in
- 
- buildPythonPackage rec {
-   pname = "ibis-framework";
--  version = "9.0.0";
-+  version = "9.0.0-unstable-2024-06-03";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -89,8 +89,8 @@ buildPythonPackage rec {
-     name = "ibis-source";
-     repo = "ibis";
-     owner = "ibis-project";
--    rev = "refs/tags/${version}";
--    hash = "sha256-ebTYCBL1zm2Rmwg998x2kYvKhyQDk8Di1pcx5lR37xo=";
-+    rev = "395c8b539bcd541d36892d95f413dcc3f93ca0bc";
-+    hash = "sha256-PPjp8HOwM4IaBz7TBGDgkVytHmX9fKO+ZBR33BoB55s=";
-   };
- 
-   nativeBuildInputs = [
-@@ -98,7 +98,8 @@ buildPythonPackage rec {
-     poetry-dynamic-versioning
-   ];
- 
--  POETRY_DYNAMIC_VERSIONING_BYPASS = version;
-+  dontBypassPoetryDynamicVersioning = true;
-+  env.POETRY_DYNAMIC_VERSIONING_BYPASS = lib.head (lib.strings.splitString "-" version);
- 
-   propagatedBuildInputs = [
-     atpublic
+diff --git a/pkgs/development/libraries/duckdb/versions.json b/pkgs/development/libraries/duckdb/versions.json
+index de679be88599..8ae8b4bc57d2 100644
+--- a/pkgs/development/libraries/duckdb/versions.json
++++ b/pkgs/development/libraries/duckdb/versions.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "0.10.2",
+-  "rev": "1601d94f94a7e0d2eb805a94803eb1e3afbbe4ed",
+-  "hash": "sha256-CTZ90KJvLPQqu1FYciEWsxJbvybCjeBsi/12bkfVd9Q="
++  "version": "1.0.0",
++  "rev": "1f98600c2cf8722a6d2f2d805bb4af5e701319fc",
++  "hash": "sha256-bzFxWv8+Ac8vZLd2OWJyu4T0/0dc7wykdOORMpx92Ic="
+ }

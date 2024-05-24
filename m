@@ -1,19 +1,22 @@
-From: "estka" <estka@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kube-state-metrics: init at 2.12.0
-Date: Fri, 24 May 2024 12:26:56 +0000
-Message-ID: <314208.c2129414783@nixpkgs.nixlore.dev>
-In-Reply-To: <314208@nixpkgs.nixlore.dev>
-References: <314208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uv: build with python builder to include python module
+Date: Fri, 24 May 2024 12:27:18 +0000
+Message-ID: <314183.c2129415358@nixpkgs.nixlore.dev>
+In-Reply-To: <314183@nixpkgs.nixlore.dev>
+References: <314183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208#issuecomment-2129414783
-X-GitHub-Login: estka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314183#issuecomment-2129415358
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 314183` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  4 packages built:
 
-- kube-state-metrics
+- uv (python311Packages.uv)
+- uv.dist (python311Packages.uv.dist)
+- python312Packages.uv
+- python312Packages.uv.dist

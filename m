@@ -1,15 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd-ui: 0.8 -> 0.8.1
-Date: Fri, 24 May 2024 04:09:05 +0000
-Message-ID: <314154.merged.1716523745@nixpkgs.nixlore.dev>
-In-Reply-To: <314154@nixpkgs.nixlore.dev>
-References: <314154@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.05]_coqPackages.graph-theory:_?= =?utf-8?q?0.9.3_=E2=86=92_0.9.4?=
+Date: Fri, 24 May 2024 04:10:28 +0000
+Message-ID: <314174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314154
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314174
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10c0798a52ca8da58a868dffc136cf75de9cfc13.
+Bot-based backport to `release-24.05`, triggered by a label in #314001.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314174
+base-commit: f9b3e1d917d2085864c21c2c7be4efcfec64207b

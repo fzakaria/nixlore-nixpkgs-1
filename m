@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcast-client: init at 0.1.0-unstable-2024-05-23
-Date: Fri, 24 May 2024 06:53:44 +0000
-Message-ID: <313898.merged.1716533624@nixpkgs.nixlore.dev>
-In-Reply-To: <313898@nixpkgs.nixlore.dev>
-References: <313898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.fastparquet: 2024.2.0 -> 2024.5.0
+Date: Fri, 24 May 2024 06:58:32 +0000
+Message-ID: <314041.merged.1716533912@nixpkgs.nixlore.dev>
+In-Reply-To: <314041@nixpkgs.nixlore.dev>
+References: <314041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313898
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314041
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c92c47a0f595fefd354c3ff2177c909520cd312.
+Merged into master as 00d5c712d103e7d3e3b4c6040dcff05ed758d410.

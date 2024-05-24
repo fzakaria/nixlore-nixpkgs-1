@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "JZL" <JZL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] html2text: 1.3.2a -> 2.2.3
-Date: Fri, 24 May 2024 23:25:39 +0000
-Message-ID: <312788.rc1614139614@nixpkgs.nixlore.dev>
-In-Reply-To: <312788.patch.5943b6d374df@nixpkgs.nixlore.dev>
-References: <312788@nixpkgs.nixlore.dev> <312788.patch.5943b6d374df@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2024 23:50:33 +0000
+Message-ID: <312788.rc1614157530@nixpkgs.nixlore.dev>
+In-Reply-To: <312788.rc1614139614@nixpkgs.nixlore.dev>
+References: <312788@nixpkgs.nixlore.dev> <312788.rc1614139614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312788#discussion_r1614139614
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312788#discussion_r1614157530
+X-GitHub-Login: JZL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "html2text";
 > +    rev = "40c175152835fc41f01d89058145c3da4f62ae3a";
 
-```suggestion
-    rev = "v${version}";
-```
+Thanks, done! (I force pushed to keep the commit history neat).
+
+Probably you already did, but I verified the tagged commit still pointed to that revision, so the hash is the same.

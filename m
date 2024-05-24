@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11.libXNVCtrl: make the shared library available
-Date: Fri, 24 May 2024 13:35:57 +0000
-Message-ID: <312811.c2129555196@nixpkgs.nixlore.dev>
-In-Reply-To: <312811@nixpkgs.nixlore.dev>
-References: <312811@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 125.0.3 does not change cursor when hovering hyperlinks
+Date: Fri, 24 May 2024 16:31:06 +0000
+Message-ID: <312986.c2129951519@nixpkgs.nixlore.dev>
+In-Reply-To: <312986@nixpkgs.nixlore.dev>
+References: <312986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312811#issuecomment-2129555196
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312986#issuecomment-2129951519
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-312811-to-release-24.05 origin/release-24.05
-cd .worktree/backport-312811-to-release-24.05
-git switch --create backport-312811-to-release-24.05
-git cherry-pick -x b57aa88291910689aeaa83ff40dd02c50ab8199b 4e353b67f667766b1c6489f23c20b920ab0c82f5 e8c66dc41dd95c70718ba9f5ab34e9ebe23e49c4
-```
+Hey, I experience this bug, and I have for a while! I've given up trying to root cause it. I think it has _something_ to do with `environment.pathsToLink`, since it first showed up when I started trying to make a minimal GNOME environment.

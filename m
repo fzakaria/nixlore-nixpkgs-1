@@ -1,43 +1,46 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] openjdk: 20+36 -> 20.0.2+9
-Date: Fri, 24 May 2024 10:55:19 +0000
-Message-ID: <314256.patch.211a545e996a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] openjfx: 20+19 -> 20.0.2-ga
+Date: Fri, 24 May 2024 10:55:20 +0000
+Message-ID: <314256.patch.239660bf6d08@nixpkgs.nixlore.dev>
 In-Reply-To: <314256@nixpkgs.nixlore.dev>
 References: <314256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314256/commits/211a545e996afadc7dd3b00460a94e02cff027cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314256/commits/239660bf6d0858866116581001159543f397fcb2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9572407ad8550527955fae3afdd21c785963667e)
+(cherry picked from commit 895d63ca56becfe66385cd101891e72d5696fb8f)
 ---
- pkgs/development/compilers/openjdk/20.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/openjdk/openjfx/20.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/20.nix b/pkgs/development/compilers/openjdk/20.nix
-index 2be834a27b58..bdb7d057f263 100644
---- a/pkgs/development/compilers/openjdk/20.nix
-+++ b/pkgs/development/compilers/openjdk/20.nix
-@@ -14,8 +14,8 @@
- let
-   version = {
-     feature = "20";
--    interim = "";
--    build = "36";
-+    interim = ".0.2";
-+    build = "9";
-   };
+diff --git a/pkgs/development/compilers/openjdk/openjfx/20.nix b/pkgs/development/compilers/openjdk/openjfx/20.nix
+index 794590dc7e60..1c89800bcab0 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/20.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/20.nix
+@@ -7,8 +7,8 @@
  
-   # when building a headless jdk, also bootstrap it with a headless jdk
-@@ -29,7 +29,7 @@ let
+ let
+   major = "20";
+-  update = "";
+-  build = "+19";
++  update = ".0.2";
++  build = "-ga";
+   repover = "${major}${update}${build}";
+   gradle_ = (gradle_7.override {
+     # note: gradle does not yet support running on 19
+@@ -30,9 +30,9 @@ let
+ 
+     src = fetchFromGitHub {
        owner = "openjdk";
-       repo = "jdk${version.feature}u";
-       rev = "jdk-${version.feature}${version.interim}+${version.build}";
--      hash = "sha256-fXoSO8nq5qpUYbCtbrRr2C46XRdYX77Pxmk7GfmlZV4=";
-+      hash = "sha256-CZH2JwR+MrkTlLdcVYuFRB3McdrM0A+1YaSjNpjYwak=";
+-      repo = "jfx";
++      repo = "jfx20u";
+       rev = repover;
+-      hash = "sha256-QPPJyl6+XU+m5xqYOFtQKJNNrovqy7ngNE/e7kiEJVU=";
++      hash = "sha256-3Hhz4i8fPU2yowb4roylCXzuO9HkW7ZWF9TMA3HIH9o=";
      };
  
-     nativeBuildInputs = [ pkg-config autoconf unzip ensureNewerSourcesForZipFilesHook ];
+     buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4 ];

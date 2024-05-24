@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bearer: 1.43.5 -> 1.43.6
-Date: Fri, 24 May 2024 21:07:42 +0000
-Message-ID: <314345.r2078042899@nixpkgs.nixlore.dev>
-In-Reply-To: <314345@nixpkgs.nixlore.dev>
-References: <314345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy-server: fix darwin build
+Date: Fri, 24 May 2024 21:07:53 +0000
+Message-ID: <314352.r2078043576@nixpkgs.nixlore.dev>
+In-Reply-To: <314352@nixpkgs.nixlore.dev>
+References: <314352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314345#pullrequestreview-2078042899
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314352#pullrequestreview-2078043576
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+`nixpkgs-review` happy, macos 12 x86_64
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>

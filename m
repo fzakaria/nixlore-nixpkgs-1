@@ -1,33 +1,55 @@
-From: "Chemaclass" <Chemaclass@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phel: 0.13.0 -> 0.16.0
-Date: Fri, 24 May 2024 20:16:48 +0000
-Message-ID: <314348.c2130293966@nixpkgs.nixlore.dev>
-In-Reply-To: <314348@nixpkgs.nixlore.dev>
-References: <314348@nixpkgs.nixlore.dev>
+Subject: Build failure: Journalwatch NixOS module
+Date: Fri, 24 May 2024 20:19:19 +0000
+Message-ID: <314365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314348#issuecomment-2130293966
-X-GitHub-Login: Chemaclass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314365
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol I see this error is coming from [gacela/src/Framework/ClassResolver/Cache/AbstractPhpFileCache.php:82](https://github.com/gacela-project/gacela/blob/main/src/Framework/ClassResolver/Cache/AbstractPhpFileCache.php#L82)
-Some more context: this code makes sure it creates the directory where the gacela cache file are stores
-```php
-private function getAbsoluteCacheFilename(): string
-{
-    if (!is_dir($this->cacheDir)
-        && !mkdir($concurrentDirectory = $this->cacheDir, 0777, true)
-        && !is_dir($concurrentDirectory)
-    ) {
-        throw new RuntimeException(sprintf('Directory "%s" was not created', $concurrentDirectory));
-    }
+### Steps To Reproduce
 
-    return $this->cacheDir . DIRECTORY_SEPARATOR . $this->getCacheFilename();
-}
+Steps to reproduce the behavior:
+1. Add `services.journalwatch.enable = true;` to the NixOS configuration.
+2. Use nixos-rebuild to build NixOS.
+
+### Build log
 ```
-And this is an example of how these cache files looks like (there are 2: one for gacela-class-names and gacela-custom-services). This is important to speed up the class resolver from the different modules based on [gacela](https://gacela-project.com/docs/bootstrap/#file-cache).
-https://github.com/NixOS/nixpkgs/assets/5256287/ad7f5d4d-ab28-4dfe-8b69-8d8cb0a9aabe
+       error: attribute 'journalwatch' missing
 
- So, this exception says that the cache directory `/nix/store/m2ajihm61qrwc28c8f4zzzkf1m0ymq95-phel-0.14.0/share/php/phel/bin/data/.cache` was not created 🤔
+       at /nix/store/ahw94rjmyxb9ylz5kzxmj47g88srxhbr-source/nixos/modules/services/logging/journalwatch.nix:243:24:
+
+          242|         StateDirectoryMode = "0750";
+          243|         ExecStart = "${pkgs.python3Packages.journalwatch}/bin/journalwatch mail";
+             |                        ^
+          244|         # lowest CPU and IO priority, but both still in best-effort class to prevent starvation
+
+```
+### Additional context
+
+According to the Nixpkgs search, there should be the packages python312Packages.journalwatch and python311Packages.journalwatch
+
+in the Nixpkgs unstable branch. I just checked the master branch and I haven't been able to find those. I could only find pkgs.journalwatch.
+
+That's fine, but then it means the journalwatch module needs to be updated. Perhaps this is related to #313450
+
+### Notify maintainers
+
+### Metadata
+
+I won't add the Metadata since I'm in the process of building NixOS, so the result would be incorrect anyway.
+
+I'm on Nixpkgs commit 1388fbc714d01ec8280585c31fb6073a8fa590d6
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314365

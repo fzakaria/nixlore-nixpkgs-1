@@ -1,19 +1,22 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "yomaq" <yomaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherlock: 0-unstable-2024-05-15 -> 0-unstable-2024-05-22
-Date: Fri, 24 May 2024 09:33:26 +0000
-Message-ID: <314156.c2129074621@nixpkgs.nixlore.dev>
-In-Reply-To: <314156@nixpkgs.nixlore.dev>
-References: <314156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/healthchecks: add settingsFile option
+Date: Fri, 24 May 2024 09:34:43 +0000
+Message-ID: <314173.rc1613183175@nixpkgs.nixlore.dev>
+In-Reply-To: <314173.rc1612994633@nixpkgs.nixlore.dev>
+References: <314173@nixpkgs.nixlore.dev> <314173.rc1612994633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314156#issuecomment-2129074621
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314173#discussion_r1613183175
+X-GitHub-Login: yomaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
+> @@ -120,11 +132,6 @@ in
+>              apply = lib.concatStringsSep ",";
+>            };
+>  
+> -          SECRET_KEY_FILE = mkOption {
 
-  1 package built:
-
-- sherlock
+Thanks, fixed and I'll need to keep that in mind.

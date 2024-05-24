@@ -1,31 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] salt-lint: add 0.9.2
-Date: Fri, 24 May 2024 05:37:17 +0000
-Message-ID: <313854.rc1612805510@nixpkgs.nixlore.dev>
-In-Reply-To: <313854.patch.9b86424f3174@nixpkgs.nixlore.dev>
-References: <313854@nixpkgs.nixlore.dev> <313854.patch.9b86424f3174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plexamp: 4.8.3 -> 4.10.1
+Date: Fri, 24 May 2024 06:22:37 +0000
+Message-ID: <313788.rc1612889370@nixpkgs.nixlore.dev>
+In-Reply-To: <313788.rc1612743842@nixpkgs.nixlore.dev>
+References: <313788@nixpkgs.nixlore.dev> <313788.rc1612743842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313854#discussion_r1612805510
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313788#discussion_r1612889370
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/salt-lint/package.nix b/pkgs/by-name/sa/salt-lint/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
+> @@ -2,24 +2,25 @@
 > [...]
-> +
-> +  passthru.tests = {
-> +    version = testers.testVersion { package = salt-lint; };
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "A command-line utility that checks for best practices in SaltStack.";
-> +    homepage = "https://github.com/warpnet/salt-lint";
+>    inherit pname version src;
+>  
+>    extraInstallCommands = ''
+>      install -m 444 -D ${appimageContents}/plexamp.desktop $out/share/applications/plexamp.desktop
+> -    install -m 444 -D ${appimageContents}/plexamp.png \
+> -      $out/share/icons/hicolor/512x512/apps/plexamp.png
+> +    install -m 444 -D ${appimageContents}/plexamp.svg \
+> +      $out/share/icons/hicolor/512x512/apps/plexamp.svg
 
-```suggestion
-    homepage = "https://salt-lint.readthedocs.io";
-```
-
-This page has more information.
+Was there any testing on this? why would you make this change, if this is wrong it will cause the package to fail to build.

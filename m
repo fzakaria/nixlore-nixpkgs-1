@@ -1,18 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.17.0 -> 1.18.0
-Date: Fri, 24 May 2024 12:37:49 +0000
-Message-ID: <313904.c2129433567@nixpkgs.nixlore.dev>
-In-Reply-To: <313904@nixpkgs.nixlore.dev>
-References: <313904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
+Date: Fri, 24 May 2024 12:48:49 +0000
+Message-ID: <313886.c2129455958@nixpkgs.nixlore.dev>
+In-Reply-To: <313886@nixpkgs.nixlore.dev>
+References: <313886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313904#issuecomment-2129433567
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2129455958
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 313886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> @lucasew If r-ryantm works I'll stop doing manual version bumps on bruno. But when the bot fails to build the updated package for some reason and doesn't post a PR, how do we know it happened and we need to fix something? Is there some hydra-like UI for the bot that shows which packages it failed to build?
+  1 package built:
 
-https://r.ryantm.com/log/bruno/
+- zed-editor

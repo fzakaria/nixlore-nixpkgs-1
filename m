@@ -1,78 +1,55 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] adguard-exporter: Rename to prometheus-adguardhome-exporter
-Date: Fri, 24 May 2024 13:44:39 +0000
-Message-ID: <314291.patch.842849b4e6ae@nixpkgs.nixlore.dev>
-In-Reply-To: <314291@nixpkgs.nixlore.dev>
-References: <314291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rnote: mark as broken on darwin
+Date: Fri, 24 May 2024 13:51:38 +0000
+Message-ID: <314292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314291/commits/842849b4e6ae032f30ed6ac334c04d4c81915eed
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314292
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/ad/adguard-exporter/package.nix  | 22 -------------------
- .../package.nix                               | 22 +++++++++++++++++++
- 2 files changed, 22 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/by-name/ad/adguard-exporter/package.nix
- create mode 100644 pkgs/by-name/ad/prometheus-adguardhome-exporter/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ad/adguard-exporter/package.nix b/pkgs/by-name/ad/adguard-exporter/package.nix
-deleted file mode 100644
-index 75b64d916e42..000000000000
---- a/pkgs/by-name/ad/adguard-exporter/package.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub }:
--
--buildGoModule {
--  name = "adguard-exporter";
--  version = "0-unstable-2020-11-07";
--
--  src = fetchFromGitHub {
--    owner = "Griffen8280";
--    repo = "adguard-exporter";
--    rev = "5c18890cdce3dd3068904846df8a7d25aa0e4bf5";
--    sha256 = "sha256-mrZ8I2KCd32XXDZoN3SuuhkF5ePpsUGDMAkcPO4qPs8=";
--  };
--
--  vendorHash = "sha256-nm+B7Qjtx/NHqGuaqVKt2kM9ZvSNYHhTfLxHeu4hlT4=";
--
--  meta = with lib; {
--    description = "Adguard exporter based on eko/pihole-exporter";
--    homepage = "https://github.com/Griffen8280/adguard-exporter";
--    license = licenses.mit;
--    maintainers = with maintainers; [ matthiasbeyer ];
--  };
--}
-diff --git a/pkgs/by-name/ad/prometheus-adguardhome-exporter/package.nix b/pkgs/by-name/ad/prometheus-adguardhome-exporter/package.nix
-new file mode 100644
-index 000000000000..75b64d916e42
---- /dev/null
-+++ b/pkgs/by-name/ad/prometheus-adguardhome-exporter/package.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule {
-+  name = "adguard-exporter";
-+  version = "0-unstable-2020-11-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "Griffen8280";
-+    repo = "adguard-exporter";
-+    rev = "5c18890cdce3dd3068904846df8a7d25aa0e4bf5";
-+    sha256 = "sha256-mrZ8I2KCd32XXDZoN3SuuhkF5ePpsUGDMAkcPO4qPs8=";
-+  };
-+
-+  vendorHash = "sha256-nm+B7Qjtx/NHqGuaqVKt2kM9ZvSNYHhTfLxHeu4hlT4=";
-+
-+  meta = with lib; {
-+    description = "Adguard exporter based on eko/pihole-exporter";
-+    homepage = "https://github.com/Griffen8280/adguard-exporter";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ matthiasbeyer ];
-+  };
-+}
+ZHF: #309482
+
+Related: https://github.com/NixOS/nixpkgs/issues/311905
+
+Rnote fails to build on darwin: https://hydra.nixos.org/build/260530724
+
+Feel free to fix it if you can, I don't have and I don't know darwin.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314292
+base-commit: 5a69430d1717b615fd523203e4b67781f61b0a65

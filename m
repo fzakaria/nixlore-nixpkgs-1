@@ -1,346 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "picogeyer" <picogeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.libcst: 1.1.0 -> 1.4.0
-Date: Fri, 24 May 2024 09:07:11 +0000
-Message-ID: <314223.c2129018871@nixpkgs.nixlore.dev>
-In-Reply-To: <314223@nixpkgs.nixlore.dev>
-References: <314223@nixpkgs.nixlore.dev>
+Subject: keras package no longer imports in python environment
+Date: Fri, 24 May 2024 09:09:39 +0000
+Message-ID: <314235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314223#issuecomment-2129018871
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314235
+X-GitHub-Login: picogeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314223` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I have a small flake for tensorflow/keras dev:
+```
+{
+  description = "Deep learning environment";
+  outputs = { self, nixpkgs }:
+  let pkgs = nixpkgs.legacyPackages.x86_64-linux;
+  mypython = pkgs.python3.withPackages (ps: with ps;
+    [
+      keras
+      tensorflow
+    ]);
+  in
+  {
+    devShells.x86_64-linux.default = pkgs.mkShell {
+      packages = [ mypython ];
+    };
+  };
+}
+```
+After a nix flake update, I can no longer import keras.
+I did a bisect and found that the last version of nixpkgs where the import works is
+```
+commit b0db08979c620fc3b774fdda88db0943d723eb59
+Merge: 9d4636da3969 8122293b5e0c
+Author: Robert Schütz <nix@dotlambda.de>
+Date:   Fri Jan 12 14:58:10 2024 +0100
 
-  4 packages marked as broken and skipped:
+    Merge pull request #280342 from dotlambda/aiosomecomfort-0.0.25
 
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- tts
-- tts.dist
+    python311Packages.aiosomecomfort: 0.0.24 -> 0.0.25
+```
+With the above version:
+```
+python -c 'import tensorflow.keras'
+2024-05-24 10:58:22.396626: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags
+```
+With any version after that:
+```
+nix flake update
+• Updated input 'nixpkgs':
+    'github:NixOS/nixpkgs/b0db08979c620fc3b774fdda88db0943d723eb59?narHash=sha256-ychTyfZ9rPtDP8uJaSb8mhrkx00G0VQ5kOmuSTE8bS8%3D' (2024-01-12)
+  → 'github:NixOS/nixpkgs/3f316d2a50699a78afe5e77ca486ad553169061e?narHash=sha256-NQbegJb2ZZnAqp2EJhWwTf6DrZXSpA6xZCEq%2BRGV1r0%3D' (2024-05-22)
 
-  40 packages failed to build:
+python -c 'import tensorflow.keras'
+2024-05-24 11:00:05.363240: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'tensorflow.keras'
+```
+@NikolaMandic
 
-- python311Packages.kserve
-- python311Packages.kserve.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pyannote-pipeline
-- python311Packages.pyannote-pipeline.dist
-- python312Packages.celery
-- python312Packages.celery-redbeat
-- python312Packages.celery-redbeat.dist
-- python312Packages.celery-singleton
-- python312Packages.celery-singleton.dist
-- python312Packages.celery.dist
-- python312Packages.django-celery-beat
-- python312Packages.django-celery-beat.dist
-- python312Packages.django-celery-email
-- python312Packages.django-celery-email.dist
-- python312Packages.django-celery-results
-- python312Packages.django-celery-results.dist
-- python312Packages.django-google-analytics-app
-- python312Packages.django-google-analytics-app.dist
-- python312Packages.django-health-check
-- python312Packages.django-health-check.dist
-- python312Packages.django-raster
-- python312Packages.django-raster.dist
-- python312Packages.djmail
-- python312Packages.djmail.dist
-- python312Packages.dvc
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvc-task
-- python312Packages.dvc-task.dist
-- python312Packages.dvc.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.flower
-- python312Packages.flower.dist
+Metadata:
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.87, NixOS, 23.11 (Tapir), 23.11.20240424.dd37924`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/22chir190mpfvp59lgh39q7fp7w77br9-source`
+```
 
-  278 packages built:
-
-- authentik
-- barman
-- barman.dist
-- browsr
-- browsr.dist
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- gcp-scanner
-- gcp-scanner.dist
-- home-assistant-component-tests.google_pubsub
-- home-assistant-component-tests.nest
-- minari (python311Packages.minari)
-- minari.dist (python311Packages.minari.dist)
-- mycli
-- mycli.dist
-- paperless-ngx
-- pretalx
-- pretalx.dist
-- pretalx.static
-- pretix
-- pretix.dist
-- python311Packages.bash-kernel
-- python311Packages.bash-kernel.dist
-- python311Packages.bpemb
-- python311Packages.bpemb.dist
-- python311Packages.celery
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.celery-singleton
-- python311Packages.celery-singleton.dist
-- python311Packages.celery.dist
-- python311Packages.cloudpathlib
-- python311Packages.cloudpathlib.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-bigquery.dist
-- python311Packages.django-celery-beat
-- python311Packages.django-celery-beat.dist
-- python311Packages.django-celery-email
-- python311Packages.django-celery-email.dist
-- python311Packages.django-celery-results
-- python311Packages.django-celery-results.dist
-- python311Packages.django-google-analytics-app
-- python311Packages.django-google-analytics-app.dist
-- python311Packages.django-health-check
-- python311Packages.django-health-check.dist
-- python311Packages.django-raster
-- python311Packages.django-raster.dist
-- python311Packages.django-storages
-- python311Packages.django-storages.dist
-- python311Packages.djmail
-- python311Packages.djmail.dist
-- python311Packages.duckdb
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.duckdb.dist
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-gs
-- python311Packages.dvc-gs.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc-task
-- python311Packages.dvc-task.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.filedepot
-- python311Packages.filedepot.dist
-- python311Packages.flake8-bugbear
-- python311Packages.flake8-bugbear.dist
-- python311Packages.flower
-- python311Packages.flower.dist
-- python311Packages.fuzzytm
-- python311Packages.fuzzytm.dist
-- python311Packages.gcsfs
-- python311Packages.gcsfs.dist
-- python311Packages.gensim
-- python311Packages.gensim.dist
-- python311Packages.google-cloud-asset
-- python311Packages.google-cloud-asset.dist
-- python311Packages.google-cloud-automl
-- python311Packages.google-cloud-automl.dist
-- python311Packages.google-cloud-bigquery
-- python311Packages.google-cloud-bigquery-datatransfer
-- python311Packages.google-cloud-bigquery-datatransfer.dist
-- python311Packages.google-cloud-bigquery.dist
-- python311Packages.google-cloud-container
-- python311Packages.google-cloud-container.dist
-- python311Packages.google-cloud-datacatalog
-- python311Packages.google-cloud-datacatalog.dist
-- python311Packages.google-cloud-dataproc
-- python311Packages.google-cloud-dataproc.dist
-- python311Packages.google-cloud-iam
-- python311Packages.google-cloud-iam.dist
-- python311Packages.google-cloud-iot
-- python311Packages.google-cloud-iot.dist
-- python311Packages.google-cloud-pubsub
-- python311Packages.google-cloud-pubsub.dist
-- python311Packages.google-cloud-storage
-- python311Packages.google-cloud-storage.dist
-- python311Packages.google-nest-sdm
-- python311Packages.google-nest-sdm.dist
-- python311Packages.hypothesmith
-- python311Packages.hypothesmith.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.libcst
-- python311Packages.libcst.dist
-- python311Packages.natasha
-- python311Packages.natasha.dist
-- python311Packages.navec
-- python311Packages.navec.dist
-- python311Packages.papermill
-- python311Packages.papermill.dist
-- python311Packages.pathy
-- python311Packages.pathy.dist
-- python311Packages.pins
-- python311Packages.pins.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.slovnet
-- python311Packages.slovnet.dist
-- python311Packages.smart-open
-- python311Packages.smart-open.dist
-- snakemake (python311Packages.snakemake)
-- python311Packages.snakemake-storage-plugin-s3
-- python311Packages.snakemake-storage-plugin-s3.dist
-- python311Packages.snakemake-storage-plugin-xrootd
-- python311Packages.snakemake-storage-plugin-xrootd.dist
-- snakemake.dist (python311Packages.snakemake.dist)
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
-- python311Packages.strawberry-graphql
-- python311Packages.strawberry-graphql.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- ufmt (python311Packages.ufmt)
-- ufmt.dist (python311Packages.ufmt.dist)
-- usort (python311Packages.usort)
-- usort.dist (python311Packages.usort.dist)
-- python311Packages.vector
-- python311Packages.vector.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python311Packages.weasel
-- python311Packages.weasel.dist
-- python312Packages.bash-kernel
-- python312Packages.bash-kernel.dist
-- python312Packages.bpemb
-- python312Packages.bpemb.dist
-- python312Packages.cloudpathlib
-- python312Packages.cloudpathlib.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.duckdb
-- python312Packages.duckdb.dist
-- python312Packages.dvc-gs
-- python312Packages.dvc-gs.dist
-- python312Packages.filedepot
-- python312Packages.filedepot.dist
-- python312Packages.flake8-bugbear
-- python312Packages.flake8-bugbear.dist
-- python312Packages.fuzzytm
-- python312Packages.fuzzytm.dist
-- python312Packages.gcsfs
-- python312Packages.gcsfs.dist
-- python312Packages.gensim
-- python312Packages.gensim.dist
-- python312Packages.google-cloud-asset
-- python312Packages.google-cloud-asset.dist
-- python312Packages.google-cloud-automl
-- python312Packages.google-cloud-automl.dist
-- python312Packages.google-cloud-bigquery
-- python312Packages.google-cloud-bigquery-datatransfer
-- python312Packages.google-cloud-bigquery-datatransfer.dist
-- python312Packages.google-cloud-bigquery.dist
-- python312Packages.google-cloud-container
-- python312Packages.google-cloud-container.dist
-- python312Packages.google-cloud-datacatalog
-- python312Packages.google-cloud-datacatalog.dist
-- python312Packages.google-cloud-dataproc
-- python312Packages.google-cloud-dataproc.dist
-- python312Packages.google-cloud-iam
-- python312Packages.google-cloud-iam.dist
-- python312Packages.google-cloud-iot
-- python312Packages.google-cloud-iot.dist
-- python312Packages.google-cloud-pubsub
-- python312Packages.google-cloud-pubsub.dist
-- python312Packages.google-cloud-storage
-- python312Packages.google-cloud-storage.dist
-- python312Packages.google-nest-sdm
-- python312Packages.google-nest-sdm.dist
-- python312Packages.hypothesmith
-- python312Packages.hypothesmith.dist
-- python312Packages.libcst
-- python312Packages.libcst.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.natasha
-- python312Packages.natasha.dist
-- python312Packages.navec
-- python312Packages.navec.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.papermill
-- python312Packages.papermill.dist
-- python312Packages.pathy
-- python312Packages.pathy.dist
-- python312Packages.pins
-- python312Packages.pins.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- python312Packages.slovnet
-- python312Packages.slovnet.dist
-- python312Packages.smart-open
-- python312Packages.smart-open.dist
-- python312Packages.snakemake
-- python312Packages.snakemake-storage-plugin-s3
-- python312Packages.snakemake-storage-plugin-s3.dist
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-- python312Packages.snakemake.dist
-- python312Packages.sqlglot
-- python312Packages.sqlglot.dist
-- python312Packages.strawberry-graphql
-- python312Packages.strawberry-graphql.dist
-- python312Packages.ufmt
-- python312Packages.ufmt.dist
-- python312Packages.usort
-- python312Packages.usort.dist
-- python312Packages.vector
-- python312Packages.vector.dist
-- python312Packages.weasel
-- python312Packages.weasel.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-- tandoor-recipes
-- wal_e
-- wal_e.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314235

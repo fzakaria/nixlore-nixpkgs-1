@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patch2pr: 0.24.0 -> 0.25.0
-Date: Fri, 24 May 2024 01:40:45 +0000
-Message-ID: <314152.patch.550060f75ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <314152@nixpkgs.nixlore.dev>
-References: <314152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfold: 4.4.1 -> 4.5.0
+Date: Fri, 24 May 2024 01:42:41 +0000
+Message-ID: <314143.r2075447510@nixpkgs.nixlore.dev>
+In-Reply-To: <314143@nixpkgs.nixlore.dev>
+References: <314143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314152/commits/550060f75ad4e42aab4b91085b01df8c6263247e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314143#pullrequestreview-2075447510
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/patch2pr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pa/patch2pr/package.nix b/pkgs/by-name/pa/patch2pr/package.nix
-index 488d2f858377..0795adf94f5f 100644
---- a/pkgs/by-name/pa/patch2pr/package.nix
-+++ b/pkgs/by-name/pa/patch2pr/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "patch2pr";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "bluekeyes";
-     repo = "patch2pr";
-     rev = "v${version}";
--    hash = "sha256-ot/PECNRuhJUYX1woektKC6VEV+rLKiSnCVCLIRhSUo=";
-+    hash = "sha256-mS7Yz1RPeA/pms3gGQ1oEjtzH9miIOWlf6YrrIoJk94=";
-   };
- 
--  vendorHash = "sha256-K2qYfS0A1gOo2n3pBy00oLbd1/q/p5N8RoId+OP1Jmw=";
-+  vendorHash = "sha256-XJC4rJI+adqiyFfiuyTbrAoWDiTThz7vjDZQrchDEiA=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

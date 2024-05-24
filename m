@@ -1,17 +1,17 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: vendor subprojects locally
-Date: Fri, 24 May 2024 13:05:33 +0000
-Message-ID: <314270.c2129493144@nixpkgs.nixlore.dev>
-In-Reply-To: <314270@nixpkgs.nixlore.dev>
-References: <314270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: 0-unstable-2024-05-15 -> 0-unstable-2024-05-22
+Date: Fri, 24 May 2024 13:05:50 +0000
+Message-ID: <314156.r2076881205@nixpkgs.nixlore.dev>
+In-Reply-To: <314156@nixpkgs.nixlore.dev>
+References: <314156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314270#issuecomment-2129493144
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314156#pullrequestreview-2076881205
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-verified to build again in 3 scenarios
-x-compile x86_64 -> aarch64 for nvidia jetson agx target
-native compile : x86_64 and aarch64
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

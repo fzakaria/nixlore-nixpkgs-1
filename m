@@ -1,15 +1,15 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plexamp: 4.8.3 -> 4.10.1
-Date: Thu, 23 May 2024 23:19:45 +0000
-Message-ID: <313788.c2128183230@nixpkgs.nixlore.dev>
-In-Reply-To: <313788@nixpkgs.nixlore.dev>
-References: <313788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: allow overriding --config passed to prosodyctl
+Date: Fri, 24 May 2024 00:02:10 +0000
+Message-ID: <314045.closed.1716508930@nixpkgs.nixlore.dev>
+In-Reply-To: <314045@nixpkgs.nixlore.dev>
+References: <314045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313788#issuecomment-2128183230
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314045
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #313297
+Closed without merging.

@@ -1,51 +1,102 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evdevhook2: init at 1.0.2
-Date: Fri, 24 May 2024 10:18:49 +0000
-Message-ID: <314246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evdevhook2: init at 1.0.2
+Date: Fri, 24 May 2024 10:18:50 +0000
+Message-ID: <314246.patch.cc59831e42ac@nixpkgs.nixlore.dev>
+In-Reply-To: <314246@nixpkgs.nixlore.dev>
+References: <314246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314246/commits/cc59831e42ac07edf2128d6d4fe945233a45e806
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Cemuhook UDP server for devices with modern Linux drivers
-
-homepage: https://github.com/v1993/evdevhook2/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ev/evdevhook2/package.nix | 77 ++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/ev/evdevhook2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314246
-base-commit: 86e62b8133807f3d12836348c6e29e8e4169bcbd
+diff --git a/pkgs/by-name/ev/evdevhook2/package.nix b/pkgs/by-name/ev/evdevhook2/package.nix
+new file mode 100644
+index 000000000000..9e57517bd5d2
+--- /dev/null
++++ b/pkgs/by-name/ev/evdevhook2/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  vala,
++  glib,
++  libevdev,
++  libgee,
++  udev,
++  testers,
++  nix-update-script,
++}:
++
++let
++  # https://github.com/v1993/evdevhook2/blob/main/subprojects/gcemuhook.wrap
++  gcemuhook = fetchFromGitHub {
++    name = "gcemuhook";
++    owner = "v1993";
++    repo = "gcemuhook";
++    rev = "91ef61cca809f5f3b9fa6e5304aba284a56c06dc";
++    hash = "sha256-CPjSuKtoqSDKd+vEBgFy3qh33TkCVbxBEnwiBAkaADs=";
++  };
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "evdevhook2";
++  version = "1.0.2";
++
++  src = fetchFromGitHub {
++    owner = "v1993";
++    repo = "evdevhook2";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-6CnUYLgrGUM1ndGpbn/T7wkREUzQ1LsLMpkRRxyUZ50=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    vala
++  ];
++
++  buildInputs = [
++    glib
++    libevdev
++    libgee
++    udev
++  ];
++
++  postUnpack = ''
++    ln -sf ${gcemuhook} source/subprojects/gcemuhook
++  '';
++
++  mesonBuildType = "release";
++
++  passthru = {
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      version = "Evdevhook ${finalAttrs.version}";
++    };
++
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    changelog = "https://github.com/v1993/evdevhook2/releases/tag/v${finalAttrs.version}";
++    description = "Cemuhook UDP server for devices with modern Linux drivers";
++    homepage = "https://github.com/v1993/evdevhook2";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "evdevhook2";
++    maintainers = with lib.maintainers; [ azuwis ];
++    platforms = lib.platforms.linux;
++  };
++})

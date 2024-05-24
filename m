@@ -1,53 +1,64 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dbeaver-bin: fix aarch64 build, add update script
-Date: Fri, 24 May 2024 11:10:22 +0000
-Message-ID: <314262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dbeaver-bin: add update script
+Date: Fri, 24 May 2024 11:10:23 +0000
+Message-ID: <314262.patch.07fd54a4a230@nixpkgs.nixlore.dev>
+In-Reply-To: <314262@nixpkgs.nixlore.dev>
+References: <314262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314262/commits/07fd54a4a230b6a52b86b3b6775cfcf1fd91d94f
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: #309482
-
-Fixes https://hydra.nixos.org/build/260829295 which is caused by not updating the aarch64 hash in https://github.com/NixOS/nixpkgs/pull/313021.
-
-This update script is based on [archi's](https://github.com/NixOS/nixpkgs/blob/5710852ba686cc1fd0d3b8e22b3117d43ba374c2/pkgs/tools/misc/archi/update.sh), it updates both hashes successfully.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/db/dbeaver-bin/package.nix |  2 ++
+ pkgs/by-name/db/dbeaver-bin/update.sh   | 25 +++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100755 pkgs/by-name/db/dbeaver-bin/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314262
-base-commit: 7780316162fef401c4a937d3a28c0cecffd041f0
+diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
+index ddf67faca43c..65aaff55a7a4 100644
+--- a/pkgs/by-name/db/dbeaver-bin/package.nix
++++ b/pkgs/by-name/db/dbeaver-bin/package.nix
+@@ -61,6 +61,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     homepage = "https://dbeaver.io/";
+     description = "Universal SQL Client for developers, DBA and analysts. Supports MySQL, PostgreSQL, MariaDB, SQLite, and more";
+diff --git a/pkgs/by-name/db/dbeaver-bin/update.sh b/pkgs/by-name/db/dbeaver-bin/update.sh
+new file mode 100755
+index 000000000000..ad09144f9a4b
+--- /dev/null
++++ b/pkgs/by-name/db/dbeaver-bin/update.sh
+@@ -0,0 +1,25 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -I nixpkgs=./. -i bash -p curl jq
++
++latestVersion=$(curl "https://api.github.com/repos/dbeaver/dbeaver/tags" | jq -r '.[0].name')
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; dbeaver-bin.version" | tr -d '"')
++
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
++
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++    echo "package is up-to-date"
++    exit 0
++fi
++
++for i in \
++    "x86_64-linux linux.gtk.x86_64-nojdk.tar.gz" \
++    "aarch64-linux linux.gtk.aarch64-nojdk.tar.gz"
++do
++    set -- $i
++    prefetch=$(nix-prefetch-url "https://github.com/dbeaver/dbeaver/releases/download/$latestVersion/dbeaver-ce-$latestVersion-$2")
++    hash=$(nix-hash --type sha256 --to-sri $prefetch)
++
++    update-source-version dbeaver-bin 0 "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" --system=$1
++    update-source-version dbeaver-bin $latestVersion $hash --system=$1
++done

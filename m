@@ -1,49 +1,117 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] isabelle: 2023 -> 2024
-Date: Fri, 24 May 2024 14:07:25 +0000
-Message-ID: <314295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] naproche: unstable-2024-01-18 -> unstable-2024-05-19
+Date: Fri, 24 May 2024 14:07:26 +0000
+Message-ID: <314295.patch.12e943374718@nixpkgs.nixlore.dev>
+In-Reply-To: <314295@nixpkgs.nixlore.dev>
+References: <314295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314295/commits/12e943374718f6d11ed12b36cb8490c610fbcf7b
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://isabelle.in.tum.de/dist/Isabelle2024/doc/NEWS.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/logic/naproche/default.nix        | 35 -------------------
+ pkgs/by-name/na/naproche/package.nix          | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 35 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/applications/science/logic/naproche/default.nix
+ create mode 100644 pkgs/by-name/na/naproche/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314295
-base-commit: 757c5d5f022e817201ae6ba1a80c5194452b27da
+diff --git a/pkgs/applications/science/logic/naproche/default.nix b/pkgs/applications/science/logic/naproche/default.nix
+deleted file mode 100644
+index d2070ba8240f..000000000000
+--- a/pkgs/applications/science/logic/naproche/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib, fetchFromGitHub, haskellPackages, makeWrapper, eprover }:
+-
+-with haskellPackages; mkDerivation {
+-  pname = "Naproche-SAD";
+-  version = "unstable-2024-01-18";
+-
+-  src = fetchFromGitHub {
+-    owner = "naproche";
+-    repo = "naproche";
+-    rev = "bb3dbcbd2173e3334bc5bdcd04c07c6836a11387";
+-    hash = "sha256-DWcowUjy8/VBuhqvDYlVINHssF4KhuzT0L+m1YwUxoE=";
+-  };
+-
+-  isExecutable = true;
+-
+-  buildTools = [ hpack makeWrapper ];
+-  executableHaskellDepends = [
+-    base array bytestring containers ghc-prim megaparsec mtl network process
+-    split temporary text threads time transformers uuid
+-  ];
+-
+-  prePatch = "hpack";
+-  doCheck = false; # Tests are broken in upstream
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/Naproche-SAD \
+-      --set-default NAPROCHE_EPROVER ${eprover}/bin/eprover
+-  '';
+-
+-  homepage = "https://github.com/naproche/naproche#readme";
+-  description = "Write formal proofs in natural language and LaTeX";
+-  maintainers = with lib.maintainers; [ jvanbruegge ];
+-  license = lib.licenses.gpl3Only;
+-  mainProgram = "Naproche-SAD";
+-}
+diff --git a/pkgs/by-name/na/naproche/package.nix b/pkgs/by-name/na/naproche/package.nix
+new file mode 100644
+index 000000000000..1843ebf1c789
+--- /dev/null
++++ b/pkgs/by-name/na/naproche/package.nix
+@@ -0,0 +1,35 @@
++{ lib, fetchFromGitHub, haskellPackages, makeWrapper, eprover }:
++
++with haskellPackages; mkDerivation {
++  pname = "Naproche-SAD";
++  version = "unstable-2024-05-19";
++
++  src = fetchFromGitHub {
++    owner = "naproche";
++    repo = "naproche";
++    rev = "ccb35e6eeb31c82bdd8857d5f84deda296ed53ec";
++    hash = "sha256-pIRKjbSFP1q8ldMZXm0WSP0FJqy/lQslNQcoed/y9W0=";
++  };
++
++  isExecutable = true;
++
++  buildTools = [ hpack makeWrapper ];
++  executableHaskellDepends = [
++    base array bytestring containers ghc-prim megaparsec mtl network process
++    split temporary text threads time transformers uuid
++  ];
++
++  prePatch = "hpack";
++  doCheck = false; # Tests are broken in upstream
++
++  postInstall = ''
++    wrapProgram $out/bin/Naproche-SAD \
++      --set-default NAPROCHE_EPROVER ${eprover}/bin/eprover
++  '';
++
++  homepage = "https://github.com/naproche/naproche#readme";
++  description = "Write formal proofs in natural language and LaTeX";
++  maintainers = with lib.maintainers; [ jvanbruegge ];
++  license = lib.licenses.gpl3Only;
++  mainProgram = "Naproche-SAD";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 13e3e0892afe..dcfb7e0d1108 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5857,8 +5857,6 @@ with pkgs;
+ 
+   mrkd = callPackage ../tools/text/mrkd { };
+ 
+-  naproche = callPackage ../applications/science/logic/naproche { };
+-
+   nautilus-open-any-terminal = callPackage ../tools/misc/nautilus-open-any-terminal { };
+ 
+   n2n = callPackage ../tools/networking/n2n { };

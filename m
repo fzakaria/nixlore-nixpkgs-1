@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] uv: build with python builder to include python module
-Date: Fri, 24 May 2024 12:27:18 +0000
-Message-ID: <314183.c2129415358@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2024 12:28:04 +0000
+Message-ID: <314183.c2129416611@nixpkgs.nixlore.dev>
 In-Reply-To: <314183@nixpkgs.nixlore.dev>
 References: <314183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314183#issuecomment-2129415358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314183#issuecomment-2129416611
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314183` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 314183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages built:
 

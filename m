@@ -1,15 +1,15 @@
-From: "evan-goode" <evan-goode@users.noreply.github.com>
+From: "bernadinm" <bernadinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pollymc: init at 8.0
-Date: Mon, 20 May 2024 00:03:58 +0000
-Message-ID: <270815.closed.1716163438@nixpkgs.nixlore.dev>
-In-Reply-To: <270815@nixpkgs.nixlore.dev>
-References: <270815@nixpkgs.nixlore.dev>
+Subject: Re: Bottles: Can't switch from "Library" to "Bottles" tab because `ca.desrt.dconf` dbus service is missing
+Date: Fri, 24 May 2024 21:50:03 +0000
+Message-ID: <270565.c2130412851@nixpkgs.nixlore.dev>
+In-Reply-To: <270565@nixpkgs.nixlore.dev>
+References: <270565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270815
-X-GitHub-Login: evan-goode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270565#issuecomment-2130412851
+X-GitHub-Login: bernadinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should this configuration be in bottles or at least error mentioning that this is required for this to be installed on nixos?

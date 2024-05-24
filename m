@@ -1,19 +1,23 @@
-From: "estka" <estka@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kube-state-metrics: init at 2.12.0
-Date: Fri, 24 May 2024 11:34:16 +0000
-Message-ID: <314208.c2129308204@nixpkgs.nixlore.dev>
-In-Reply-To: <314208@nixpkgs.nixlore.dev>
-References: <314208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.FinanceQuote: 1.61 -> 1.62
+Date: Fri, 24 May 2024 11:35:48 +0000
+Message-ID: <314215.c2129310493@nixpkgs.nixlore.dev>
+In-Reply-To: <314215@nixpkgs.nixlore.dev>
+References: <314215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208#issuecomment-2129308204
-X-GitHub-Login: estka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314215#issuecomment-2129310493
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 314215` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  5 packages built:
 
-- kube-state-metrics
+- gnucash
+- perl536Packages.FinanceQuote
+- perl536Packages.FinanceQuote.devdoc
+- perl538Packages.FinanceQuote
+- perl538Packages.FinanceQuote.devdoc

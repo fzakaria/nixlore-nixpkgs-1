@@ -1,34 +1,15 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: webapps
-Date: Fri, 24 May 2024 10:50:55 +0000
-Message-ID: <314253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-sliding-sync: 0.99.17 -> 0.99.18
+Date: Fri, 24 May 2024 10:52:14 +0000
+Message-ID: <314059.merged.1716547934@nixpkgs.nixlore.dev>
+In-Reply-To: <314059@nixpkgs.nixlore.dev>
+References: <314059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314253
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314059
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Install websites as desktop applications.
-
-Made with Gtk4, WebKitGTK, libadwaita and Flatpak.
-
-**Metadata**
-
-* homepage URL: https://flathub.org/apps/net.codelogistics.webapps
-* source URL: https://codeberg.org/eyekay/webapps
-* license: gpl3
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/314253
+Merged into master as 80ecf81052f876de0bee462283e3a7002211b145.

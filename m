@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.05.14.08.01.stable_04 -> 0.2024.05.21.16.09.stable_02
-Date: Fri, 24 May 2024 20:22:59 +0000
-Message-ID: <314336.c2130302998@nixpkgs.nixlore.dev>
-In-Reply-To: <314336@nixpkgs.nixlore.dev>
-References: <314336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nfs-ganesha: 5.7 -> 5.9
+Date: Fri, 24 May 2024 20:24:51 +0000
+Message-ID: <314078.merged.1716582291@nixpkgs.nixlore.dev>
+In-Reply-To: <314078@nixpkgs.nixlore.dev>
+References: <314078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314336#issuecomment-2130302998
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314078
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+Merged into master as 71f83ae5ba335118eca7cd9612e3e02ed52baecc.

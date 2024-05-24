@@ -1,37 +1,15 @@
-From: "Alex James" <git@alextjam.es>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bento4: fix evaluation on darwin
-Date: Fri, 24 May 2024 19:59:34 +0000
-Message-ID: <314361.patch.b7b04c42f89c@nixpkgs.nixlore.dev>
-In-Reply-To: <314361@nixpkgs.nixlore.dev>
-References: <314361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asteval: 0.9.32 -> 0.9.33
+Date: Fri, 24 May 2024 19:59:50 +0000
+Message-ID: <314233.merged.1716580790@nixpkgs.nixlore.dev>
+In-Reply-To: <314233@nixpkgs.nixlore.dev>
+References: <314233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314361/commits/b7b04c42f89ce5fe4e2b36d9645be46c23fc0ae4
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314233
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CMakeLists.txt in v1.6.0-641 set `CMAKE_OSX_ARCHITECTURES`, which broke
-evaluation on Darwin. Fix it by unsetting `CMAKE_OSX_ARCHITECTURES`.
----
- pkgs/tools/video/bento4/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/video/bento4/default.nix b/pkgs/tools/video/bento4/default.nix
-index 54e5a22cc67d..12764ad92778 100644
---- a/pkgs/tools/video/bento4/default.nix
-+++ b/pkgs/tools/video/bento4/default.nix
-@@ -18,7 +18,11 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    "-DCMAKE_OSX_ARCHITECTURES="
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
+Merged into master as eb46f235f9eb5ffed1ac73be874840cc1f4a11bc.

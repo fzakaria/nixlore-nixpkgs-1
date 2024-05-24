@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksdb: 9.1.1 -> 9.2.1
-Date: Fri, 24 May 2024 02:59:06 +0000
-Message-ID: <314159.patch.24576e85fa38@nixpkgs.nixlore.dev>
-In-Reply-To: <314159@nixpkgs.nixlore.dev>
-References: <314159@nixpkgs.nixlore.dev>
+Subject: libcxx: `error: no member named 'aligned_alloc' in the global namespace` on x86_64-darwin
+Date: Fri, 24 May 2024 03:01:35 +0000
+Message-ID: <314160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314159/commits/24576e85fa38128bc139e13a16a60fd846399d07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314160
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocksdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index f07a43cfbec0..0491ef2e6725 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -17,13 +17,13 @@
+This looks like a nixpkgs-wide global toolchain issue, while building multi packages on x86_64-darwin.
+
+- https://github.com/NixOS/nixpkgs/issues/272156
+- https://github.com/NixOS/nixpkgs/pull/305559#issuecomment-2080434797
+- https://github.com/NixOS/nixpkgs/issues/296141
+
+There's some different solution now:
+
+- https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
+- https://github.com/NixOS/nixpkgs/pull/272247
+    https://github.com/NixOS/nixpkgs/blob/a30869a058b160702a732b9dca74abe52f8afb7f/pkgs/top-level/all-packages.nix#L39315
+- https://github.com/NixOS/nixpkgs/pull/270065/files
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocksdb";
--  version = "9.1.1";
-+  version = "9.2.1";
  
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = finalAttrs.pname;
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/Xf0bzNJPclH9IP80QNaABfhj4IAR5LycYET18VFCXc=";
-+    hash = "sha256-Zifn5Gu/4h6TaEqSaWQ2mFdryeAarqbHWW3fKUGGFac=";
-   };
  
-   nativeBuildInputs = [ cmake ninja ];
+ https://github.com/NixOS/nixpkgs/blob/b016575818f24db9c33c43546ec978f4582ce5a5/pkgs/tools/security/hashcat/default.nix#L23-L30
+- https://github.com/NixOS/nixpkgs/pull/310932#issuecomment-2106349779
+    ```nix
+    overrideSDK stdenv {
+      darwinMinVersion = "10.15";
+      darwinSdkVersion = "11.0";
+    }
+    ```
+
+We should make this toolchain more usable out of the box rather than having to fix it individually for each package.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314160

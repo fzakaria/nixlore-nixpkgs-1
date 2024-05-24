@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lix: build in release mode with link time optimizations
-Date: Fri, 24 May 2024 14:17:14 +0000
-Message-ID: <314071.rc1613557243@nixpkgs.nixlore.dev>
-In-Reply-To: <314071.patch.84419e5c3785@nixpkgs.nixlore.dev>
-References: <314071@nixpkgs.nixlore.dev> <314071.patch.84419e5c3785@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2024 14:19:00 +0000
+Message-ID: <314071.rc1613559731@nixpkgs.nixlore.dev>
+In-Reply-To: <314071.rc1613557243@nixpkgs.nixlore.dev>
+References: <314071@nixpkgs.nixlore.dev> <314071.rc1613557243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314071#discussion_r1613557243
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314071#discussion_r1613559731
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        # LTO optimization
 > +        (lib.mesonBool "b_lto" true)
 
-```suggestion
-        (lib.mesonBool "b_lto" !stdenv.isDarwin)
-```
+good point

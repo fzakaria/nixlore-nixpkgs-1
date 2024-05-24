@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] gettext: adopt and update
-Date: Fri, 24 May 2024 03:00:20 +0000
-Message-ID: <299647.rc1612648310@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2024 03:04:38 +0000
+Message-ID: <299647.rc1612652992@nixpkgs.nixlore.dev>
 In-Reply-To: <299647.rc1606224678@nixpkgs.nixlore.dev>
 References: <299647@nixpkgs.nixlore.dev> <299647.rc1606224678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299647#discussion_r1612648310
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299647#discussion_r1612652992
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ./003-revert-avoid-crash-on-macos-14.patch
 > +  ];
 
-The migration to by-name  will be a little bit harder.
+Because of the hooks? I cheated with libiconv-darwin (by reexporting them from libiconvReal and using those), but I don’t think that will be possible here.

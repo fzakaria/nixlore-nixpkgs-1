@@ -1,31 +1,36 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] openjdk: add infinidoge as maintainer
-Date: Fri, 24 May 2024 20:56:36 +0000
-Message-ID: <314380.patch.d3307e2d2fe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] openjdk16-bootstrap: remove from all-packages
+Date: Fri, 24 May 2024 20:56:37 +0000
+Message-ID: <314380.patch.332f5d3de8f4@nixpkgs.nixlore.dev>
 In-Reply-To: <314380@nixpkgs.nixlore.dev>
 References: <314380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314380/commits/d3307e2d2fe1378ddbb4117e2eff2033db3fdb86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314380/commits/332f5d3de8f43e0f34854606f736fca0bf15aadd
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/meta.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This isn't used in any other packages, and the main version itself is
+currently marked as insecure.
+There isn't really a reason to keep it around in all-packages.
 
-diff --git a/pkgs/development/compilers/openjdk/meta.nix b/pkgs/development/compilers/openjdk/meta.nix
-index adf7ccf8a1b9..5078b77bfdd8 100644
---- a/pkgs/development/compilers/openjdk/meta.nix
-+++ b/pkgs/development/compilers/openjdk/meta.nix
-@@ -2,7 +2,7 @@ lib: version: with lib; {
-   homepage = "https://openjdk.java.net/";
-   license = licenses.gpl2Only;
-   description = "The open-source Java Development Kit";
--  maintainers = with maintainers; [ edwtjo ];
-+  maintainers = with maintainers; [ edwtjo infinidoge ];
-   platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "armv7l-linux" "armv6l-linux" "powerpc64le-linux" ];
-   mainProgram = "java";
-   knownVulnerabilities = optionals (builtins.elem (versions.major version) [ "12" "13" "14" "15" "16" "18" "19" "20" ]) [
+It can still be accessed under javaPackages.compilers.openjdk16-bootstrap
+---
+ pkgs/top-level/all-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8126fabe5d66..41de7590dcb6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16094,8 +16094,6 @@ with pkgs;
+   jdk17 = openjdk17;
+   jdk17_headless = openjdk17_headless;
+ 
+-  openjdk16-bootstrap = javaPackages.compiler.openjdk16-bootstrap;
+-
+   openjdk19 = javaPackages.compiler.openjdk19;
+   openjdk19_headless = javaPackages.compiler.openjdk19.headless;
+   jdk19 = openjdk19;

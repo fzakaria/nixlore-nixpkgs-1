@@ -1,36 +1,19 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] remnote: 1.16.4 -> 1.16.18
-Date: Fri, 24 May 2024 12:24:05 +0000
-Message-ID: <314273.patch.8577edcca8b9@nixpkgs.nixlore.dev>
-In-Reply-To: <314273@nixpkgs.nixlore.dev>
-References: <314273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uv: build with python builder to include python module
+Date: Fri, 24 May 2024 12:26:16 +0000
+Message-ID: <314183.c2129413585@nixpkgs.nixlore.dev>
+In-Reply-To: <314183@nixpkgs.nixlore.dev>
+References: <314183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314273/commits/8577edcca8b9f7afcb580e3fabe5ed774143a6eb
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314183#issuecomment-2129413585
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/remnote/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hey ! Thanks for the patch.
 
-diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
-index e903ca8de12d..f09a0181e71f 100644
---- a/pkgs/applications/misc/remnote/default.nix
-+++ b/pkgs/applications/misc/remnote/default.nix
-@@ -5,10 +5,10 @@
- }:
- let
-   pname = "remnote";
--  version = "1.16.4";
-+  version = "1.16.18";
-   src = fetchurl {
--    url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
--    hash = "sha256-dgbQ0cbPq7BSQ9VwwH6+GoAxb85HDxRixfjeDJBtOrg=";
-+    url = "https://download2.remnote.io/remnote-desktop2/RemNote-${version}.AppImage";
-+    hash = "sha256-ps7Rl1oA2QOPvO2XeCY8DrWtCV9WPlX9jbhypz2ZARA=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
+> Requested by @Moraxyc
+
+Could you please provide a more precise context for this change (reference to an issue, documentation...) ?

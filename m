@@ -1,49 +1,55 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: vendor subprojects locally
-Date: Fri, 24 May 2024 12:07:37 +0000
-Message-ID: <314270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: vendor subprojects locally
+Date: Fri, 24 May 2024 12:07:38 +0000
+Message-ID: <314270.patch.d3860aab8d68@nixpkgs.nixlore.dev>
+In-Reply-To: <314270@nixpkgs.nixlore.dev>
+References: <314270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314270/commits/d3860aab8d68d89fdb82929a4cedd636f5f357ee
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 i.e. when building on arm64, we need dtc, which is not available in the tarball.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (pkgsCross.aarch64-multiplatform)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../virtualization/qemu/default.nix           | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314270
-base-commit: eb6aea88a01f9dbceac6dce3d2e9fae3644b37cc
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 05f93613087b..9c59d9f68462 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv, fetchurl, fetchpatch, python3Packages, zlib, pkg-config, glib, buildPackages
++{ lib, stdenv, fetchzip, fetchpatch, python3Packages, zlib, pkg-config, glib, buildPackages
++, git, cacert
+ , pixman, vde2, alsa-lib, texinfo, flex
+ , bison, lzo, snappy, libaio, libtasn1, gnutls, nettle, curl, dtc, ninja, meson
+ , sigtool
+@@ -57,9 +58,22 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString toolsOnly "-utils";
+   version = "8.2.4";
+ 
+-  src = fetchurl {
++  # Upstream doesn't vendor any dependencies in their release tarball,
++  # which for example breaks during cross-compilation.
++  # So instead we just download all subprojects.
++  src = fetchzip {
+     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-7PVTf+q5JkG5nXSC9VHyGV06W9NKzvnVK/v/NTpgc5c=";
++    hash = "sha256-PY/I4qCQj6Q0n8iFzQSHMGimMk0T6o8QAzUGQjF70YI=";
++    nativeBuildInputs = [ cacert git meson ];
++    postFetch = ''
++      (
++        cd "$out"
++        for prj in subprojects/*.wrap; do
++          meson subprojects download "$(basename "$prj" .wrap)"
++          rm -rf subprojects/$(basename "$prj" .wrap)/.git
++        done
++      )
++    '';
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ]

@@ -1,39 +1,31 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] isabelle-components.isabelle-linter: 2023-1.0.0 -> 2024-1.0.1
-Date: Fri, 24 May 2024 14:07:28 +0000
-Message-ID: <314295.patch.b68d63c2365c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] isabelle: mark as broken on darwin
+Date: Fri, 24 May 2024 14:07:29 +0000
+Message-ID: <314295.patch.ed0f599b4fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <314295@nixpkgs.nixlore.dev>
 References: <314295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314295/commits/b68d63c2365c712f856c5aeb12d57091af348cde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314295/commits/ed0f599b4fd080228cd4ef966dd2637c106a528c
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There is no dedicated darwin maintainer for isabelle
 ---
- pkgs/by-name/is/isabelle/components/isabelle-linter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/is/isabelle/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/is/isabelle/components/isabelle-linter.nix b/pkgs/by-name/is/isabelle/components/isabelle-linter.nix
-index 91bf5ba32b68..1be4ac532d05 100644
---- a/pkgs/by-name/is/isabelle/components/isabelle-linter.nix
-+++ b/pkgs/by-name/is/isabelle/components/isabelle-linter.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "isabelle-linter";
--  version = "2023-1.0.0";
-+  version = "2024-1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "isabelle-prover";
-     repo = "isabelle-linter";
--    rev = "Isabelle2023-v1.0.0";
--    sha256 = "sha256-q9+qN94NaTzvhbcNQj7yH/VVfs1QgCH8OU8HW+5+s9U=";
-+    rev = "Isabelle2024-v1.0.1";
-+    sha256 = "sha256-oTrwcfJgbkpkIweDIyc6lZjAvdS9J4agPoJgZzH+PuQ=";
+diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+index bbe76c68180b..3adf58f467a3 100644
+--- a/pkgs/by-name/is/isabelle/package.nix
++++ b/pkgs/by-name/is/isabelle/package.nix
+@@ -221,6 +221,7 @@ in stdenv.mkDerivation (finalAttrs: rec {
+     license = licenses.bsd3;
+     maintainers = [ maintainers.jwiegley maintainers.jvanbruegge ];
+     platforms = platforms.unix;
++    broken = stdenv.isDarwin;
    };
  
-   nativeBuildInputs = [ isabelle ];
+   passthru.withComponents = f:

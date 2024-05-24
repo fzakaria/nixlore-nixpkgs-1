@@ -1,54 +1,101 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] probe-run: remove
-Date: Fri, 24 May 2024 00:05:17 +0000
-Message-ID: <314130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] probe-run: remove
+Date: Fri, 24 May 2024 00:05:18 +0000
+Message-ID: <314130.patch.f24655daf7ce@nixpkgs.nixlore.dev>
+In-Reply-To: <314130@nixpkgs.nixlore.dev>
+References: <314130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314130/commits/f24655daf7ce5d36ca0c6394b48e7c4c954e7a17
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This package has been deprecated as of 2023-10-11:
-
-* Blog post: https://ferrous-systems.com/blog/probe-run-deprecation/
-* Notice in the readme: https://github.com/knurling-rs/probe-run/blob/00c446531c912d31fde9b830667cbc36eb487d7c/README.md
-
-The `probe-run` functionality is already part of the `probe-rs` package which I also maintain.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/rust/probe-run/default.nix          | 46 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  5 --
+ 3 files changed, 1 insertion(+), 51 deletions(-)
+ delete mode 100644 pkgs/development/tools/rust/probe-run/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314130
-base-commit: 47bdef656cc5d658392589c7b4c8d025a1621ac1
+diff --git a/pkgs/development/tools/rust/probe-run/default.nix b/pkgs/development/tools/rust/probe-run/default.nix
+deleted file mode 100644
+index 2081d41eb015..000000000000
+--- a/pkgs/development/tools/rust/probe-run/default.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{ lib
+-, stdenv
+-, rustPlatform
+-, fetchCrate
+-, pkg-config
+-, DarwinTools
+-, libusb1
+-, libiconv
+-, AppKit
+-, IOKit
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "probe-run";
+-  version = "0.3.11";
+-
+-  src = fetchCrate {
+-    inherit pname version;
+-    hash = "sha256-RlmN2PV5Z/+NTYia7LhrAW437bsg6oUxlQ1qcbZuq0o=";
+-  };
+-
+-  cargoHash = "sha256-MG3xHArNEqXs0vC5sSyaBM3421yJ25nazvBNQVcs4v0=";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    DarwinTools
+-  ];
+-
+-  buildInputs = [
+-    libusb1
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    libiconv
+-    AppKit
+-    IOKit
+-  ];
+-
+-  meta = with lib; {
+-    description = "Run embedded programs just like native ones";
+-    mainProgram = "probe-run";
+-    homepage = "https://github.com/knurling-rs/probe-run";
+-    changelog = "https://github.com/knurling-rs/probe-run/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ hoverbear newam ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 66114c9995fc..3000fc78fc40 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1040,6 +1040,7 @@ mapAliases ({
+   prismlauncher-qt5-unwrapped = throw "'prismlauncher-qt5-unwrapped' has been removed from nixpkgs. Please use 'prismlauncher-unwrapped'"; # Added 2024-04-20
+   privacyidea = throw "privacyidea has been removed from nixpkgs"; # Added 2023-10-31
+   probe-rs-cli = throw "probe-rs-cli is now part of the probe-rs package"; # Added 2023-07-03
++  probe-run = throw "probe-run is deprecated upstream.  Use probe-rs instead."; # Added 2024-05-23
+   processing3 = throw "'processing3' has been renamed to/replaced by 'processing'"; # Converted to throw 2023-09-10
+   prometheus-dmarc-exporter = dmarc-metrics-exporter; # added 2022-05-31
+   prometheus-openvpn-exporter = throw "'prometheus-openvpn-exporter' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-12-23
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c37280dd9f1..9e3861486aa2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -711,11 +711,6 @@ with pkgs;
+     inherit (darwin) DarwinTools;
+   };
+ 
+-  probe-run = callPackage ../development/tools/rust/probe-run {
+-    inherit (darwin.apple_sdk.frameworks) AppKit IOKit;
+-    inherit (darwin) DarwinTools;
+-  };
+-
+   mix2nix = callPackage ../development/tools/mix2nix { };
+ 
+   n98-magerun = callPackage ../development/tools/misc/n98-magerun { };

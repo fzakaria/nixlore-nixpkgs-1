@@ -1,21 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tailscale-derper: init
-Date: Thu, 23 May 2024 12:47:25 +0000
-Message-ID: <306533.c2127022626@nixpkgs.nixlore.dev>
-In-Reply-To: <306533@nixpkgs.nixlore.dev>
-References: <306533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] cuda-modules: fixed output derivations and new modules
+Date: Fri, 24 May 2024 05:12:09 +0000
+Message-ID: <306172.c2128537111@nixpkgs.nixlore.dev>
+In-Reply-To: <306172@nixpkgs.nixlore.dev>
+References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306533#issuecomment-2127022626
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172#issuecomment-2128537111
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I assume you've found it already, but [tailscale.com/kb/1118/custom-derp-servers](https://tailscale.com/kb/1118/custom-derp-servers) has some orientation on how to run derper. It may also be worth linking to from the module docs?
+In https://github.com/NixOS/nixpkgs/pull/306172/commits/a6ab7c8fb17f645aa4d0d555a0f0d5a65a46bc7c I applied `recurseIntoAttrs` to all the CUDA package sets to verify that it did cause `nixpkgs-review` to build all of them.
 
-Is that page hidden from search engines?
+But in doing that, I saw and caught a number of different bugs/breakages. That made me think -- maybe we should have `recurseIntoAttrs` on all of them?
 
----
+Some initial thoughts:
 
-I've been running the setup for a bit now and I think it is ready and stable and works good.
+Pros:
+
+- Find breakages we wouldn't otherwise see
+
+Cons:
+
+- Many, many more packages to evaluate and large binaries to add to the store (though binary caches can help here).

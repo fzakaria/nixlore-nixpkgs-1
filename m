@@ -1,15 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: remote journal requires gnutls to accept `--trust`
-Date: Mon, 20 May 2024 15:35:55 +0000
-Message-ID: <297870.c2120703804@nixpkgs.nixlore.dev>
-In-Reply-To: <297870@nixpkgs.nixlore.dev>
-References: <297870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: Increase default heap size to 3GB.
+Date: Fri, 24 May 2024 01:56:15 +0000
+Message-ID: <298034.c2128346806@nixpkgs.nixlore.dev>
+In-Reply-To: <298034@nixpkgs.nixlore.dev>
+References: <298034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297870#issuecomment-2120703804
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298034#issuecomment-2128346806
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just stumbled upon this too. I think we should definitely have an upstream issue about this.
+For the record: SBCL from Nix can now have its memory controlled using an envvar:
+```
+$ sbcl --script <<<'(format T "~A~%" (sb-kernel::dynamic-space-size))'
+1073741824
+$ NIX_SBCL_DYNAMIC_SPACE_SIZE=3gb sbcl --script <<<'(format T "~A~%" (sb-kernel::dynamic-space-size))'
+3221225472
+```

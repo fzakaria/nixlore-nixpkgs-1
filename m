@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "estka" <estka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't set max cores for Blender build
-Date: Fri, 24 May 2024 11:46:24 +0000
-Message-ID: <314252.c2129330069@nixpkgs.nixlore.dev>
-In-Reply-To: <314252@nixpkgs.nixlore.dev>
-References: <314252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kube-state-metrics: init at 2.12.0
+Date: Fri, 24 May 2024 11:47:48 +0000
+Message-ID: <314208.rc1613351111@nixpkgs.nixlore.dev>
+In-Reply-To: <314208.patch.e20a245c698e@nixpkgs.nixlore.dev>
+References: <314208@nixpkgs.nixlore.dev> <314208.patch.e20a245c698e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314252#issuecomment-2129330069
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208#discussion_r1613351111
+X-GitHub-Login: estka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blender uses cmake. You may want to make sure that you adjust number of cores, not number of jobs. Adding swap file may help you get through the build.
+> diff --git a/pkgs/by-name/ku/kube-state-metrics/package.nix b/pkgs/by-name/ku/kube-state-metrics/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  excludedPackages = [ "./tools" ];
+> +
+> +  preCheck = ''
+> +    rm -r tests/e2e
+> +  '';
+> +
+> +  meta = with lib; {
+
+Please reduce`with lib;`

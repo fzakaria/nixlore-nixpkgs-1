@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.casbin: refactor
-Date: Fri, 24 May 2024 21:22:10 +0000
-Message-ID: <313915.merged.1716585730@nixpkgs.nixlore.dev>
-In-Reply-To: <313915@nixpkgs.nixlore.dev>
-References: <313915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.27.3 -> 0.28.0
+Date: Fri, 24 May 2024 21:28:00 +0000
+Message-ID: <313877.r2078078544@nixpkgs.nixlore.dev>
+In-Reply-To: <313877@nixpkgs.nixlore.dev>
+References: <313877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313915
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313877#pullrequestreview-2078078544
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9319a3686dd7b203d5890466230f62b54c2f385a.
+Approved.
+
+Tested execution of the built binary, :+1:
+
+Reviewed-by: jpotier <jpotier@users.noreply.github.com>

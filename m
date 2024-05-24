@@ -1,33 +1,31 @@
 From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libdjinterop: 0.20.1 -> 0.20.2
-Date: Fri, 24 May 2024 20:20:55 +0000
-Message-ID: <314366.patch.94f4623766a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mixxx: add benley to maintainers
+Date: Fri, 24 May 2024 20:20:56 +0000
+Message-ID: <314366.patch.c26c95906342@nixpkgs.nixlore.dev>
 In-Reply-To: <314366@nixpkgs.nixlore.dev>
 References: <314366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314366/commits/94f4623766a31b13dcf91f6f8556d24fe5377c4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314366/commits/c26c95906342badbcec6c954791d2d352fc6b3a5
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libdjinterop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/mixxx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libdjinterop/package.nix b/pkgs/by-name/li/libdjinterop/package.nix
-index 93bf2bc8a7ec..2432c24de8b9 100644
---- a/pkgs/by-name/li/libdjinterop/package.nix
-+++ b/pkgs/by-name/li/libdjinterop/package.nix
-@@ -17,8 +17,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "xsco";
-     repo = "libdjinterop";
--    rev = "0.20.1";
--    hash = "sha256-/iXSRJVFPWqUTVz7z0BNWCq5LOqdNuTI+wx/34JAZfc=";
-+    rev = "0.20.2";
-+    hash = "sha256-eTr9ax/bZWazLhLLQG6XUgqiM+7LVieh5ruA0EaUaj0=";
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+index 0ebc6c604bdc..d604c81023a7 100644
+--- a/pkgs/applications/audio/mixxx/default.nix
++++ b/pkgs/applications/audio/mixxx/default.nix
+@@ -147,7 +147,7 @@ mkDerivation rec {
+     description = "Digital DJ mixing software";
+     mainProgram = "mixxx";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ goibhniu bfortz ];
++    maintainers = with maintainers; [ goibhniu bfortz benley ];
+     platforms = platforms.linux;
    };
- 
-   nativeBuildInputs = [
+ }

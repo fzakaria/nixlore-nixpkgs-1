@@ -1,13 +1,13 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] plexamp: 4.8.3 -> 4.10.1
-Date: Fri, 24 May 2024 06:22:37 +0000
-Message-ID: <313788.rc1612889370@nixpkgs.nixlore.dev>
+Date: Fri, 24 May 2024 06:24:37 +0000
+Message-ID: <313788.rc1612893889@nixpkgs.nixlore.dev>
 In-Reply-To: <313788.rc1612743842@nixpkgs.nixlore.dev>
 References: <313788@nixpkgs.nixlore.dev> <313788.rc1612743842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313788#discussion_r1612889370
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313788#discussion_r1612893889
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    install -m 444 -D ${appimageContents}/plexamp.svg \
 > +      $out/share/icons/hicolor/512x512/apps/plexamp.svg
 
-Was there any testing on this? why would you make this change, if this is wrong it will cause the package to fail to build.
+Please read https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html

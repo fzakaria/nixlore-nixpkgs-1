@@ -1,116 +1,89 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.langchain-community: 0.0.38 -> 0.2.1
-Date: Fri, 24 May 2024 03:03:02 +0000
-Message-ID: <314161.patch.daec3817ea31@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.langchain-text-splitters: 0.0.2 -> 0.2.0
+Date: Fri, 24 May 2024 03:03:03 +0000
+Message-ID: <314161.patch.3f5b5e6ee65a@nixpkgs.nixlore.dev>
 In-Reply-To: <314161@nixpkgs.nixlore.dev>
 References: <314161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314161/commits/daec3817ea3182ed7dcf0915bc40c558f3a234df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314161/commits/3f5b5e6ee65a2f122aa0ca74b0eb02c65c525d2c
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langchain/compare/langchain-community==0.0.38...langchain-community==0.2.1
+Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-text-splitters==0.0.2...langchain-text-splitters==0.2.0
 ---
- .../langchain-community/default.nix           | 44 +++++++++++++++----
- 1 file changed, 36 insertions(+), 8 deletions(-)
+ .../langchain-text-splitters/default.nix      | 34 +++++++++++--------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index 947d23fb21fd..684591f833eb 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -1,40 +1,55 @@
+diff --git a/pkgs/development/python-modules/langchain-text-splitters/default.nix b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+index 6084bbf5ee0b..73a1e722019a 100644
+--- a/pkgs/development/python-modules/langchain-text-splitters/default.nix
++++ b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+@@ -1,38 +1,43 @@
  {
    lib,
    buildPythonPackage,
 -  fetchPypi,
 +  fetchFromGitHub,
    poetry-core,
-   pythonOlder,
-   aiohttp,
-   dataclasses-json,
-+  duckdb-engine,
-+  langchain,
    langchain-core,
-   langsmith,
-+  lark,
-   numpy,
-+  pandas,
+-  lxml,
 +  pytest-asyncio,
-+  pytest-mock,
 +  pytestCheckHook,
-   pyyaml,
-   requests,
-+  requests-mock,
-+  responses,
-   sqlalchemy,
-+  syrupy,
-   tenacity,
-+  toml,
-   typer,
+   pythonOlder,
  }:
  
  buildPythonPackage rec {
-   pname = "langchain-community";
--  version = "0.0.38";
-+  version = "0.2.1";
+   pname = "langchain-text-splitters";
+-  version = "0.0.2";
++  version = "0.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.9";
  
 -  src = fetchPypi {
--    pname = "langchain_community";
+-    pname = "langchain_text_splitters";
 -    inherit version;
--    hash = "sha256-En/Et1vGe2L+gnxmwC5xWnMP74/mm9ICPUZrqwa1gQ0=";
+-    hash = "sha256-rIkn3AugjrpwL2lhye19986tjeGan3EBqyteo0IBs8E=";
 +  src = fetchFromGitHub {
 +    owner = "langchain-ai";
 +    repo = "langchain";
-+    rev = "langchain-community==${version}";
-+    hash = "sha256-h8ZJiQYmyvzaRrEVNS7SamJTq4zY7J1IgYdQiVBFh4I=";
++    rev = "refs/tags/langchain-text-splitters==${version}";
++    hash = "sha256-QrgZ0j/YdOgEgLeQNSKjOIwqdr/Izuw9Gh6eKQ/00tQ=";
    };
  
-+  sourceRoot = "${src.name}/libs/community";
-+
-   build-system = [ poetry-core ];
+-  build-system = [ poetry-core ];
++  sourceRoot = "${src.name}/libs/text-splitters";
  
-   dependencies = [
-     aiohttp
-     dataclasses-json
-     langchain-core
-+    langchain
-     langsmith
-     numpy
-     pyyaml
-@@ -49,8 +64,20 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "langchain_community" ];
+-  dependencies = [
+-    langchain-core
+-    lxml
+-  ];
++  build-system = [ poetry-core ];
  
 -  # PyPI source does not have tests
 -  doCheck = false;
++  dependencies = [ langchain-core ];
+ 
+   pythonImportsCheck = [ "langchain_text_splitters" ];
+ 
 +  nativeCheckInputs = [
-+    duckdb-engine
-+    lark
-+    pandas
 +    pytest-asyncio
-+    pytest-mock
 +    pytestCheckHook
-+    requests-mock
-+    responses
-+    syrupy
-+    toml
 +  ];
 +
 +  pytestFlagsArray = [ "tests/unit_tests" ];
- 
++
    passthru = {
-     updateScript = langchain-core.updateScript;
-@@ -59,6 +86,7 @@ buildPythonPackage rec {
+     inherit (langchain-core) updateScript;
+   };
+@@ -40,6 +45,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Community contributed LangChain integrations";
-     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/community";
-+    changelog = "https://github.com/langchain-ai/langchain/releases/tag/v${version}";
+     description = "Build context-aware reasoning applications";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/text-splitters";
++    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${src.rev}";
      license = licenses.mit;
-     maintainers = with maintainers; [ natsukium ];
+     maintainers = with maintainers; [ fab ];
    };

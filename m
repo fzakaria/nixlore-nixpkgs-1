@@ -1,16 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik-radius-outpost: init 2024.2.2
-Date: Fri, 24 May 2024 14:19:02 +0000
-Message-ID: <313912.c2129646318@nixpkgs.nixlore.dev>
-In-Reply-To: <313912@nixpkgs.nixlore.dev>
-References: <313912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.11] fluent-bit: 2.2.0 -> 2.2.3
+Date: Fri, 24 May 2024 14:50:34 +0000
+Message-ID: <313994.merged.1716562234@nixpkgs.nixlore.dev>
+In-Reply-To: <313994@nixpkgs.nixlore.dev>
+References: <313994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313912#issuecomment-2129646318
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313994
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also updated authentik now to the latest version here: https://github.com/NixOS/nixpkgs/pull/313989
-If you want to, I can add another commit there to add the radius outpost
+Merged into release-23.11 as a1da264971305e92a290ceb27a16a9383cfc09b4.

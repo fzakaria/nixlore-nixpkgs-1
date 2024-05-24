@@ -1,44 +1,43 @@
-From: "Erik Skytthe" <ers@dbc.dk>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Changed drop of tests, plus do formatting
-Date: Fri, 24 May 2024 07:11:18 +0000
-Message-ID: <314208.patch.259f74762e3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/by-name/ku/kube-state-metrics/package.nix
+Date: Fri, 24 May 2024 07:11:19 +0000
+Message-ID: <314208.patch.e20a245c698e@nixpkgs.nixlore.dev>
 In-Reply-To: <314208@nixpkgs.nixlore.dev>
 References: <314208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208/commits/259f74762e3ae7d9a3e5dd41b6fa0c2f2f66a043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208/commits/e20a245c698e1c9aa48152133c2607737d83321c
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kube-state-metrics/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/ku/kube-state-metrics/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ku/kube-state-metrics/package.nix b/pkgs/by-name/ku/kube-state-metrics/package.nix
-index 10cda9a1c203..f593de1f5866 100644
+index f593de1f5866..f7e0b0110c8d 100644
 --- a/pkgs/by-name/ku/kube-state-metrics/package.nix
 +++ b/pkgs/by-name/ku/kube-state-metrics/package.nix
-@@ -1,5 +1,4 @@
- {
--  stdenv,
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-@@ -18,11 +17,10 @@ buildGoModule rec {
-     sha256 = "sha256-EBSlufgzT4zgxTO5B0/RHHJJ2GgtU3U9ypd1QjC3knE=";
+@@ -6,17 +6,17 @@
+ 
+ buildGoModule rec {
+   pname = "kube-state-metrics";
+-
+   version = "2.12.0";
+-  vendorHash = "sha256-A/oiFEWM3TOtk4V3xpehJ+5oKSyzYKZHVlp3wjykFRA=";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kube-state-metrics";
+     rev = "v${version}";
+-    sha256 = "sha256-EBSlufgzT4zgxTO5B0/RHHJJ2GgtU3U9ypd1QjC3knE=";
++    hash = "sha256-EBSlufgzT4zgxTO5B0/RHHJJ2GgtU3U9ypd1QjC3knE=";
    };
  
--  excludedPackages = [ "./tools" ];
--
--  preCheck = ''
--    rm -r tests/e2e
--  '';
-+  excludedPackages = [
-+    "./tests/e2e"
-+    "./tools"
-+  ];
- 
-   meta = {
-     homepage = "https://github.com/kubernetes/kube-state-metrics";
++  vendorHash = "sha256-A/oiFEWM3TOtk4V3xpehJ+5oKSyzYKZHVlp3wjykFRA=";
++
+   excludedPackages = [
+     "./tests/e2e"
+     "./tools"

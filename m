@@ -1,15 +1,26 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: 2.6.0 -> 2.7.0.post2
-Date: Fri, 24 May 2024 18:18:20 +0000
-Message-ID: <311744.closed.1716574700@nixpkgs.nixlore.dev>
-In-Reply-To: <311744@nixpkgs.nixlore.dev>
-References: <311744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Fri, 24 May 2024 18:57:28 +0000
+Message-ID: <311836.rc1613895382@nixpkgs.nixlore.dev>
+In-Reply-To: <311836.rc1606050922@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev> <311836.rc1606050922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311744
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#discussion_r1613895382
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/source.nix b/pkgs/os-specific/bsd/openbsd/pkgs/source.nix
+> @@ -0,0 +1,8 @@
+> +{ fetchFromGitHub }:
+> +
+> +fetchFromGitHub {
+> +  owner = "openbsd";
+> +  repo = "src";
+> +  rev = "19e99d061340840dc52e10ae9c02d78a0a455689";
+> +  sha256 = "1061vb5m7k7q502bqsfrnnszjv9v66m0ksg5jka5jsdn6qa0fd9n";
+> +}
+
+It's `fetchcvs` now!

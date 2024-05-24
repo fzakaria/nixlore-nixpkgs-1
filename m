@@ -1,38 +1,36 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/nvidia: revert libXNVCtrl changes
-Date: Fri, 24 May 2024 21:57:23 +0000
-Message-ID: <314403.patch.46397a86abbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mangohud: fix RPATH
+Date: Fri, 24 May 2024 21:57:24 +0000
+Message-ID: <314403.patch.2a2eecda8414@nixpkgs.nixlore.dev>
 In-Reply-To: <314403@nixpkgs.nixlore.dev>
 References: <314403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314403/commits/46397a86abbc04987142a9f131737ab72da7eba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314403/commits/2a2eecda84148e4e627156e99fdb23d8fcde5753
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This library does not actually need to match the Nvidia driver version,
-so we do not need to make it available impurely.
+Put the path to libXNVCtrl on the RPATH of the MangoHUD binary.
 
-This reverts the following commits.
-9b3461e7ae40cfab93ff21e5ca263b97fa05888e
-4e353b67f667766b1c6489f23c20b920ab0c82f5
-
-(cherry picked from commit 19960c426dc6797ec7341a04ee3287bb29f95c08)
+(cherry picked from commit 9bf6db2e679bcb400df9adb2773465aac9d5d13b)
 ---
- nixos/modules/hardware/video/nvidia.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/graphics/mangohud/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 6042522dcaed..c76883b656d4 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -287,7 +287,6 @@ in {
-         hardware.opengl = {
-           extraPackages = [
-             nvidia_x11.out
--            nvidia_x11.settings.libXNVCtrl
-           ];
-           extraPackages32 = [
-             nvidia_x11.lib32
+diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+index e42ca26cfb08..9e9f617cd8c5 100644
+--- a/pkgs/tools/graphics/mangohud/default.nix
++++ b/pkgs/tools/graphics/mangohud/default.nix
+@@ -211,8 +211,9 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace $out/share/vulkan/implicit_layer.d/MangoHud.${layerPlatform}.json \
+       --replace "VK_LAYER_MANGOHUD_overlay" "VK_LAYER_MANGOHUD_overlay_${toString stdenv.hostPlatform.parsed.cpu.bits}"
+   '' + ''
+-    # Add OpenGL driver path to RUNPATH to support NVIDIA cards
++    # Add OpenGL driver and libXNVCtrl paths to RUNPATH to support NVIDIA cards
+     addOpenGLRunpath "$out/lib/mangohud/libMangoHud.so"
++    patchelf --add-rpath ${libXNVCtrl}/lib "$out/lib/mangohud/libMangoHud.so"
+   '' + lib.optionalString gamescopeSupport ''
+     addOpenGLRunpath "$out/bin/mangoapp"
+   '' + lib.optionalString finalAttrs.doCheck ''

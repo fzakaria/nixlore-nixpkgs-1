@@ -1,35 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.mathcomp-infotheo:_0.6.1_=E2=86=92_0.7.?= =?utf-8?q?1?=
-Date: Fri, 24 May 2024 11:07:02 +0000
-Message-ID: <314260.patch.23221441104b@nixpkgs.nixlore.dev>
-In-Reply-To: <314260@nixpkgs.nixlore.dev>
-References: <314260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] ibus-engines.mozc-ut: init at 2.30.5544.102
+Date: Fri, 24 May 2024 11:07:19 +0000
+Message-ID: <314248.rc1613299852@nixpkgs.nixlore.dev>
+In-Reply-To: <314248.rc1613250343@nixpkgs.nixlore.dev>
+References: <314248@nixpkgs.nixlore.dev> <314248.rc1613250343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314260/commits/23221441104bc5fd2978708e7921b5eed536ee98
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314248#discussion_r1613299852
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/mathcomp-infotheo/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/me/merge-ut-dictionaries/package.nix b/pkgs/by-name/me/merge-ut-dictionaries/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    rev = "d44c83d4bfd947fb4369e6b0c2e6111e2f9bfaba";
+> +    hash = "sha256-5iU44qQyYQ0e8qLsLUclrkzch6kvhbxkF/f2SrxNTHU=";
+> +  };
+> +
+> +  nativeBuildInputs = [ ruby ];
+> +
+> +  preConfigure =
+> +    if (builtins.length dictionaries == 0) then
 
-diff --git a/pkgs/development/coq-modules/mathcomp-infotheo/default.nix b/pkgs/development/coq-modules/mathcomp-infotheo/default.nix
-index 6a14e67844c8..cc7d6973c468 100644
---- a/pkgs/development/coq-modules/mathcomp-infotheo/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp-infotheo/default.nix
-@@ -7,10 +7,12 @@
-   inherit version;
- 
-   defaultVersion = with lib.versions; lib.switch [ coq.version mathcomp-analysis.version] [
-+    { cases = [ (isGe "8.17") (isGe "1.0") ];                    out = "0.7.1"; }
-     { cases = [ (isGe "8.17") (range "0.6.6" "0.7.0") ];         out = "0.6.1"; }
-     { cases = [ (range "8.17" "8.18") (range "0.6.0" "0.6.7") ]; out = "0.5.2"; }
-     { cases = [ (range "8.15" "8.16") (range "0.5.4" "0.6.5") ]; out = "0.5.1"; }
-   ] null;
-+  release."0.7.1".sha256 = "sha256-/4Elb35SmscG6EjEcHYDo+AmWrpBUlygZL0WhaD+fcY=";
-   release."0.6.1".sha256 = "sha256-tFB5lrwRPIlHkP+ebgcJwu03Cc9yVaOINOAo8Bf2LT4=";
-   release."0.5.1".sha256 = "sha256-yBBl5l+V+dggsg5KM59Yo9CULKog/xxE8vrW+ZRnX7Y=";
-   release."0.5.2".sha256 = "sha256-8WAnAV53c0pMTdwj8XcUDUkLZbpUgIQbEOgOb63uHQA=";
+I was trying to find out how to check if a list is empty, but that is quite simple! Thanks!

@@ -1,60 +1,98 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.langchain: 0.1.52 -> 0.2.1; add updateScript
-Date: Fri, 24 May 2024 03:02:58 +0000
-Message-ID: <314161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.langchain-core: add updateScript
+Date: Fri, 24 May 2024 03:02:59 +0000
+Message-ID: <314161.patch.536e6566ffe1@nixpkgs.nixlore.dev>
+In-Reply-To: <314161@nixpkgs.nixlore.dev>
+References: <314161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314161/commits/536e6566ffe1edea82d4cdca537d38bd9e4930a0
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- [python3Packages.langchain-core: 0.1.52 -> 0.2.1](https://github.com/NixOS/nixpkgs/commit/bcbfcb8a177cab0682f5cb3efd91e309a9bea7b4)
-Diff: https://github.com/langchain-ai/langchain/compare/langchain-core==0.1.52...langchain-core==0.2.1
-
-- [python3Packages.langchain: 0.1.52 -> 0.2.1](https://github.com/NixOS/nixpkgs/commit/5eba8fa86acf45c7c7791c9c74c246541433a7fd)
-Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain==0.1.52...langchain==0.2.1
-Changelog: https://github.com/langchain-ai/langchain/releases/tag/v0.2.1
-
-- [python3Packages.langchain-community: 0.0.38 -> 0.2.1](https://github.com/NixOS/nixpkgs/commit/daec3817ea3182ed7dcf0915bc40c558f3a234df)
-Diff: https://github.com/langchain-ai/langchain/compare/langchain-community==0.0.38...langchain-community==0.2.1
-
-- [python3Packages.langchain-text-splitters: 0.0.2 -> 0.2.0](https://github.com/NixOS/nixpkgs/commit/3f5b5e6ee65a2f122aa0ca74b0eb02c65c525d2c)
-Diff: https://github.com/langchain-ai/langchain/compare/refs/tags/langchain-text-splitters==0.0.2...langchain-text-splitters==0.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/langchain-community/default.nix |  4 ++++
+ .../python-modules/langchain-core/default.nix      | 14 ++++++++++++++
+ .../langchain-text-splitters/default.nix           |  4 ++++
+ .../python-modules/langchain/default.nix           |  4 ++++
+ 4 files changed, 26 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314161
-base-commit: bfb7a882678e518398ce9a31a881538679f6f092
+diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+index e8e028570abd..947d23fb21fd 100644
+--- a/pkgs/development/python-modules/langchain-community/default.nix
++++ b/pkgs/development/python-modules/langchain-community/default.nix
+@@ -52,6 +52,10 @@ buildPythonPackage rec {
+   # PyPI source does not have tests
+   doCheck = false;
+ 
++  passthru = {
++    updateScript = langchain-core.updateScript;
++  };
++
+   meta = with lib; {
+     description = "Community contributed LangChain integrations";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/community";
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+index 8cfa8cafd9ee..d2ee9ee504cf 100644
+--- a/pkgs/development/python-modules/langchain-core/default.nix
++++ b/pkgs/development/python-modules/langchain-core/default.nix
+@@ -13,6 +13,7 @@
+   pyyaml,
+   requests,
+   tenacity,
++  writeScript,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -53,6 +54,19 @@ buildPythonPackage rec {
+   # PyPI source does not have tests
+   doCheck = false;
+ 
++  passthru = {
++    updateScript = writeScript "update.sh" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p nix-update
++
++      set -eu -o pipefail
++      nix-update --commit --version-regex 'langchain-core==(.*)' python3Packages.langchain-core
++      nix-update --commit --version-regex 'langchain-text-splitters==(.*)' python3Packages.langchain-text-splitters
++      nix-update --commit --version-regex 'langchain==(.*)' python3Packages.langchain
++      nix-update --commit --version-regex 'langchain-community==(.*)' python3Packages.langchain-community
++    '';
++  };
++
+   meta = with lib; {
+     description = "Building applications with LLMs through composability";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/core";
+diff --git a/pkgs/development/python-modules/langchain-text-splitters/default.nix b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+index 3f8fa837af7a..6084bbf5ee0b 100644
+--- a/pkgs/development/python-modules/langchain-text-splitters/default.nix
++++ b/pkgs/development/python-modules/langchain-text-splitters/default.nix
+@@ -33,6 +33,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "langchain_text_splitters" ];
+ 
++  passthru = {
++    inherit (langchain-core) updateScript;
++  };
++
+   meta = with lib; {
+     description = "Build context-aware reasoning applications";
+     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/text-splitters";
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index 804f63a88e9f..7b085b2cde6f 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -166,6 +166,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "langchain" ];
+ 
++  passthru = {
++    updateScript = langchain-core.updateScript;
++  };
++
+   meta = with lib; {
+     description = "Building applications with LLMs through composability";
+     homepage = "https://github.com/langchain-ai/langchain";

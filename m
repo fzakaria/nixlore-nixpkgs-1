@@ -1,28 +1,28 @@
 From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] jawiki-all-titles-in-ns0: init at 0-unstable-2024-09-11
-Date: Fri, 24 May 2024 10:20:21 +0000
-Message-ID: <314248.patch.392ec6ad7aa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] mozcdic-ut-alt-cannadic: init at 0-unstable-2024-07-28
+Date: Fri, 24 May 2024 10:20:22 +0000
+Message-ID: <314248.patch.78b3a6b43434@nixpkgs.nixlore.dev>
 In-Reply-To: <314248@nixpkgs.nixlore.dev>
 References: <314248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314248/commits/392ec6ad7aa1d0036e0996785d5922a0924a6f96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314248/commits/78b3a6b434348703379e54705a938fd7804846be
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ja/jawiki-all-titles-in-ns0/package.nix   | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/ja/jawiki-all-titles-in-ns0/package.nix
+ .../mo/mozcdic-ut-alt-cannadic/package.nix    | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/mo/mozcdic-ut-alt-cannadic/package.nix
 
-diff --git a/pkgs/by-name/ja/jawiki-all-titles-in-ns0/package.nix b/pkgs/by-name/ja/jawiki-all-titles-in-ns0/package.nix
+diff --git a/pkgs/by-name/mo/mozcdic-ut-alt-cannadic/package.nix b/pkgs/by-name/mo/mozcdic-ut-alt-cannadic/package.nix
 new file mode 100644
-index 000000000000..3c79b955f99c
+index 000000000000..40295db08ce5
 --- /dev/null
-+++ b/pkgs/by-name/ja/jawiki-all-titles-in-ns0/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/mo/mozcdic-ut-alt-cannadic/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  fetchFromGitHub,
@@ -31,21 +31,20 @@ index 000000000000..3c79b955f99c
 +}:
 +
 +stdenvNoCC.mkDerivation {
-+  pname = "jawiki-all-titles-in-ns0";
-+  version = "0-unstable-2024-09-11";
++  pname = "mozcdic-ut-alt-cannadic";
++  version = "0-unstable-2024-07-28";
 +
 +  src = fetchFromGitHub {
-+    owner = "musjj";
-+    repo = "jawiki-archive";
-+    rev = "d205f63665e351ea853edc72157f14daa22a227f";
-+    hash = "sha256-Jj2vH8UMhgSzWv+RnOipnVNSdeOF6jttcLN/kVYa4D4=";
++    owner = "utuhiro78";
++    repo = "mozcdic-ut-alt-cannadic";
++    rev = "50fee0397b87fe508f9edd45bac56f5290d8ce66";
++    hash = "sha256-KKUj3d9yR2kTTTFbroZQs+OZR4KUyAUYE/X3z9/vQvM=";
 +  };
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir $out
-+    cp jawiki-latest-all-titles-in-ns0.gz $out/jawiki-all-titles-in-ns0.gz
++    install -Dt $out mozcdic-ut-alt-cannadic.txt.tar.bz2
 +
 +    runHook postInstall
 +  '';
@@ -58,16 +57,16 @@ index 000000000000..3c79b955f99c
 +  };
 +
 +  meta = {
-+    description = "A jawiki dump list of page titles in main namespace";
-+    homepage = "https://dumps.wikimedia.org/backup-index.html";
++    description = "Mozc UT Alt-Cannadic Dictionary is a dictionary converted from Alt-Cannadic for Mozc.";
++    homepage = "https://github.com/utuhiro78/mozcdic-ut-alt-cannadic";
 +    license = with lib.licenses; [
-+      fdl13Only
-+      cc-by-sa-30
++      asl20
++      gpl2
 +    ];
 +    maintainers = with lib.maintainers; [ pineapplehunter ];
 +    platforms = lib.platforms.all;
 +    # this does not need to be separately built
-+    # it only provides a dump gz file
++    # it only provides some zip files
 +    hydraPlatforms = [ ];
 +  };
 +}

@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segger-jlink: 794l -> 796b
-Date: Thu, 23 May 2024 21:49:13 +0000
-Message-ID: <297006.merged.1716500953@nixpkgs.nixlore.dev>
-In-Reply-To: <297006@nixpkgs.nixlore.dev>
-References: <297006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sphinxcontrib-trio: init at 1.1.2
+Date: Fri, 24 May 2024 03:38:44 +0000
+Message-ID: <296880.c2128465236@nixpkgs.nixlore.dev>
+In-Reply-To: <296880@nixpkgs.nixlore.dev>
+References: <296880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297006
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296880#issuecomment-2128465236
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f3add331c6a4709bbe5f6f39ba99e3207775d6d.
+@wegank I would like to take relay to ship this package in nixpkgs. Should we open a new pr?

@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-desktop: fix on wayland
-Date: Wed, 22 May 2024 20:32:17 +0000
-Message-ID: <286581.merged.1716409937@nixpkgs.nixlore.dev>
-In-Reply-To: <286581@nixpkgs.nixlore.dev>
-References: <286581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpvc: 1.3 -> 1.4-unstable-2024-07-09
+Date: Fri, 24 May 2024 02:50:59 +0000
+Message-ID: <286590.c2128398418@nixpkgs.nixlore.dev>
+In-Reply-To: <286590@nixpkgs.nixlore.dev>
+References: <286590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286581
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286590#issuecomment-2128398418
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d015181a2fe505668e699232a8b54fc655a3e78.
+Hell, one month and no one cares!

@@ -1,30 +1,15 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] icloudpd: add jnsgruk as maintainer
-Date: Fri, 24 May 2024 08:40:46 +0000
-Message-ID: <314228.patch.782d6f37ef72@nixpkgs.nixlore.dev>
-In-Reply-To: <314228@nixpkgs.nixlore.dev>
-References: <314228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-delete-merged-branches: 7.4.0 -> 7.4.1
+Date: Fri, 24 May 2024 08:44:09 +0000
+Message-ID: <314221.merged.1716540249@nixpkgs.nixlore.dev>
+In-Reply-To: <314221@nixpkgs.nixlore.dev>
+References: <314221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314228/commits/782d6f37ef72b6c8b60e60e6153d7c125038d21e
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314221
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/icloudpd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
-index aa030f383553..c123568a258f 100644
---- a/pkgs/by-name/ic/icloudpd/package.nix
-+++ b/pkgs/by-name/ic/icloudpd/package.nix
-@@ -79,6 +79,6 @@ python3Packages.buildPythonApplication rec {
-     description = "iCloud Photos Downloader";
-     license = licenses.mit;
-     mainProgram = "icloudpd";
--    maintainers = with maintainers; [ anpin Enzime ];
-+    maintainers = with maintainers; [ anpin Enzime jnsgruk ];
-   };
- }
+Merged into master as 61daad16ad7ae4e1095fa93383f3e9b26498d21e.

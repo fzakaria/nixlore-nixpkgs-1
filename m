@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] share-preview: init at 0.5.0
-Date: Fri, 24 May 2024 06:49:26 +0000
-Message-ID: <313676.c2128706832@nixpkgs.nixlore.dev>
-In-Reply-To: <313676@nixpkgs.nixlore.dev>
-References: <313676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcast-client: init at 0.1.0-unstable-2024-05-23
+Date: Fri, 24 May 2024 06:53:44 +0000
+Message-ID: <313898.merged.1716533624@nixpkgs.nixlore.dev>
+In-Reply-To: <313898@nixpkgs.nixlore.dev>
+References: <313898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313676#issuecomment-2128706832
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313898
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314199
+Merged into master as 1c92c47a0f595fefd354c3ff2177c909520cd312.

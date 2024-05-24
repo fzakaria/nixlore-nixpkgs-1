@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python311Packages.llama-index-embeddings-openai: 0.1.9 -> 0.1.10
-Date: Fri, 24 May 2024 21:01:54 +0000
-Message-ID: <314386.patch.a03085b16eae@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python311Packages.llama-index-embeddings-google: 0.1.5 -> 0.1.6
+Date: Fri, 24 May 2024 21:01:55 +0000
+Message-ID: <314386.patch.ac8e2295af53@nixpkgs.nixlore.dev>
 In-Reply-To: <314386@nixpkgs.nixlore.dev>
 References: <314386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314386/commits/a03085b16eaefdbcafc7925ecc9ee558b15ce1c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314386/commits/ac8e2295af5397778ea6f4234f6444c15b0cb2eb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-embeddings-openai/default.nix  | 4 ++--
+ .../python-modules/llama-index-embeddings-google/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix b/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix
-index 22b2b9f67578..f6027aee43f8 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-embeddings-google/default.nix b/pkgs/development/python-modules/llama-index-embeddings-google/default.nix
+index cebedfe90b62..87ed37e9601d 100644
+--- a/pkgs/development/python-modules/llama-index-embeddings-google/default.nix
++++ b/pkgs/development/python-modules/llama-index-embeddings-google/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-embeddings-openai";
--  version = "0.1.9";
-+  version = "0.1.10";
+   pname = "llama-index-embeddings-google";
+-  version = "0.1.5";
++  version = "0.1.6";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_embeddings_openai";
+     pname = "llama_index_embeddings_google";
      inherit version;
--    hash = "sha256-D9KSsvmgrUU0p5DWN0cmvIhYUxiAh+sBgWfc8jlkOSQ=";
-+    hash = "sha256-G8H8m0Z3OhKHDF0wl9NzXXyjOAXxJGKo41ropuXOHPY=";
+-    hash = "sha256-mJ+H4klmGlpTGXLErlLNWH5IUpGyXnbAhNsgT5fwCHs=";
++    hash = "sha256-XPqZ+4aZfrTGU4sOLxMElG6kuGVJa8/3uxW+icSHpzQ=";
    };
  
-   build-system = [ poetry-core ];
+   pythonRelaxDeps = [ "google-generativeai" ];

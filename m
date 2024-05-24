@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nfs-ganesha: 5.7 -> 5.9
+Subject: [PATCH 0/2] [Backport release-24.05] nfs-ganesha: 5.7 -> 5.9
 Date: Fri, 24 May 2024 20:25:16 +0000
-Message-ID: <314078.c2130307792@nixpkgs.nixlore.dev>
-In-Reply-To: <314078@nixpkgs.nixlore.dev>
-References: <314078@nixpkgs.nixlore.dev>
+Message-ID: <314369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314078#issuecomment-2130307792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314369
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314369
+Bot-based backport to `release-24.05`, triggered by a label in #314078.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314369
+base-commit: 97abf11bbad37982df6e42f744b715206a67b684

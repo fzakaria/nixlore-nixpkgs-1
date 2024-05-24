@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-credential-helpers: 0.8.1 -> 0.8.2
-Date: Fri, 24 May 2024 00:58:40 +0000
-Message-ID: <314139.patch.53089bd0c2a8@nixpkgs.nixlore.dev>
-In-Reply-To: <314139@nixpkgs.nixlore.dev>
-References: <314139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/{by-name,development}: remove unused fetchpatch (and other) arguments
+Date: Fri, 24 May 2024 01:01:41 +0000
+Message-ID: <314137.c2128298250@nixpkgs.nixlore.dev>
+In-Reply-To: <314137@nixpkgs.nixlore.dev>
+References: <314137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314139/commits/53089bd0c2a8a5976200f431867c2e77f98b2b9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314137#issuecomment-2128298250
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/docker-credential-helpers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/docker-credential-helpers/default.nix b/pkgs/tools/admin/docker-credential-helpers/default.nix
-index 28a50c8053ba..ff7a50676b46 100644
---- a/pkgs/tools/admin/docker-credential-helpers/default.nix
-+++ b/pkgs/tools/admin/docker-credential-helpers/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "docker-credential-helpers";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Q1SdDfTT0W+eG/F5HX+pk4B06IG5ZoeZxe36l71gMc8=";
-+    sha256 = "sha256-LFXSfb4JnlacSZVnIf+5/A+KefARYadEGDzGtcSDJBw=";
-   };
- 
-   vendorHash = null;
+Oh wow the bot asked many reviwers :sweat_smile:

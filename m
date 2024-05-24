@@ -1,15 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik-radius-outpost: init 2024.2.2
-Date: Fri, 24 May 2024 19:18:46 +0000
-Message-ID: <313912.c2130213485@nixpkgs.nixlore.dev>
-In-Reply-To: <313912@nixpkgs.nixlore.dev>
-References: <313912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
+Date: Fri, 24 May 2024 19:21:02 +0000
+Message-ID: <313886.c2130218250@nixpkgs.nixlore.dev>
+In-Reply-To: <313886@nixpkgs.nixlore.dev>
+References: <313886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313912#issuecomment-2130213485
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2130218250
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jvanbruegge sure, feel free to cherry-pick this pr.
+@GaetanLepage looks like some unit tests failed on ci?

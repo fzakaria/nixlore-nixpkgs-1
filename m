@@ -1,17 +1,20 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.26.1 -> 1.26.2
-Date: Fri, 24 May 2024 16:40:15 +0000
-Message-ID: <314303.r2077406024@nixpkgs.nixlore.dev>
-In-Reply-To: <314303@nixpkgs.nixlore.dev>
-References: <314303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] openjdk8: 8u362-ga -> 8u412-ga
+Date: Fri, 24 May 2024 16:40:50 +0000
+Message-ID: <314328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314303#pullrequestreview-2077406024
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314328
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #313923.
 
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314328
+base-commit: 5f4f61d9763bdf9c75a030a33f09c2a50a0b61bb

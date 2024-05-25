@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.05] raycast: 1.74.1 -> 1.75.1
-Date: Sat, 25 May 2024 06:34:00 +0000
-Message-ID: <314269.merged.1716618840@nixpkgs.nixlore.dev>
-In-Reply-To: <314269@nixpkgs.nixlore.dev>
-References: <314269@nixpkgs.nixlore.dev>
+Subject: Re: xmake create has bug
+Date: Sat, 25 May 2024 06:35:25 +0000
+Message-ID: <314313.c2130914657@nixpkgs.nixlore.dev>
+In-Reply-To: <314313@nixpkgs.nixlore.dev>
+References: <314313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314269
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314313#issuecomment-2130914657
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 8b4a540e6bb63ccac8df4e01086a2a74b2dcd932.
+Maybe https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/development/tools/build-managers/xmake/default.nix need to be modified?
+
+And xmake-core-sv is same as libsv. Should we use the latter during building of xmake @waruqi ?

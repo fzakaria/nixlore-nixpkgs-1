@@ -1,42 +1,25 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mobile-broadband-provider-info: 20230416 -> 20240407
-Date: Sat, 25 May 2024 18:40:09 +0000
-Message-ID: <309371.rc1614803850@nixpkgs.nixlore.dev>
-In-Reply-To: <309371.rc1614793982@nixpkgs.nixlore.dev>
-References: <309371@nixpkgs.nixlore.dev> <309371.rc1614793982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckstation: 0.1-6292 -> 0.1-6658
+Date: Sat, 25 May 2024 23:07:42 +0000
+Message-ID: <309064.rc1614924602@nixpkgs.nixlore.dev>
+In-Reply-To: <309064.rc1612919350@nixpkgs.nixlore.dev>
+References: <309064@nixpkgs.nixlore.dev> <309064.rc1612919350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309371#discussion_r1614803850
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309064#discussion_r1614924602
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/mobile-broadband-provider-info/default.nix b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
-> @@ -1,17 +1,29 @@
-> [...]
->    nativeBuildInputs = [
-> -    # fixes configure: error: xsltproc not found
-> -    libxslt
-> +    libxslt # for xsltproc
-> +    libxml2 # for xmllint
-> +    meson
-> +    ninja
-> +    pkg-config
+> diff --git a/pkgs/by-name/du/duckstation/package.nix b/pkgs/by-name/du/duckstation/package.nix
+> @@ -1,35 +1,43 @@
+>  { lib
+> -, stdenv
+> -, fetchFromGitHub
 
-Good point! Dropped as:
+> Sorting them seems reasonable to me.
 
-```diff
---- a/pkgs/data/misc/mobile-broadband-provider-info/default.nix
-+++ b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
-@@ -23,7 +23,6 @@ stdenv.mkDerivation rec {
-     libxml2 # for xmllint
-     meson
-     ninja
--    pkg-config
-   ];
+It does seem stupid to the almighty doronbehar ([given the 0 strike rule below](https://github.com/NixOS/nixpkgs/pull/309064#pullrequestreview-2075946656)).
 
-   passthru = {
-```
-
-Still builds.
+Let's solve this and pray for no other merge conflict.

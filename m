@@ -1,51 +1,37 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "Andreas Zweili" <andreas@zweili.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zipfile2: Mark as broken on Python 3.12
-Date: Sat, 25 May 2024 11:07:18 +0000
-Message-ID: <314557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zipfile2: Mark as broken on Python 3.12
+Date: Sat, 25 May 2024 11:07:19 +0000
+Message-ID: <314557.patch.d1828e7501f7@nixpkgs.nixlore.dev>
+In-Reply-To: <314557@nixpkgs.nixlore.dev>
+References: <314557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314557/commits/d1828e7501f7a035feebe345521292ccd3aabec9
 X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The tests for zipfile2 are failing because the signature of the Python internal method ZipInfo._decodeExtra changed.
-
-#ZurichZHF
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/zipfile2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314557
-base-commit: b54bf318d3109561d06808778b819de098ed2aab
+diff --git a/pkgs/development/python-modules/zipfile2/default.nix b/pkgs/development/python-modules/zipfile2/default.nix
+index e16a0cc6b25b..967497c00966 100644
+--- a/pkgs/development/python-modules/zipfile2/default.nix
++++ b/pkgs/development/python-modules/zipfile2/default.nix
+@@ -2,6 +2,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   lib,
++  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,5 +26,6 @@ buildPythonPackage rec {
+     description = "A backwards-compatible improved zipfile class";
+     maintainers = with maintainers; [ genericnerdyusername ];
+     license = licenses.psfl;
++    broken = pythonAtLeast "3.12"; # tests are failing because the signature of ZipInfo._decodeExtra changed
+   };
+ }

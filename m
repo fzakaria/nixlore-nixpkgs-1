@@ -1,15 +1,19 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wg-bond: 0.2.0 -> 0.2.1
-Date: Sat, 25 May 2024 11:09:42 +0000
-Message-ID: <314509.c2131217017@nixpkgs.nixlore.dev>
-In-Reply-To: <314509@nixpkgs.nixlore.dev>
-References: <314509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
+Date: Sat, 25 May 2024 11:10:25 +0000
+Message-ID: <314450.rc1614577879@nixpkgs.nixlore.dev>
+In-Reply-To: <314450.patch.55291de14661@nixpkgs.nixlore.dev>
+References: <314450@nixpkgs.nixlore.dev> <314450.patch.55291de14661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314509#issuecomment-2131217017
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#discussion_r1614577879
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't do that. 0.2.1 breaks a lot of stuff, and I was better off not releasing it at all
+> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+
+You could add an `koboldLiteSupport` option so the Web UI is optional. 
+
+To "disable" the Web UI, you just need to **not** move over the `klite.embd` and `kcpp_docs.embd` files into `$out/run-env`

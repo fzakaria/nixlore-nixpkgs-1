@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] KDE Frameworks 6.2.x respins
-Date: Sat, 25 May 2024 07:14:37 +0000
-Message-ID: <314511.c2131013157@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2024 07:14:39 +0000
+Message-ID: <314511.c2131013208@nixpkgs.nixlore.dev>
 In-Reply-To: <314511@nixpkgs.nixlore.dev>
 References: <314511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314511#issuecomment-2131013157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314511#issuecomment-2131013208
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

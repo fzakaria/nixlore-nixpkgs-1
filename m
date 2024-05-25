@@ -1,22 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbluray: fix withJava
-Date: Sat, 25 May 2024 07:11:03 +0000
-Message-ID: <310447.r2078801145@nixpkgs.nixlore.dev>
-In-Reply-To: <310447@nixpkgs.nixlore.dev>
-References: <310447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.hahomematic: 2024.4.12 -> 2024.5.6
+Date: Sat, 25 May 2024 07:56:23 +0000
+Message-ID: <310177.c2131107128@nixpkgs.nixlore.dev>
+In-Reply-To: <310177@nixpkgs.nixlore.dev>
+References: <310177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310447#pullrequestreview-2078801145
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310177#issuecomment-2131107128
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 310177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  3 packages built:
 
-I'd probably try to use `env.JAVA_HOME`, like with the other env vars above, though this is not important.
-Also, it would be nice if you added a comment to avoid future accidental removals.
-
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+- home-assistant-custom-components.homematicip_local
+- python312Packages.hahomematic
+- python312Packages.hahomematic.dist

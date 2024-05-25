@@ -1,31 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glew110: fix cross compiling
-Date: Sat, 25 May 2024 14:56:18 +0000
-Message-ID: <314452.c2131301920@nixpkgs.nixlore.dev>
-In-Reply-To: <314452@nixpkgs.nixlore.dev>
-References: <314452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-backup-deduplicator: init at 0-unstable-2024-05-24
+Date: Sat, 25 May 2024 14:57:05 +0000
+Message-ID: <314312.merged.1716649025@nixpkgs.nixlore.dev>
+In-Reply-To: <314312@nixpkgs.nixlore.dev>
+References: <314312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314452#issuecomment-2131301920
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314312
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead of patching we can simply do:
-> 
-> ```diff
-> --- a/pkgs/development/libraries/glew/1.10.nix
-> +++ b/pkgs/development/libraries/glew/1.10.nix
-> @@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
-> 
->    makeFlags = [
->      "SYSTEM=${if stdenv.hostPlatform.isMinGW then "mingw" else stdenv.hostPlatform.parsed.kernel.name}"
-> +    "CC:=$(CC)"
-> +    "LD:=$(CC)"
->    ];
-> 
->    passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> ```
-
-Does that work when CC and LD are declared like [this](https://github.com/nigels-com/glew/blob/glew-1.10.0/config/Makefile.linux)?
+Merged into master as 1a082d42b27d36c607033ec1b7904c28870bef48.

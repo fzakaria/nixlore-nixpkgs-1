@@ -1,26 +1,16 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsautocomplete: 0.72.3 -> 0.73.1
-Date: Fri, 24 May 2024 23:24:06 +0000
-Message-ID: <312481.c2130508405@nixpkgs.nixlore.dev>
-In-Reply-To: <312481@nixpkgs.nixlore.dev>
-References: <312481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK32: 3.2.4 -> 3.2.5
+Date: Sat, 25 May 2024 03:10:54 +0000
+Message-ID: <312372.c2130714034@nixpkgs.nixlore.dev>
+In-Reply-To: <312372@nixpkgs.nixlore.dev>
+References: <312372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312481#issuecomment-2130508405
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312372#issuecomment-2130714034
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Convention for commit message is:
-
-> fsautocomplete: 0.72.3 -> 0.73.1
->
-> Release: https://github.com/ionide/FsAutoComplete/releases/tag/v0.73.1
-
-* No "v" in version number.
-* Release entry is missing from body of commit message.
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
-
-(I had to do a squash commit to merge.)
+`meerk40t` builds locally for me with this PR on top of `nixos-unstable`
+and on top of current `master`

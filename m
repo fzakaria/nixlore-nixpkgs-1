@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-backup-deduplicator: init at 0-unstable-2024-05-24
-Date: Sat, 25 May 2024 14:57:05 +0000
-Message-ID: <314312.merged.1716649025@nixpkgs.nixlore.dev>
-In-Reply-To: <314312@nixpkgs.nixlore.dev>
-References: <314312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glew110: fix cross compiling
+Date: Sat, 25 May 2024 14:57:13 +0000
+Message-ID: <314452.c2131302088@nixpkgs.nixlore.dev>
+In-Reply-To: <314452@nixpkgs.nixlore.dev>
+References: <314452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314312
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314452#issuecomment-2131302088
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a082d42b27d36c607033ec1b7904c28870bef48.
+> Does that work when CC and LD are declared like [this](https://github.com/nigels-com/glew/blob/glew-1.10.0/config/Makefile.linux)?
+
+Yes.

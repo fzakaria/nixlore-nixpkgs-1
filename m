@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.22 -> 0.11.23
-Date: Sat, 25 May 2024 16:47:53 +0000
-Message-ID: <314631.c2131359021@nixpkgs.nixlore.dev>
-In-Reply-To: <314631@nixpkgs.nixlore.dev>
-References: <314631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] pdfslicer: work around incompatibility with GCC 13
+Date: Sat, 25 May 2024 16:54:47 +0000
+Message-ID: <314563.r2079083787@nixpkgs.nixlore.dev>
+In-Reply-To: <314563@nixpkgs.nixlore.dev>
+References: <314563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314631#issuecomment-2131359021
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314563#pullrequestreview-2079083787
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314631` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+`nixpkgs-review` happy, nixos x86_64
 
-- typstyle
+Reviewed-by: risicle <risicle@users.noreply.github.com>

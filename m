@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terser: 5.30.4 -> 5.31.0
-Date: Sat, 25 May 2024 13:18:54 +0000
-Message-ID: <314496.merged.1716643134@nixpkgs.nixlore.dev>
-In-Reply-To: <314496@nixpkgs.nixlore.dev>
-References: <314496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.40.8 -> 0.40.9
+Date: Sat, 25 May 2024 13:19:20 +0000
+Message-ID: <314493.r2078988112@nixpkgs.nixlore.dev>
+In-Reply-To: <314493@nixpkgs.nixlore.dev>
+References: <314493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314493#pullrequestreview-2078988112
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59d945f6e02f47ea9c574ea1f56f290fca5ad3cd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

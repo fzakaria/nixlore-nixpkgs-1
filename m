@@ -1,24 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 267 -> 269
-Date: Sat, 25 May 2024 22:00:45 +0000
-Message-ID: <314683.c2131525979@nixpkgs.nixlore.dev>
-In-Reply-To: <314683@nixpkgs.nixlore.dev>
-References: <314683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethtool: 6.7 -> 6.9
+Date: Sat, 25 May 2024 22:10:54 +0000
+Message-ID: <314673.r2079188145@nixpkgs.nixlore.dev>
+In-Reply-To: <314673@nixpkgs.nixlore.dev>
+References: <314673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314683#issuecomment-2131525979
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314673#pullrequestreview-2079188145
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314683` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+Changelog:
 
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
+https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/tree/NEWS?id=a629bdabb75d557d84d7092502dc1b56c71ea746
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

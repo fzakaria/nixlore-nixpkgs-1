@@ -1,15 +1,17 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ili2c: enable on unix
-Date: Sat, 25 May 2024 09:18:53 +0000
-Message-ID: <314420.c2131155151@nixpkgs.nixlore.dev>
-In-Reply-To: <314420@nixpkgs.nixlore.dev>
-References: <314420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mixxx: 2.4.0 -> 2.4.1
+Date: Sat, 25 May 2024 09:20:46 +0000
+Message-ID: <314366.r2078866967@nixpkgs.nixlore.dev>
+In-Reply-To: <314366@nixpkgs.nixlore.dev>
+References: <314366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314420#issuecomment-2131155151
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314366#pullrequestreview-2078866967
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
+
+Please rebase the 3 commits in a single one.

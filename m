@@ -1,49 +1,38 @@
 From: "Coutinho de Souza" <dev@onemoresuza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/24] treecat: format with nixfmt-rfc-style
-Date: Sat, 25 May 2024 14:05:56 +0000
-Message-ID: <314607.patch.1b4686106c8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] treecat: update for hare-unwrapped
+Date: Sat, 25 May 2024 14:05:57 +0000
+Message-ID: <314607.patch.b702dddbd399@nixpkgs.nixlore.dev>
 In-Reply-To: <314607@nixpkgs.nixlore.dev>
 References: <314607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314607/commits/1b4686106c8da5e7c21f7bd0ab6237567b2e2665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314607/commits/b702dddbd39960902f27a284bdb1250d133498ac
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/treecat/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/by-name/tr/treecat/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/tr/treecat/package.nix b/pkgs/by-name/tr/treecat/package.nix
-index df184b9d1062..82e850025349 100644
+index 82e850025349..dd2803b0a3d9 100644
 --- a/pkgs/by-name/tr/treecat/package.nix
 +++ b/pkgs/by-name/tr/treecat/package.nix
-@@ -1,15 +1,19 @@
--{ stdenv
--, fetchFromSourcehut
--, hare
--, haredo
--, lib
--, scdoc
-+{
-+  stdenv,
-+  fetchFromSourcehut,
-+  hare,
-+  haredo,
-+  lib,
-+  scdoc,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "treecat";
-   version = "1.0.2-unstable-2023-11-28";
+@@ -28,13 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
+     scdoc
+   ];
  
--  outputs = [ "out" "man" ];
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
+-  dontConfigure = true;
++  env.PREFIX = builtins.placeholder "out";
  
-   src = fetchFromSourcehut {
-     owner = "~autumnull";
+-  preBuild = ''
+-    HARECACHE="$(mktemp -d)"
+-    export HARECACHE
+-    export PREFIX="${builtins.placeholder "out"}"
+-  '';
++  dontConfigure = true;
+ 
+   meta = {
+     description = "Serialize a directory to a tree diagram, and vice versa";

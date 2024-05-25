@@ -1,15 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-shuttle: 0.39.0 -> 0.45.0
-Date: Sat, 25 May 2024 08:23:13 +0000
-Message-ID: <314526.merged.1716625393@nixpkgs.nixlore.dev>
-In-Reply-To: <314526@nixpkgs.nixlore.dev>
-References: <314526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/amazon-image: Drop create-amis.sh script and update docs
+Date: Sat, 25 May 2024 08:24:06 +0000
+Message-ID: <314523.r2078836015@nixpkgs.nixlore.dev>
+In-Reply-To: <314523@nixpkgs.nixlore.dev>
+References: <314523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314526
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314523#pullrequestreview-2078836015
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 34e8f8bddb005c8c808b013b4e6c874e27622d7d.
+Approved.
+
+Nice, thanks for your work on this. I agree most of this should be ported into nixpkgs at some point, but initially iterating in a separate repo was easier.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>

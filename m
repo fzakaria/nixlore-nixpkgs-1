@@ -1,39 +1,29 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixd: 2.1.2 -> 2.2.0
-Date: Sat, 25 May 2024 13:46:40 +0000
-Message-ID: <314596.patch.70ef455198c0@nixpkgs.nixlore.dev>
-In-Reply-To: <314596@nixpkgs.nixlore.dev>
-References: <314596@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_dot-cursor:_Red_dot_cursor_for_everything_on_wi?= =?utf-8?q?ndows_and_linux,_desig=E2=80=A6?=
+Date: Sat, 25 May 2024 13:47:40 +0000
+Message-ID: <314556.rc1614678002@nixpkgs.nixlore.dev>
+In-Reply-To: <314556.patch.323a0f0aa958@nixpkgs.nixlore.dev>
+References: <314556@nixpkgs.nixlore.dev> <314556.patch.323a0f0aa958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314596/commits/70ef455198c0aa8af35726608f94e5655918cc75
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314556#discussion_r1614678002
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nix-community/nixd/releases/tag/2.2.0
----
- pkgs/by-name/ni/nixd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/icons/dot-cursor/default.nix b/pkgs/data/icons/dot-cursor/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  installPhase = ''
+> +    install -dm 0755 $out/share/icons
+> +    cp -pr dot-* $out/share/icons/
+> +  '';
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/ni/nixd/package.nix b/pkgs/by-name/ni/nixd/package.nix
-index b295b0b3fc94..ff12f8ad0e1f 100644
---- a/pkgs/by-name/ni/nixd/package.nix
-+++ b/pkgs/by-name/ni/nixd/package.nix
-@@ -24,13 +24,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nixd";
--  version = "2.1.2";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nixd";
-     rev = finalAttrs.version;
--    hash = "sha256-A6hoZ4fbWxd7Mx+r3e1HEw2IPaAn4WcMEIocy/ZCz28=";
-+    hash = "sha256-/8Ty1I130vWFidedt+WEaaFHS/zMFVu9vpq4Z3EBjGw=";
-   };
- 
-   mesonBuildType = "release";
+```suggestion
+  meta = {
+```

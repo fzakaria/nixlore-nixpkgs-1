@@ -1,37 +1,20 @@
-From: "Andreas Zweili" <andreas@zweili.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zipfile2: Mark as broken on Python 3.12
-Date: Sat, 25 May 2024 11:07:19 +0000
-Message-ID: <314557.patch.d1828e7501f7@nixpkgs.nixlore.dev>
-In-Reply-To: <314557@nixpkgs.nixlore.dev>
-References: <314557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] cloudsmith-cli: Fix compatibility with urllib3 2.0
+Date: Sat, 25 May 2024 11:08:54 +0000
+Message-ID: <314558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314557/commits/d1828e7501f7a035feebe345521292ccd3aabec9
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314558
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zipfile2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-24.05`, triggered by a label in #310893.
 
-diff --git a/pkgs/development/python-modules/zipfile2/default.nix b/pkgs/development/python-modules/zipfile2/default.nix
-index e16a0cc6b25b..967497c00966 100644
---- a/pkgs/development/python-modules/zipfile2/default.nix
-+++ b/pkgs/development/python-modules/zipfile2/default.nix
-@@ -2,6 +2,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
-+  pythonAtLeast,
- }:
- 
- buildPythonPackage rec {
-@@ -25,5 +26,6 @@ buildPythonPackage rec {
-     description = "A backwards-compatible improved zipfile class";
-     maintainers = with maintainers; [ genericnerdyusername ];
-     license = licenses.psfl;
-+    broken = pythonAtLeast "3.12"; # tests are failing because the signature of ZipInfo._decodeExtra changed
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314558
+base-commit: 4f6d278e7409ec788f9a667dd75a0d9fb72b9bd1

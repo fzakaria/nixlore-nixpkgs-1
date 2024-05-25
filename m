@@ -1,17 +1,28 @@
-From: "maxstrid" <maxstrid@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
-Date: Sat, 25 May 2024 14:50:48 +0000
-Message-ID: <314450.rc1614716872@nixpkgs.nixlore.dev>
-In-Reply-To: <314450.rc1614577879@nixpkgs.nixlore.dev>
-References: <314450@nixpkgs.nixlore.dev> <314450.rc1614577879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glew110: fix cross compiling
+Date: Sat, 25 May 2024 14:53:38 +0000
+Message-ID: <314452.r2079046023@nixpkgs.nixlore.dev>
+In-Reply-To: <314452@nixpkgs.nixlore.dev>
+References: <314452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#discussion_r1614716872
-X-GitHub-Login: maxstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314452#pullrequestreview-2079046023
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+Instead of patching we can simply do:
+```diff
+--- a/pkgs/development/libraries/glew/1.10.nix
++++ b/pkgs/development/libraries/glew/1.10.nix
+@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
 
-Would there be any reason to make the Web UI optional? The [koboldcpp docs](https://github.com/LostRuins/koboldcpp/wiki#what-is-kobold-lite-how-do-i-use-it) treat it as something thats packaged by default into koboldcpp.
+   makeFlags = [
+     "SYSTEM=${if stdenv.hostPlatform.isMinGW then "mingw" else stdenv.hostPlatform.parsed.kernel.name}"
++    "CC:=$(CC)"
++    "LD:=$(CC)"
+   ];
+
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+```

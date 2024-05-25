@@ -1,15 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/public-inbox: enable and test confinement
-Date: Fri, 24 May 2024 22:28:34 +0000
-Message-ID: <311181.c2130450523@nixpkgs.nixlore.dev>
-In-Reply-To: <311181@nixpkgs.nixlore.dev>
-References: <311181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: 0.56.1 -> 0.58.0
+Date: Sat, 25 May 2024 08:27:41 +0000
+Message-ID: <311098.closed.1716625661@nixpkgs.nixlore.dev>
+In-Reply-To: <311098@nixpkgs.nixlore.dev>
+References: <311098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311181#issuecomment-2130450523
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311098
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Fix typo `InacessiblePaths` => `InaccessiblePaths`
+Closed without merging.

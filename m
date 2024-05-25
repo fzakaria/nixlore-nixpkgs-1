@@ -1,36 +1,49 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mni_autoreg: unbreak on clang
-Date: Sat, 25 May 2024 21:39:54 +0000
-Message-ID: <314688.patch.4ab3523dce1e@nixpkgs.nixlore.dev>
-In-Reply-To: <314688@nixpkgs.nixlore.dev>
-References: <314688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] GNOME staging updates 2024-05-25
+Date: Sat, 25 May 2024 21:43:13 +0000
+Message-ID: <314689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314688/commits/4ab3523dce1eec18fe679c0df447cac5e332bfda
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314689
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package does not build against C++17 standard do to use of `register`
-keyword
----
- pkgs/applications/science/biology/mni_autoreg/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/biology/mni_autoreg/default.nix b/pkgs/applications/science/biology/mni_autoreg/default.nix
-index 5237545b1abf..0abb9e581a07 100644
---- a/pkgs/applications/science/biology/mni_autoreg/default.nix
-+++ b/pkgs/applications/science/biology/mni_autoreg/default.nix
-@@ -15,7 +15,10 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libminc ];
-   propagatedBuildInputs = with perlPackages; [ perl GetoptTabular MNI-Perllib ];
- 
--  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/cmake" ];
-+  cmakeFlags = [
-+    "-DLIBMINC_DIR=${libminc}/lib/cmake"
-+    "-DCMAKE_CXX_STANDARD=14"
-+  ];
-   # testing broken: './minc_wrapper: Permission denied' from Testing/ellipse0.mnc
- 
-   postFixup = ''
+https://github.com/NixOS/nixpkgs/pull/314678
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of binary files – ran `gtk{3,4}-demo`
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314689
+base-commit: 032c429b4bfe485c5d4fff155e69b6b9108f913f

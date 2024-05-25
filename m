@@ -1,17 +1,15 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stu: init at 0.4.2
-Date: Sat, 25 May 2024 13:14:35 +0000
-Message-ID: <314539.c2131264048@nixpkgs.nixlore.dev>
-In-Reply-To: <314539@nixpkgs.nixlore.dev>
-References: <314539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] trivy: 0.51.2 -> 0.51.4
+Date: Sat, 25 May 2024 13:14:51 +0000
+Message-ID: <314520.merged.1716642891@nixpkgs.nixlore.dev>
+In-Reply-To: <314520@nixpkgs.nixlore.dev>
+References: <314520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314539#issuecomment-2131264048
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314520
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you update the PR title to `stu: init at 0.4.2` ?
-
-Updated
+Merged into release-24.05 as 9abbbbb67478217a53bb99ef9e7c27b601b92ad5.

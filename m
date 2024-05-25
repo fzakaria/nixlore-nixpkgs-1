@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nokazn" <nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-sdk-cpp: 1.11.318 -> 1.11.336
-Date: Sat, 25 May 2024 07:50:50 +0000
-Message-ID: <314528.patch.720d3ed3a8c9@nixpkgs.nixlore.dev>
-In-Reply-To: <314528@nixpkgs.nixlore.dev>
-References: <314528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.35.2 -> 0.35.3
+Date: Sat, 25 May 2024 07:53:54 +0000
+Message-ID: <314332.r2078822756@nixpkgs.nixlore.dev>
+In-Reply-To: <314332@nixpkgs.nixlore.dev>
+References: <314332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314528/commits/720d3ed3a8c9fd84b4471837d7479713e84816f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314332#pullrequestreview-2078822756
+X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-sdk-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-index 50ec9d64bbb1..1f3edb278603 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-@@ -27,13 +27,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "aws-sdk-cpp";
--  version = "1.11.318";
-+  version = "1.11.336";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-sdk-cpp";
-     rev = version;
--    hash = "sha256-HQNtVCt8vemRVnz0v9TNjUpjYn/IlbgIOeDESt3iI4A=";
-+    hash = "sha256-hetXtXM8HG6V3rAuyf+w+DtlxEcpsyaroZsw0nIJoAw=";
-   };
- 
-   postPatch = ''
+Reviewed-by: nokazn <nokazn@users.noreply.github.com>

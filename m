@@ -1,18 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.135.2 -> 0.136.2
-Date: Sat, 25 May 2024 07:38:22 +0000
-Message-ID: <313886.c2131071223@nixpkgs.nixlore.dev>
-In-Reply-To: <313886@nixpkgs.nixlore.dev>
-References: <313886@nixpkgs.nixlore.dev>
+Subject: Re: Plex: access to media libraries not working anymore
+Date: Sat, 25 May 2024 07:40:11 +0000
+Message-ID: <313879.c2131075518@nixpkgs.nixlore.dev>
+In-Reply-To: <313879@nixpkgs.nixlore.dev>
+References: <313879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313886#issuecomment-2131071223
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313879#issuecomment-2131075518
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's the same test that failed for me on ubuntu -- which curiously enough I'm not getting on nixos-unstable.
+> Think you may also be able alter this setting on your system by something like
+> 
+> ```
+> systemd.services.plex.serviceConfig.ProtectHome = lib.mkForce false;
+> ```
+> 
+> where `false` could also be `"read-only"` or any other valid choice.
 
-Indeed, although it builds fine on all my NixOS systems, it seems to fail in both Hydra and non-NixOS hosts... No idea why.
-Maybe we should just disable that test.
+That works. But I think there should be a notice also that you can set it libarieries in your home.

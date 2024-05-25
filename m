@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.modernx-zydezu: 0.3.4 -> 0.3.5
-Date: Sat, 25 May 2024 13:55:08 +0000
-Message-ID: <314535.c2131279472@nixpkgs.nixlore.dev>
-In-Reply-To: <314535@nixpkgs.nixlore.dev>
-References: <314535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] squeezelite: add man pages, move to by-name
+Date: Sat, 25 May 2024 13:55:13 +0000
+Message-ID: <314351.merged.1716645313@nixpkgs.nixlore.dev>
+In-Reply-To: <314351@nixpkgs.nixlore.dev>
+References: <314351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314535#issuecomment-2131279472
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314351
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1683
+Merged into master as 0e844ebaa4e01cfc6631ddc56c0fafe85fd81f7e.

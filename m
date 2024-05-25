@@ -1,15 +1,20 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoserver: 2.25.0 -> 2.25.1
-Date: Sat, 25 May 2024 10:47:23 +0000
-Message-ID: <314489.merged.1716634043@nixpkgs.nixlore.dev>
-In-Reply-To: <314489@nixpkgs.nixlore.dev>
-References: <314489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] geoserver: 2.25.0 -> 2.25.1
+Date: Sat, 25 May 2024 10:47:47 +0000
+Message-ID: <314552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314489
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314552
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cbce886a3e006bc0354af1e822636bdbd287af9.
+Bot-based backport to `release-24.05`, triggered by a label in #314489.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314552
+base-commit: 4f6d278e7409ec788f9a667dd75a0d9fb72b9bd1

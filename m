@@ -1,62 +1,123 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnumake: do not use MAKE_CXX
-Date: Sat, 25 May 2024 23:58:49 +0000
-Message-ID: <314716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnumake: do not use MAKE_CXX
+Date: Sat, 25 May 2024 23:58:50 +0000
+Message-ID: <314716.patch.3f648e2891cf@nixpkgs.nixlore.dev>
+In-Reply-To: <314716@nixpkgs.nixlore.dev>
+References: <314716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314716/commits/3f648e2891cfc8f37086bb20248cb0bada556616
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Removes unnecessary C++ compiler reference when CXX environment variable is set to an absolute path.
-
-See also https://savannah.gnu.org/bugs/?63668
-
-**Parent PR:**
-- #314920
-
-## Motivation
-
-I’m trying to fix cross-compilation for platforms where C/C++ compiler’s `targetPrefix` is identical. It’s common to set
-```
-depsBuildBuild = [ buildPackages.stdenv.cc ];
-```
-when cross-compiling, however, cc/bintools wrapper setup hook currently sets {CC,CXX}{,_FOR_BUILD} et cetera to program name instead of absolute path. That obviously doesn’t work because only the first program from `PATH` is used (for example, this is part of the reason why static glibc doesn’t work in Nixpkgs and we have pkgsStatic use musl that has different target prefix). There are a lot of other things that start falling apart in stdenv when we set these variables to absolute paths, this is just one of them: gnumake is part of the stdenv and shouldn’t refer to the bootstrap tools.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Removes unnecessary C++ compiler reference when CXX environment variable
+is set to an absolute path.
 ---
+ .../tools/build-managers/gnumake/default.nix  |  6 +-
+ .../build-managers/gnumake/make-cxx.patch     | 64 +++++++++++++++++++
+ 2 files changed, 68 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/tools/build-managers/gnumake/make-cxx.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314716
-base-commit: 4ef32bd71b0589bf2405e030586e8e4a48a3a1cf
+diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
+index 4f6bc99fbf01..0e2619b69fdb 100644
+--- a/pkgs/development/tools/build-managers/gnumake/default.nix
++++ b/pkgs/development/tools/build-managers/gnumake/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, updateAutotoolsGnuConfigScriptsHook
++, autoreconfHook
+ , guileSupport ? false, guile
+ # avoid guile depend on bootstrap to prevent dependency cycles
+ , inBootstrap ? false
+@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+ 
+   # to update apply these patches with `git am *.patch` to https://git.savannah.gnu.org/git/make.git
+   patches = [
++    # See patch message.
++    ./make-cxx.patch
+     # Replaces /bin/sh with sh, see patch file for reasoning
+     ./0001-No-impure-bin-sh.patch
+     # Purity: don't look for library dependencies (of the form `-lfoo') in /lib
+@@ -32,7 +34,7 @@ stdenv.mkDerivation rec {
+     ./0002-remove-impure-dirs.patch
+   ];
+ 
+-  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ] ++ lib.optionals guileEnabled [ pkg-config ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = lib.optionals guileEnabled [ guile ];
+ 
+   configureFlags = lib.optional guileEnabled "--with-guile"
+diff --git a/pkgs/development/tools/build-managers/gnumake/make-cxx.patch b/pkgs/development/tools/build-managers/gnumake/make-cxx.patch
+new file mode 100644
+index 000000000000..ccb63aab93d4
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/gnumake/make-cxx.patch
+@@ -0,0 +1,64 @@
++Do not search for a C++ compiler and set MAKE_CXX.
++
++Removes unnecessary reference to C++ compiler if CXX is set to an
++absolute path. If CXX is not an absolute path, we avoid defaulting CXX
++to a compiler name that was used to build the package.
++
++Context: GNU Make defines default values for CC, CXX and other
++environment variables. For CXX, it usually defaults to g++, however,
++FreeBSD and OpenBSD no longer ship GCC as a system compiler (and use
++Clang instead). For C compiler, POSIX standardizes the name to be "cc",
++but there is no such standard for C++ compiler name. As a fix, GNU Make
++uses CXX set for build as a default (via MAKE_CXX preprocessor macro in
++the source code).
++
++We revert the change that added this behavior and set the default to c++
++or g++ that does not depend on the build platform.
++
++In stdenv, CXX environment variable is always defined and overrides the
++default value.
++
++References:
++• https://savannah.gnu.org/bugs/?63668
++• https://git.savannah.gnu.org/cgit/make.git/commit/?id=ffa28f3914ff402b3915f75e4fed86ac6fb1449d
++
++--- a/configure.ac
+++++ b/configure.ac
++@@ -37,6 +37,4 @@ AM_INIT_AUTOMAKE([1.16.1 foreign -Werror -Wall])
++ # Checks for programs.
++ AC_USE_SYSTEM_EXTENSIONS
++ AC_PROG_CC
++-AC_PROG_CXX
++-AC_DEFINE_UNQUOTED(MAKE_CXX, ["$CXX"], [Default C++ compiler.])
++
++--- a/src/default.c
+++++ b/src/default.c
++@@ -528,22 +528,15 @@ static const char *default_variables[] =
++ #ifdef GCC_IS_NATIVE
++     "CC", "gcc",
++     "OBJC", "gcc",
+++# ifdef __MSDOS__
+++    "CXX", "gpp",       /* g++ is an invalid name on MSDOS */
+++# else
+++    "CXX", "g++",
+++# endif /* __MSDOS__ */
++ #else
++     "CC", "cc",
++     "OBJC", "cc",
+++    "CXX", "c++",
++ #endif
++-#ifdef MAKE_CXX
++-    "CXX", MAKE_CXX,
++-#else
++-# ifdef GCC_IS_NATIVE
++-#  ifdef __MSDOS__
++-    "CXX", "gpp",       /* g++ is an invalid name on MSDOS */
++-#  else
++-    "CXX", "gcc",
++-#  endif /* __MSDOS__ */
++-# else
++-    "CXX", "g++",
++-# endif
++-#endif
++     /* This expands to $(CO) $(COFLAGS) $< $@ if $@ does not exist,
++        and to the empty string if $@ does exist.  */

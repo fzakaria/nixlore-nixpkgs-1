@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: 5.0.1 -> 5.0.2
-Date: Sat, 25 May 2024 03:24:31 +0000
-Message-ID: <314467.patch.5b475999055e@nixpkgs.nixlore.dev>
-In-Reply-To: <314467@nixpkgs.nixlore.dev>
-References: <314467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.uv: 0.1.45 -> 0.2.3
+Date: Sat, 25 May 2024 03:28:08 +0000
+Message-ID: <314447.r2078378252@nixpkgs.nixlore.dev>
+In-Reply-To: <314447@nixpkgs.nixlore.dev>
+References: <314447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314467/commits/5b475999055e7c2dbcc15e94da5e7dc6ffcdb70d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314447#pullrequestreview-2078378252
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 0d46fea51351..c478d24a6c8f 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -63,14 +63,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "5.0.1";
-+  version = "5.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-GKKlcNcFPXslyjE7u5t+VLOiEXY8RYjYvBNL+WjpeeY=";
-+    hash = "sha256-RaIUk+49uNc+TycC/oV+02o5EpkbP4tSSv7DsLn+WHM=";
-   };
- 
-   patches = [
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

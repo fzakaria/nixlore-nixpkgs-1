@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix intel-clc not taking disabled
-Date: Sat, 25 May 2024 12:06:51 +0000
-Message-ID: <314461.c2131233283@nixpkgs.nixlore.dev>
-In-Reply-To: <314461@nixpkgs.nixlore.dev>
-References: <314461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmo-sccp: 1.8.1 -> 1.8.2
+Date: Sat, 25 May 2024 12:12:03 +0000
+Message-ID: <314485.c2131234888@nixpkgs.nixlore.dev>
+In-Reply-To: <314485@nixpkgs.nixlore.dev>
+References: <314485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314461#issuecomment-2131233283
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314485#issuecomment-2131234888
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(To work around this downstream in an overlay, you could use `builtins.filter` to filter out Nixpkgs' intel-clc option, and then append your own.)
+See also https://github.com/NixOS/nixpkgs/pull/314383

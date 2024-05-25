@@ -1,49 +1,42 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/55] cargo-spellcheck: 0.13.2 -> 0.14.0
-Date: Sat, 25 May 2024 08:34:19 +0000
-Message-ID: <314536.patch.ff28bfcfae0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/55] cargo-public-api: 0.34.0 -> 0.34.1
+Date: Sat, 25 May 2024 08:34:20 +0000
+Message-ID: <314536.patch.d29ba53014bc@nixpkgs.nixlore.dev>
 In-Reply-To: <314536@nixpkgs.nixlore.dev>
 References: <314536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314536/commits/ff28bfcfae0fa8c940d29ccb5595318348ccf2f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314536/commits/d29ba53014bc14d6f7c3b8e07c16d40ab9c83fe4
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 181b7b139a91af2bf8d0caee736ecc8e8ea9df8b)
+(cherry picked from commit 5d1552e8a8559c504e001f153d9724494e628906)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../tools/rust/cargo-spellcheck/default.nix           | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/development/tools/rust/cargo-public-api/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-spellcheck/default.nix b/pkgs/development/tools/rust/cargo-spellcheck/default.nix
-index 0e1e06cdf342..a4e111cd3748 100644
---- a/pkgs/development/tools/rust/cargo-spellcheck/default.nix
-+++ b/pkgs/development/tools/rust/cargo-spellcheck/default.nix
-@@ -8,21 +8,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
+index 15dd4e1b93de..c3f3760b204c 100644
+--- a/pkgs/development/tools/rust/cargo-public-api/default.nix
++++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
+@@ -10,14 +10,14 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-spellcheck";
--  version = "0.13.2";
-+  version = "0.14.0";
+   pname = "cargo-public-api";
+-  version = "0.34.0";
++  version = "0.34.1";
  
-   src = fetchFromGitHub {
-     owner = "drahnr";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-PgV+sjCf4O24v0i9P7RJIcn28OWMUcPSwy+P5n8RwS4=";
-+    hash = "sha256-NrtPV2bd9BuA1nnniIcth85gJQmFGy9LHdajqmW8j4Q=";
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-xD+0eplrtrTlYYnfl1R6zIO259jP18OAp9p8eg1CqbI=";
++    hash = "sha256-fNQ4FfOaS38KGhI/hCRLdtYmb0FXkoXyJsbcT+1K6Ow=";
    };
  
--  cargoHash = "sha256-6dhM+FzuLtKtRp2mpE9nlpT+0PBcgGqvBa9vqs6Rs7s=";
--
--  postPatch = ''
--    substituteInPlace src/lib.rs \
--      --replace "#![deny(dead_code)]" "#![warn(dead_code)]"
--  '';
-+  cargoHash = "sha256-mxx4G77ldPfVorNa1LGTcA0Idwmrcl8S/ze+UUoLHhI=";
+-  cargoHash = "sha256-EjMzOilTnPSC7FYxrNBxX+sugYvPIxiCzlwQcl3VMog=";
++  cargoHash = "sha256-DwhaVn6nuy2KbXaRcIUQN6iS85ONwAbCWX+vxfa0F7U=";
  
-   nativeBuildInputs = [ rustPlatform.bindgenHook ];
+   nativeBuildInputs = [ pkg-config ];
  

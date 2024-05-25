@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: add option maxCpuCores to limit cpu-usage per backup-job
-Date: Sat, 25 May 2024 23:50:35 +0000
-Message-ID: <314668.r2079262772@nixpkgs.nixlore.dev>
-In-Reply-To: <314668@nixpkgs.nixlore.dev>
-References: <314668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.4.1 -> 4.5.0
+Date: Sat, 25 May 2024 23:52:53 +0000
+Message-ID: <314674.r2079263276@nixpkgs.nixlore.dev>
+In-Reply-To: <314674@nixpkgs.nixlore.dev>
+References: <314674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314668#pullrequestreview-2079262772
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314674#pullrequestreview-2079263276
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-There is no need for this option. Just use `rcloneConfig.GOMAXPROCS`.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

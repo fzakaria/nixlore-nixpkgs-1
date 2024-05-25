@@ -1,49 +1,63 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stalwart-mail: add openFirewall option
-Date: Sat, 25 May 2024 07:43:27 +0000
-Message-ID: <314525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/stalwart-mail: add openFirewall option
+Date: Sat, 25 May 2024 07:43:28 +0000
+Message-ID: <314525.patch.f45e645e9220@nixpkgs.nixlore.dev>
+In-Reply-To: <314525@nixpkgs.nixlore.dev>
+References: <314525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314525/commits/f45e645e922086d85dba4ceefe5107f5e24fef06
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- add option `openFirewall` which reads all ports of the `settings.server.listener` attribute set and appends it to `networking.firewall.allowedTCPPorts`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/stalwart-mail.nix | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314525
-base-commit: 3d6f225dad206c1a61d7825fd00846cbfb6c8906
+diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
+index 776243a68af5..1025788f0d84 100644
+--- a/nixos/modules/services/mail/stalwart-mail.nix
++++ b/nixos/modules/services/mail/stalwart-mail.nix
+@@ -9,12 +9,28 @@ let
+   dataDir = "/var/lib/stalwart-mail";
+   useLegacyStorage = versionOlder config.system.stateVersion "24.11";
+ 
++  parsePorts = listeners: let
++    parseAddresses = listeners: lib.flatten(lib.mapAttrsToList (name: value: value.bind) listeners);
++    splitAddress = addr: strings.splitString ":" addr;
++    extractPort = addr: strings.toInt(builtins.foldl' (a: b: b) "" (splitAddress addr));
++  in
++    builtins.map(address: extractPort address) (parseAddresses listeners);
++
+ in {
+   options.services.stalwart-mail = {
+     enable = mkEnableOption "the Stalwart all-in-one email server";
+ 
+     package = mkPackageOption pkgs "stalwart-mail" { };
+ 
++    openFirewall = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether to open TCP firewall ports, which are specified in
++        {option}`services.stalwart-mail.settings.listener` on all interfaces.
++      '';
++    };
++
+     settings = mkOption {
+       inherit (configFormat) type;
+       default = { };
+@@ -138,6 +154,11 @@ in {
+ 
+     # Make admin commands available in the shell
+     environment.systemPackages = [ cfg.package ];
++
++    networking.firewall = mkIf (cfg.openFirewall
++      && (builtins.hasAttr "listener" cfg.settings.server)) {
++      allowedTCPPorts = parsePorts cfg.settings.server.listener;
++    };
+   };
+ 
+   meta = {

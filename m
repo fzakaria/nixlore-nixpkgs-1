@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.6.7 -> 1.6.8
-Date: Sat, 25 May 2024 16:00:40 +0000
-Message-ID: <314638.patch.ac1c0d7a5220@nixpkgs.nixlore.dev>
-In-Reply-To: <314638@nixpkgs.nixlore.dev>
-References: <314638@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_prisma-engines_5.12.1_=E2=86=92_5.14.0?=
+Date: Sat, 25 May 2024 16:06:11 +0000
+Message-ID: <314615.c2131318767@nixpkgs.nixlore.dev>
+In-Reply-To: <314615@nixpkgs.nixlore.dev>
+References: <314615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314638/commits/ac1c0d7a5220b3eb811a368e6dd8c0ecb6bfaebb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314615#issuecomment-2131318767
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I see, thanks for the info.
 
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index 50d3c984cf21..7391ea07d061 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.6.7";
-+  version = "1.6.8";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-BMWcLEoqX8uHXazitOuzon5Sef3xMQ0b6Lk0IiVGFP8=";
-+    hash = "sha256-VCAoY5bn5hsO+hkPtphDB0keFVsrowtFHivrpnTIcNo=";
-   };
- 
--  cargoHash = "sha256-nAp2wySQ8u9lgixE9M6ri/Mk4BUBBe3CLHnqUv+mdxk=";
-+  cargoHash = "sha256-OQ7l7lqDISH21eZ5JGLdE8+cysptVTv5+EZ3PkMs9vg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+For now I'm using this awesome flake: https://github.com/VanCoding/nix-prisma-utils, it's a real life-saver. It fetches the pre-built binaries from upstream that matches with your `package-lock.json` and patches them for Nix. The only downside is that you need to manually update the hashes.

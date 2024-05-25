@@ -1,15 +1,19 @@
-From: "ipoupaille" <ipoupaille@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rtl8814au does not compile with kernel 6.8
-Date: Sat, 25 May 2024 08:18:33 +0000
-Message-ID: <297530.closed.1716625113@nixpkgs.nixlore.dev>
-In-Reply-To: <297530@nixpkgs.nixlore.dev>
-References: <297530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-sysusers: make uid/gid allocation stable
+Date: Sat, 25 May 2024 23:48:28 +0000
+Message-ID: <297250.r2079261585@nixpkgs.nixlore.dev>
+In-Reply-To: <297250@nixpkgs.nixlore.dev>
+References: <297250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297530
-X-GitHub-Login: ipoupaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297250#pullrequestreview-2079261585
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+This looks good to me. @NickCao anything left to do for this?
+
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>

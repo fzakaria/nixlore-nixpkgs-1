@@ -1,39 +1,54 @@
 From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hyprwayland-scanner: 0.3.8 -> 0.3.4
-Date: Sat, 25 May 2024 07:13:57 +0000
-Message-ID: <314522.patch.4bf94f8ad8ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hyprland: 0.40.0-unstable-2024-05-12 -> 0.40.0-unstable-2024-05-05
+Date: Sat, 25 May 2024 07:13:58 +0000
+Message-ID: <314522.patch.a12dac416c15@nixpkgs.nixlore.dev>
 In-Reply-To: <314522@nixpkgs.nixlore.dev>
 References: <314522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314522/commits/4bf94f8ad8ba43574376edc019a3f3f18697726a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314522/commits/a12dac416c15a5f9116502bd313726566fc1b123
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7185b4755708a7b253f13a8fbe256e14f26be9d0)
+(cherry picked from commit 7c60f015be81a848bf1eaa5353327098c53644c2)
 ---
- pkgs/by-name/hy/hyprwayland-scanner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../window-managers/hyprwm/hyprland/default.nix       | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprwayland-scanner/package.nix b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
-index 8a67503d804b..7dc783d82ab8 100644
---- a/pkgs/by-name/hy/hyprwayland-scanner/package.nix
-+++ b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
-@@ -8,13 +8,13 @@
- }:
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
+index 6a2721b8dab9..decfd5d3cd03 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
+@@ -53,26 +53,23 @@ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been remov
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprwayland-scanner";
--  version = "0.3.8";
-+  version = "0.3.4";
+   pname = "hyprland" + lib.optionalString debug "-debug";
+-  version = "0.40.0-unstable-2024-05-12";
++  version = "0.40.0-unstable-2024-05-05";
  
    src = fetchFromGitHub {
      owner = "hyprwm";
-     repo = "hyprwayland-scanner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/DwglRvj4XF4ECdNtrCIbthleszAZBwOiXG5A6r0K/c=";
-+    hash = "sha256-D0pg+ZRwrt4lavZ97Ca8clsgbPA3duLj8iEM7riaIFY=";
+     repo = finalAttrs.pname;
+     fetchSubmodules = true;
+-    rev = "2ccd45a84475fab46c6fecd2fe226d3173104743";
+-    hash = "sha256-nBCQuRl4sS/G/OUS+txeelFShBEgSk2OrN6kBYMHuOg=";
++    rev = "f15513309b24790099d42974274eb23f66f7c985";
++    hash = "sha256-zKOfgXPTlRqCR+EME4qjN9rgAnC3viI5KWx10dhKszw=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
+     # Fix hardcoded paths to /usr installation
+     sed -i "s#/usr#$out#" src/render/OpenGL.cpp
+-
+-    # Remove extra @PREFIX@ to fix pkg-config paths
+-    sed -i "s#@PREFIX@/##g" hyprland.pc.in
+   '';
+ 
+   # used by version.sh
+-  DATE = "2024-05-12";
++  DATE = "2024-05-05";
+   HASH = finalAttrs.src.rev;
+ 
+   depsBuildBuild = [

@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adopt some Lua packages
-Date: Mon, 13 May 2024 10:50:01 +0000
-Message-ID: <288665.c2107254312@nixpkgs.nixlore.dev>
-In-Reply-To: <288665@nixpkgs.nixlore.dev>
-References: <288665@nixpkgs.nixlore.dev>
+Subject: Re: buildBazelPackage: fetchAttrs: ${name}-deps.tar.gz is platform-dependent
+Date: Sat, 25 May 2024 11:57:23 +0000
+Message-ID: <289016.c2131229865@nixpkgs.nixlore.dev>
+In-Reply-To: <289016@nixpkgs.nixlore.dev>
+References: <289016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288665#issuecomment-2107254312
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289016#issuecomment-2131229865
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alerque That's very welcome. Could you rebase please ? There has been 2 recent bumps. Do you still want to bump the versions ? If not maybe run more tests in the packages ^^ ?!
+I think with bzlmod we can integrate bazel packages into nixpkgs in a way that is closer to other package managers. I'm not sure how long it will take for large projects like tensorflow to adopt it: https://github.com/tensorflow/tensorflow/issues/62598.

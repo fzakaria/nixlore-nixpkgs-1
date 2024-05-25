@@ -1,44 +1,89 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] formats: Set `preferLocalBuild` and `allowSubstitutes`
-Date: Sat, 25 May 2024 17:42:15 +0000
-Message-ID: <314653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] formats: Set `preferLocalBuild` in `generate` builders
+Date: Sat, 25 May 2024 17:42:16 +0000
+Message-ID: <314653.patch.3fa359407eb8@nixpkgs.nixlore.dev>
+In-Reply-To: <314653@nixpkgs.nixlore.dev>
+References: <314653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314653/commits/3fa359407eb8a5ade31efbdffacd90b478184a5c
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- `formats`: Ensure all builders set `preferLocalBuild`
-  Otherwise, the overhead of distributed builds is spent on many trivial format conversions.
-- `formats.javaProperties`: Don't set `!allowSubstitutes`
-  The `generate` builder was using [`runCommandLocal`], which prevents fetching an already-built version from a remote substituter/cache.
-
-[`runCommandLocal`]: https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-runCommandLocal
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - `pkgs-lib.tests.{formats, java-properties}`
-- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Otherwise, remote builds are used for trivial format conversions.
 ---
+ pkgs/pkgs-lib/formats.nix                   | 5 +++++
+ pkgs/pkgs-lib/formats/hocon/default.nix     | 1 +
+ pkgs/pkgs-lib/formats/libconfig/default.nix | 1 +
+ 3 files changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314653
-base-commit: 3e280884c0b0e8222ec6b05a99db01505964e1c3
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index 7cc0bf4f4e50..8fc808b2646f 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -65,6 +65,7 @@ rec {
+       nativeBuildInputs = [ jq ];
+       value = builtins.toJSON value;
+       passAsFile = [ "value" ];
++      preferLocalBuild = true;
+     } ''
+       jq . "$valuePath"> $out
+     '') {};
+@@ -77,6 +78,7 @@ rec {
+       nativeBuildInputs = [ remarshal ];
+       value = builtins.toJSON value;
+       passAsFile = [ "value" ];
++      preferLocalBuild = true;
+     } ''
+       json2yaml "$valuePath" "$out"
+     '') {};
+@@ -270,6 +272,7 @@ rec {
+       nativeBuildInputs = [ remarshal ];
+       value = builtins.toJSON value;
+       passAsFile = [ "value" ];
++      preferLocalBuild = true;
+     } ''
+       json2toml "$valuePath" "$out"
+     '') {};
+@@ -467,6 +470,7 @@ rec {
+           value = toConf value;
+           passAsFile = [ "value" ];
+           nativeBuildInputs = [ elixir ];
++          preferLocalBuild = true;
+         } ''
+         cp "$valuePath" "$out"
+         mix format "$out"
+@@ -501,6 +505,7 @@ rec {
+                 print(f"{key} = {repr(value)}")
+       '';
+       passAsFile = [ "value" "pythonGen" ];
++      preferLocalBuild = true;
+     } ''
+       cat "$valuePath"
+       python3 "$pythonGenPath" > $out
+diff --git a/pkgs/pkgs-lib/formats/hocon/default.nix b/pkgs/pkgs-lib/formats/hocon/default.nix
+index 0ae9c569ed2b..d7ff1e85bda6 100644
+--- a/pkgs/pkgs-lib/formats/hocon/default.nix
++++ b/pkgs/pkgs-lib/formats/hocon/default.nix
+@@ -153,6 +153,7 @@ in
+           inherit name;
+ 
+           dontUnpack = true;
++          preferLocalBuild = true;
+ 
+           json = builtins.toJSON finalValue;
+           passAsFile = [ "json" ];
+diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
+index 7433a7285353..5687ab8c0057 100644
+--- a/pkgs/pkgs-lib/formats/libconfig/default.nix
++++ b/pkgs/pkgs-lib/formats/libconfig/default.nix
+@@ -85,6 +85,7 @@ in
+           inherit name;
+ 
+           dontUnpack = true;
++          preferLocalBuild = true;
+ 
+           json = builtins.toJSON value;
+           passAsFile = [ "json" ];

@@ -1,49 +1,73 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] croc: 9.6.16 -> 10.0.5
-Date: Sat, 25 May 2024 06:12:33 +0000
-Message-ID: <314508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] croc: 9.6.16 -> 10.0.5
+Date: Sat, 25 May 2024 06:12:34 +0000
+Message-ID: <314508.patch.6f8ce597d0d5@nixpkgs.nixlore.dev>
+In-Reply-To: <314508@nixpkgs.nixlore.dev>
+References: <314508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314508/commits/6f8ce597d0d5308af43661cda1ed84d8c80a9007
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/schollz/croc/releases/tag/v10.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/croc/default.nix          | 5 +++--
+ pkgs/tools/networking/croc/test-local-relay.nix | 7 ++++++-
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314508
-base-commit: bc2096e268463df94cbec87e22cc76882c7cdaac
+diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
+index 6772ccb750f1..36d92d275b7d 100644
+--- a/pkgs/tools/networking/croc/default.nix
++++ b/pkgs/tools/networking/croc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "croc";
+-  version = "9.6.16";
++  version = "10.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "schollz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-rAOWiu0f9f1v1oD5HI/kl1knoHkU2LgS3D2qsdd98y4=";
++    hash = "sha256-JrlNvfOxoOhvsjaRacGLZAc4r9HG69UdjFjb3GnSnW0=";
+   };
+ 
+   vendorHash = "sha256-SxdN1IyQd/DLI8ZXyCWsW3JLi4dlGSvpr+ub/Oqkw70=";
+@@ -20,6 +20,7 @@ buildGoModule rec {
+       local-relay = callPackage ./test-local-relay.nix { };
+     };
+   };
++
+   meta = with lib; {
+     description = "Easily and securely send things from one computer to another";
+     longDescription = ''
+diff --git a/pkgs/tools/networking/croc/test-local-relay.nix b/pkgs/tools/networking/croc/test-local-relay.nix
+index a3aa0f3c966d..90d335885e7f 100644
+--- a/pkgs/tools/networking/croc/test-local-relay.nix
++++ b/pkgs/tools/networking/croc/test-local-relay.nix
+@@ -6,15 +6,20 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ croc ];
+ 
+   buildCommand = ''
+-    HOME=$(mktemp -d)
++    HOME="$(mktemp -d)"
+     # start a local relay
+     croc relay --ports 11111,11112 &
++
++    export CROC_SECRET="sN3nx4hGLeihmn8G"
++
+     # start sender in background
+     MSG="See you later, alligator!"
+     croc --relay localhost:11111 send --code correct-horse-battery-staple --text "$MSG" &
++
+     # wait for things to settle
+     sleep 1
+     MSG2=$(croc --relay localhost:11111 --yes correct-horse-battery-staple)
++
+     # compare
+     [ "$MSG" = "$MSG2" ] && touch $out
+   '';

@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.hahomematic: 2024.4.12 -> 2024.5.6
-Date: Sat, 25 May 2024 07:56:23 +0000
-Message-ID: <310177.c2131107128@nixpkgs.nixlore.dev>
-In-Reply-To: <310177@nixpkgs.nixlore.dev>
-References: <310177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deterministic-uname: overridable platform
+Date: Sat, 25 May 2024 20:36:03 +0000
+Message-ID: <310385.r2079141661@nixpkgs.nixlore.dev>
+In-Reply-To: <310385@nixpkgs.nixlore.dev>
+References: <310385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310177#issuecomment-2131107128
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310385#pullrequestreview-2079141661
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant-custom-components.homematicip_local
-- python312Packages.hahomematic
-- python312Packages.hahomematic.dist
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>

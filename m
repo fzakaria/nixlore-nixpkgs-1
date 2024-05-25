@@ -1,30 +1,51 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xgboost: mark as broken when building with CUDA pre-11.4
-Date: Sat, 25 May 2024 23:09:49 +0000
-Message-ID: <314711.patch.30aa294e02dc@nixpkgs.nixlore.dev>
-In-Reply-To: <314711@nixpkgs.nixlore.dev>
-References: <314711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv3: don't build with CUDA newer than 11
+Date: Sat, 25 May 2024 23:11:05 +0000
+Message-ID: <314712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314711/commits/30aa294e02dcdbf419a4ff6014ec109aec97dfbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314712
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xgboost/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/xgboost/default.nix b/pkgs/development/libraries/xgboost/default.nix
-index b48e42394f39..ecb90117b6fe 100644
---- a/pkgs/development/libraries/xgboost/default.nix
-+++ b/pkgs/development/libraries/xgboost/default.nix
-@@ -142,6 +142,7 @@ effectiveStdenv.mkDerivation rec {
-     description =
-       "Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library";
-     homepage = "https://github.com/dmlc/xgboost";
-+    broken = cudaSupport && cudaPackages.cudaOlder "11.4";
-     license = licenses.asl20;
-     mainProgram = "xgboost";
-     platforms = platforms.unix;
+Due to API changes in CUDA 12, OpenCV 3 won't build. This PR pins the version of CUDA used to 11 (right now 11.8), the latest supported.
+
+Build failure: https://gist.github.com/ConnorBaker/67fc717d5120b6930405e20c056cddfc
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314712
+base-commit: 0b9eaec76913d4633fca6e554add6b601edc84d1

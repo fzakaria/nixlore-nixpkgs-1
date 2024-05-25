@@ -1,27 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kube-state-metrics: init at 2.12.0
-Date: Sat, 25 May 2024 17:43:35 +0000
-Message-ID: <314208.rc1614789924@nixpkgs.nixlore.dev>
-In-Reply-To: <314208.patch.e20a245c698e@nixpkgs.nixlore.dev>
-References: <314208@nixpkgs.nixlore.dev> <314208.patch.e20a245c698e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-24.05] ghostscript: 10.02.1 -> 10.03.1
+Date: Sat, 25 May 2024 17:49:45 +0000
+Message-ID: <314266.c2131373393@nixpkgs.nixlore.dev>
+In-Reply-To: <314266@nixpkgs.nixlore.dev>
+References: <314266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208#discussion_r1614789924
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314266#issuecomment-2131373393
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kube-state-metrics/package.nix b/pkgs/by-name/ku/kube-state-metrics/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-EBSlufgzT4zgxTO5B0/RHHJJ2GgtU3U9ypd1QjC3knE=";
-> +  };
-> +
-> +  excludedPackages = [ "./tools" ];
-> +
-> +  preCheck = ''
-> +    rm -r tests/e2e
-
-Could you do `doCheck = false;` instead if there are no other tests (had a short look) or open an issue to provide a command to run only the not e2e-tests and change the command in checkPhase to that if solved upstream?
+Cherry-picked to release-24.05 for testing, built `passthru.tests` on macos 12 x86_64 & nixos x86_64 successfully.

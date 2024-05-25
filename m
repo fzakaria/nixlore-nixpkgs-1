@@ -1,27 +1,25 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
-Date: Sat, 25 May 2024 19:21:04 +0000
-Message-ID: <311198.rc1614829725@nixpkgs.nixlore.dev>
-In-Reply-To: <311198.rc1614790510@nixpkgs.nixlore.dev>
-References: <311198@nixpkgs.nixlore.dev> <311198.rc1614790510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Python package fixes
+Date: Sat, 25 May 2024 22:34:27 +0000
+Message-ID: <311156.rc1614915864@nixpkgs.nixlore.dev>
+In-Reply-To: <311156.rc1600072171@nixpkgs.nixlore.dev>
+References: <311156@nixpkgs.nixlore.dev> <311156.rc1600072171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1614829725
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311156#discussion_r1614915864
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bsddb3/default.nix b/pkgs/development/python-modules/bsddb3/default.nix
-> @@ -31,7 +39,13 @@ buildPythonPackage rec {
-> [...]
->    #setupPyBuildFlags = [ "--berkeley-db=${pkgs.db}" ];
-> +
->    # We can also use a variable
-> +  # See : https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1597746759
-> +  env = {
-> +    BERKELEYDB_INCDIR = "${lib.getDev pkgs.db}/include";
-> +    BERKELEYDB_LIBDIR = "${lib.getLib pkgs.db}/lib";
-> +  };
+> diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
+> @@ -11,8 +11,8 @@ buildPythonPackage rec {
+>    version = lib.getVersion capstone;
+>    format = "setuptools";
+>  
+> -  # distutils usage
+> -  disabled = pythonAtLeast "3.12";
+> +  # Remove distutils usage when > 3.12 as 3.12 removes distutils.
+> +  patches = if (pythonAtLeast "3.12") then [ ./remove-distutils.patch ] else [];
 
-I think you should remove it, but you don't need to create another PR, it's not that important
+Removed the condition, and submitted upstream as https://github.com/capstone-engine/capstone/pull/2369

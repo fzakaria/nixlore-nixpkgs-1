@@ -1,41 +1,17 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmdpack: refactor build/installPhase, fix cross compilation
-Date: Sat, 25 May 2024 15:00:59 +0000
-Message-ID: <314620.patch.e6aa049fa825@nixpkgs.nixlore.dev>
-In-Reply-To: <314620@nixpkgs.nixlore.dev>
-References: <314620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_prisma-engines_5.12.1_=E2=86=92_5.14.0?=
+Date: Sat, 25 May 2024 15:01:02 +0000
+Message-ID: <314615.c2131302972@nixpkgs.nixlore.dev>
+In-Reply-To: <314615@nixpkgs.nixlore.dev>
+References: <314615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314620/commits/e6aa049fa825309bc18cdfd359d433434d91fb56
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314615#issuecomment-2131302972
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cmdpack/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+I can open a PR to update it but be aware that it will likely be rejected as it is or will take a while to merge. Updating the engines and Prisma CLI must happen in lockstep, and while the former is easy and uncontroversial, the latter is problematic and has been stalling the regular updates for quite some time already.
 
-diff --git a/pkgs/tools/misc/cmdpack/default.nix b/pkgs/tools/misc/cmdpack/default.nix
-index 0fe2c75d1ea0..22402098e6cd 100644
---- a/pkgs/tools/misc/cmdpack/default.nix
-+++ b/pkgs/tools/misc/cmdpack/default.nix
-@@ -13,7 +13,7 @@ let
-     buildPhase = ''
-       runHook preBuild
- 
--      gcc -o ${pname} src/${pname}.c
-+      $CC -o "$pname" "src/$pname.c"
- 
-       runHook postBuild
-     '';
-@@ -21,8 +21,7 @@ let
-     installPhase = ''
-       runHook preInstall
- 
--      mkdir -p $out/bin
--      cp ${pname} $out/bin
-+      install -Dm555 -t "$out/bin" "$pname"
- 
-       runHook postInstall
-     '';
+There's a consensus that `nodePackages` are being phased out and new and updated packages need to be moved out of there and be built with `buildNpmPackage`, which doesn't quite work for Prisma because of pnpm. I'm yet to try throwing out the pnpm lockfile and installing the dependencies with npm, as it was suggested the last time (and as other pnpm based projects are currently being built in nixpkgs), and I'm even not as opposed to this idea anymore as previously: the CLI actually has a pretty high chance of working with the wrong versions of dependencies (I wouldn't trust the client though). That said, I suspect further problems down the road given the complex build process of Prisma's TS codebase. Any help would be appreciated.

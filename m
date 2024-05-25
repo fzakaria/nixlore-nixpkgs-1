@@ -1,37 +1,56 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/24]_gnome.gnome-maps:_46.10_=E2=86=92_46.11?=
-Date: Sat, 25 May 2024 21:08:41 +0000
-Message-ID: <314678.patch.c130d93c68ae@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/24]_gnome.gnome-software:_46.1_=E2=86=92_46.2?=
+Date: Sat, 25 May 2024 21:08:42 +0000
+Message-ID: <314678.patch.15024190f568@nixpkgs.nixlore.dev>
 In-Reply-To: <314678@nixpkgs.nixlore.dev>
 References: <314678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314678/commits/c130d93c68aee5e2373826ef5f45035d53342cde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314678/commits/15024190f5681e7c9d08d6ddd019dc8e882f07ed
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/v46.10...v46.11
+https://gitlab.gnome.org/GNOME/gnome-software/-/compare/46.1...46.2
 ---
- pkgs/desktops/gnome/apps/gnome-maps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/core/gnome-software/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-maps/default.nix b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-index 99815109624c..074c40e691f9 100644
---- a/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-@@ -29,11 +29,11 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-software/default.nix b/pkgs/desktops/gnome/core/gnome-software/default.nix
+index 43adcd092ffb..bca1ea13b5e3 100644
+--- a/pkgs/desktops/gnome/core/gnome-software/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-software/default.nix
+@@ -43,13 +43,13 @@ let
+   withFwupd = stdenv.hostPlatform.isx86;
+ in
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-maps";
--  version = "46.10";
-+  version = "46.11";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-software";
+-  version = "46.1";
++  version = "46.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
--    hash = "sha256-XyXul6DC/t+E8M8DkrTvi+GT4/bOJfl1RntvzsBUIa8=";
-+    hash = "sha256-lAtBuXQLCBMyXjkWdYcWz4+g7k4MkZHyYM7AbZITWDU=";
+-    url = "mirror://gnome/sources/gnome-software/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-tu63iRAN6UtQ6+Lnfxaya+TC2xVImQXxmNBgxCXhkHY=";
++    url = "mirror://gnome/sources/gnome-software/${lib.versions.major finalAttrs.version}/gnome-software-${finalAttrs.version}.tar.xz";
++    hash = "sha256-5wDLood2T14iVVFOMS4WBVD9v3pdP+FjWLtve2cyuXQ=";
    };
  
-   doCheck = !stdenv.isDarwin;
+   patches = [
+@@ -110,7 +110,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "gnome-software";
+       attrPath = "gnome.gnome-software";
+     };
+   };
+@@ -123,4 +123,4 @@ stdenv.mkDerivation rec {
+     maintainers = teams.gnome.members;
+     platforms = platforms.linux;
+   };
+-}
++})

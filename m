@@ -1,17 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: use uinstall for all arm architectures
-Date: Sat, 25 May 2024 15:17:05 +0000
-Message-ID: <314622.r2079049764@nixpkgs.nixlore.dev>
-In-Reply-To: <314622@nixpkgs.nixlore.dev>
-References: <314622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] discord: 0.0.53 -> 0.0.54
+Date: Sat, 25 May 2024 15:22:40 +0000
+Message-ID: <314628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314622#pullrequestreview-2079049764
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314628
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #312064.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314628
+base-commit: e75ec0ef8694d60b262c9ebf93ff28a88306de90

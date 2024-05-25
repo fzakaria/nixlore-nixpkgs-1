@@ -1,30 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hellmaker: init 0-unstable-2023-03-18
-Date: Sat, 25 May 2024 14:15:03 +0000
-Message-ID: <314583.rc1614695279@nixpkgs.nixlore.dev>
-In-Reply-To: <314583.patch.c5916c86e95a@nixpkgs.nixlore.dev>
-References: <314583@nixpkgs.nixlore.dev> <314583.patch.c5916c86e95a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.toml-edit: unbreak on darwin
+Date: Sat, 25 May 2024 14:22:36 +0000
+Message-ID: <314576.merged.1716646956@nixpkgs.nixlore.dev>
+In-Reply-To: <314576@nixpkgs.nixlore.dev>
+References: <314576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314583#discussion_r1614695279
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314576
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/hellmaker/package.nix b/pkgs/by-name/he/hellmaker/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +, stdenv
-> +, fetchFromGitHub
-> +, python3
-> +, makeWrapper
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "hell-maker";
-
-```suggestion
-  pname = "hellmaker";
-```
-This needs to be equal to top-level name. In this case `hellmaker`.
+Merged into master as 2c6795d6b750abcc4a1f5acf2841149a2b48f030.

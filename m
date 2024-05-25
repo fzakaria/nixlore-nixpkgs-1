@@ -1,23 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Sat, 25 May 2024 14:10:25 +0000
-Message-ID: <313539.rc1614693295@nixpkgs.nixlore.dev>
-In-Reply-To: <313539.rc1614485730@nixpkgs.nixlore.dev>
-References: <313539@nixpkgs.nixlore.dev> <313539.rc1614485730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libnbd: init at 1.18.2
+Date: Sat, 25 May 2024 14:32:24 +0000
+Message-ID: <313358.rc1614706250@nixpkgs.nixlore.dev>
+In-Reply-To: <313358.rc1613296469@nixpkgs.nixlore.dev>
+References: <313358@nixpkgs.nixlore.dev> <313358.rc1613296469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#discussion_r1614693295
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313358#discussion_r1614706250
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -82,6 +86,13 @@ let
->        isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
->        # Derived meta-data
->        useLLVM = final.isFreeBSD;
-> +      cpuModel = let
-> +        name = if args ? cpuModel then args.cpuModel else "generic";
+> diff --git a/pkgs/development/libraries/libnbd/default.nix b/pkgs/development/libraries/libnbd/default.nix
+> @@ -4,6 +4,7 @@
+>  , bash-completion
+>  , pkg-config
+>  , perl
+> +, withPython ? true, python3
 
-Done
+That being said, a better name for this variable would be ~~`buildPythonModule`~~ `buildPythonBindings`  instead of `withPython`.
+
+```suggestion
+, buildPythonBindings ? false
+, python3
+```

@@ -1,51 +1,54 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flyctl: 0.2.55 -> 0.2.58
-Date: Sat, 25 May 2024 00:19:22 +0000
-Message-ID: <314437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flyctl: 0.2.55 -> 0.2.58
+Date: Sat, 25 May 2024 00:19:23 +0000
+Message-ID: <314437.patch.a3a2b3a004a3@nixpkgs.nixlore.dev>
+In-Reply-To: <314437@nixpkgs.nixlore.dev>
+References: <314437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314437/commits/a3a2b3a004a3afa5d56295b5d09365a04fce3afc
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumps flyctl to the latest version.
-
-[flyctl#3561](https://github.com/superfly/flyctl/pull/3561) also fixes the issue we had with a failing test, so skipping that is no longer necessary.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/flyctl/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314437
-base-commit: 0c770bd8b2bf99d440626f5c71015e9042922ae7
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index d085da78de3c..6ff332b5a5cd 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.2.55";
++  version = "0.2.58";
+ 
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-yCRaF600UrDmazsgTRp/grWtkULeSQedE5m69K6h/4Q=";
++    hash = "sha256-aXiBDPl/x/xeu+fNrxs+JejVtSZu8KZKbrSetJj4/Pk=";
+   };
+ 
+-  vendorHash = "sha256-1hlWyr41t8J4naN5QbEtfCv3npe/kvMH5NKKaxYvLYk=";
++  vendorHash = "sha256-NmogEh3xWQ/opMm9UarpfuH3MJzJ9+qb0KX/O+i/pcA=";
+ 
+   subPackages = [ "." ];
+ 
+@@ -34,11 +34,6 @@ buildGoModule rec {
+     HOME=$(mktemp -d)
+   '';
+ 
+-  checkFlags = [
+-    # these tests require network
+-    "-skip=TestToTestMachineConfig"
+-  ];
+-
+   # We override checkPhase to be able to test ./... while using subPackages
+   checkPhase = ''
+     runHook preCheck

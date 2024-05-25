@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bearer: 1.43.5 -> 1.43.6
-Date: Sat, 25 May 2024 12:48:05 +0000
-Message-ID: <314345.merged.1716641285@nixpkgs.nixlore.dev>
-In-Reply-To: <314345@nixpkgs.nixlore.dev>
-References: <314345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayatana-indicator-messages: 23.10.0 -> 24.5.0
+Date: Sat, 25 May 2024 12:49:05 +0000
+Message-ID: <314343.c2131244183@nixpkgs.nixlore.dev>
+In-Reply-To: <314343@nixpkgs.nixlore.dev>
+References: <314343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314343#issuecomment-2131244183
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a44514a1227ee12947a55a569c24da3aedaf5e85.
+> VM tests are expected to fail until #314043 (or a new GLib release that fixes this) is merged, so LGTM.
+
+What about the lomiri build failures?

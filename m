@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 125.0.6422.76 -> 125.0.6422.112
-Date: Sat, 25 May 2024 06:48:09 +0000
-Message-ID: <314505.c2130950930@nixpkgs.nixlore.dev>
-In-Reply-To: <314505@nixpkgs.nixlore.dev>
-References: <314505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] knot-resolver: add luaPackages.psl
+Date: Sat, 25 May 2024 06:48:41 +0000
+Message-ID: <314514.merged.1716619721@nixpkgs.nixlore.dev>
+In-Reply-To: <314514@nixpkgs.nixlore.dev>
+References: <314514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314505#issuecomment-2130950930
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314514
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+Merged into release-24.05 as e10170a344edc6ff3c1509476683ac6735c46558.

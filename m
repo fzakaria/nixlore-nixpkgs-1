@@ -1,36 +1,49 @@
 From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/55] cargo-spellcheck: fix build
-Date: Sat, 25 May 2024 08:34:18 +0000
-Message-ID: <314536.patch.11fdfda1a3e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/55] cargo-spellcheck: 0.13.2 -> 0.14.0
+Date: Sat, 25 May 2024 08:34:19 +0000
+Message-ID: <314536.patch.ff28bfcfae0f@nixpkgs.nixlore.dev>
 In-Reply-To: <314536@nixpkgs.nixlore.dev>
 References: <314536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314536/commits/11fdfda1a3e096428853e025070dbc6ecf6a8fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314536/commits/ff28bfcfae0fa8c940d29ccb5595318348ccf2f5
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f22430b657f73a8be8eb933bee08ca3d19b03ed9)
+(cherry picked from commit 181b7b139a91af2bf8d0caee736ecc8e8ea9df8b)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-spellcheck/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../tools/rust/cargo-spellcheck/default.nix           | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/tools/rust/cargo-spellcheck/default.nix b/pkgs/development/tools/rust/cargo-spellcheck/default.nix
-index 374517aeef2d..0e1e06cdf342 100644
+index 0e1e06cdf342..a4e111cd3748 100644
 --- a/pkgs/development/tools/rust/cargo-spellcheck/default.nix
 +++ b/pkgs/development/tools/rust/cargo-spellcheck/default.nix
-@@ -19,6 +19,11 @@ rustPlatform.buildRustPackage rec {
+@@ -8,21 +8,16 @@
  
-   cargoHash = "sha256-6dhM+FzuLtKtRp2mpE9nlpT+0PBcgGqvBa9vqs6Rs7s=";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-spellcheck";
+-  version = "0.13.2";
++  version = "0.14.0";
  
-+  postPatch = ''
-+    substituteInPlace src/lib.rs \
-+      --replace "#![deny(dead_code)]" "#![warn(dead_code)]"
-+  '';
-+
+   src = fetchFromGitHub {
+     owner = "drahnr";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-PgV+sjCf4O24v0i9P7RJIcn28OWMUcPSwy+P5n8RwS4=";
++    hash = "sha256-NrtPV2bd9BuA1nnniIcth85gJQmFGy9LHdajqmW8j4Q=";
+   };
+ 
+-  cargoHash = "sha256-6dhM+FzuLtKtRp2mpE9nlpT+0PBcgGqvBa9vqs6Rs7s=";
+-
+-  postPatch = ''
+-    substituteInPlace src/lib.rs \
+-      --replace "#![deny(dead_code)]" "#![warn(dead_code)]"
+-  '';
++  cargoHash = "sha256-mxx4G77ldPfVorNa1LGTcA0Idwmrcl8S/ze+UUoLHhI=";
+ 
    nativeBuildInputs = [ rustPlatform.bindgenHook ];
  
-   buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];

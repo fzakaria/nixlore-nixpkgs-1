@@ -1,84 +1,50 @@
-From: "AlexChalk" <AlexChalk@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.mullvad-vpn wipes out all network access
-Date: Sat, 25 May 2024 22:26:49 +0000
-Message-ID: <314694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xdg/portal: Fix typo
+Date: Sat, 25 May 2024 22:26:52 +0000
+Message-ID: <314695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314694
-X-GitHub-Login: AlexChalk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314695
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+There was a typo that misspelled /etc/ as /etx/
 
-After a recent update (~10am May 25th EST) on nixos-unstable channel, `services.mullvad-vpn` makes it impossible to connect to a network. 
+## Description of changes
+There was a typo that misspelled /etc/ as /etx/ this commit just fixes that
 
-Connections via wifi, ethernet, and bluetooth all display as `full` connectivity in nmcli, but no hostnames or ip addresses resolve, in any application. Rolling backing to a prior build does not fix the the problem.
+## Things done
 
-To get internet back (thank you to https://unix.stackexchange.com/a/719780):
-- Hit `e` on the bootloader menu.
-- Hit `Ctrl+e` (to go to end of prompt) and type ` rescue` (with space).
-- Enter sudo password when prompted.
-- Run `systemctl start network-online.target`.
-- Edit `/etc/nixos/configuration.nix` and comment out `services.mullvad-vpn`.
-- `nixos-rebuild switch`
-- Reboot
-
-### Steps To Reproduce
-
-**n.b. This is not fun to rollback** (see above, the typical way via the bootloader doesn't work), so maybe don't do this on your primary system.
-
-Steps to reproduce the behavior:
-1. Make sure `sudo nix-channel --list` includes `nixos https://nixos.org/channels/nixos-unstable`
-2. `sudo nix-channel --update`
-3. Add to `configuration.nix`:
-```nix
-services.mullvad-vpn = {
-  enable = true;
-  package = pkgs.mullvad-vpn;
-};
-```
-4. `sudo nixos-rebuild switch`.
-5. Your network access should be gone.
-
-### Expected behavior
-`services.mullvad-vpn` does not disable network access. 
-
-### Additional context
-
-[mullvad-vpn.nix](https://github.com/NixOS/nixpkgs/blob/bfb7a882678e518398ce9a31a881538679f6f092/nixos/modules/services/networking/mullvad-vpn.nix) has not been updated recently, and it wasn't causing the issue for me as recently as May 23rd. 
-
-The timing for this PR is a closer match, so it could have introduced the issue: https://github.com/NixOS/nixpkgs/pull/312499. A reviewer mentions they didn't test it as a daemon, and it's probably the daemon that breaks things (as I lost internet without using the gui or cli).
-
-However, this doesn't explain why booting into an older system generation didn't fix the problem. I wondered if maybe `mullvad-daemon` self-updates once installed (similar to `dropboxd`), which would decouple the app version from nixos generations, but the timing for the most recent release doesn't match: https://github.com/mullvad/mullvadvpn-app/releases. However, this could be an explanation if there's a delay between mullvad's github releases and when they push OTA updates.
-
-### Notify maintainers
-
-@arcuru
-@ymarkus
-@Br1ght0ne
-@ataraxiasjel
-@athre0z 
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.31, NixOS, 24.11 (Vicuña), 24.11pre630835.bfb7a882678e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos, nixos-hardware, nixos-stable-23.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/314694
+GitHub: https://github.com/NixOS/nixpkgs/pull/314695
+base-commit: d7d7b6cc7be5ea72e56bb24fbf2ecbc733bd7965

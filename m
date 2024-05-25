@@ -1,41 +1,31 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
-Date: Sat, 25 May 2024 10:57:44 +0000
-Message-ID: <314450.rc1614565406@nixpkgs.nixlore.dev>
-In-Reply-To: <314450.patch.55291de14661@nixpkgs.nixlore.dev>
-References: <314450@nixpkgs.nixlore.dev> <314450.patch.55291de14661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.owslib: disable all online tests using marker
+Date: Sat, 25 May 2024 10:58:26 +0000
+Message-ID: <314546.c2131212759@nixpkgs.nixlore.dev>
+In-Reply-To: <314546@nixpkgs.nixlore.dev>
+References: <314546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#discussion_r1614565406
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314546#issuecomment-2131212759
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +, clblastSupport ? true
-> +, clblast
-> +, ocl-icd
-> +
-> +, vulkanSupport ? true
-> +, vulkan-loader
-> +
-> +, metalSupport ? stdenv.isDarwin && stdenv.isAarch64 && !openblasSupport
+Result of `nixpkgs-review pr 314546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-, openblasSupport ? !stdenv.isDarwin
-, openblas
+  4 packages failed to build:
 
-, cublasSupport ? config.cudaSupport
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python312Packages.cartopy
+- python312Packages.cartopy.dist
 
-, clblastSupport ? true
-, clblast
-, ocl-icd
+  6 packages built:
 
-, vulkanSupport ? true
-, vulkan-loader
-
-, metalSupport ? stdenv.isDarwin && stdenv.isAarch64
-```
+- python311Packages.owslib
+- python311Packages.owslib.dist
+- python312Packages.owslib
+- python312Packages.owslib.dist
+- qgis
+- qgis-ltr

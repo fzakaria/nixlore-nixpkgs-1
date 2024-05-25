@@ -1,98 +1,47 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpc: switch to github source
-Date: Sat, 25 May 2024 09:11:29 +0000
-Message-ID: <314510.r2078865218@nixpkgs.nixlore.dev>
-In-Reply-To: <314510@nixpkgs.nixlore.dev>
-References: <314510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stu: init at 0.4.2
+Date: Sat, 25 May 2024 09:12:27 +0000
+Message-ID: <314539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314510#pullrequestreview-2078865218
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314539
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Result of `nixpkgs-review pr 314510` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Things done
 
-  6 packages marked as broken and skipped:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- aeon
-- bitcoin-unlimited
-- bitcoind-unlimited
-- groestlcoin
-- pivx
-- pivxd
+---
 
-  67 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- aerc
-- alephone
-- alephone.icons
-- atomic-swap
-- bitcoin
-- bitcoin-abc
-- bitcoind
-- bitcoind-abc
-- bitcoind-knots
-- chiaki4deck
-- dante
-- dolphin-emu
-- dolphin-emu-primehack
-- drawpile
-- eiskaltdcpp
-- elements
-- elementsd
-- elementsd-simplicity
-- flycast
-- fragments
-- gridcoin-research
-- groestlcoind
-- haven-cli
-- haven-cli.source
-- hydrus
-- hydrus.doc
-- i2pd
-- libtransmission
-- libtransmission.apparmor
-- libtransmission_4
-- libtransmission_4.apparmor
-- litecoin
-- litecoind
-- lutris
-- lutris-free
-- masari
-- miniupnpc
-- monero-cli
-- monero-cli.source
-- monero-gui
-- namecoind
-- particl-core
-- pshs
-- qodem
-- retroshare
-- sunshine
-- swiften
-- torrential
-- transmission
-- transmission-gtk
-- transmission-gtk.apparmor
-- transmission-qt
-- transmission-qt.apparmor
-- transmission.apparmor
-- transmission_4
-- transmission_4-gtk
-- transmission_4-gtk.apparmor
-- transmission_4-qt (transmission_4-qt5)
-- transmission_4-qt.apparmor (transmission_4-qt5.apparmor)
-- transmission_4-qt6
-- transmission_4-qt6.apparmor
-- transmission_4.apparmor
-- transmission_noSystemd
-- transmission_noSystemd.apparmor
-- warzone2100
-- yaup
-- zeroadPackages.zeroad-unwrapped
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314539
+base-commit: cfb399c1a13d6b5c8d58121fb1cd7407d3ec1cad

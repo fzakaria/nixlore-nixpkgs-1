@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python3packages.basedpyright
-Date: Fri, 24 May 2024 22:49:36 +0000
-Message-ID: <306129.closed.1716590976@nixpkgs.nixlore.dev>
-In-Reply-To: <306129@nixpkgs.nixlore.dev>
-References: <306129@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vfkit
+Date: Sat, 25 May 2024 21:57:10 +0000
+Message-ID: <306179.c2131520189@nixpkgs.nixlore.dev>
+In-Reply-To: <306179@nixpkgs.nixlore.dev>
+References: <306179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306129
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306179#issuecomment-2131520189
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Could you elaborate a bit on which features needed to be disabled and why, @marsam?

@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_evolution:_3.52.1_=E2=86=92_3.52.2?=
-Date: Sat, 25 May 2024 11:15:55 +0000
-Message-ID: <314475.r2078944938@nixpkgs.nixlore.dev>
-In-Reply-To: <314475@nixpkgs.nixlore.dev>
-References: <314475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
+Date: Sat, 25 May 2024 11:16:07 +0000
+Message-ID: <314450.c2131219900@nixpkgs.nixlore.dev>
+In-Reply-To: <314450@nixpkgs.nixlore.dev>
+References: <314450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314475#pullrequestreview-2078944938
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#issuecomment-2131219900
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Pleas rebase and squash e3d0e64bba9194b0ce40d3abb19c9df96699ac35 into e9539623e612e3aaf898cf0cdc4be0789211afae

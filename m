@@ -1,17 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mixxx_2.3.6_=E2=86=92_2.4.0?=
-Date: Fri, 24 May 2024 20:21:13 +0000
-Message-ID: <290215.c2130300515@nixpkgs.nixlore.dev>
-In-Reply-To: <290215@nixpkgs.nixlore.dev>
-References: <290215@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: akkoma federation policies chapter contains wrong example + typo
+Date: Sat, 25 May 2024 11:31:48 +0000
+Message-ID: <290406.c2131224206@nixpkgs.nixlore.dev>
+In-Reply-To: <290406@nixpkgs.nixlore.dev>
+References: <290406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290215#issuecomment-2130300515
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290406#issuecomment-2131224206
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 2.4.1 is now out
-
-https://github.com/NixOS/nixpkgs/pull/314366
+Can confirm that the documentation's way of doing it doesn't work, and the `map mkTuple` does, glad I found this, I was so confused why I couldn't get MRF working :)

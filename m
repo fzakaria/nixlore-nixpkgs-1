@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: 5.0.1 -> 5.0.2
-Date: Sat, 25 May 2024 11:14:15 +0000
-Message-ID: <314560.patch.99cddd7c5228@nixpkgs.nixlore.dev>
-In-Reply-To: <314560@nixpkgs.nixlore.dev>
-References: <314560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] okonomiyaki: Mark as broken on Python 3.12
+Date: Sat, 25 May 2024 11:14:40 +0000
+Message-ID: <314561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314560/commits/99cddd7c5228e5cf5d0c0da13ab8e09b1c9dab7a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314561
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b475999055e7c2dbcc15e94da5e7dc6ffcdb70d)
----
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 0d46fea51351..c478d24a6c8f 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -63,14 +63,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "5.0.1";
-+  version = "5.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-GKKlcNcFPXslyjE7u5t+VLOiEXY8RYjYvBNL+WjpeeY=";
-+    hash = "sha256-RaIUk+49uNc+TycC/oV+02o5EpkbP4tSSv7DsLn+WHM=";
-   };
- 
-   patches = [
+Multiple test are failing on Python 3.12, some due to deprecated unittest.assertRaisesRegexP and some for other reasons.
+[log.txt](https://github.com/NixOS/nixpkgs/files/15443159/log.txt)
+
+In addition the dependency zipfile2 is broken so it won’t build anyway, even with working tests.
+
+#ZurichZHF
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314561
+base-commit: 8bbfefcb5e3389996132a946afd8d5887459863e

@@ -1,51 +1,67 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.flax: 0.8.3 -> 0.8.4
-Date: Sat, 25 May 2024 17:22:51 +0000
-Message-ID: <314651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.flax: 0.8.3 -> 0.8.4
+Date: Sat, 25 May 2024 17:22:52 +0000
+Message-ID: <314651.patch.5d96b117e18d@nixpkgs.nixlore.dev>
+In-Reply-To: <314651@nixpkgs.nixlore.dev>
+References: <314651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314651/commits/5d96b117e18d0f187d7ae288e1f9f6598a4b831c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/google/flax/compare/refs/tags/v0.8.3...v0.8.4
 
 Changelog: https://github.com/google/flax/releases/tag/v0.8.4
-
-cc @ndl
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/flax/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314651
-base-commit: b1289a4ced02a2df01f4d7a46d536601e653a6fe
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index 8d860b56886f..7c443368bd41 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -26,7 +26,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "flax";
+-  version = "0.8.3";
++  version = "0.8.4";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     owner = "google";
+     repo = "flax";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-uDGTyksUZTTL6FiTJP+qteFLOjr75dcTj9yRJ6Jm8xU=";
++    hash = "sha256-ZwqKZdJ9LOfWTav5nE9xMsMw/DbryqQUuu5fqeugBzY=";
+   };
+ 
+   build-system = [
+@@ -86,7 +86,7 @@ buildPythonPackage rec {
+     # `tensorflow_datasets`, `vocabulary`) so the benefits of trying to run them
+     # would be limited anyway.
+     "examples/*"
+-    "flax/experimental/nnx/examples/*"
++    "flax/nnx/examples/*"
+     # See https://github.com/google/flax/issues/3232.
+     "tests/jax_utils_test.py"
+     # Requires tree
+@@ -98,11 +98,11 @@ buildPythonPackage rec {
+     "test_overwrite_checkpoints0"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Neural network library for JAX";
+     homepage = "https://github.com/google/flax";
+     changelog = "https://github.com/google/flax/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ ndl ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ndl ];
+   };
+ }

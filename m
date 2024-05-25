@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: 1.17.6 -> 1.17.7
-Date: Sat, 25 May 2024 07:20:01 +0000
-Message-ID: <313932.merged.1716621601@nixpkgs.nixlore.dev>
-In-Reply-To: <313932@nixpkgs.nixlore.dev>
-References: <313932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyais: limit platform support
+Date: Sat, 25 May 2024 07:23:09 +0000
+Message-ID: <313636.closed.1716621789@nixpkgs.nixlore.dev>
+In-Reply-To: <313636@nixpkgs.nixlore.dev>
+References: <313636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313932
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313636
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69cbb6b7b66d93fd1b239ecb95bdd3ac827daf24.
+Closed without merging.

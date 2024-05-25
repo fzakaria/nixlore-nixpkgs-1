@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] sqlfluff: 3.0.6 -> 3.0.7
-Date: Sat, 25 May 2024 13:15:55 +0000
-Message-ID: <314517.merged.1716642955@nixpkgs.nixlore.dev>
-In-Reply-To: <314517@nixpkgs.nixlore.dev>
-References: <314517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightningcss: 1.25.0 -> 1.25.1
+Date: Sat, 25 May 2024 13:16:17 +0000
+Message-ID: <314518.c2131264701@nixpkgs.nixlore.dev>
+In-Reply-To: <314518@nixpkgs.nixlore.dev>
+References: <314518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314517
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314518#issuecomment-2131264701
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 95006208e00bdc88ccacbb46999d8fa3d1f95426.
+Successfully created backport PR for `release-24.05`:
+- #314586

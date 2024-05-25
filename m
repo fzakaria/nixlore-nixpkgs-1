@@ -1,51 +1,82 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Dawid Dziurla" <dawidd0811@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpt4all: 2.7.5 -> 2.8.0
-Date: Sat, 25 May 2024 11:44:05 +0000
-Message-ID: <314564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpt4all: 2.7.5 -> 2.8.0
+Date: Sat, 25 May 2024 11:44:06 +0000
+Message-ID: <314564.patch.b061eaf41b87@nixpkgs.nixlore.dev>
+In-Reply-To: <314564@nixpkgs.nixlore.dev>
+References: <314564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314564/commits/b061eaf41b873f3a6bceab6ae3bbe24f854b0df1
 X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes: https://github.com/NixOS/nixpkgs/issues/314438
-
-https://github.com/nomic-ai/gpt4all/releases/tag/v2.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gp/gpt4all/package.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314564
-base-commit: c40ee67f05e978a7eaf9c7e24fbca4fdac26f90c
+diff --git a/pkgs/by-name/gp/gpt4all/package.nix b/pkgs/by-name/gp/gpt4all/package.nix
+index 40fe6a88322f..c583710d315f 100644
+--- a/pkgs/by-name/gp/gpt4all/package.nix
++++ b/pkgs/by-name/gp/gpt4all/package.nix
+@@ -1,4 +1,5 @@
+ { lib
++, config
+ , stdenv
+ , fetchFromGitHub
+ , cmake
+@@ -7,15 +8,17 @@
+ , shaderc
+ , vulkan-headers
+ , wayland
++, cudaSupport ? config.cudaSupport
++, cudaPackages ? { }
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpt4all";
+-  version = "2.7.5";
++  version = "2.8.0";
+ 
+   src = fetchFromGitHub {
+     fetchSubmodules = true;
+-    hash = "sha256-i/T6gk8ICneW624008eiStgYNv5CE8w0Yx8knk57EFw=";
++    hash = "sha256-aSz37+1K26Xizf4cpV45a2DnSsl959VQok/ppFRk/hs=";
+     owner = "nomic-ai";
+     repo = "gpt4all";
+     rev = "v${finalAttrs.version}";
+@@ -26,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     qt6.wrapQtAppsHook
++  ] ++ lib.optionals cudaSupport [
++    cudaPackages.cuda_nvcc
+   ];
+ 
+   buildInputs = [
+@@ -39,12 +44,23 @@ stdenv.mkDerivation (finalAttrs: {
+     shaderc
+     vulkan-headers
+     wayland
+-  ];
++  ] ++ lib.optionals cudaSupport (
++      with cudaPackages;
++      [
++        cuda_cccl.dev
++        cuda_cudart.dev
++        cuda_cudart.lib
++        cuda_cudart.static
++        libcublas.dev
++        libcublas.lib
++      ]);
+ 
+   cmakeFlags = [
+     "-DKOMPUTE_OPT_USE_BUILT_IN_VULKAN_HEADER=OFF"
+     "-DKOMPUTE_OPT_DISABLE_VULKAN_VERSION_CHECK=ON"
+     "-DKOMPUTE_OPT_USE_BUILT_IN_FMT=OFF"
++  ] ++ lib.optionals (!cudaSupport) [
++    "-DLLMODEL_CUDA=OFF"
+   ];
+ 
+   postInstall = ''

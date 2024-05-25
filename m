@@ -1,49 +1,211 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [24.05] teleport_15: 15.2.2 -> 15.3.7, teleport_14: 14.3.0 -> 14.3.20, teleport_13: 13.4.14 -> 13.4.26
-Date: Sat, 25 May 2024 12:39:44 +0000
-Message-ID: <314578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] teleport_15: 15.2.2 -> 15.3.7
+Date: Sat, 25 May 2024 12:39:45 +0000
+Message-ID: <314578.patch.7aeb0f983923@nixpkgs.nixlore.dev>
+In-Reply-To: <314578@nixpkgs.nixlore.dev>
+References: <314578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314578/commits/7aeb0f983923462689186a87415e2250cdba9490
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backports https://github.com/NixOS/nixpkgs/pull/314573 to 24.05.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/teleport/15/Cargo.lock  | 48 ++++++++++++++++++----------
+ pkgs/servers/teleport/15/default.nix | 10 +++---
+ 2 files changed, 36 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314578
-base-commit: 6535911d163ebbcfb2cd12a284ce0fb8958252ca
+diff --git a/pkgs/servers/teleport/15/Cargo.lock b/pkgs/servers/teleport/15/Cargo.lock
+index 2ca88c909399..f3606ee85f56 100644
+--- a/pkgs/servers/teleport/15/Cargo.lock
++++ b/pkgs/servers/teleport/15/Cargo.lock
+@@ -1161,7 +1161,7 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-async"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "bytes",
+  "ironrdp-connector",
+@@ -1172,7 +1172,7 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-cliprdr"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "bitflags 2.4.2",
+  "ironrdp-pdu",
+@@ -1184,7 +1184,7 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-connector"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "ironrdp-error",
+  "ironrdp-pdu",
+@@ -1196,10 +1196,21 @@ dependencies = [
+  "winapi",
+ ]
+ 
++[[package]]
++name = "ironrdp-displaycontrol"
++version = "0.1.0"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
++dependencies = [
++ "ironrdp-dvc",
++ "ironrdp-pdu",
++ "ironrdp-svc",
++ "tracing",
++]
++
+ [[package]]
+ name = "ironrdp-dvc"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "ironrdp-pdu",
+  "ironrdp-svc",
+@@ -1210,12 +1221,12 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-error"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ 
+ [[package]]
+ name = "ironrdp-graphics"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "bit_field",
+  "bitflags 2.4.2",
+@@ -1232,7 +1243,7 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-pdu"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "bit_field",
+  "bitflags 2.4.2",
+@@ -1254,7 +1265,7 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-rdpdr"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "bitflags 2.4.2",
+  "ironrdp-error",
+@@ -1266,7 +1277,7 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-rdpsnd"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "ironrdp-pdu",
+  "ironrdp-svc",
+@@ -1275,9 +1286,10 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-session"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "ironrdp-connector",
++ "ironrdp-displaycontrol",
+  "ironrdp-dvc",
+  "ironrdp-error",
+  "ironrdp-graphics",
+@@ -1289,7 +1301,7 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-svc"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "bitflags 2.4.2",
+  "ironrdp-pdu",
+@@ -1298,7 +1310,7 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-tls"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "tokio",
+  "tokio-rustls",
+@@ -1308,7 +1320,7 @@ dependencies = [
+ [[package]]
+ name = "ironrdp-tokio"
+ version = "0.1.0"
+-source = "git+https://github.com/Devolutions/IronRDP?rev=04d78b6581efe91095169fb8a83eef1aa2d33a2d#04d78b6581efe91095169fb8a83eef1aa2d33a2d"
++source = "git+https://github.com/Devolutions/IronRDP?rev=fd105e4b56647ab2f54aa23954aec4aaeef118e2#fd105e4b56647ab2f54aa23954aec4aaeef118e2"
+ dependencies = [
+  "bytes",
+  "ironrdp-async",
+@@ -1972,6 +1984,8 @@ dependencies = [
+  "env_logger",
+  "ironrdp-cliprdr",
+  "ironrdp-connector",
++ "ironrdp-displaycontrol",
++ "ironrdp-dvc",
+  "ironrdp-pdu",
+  "ironrdp-rdpdr",
+  "ironrdp-rdpsnd",
+@@ -2172,9 +2186,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustls"
+-version = "0.21.9"
++version = "0.21.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "629648aced5775d558af50b2b4c7b02983a04b312126d45eeead26e7caa498b9"
++checksum = "7fecbfb7b1444f477b345853b1fce097a2c6fb637b2bfb87e6bc5db0f043fae4"
+ dependencies = [
+  "log",
+  "ring",
+@@ -2976,9 +2990,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "uuid"
+-version = "1.6.1"
++version = "1.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5e395fcf16a7a3d8127ec99782007af141946b4795001f876d54fb0d55978560"
++checksum = "a183cf7feeba97b4dd1c0d46788634f6221d87fa961b305bed08c851829efcc0"
+ dependencies = [
+  "getrandom",
+  "serde",
+diff --git a/pkgs/servers/teleport/15/default.nix b/pkgs/servers/teleport/15/default.nix
+index a3d0bcefda34..8c356547270a 100644
+--- a/pkgs/servers/teleport/15/default.nix
++++ b/pkgs/servers/teleport/15/default.nix
+@@ -1,14 +1,14 @@
+ { wasm-bindgen-cli, ... }@args:
+ import ../generic.nix (args // {
+-  version = "15.2.2";
+-  hash = "sha256-LzJaskFaBtWkodeuT4mDNTs4+6FZj2OI+ZtjogU3KzQ=";
+-  vendorHash = "sha256-D62Jk6LKdbprvkzAKoQVnEKdGQp5ITJYFf53q6154pU=";
+-  yarnHash = "sha256-jpcjO1wT6m8J7LNQVeWo1j2G5P+sexrnNF1ipCZ8lCU=";
++  version = "15.3.7";
++  hash = "sha256-d+lfM1yt0xAWBqAqBCdEFcOHz32VT0EI4LybVbmjW0o=";
++  vendorHash = "sha256-pM6wy1tuMmUg8iNfeSmg8dW1cvP7G3fXa3vYuSEEdOc=";
++  yarnHash = "sha256-eWrR06FVkFxCrk+Z7BrY4dJjvEnUYzYrhSeD8ir3a08=";
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+       "boring-4.4.0" = "sha256-4wdl2kIA5oHQ0H6IddKQ+B5kRwrTeMbKe1+tAYZt2uw=";
+-      "ironrdp-async-0.1.0" = "sha256-BKaVPr3O4D7DdwNJUjrU1zB7OwmJZnpJeyuMx+FqKjI=";
++      "ironrdp-async-0.1.0" = "sha256-NpBzPsvopu5Te6Ljln5rp1Wxc6O6mRB4lLh0JVnN+Xc=";
+       "sspi-0.10.1" = "sha256-fkclC/plTh2d8zcmqthYmr5yXqbPTeFxI1VuaPX5vxk=";
+     };
+   };

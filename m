@@ -1,41 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.homeassistant-stubs: 2024.5.4 -> 2024.5.5
-Date: Sat, 25 May 2024 10:16:52 +0000
-Message-ID: <314545.patch.fe41047e4c82@nixpkgs.nixlore.dev>
-In-Reply-To: <314545@nixpkgs.nixlore.dev>
-References: <314545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] [Backport release-23.11]: cargo-* tools updates
+Date: Sat, 25 May 2024 10:23:36 +0000
+Message-ID: <314536.c2131190358@nixpkgs.nixlore.dev>
+In-Reply-To: <314536@nixpkgs.nixlore.dev>
+References: <314536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314545/commits/fe41047e4c82da9636a3af1a8587a7f6efffe607
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314536#issuecomment-2131190358
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.5.5
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+My `nixpkgs-review` call tried to build `chromium`, which is (as it seems) a reverse dependency of one of the tools I updated here...
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 6587cda515dc..dd7cc66e01e8 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.5.4";
-+  version = "2024.5.5";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wW3qRXdT3FmAj5bOBzBmrD97o/pONowi7F0Cbj6ndLg=";
-+    hash = "sha256-lZuP6DL9nuc5md2vDVGucOE8MrQOg7QHx5vYPuvFw50=";
-   };
- 
-   nativeBuildInputs = [
+I don't think that this is a good idea... I guess the PR should go towards the staging branch, right?
+
+I am not sure whether I need to create a new PR for this, because of the potential ping of dozens of maintainers. @figsoda what do you think?

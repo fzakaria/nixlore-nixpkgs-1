@@ -1,19 +1,20 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.35.2 -> 0.35.3
-Date: Sat, 25 May 2024 05:18:57 +0000
-Message-ID: <314332.c2130783002@nixpkgs.nixlore.dev>
-In-Reply-To: <314332@nixpkgs.nixlore.dev>
-References: <314332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] spicetify-cli: rename bin
+Date: Sat, 25 May 2024 05:19:33 +0000
+Message-ID: <314500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314332#issuecomment-2130783002
-X-GitHub-Login: nokazn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314500
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314332` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #309570.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- proto
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314500
+base-commit: 21f02582dcb811963d378ad45438ba9e02db131e

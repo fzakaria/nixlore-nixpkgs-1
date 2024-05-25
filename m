@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: add sanity check to prevent missing regressions
-Date: Sat, 25 May 2024 15:07:51 +0000
-Message-ID: <314617.rc1614723616@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2024 15:10:05 +0000
+Message-ID: <314617.rc1614724652@nixpkgs.nixlore.dev>
 In-Reply-To: <314617.rc1614716065@nixpkgs.nixlore.dev>
 References: <314617@nixpkgs.nixlore.dev> <314617.rc1614716065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314617#discussion_r1614723616
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314617#discussion_r1614724652
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  doInstallCheck = true;
 > +  installCheckPhase = ''
 
-```nix
-passthru.tests.version = testers.testVersion { package = uv; };
-```
+> Maybe using `testers.testVersion` would be better (and thus optional)?
 
-That should be enough
+I did not know this, but indeed this is a perfect fit.

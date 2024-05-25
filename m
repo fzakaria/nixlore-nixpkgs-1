@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icloudpd: 1.17.5 -> 1.17.6
-Date: Sat, 25 May 2024 12:34:14 +0000
-Message-ID: <314228.r2078960976@nixpkgs.nixlore.dev>
-In-Reply-To: <314228@nixpkgs.nixlore.dev>
-References: <314228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] difftastic: 0.56.1 -> 0.58.0
+Date: Sat, 25 May 2024 12:34:21 +0000
+Message-ID: <314533.rc1614635083@nixpkgs.nixlore.dev>
+In-Reply-To: <314533.patch.17f60ba47619@nixpkgs.nixlore.dev>
+References: <314533@nixpkgs.nixlore.dev> <314533.patch.17f60ba47619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314228#pullrequestreview-2078960976
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314533#discussion_r1614635083
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
+> @@ -1,56 +1,36 @@
+> [...]
+>  
+> -  cargoLock = {
+> -    lockFile = ./Cargo.lock;
+> -    outputHashes = {
+> -      "tree_magic_mini-3.0.2" = "sha256-iIX/DeDbquObDPOx/pctVFN4R8GSkD9bPNkNgOLdUJs=";
+> -    };
+> -  };
+> +  cargoSha256 = "sha256-wtWJ32bBoCmx+eGkrOk8o0OQFMhGYZEBEDI1oHn3Zuw=";
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+We use `cargoHash` now.

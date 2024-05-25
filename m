@@ -1,20 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMavenPackage: Add `overrideMavenAttrs` function and `buildOffline` documentation
-Date: Sat, 25 May 2024 17:10:43 +0000
-Message-ID: <313152.c2131364192@nixpkgs.nixlore.dev>
-In-Reply-To: <313152@nixpkgs.nixlore.dev>
-References: <313152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.10.30 -> 8.10.33
+Date: Sat, 25 May 2024 17:18:42 +0000
+Message-ID: <313492.c2131366375@nixpkgs.nixlore.dev>
+In-Reply-To: <313492@nixpkgs.nixlore.dev>
+References: <313492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313152#issuecomment-2131364192
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313492#issuecomment-2131366375
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth Any idea on how to make this work with finalAttrs?
-E.g.
-```nix
-jd-cli.overrideMavenAttrs (finalAttrs: old: rec {
-...
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3985

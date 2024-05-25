@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: init at 1.12.3
-Date: Fri, 24 May 2024 22:49:34 +0000
-Message-ID: <308503.merged.1716590974@nixpkgs.nixlore.dev>
-In-Reply-To: <308503@nixpkgs.nixlore.dev>
-References: <308503@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cutter
+Date: Sat, 25 May 2024 11:05:14 +0000
+Message-ID: <308262.closed.1716635114@nixpkgs.nixlore.dev>
+In-Reply-To: <308262@nixpkgs.nixlore.dev>
+References: <308262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308503
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308262
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4df81cd2650a567e2fba56a47af85df53ce2613.
+Closed.

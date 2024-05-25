@@ -1,21 +1,15 @@
-From: "natebrunette" <natebrunette@users.noreply.github.com>
+From: "dvtkrlbs" <dvtkrlbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin build failure: elmPackage.elm
-Date: Fri, 24 May 2024 18:57:30 +0000
-Message-ID: <297775.c2130177600@nixpkgs.nixlore.dev>
-In-Reply-To: <297775@nixpkgs.nixlore.dev>
-References: <297775@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_5.10?=
+Date: Sat, 25 May 2024 18:27:54 +0000
+Message-ID: <297655.c2131385396@nixpkgs.nixlore.dev>
+In-Reply-To: <297655@nixpkgs.nixlore.dev>
+References: <297655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297775#issuecomment-2130177600
-X-GitHub-Login: natebrunette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297655#issuecomment-2131385396
+X-GitHub-Login: dvtkrlbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to install with devbox and am not familiar with nix. Is there any workaround?
-
-Edit: I was able to specify the package this way
-
-```
-"packages": ["github:NixOS/nixpkgs/23.11#elmPackages.elm"]
-```
+is there any update on this?  I am trying to package swift project and it requires 5.10 and got across into this issue

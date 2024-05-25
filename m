@@ -1,64 +1,32 @@
-From: "Colin" <colin@uninsane.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pam: packaging cleanups
-Date: Sat, 25 May 2024 21:38:28 +0000
-Message-ID: <314687.patch.b803189674cb@nixpkgs.nixlore.dev>
-In-Reply-To: <314687@nixpkgs.nixlore.dev>
-References: <314687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 267 -> 269
+Date: Sat, 25 May 2024 21:39:38 +0000
+Message-ID: <314683.c2131492278@nixpkgs.nixlore.dev>
+In-Reply-To: <314683@nixpkgs.nixlore.dev>
+References: <314683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314687/commits/b803189674cb5c15a5730dafa951208951749700
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314683#issuecomment-2131492278
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- don't set null postPatch
-- remove unnecessary musl patch
+`diffoscope` assumes that running `7z` returns version in a second word:
 
-null postPatch breaks common override idioms like
-```nix
-pam.overrideAttrs (attrs: {
-  postPatch = (attrs.postPatch or "") + "...";
-});
+```
+def sevenz_version():
+    try:
+        out = subprocess.check_output(["7z"])
+    except subprocess.CalledProcessError as e:
+        out = e.output
+    return out.decode("UTF-8").split()[1].strip()
 ```
 
-the musl patch was upstreamed into pam
-<https://github.com/linux-pam/linux-pam/commit/1d1d3b59af50c40efcc74f9c3f37b446a921e83e>
-and subsequently removed from Alpine (where we took it from)
-<https://gitlab.alpinelinux.org/alpine/aports/-/commit/e51f5c2997fd7a2140d417b6ddad1cec2cec9952>
----
- pkgs/os-specific/linux/pam/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+But in `nixpkgs` we have an old `7z` that does it in third word:
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index e5f8fec5acb1..b460348a105d 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -18,10 +18,10 @@ stdenv.mkDerivation rec {
-   ];
- 
-   # Case-insensitivity workaround for https://github.com/linux-pam/linux-pam/issues/569
--  postPatch = if stdenv.buildPlatform.isDarwin && stdenv.buildPlatform != stdenv.hostPlatform then ''
-+  postPatch = lib.optionalString (stdenv.buildPlatform.isDarwin && stdenv.buildPlatform != stdenv.hostPlatform) ''
-     rm CHANGELOG
-     touch ChangeLog
--  '' else null;
-+  '';
- 
-   outputs = [ "out" "doc" "man" /* "modules" */ ];
- 
-@@ -36,14 +36,6 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  preConfigure = lib.optionalString (stdenv.hostPlatform.libc == "musl") ''
--      # export ac_cv_search_crypt=no
--      # (taken from Alpine linux, apparently insecure but also doesn't build O:))
--      # disable insecure modules
--      # sed -e 's/pam_rhosts//g' -i modules/Makefile.am
--      sed -e 's/pam_rhosts//g' -i modules/Makefile.in
--  '';
--
-   configureFlags = [
-     "--includedir=${placeholder "out"}/include/security"
-     "--enable-sconfigdir=/etc/security"
+```
+7z | head -n2
+
+7-Zip [64] 17.05 : Copyright (c) 1999-2021 Igor Pavlov : 2017-08-28
+```

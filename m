@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildMavenPackage: Add `overrideMavenAttrs` function and `buildOffline` documentation
-Date: Sat, 25 May 2024 09:48:03 +0000
-Message-ID: <313152.rc1614517307@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2024 09:53:59 +0000
+Message-ID: <313152.rc1614521488@nixpkgs.nixlore.dev>
 In-Reply-To: <313152.r2078874103@nixpkgs.nixlore.dev>
 References: <313152@nixpkgs.nixlore.dev> <313152.r2078874103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313152#discussion_r1614517307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313152#discussion_r1614521488
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
 > @@ -35,9 +35,28 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 > [...]
-> -    maven = finalAttrs.finalPackage;
-> -  };
-> +  passthru =
-> +    let
-> +      makeOverridableMavenPackage = f: origArgs:
-> +        let
-> +          ff = f origArgs;
-> +          overrideWith = newArgs: origArgs // (if lib.isFunction newArgs then newArgs origArgs else newArgs);
+> +          (ff // {
+> +            overrideMavenAttrs = newArgs: makeOverridableMavenPackage f (overrideWith newArgs);
+> +          })
+> +        else if builtins.isFunction ff then {
+> +          overrideMavenAttrs = newArgs: makeOverridableMavenPackage f (overrideWith newArgs);
+> +          __functor = self: ff;
+> +        }
+> +        else ff;
 
 ```suggestion
-          overrideWith = newArgs: origArgs // lib.toFunction newArgs origArgs;
+        (ff // {
+          overrideMavenAttrs = newArgs: makeOverridableMavenPackage f (overrideWith newArgs);
+        });
 ```
 
-@roberth says this is slightly less efficient because it always creates a function, but I agree it's (slightly) more readable
+This can never be anything but a derivation, see build-package.nix, which returns the output of `mkDerivation`. Likely the conditional is a cargo-cult from previous ways of doing things.

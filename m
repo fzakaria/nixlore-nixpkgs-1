@@ -1,52 +1,100 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xgboost: fix build with CUDA 12.4
-Date: Sat, 25 May 2024 23:09:47 +0000
-Message-ID: <314711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xgboost: fix build with CUDA 12.4
+Date: Sat, 25 May 2024 23:09:48 +0000
+Message-ID: <314711.patch.46a15946258c@nixpkgs.nixlore.dev>
+In-Reply-To: <314711@nixpkgs.nixlore.dev>
+References: <314711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314711/commits/46a15946258c3a63f5562fe9de424265807b5d71
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Applies a patch to allow building with CUDA 12.4.
-- Switches to use of `effectiveStdenv` instead of having multiple `stdenv`.
-- Removes the unused `BUILD_WITH_CUDA_CUB` CMake option
-- Removes an unused `let ... in` binding.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/xgboost/default.nix | 33 +++++++++++--------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314711
-base-commit: c01818d57c9d47b9d9b85ab84b5dc04e6c830d63
+diff --git a/pkgs/development/libraries/xgboost/default.nix b/pkgs/development/libraries/xgboost/default.nix
+index 0018a73341e3..b48e42394f39 100644
+--- a/pkgs/development/libraries/xgboost/default.nix
++++ b/pkgs/development/libraries/xgboost/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , gtest
+ , doCheck ? true
+@@ -27,11 +28,12 @@ let
+   # This ensures xgboost gets the correct libstdc++ when
+   # built with cuda support. This may be removed once
+   # #226165 rewrites cudaStdenv
+-  inherit (cudaPackages) backendStdenv;
+-  stdenv = if cudaSupport then backendStdenv else inputs.stdenv;
++  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else inputs.stdenv;
++  # Ensures we don't use the stdenv value by accident.
++  stdenv = builtins.throw "Use effectiveStdenv instead of stdenv in xgboost derivation.";
+ in
+ 
+-stdenv.mkDerivation rec {
++effectiveStdenv.mkDerivation rec {
+   pnameBase = "xgboost";
+   # prefix with r when building the R library
+   # The R package build results in a special xgboost.so file
+@@ -56,8 +58,16 @@ stdenv.mkDerivation rec {
+     hash = "sha256-LWco3A6zwdnAf8blU4qjW7PFEeZaTcJlVTwVrs7nwWM=";
+   };
+ 
++  patches = lib.optionals (cudaSupport && cudaPackages.cudaMajorMinorVersion == "12.4") [
++    (fetchpatch {
++      name = "Fix compilation with the ctk 12.4.";
++      url = "https://github.com/dmlc/xgboost/pull/10123.patch";
++      hash = "sha256-iP9mll9pg8T2ztCR7dBPnLP17/x3ImJFrr5G3e2dqHo=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ]
+-    ++ lib.optionals stdenv.isDarwin [ llvmPackages.openmp ]
++    ++ lib.optionals effectiveStdenv.isDarwin [ llvmPackages.openmp ]
+     ++ lib.optionals cudaSupport [ autoAddDriverRunpath ]
+     ++ lib.optionals rLibrary [ R ];
+ 
+@@ -75,13 +85,9 @@ stdenv.mkDerivation rec {
+     "-DUSE_CUDA=ON"
+     # Their CMakeLists.txt does not respect CUDA_HOST_COMPILER, instead using the CXX compiler.
+     # https://github.com/dmlc/xgboost/blob/ccf43d4ba0a94e2f0a3cc5a526197539ae46f410/CMakeLists.txt#L145
+-    "-DCMAKE_C_COMPILER=${cudaPackages.backendStdenv.cc}/bin/gcc"
+-    "-DCMAKE_CXX_COMPILER=${cudaPackages.backendStdenv.cc}/bin/g++"
+-  ] ++ lib.optionals
+-    (cudaSupport
+-      && lib.versionAtLeast cudaPackages.cudatoolkit.version "11.4.0")
+-    [ "-DBUILD_WITH_CUDA_CUB=ON" ]
+-    ++ lib.optionals ncclSupport [ "-DUSE_NCCL=ON" ]
++    "-DCMAKE_C_COMPILER=${effectiveStdenv.cc}/bin/gcc"
++    "-DCMAKE_CXX_COMPILER=${effectiveStdenv.cc}/bin/g++"
++  ] ++ lib.optionals ncclSupport [ "-DUSE_NCCL=ON" ]
+     ++ lib.optionals rLibrary [ "-DR_LIB=ON" ];
+ 
+   preConfigure = lib.optionals rLibrary ''
+@@ -104,7 +110,7 @@ stdenv.mkDerivation rec {
+   GTEST_FILTER =
+     let
+       # Upstream Issue: https://github.com/xtensor-stack/xsimd/issues/456
+-      filteredTests = lib.optionals stdenv.hostPlatform.isDarwin [
++      filteredTests = lib.optionals effectiveStdenv.hostPlatform.isDarwin [
+         "ThreadGroup.TimerThread"
+         "ThreadGroup.TimerThreadSimple"
+       ];
+@@ -112,8 +118,7 @@ stdenv.mkDerivation rec {
+     "-${builtins.concatStringsSep ":" filteredTests}";
+ 
+   installPhase =
+-    let libname = "libxgboost${stdenv.hostPlatform.extensions.sharedLibrary}";
+-    in ''
++    ''
+       runHook preInstall
+     ''
+     # the R library option builds a completely different binary xgboost.so instead of

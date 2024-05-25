@@ -1,37 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.flax: 0.8.3 -> 0.8.4
-Date: Sat, 25 May 2024 17:29:59 +0000
-Message-ID: <314651.c2131368980@nixpkgs.nixlore.dev>
-In-Reply-To: <314651@nixpkgs.nixlore.dev>
-References: <314651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] python311Packages.mne-python: 1.6.1 -> 1.7.0
+Date: Sat, 25 May 2024 17:33:04 +0000
+Message-ID: <314589.c2131369682@nixpkgs.nixlore.dev>
+In-Reply-To: <314589@nixpkgs.nixlore.dev>
+References: <314589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314651#issuecomment-2131368980
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314589#issuecomment-2131369682
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages marked as broken and skipped:
-
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  8 packages built:
-
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
+For ZHF (#309482).

@@ -1,49 +1,49 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "m-dango" <m-dango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labwc-tweaks-gtk: 0-unstable-2024-05-19 -> 0-unstable-2024-05-22
-Date: Sat, 25 May 2024 13:54:48 +0000
-Message-ID: <314599.patch.56fb3ab5b738@nixpkgs.nixlore.dev>
-In-Reply-To: <314599@nixpkgs.nixlore.dev>
-References: <314599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add Perl Devel::Cover module
+Date: Sat, 25 May 2024 13:56:22 +0000
+Message-ID: <314600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314599/commits/56fb3ab5b738cbbf5983479a52ff1cb861e0a268
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314600
+X-GitHub-Login: m-dango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/labwc/labwc-tweaks-gtk/compare/6f251c525a89bbe3dc3fd1bc8cd7cad4950b348a...485961aaaaa3c0158b6b31efd6e504db3c58dc27
----
- pkgs/by-name/la/labwc-tweaks-gtk/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Work in progress addition, draft PR for visibility.
 
-diff --git a/pkgs/by-name/la/labwc-tweaks-gtk/package.nix b/pkgs/by-name/la/labwc-tweaks-gtk/package.nix
-index 7d444421a0d8..a5ded72c8fb9 100644
---- a/pkgs/by-name/la/labwc-tweaks-gtk/package.nix
-+++ b/pkgs/by-name/la/labwc-tweaks-gtk/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "labwc-tweaks-gtk";
--  version = "0-unstable-2024-05-19";
-+  version = "0-unstable-2024-05-22";
- 
-   src = fetchFromGitHub {
-     owner = "labwc";
-     repo = "labwc-tweaks-gtk";
--    rev = "6f251c525a89bbe3dc3fd1bc8cd7cad4950b348a";
--    hash = "sha256-MVnEJ3tk/TDCxAG8v5TDAZUIWmlUrP6Bq1VyeM5VkZ4=";
-+    rev = "485961aaaaa3c0158b6b31efd6e504db3c58dc27";
-+    hash = "sha256-+X/inkxVPN26AYMqtq3uvfGPlVVhxQpEtF1A9uYAmfY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://github.com/labwc/labwc-tweaks-gtk";
-     description = "Configuration gui app for labwc; gtk fork";
--    mainProgram = "labwc-tweaks";
-+    mainProgram = "labwc-tweaks-gtk";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ AndersonTorres romildo ];
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314600
+base-commit: 0e844ebaa4e01cfc6631ddc56c0fafe85fd81f7e

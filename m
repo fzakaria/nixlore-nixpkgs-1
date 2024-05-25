@@ -1,15 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs=5Funstable:_2.2.4_=E2=86=92_2.2.4-unstable-?= =?utf-8?q?2024-05-13?=
-Date: Sat, 25 May 2024 16:08:42 +0000
-Message-ID: <311415.c2131319441@nixpkgs.nixlore.dev>
-In-Reply-To: <311415@nixpkgs.nixlore.dev>
-References: <311415@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
+Date: Sat, 25 May 2024 17:08:13 +0000
+Message-ID: <311198.c2131363579@nixpkgs.nixlore.dev>
+In-Reply-To: <311198@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311415#issuecomment-2131319441
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#issuecomment-2131363579
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another rebase so I can update my system to use kernel 6.9. Still awaiting merge post-approval.
+@ryneeverett do you agree with the latest changes ? 
+
+I'm sorry also that there was a misunderstanding, I hope this is cleared up.
+
+Basically, I believe that if an old release of `exaile` or `gramps` is overriden by some other, they could need `bsddb3`, this should help be to err on the safe side.

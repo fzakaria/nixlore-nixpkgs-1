@@ -1,24 +1,24 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-05-25
-Date: Sat, 25 May 2024 08:45:07 +0000
-Message-ID: <313983.c2131135377@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2024 08:51:29 +0000
+Message-ID: <313983.c2131137964@nixpkgs.nixlore.dev>
 In-Reply-To: <313983@nixpkgs.nixlore.dev>
 References: <313983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313983#issuecomment-2131135377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313983#issuecomment-2131137964
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313983` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 313983` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package marked as broken and skipped:
 
 - lua54Packages.sqlite
 
-  296 packages built:
+  297 packages built:
 
 - lua51Packages.sqlite
 - lua52Packages.sqlite
@@ -184,6 +184,7 @@ Result of `nixpkgs-review pr 313983` run on x86_64-darwin [1](https://github.com
 - vimPlugins.nvim-dap-python
 - vimPlugins.nvim-dap-ui
 - vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-dbee
 - vimPlugins.nvim-highlight-colors
 - vimPlugins.nvim-jdtls
 - vimPlugins.nvim-lint

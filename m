@@ -1,54 +1,76 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencv3: don't build with CUDA newer than 11
-Date: Sat, 25 May 2024 23:11:06 +0000
-Message-ID: <314712.patch.b8c7244baec1@nixpkgs.nixlore.dev>
-In-Reply-To: <314712@nixpkgs.nixlore.dev>
-References: <314712@nixpkgs.nixlore.dev>
+Subject: node or yarn is broken on nixos-unstable, can't install pacakges, /bin/sh: bad interpreter: Text file busy
+Date: Sat, 25 May 2024 23:11:36 +0000
+Message-ID: <314713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314712/commits/b8c7244baec13d29cb499beb0cfc29fe3eb98422
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314713
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opencv/3.x.nix | 4 +++-
- pkgs/top-level/all-packages.nix           | 2 ++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+### Describe the bug
+After updating a flake to latest nixos-unstable branch today yarn is not able to install packages.
 
-diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-index 140eee9c06e8..adb6532bd682 100644
---- a/pkgs/development/libraries/opencv/3.x.nix
-+++ b/pkgs/development/libraries/opencv/3.x.nix
-@@ -15,7 +15,7 @@
- , enableContrib   ? true
- 
- , enableCuda      ? config.cudaSupport
--, cudaPackages ? { }
-+, cudaPackages
- , enableUnfree    ? false
- , enableIpp       ? false
- , enablePython    ? false, pythonPackages ? null
-@@ -295,6 +295,8 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Open Computer Vision Library with more than 500 algorithms";
-     homepage = "https://opencv.org/";
-+    # OpenCV 3 won't build with CUDA 12+
-+    broken = enableCuda && cudaPackages.cudaAtLeast "12";
-     license = with licenses; if enableUnfree then unfree else bsd3;
-     maintainers = with maintainers; [mdaiter basvandijk];
-     platforms = with platforms; linux ++ darwin;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index acc4b8c93379..0862c0595889 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23631,6 +23631,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks)
-       AVFoundation Cocoa VideoDecodeAcceleration CoreMedia MediaToolbox Accelerate;
-     ffmpeg = ffmpeg_4;
-+    # OpenCV3 won't build with anything newer than CUDA 11 due to API changes.
-+    cudaPackages = cudaPackages_11;
-   };
- 
-   opencv4 = callPackage ../development/libraries/opencv/4.x.nix {
+### Steps To Reproduce
+
+```console
+nix-shell -I nixpkgs=channel:nixos-unstable -p nodejs yarn --run 'mkdir -p /tmp/test && cd /tmp/test && yarn init -y && yarn add esbuild && node -e "console.log(require(\"esbuild\"));"'
+```
+```
+yarn init v1.22.22
+warning The yes flag has been set. This will automatically answer yes to all questions, which may have security implications.
+success Saved package.json
+Done in 0.02s.
+yarn add v1.22.22
+warning package.json: "test" is also the name of a node core module
+info No lockfile found.
+warning test@1.0.0: "test" is also the name of a node core module
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+[4/4] Building fresh packages...
+error /tmp/test/node_modules/esbuild: Command failed.
+Exit code: 126
+Command: node install.js
+Arguments:
+Directory: /tmp/test/node_modules/esbuild
+Output:
+/bin/sh: /run/user/1000/yarn--1716678098721-0.18406973672680782/node: /bin/sh: bad interpreter: Text file busy
+info Visit https://yarnpkg.com/en/docs/cli/add for documentation about this command.
+```
+### Expected behavior
+yarn install succeeds 
+
+
+### Additional context
+Running against older version of nixpkgs works as well as  `nix build` for this app
+
+### Notify maintainers
+
+@offlinehacker @screendriver @marsam
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.1, NixOS, 24.11 (Vicuña), 24.11.20240525.539e326`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(a): `"nixpkgs"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/home/a/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314713

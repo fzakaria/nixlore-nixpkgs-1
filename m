@@ -1,47 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.truststore: refactor
-Date: Sat, 25 May 2024 10:32:05 +0000
-Message-ID: <314547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.truststore: refactor
+Date: Sat, 25 May 2024 10:32:06 +0000
+Message-ID: <314547.patch.4cae2a02c572@nixpkgs.nixlore.dev>
+In-Reply-To: <314547@nixpkgs.nixlore.dev>
+References: <314547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314547/commits/4cae2a02c5728c970a99bd49f47b92a4ce53e545
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/truststore/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314547
-base-commit: 7bc6a67af99577d57ebc76b37ccdabaf8908da09
+diff --git a/pkgs/development/python-modules/truststore/default.nix b/pkgs/development/python-modules/truststore/default.nix
+index c6308518cab4..820d823f8146 100644
+--- a/pkgs/development/python-modules/truststore/default.nix
++++ b/pkgs/development/python-modules/truststore/default.nix
+@@ -14,20 +14,20 @@
+ buildPythonPackage rec {
+   pname = "truststore";
+   version = "0.9.1";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "sethmlarson";
+-    repo = pname;
++    repo = "truststore";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-BP88oQ363XFuRMKZqW8wSm1wl5upU+yEgmwktv65JOU=";
+   };
+ 
+-  nativeBuildInputs = [ flit-core ];
++  build-system = [ flit-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     httpx
+     pyopenssl
+@@ -35,14 +35,14 @@ buildPythonPackage rec {
+     trustme
+   ];
+ 
+-  # tests requires networking
++  # Tests requires networking
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "truststore" ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/sethmlarson/truststore";
+     description = "Verify certificates using native system trust stores";
++    homepage = "https://github.com/sethmlarson/truststore";
+     changelog = "https://github.com/sethmlarson/truststore/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ anthonyroussel ];

@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openxr-loader: 1.1.36 -> 1.1.37
-Date: Sat, 25 May 2024 14:06:59 +0000
-Message-ID: <314608.patch.c2b19fde53f4@nixpkgs.nixlore.dev>
-In-Reply-To: <314608@nixpkgs.nixlore.dev>
-References: <314608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] viceroy: 0.9.6 -> 0.9.7
+Date: Sat, 25 May 2024 14:07:56 +0000
+Message-ID: <314585.c2131285544@nixpkgs.nixlore.dev>
+In-Reply-To: <314585@nixpkgs.nixlore.dev>
+References: <314585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314608/commits/c2b19fde53f4c0651c9904daf2320ed979714588
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314585#issuecomment-2131285544
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openxr-loader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 314585` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/openxr-loader/default.nix b/pkgs/development/libraries/openxr-loader/default.nix
-index ec4c327d784b..f153d7f2f18b 100644
---- a/pkgs/development/libraries/openxr-loader/default.nix
-+++ b/pkgs/development/libraries/openxr-loader/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openxr-loader";
--  version = "1.1.36";
-+  version = "1.1.37";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenXR-SDK-Source";
-     rev = "release-${version}";
--    sha256 = "sha256-Ki2tp8a67AjIMIGDpWWqCnpMmeZpJ8uPezKE2KWrOjA=";
-+    sha256 = "sha256-J9IfhTFFSY+rK0DqFdXtINo7nlGUcy2Lljq81T417qc=";
-   };
- 
-   nativeBuildInputs = [ cmake python3 pkg-config ];
+  2 packages built:
+
+- fastly
+- viceroy

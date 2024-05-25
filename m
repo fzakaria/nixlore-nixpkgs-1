@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjdk17, openjfx17, corretto17: update
-Date: Sat, 25 May 2024 17:57:18 +0000
-Message-ID: <313927.c2131374923@nixpkgs.nixlore.dev>
-In-Reply-To: <313927@nixpkgs.nixlore.dev>
-References: <313927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pywlroots: 0.16.8 -> 0.17.0, python3Packages.qtile: 0.25.0 -> 0.26.0, python3Packages.qtile-extras: 0.25.0 -> 0.26.0
+Date: Sat, 25 May 2024 17:59:24 +0000
+Message-ID: <313604.merged.1716659964@nixpkgs.nixlore.dev>
+In-Reply-To: <313604@nixpkgs.nixlore.dev>
+References: <313604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313927#issuecomment-2131374923
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313604
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another hash mismatch for `corretto17`...
+Merged into master as 72c5e716419796f245a294e1b43f8b40f902c7bd.

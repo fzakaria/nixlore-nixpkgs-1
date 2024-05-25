@@ -1,133 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pyside6: fix build with Qt 6.7.1
-Date: Sat, 25 May 2024 11:05:39 +0000
-Message-ID: <314555.patch.8026cc7433d3@nixpkgs.nixlore.dev>
-In-Reply-To: <314555@nixpkgs.nixlore.dev>
-References: <314555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] jdk: misc cleanup
+Date: Sat, 25 May 2024 11:06:30 +0000
+Message-ID: <314380.r2078924998@nixpkgs.nixlore.dev>
+In-Reply-To: <314380@nixpkgs.nixlore.dev>
+References: <314380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314555/commits/8026cc7433d311650b924b544ba5d138654150ee
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314380#pullrequestreview-2078924998
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Cherry-picked from 84020441635dd16ecd5b06a23f5d57949c1358ad)
+Approved.
 
-Fixes #313908
----
- .../python-modules/pyside6/default.nix        |  6 ++
- .../python-modules/pyside6/qt-6.7.1.patch     | 87 +++++++++++++++++++
- 2 files changed, 93 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyside6/qt-6.7.1.patch
-
-diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
-index 5f5285cccfb2..0144c91bd3e9 100644
---- a/pkgs/development/python-modules/pyside6/default.nix
-+++ b/pkgs/development/python-modules/pyside6/default.nix
-@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
- 
-   inherit (shiboken6) version src;
- 
-+  patches = [
-+    # stripped down version of https://github.com/pyside/pyside-setup/commit/a0d68856d67ce6e178e3cfc2fccc236707e02fcd
-+    # FIXME: remove in next release
-+    ./qt-6.7.1.patch
-+  ];
-+
-   sourceRoot = "pyside-setup-everywhere-src-${version}/sources/${pname}";
- 
-   # FIXME: cmake/Macros/PySideModules.cmake supposes that all Qt frameworks on macOS
-diff --git a/pkgs/development/python-modules/pyside6/qt-6.7.1.patch b/pkgs/development/python-modules/pyside6/qt-6.7.1.patch
-new file mode 100644
-index 000000000000..8a5ece82d9ce
---- /dev/null
-+++ b/pkgs/development/python-modules/pyside6/qt-6.7.1.patch
-@@ -0,0 +1,87 @@
-+--- a/PySide6/QtMultimedia/CMakeLists.txt
-++++ b/PySide6/QtMultimedia/CMakeLists.txt
-+@@ -12,6 +12,7 @@ ${QtMultimedia_GEN_DIR}/qaudioinput_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qaudiooutput_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qaudiosink_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qaudiosource_wrapper.cpp
-++${QtMultimedia_GEN_DIR}/qaudio_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qcameraformat_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qcameradevice_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qcamera_wrapper.cpp
-+@@ -28,7 +29,6 @@ ${QtMultimedia_GEN_DIR}/qmediatimerange_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qmediatimerange_interval_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qscreencapture_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qsoundeffect_wrapper.cpp
-+-${QtMultimedia_GEN_DIR}/qtaudio_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qtvideo_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qvideoframe_wrapper.cpp
-+ ${QtMultimedia_GEN_DIR}/qvideoframeformat_wrapper.cpp
-+diff --git a/PySide6/QtMultimedia/typesystem_multimedia.xml b/PySide6/QtMultimedia/typesystem_multimedia.xml
-+index dd58f41cc..d37eb15fd 100644
-+--- a/PySide6/QtMultimedia/typesystem_multimedia.xml
-++++ b/PySide6/QtMultimedia/typesystem_multimedia.xml
-+@@ -9,7 +9,7 @@
-+     <load-typesystem name="QtGui/typesystem_gui.xml" generate="no"/>
-+     <load-typesystem name="QtNetwork/typesystem_network.xml" generate="no"/>
-+ 
-+-    <namespace-type name="QtAudio">
-++    <namespace-type name="QAudio">
-+         <enum-type name="Error"/>
-+         <enum-type name="State"/>
-+         <enum-type name="VolumeScale"/>
-+@@ -65,9 +65,6 @@
-+         </modify-argument>
-+       </modify-function>
-+       <modify-function signature="stop()" allow-thread="true"/>
-+-      <!-- FIXME PYSIDE 7: Remove this (QT6_DECL_NEW_OVERLOAD_TAIL) -->
-+-      <declare-function signature="state()const" return-type="QtAudio::State"/>
-+-      <declare-function signature="error()const" return-type="QtAudio::Error"/>
-+     </object-type>
-+ 
-+     <object-type name="QAudioSink">
-+@@ -82,9 +79,6 @@
-+         </modify-argument>
-+       </modify-function>
-+       <modify-function signature="stop()" allow-thread="true"/>
-+-      <!-- FIXME PYSIDE 7: Remove this (QT6_DECL_NEW_OVERLOAD_TAIL) -->
-+-      <declare-function signature="state()const" return-type="QtAudio::State"/>
-+-      <declare-function signature="error()const" return-type="QtAudio::Error"/>
-+     </object-type>
-+ 
-+     <object-type name="QCamera">
-+diff --git a/PySide6/glue/qtmultimedia.cpp b/PySide6/glue/qtmultimedia.cpp
-+index d193b1bd3..ac8434b97 100644
-+--- a/PySide6/glue/qtmultimedia.cpp
-++++ b/PySide6/glue/qtmultimedia.cpp
-+@@ -2,6 +2,7 @@
-+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
-+ 
-+ // @snippet qvideoframe-bits
-++#include "object.h"
-+ %BEGIN_ALLOW_THREADS
-+ %RETURN_TYPE %0 = %CPPSELF.%FUNCTION_NAME(%1);
-+ %END_ALLOW_THREADS
-+@@ -23,5 +24,5 @@ const auto size = %CPPSELF.byteCount();
-+ 
-+ // @snippet qtaudio-namespace-compatibility-alias
-+ Py_INCREF(pyType);
-+-PyModule_AddObject(module, "QAudio", reinterpret_cast<PyObject *>(pyType));
-++PyModule_AddObject(module, "QtAudio", reinterpret_cast<PyObject *>(pyType));
-+ // @snippet qtaudio-namespace-compatibility-alias
-+diff --git a/libpyside/signalmanager.cpp b/libpyside/signalmanager.cpp
-+index 625e4a405..557f130e0 100644
-+--- a/libpyside/signalmanager.cpp
-++++ b/libpyside/signalmanager.cpp
-+@@ -813,11 +813,6 @@ static PyObject *parseArguments(const QMetaMethod &method, void **args)
-+     for (qsizetype i = 0; i < argsSize; ++i) {
-+         void *data = args[i+1];
-+         auto param = paramTypes.at(i);
-+-#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-+-        // Qt 6.7 renamed namespace "QAudio"->"QtAudio" except for signals
-+-        if (param.startsWith("QAudio::"_ba))
-+-            param.insert(1, 't');
-+-#endif
-+         Shiboken::Conversions::SpecificConverter converter(param.constData());
-+         if (!converter) {
-+             PyErr_SetString(PyExc_TypeError, msgCannotConvertParameter(method, i).constData());
-+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

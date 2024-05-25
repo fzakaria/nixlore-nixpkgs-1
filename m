@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.uv: 0.1.45 -> 0.2.3
-Date: Sat, 25 May 2024 08:31:55 +0000
-Message-ID: <314447.c2131128821@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2024 08:32:59 +0000
+Message-ID: <314447.c2131129023@nixpkgs.nixlore.dev>
 In-Reply-To: <314447@nixpkgs.nixlore.dev>
 References: <314447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314447#issuecomment-2131128821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314447#issuecomment-2131129023
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314447` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 314447` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages built:
 

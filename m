@@ -1,67 +1,35 @@
-From: "Gerd Flaig" <gefla@pond.sub.org>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Annotate substituteStream deprecation warning
-Date: Sat, 25 May 2024 10:54:04 +0000
-Message-ID: <314553.patch.1949b0d16bba@nixpkgs.nixlore.dev>
-In-Reply-To: <314553@nixpkgs.nixlore.dev>
-References: <314553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
+Date: Sat, 25 May 2024 10:54:34 +0000
+Message-ID: <314450.rc1614563545@nixpkgs.nixlore.dev>
+In-Reply-To: <314450.patch.55291de14661@nixpkgs.nixlore.dev>
+References: <314450@nixpkgs.nixlore.dev> <314450.patch.55291de14661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314553/commits/1949b0d16bbab48228392c590457069693edadee
-X-GitHub-Login: gefla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#discussion_r1614563545
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the derivation name to the warning to make debugging easier.
----
- pkgs/stdenv/generic/setup.sh | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "A way to run various GGML and GGUF models";
+> +    license = licenses.agpl3Only;
+> +    mainProgram = "koboldcpp";
+> +    platforms = platforms.unix;
+> +    maintainers = with maintainers; [ maxstrid ];
+> +  };
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 45c73d7709c6..d7521b1ad5da 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -830,7 +830,7 @@ substituteStream() {
-                 # deprecated 2023-11-22
-                 # this will either get removed, or switch to the behaviour of --replace-fail in the future
-                 if ! "$_substituteStream_has_warned_replace_deprecation"; then
--                    echo "substituteStream(): WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. ($description)" >&2
-+                    echo "substituteStream() in derivation $name: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. ($description)" >&2
-                     _substituteStream_has_warned_replace_deprecation=true
-                 fi
-                 replace_mode='--replace-warn'
-@@ -845,9 +845,9 @@ substituteStream() {
-                 if [ "$pattern" != "$replacement" ]; then
-                     if [ "${!var}" == "$savedvar" ]; then
-                         if [ "$replace_mode" == --replace-warn ]; then
--                            printf "substituteStream(): WARNING: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-+                            printf "substituteStream() in derivation $name: WARNING: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-                         elif [ "$replace_mode" == --replace-fail ]; then
--                            printf "substituteStream(): ERROR: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-+                            printf "substituteStream() in derivation $name: ERROR: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-                             return 1
-                         fi
-                     fi
-@@ -859,11 +859,11 @@ substituteStream() {
-                 shift 2
-                 # check if the used nix attribute name is a valid bash name
-                 if ! [[ "$varName" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then
--                    echo "substituteStream(): ERROR: substitution variables must be valid Bash names, \"$varName\" isn't." >&2
-+                    echo "substituteStream() in derivation $name: ERROR: substitution variables must be valid Bash names, \"$varName\" isn't." >&2
-                     return 1
-                 fi
-                 if [ -z ${!varName+x} ]; then
--                    echo "substituteStream(): ERROR: variable \$$varName is unset" >&2
-+                    echo "substituteStream() in derivation $name: ERROR: variable \$$varName is unset" >&2
-                     return 1
-                 fi
-                 pattern="@$varName@"
-@@ -879,7 +879,7 @@ substituteStream() {
-                 ;;
- 
-             *)
--                echo "substituteStream(): ERROR: Invalid command line argument: $1" >&2
-+                echo "substituteStream() in derivation $name: ERROR: Invalid command line argument: $1" >&2
-                 return 1
-                 ;;
-         esac
+```suggestion
+  meta = {
+    description = "A way to run various GGML and GGUF models";
+    license = lib.licenses.agpl3Only;
+    maintainers = with lib.maintainers; [ maxstrid ];
+    mainProgram = "koboldcpp";
+    platforms = lib.platforms.unix;
+  };
+```

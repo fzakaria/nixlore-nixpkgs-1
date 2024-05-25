@@ -1,16 +1,22 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xonsh: refactor
-Date: Sat, 25 May 2024 18:29:43 +0000
-Message-ID: <305316.c2131385811@nixpkgs.nixlore.dev>
-In-Reply-To: <305316@nixpkgs.nixlore.dev>
-References: <305316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpac: 2.2.1 -> 2.4.0, clear knownVulnerabilities list
+Date: Sat, 25 May 2024 20:38:43 +0000
+Message-ID: <305402.rc1614864261@nixpkgs.nixlore.dev>
+In-Reply-To: <305402.rc1610831847@nixpkgs.nixlore.dev>
+References: <305402@nixpkgs.nixlore.dev> <305402.rc1610831847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305316#issuecomment-2131385811
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305402#discussion_r1614864261
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You feel like opening a new PR once things have settled down? I can help too if need be, feels a bit cheap telling you what is or isn't a good idea and then not do anything.
-And fwiw 24.05 branchoff has happened wednesday, so unstable is open for breaking changes again. The way i see it, i'd probably just end up packaging the `unstable-2024-05-25` xonsh version and be done with it until a proper upstream release comes that contains the nix fixes, while keeping/cherry-picking your nice module improvements.
+> diff --git a/pkgs/applications/video/gpac/default.nix b/pkgs/applications/video/gpac/default.nix
+> @@ -84,37 +61,13 @@ stdenv.mkDerivation rec {
+>        "CVE-2023-37765"
+>        "CVE-2023-37174"
+>        "CVE-2023-23143"
+> -      "CVE-2023-5998"
+
+Thanks a lot for that!

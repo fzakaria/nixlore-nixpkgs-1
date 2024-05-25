@@ -1,34 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mapclassify: init at 2.6.1
-Date: Sat, 25 May 2024 20:26:18 +0000
-Message-ID: <314101.c2131429560@nixpkgs.nixlore.dev>
-In-Reply-To: <314101@nixpkgs.nixlore.dev>
-References: <314101@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gpt4all_2.7.5_=E2=86=92_2.8.0?=
+Date: Sat, 25 May 2024 21:05:04 +0000
+Message-ID: <314438.closed.1716671104@nixpkgs.nixlore.dev>
+In-Reply-To: <314438@nixpkgs.nixlore.dev>
+References: <314438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314101#issuecomment-2131429560
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314438
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python311Packages.geodatasets
-- python311Packages.geodatasets.dist
-- python311Packages.libpysal
-- python311Packages.libpysal.dist
-- python311Packages.mapclassify
-- python311Packages.mapclassify.dist
-- python311Packages.pyogrio
-- python311Packages.pyogrio.dist
-- python312Packages.geodatasets
-- python312Packages.geodatasets.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
-- python312Packages.pyogrio
-- python312Packages.pyogrio.dist
+Closed.

@@ -1,27 +1,15 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Laravel: init at 5.8.1
-Date: Sat, 25 May 2024 10:48:28 +0000
-Message-ID: <314548.rc1614560552@nixpkgs.nixlore.dev>
-In-Reply-To: <314548.rc1614558310@nixpkgs.nixlore.dev>
-References: <314548@nixpkgs.nixlore.dev> <314548.rc1614558310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] python3Packages.graph-tool: 2.45 -> 2.65
+Date: Sat, 25 May 2024 10:48:54 +0000
+Message-ID: <314551.c2131209527@nixpkgs.nixlore.dev>
+In-Reply-To: <314551@nixpkgs.nixlore.dev>
+References: <314551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314548#discussion_r1614560552
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314551#issuecomment-2131209527
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/laravel/package.nix b/pkgs/by-name/la/laravel/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-LQABZnmKgJ8qkymmSjhjc+x1qZ/tFqFyQbfeGZECxok=";
-> +  };
-> +
-> +  composerLock = ./composer.lock;
-> +  vendorHash = "sha256-f18N2qNCUFetCaHaC4X6Benq70x21SVQ3YSs8kovK1g=";
-> +
-> +  meta = with lib; {
-
-maintainers = with lib.maintainers; [ someone ]; is fine?
+ZHF: https://github.com/NixOS/nixpkgs/issues/309482

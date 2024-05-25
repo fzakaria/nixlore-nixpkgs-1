@@ -1,21 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "tcmal" <tcmal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-05-25
-Date: Sat, 25 May 2024 17:13:10 +0000
-Message-ID: <313983.r2079089832@nixpkgs.nixlore.dev>
-In-Reply-To: <313983@nixpkgs.nixlore.dev>
-References: <313983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] akkoma: 3.13.1 -> 3.13.2
+Date: Sat, 25 May 2024 17:46:39 +0000
+Message-ID: <313794.c2131372747@nixpkgs.nixlore.dev>
+In-Reply-To: <313794@nixpkgs.nixlore.dev>
+References: <313794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313983#pullrequestreview-2079089832
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313794#issuecomment-2131372747
+X-GitHub-Login: tcmal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lua54Packages.sqlite is broken but AFAIK neovim uses luajit so no issues
-
-LGTM
-
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+Have added the patches suggested by @illdefined, everything seems to work locally but not certain which confinement tests need run.

@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.22 -> 0.11.23
-Date: Sat, 25 May 2024 15:37:58 +0000
-Message-ID: <314631.c2131311420@nixpkgs.nixlore.dev>
-In-Reply-To: <314631@nixpkgs.nixlore.dev>
-References: <314631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] vscode-extensions.ms-vscode.cpptools: Use the bundled interpreter for cpptools*
+Date: Sat, 25 May 2024 15:38:13 +0000
+Message-ID: <314606.r2079065511@nixpkgs.nixlore.dev>
+In-Reply-To: <314606@nixpkgs.nixlore.dev>
+References: <314606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314631#issuecomment-2131311420
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314606#pullrequestreview-2079065511
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314631` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- typstyle
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

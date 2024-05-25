@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.10.30 -> 8.10.33
-Date: Sat, 25 May 2024 17:18:42 +0000
-Message-ID: <313492.c2131366375@nixpkgs.nixlore.dev>
-In-Reply-To: <313492@nixpkgs.nixlore.dev>
-References: <313492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.markdown-nvim: init at 2024-04-23
+Date: Sat, 25 May 2024 17:37:40 +0000
+Message-ID: <313508.r2079092357@nixpkgs.nixlore.dev>
+In-Reply-To: <313508@nixpkgs.nixlore.dev>
+References: <313508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313492#issuecomment-2131366375
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313508#pullrequestreview-2079092357
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3985
+Result of `nixpkgs-review pr 313508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vimPlugins.markdown-nvim
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

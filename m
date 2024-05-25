@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uncover: 1.0.7 -> 1.0.8
-Date: Sat, 25 May 2024 03:15:23 +0000
-Message-ID: <314466.patch.fcd618d2ab86@nixpkgs.nixlore.dev>
-In-Reply-To: <314466@nixpkgs.nixlore.dev>
-References: <314466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: documentation updates
+Date: Sat, 25 May 2024 03:17:42 +0000
+Message-ID: <314395.rc1614299375@nixpkgs.nixlore.dev>
+In-Reply-To: <314395.rc1614281365@nixpkgs.nixlore.dev>
+References: <314395@nixpkgs.nixlore.dev> <314395.rc1614281365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314466/commits/fcd618d2ab86b8c00a0562c902496954852f44e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#discussion_r1614299375
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/uncover/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
+> @@ -1,114 +1,26 @@
+> [...]
+> -K3s, Kubernetes, and other clustered software has the property of not being able to update atomically. Most software in nixpkgs, like for example bash, can be updated as part of a "nixos-rebuild switch" without having to worry about the old and the new bash interacting in some way.
+> +K3s is a simplified version of [Kubernetes](https://wiki.nixos.org/wiki/Kubernetes). It bundles all components for a kubernetes cluster into a few of small binaries.
+>  
+> -K3s/Kubernetes, on the other hand, is typically run across several NixOS machines, and each NixOS machine is updated independently. As such, different versions of the package and NixOS module must maintain compatibility with each other through temporary version skew during updates.
+> +## Usage
+>  
+> -The upstream Kubernetes project [documents this in their version-skew policy](https://kubernetes.io/releases/version-skew-policy/#supported-component-upgrade-order).
+> +Starter usage examples can be found in [docs/USAGE.md](docs/USAGE.md).
 
-diff --git a/pkgs/tools/security/uncover/default.nix b/pkgs/tools/security/uncover/default.nix
-index f0ee8aa23757..7bb56ce21451 100644
---- a/pkgs/tools/security/uncover/default.nix
-+++ b/pkgs/tools/security/uncover/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "uncover";
--  version = "1.0.7";
-+  version = "1.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CJA+rDLubghaQT+yb0zQY3y8hF0/5ISH9YFvIQHwH2Y=";
-+    hash = "sha256-iBZwR4hEd1pmmq4WzY/kfwHmpFj/MG+xGitbIQI8K5I=";
-   };
- 
--  vendorHash = "sha256-A7XPsl27Q5CaQXQUEvNB05B2M3mFGz/yZ4sOnOHxhw8=";
-+  vendorHash = "sha256-cf9Itdz1hR74TVoFOsOdUcrvEuT57RZn2tgrEXU4c8E=";
- 
-   meta = with lib; {
-     description = "API wrapper to search for exposed hosts";
+Sure, can do like that. Keep it short.

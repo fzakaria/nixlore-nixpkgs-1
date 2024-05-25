@@ -1,15 +1,19 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-startupitem: add `prependExtraArgs` and `appendExtraArgs`
-Date: Fri, 24 May 2024 17:13:53 +0000
-Message-ID: <284161.c2130021513@nixpkgs.nixlore.dev>
-In-Reply-To: <284161@nixpkgs.nixlore.dev>
-References: <284161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
+Date: Sat, 25 May 2024 15:24:20 +0000
+Message-ID: <284085.c2131308302@nixpkgs.nixlore.dev>
+In-Reply-To: <284085@nixpkgs.nixlore.dev>
+References: <284085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284161#issuecomment-2130021513
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#issuecomment-2131308302
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Princemachiavelli could you take a look again?
+> My best guess is that the Mesa driver mismatch might be the reason why GPU acceleration doesn't work
+
+Yes that's expected. You'll get errors like this too if you are using Chromium browsers from unstable on stable NixOS system. 
+
+It will be fixed once this is merged and used like a normal package from nixpkgs.

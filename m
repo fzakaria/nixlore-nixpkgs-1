@@ -1,27 +1,16 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasmtime: fix build on aarch64
-Date: Sat, 25 May 2024 08:29:53 +0000
-Message-ID: <314409.rc1614462645@nixpkgs.nixlore.dev>
-In-Reply-To: <314409.rc1614422587@nixpkgs.nixlore.dev>
-References: <314409@nixpkgs.nixlore.dev> <314409.rc1614422587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] difftastic: 0.56.1 -> 0.58.0
+Date: Sat, 25 May 2024 08:30:08 +0000
+Message-ID: <314533.c2131128235@nixpkgs.nixlore.dev>
+In-Reply-To: <314533@nixpkgs.nixlore.dev>
+References: <314533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314409#discussion_r1614462645
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314533#issuecomment-2131128235
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-> @@ -21,11 +21,20 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  doCheck = with stdenv.buildPlatform; (isx86_64 -> sse3Support && ssse3Support && sse4_1Support);
-> -  cargoTestFlags = ["--package" "wasmtime-runtime"];
-> +  # rustfmt is brought into scope to fix the following
-> +  #   warning: cranelift-codegen@0.108.0:
-> +  #   Failed to run `rustfmt` on ISLE-generated code: Os
-> +  #   { code: 2, kind: NotFound, message: "No such file or directory" }
-> +  nativeBuildInputs = [ rustfmt ];
-> +
-
-No, let me give that a shot and report back. Thanks for the suggestion!
+Wouldn't it be better to wait for the eval to be done before merging so fast ?
+I don't really see why you do a PR for such purpose, next time just commit straight to `master` branch.

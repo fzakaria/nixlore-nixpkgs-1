@@ -1,23 +1,28 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: fix build with CUDA support
-Date: Sat, 25 May 2024 02:56:52 +0000
-Message-ID: <314186.rc1614287860@nixpkgs.nixlore.dev>
-In-Reply-To: <314186.rc1613581393@nixpkgs.nixlore.dev>
-References: <314186@nixpkgs.nixlore.dev> <314186.rc1613581393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: documentation updates
+Date: Sat, 25 May 2024 02:57:13 +0000
+Message-ID: <314395.c2130701794@nixpkgs.nixlore.dev>
+In-Reply-To: <314395@nixpkgs.nixlore.dev>
+References: <314395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314186#discussion_r1614287860
-X-GitHub-Login: CHN-beta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#issuecomment-2130701794
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nomacs/package.nix b/pkgs/by-name/no/nomacs/package.nix
-> @@ -32,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
->      cmake
->      libsForQt5.wrapQtAppsHook
->      pkg-config
-> -  ];
-> +  ] ++ lib.optional cudaSupport [ cudaPackages.cuda_nvcc ];
+(My) criteria for ideal documentation is: `concise` (`short` and `meaningful`)
 
-Thank you for your correction!
+Process:
+* Delete words/sentences.
+* Check if meaning is lost.
+* If lost, re-add information.
+* If kept, drop information.
+
+(IMO:) K3s documentation suffers from bloat of information. The more information added, the less information users consume.
+
+[Off-topic] Curiosities:
+- Intelligent people communicate meaning in fewer words.
+- The ability to compress information has a direct correlation to intelligence.
+- [As I'm dumb, I endlessly edit text until I can't reduce it any further.]

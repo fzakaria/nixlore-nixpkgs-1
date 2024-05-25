@@ -1,29 +1,31 @@
-From: "JZL" <JZL@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] html2text: 1.3.2a -> 2.2.3
-Date: Fri, 24 May 2024 23:50:33 +0000
-Message-ID: <312788.rc1614157530@nixpkgs.nixlore.dev>
-In-Reply-To: <312788.rc1614139614@nixpkgs.nixlore.dev>
-References: <312788@nixpkgs.nixlore.dev> <312788.rc1614139614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-wd: init at 0.7.0
+Date: Sat, 25 May 2024 07:21:56 +0000
+Message-ID: <312784.rc1614418264@nixpkgs.nixlore.dev>
+In-Reply-To: <312784.patch.7e0772313acd@nixpkgs.nixlore.dev>
+References: <312784@nixpkgs.nixlore.dev> <312784.patch.7e0772313acd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312788#discussion_r1614157530
-X-GitHub-Login: JZL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312784#discussion_r1614418264
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/html2text/default.nix b/pkgs/tools/text/html2text/default.nix
-> @@ -1,35 +1,24 @@
+> diff --git a/pkgs/by-name/zs/zsh-wd/package.nix b/pkgs/by-name/zs/zsh-wd/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
->  
-> -  src = fetchurl {
-> -    url = "http://www.mbayer.de/html2text/downloads/html2text-${version}.tar.gz";
-> -    sha256 = "000b39d5d910b867ff7e087177b470a1e26e2819920dcffd5991c33f6d480392";
-> +  src = fetchFromGitLab {
-> +    owner = "grobian";
-> +    repo = "html2text";
-> +    rev = "40c175152835fc41f01d89058145c3da4f62ae3a";
+> +  strictDeps = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    install -Dm555 wd.plugin.zsh $out/share/wd/wd.plugin.zsh
+> +    install -Dm555 wd.sh $out/share/wd/wd.sh
+> +    install -Dm555 _wd.sh $out/share/wd/_wd.sh
+> +    install -Dm444 wd.1 $out/share/wd/man/man1/wd.1
 
-Thanks, done! (I force pushed to keep the commit history neat).
+```suggestion
+    installManpage wd.1
+```
 
-Probably you already did, but I verified the tagged commit still pointed to that revision, so the hash is the same.
+(needing `installShellFiles`)

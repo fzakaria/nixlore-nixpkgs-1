@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: fix gjs path and dependencies
-Date: Fri, 24 May 2024 13:51:12 +0000
-Message-ID: <298973.merged.1716558672@nixpkgs.nixlore.dev>
-In-Reply-To: <298973@nixpkgs.nixlore.dev>
-References: <298973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Playwright: browser improvements, update
+Date: Sat, 25 May 2024 05:20:24 +0000
+Message-ID: <298944.c2130783507@nixpkgs.nixlore.dev>
+In-Reply-To: <298944@nixpkgs.nixlore.dev>
+References: <298944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298973
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#issuecomment-2130783507
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a69430d1717b615fd523203e4b67781f61b0a65.
+LGTM - any reason why this isn't merged? (apart from the conflict)

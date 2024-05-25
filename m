@@ -1,49 +1,125 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh-eco: added fetchpatch; modernize
-Date: Sat, 25 May 2024 08:20:41 +0000
-Message-ID: <314534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh-eco: added fetchpatch; modernize
+Date: Sat, 25 May 2024 08:20:42 +0000
+Message-ID: <314534.patch.072363fc3e40@nixpkgs.nixlore.dev>
+In-Reply-To: <314534@nixpkgs.nixlore.dev>
+References: <314534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314534/commits/072363fc3e404a3760f8a7e925b063a58f349046
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-With a patch contributed upstream but no movement, https://github.com/jrnxf/gh-eco/pull/5. I thought it best to fetch the patch here so at least all nix users would have a useable `gh-eco`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gh/gh-eco/package.nix | 45 ++++++++++++++++++++++++++++++
+ pkgs/tools/misc/gh-eco/default.nix | 33 ----------------------
+ pkgs/top-level/all-packages.nix    |  2 --
+ 3 files changed, 45 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/gh/gh-eco/package.nix
+ delete mode 100644 pkgs/tools/misc/gh-eco/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314534
-base-commit: 7148a46c2a1163faecb2915f5f1e6e6c43bcd3ee
+diff --git a/pkgs/by-name/gh/gh-eco/package.nix b/pkgs/by-name/gh/gh-eco/package.nix
+new file mode 100644
+index 000000000000..002362001848
+--- /dev/null
++++ b/pkgs/by-name/gh/gh-eco/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  fetchpatch,
++}:
++let
++  version = "0.1.3";
++in
++buildGoModule {
++  pname = "gh-eco";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "jrnxf";
++    repo = "gh-eco";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-TE1AymNlxjUtkBnBO/VBjYaqLuRyxL75s6sMidKUXTE=";
++  };
++
++  patches = [
++    # Fix package breaking on runtime by updating deps
++    (fetchpatch {
++      name = "update-deps.patch";
++      url = "https://github.com/jrnxf/gh-eco/commit/d45b1e7de8cbcb692def0e94111262cdeff2835d.patch";
++      hash = "sha256-vW5YX6C552dVYjBkYVoDbzT2PP8CaZzxh5g1TKHjrbU=";
++    })
++  ];
++
++  vendorHash = "sha256-O3FQ+Z3KVYgTafwVXUhrGRuOAWlWlOhtVegKVoZBnDE=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${version}"
++  ];
++
++  meta = {
++    homepage = "https://github.com/coloradocolby/gh-eco";
++    description = "gh extension to explore the ecosystem";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ helium ];
++    mainProgram = "gh-eco";
++  };
++}
+diff --git a/pkgs/tools/misc/gh-eco/default.nix b/pkgs/tools/misc/gh-eco/default.nix
+deleted file mode 100644
+index 329ef60c1b4e..000000000000
+--- a/pkgs/tools/misc/gh-eco/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, buildGoModule
+-}:
+-
+-buildGoModule rec {
+-  pname = "gh-eco";
+-  version = "0.1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "coloradocolby";
+-    repo = "gh-eco";
+-    rev = "v${version}";
+-    sha256 = "sha256-TE1AymNlxjUtkBnBO/VBjYaqLuRyxL75s6sMidKUXTE=";
+-  };
+-
+-  vendorHash = "sha256-K85fYV1uP/qSw8GPoG1u6UQo94vQOUo4cd9Ro+UApQ0=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.Version=${version}"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/coloradocolby/gh-eco";
+-    description = "gh extension to explore the ecosystem";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ helium ];
+-    mainProgram = "gh-eco";
+-  };
+-}
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e23cbe0da825..8121e17d6220 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1821,8 +1821,6 @@ with pkgs;
+ 
+   gh-dash = callPackage ../tools/misc/gh-dash { };
+ 
+-  gh-eco = callPackage ../tools/misc/gh-eco { };
+-
+   gh-markdown-preview = callPackage ../tools/misc/gh-markdown-preview { };
+ 
+   ghostie = callPackage ../tools/misc/ghostie { };

@@ -1,19 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.53 -> 0.0.54
-Date: Sat, 25 May 2024 15:30:20 +0000
-Message-ID: <312064.c2131309504@nixpkgs.nixlore.dev>
-In-Reply-To: <312064@nixpkgs.nixlore.dev>
-References: <312064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: 2.6.1 -> 3.0.4
+Date: Sat, 25 May 2024 19:10:28 +0000
+Message-ID: <312066.c2131404981@nixpkgs.nixlore.dev>
+In-Reply-To: <312066@nixpkgs.nixlore.dev>
+References: <312066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312064#issuecomment-2131309504
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312066#issuecomment-2131404981
+X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1 
-![image](https://github.com/NixOS/nixpkgs/assets/56650223/91c454aa-2ff8-4622-a579-f9213f04d97f)
-![image](https://github.com/NixOS/nixpkgs/assets/56650223/743adb36-019c-43a7-bf7e-d78ea8e22a3e)
-
-It's already there
+Since we can't use the r-ryantm PR, want to re-open this?

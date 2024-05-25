@@ -1,32 +1,22 @@
-From: "fuggy" <45698918+nonetrix@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xdg/portal: Fix typo
-Date: Sat, 25 May 2024 22:26:53 +0000
-Message-ID: <314695.patch.ef5ff2a075d8@nixpkgs.nixlore.dev>
-In-Reply-To: <314695@nixpkgs.nixlore.dev>
-References: <314695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {ed,gzip,gawk,gnugrep}: Add bash to buildInputs
+Date: Sat, 25 May 2024 22:27:12 +0000
+Message-ID: <314660.c2131569619@nixpkgs.nixlore.dev>
+In-Reply-To: <314660@nixpkgs.nixlore.dev>
+References: <314660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314695/commits/ef5ff2a075d8a9af793b524cbe69962963264a34
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314660#issuecomment-2131569619
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a typo that misspelled /etc/ as /etx/
----
- nixos/modules/config/xdg/portal.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+You are modifying four different packages kept by different people.
 
-diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
-index 2c4d07c4953c..2368ca04a49e 100644
---- a/nixos/modules/config/xdg/portal.nix
-+++ b/nixos/modules/config/xdg/portal.nix
-@@ -96,7 +96,7 @@ in
-         Sets which portal backend should be used to provide the implementation
-         for the requested interface. For details check {manpage}`portals.conf(5)`.
- 
--        Configs will be linked to `/etx/xdg/xdg-desktop-portal/` with the name `$desktop-portals.conf`
-+        Configs will be linked to `/etc/xdg/xdg-desktop-portal/` with the name `$desktop-portals.conf`
-         for `xdg.portal.config.$desktop` and `portals.conf` for `xdg.portal.config.common`
-         as an exception.
-       '';
+Please, do one commit per package (no need for a new PR), so we can know what to bisect in a future bisection adventure.
+
+P.S.: why the hell so many bootstrap packages has literally no maintainers?
+
+We are [forcing new contributors to be maintainers of the leaf packages they want to add](
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package), but for something literally fundamental as  the system bootstrap, maintainers list is empty?

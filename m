@@ -1,17 +1,20 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: exodus ("The requested URL returned error: 403")
-Date: Sat, 25 May 2024 16:20:16 +0000
-Message-ID: <313548.c2131326704@nixpkgs.nixlore.dev>
-In-Reply-To: <313548@nixpkgs.nixlore.dev>
-References: <313548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMavenPackage: Add `overrideMavenAttrs` function and `buildOffline` documentation
+Date: Sat, 25 May 2024 17:10:43 +0000
+Message-ID: <313152.c2131364192@nixpkgs.nixlore.dev>
+In-Reply-To: <313152@nixpkgs.nixlore.dev>
+References: <313152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313548#issuecomment-2131326704
-X-GitHub-Login: Craftzman7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313152#issuecomment-2131364192
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However, I will push a fix and see what the consensus is.
-
-Edit: I can't seem to be able to get around the user agent blocking...
+@roberth Any idea on how to make this work with finalAttrs?
+E.g.
+```nix
+jd-cli.overrideMavenAttrs (finalAttrs: old: rec {
+...
+```

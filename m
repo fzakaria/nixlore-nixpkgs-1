@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging] ninja: 1.11.1 -> 1.12.1
-Date: Fri, 24 May 2024 04:21:30 +0000
-Message-ID: <303416.c2128494266@nixpkgs.nixlore.dev>
-In-Reply-To: <303416@nixpkgs.nixlore.dev>
-References: <303416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] curl-impersonate: 0.5.4 -> 0.6.1
+Date: Sat, 25 May 2024 05:30:03 +0000
+Message-ID: <303083.merged.1716615003@nixpkgs.nixlore.dev>
+In-Reply-To: <303083@nixpkgs.nixlore.dev>
+References: <303083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303416#issuecomment-2128494266
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303083
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3981
+Merged into release-23.11 as 5604cd84b572b0276a7d227c0f25703167e4ccb8.

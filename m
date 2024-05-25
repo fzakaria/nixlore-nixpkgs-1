@@ -1,63 +1,38 @@
 From: "Coutinho de Souza" <dev@onemoresuza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] himitsu: update for hare-unwrapped
-Date: Sat, 25 May 2024 14:05:46 +0000
-Message-ID: <314607.patch.55ea25f12d08@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] hareThirdParty.hare-ssh: format with nixfmt-rfc-style
+Date: Sat, 25 May 2024 14:05:47 +0000
+Message-ID: <314607.patch.ca19ef9d3e99@nixpkgs.nixlore.dev>
 In-Reply-To: <314607@nixpkgs.nixlore.dev>
 References: <314607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314607/commits/55ea25f12d080afd33d1edae63db6754aacf3b3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314607/commits/ca19ef9d3e993aab7b43862fc3ad68a5bbf05873
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/himitsu/default.nix | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ pkgs/development/hare-third-party/hare-ssh/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/himitsu/default.nix b/pkgs/tools/security/himitsu/default.nix
-index 2d64aebe58fe..1cec65234ea5 100644
---- a/pkgs/tools/security/himitsu/default.nix
-+++ b/pkgs/tools/security/himitsu/default.nix
-@@ -6,15 +6,14 @@
-   scdoc,
- }:
+diff --git a/pkgs/development/hare-third-party/hare-ssh/default.nix b/pkgs/development/hare-third-party/hare-ssh/default.nix
+index d25669f36643..87a34de0c32e 100644
+--- a/pkgs/development/hare-third-party/hare-ssh/default.nix
++++ b/pkgs/development/hare-third-party/hare-ssh/default.nix
+@@ -1,8 +1,13 @@
+-{ lib, stdenv, hare, hareThirdParty, fetchFromSourcehut }:
++{
++  fetchFromSourcehut,
++  hare,
++  lib,
++  stdenv,
++}:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "himitsu";
-   version = "0.7";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hare-ssh";
+-  version = "unstable-2023-11-16";
++  version = "0-unstable-2023-11-16";
  
    src = fetchFromSourcehut {
--    name = pname + "-src";
      owner = "~sircmpwn";
--    repo = pname;
--    rev = version;
-+    repo = "himitsu";
-+    rev = finalAttrs.version;
-     hash = "sha256-jDxQajc8Kyfihm8q3wCpA+WsbAkQEZerLckLQXNhTa8=";
-   };
- 
-@@ -23,14 +22,7 @@ stdenv.mkDerivation rec {
-     scdoc
-   ];
- 
--  preConfigure = ''
--    export HARECACHE=$(mktemp -d)
--  '';
--
--  installFlags = [
--    "PREFIX="
--    "DESTDIR=$(out)"
--  ];
-+  installFlags = [ "PREFIX=$(out)" ];
- 
-   meta = with lib; {
-     homepage = "https://himitsustore.org/";
-@@ -39,4 +31,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ auchter ];
-     inherit (hare.meta) platforms badPlatforms;
-   };
--}
-+})

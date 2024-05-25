@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.types-aiobotocore-*: 2.11.2 -> 2.13.0, python312Packages.types-aiobotocore: 2.12.3 -> 2.13.0
-Date: Sat, 25 May 2024 07:03:38 +0000
-Message-ID: <314353.merged.1716620618@nixpkgs.nixlore.dev>
-In-Reply-To: <314353@nixpkgs.nixlore.dev>
-References: <314353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] trivy: 0.51.2 -> 0.51.4
+Date: Sat, 25 May 2024 07:04:07 +0000
+Message-ID: <314520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314353
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314520
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5b03493ab4e703efae1f69ce6af1cccf0a062d7.
+Bot-based backport to `release-24.05`, triggered by a label in #314393.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314520
+base-commit: e10170a344edc6ff3c1509476683ac6735c46558

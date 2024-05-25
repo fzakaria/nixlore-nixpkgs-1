@@ -1,17 +1,15 @@
-From: "arikgrahl" <arikgrahl@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-envtest: init at 0.18.2
-Date: Fri, 24 May 2024 10:50:04 +0000
-Message-ID: <307690.c2129231406@nixpkgs.nixlore.dev>
-In-Reply-To: <307690@nixpkgs.nixlore.dev>
-References: <307690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] insomnia: 8.6.1 -> 9.0.0
+Date: Sat, 25 May 2024 05:04:20 +0000
+Message-ID: <307571.merged.1716613460@nixpkgs.nixlore.dev>
+In-Reply-To: <307571@nixpkgs.nixlore.dev>
+References: <307571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307690#issuecomment-2129231406
-X-GitHub-Login: arikgrahl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307571
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maxbrunet, sorry for the delayed response and thank you for testing on `aarch64-darwin`.
-
-I have set the attribute `__darwinAllowLocalNetworking = true;`, as desired.
+Merged into master as 7b1e0230a09fb8a3a0fccb118f297d5c9c0013d1.

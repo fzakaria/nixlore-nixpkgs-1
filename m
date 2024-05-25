@@ -1,15 +1,15 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xonsh: refactor
-Date: Sat, 25 May 2024 06:16:18 +0000
-Message-ID: <305316.c2130873998@nixpkgs.nixlore.dev>
-In-Reply-To: <305316@nixpkgs.nixlore.dev>
-References: <305316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-resolver: add luaPackages.psl
+Date: Sat, 25 May 2024 06:46:28 +0000
+Message-ID: <305154.merged.1716619588@nixpkgs.nixlore.dev>
+In-Reply-To: <305154@nixpkgs.nixlore.dev>
+References: <305154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305316#issuecomment-2130873998
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has unpinned prompt-toolkit after https://github.com/xonsh/xonsh/pull/5437, and worked out a fix for https://github.com/NixOS/nixpkgs/issues/206062 in https://github.com/xonsh/xonsh/pull/5440. Would you like to apply those fixes in your PR?
+Merged into master as 5330e9d3d037d6edbf2e65c5df52532950cbc003.

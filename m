@@ -1,22 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uv: 0.1.45 -> 0.2.3
-Date: Sat, 25 May 2024 08:37:15 +0000
-Message-ID: <314447.c2131132083@nixpkgs.nixlore.dev>
-In-Reply-To: <314447@nixpkgs.nixlore.dev>
-References: <314447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomacs: fix build with CUDA support
+Date: Sat, 25 May 2024 08:37:41 +0000
+Message-ID: <314186.rc1614467526@nixpkgs.nixlore.dev>
+In-Reply-To: <314186.patch.bfa1038277d0@nixpkgs.nixlore.dev>
+References: <314186@nixpkgs.nixlore.dev> <314186.patch.bfa1038277d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314447#issuecomment-2131132083
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314186#discussion_r1614467526
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314447` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/no/nomacs/package.nix b/pkgs/by-name/no/nomacs/package.nix
+> @@ -38,7 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      exiv2
+>      libraw
+>      libtiff
+> -    opencv4
+> +    # after figure out some python issues, swith to "dev" instead of "cxxdev"
 
-  4 packages built:
-
-- uv (python311Packages.uv)
-- uv.dist (python311Packages.uv.dist)
-- python312Packages.uv
-- python312Packages.uv.dist
+```suggestion
+    # Once python stops relying on `propagatedBuildInputs` (https://github.com/NixOS/nixpkgs/issues/272178), deprecate `cxxdev` and switch to `dev`;
+    # note `dev` is selected by `mkDerivation` automatically, so one should omit `getOutput "dev"`;
+```

@@ -1,17 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] python3Packages.shiboken6: restore backwards compatibility with 6.6
-Date: Sat, 25 May 2024 13:21:07 +0000
-Message-ID: <314555.c2131266347@nixpkgs.nixlore.dev>
-In-Reply-To: <314555@nixpkgs.nixlore.dev>
-References: <314555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update libosmoabis, libosmo-sccp, osmo-ggsn, osmo-sgsn
+Date: Sat, 25 May 2024 13:22:13 +0000
+Message-ID: <314383.r2078993684@nixpkgs.nixlore.dev>
+In-Reply-To: <314383@nixpkgs.nixlore.dev>
+References: <314383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314555#issuecomment-2131266347
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314383#pullrequestreview-2078993684
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get `error: 'SBK_QtAudio_Error_IDX' was not declared in this scope; did you mean 'SBK_QCamera_Error_IDX'?` building pyside6 on nixos x86_64 with this.
+Approved.
 
-cc @jmpunkt
+Result of `nixpkgs-review pr 314383` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- libosmo-sccp
+- libosmoabis
+- osmo-bsc
+- osmo-bts
+- osmo-ggsn
+- osmo-hlr
+- osmo-hnbgw
+- osmo-hnodeb
+- osmo-iuh
+- osmo-mgw
+- osmo-msc
+- osmo-sgsn
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

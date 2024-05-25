@@ -1,30 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foma: 0.10.0alpha -> 0.10.0alpha-unstable-03-13-2024; fix darwin
-Date: Sat, 25 May 2024 09:56:25 +0000
-Message-ID: <314543.c2131170334@nixpkgs.nixlore.dev>
-In-Reply-To: <314543@nixpkgs.nixlore.dev>
-References: <314543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stu: init at 0.4.2
+Date: Sat, 25 May 2024 10:00:31 +0000
+Message-ID: <314539.rc1614526017@nixpkgs.nixlore.dev>
+In-Reply-To: <314539.patch.f2bcf7aa6a96@nixpkgs.nixlore.dev>
+References: <314539@nixpkgs.nixlore.dev> <314539.patch.f2bcf7aa6a96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314543#issuecomment-2131170334
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314539#discussion_r1614526017
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/st/stu/package.nix b/pkgs/by-name/st/stu/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    hash = "sha256-T5b3aCepUj8COrKReEaK4JeUbR7Sv7022xSCW8k8Iow=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-DFG/9bnckqLezbitceLtM3CSnKAcQcZlv39VfbkyM/w=";
+> +
+> +  passthru.tests.version = testers.testVersion { package = stu; };
+> +
+> +  meta = with lib; {
 
-  12 packages built:
-
-- foma
-- foma.dev
-- hfst
-- omorfi
-- python311Packages.hfst
-- python311Packages.hfst.dist
-- python311Packages.omorfi
-- python311Packages.omorfi.dist
-- python312Packages.hfst
-- python312Packages.hfst.dist
-- python312Packages.omorfi
-- python312Packages.omorfi.dist
+`with lib;` is an anti-pattern, see here https://github.com/NixOS/nixpkgs/issues/208242.

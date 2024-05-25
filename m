@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport staging-24.05] util-linux: 2.40.1 -> 2.39.4 (finishing the downgrade)
-Date: Sat, 25 May 2024 06:52:32 +0000
-Message-ID: <314321.merged.1716619952@nixpkgs.nixlore.dev>
-In-Reply-To: <314321@nixpkgs.nixlore.dev>
-References: <314321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] fastfetch: 2.13.1 -> 2.13.2
+Date: Sat, 25 May 2024 06:58:46 +0000
+Message-ID: <314432.c2130975070@nixpkgs.nixlore.dev>
+In-Reply-To: <314432@nixpkgs.nixlore.dev>
+References: <314432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314321
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314432#issuecomment-2130975070
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as 0a9b617c42e81d5fd7b4ddac196c093a80ffefd3.
+Result of `nixpkgs-review pr 314432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- fastfetch
+- fastfetch.man

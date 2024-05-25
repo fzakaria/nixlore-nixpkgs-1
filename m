@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjdk17, openjfx17, corretto17: update
-Date: Sat, 25 May 2024 11:17:05 +0000
-Message-ID: <313927.c2131220095@nixpkgs.nixlore.dev>
-In-Reply-To: <313927@nixpkgs.nixlore.dev>
-References: <313927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.graph-tool: 2.45 -> 2.65
+Date: Sat, 25 May 2024 11:20:02 +0000
+Message-ID: <314037.c2131220694@nixpkgs.nixlore.dev>
+In-Reply-To: <314037@nixpkgs.nixlore.dev>
+References: <314037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313927#issuecomment-2131220095
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314037#issuecomment-2131220694
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs rebase.
+Git push to origin failed for release-24.05 with exitcode 1

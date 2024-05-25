@@ -1,23 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plex: access to media libraries not working anymore
-Date: Sat, 25 May 2024 07:40:11 +0000
-Message-ID: <313879.c2131075518@nixpkgs.nixlore.dev>
-In-Reply-To: <313879@nixpkgs.nixlore.dev>
-References: <313879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmdb: 0.9.32 -> 0.9.33
+Date: Sat, 25 May 2024 07:54:47 +0000
+Message-ID: <313712.merged.1716623687@nixpkgs.nixlore.dev>
+In-Reply-To: <313712@nixpkgs.nixlore.dev>
+References: <313712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313879#issuecomment-2131075518
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313712
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Think you may also be able alter this setting on your system by something like
-> 
-> ```
-> systemd.services.plex.serviceConfig.ProtectHome = lib.mkForce false;
-> ```
-> 
-> where `false` could also be `"read-only"` or any other valid choice.
-
-That works. But I think there should be a notice also that you can set it libarieries in your home.
+Merged into master as c82c30c6427fefec284345ec4d22832b8cdcd877.

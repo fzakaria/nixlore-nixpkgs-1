@@ -1,17 +1,19 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.35.2 -> 0.35.3
-Date: Sat, 25 May 2024 07:53:54 +0000
-Message-ID: <314332.r2078822756@nixpkgs.nixlore.dev>
-In-Reply-To: <314332@nixpkgs.nixlore.dev>
-References: <314332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 3.2.7 -> 3.2.8
+Date: Sat, 25 May 2024 07:54:21 +0000
+Message-ID: <314448.c2131104941@nixpkgs.nixlore.dev>
+In-Reply-To: <314448@nixpkgs.nixlore.dev>
+References: <314448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314332#pullrequestreview-2078822756
-X-GitHub-Login: nokazn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314448#issuecomment-2131104941
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 314448` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: nokazn <nokazn@users.noreply.github.com>
+  1 package built:
+
+- nuclei

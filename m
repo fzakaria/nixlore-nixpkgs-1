@@ -1,46 +1,49 @@
 From: "Coutinho de Souza" <dev@onemoresuza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/24] bonsai: update for hare-unwrapped
-Date: Sat, 25 May 2024 14:05:44 +0000
-Message-ID: <314607.patch.97f92e8729af@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/24] himitsu: format with nixfmt-rfc-style
+Date: Sat, 25 May 2024 14:05:45 +0000
+Message-ID: <314607.patch.322394bb4e97@nixpkgs.nixlore.dev>
 In-Reply-To: <314607@nixpkgs.nixlore.dev>
 References: <314607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314607/commits/97f92e8729af5737033912b272484f47349b1481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314607/commits/322394bb4e9756db4df2387df11855550e0c51fd
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bonsai/package.nix | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+ pkgs/tools/security/himitsu/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/bo/bonsai/package.nix b/pkgs/by-name/bo/bonsai/package.nix
-index 645b2598de00..0243b59ca58d 100644
---- a/pkgs/by-name/bo/bonsai/package.nix
-+++ b/pkgs/by-name/bo/bonsai/package.nix
-@@ -24,22 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hareThirdParty.hare-json
-   ];
+diff --git a/pkgs/tools/security/himitsu/default.nix b/pkgs/tools/security/himitsu/default.nix
+index 3985a5c80a44..2d64aebe58fe 100644
+--- a/pkgs/tools/security/himitsu/default.nix
++++ b/pkgs/tools/security/himitsu/default.nix
+@@ -1,8 +1,9 @@
+-{ lib
+-, stdenv
+-, fetchFromSourcehut
+-, hare
+-, scdoc
++{
++  lib,
++  stdenv,
++  fetchFromSourcehut,
++  hare,
++  scdoc,
+ }:
  
--  makeFlags = [
--    "PREFIX=${builtins.placeholder "out"}"
--    "HARECACHE=.harecache"
--    "HAREFLAGS=-qa${stdenv.hostPlatform.uname.processor}"
--  ];
-+  makeFlags = [ "PREFIX=${builtins.placeholder "out"}" ];
+ stdenv.mkDerivation rec {
+@@ -26,7 +27,10 @@ stdenv.mkDerivation rec {
+     export HARECACHE=$(mktemp -d)
+   '';
  
-   enableParallelBuilding = true;
- 
-   doCheck = true;
- 
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace 'hare build' 'hare build $(HAREFLAGS)' \
--      --replace 'hare test' 'hare test $(HAREFLAGS)'
--  '';
--
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+-  installFlags = [ "PREFIX=" "DESTDIR=$(out)" ];
++  installFlags = [
++    "PREFIX="
++    "DESTDIR=$(out)"
++  ];
  
    meta = with lib; {
+     homepage = "https://himitsustore.org/";

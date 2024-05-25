@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uv: 0.1.45 -> 0.2.3
-Date: Sat, 25 May 2024 08:44:31 +0000
-Message-ID: <314447.c2131135252@nixpkgs.nixlore.dev>
-In-Reply-To: <314447@nixpkgs.nixlore.dev>
-References: <314447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] insomnia: 8.6.1 -> 9.0.0
+Date: Sat, 25 May 2024 08:49:37 +0000
+Message-ID: <314495.r2078848276@nixpkgs.nixlore.dev>
+In-Reply-To: <314495@nixpkgs.nixlore.dev>
+References: <314495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314447#issuecomment-2131135252
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314495#pullrequestreview-2078848276
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314447` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- uv (python311Packages.uv)
-- uv.dist (python311Packages.uv.dist)
-- python312Packages.uv
-- python312Packages.uv.dist
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

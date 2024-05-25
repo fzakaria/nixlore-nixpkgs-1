@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] gungnir: init at 1.0.8
-Date: Sat, 25 May 2024 05:06:48 +0000
-Message-ID: <312382.merged.1716613608@nixpkgs.nixlore.dev>
-In-Reply-To: <312382@nixpkgs.nixlore.dev>
-References: <312382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsautocomplete: 0.72.3 -> 0.73.1
+Date: Sat, 25 May 2024 13:59:02 +0000
+Message-ID: <312481.merged.1716645542@nixpkgs.nixlore.dev>
+In-Reply-To: <312481@nixpkgs.nixlore.dev>
+References: <312481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312382
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312481
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as f9a41b180fabdad4c0a7ac40a76538d2311fa1b6.
+Merged into master as cdc6c00c6056a1a289134583117f1c612eb60517.

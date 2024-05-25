@@ -1,19 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.13.4 -> 2.14.2
-Date: Sat, 25 May 2024 20:06:26 +0000
-Message-ID: <312794.r2079133059@nixpkgs.nixlore.dev>
-In-Reply-To: <312794@nixpkgs.nixlore.dev>
-References: <312794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] haskellPackages: update stackage and hackage
+Date: Sat, 25 May 2024 21:08:55 +0000
+Message-ID: <312934.merged.1716671335@nixpkgs.nixlore.dev>
+In-Reply-To: <312934@nixpkgs.nixlore.dev>
+References: <312934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312794#pullrequestreview-2079133059
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312934
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Test on ` x86_64-linux`
-
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+Merged into master as a44d2a41f7ed664df1ca37c37bbbe64ad45c5bae.

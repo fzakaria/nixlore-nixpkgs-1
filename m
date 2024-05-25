@@ -1,27 +1,23 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.4.1 -> 4.5.0
-Date: Sat, 25 May 2024 20:38:11 +0000
-Message-ID: <314674.c2131433686@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2024 20:38:42 +0000
+Message-ID: <314674.c2131433809@nixpkgs.nixlore.dev>
 In-Reply-To: <314674@nixpkgs.nixlore.dev>
 References: <314674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314674#issuecomment-2131433686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314674#issuecomment-2131433809
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 314674` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  2 packages marked as broken and skipped:
 
 - python311Packages.apache-beam
 - python311Packages.apache-beam.dist
-- python311Packages.dm-sonnet
-- python311Packages.dm-sonnet.dist
-- python311Packages.tensorflow-datasets
-- python311Packages.tensorflow-datasets.dist
 
   8 packages built:
 

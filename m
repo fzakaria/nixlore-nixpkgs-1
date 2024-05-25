@@ -1,27 +1,34 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: vendor subprojects locally
-Date: Sat, 25 May 2024 19:15:46 +0000
-Message-ID: <314270.rc1614825618@nixpkgs.nixlore.dev>
-In-Reply-To: <314270.patch.d3860aab8d68@nixpkgs.nixlore.dev>
-References: <314270@nixpkgs.nixlore.dev> <314270.patch.d3860aab8d68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mapclassify: init at 2.6.1
+Date: Sat, 25 May 2024 20:26:18 +0000
+Message-ID: <314101.c2131429560@nixpkgs.nixlore.dev>
+In-Reply-To: <314101@nixpkgs.nixlore.dev>
+References: <314101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314270#discussion_r1614825618
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314101#issuecomment-2131429560
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -57,9 +58,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
-> -    hash = "sha256-7PVTf+q5JkG5nXSC9VHyGV06W9NKzvnVK/v/NTpgc5c=";
-> +    hash = "sha256-PY/I4qCQj6Q0n8iFzQSHMGimMk0T6o8QAzUGQjF70YI=";
-> +    nativeBuildInputs = [ cacert git meson ];
-> +    postFetch = ''
-> +      (
-> +        cd "$out"
-> +        for prj in subprojects/*.wrap; do
+Result of `nixpkgs-review pr 314101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-According to the error message in the upstream `configure` script ( https://github.com/qemu/qemu/blob/v8.2.4/configure#L782 ) it should be enough to invoke `meson subprojects download` once in the top-level folder. This has worked well for me and then we would not need this for-loop. Does that work for your case as well?
+  16 packages built:
+
+- python311Packages.geodatasets
+- python311Packages.geodatasets.dist
+- python311Packages.libpysal
+- python311Packages.libpysal.dist
+- python311Packages.mapclassify
+- python311Packages.mapclassify.dist
+- python311Packages.pyogrio
+- python311Packages.pyogrio.dist
+- python312Packages.geodatasets
+- python312Packages.geodatasets.dist
+- python312Packages.libpysal
+- python312Packages.libpysal.dist
+- python312Packages.mapclassify
+- python312Packages.mapclassify.dist
+- python312Packages.pyogrio
+- python312Packages.pyogrio.dist

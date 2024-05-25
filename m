@@ -1,27 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] difftastic: 0.56.1 -> 0.58.0
-Date: Sat, 25 May 2024 13:00:18 +0000
-Message-ID: <314533.rc1614646635@nixpkgs.nixlore.dev>
-In-Reply-To: <314533.rc1614635083@nixpkgs.nixlore.dev>
-References: <314533@nixpkgs.nixlore.dev> <314533.rc1614635083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libeduvpn-common: 1.2.0 -> 1.2.1
+Date: Sat, 25 May 2024 13:01:29 +0000
+Message-ID: <314453.r2078966734@nixpkgs.nixlore.dev>
+In-Reply-To: <314453@nixpkgs.nixlore.dev>
+References: <314453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314533#discussion_r1614646635
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314453#pullrequestreview-2078966734
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
-> @@ -1,56 +1,36 @@
-> [...]
->  
-> -  cargoLock = {
-> -    lockFile = ./Cargo.lock;
-> -    outputHashes = {
-> -      "tree_magic_mini-3.0.2" = "sha256-iIX/DeDbquObDPOx/pctVFN4R8GSkD9bPNkNgOLdUJs=";
-> -    };
-> -  };
-> +  cargoSha256 = "sha256-wtWJ32bBoCmx+eGkrOk8o0OQFMhGYZEBEDI1oHn3Zuw=";
+Approved.
 
-Feel free to PR a fix.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

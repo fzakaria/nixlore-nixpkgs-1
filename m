@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctlptl: build only main executable
-Date: Sat, 25 May 2024 05:12:48 +0000
-Message-ID: <314006.merged.1716613968@nixpkgs.nixlore.dev>
-In-Reply-To: <314006@nixpkgs.nixlore.dev>
-References: <314006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.gssapi: disable tests on darwin
+Date: Sat, 25 May 2024 05:15:12 +0000
+Message-ID: <313666.c2130780068@nixpkgs.nixlore.dev>
+In-Reply-To: <313666@nixpkgs.nixlore.dev>
+References: <313666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314006
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313666#issuecomment-2130780068
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2c4b2f1eb7f2cf39442c31bccaf3be9ec541b24.
+Can we backport to release-24.05? or staging-24.05?

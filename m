@@ -1,31 +1,36 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/55] cargo-spellcheck: Build with rust 1.76
-Date: Sat, 25 May 2024 08:34:17 +0000
-Message-ID: <314536.patch.d6a23eb13ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/55] cargo-spellcheck: fix build
+Date: Sat, 25 May 2024 08:34:18 +0000
+Message-ID: <314536.patch.11fdfda1a3e0@nixpkgs.nixlore.dev>
 In-Reply-To: <314536@nixpkgs.nixlore.dev>
 References: <314536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314536/commits/d6a23eb13ec73679c9ed9bfa8342d59181c601e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314536/commits/11fdfda1a3e096428853e025070dbc6ecf6a8fc5
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit f22430b657f73a8be8eb933bee08ca3d19b03ed9)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/rust/cargo-spellcheck/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 60680549b54f..5faee2522ef3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17181,6 +17181,7 @@ with pkgs;
+diff --git a/pkgs/development/tools/rust/cargo-spellcheck/default.nix b/pkgs/development/tools/rust/cargo-spellcheck/default.nix
+index 374517aeef2d..0e1e06cdf342 100644
+--- a/pkgs/development/tools/rust/cargo-spellcheck/default.nix
++++ b/pkgs/development/tools/rust/cargo-spellcheck/default.nix
+@@ -19,6 +19,11 @@ rustPlatform.buildRustPackage rec {
  
-   cargo-sort = callPackage ../development/tools/rust/cargo-sort { };
-   cargo-spellcheck = callPackage ../development/tools/rust/cargo-spellcheck {
-+    inherit (rustPackages_1_76) rustPlatform;
-     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-   };
-   cargo-supply-chain = callPackage ../development/tools/rust/cargo-supply-chain { };
+   cargoHash = "sha256-6dhM+FzuLtKtRp2mpE9nlpT+0PBcgGqvBa9vqs6Rs7s=";
+ 
++  postPatch = ''
++    substituteInPlace src/lib.rs \
++      --replace "#![deny(dead_code)]" "#![warn(dead_code)]"
++  '';
++
+   nativeBuildInputs = [ rustPlatform.bindgenHook ];
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];

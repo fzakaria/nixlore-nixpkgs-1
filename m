@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upx: 4.2.3 -> 4.2.4
-Date: Fri, 24 May 2024 23:11:10 +0000
-Message-ID: <310992.merged.1716592270@nixpkgs.nixlore.dev>
-In-Reply-To: <310992@nixpkgs.nixlore.dev>
-References: <310992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: keep `$ORIGIN` in `RUNPATH`
+Date: Sat, 25 May 2024 03:11:26 +0000
+Message-ID: <311003.c2130714163@nixpkgs.nixlore.dev>
+In-Reply-To: <311003@nixpkgs.nixlore.dev>
+References: <311003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310992
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311003#issuecomment-2130714163
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54092fd6b8bc85d94edf3bfaf44eac6bfe7d4321.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3984

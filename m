@@ -1,15 +1,20 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygeos: drop package
-Date: Sat, 25 May 2024 11:20:34 +0000
-Message-ID: <314562.c2131220819@nixpkgs.nixlore.dev>
-In-Reply-To: <314562@nixpkgs.nixlore.dev>
-References: <314562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] pdfslicer: work around incompatibility with GCC 13
+Date: Sat, 25 May 2024 11:33:06 +0000
+Message-ID: <314563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314562#issuecomment-2131220819
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314563
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314562` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #314340.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314563
+base-commit: 4f6c99a39aafef023be74ab00e70de6d91a7a937

@@ -1,31 +1,20 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] snx-rs: fix license
-Date: Sat, 25 May 2024 10:45:53 +0000
-Message-ID: <314550.patch.fd87dea36de9@nixpkgs.nixlore.dev>
-In-Reply-To: <314550@nixpkgs.nixlore.dev>
-References: <314550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] python3Packages.graph-tool: 2.45 -> 2.65
+Date: Sat, 25 May 2024 10:46:47 +0000
+Message-ID: <314551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314550/commits/fd87dea36de95a7831984473c5316a3f29144a7e
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314551
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snx-rs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314037.
 
-diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
-index e14df3836d0a..65bf8ee2d104 100644
---- a/pkgs/by-name/sn/snx-rs/package.nix
-+++ b/pkgs/by-name/sn/snx-rs/package.nix
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage {
-   meta = {
-     description = "Open source Linux client for Checkpoint VPN tunnels";
-     homepage = "https://github.com/ancwrd1/snx-rs";
--    license = lib.licenses.agplv3;
-+    license = lib.licenses.agpl3Plus;
-     maintainers = [ lib.maintainers.lheckemann ];
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314551
+base-commit: 4f6d278e7409ec788f9a667dd75a0d9fb72b9bd1

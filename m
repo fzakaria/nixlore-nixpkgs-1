@@ -1,19 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] setup-hooks/strip: uniqify files by inode number before stripping
-Date: Sat, 25 May 2024 17:02:57 +0000
-Message-ID: <314541.r2079084993@nixpkgs.nixlore.dev>
-In-Reply-To: <314541@nixpkgs.nixlore.dev>
-References: <314541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mixxx: 2.4.0 -> 2.4.1
+Date: Sat, 25 May 2024 17:05:29 +0000
+Message-ID: <314366.c2131362906@nixpkgs.nixlore.dev>
+In-Reply-To: <314366@nixpkgs.nixlore.dev>
+References: <314366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314541#pullrequestreview-2079084993
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314366#issuecomment-2131362906
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please rebase the 3 commits in a single one.
 
-Built all the way up to Mesa on `x86_64-linux` and it succeeded. Diff looks good too.
-
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+Won't clicking "squash and merge" on the pull request accomplish exactly that?  I've always been encouraged to use separate commits for things like this in nixpkgs.

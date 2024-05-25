@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] home-assistant: 2024.5.4 -> 2024.5.5
-Date: Sat, 25 May 2024 00:14:25 +0000
-Message-ID: <314435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 2024.5.4 -> 2024.5.5
+Date: Sat, 25 May 2024 00:14:26 +0000
+Message-ID: <314375.c2130542645@nixpkgs.nixlore.dev>
+In-Reply-To: <314375@nixpkgs.nixlore.dev>
+References: <314375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314375#issuecomment-2130542645
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #314375.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314435
-base-commit: 913611aa4695319bf76cb4b2b3412c2b9c08d5d8
+Successfully created backport PR for `release-24.05`:
+- #314435

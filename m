@@ -1,17 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks/strip: uniqify files by inode number before stripping
-Date: Sat, 25 May 2024 06:20:04 +0000
-Message-ID: <314175.r2078749550@nixpkgs.nixlore.dev>
-In-Reply-To: <314175@nixpkgs.nixlore.dev>
-References: <314175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libdvdnav_4_2_1: fix cross-compilation
+Date: Sat, 25 May 2024 06:20:46 +0000
+Message-ID: <314507.c2130884000@nixpkgs.nixlore.dev>
+In-Reply-To: <314507@nixpkgs.nixlore.dev>
+References: <314507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314175#pullrequestreview-2078749550
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314507#issuecomment-2130884000
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+@ofborg build pkgsStatic.libdvdnav_4_2_1
+@ofborg build pkgsCross.gnu64.libdvdnav_4_2_1
+@ofborg build pkgsCross.aarch64-multiplatform.libdvdnav_4_2_1

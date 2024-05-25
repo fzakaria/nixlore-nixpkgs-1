@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord: 0.0.53 -> 0.0.54
-Date: Sat, 25 May 2024 15:27:12 +0000
-Message-ID: <312064.c2131308864@nixpkgs.nixlore.dev>
+Date: Sat, 25 May 2024 15:30:20 +0000
+Message-ID: <312064.c2131309504@nixpkgs.nixlore.dev>
 In-Reply-To: <312064@nixpkgs.nixlore.dev>
 References: <312064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312064#issuecomment-2131308864
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312064#issuecomment-2131309504
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+@jopejoe1 
+![image](https://github.com/NixOS/nixpkgs/assets/56650223/91c454aa-2ff8-4622-a579-f9213f04d97f)
+![image](https://github.com/NixOS/nixpkgs/assets/56650223/743adb36-019c-43a7-bf7e-d78ea8e22a3e)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-312064-to-release-24.05 origin/release-24.05
-cd .worktree/backport-312064-to-release-24.05
-git switch --create backport-312064-to-release-24.05
-git cherry-pick -x 30b57e5a6514ffb6c39250208d2673043b36b597
-```
+It's already there

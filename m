@@ -1,46 +1,33 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typstyle: 0.11.22 -> 0.11.23
-Date: Sat, 25 May 2024 15:29:15 +0000
-Message-ID: <314631.patch.71c95365c637@nixpkgs.nixlore.dev>
-In-Reply-To: <314631@nixpkgs.nixlore.dev>
-References: <314631@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] linux_6_6: 6.6.31 -> 6.6.32
+Date: Sat, 25 May 2024 15:29:16 +0000
+Message-ID: <314630.patch.ff01ae0efcf4@nixpkgs.nixlore.dev>
+In-Reply-To: <314630@nixpkgs.nixlore.dev>
+References: <314630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314631/commits/71c95365c6370c0b7c0cefd31a3f4e2750e55594
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314630/commits/ff01ae0efcf4410933d4df6b2597e0daa56dca31
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Enter-tainer/typstyle/compare/v0.11.22...v0.11.23
-
-Changelog: https://github.com/Enter-tainer/typstyle/blob/v0.11.23/CHANGELOG.md
 ---
- pkgs/by-name/ty/typstyle/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ty/typstyle/package.nix b/pkgs/by-name/ty/typstyle/package.nix
-index bccbccfba9a7..0a92f4db41b4 100644
---- a/pkgs/by-name/ty/typstyle/package.nix
-+++ b/pkgs/by-name/ty/typstyle/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typstyle";
--  version = "0.11.22";
-+  version = "0.11.23";
- 
-   src = fetchFromGitHub {
-     owner = "Enter-tainer";
-     repo = "typstyle";
--    rev = "v${version}";
--    hash = "sha256-DyYx//KubbRN1zyBoBoL4MRuHZBDngXazC7HiuA+4Sk=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-42wpXEQdvVgN4aIXUp/t1jnPxqOW9ChxD0YB07PGE5o=";
-   };
- 
--  cargoHash = "sha256-+Hd1u9mUJ2SPfx0mOYT2KiDY7+/Q3EjkVyS++jgUtFs=";
-+  cargoHash = "sha256-Zp094Hs3850foQ1oGz56qEHY1dDIkXS+iDC7hJlOET0=";
- 
-   nativeBuildInputs = [
-     pkg-config
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 4123572d74a1..acc6699e1c5b 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -24,8 +24,8 @@
+         "hash": "sha256:0nvrpg5aj2q4h2drmczprqaprcc2zhcrijfri77b830ms8rg4y2a"
+     },
+     "6.6": {
+-        "version": "6.6.31",
+-        "hash": "sha256:080wwrc231fbf43hvvygddmdxdspyw23jc5vnd6fr5ccdybgzv6n"
++        "version": "6.6.32",
++        "hash": "sha256:1qbc8dqmk2xs1cz968rysw5xvhq3lj8g0pxp48fr2qbzy3m29a5a"
+     },
+     "6.8": {
+         "version": "6.8.11",

@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Sat, 25 May 2024 17:19:15 +0000
-Message-ID: <311480.c2131366501@nixpkgs.nixlore.dev>
-In-Reply-To: <311480@nixpkgs.nixlore.dev>
-References: <311480@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
+Date: Sat, 25 May 2024 17:31:43 +0000
+Message-ID: <311198.rc1614788456@nixpkgs.nixlore.dev>
+In-Reply-To: <311198.patch.92fd43bd759a@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev> <311198.patch.92fd43bd759a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311480#issuecomment-2131366501
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1614788456
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
+> @@ -69,11 +69,13 @@ buildPythonApplication rec {
+>    ;
+>  
+>    propagatedBuildInputs = with pythonPackages; [
+> -    bsddb3
+> +    berkeleydb
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3986
+This should probably be removed

@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] angie: add withAcme option
-Date: Sun, 26 May 2024 07:03:07 +0000
-Message-ID: <299546.rc1615070989@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 07:05:19 +0000
+Message-ID: <299546.rc1615071346@nixpkgs.nixlore.dev>
 In-Reply-To: <299546.rc1614900859@nixpkgs.nixlore.dev>
 References: <299546@nixpkgs.nixlore.dev> <299546.rc1614900859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299546#discussion_r1615070989
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299546#discussion_r1615071346
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "--http-acme-client-path=/var/lib/nginx/acme"
 > +  ] ++ lib.optional withQuic [
 
-```
-nix-repl> :p lib.optional true [ "something" ]
-[
-  [ "something" ]
-]
-
-nix-repl> :p lib.optionals true [ "something" ]
-[ "something" ]
-```
+Update.

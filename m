@@ -1,100 +1,48 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fdroidserver: unstable-2023-10-23 -> 2.2.2
-Date: Sun, 26 May 2024 06:40:09 +0000
-Message-ID: <314774.patch.d9859c08d9ed@nixpkgs.nixlore.dev>
-In-Reply-To: <314774@nixpkgs.nixlore.dev>
-References: <314774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jellyfin, jellyfin-web: 10.9.1 -> 10.9.3, 10.9.2 -> 10.9.3
+Date: Sun, 26 May 2024 06:41:33 +0000
+Message-ID: <314775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314774/commits/d9859c08d9eda53dc97606cb9bebc102df115142
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314775
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://gitlab.com/fdroid/fdroidserver/-/blob/2.2.2/CHANGELOG.md
----
- .../tools/fdroidserver/default.nix            | 26 ++++++++-----------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+## Description of changes
+Updates `jellyfin` from `10.9.1` to `10.9.3` and `jellyfin-web` from `10.9.2` to `10.9.3`. This also contains a change to `jellyfin-web` that adds an `assert` that only builds `jellyfin-web` if it is on the same version as `jellyfin`. Note that using `nixfmt-rfc-style`  changed the `default.nix` of `jellyfin`, due to it not being formatted by it before. `jellyfin-web`'s `web.nix` was unaffected by the formatting.
 
-diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
-index 4bf70a004d3e..ba964a1c1948 100644
---- a/pkgs/development/tools/fdroidserver/default.nix
-+++ b/pkgs/development/tools/fdroidserver/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchFromGitLab
--, fetchPypi
- , apksigner
- , buildPythonApplication
- , python3
-@@ -12,7 +11,6 @@
- , defusedxml
- , gitpython
- , libcloud
--, mwclient
- , paramiko
- , pillow
- , pyasn1
-@@ -22,21 +20,25 @@
- , qrcode
- , requests
- , ruamel-yaml
-+, sdkmanager
-+, setuptools
- , yamllint
- }:
- 
- buildPythonApplication rec {
-   pname = "fdroidserver";
--  version = "unstable-2023-10-23";
--  format = "setuptools";
-+  version = "2.2.2";
-+  pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "fdroid";
-     repo = "fdroidserver";
--    rev = "f4b10cf83935432d19948dac669964384bef0728";
--    hash = "sha256-GmR6Td5pScwEKK9W6m26xQV4XxBdZ7frN2UvwUGY4Dw=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-fNgm0iw9TbcEISWu33tSi9THOr51qCbKNxoWeJlAex0=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   pythonRelaxDeps = [
-     "pyasn1"
-     "pyasn1-modules"
-@@ -67,13 +69,12 @@ buildPythonApplication rec {
-     babel
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     androguard
-     clint
-     defusedxml
-     gitpython
-     libcloud
--    mwclient
-     paramiko
-     pillow
-     pyasn1
-@@ -82,13 +83,8 @@ buildPythonApplication rec {
-     pyyaml
-     qrcode
-     requests
--    (ruamel-yaml.overrideAttrs (old: {
--      src = fetchPypi {
--        pname = "ruamel.yaml";
--        version = "0.17.21";
--        hash = "sha256-i3zml6LyEnUqNcGsQURx3BbEJMlXO+SSa1b/P10jt68=";
--      };
--    }))
-+    ruamel-yaml
-+    sdkmanager
-     yamllint
-   ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314775
+base-commit: 887fdbc8ed4d68d385e1ebc1e82aa277e2f98354

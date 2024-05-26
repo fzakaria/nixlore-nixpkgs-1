@@ -1,15 +1,19 @@
-From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_wezterm:_20240203-110809-5046fc22_->_20240203-1?= =?utf-8?q?10809-5046fc22-unstabl=E2=80=A6?=
-Date: Sun, 26 May 2024 15:20:25 +0000
-Message-ID: <314871.c2132257222@nixpkgs.nixlore.dev>
-In-Reply-To: <314871@nixpkgs.nixlore.dev>
-References: <314871@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 15:33:54 +0000
+Message-ID: <314871.rc1615225848@nixpkgs.nixlore.dev>
+In-Reply-To: <314871.patch.fc22a9234972@nixpkgs.nixlore.dev>
+References: <314871@nixpkgs.nixlore.dev> <314871.patch.fc22a9234972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314871#issuecomment-2132257222
-X-GitHub-Login: LamprosPitsillos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314871#discussion_r1615225848
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what to do about the long commit name ?
+> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+> @@ -37,9 +37,9 @@ rustPlatform.buildRustPackage rec {
+>    src = fetchFromGitHub {
+
+We must adjust the version number, too.

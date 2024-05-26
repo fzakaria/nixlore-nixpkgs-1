@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.oslo-db: 15.0.0 -> 15.1.0
-Date: Sun, 26 May 2024 16:55:25 +0000
-Message-ID: <314872.merged.1716742525@nixpkgs.nixlore.dev>
-In-Reply-To: <314872@nixpkgs.nixlore.dev>
-References: <314872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repart-image: remove --map-root-user flag from unshare
+Date: Sun, 26 May 2024 16:55:30 +0000
+Message-ID: <314890.c2132284758@nixpkgs.nixlore.dev>
+In-Reply-To: <314890@nixpkgs.nixlore.dev>
+References: <314890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314872
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314890#issuecomment-2132284758
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 342369b76fde337e1400f79104f2f28579929bc5.
+We could also pass the system config into `repart-image.nix` and still include the flag when the build and host platforms are the same, but i thought I would try this first, since it isn't clear to me why the `--map-root-user` flag is required. Everything seems to be working fine without it

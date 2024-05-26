@@ -1,28 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "libewa" <libewa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Bump all* JDK packages
-Date: Fri, 24 May 2024 17:49:54 +0000
-Message-ID: <286267.c2130075711@nixpkgs.nixlore.dev>
-In-Reply-To: <286267@nixpkgs.nixlore.dev>
-References: <286267@nixpkgs.nixlore.dev>
+Subject: Re: Running `nixos-rebuild` throws an error about an empty default.nix for the `nixos-23.11` derivation.
+Date: Sun, 26 May 2024 09:10:04 +0000
+Message-ID: <286271.c2132146599@nixpkgs.nixlore.dev>
+In-Reply-To: <286271@nixpkgs.nixlore.dev>
+References: <286271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267#issuecomment-2130075711
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286271#issuecomment-2132146599
+X-GitHub-Login: libewa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
-and getting notifications for everything in this pull request. Unfortunately, they
-cannot be automatically unsubscribed from the issue (removing review request does not
-unsubscribe), therefore development cannot continue in this pull request anymore.
-
-Please create a new pull request, link back to this one and ping the
-people actually involved in here over there. For the next time, remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
-
-In order to avoid this in the future, there are instructions for how to properly
-rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
-Setting your pull request to draft prior to rebasing is strongly recommended.
-In draft status, you can preview the list of people that are about to be requested
-for review, which allows you to sidestep this issue.
-This is not a bulletproof method, though, as OfBorg still does review requests even on draft PRs.
+i have since reinstalled nixos for another reason, so i can't test anymore

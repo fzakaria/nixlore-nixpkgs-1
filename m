@@ -1,15 +1,17 @@
-From: "maxstrid" <maxstrid@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
-Date: Sun, 26 May 2024 22:56:32 +0000
-Message-ID: <314450.c2132422761@nixpkgs.nixlore.dev>
-In-Reply-To: <314450@nixpkgs.nixlore.dev>
-References: <314450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v8: 9.7.106.18 -> 12.5.227.9
+Date: Sun, 26 May 2024 23:02:33 +0000
+Message-ID: <314404.c2132424282@nixpkgs.nixlore.dev>
+In-Reply-To: <314404@nixpkgs.nixlore.dev>
+References: <314404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#issuecomment-2132422761
-X-GitHub-Login: maxstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314404#issuecomment-2132424282
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested the package compiles with CUDA, I'm having a hard time getting `koboldcpp-rocm` to build with `hipblas`. Is there a good place to reach you to get your insight on this? I want to avoid flooding the comments with debugging info.
+> This gets us a bit further until we get `error: no member named 'aligned_alloc' in the global namespace`.. which I'm struggling with because I expected the `FORCE_MAC_SDK_MIN` setting to address that.
+
+`aligned_alloc` requires at least the 10.15 SDK.

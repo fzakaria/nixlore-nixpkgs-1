@@ -1,43 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioswitcher: 3.4.2 -> 3.4.3
-Date: Sun, 26 May 2024 05:07:23 +0000
-Message-ID: <314755.patch.4dfe48fbed12@nixpkgs.nixlore.dev>
-In-Reply-To: <314755@nixpkgs.nixlore.dev>
-References: <314755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: init at 0.1.5
+Date: Sun, 26 May 2024 05:12:57 +0000
+Message-ID: <314680.c2132069460@nixpkgs.nixlore.dev>
+In-Reply-To: <314680@nixpkgs.nixlore.dev>
+References: <314680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314755/commits/4dfe48fbed1200f109eef4bc9ab2c891f783778e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314680#issuecomment-2132069460
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TomerFi/aioswitcher/compare/refs/tags/3.4.2...3.4.3
+This is a little tool  I wrote that helps exploring bazel projects and also provides some dependency cleaning features.
 
-Changelog: https://github.com/TomerFi/aioswitcher/releases/tag/3.4.3
----
- pkgs/development/python-modules/aioswitcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+However it seems to not work well to build as package on nix. I suspect this is because I am using bzlmod ?
 
-diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
-index bd6b8df30a91..cfdde67b22dd 100644
---- a/pkgs/development/python-modules/aioswitcher/default.nix
-+++ b/pkgs/development/python-modules/aioswitcher/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioswitcher";
--  version = "3.4.2";
-+  version = "3.4.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "TomerFi";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-UpwIzwOl1yKqK8KxFDXAWoZFkQ+1r1sUcDfx6AxRdNw=";
-+    hash = "sha256-yKHSExtnO9m8Tc3BmCqV8tJs59ynKOqUmekaOatGRTc=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+Observed
+  * Even after the fixed derivation of all dependencies has been determined, bazel still seems to want to talk to the bazel repository and errors such as `Error accessing registry https://bcr.bazel.build/: Unknown host: bcr.bazel.build` show up after switching to sandboxing.
+  * In general, the fixed derivation hash seems to be different on different platforms. Not only between platforms (CI shows difference between aarch64 and x86_64 Linux), but as well on the same platform: the CI has a different hash for x86_64 than even my own x86_64 machine at home.
+  * I even removed one of the not really needed dependencies in a patch, as you see in the commit, but also no difference (_edit:_ now removed that again as it was not influencing the issue)
+
+Are bzlmod projects not well-supported currently ?
+Sending to @aherrmann for review as you have a good knowledge of both Nix and Bazel.

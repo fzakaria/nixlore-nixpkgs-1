@@ -1,50 +1,39 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mihomo: add assertion for configFile
-Date: Sun, 26 May 2024 06:10:23 +0000
-Message-ID: <314767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mihomo: drop default value from cfg.configFile
+Date: Sun, 26 May 2024 06:10:24 +0000
+Message-ID: <314767.patch.f1034cab0621@nixpkgs.nixlore.dev>
+In-Reply-To: <314767@nixpkgs.nixlore.dev>
+References: <314767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314767/commits/f1034cab0621adc6f16907d6791eca9192287114
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-`nixosTests.mihomo` builds successfully.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/314744.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/mihomo.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314767
-base-commit: 6e81ce0373efa813d02b3ec4877a99aaedfa3926
+diff --git a/nixos/modules/services/networking/mihomo.nix b/nixos/modules/services/networking/mihomo.nix
+index 312530caeaad..1b8e653be2e4 100644
+--- a/nixos/modules/services/networking/mihomo.nix
++++ b/nixos/modules/services/networking/mihomo.nix
+@@ -17,7 +17,6 @@ in
+     package = lib.mkPackageOption pkgs "mihomo" { };
+ 
+     configFile = lib.mkOption {
+-      default = null;
+       type = lib.types.nullOr lib.types.path;
+       description = "Configuration file to use.";
+     };
+@@ -66,7 +65,7 @@ in
+           ExecStart = lib.concatStringsSep " " [
+             (lib.getExe cfg.package)
+             "-d /var/lib/private/mihomo"
+-            (lib.optionalString (cfg.configFile != null) "-f \${CREDENTIALS_DIRECTORY}/config.yaml")
++            "-f \${CREDENTIALS_DIRECTORY}/config.yaml"
+             (lib.optionalString (cfg.webui != null) "-ext-ui ${cfg.webui}")
+             (lib.optionalString (cfg.extraOpts != null) cfg.extraOpts)
+           ];

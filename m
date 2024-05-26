@@ -1,15 +1,22 @@
-From: "jmpunkt" <jmpunkt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] python3Packages.shiboken6: restore backwards compatibility with 6.6
-Date: Sun, 26 May 2024 13:02:52 +0000
-Message-ID: <314555.c2132213604@nixpkgs.nixlore.dev>
-In-Reply-To: <314555@nixpkgs.nixlore.dev>
-References: <314555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] adguard-exporter: init at 0-unstable-2020-11-07, add service
+Date: Sun, 26 May 2024 13:03:54 +0000
+Message-ID: <314291.rc1615192656@nixpkgs.nixlore.dev>
+In-Reply-To: <314291.patch.c03da5499593@nixpkgs.nixlore.dev>
+References: <314291@nixpkgs.nixlore.dev> <314291.patch.c03da5499593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314555#issuecomment-2132213604
-X-GitHub-Login: jmpunkt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314291#discussion_r1615192656
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like that error was fixed in https://github.com/NixOS/nixpkgs/pull/313978. However, the change was not backported.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -829,6 +829,7 @@
+>    ./services/misc/xmrig.nix
+>    ./services/misc/zoneminder.nix
+>    ./services/misc/zookeeper.nix
+> +  ./services/monitoring/adguard-exporter.nix
+
+This should be removed

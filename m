@@ -1,19 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.accelerate: disable test_dynamo_extract_model
-Date: Sun, 26 May 2024 16:45:51 +0000
-Message-ID: <314709.r2079719945@nixpkgs.nixlore.dev>
-In-Reply-To: <314709@nixpkgs.nixlore.dev>
-References: <314709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zerotierone: fix static compilation
+Date: Sun, 26 May 2024 16:48:54 +0000
+Message-ID: <314824.rc1615263768@nixpkgs.nixlore.dev>
+In-Reply-To: <314824.rc1615173321@nixpkgs.nixlore.dev>
+References: <314824@nixpkgs.nixlore.dev> <314824.rc1615173321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314709#pullrequestreview-2079719945
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1615263768
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
+> @@ -65,6 +65,19 @@ in stdenv.mkDerivation {
+> [...]
+> +  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTarget;
+> +
+> +  # Cargo won't compile to target/release but to target/<RUST_TARGET>/release when a target is
+> +  # explicitly defined. The build-system however expects target/release. Hence we just symlink from
+> +  # the latter to the former.
+> +  preBuild = ''
+> +    mkdir --parent -- rustybits/target/release
+> +    ln --relative --symbolic -- \
 
-LGTM, thanks.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+I think these numbers are mixed up.

@@ -1,27 +1,30 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "crs-" <crs-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpac: 2.2.1 -> 2.4.0, clear knownVulnerabilities list
-Date: Sun, 26 May 2024 00:34:51 +0000
-Message-ID: <305402.rc1614973981@nixpkgs.nixlore.dev>
-In-Reply-To: <305402.patch.85b246b6d48e@nixpkgs.nixlore.dev>
-References: <305402@nixpkgs.nixlore.dev> <305402.patch.85b246b6d48e@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch` produces a new generation but does not take effect otherwise
+Date: Sun, 26 May 2024 00:47:45 +0000
+Message-ID: <305161.c2131823874@nixpkgs.nixlore.dev>
+In-Reply-To: <305161@nixpkgs.nixlore.dev>
+References: <305161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305402#discussion_r1614973981
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305161#issuecomment-2131823874
+X-GitHub-Login: crs-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gpac/default.nix b/pkgs/applications/video/gpac/default.nix
-> @@ -61,60 +38,9 @@ stdenv.mkDerivation rec {
-> [...]
-> -      "CVE-2023-1448"
-> -      "CVE-2023-0866"
->        "CVE-2023-0841"
-> -      "CVE-2023-0819"
-> -      "CVE-2023-0818"
-> -      "CVE-2023-0817"
-> +      "CVE-2024-24265"
-> +      "CVE-2024-24266"
+I am not shure whether it's for the same reason, but I was facing the same problem today.
 
-~~Maybe readd [CVE-2024-24267](https://nvd.nist.gov/vuln/detail/CVE-2024-24267)?~~
+**Steps to reproduce**
+
+* Log in to nixos as root
+* create a folder "/export" 
+* change the owner of "/export" to nobody:nogroup
+* change something in configuration.nix
+* run "nixos-rebuild switch" 
+
+**Behavior**
+* The configuration is evaluated 
+* In case of an error it fails 
+* In case of a successful rebuild no changes were applied to the system 
+
+After deleting the folder "/export" nixos-rebuild switch seems to apply the changes as expected.

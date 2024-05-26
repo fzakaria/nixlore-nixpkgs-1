@@ -1,21 +1,29 @@
-From: "LoganBarnett" <LoganBarnett@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] comfyui: init
-Date: Fri, 24 May 2024 21:30:21 +0000
-Message-ID: <268378.c2130388766@nixpkgs.nixlore.dev>
-In-Reply-To: <268378@nixpkgs.nixlore.dev>
-References: <268378@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 22:56:51 +0000
+Message-ID: <268378.rc1615349063@nixpkgs.nixlore.dev>
+In-Reply-To: <268378.patch.df48d10e6694@nixpkgs.nixlore.dev>
+References: <268378@nixpkgs.nixlore.dev> <268378.patch.df48d10e6694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#issuecomment-2130388766
-X-GitHub-Login: LoganBarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1615349063
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is in a place that's ready for re-review, and assistance.  A rebase has been done that makes it current as of 2024-05-22.  I do have a few misc TODO items to handle, but nothing that keeps it working in its present state.
+> diff --git a/nixos/modules/services/web-apps/comfyui.nix b/nixos/modules/services/web-apps/comfyui.nix
+> @@ -0,0 +1,498 @@
+> [...]
+> +      multi-user = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +      };
+> +
+> +      cuda-device = mkOption {
+> +        type = types.nullOr types.str;
+> +        description = ''The CUDA device to use.  Query for this using lspci or lshw.  Leave as null to auto-detect and/or use Nix CUDA settings (verify this before merging!).'';
 
-I have seen locally the same [problem listed in the build](https://github.com/NixOS/nixpkgs/actions/runs/9229338910/job/25395345174?pr=268378), and my only fix for it was to disable the man pages.  This seemed to start after the rebase was complete.  I don't know what caused it, and nothing about the error has given me leads to investigate.  The problem even manifested when I took out comfyui usage from my local configuration.  I've done some searching around and haven't found anyone else with the problem.
+> verify this before merging
 
-I'm currently using `pytorch-bin`, which is also causing a build failure.  Having comfyui pull in `pytorch-bin`  is probably not what we want as something the comfyui package declares.  I was once able to find a Nix + pytorch state-of-the-union post on Discourse a while back that really helped me out, but I can no longer find it and I don't even know if it's still current.  Some advice here on the best desired means of being able to use whatever variant of `pytorch` we want would be much appreciated.
-
-While I am happy to continue working on this, I can't get any further without some guidance (aside from my unrelated TODO items).
+Is this still an open todo?

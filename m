@@ -1,19 +1,24 @@
-From: "amyipdev" <amyipdev@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libitl: init at 0.1.8
-Date: Sun, 26 May 2024 21:51:06 +0000
-Message-ID: <314794.rc1615334189@nixpkgs.nixlore.dev>
-In-Reply-To: <314794.rc1615133994@nixpkgs.nixlore.dev>
-References: <314794@nixpkgs.nixlore.dev> <314794.rc1615133994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teleport_15: 15.2.2 -> 15.3.7, teleport_14: 14.3.0 -> 14.3.20, teleport_13: remove
+Date: Sun, 26 May 2024 21:52:33 +0000
+Message-ID: <314573.c2132407132@nixpkgs.nixlore.dev>
+In-Reply-To: <314573@nixpkgs.nixlore.dev>
+References: <314573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314794#discussion_r1615334189
-X-GitHub-Login: amyipdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314573#issuecomment-2132407132
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libitl/package.nix b/pkgs/by-name/li/libitl/package.nix
-> @@ -0,0 +1,39 @@
-> +{ lib, stdenv, fetchFromGitHub, cmake }:
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Is this necessary? Other packages use them in a single line.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-314573-to-release-24.05 origin/release-24.05
+cd .worktree/backport-314573-to-release-24.05
+git switch --create backport-314573-to-release-24.05
+git cherry-pick -x 1f8006a22caadcdc90b70d347c42eb1a24f6d7dd 0830e6694d94fb421e7ca8c575e7a62675de3ee5 07709ea9366b44e50f124562cb387722c152b4cc
+```

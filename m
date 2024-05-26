@@ -1,23 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gettext, texinfo: Remove spurious xz
-Date: Sun, 26 May 2024 15:59:25 +0000
-Message-ID: <314670.rc1615254575@nixpkgs.nixlore.dev>
-In-Reply-To: <314670.rc1615162478@nixpkgs.nixlore.dev>
-References: <314670@nixpkgs.nixlore.dev> <314670.rc1615162478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] cloudsmith-cli: Fix compatibility with urllib3 2.0
+Date: Sun, 26 May 2024 15:59:37 +0000
+Message-ID: <314558.merged.1716739177@nixpkgs.nixlore.dev>
+In-Reply-To: <314558@nixpkgs.nixlore.dev>
+References: <314558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314670#discussion_r1615254575
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314558
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-> @@ -49,7 +49,7 @@ stdenv.mkDerivation {
->    # A native compiler is needed to build tools needed at build time
->    depsBuildBuild = [ buildPackages.stdenv.cc perl ];
->  
-> -  buildInputs = [ xz.bin bash libintl ]
-> +  buildInputs = [ (lib.getBin xz) bash libintl ]
-
-I think @SuperSandro2000 means this should be a `nativeBuildInput`
+Merged into release-24.05 as b841269d858c36c8020d2bb8548a99b93f239635.

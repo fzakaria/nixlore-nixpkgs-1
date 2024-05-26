@@ -1,15 +1,17 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dlib: Inherit stdenv and build flags from main derivation, fix tests
-Date: Thu, 02 May 2024 01:22:29 +0000
-Message-ID: <273665.c2089375007@nixpkgs.nixlore.dev>
-In-Reply-To: <273665@nixpkgs.nixlore.dev>
-References: <273665@nixpkgs.nixlore.dev>
+Subject: Re: luksroot: Use keyctl over ramfs
+Date: Sun, 26 May 2024 16:37:49 +0000
+Message-ID: <273591.c2132280303@nixpkgs.nixlore.dev>
+In-Reply-To: <273591@nixpkgs.nixlore.dev>
+References: <273591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273665#issuecomment-2089375007
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273591#issuecomment-2132280303
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated this branch to work with recent changes in #279927. It is now only changing the Python side of things.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/unlocking-multiple-luks-devices-with-same-passphrase/45856/13

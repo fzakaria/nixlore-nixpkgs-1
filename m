@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ledfx: 2.0.96 -> 2.0.99, fix build
-Date: Sun, 26 May 2024 05:29:42 +0000
-Message-ID: <314408.c2132072083@nixpkgs.nixlore.dev>
-In-Reply-To: <314408@nixpkgs.nixlore.dev>
-References: <314408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] spicetify-cli: rename bin
+Date: Sun, 26 May 2024 05:44:25 +0000
+Message-ID: <314500.merged.1716702265@nixpkgs.nixlore.dev>
+In-Reply-To: <314500@nixpkgs.nixlore.dev>
+References: <314500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314408#issuecomment-2132072083
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314500
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- ledfx
-- ledfx.dist
-- plex-mpv-shim
-- plex-mpv-shim.dist
-- python311Packages.pystray
-- python311Packages.pystray.dist
-- python311Packages.vnoise
-- python311Packages.vnoise.dist
-- python312Packages.vnoise
-- python312Packages.vnoise.dist
+Merged into release-24.05 as 31de6674ebbbbea59963d8e745f64bc5ae3a1ec8.

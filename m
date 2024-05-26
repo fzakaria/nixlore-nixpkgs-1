@@ -1,52 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Giulio Cocconi" <coccogiulio8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 6.0.2.4680 -> 6.0.10.5325
+Subject: [PATCH 1/2] gnu-smalltalk: fix-build
 Date: Sun, 26 May 2024 09:51:45 +0000
-Message-ID: <314809.patch.6fbe8ce16bfc@nixpkgs.nixlore.dev>
-In-Reply-To: <314809@nixpkgs.nixlore.dev>
-References: <314809@nixpkgs.nixlore.dev>
+Message-ID: <314810.patch.577e785181be@nixpkgs.nixlore.dev>
+In-Reply-To: <314810@nixpkgs.nixlore.dev>
+References: <314810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314809/commits/6fbe8ce16bfcaaf6227f8ea5851ea58010d6893b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314810/commits/577e785181be148e46b067c57efcaa78448e4e09
+X-GitHub-Login: GiulioCocconi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/zoom-us/default.nix           | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../compilers/gnu-smalltalk/default.nix       |  2 ++
+ .../compilers/gnu-smalltalk/fix_mkorder.patch | 21 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index c6de2bc44cee..2fe3b8b7a3f4 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -48,23 +48,23 @@ let
-   # and often with different versions.  We write them on three lines
-   # like this (rather than using {}) so that the updater script can
-   # find where to edit them.
--  versions.aarch64-darwin = "6.0.2.33403";
--  versions.x86_64-darwin = "6.0.2.33403";
--  versions.x86_64-linux = "6.0.2.4680";
-+  versions.aarch64-darwin = "6.0.11.35001";
-+  versions.x86_64-darwin = "6.0.11.35001";
-+  versions.x86_64-linux = "6.0.10.5325";
- 
-   srcs = {
-     aarch64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
-       name = "zoomusInstallerFull.pkg";
--      hash = "sha256-2JQf+gvMUUBsPuiP0VKkX9UR6IqL0NK0gtG4TdugJQ4=";
-+      hash = "sha256-U8CdizMicbBLrKWYSRYl8u5tD/1276HwdHlr4kVHbiQ=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
--      hash = "sha256-M6JsABqbzvj6rlHI2QyqRH6R+hQkf0yx10t4lDVppso=";
-+      hash = "sha256-iAETUWviaaQeEg6/FM1GWSJ3Qyvc0zBfuqOfA6X7HpY=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
--      hash = "sha256-027oAblhH8EJWRXKIEs9upNvjsSFkA0wxK1t8m8nwj8=";
-+      hash = "sha256-EStiiTUwSZFM9hyYXHDErlb0m6yjRwNl7O7XLXtkvjI=";
-     };
+diff --git a/pkgs/development/compilers/gnu-smalltalk/default.nix b/pkgs/development/compilers/gnu-smalltalk/default.nix
+index 1caf96c715cb..de54a49c7fd1 100644
+--- a/pkgs/development/compilers/gnu-smalltalk/default.nix
++++ b/pkgs/development/compilers/gnu-smalltalk/default.nix
+@@ -25,6 +25,8 @@ in stdenv.mkDerivation rec {
+     sha256 = "1k2ssrapfzhngc7bg1zrnd9n2vyxp9c9m70byvsma6wapbvib6l1";
    };
  
++  patches = [ ./fix_mkorder.patch ];
++
+   # The dependencies and their justification are explained at
+   # http://smalltalk.gnu.org/download
+   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch b/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
+new file mode 100644
+index 000000000000..7b6fae2d5f03
+--- /dev/null
++++ b/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
+@@ -0,0 +1,21 @@
++--- a/packages/gtk/mkorder.awk
+++++ b/packages/gtk/mkorder.awk
++@@ -33,6 +33,9 @@
++     paths[1] = "."
++     n_paths = 1
++     n_prefixes = split(_prefixes, prefixes)
+++
+++	ignored_files = [ "glib/gwin32.h" ]
+++
++     split(_libs, libs)
++     split(_files, files)
++     for (i = 1; (i in libs); i++)
++@@ -60,7 +63,7 @@
++
++ function process_file(name, file) {
++     file = find_file(name)
++-    if (file in processed)
+++    if ((name in ignored_files) or (file in processed))
++ 	return
++     processed[file] = 1
++     if (file == "")

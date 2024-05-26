@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectacle: fix cuda support
-Date: Sun, 26 May 2024 18:39:03 +0000
-Message-ID: <314902.c2132336926@nixpkgs.nixlore.dev>
-In-Reply-To: <314902@nixpkgs.nixlore.dev>
-References: <314902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asyncwhois: 1.1.2 -> 1.1.3
+Date: Sun, 26 May 2024 18:39:35 +0000
+Message-ID: <314911.c2132337837@nixpkgs.nixlore.dev>
+In-Reply-To: <314911@nixpkgs.nixlore.dev>
+References: <314911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314902#issuecomment-2132336926
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314911#issuecomment-2132337837
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could it be that this PR is obsolete with #314691?
+Result of `nixpkgs-review pr 314911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.asyncwhois
+- python311Packages.asyncwhois.dist
+- python312Packages.asyncwhois
+- python312Packages.asyncwhois.dist

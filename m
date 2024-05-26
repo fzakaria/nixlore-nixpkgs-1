@@ -1,50 +1,58 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Norbert Melzer" <timmelzer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-janitor: 0.2.0 -> 0.3.1
-Date: Sun, 26 May 2024 13:23:25 +0000
-Message-ID: <314853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-janitor: 0.2.0 -> 0.3.1
+Date: Sun, 26 May 2024 13:23:26 +0000
+Message-ID: <314853.patch.079824d5ca8c@nixpkgs.nixlore.dev>
+In-Reply-To: <314853@nixpkgs.nixlore.dev>
+References: <314853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314853/commits/079824d5ca8c88936558c6e42c052f5e5ae58797
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* https://github.com/NobbZ/nix-janitor/releases/tag/0.3.0
-* https://github.com/NobbZ/nix-janitor/releases/tag/0.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nix-janitor/package.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314853
-base-commit: 637bdc3d2f5216a9bb53d99c52bc7874a458bae4
+diff --git a/pkgs/by-name/ni/nix-janitor/package.nix b/pkgs/by-name/ni/nix-janitor/package.nix
+index f12e765fd000..25595ee83822 100644
+--- a/pkgs/by-name/ni/nix-janitor/package.nix
++++ b/pkgs/by-name/ni/nix-janitor/package.nix
+@@ -2,21 +2,32 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  installShellFiles,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-janitor";
+-  version = "0.2.0";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "nobbz";
+     repo = "nix-janitor";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-nGtbBNU6xFWXnmL1AaUbSpO0z5Kq2t/Mn8sqwzjNlkE=";
++    hash = "sha256-xoVByI17rt2SCY3ULg12S8QsoXGhQWZlOpPpK2mfcPY=";
+   };
+ 
+-  cargoHash = "sha256-j3i4c3KjI8ehg42FqbPp+8M15zT9Bu76P4zv8ApUoeA=";
++  cargoHash = "sha256-QG2hHM4KBSU6+droew2WnOFxWRTpk9griIPMD8MLSbw=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    for shell in bash fish zsh; do
++      completionFile=janitor.$shell
++      $out/bin/janitor --completions $shell > $completionFile
++      installShellCompletion $completionFile
++    done
++  '';
+ 
+   passthru.updateScript = nix-update-script { };
+ 

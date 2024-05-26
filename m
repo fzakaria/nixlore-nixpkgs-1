@@ -1,15 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.django-oauth-toolkit: 2.3.0 -> 2.4.0
-Date: Sun, 26 May 2024 05:28:22 +0000
-Message-ID: <314245.merged.1716701302@nixpkgs.nixlore.dev>
-In-Reply-To: <314245@nixpkgs.nixlore.dev>
-References: <314245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ledfx: 2.0.96 -> 2.0.99, fix build
+Date: Sun, 26 May 2024 05:29:42 +0000
+Message-ID: <314408.c2132072083@nixpkgs.nixlore.dev>
+In-Reply-To: <314408@nixpkgs.nixlore.dev>
+References: <314408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314245
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314408#issuecomment-2132072083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7082493013fcbb56b6019eec44814e1d3096e2e.
+Result of `nixpkgs-review pr 314408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- ledfx
+- ledfx.dist
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- python311Packages.pystray
+- python311Packages.pystray.dist
+- python311Packages.vnoise
+- python311Packages.vnoise.dist
+- python312Packages.vnoise
+- python312Packages.vnoise.dist

@@ -1,59 +1,95 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/stalwart-mail: package and configure webadmin
-Date: Sun, 26 May 2024 10:29:05 +0000
-Message-ID: <314820.patch.880bd89c4d09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stalwart-mail.webadmin: init at 0.1.13
+Date: Sun, 26 May 2024 10:29:06 +0000
+Message-ID: <314820.patch.579b775ed887@nixpkgs.nixlore.dev>
 In-Reply-To: <314820@nixpkgs.nixlore.dev>
 References: <314820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314820/commits/880bd89c4d0983f5fbfb87802f6ba2ade7763cc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314820/commits/579b775ed887fb55b72e9043ca1ae5371a9f12cb
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/stalwart-mail.nix | 8 +++++++-
- pkgs/by-name/st/stalwart-mail/package.nix     | 2 ++
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/st/stalwart-mail/webadmin.nix | 70 ++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/st/stalwart-mail/webadmin.nix
 
-diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-index fe433f9a2662..aabe46d607a8 100644
---- a/nixos/modules/services/mail/stalwart-mail.nix
-+++ b/nixos/modules/services/mail/stalwart-mail.nix
-@@ -73,8 +73,14 @@ in {
-       resolver.public-suffix = lib.mkDefault [
-         "file://${pkgs.publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
-       ];
--      config.resource = {
-+      config.resource = let
-+        hasHttpListener = builtins.any (listener: listener.protocol == "http") (lib.attrValues cfg.settings.server.listener);
-+      in {
-         spam-filter = lib.mkDefault "file://${cfg.package}/etc/stalwart/spamfilter.toml";
-+      } // lib.optionalAttrs (
-+        (builtins.hasAttr "listener" cfg.settings.server) && hasHttpListener
-+      ) {
-+        webadmin = lib.mkDefault "file://${cfg.package.webadmin}/webadmin.zip";
-       };
-     };
- 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index 045143f15b79..c2a1d339caea 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -15,6 +15,7 @@
-   nix-update-script,
-   nixosTests,
-   rocksdb_8_11,
-+  callPackage,
- }:
- 
- let
-@@ -144,6 +145,7 @@ rustPlatform.buildRustPackage {
-   doCheck = !(stdenv.isLinux && stdenv.isAarch64);
- 
-   passthru = {
-+    webadmin = callPackage ./webadmin.nix { };
-     update-script = nix-update-script { };
-     tests.stalwart-mail = nixosTests.stalwart-mail;
-   };
+diff --git a/pkgs/by-name/st/stalwart-mail/webadmin.nix b/pkgs/by-name/st/stalwart-mail/webadmin.nix
+new file mode 100644
+index 000000000000..62db1c422ac4
+--- /dev/null
++++ b/pkgs/by-name/st/stalwart-mail/webadmin.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  trunk-ng,
++  tailwindcss,
++  fetchNpmDeps,
++  nodejs,
++  npmHooks,
++  llvmPackages,
++  wasm-bindgen-cli,
++  binaryen,
++  zip,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "webadmin";
++  version = "0.1.13";
++
++  src = fetchFromGitHub {
++    owner = "stalwartlabs";
++    repo = "webadmin";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-QtQAcbyTSAj56QZky7eyNS15pnetLVN1Z4cN5pxlJFc=";
++  };
++
++  npmDeps = fetchNpmDeps {
++    inherit src;
++    name = "${pname}-npm-deps";
++    hash = "sha256-na1HEueX8w7kuDp8LEtJ0nD1Yv39cyk6sEMpS1zix2s=";
++  };
++
++  cargoHash = "sha256-CWDwVVea+cdsoIbQdQ3HDiVwYuMSplWZSUXTweibu9s=";
++
++  postPatch = ''
++    # Using local tailwindcss for compilation
++    substituteInPlace Trunk.toml --replace-fail "npx tailwindcss" "tailwindcss"
++  '';
++
++  nativeBuildInputs = [
++    binaryen
++    llvmPackages.bintools-unwrapped
++    nodejs
++    npmHooks.npmConfigHook
++    tailwindcss
++    trunk-ng
++    wasm-bindgen-cli
++    zip
++  ];
++
++  NODE_PATH = "$npmDeps";
++
++  buildPhase = ''
++    trunk-ng build --offline --verbose --release
++  '';
++
++  installPhase = ''
++    cd dist
++    mkdir -p $out
++    zip -r $out/webadmin.zip *
++  '';
++
++  meta = with lib; {
++    description = "Secure & modern all-in-one mail server Stalwart (webadmin module)";
++    homepage = "https://github.com/stalwartlabs/webadmin";
++    changelog = "https://github.com/stalwartlabs/mail-server/blob/${version}/CHANGELOG";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ onny ];
++  };
++}

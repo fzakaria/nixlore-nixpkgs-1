@@ -1,17 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.43.1-50198 -> 1.44.2-50412
-Date: Sun, 26 May 2024 14:40:05 +0000
-Message-ID: <314857.r2079645603@nixpkgs.nixlore.dev>
-In-Reply-To: <314857@nixpkgs.nixlore.dev>
-References: <314857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.foolscap: fix build
+Date: Sun, 26 May 2024 14:44:12 +0000
+Message-ID: <314721.r2079646295@nixpkgs.nixlore.dev>
+In-Reply-To: <314721@nixpkgs.nixlore.dev>
+References: <314721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314857#pullrequestreview-2079645603
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314721#pullrequestreview-2079646295
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+LGTM, `nixpkgs-review` happy, nixos x86_64 & macos 12 x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

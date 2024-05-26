@@ -1,15 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.binwalk: refactor and remove nose
-Date: Sun, 26 May 2024 05:56:30 +0000
-Message-ID: <314763.closed.1716702990@nixpkgs.nixlore.dev>
-In-Reply-To: <314763@nixpkgs.nixlore.dev>
-References: <314763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.05] nixos/no-x-libs: fix mpv build
+Date: Sun, 26 May 2024 05:57:17 +0000
+Message-ID: <314764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314763
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314764
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-24.05`, triggered by a label in #314433.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314764
+base-commit: c73138c5905a46a9707e76ef0bf60c51a132c940

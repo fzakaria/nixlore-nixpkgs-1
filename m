@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python312Packages.pgmpy: patch assert in test suite for Python 3.12
-Date: Sun, 26 May 2024 15:36:32 +0000
-Message-ID: <314830.merged.1716737792@nixpkgs.nixlore.dev>
-In-Reply-To: <314830@nixpkgs.nixlore.dev>
-References: <314830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-32 -> 7.1.1-33
+Date: Sun, 26 May 2024 15:36:45 +0000
+Message-ID: <314765.c2132261911@nixpkgs.nixlore.dev>
+In-Reply-To: <314765@nixpkgs.nixlore.dev>
+References: <314765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314830
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314765#issuecomment-2132261911
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as efd97682e4c0e89fc7bb2c2e94e0d6694971dc74.
+@ofborg eval

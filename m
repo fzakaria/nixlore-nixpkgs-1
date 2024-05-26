@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gettext, texinfo: Remove spurious xz
-Date: Sun, 26 May 2024 11:12:41 +0000
-Message-ID: <314670.rc1615162478@nixpkgs.nixlore.dev>
-In-Reply-To: <314670.patch.9f481b394bc4@nixpkgs.nixlore.dev>
-References: <314670@nixpkgs.nixlore.dev> <314670.patch.9f481b394bc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: improve desktop support
+Date: Sun, 26 May 2024 11:13:22 +0000
+Message-ID: <314779.rc1615162612@nixpkgs.nixlore.dev>
+In-Reply-To: <314779.patch.27f69fa93e48@nixpkgs.nixlore.dev>
+References: <314779@nixpkgs.nixlore.dev> <314779.patch.27f69fa93e48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314670#discussion_r1615162478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314779#discussion_r1615162612
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-> @@ -49,7 +49,7 @@ stdenv.mkDerivation {
->    # A native compiler is needed to build tools needed at build time
->    depsBuildBuild = [ buildPackages.stdenv.cc perl ];
->  
-> -  buildInputs = [ xz.bin bash libintl ]
-> +  buildInputs = [ (lib.getBin xz) bash libintl ]
+> diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+> @@ -145,9 +138,28 @@ HERE
+> [...]
+> +
+>    nativeBuildInputs = [
+> -    gradle unzip makeWrapper icoutils protobuf
+> -  ] ++ lib.optional stdenv.isDarwin xcbuild;
+> +    gradle
+> +    unzip
+> +    makeBinaryWrapper
+> +    copyDesktopItems
 
-This seems wrong to me especially for cross compilation
+Isn't this only needed on Linux?

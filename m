@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudlog: 2.6.12 -> 2.6.13
-Date: Sun, 26 May 2024 10:05:30 +0000
-Message-ID: <314181.c2132161565@nixpkgs.nixlore.dev>
-In-Reply-To: <314181@nixpkgs.nixlore.dev>
-References: <314181@nixpkgs.nixlore.dev>
+Subject: Re: Podman is broken on unstable
+Date: Sun, 26 May 2024 10:06:09 +0000
+Message-ID: <314108.c2132161794@nixpkgs.nixlore.dev>
+In-Reply-To: <314108@nixpkgs.nixlore.dev>
+References: <314108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314181#issuecomment-2132161565
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314108#issuecomment-2132161794
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Found the culprit. I recently tried Deepin which uses dde-daemon. dde-daemon creates `/usr/share/uadp`. Removing `/usr/share` altogether makes podman work again.
 
-  1 package built:
-
-- cloudlog
+A fix was introduced in https://github.com/NixOS/nixpkgs/pull/229924 but got reverted in https://github.com/NixOS/nixpkgs/commit/8e91f7c70d8ac339fda384f0bf029b02ca171700 for some reason. @wineee ?

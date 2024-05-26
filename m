@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: vendor subprojects locally
-Date: Sun, 26 May 2024 08:34:15 +0000
-Message-ID: <314270.rc1615131400@nixpkgs.nixlore.dev>
-In-Reply-To: <314270.rc1614825618@nixpkgs.nixlore.dev>
-References: <314270@nixpkgs.nixlore.dev> <314270.rc1614825618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boinc: 8.0.1 -> 8.0.2
+Date: Sun, 26 May 2024 08:48:05 +0000
+Message-ID: <314491.r2079547276@nixpkgs.nixlore.dev>
+In-Reply-To: <314491@nixpkgs.nixlore.dev>
+References: <314491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314270#discussion_r1615131400
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314491#pullrequestreview-2079547276
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -57,9 +58,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
-> -    hash = "sha256-7PVTf+q5JkG5nXSC9VHyGV06W9NKzvnVK/v/NTpgc5c=";
-> +    hash = "sha256-PY/I4qCQj6Q0n8iFzQSHMGimMk0T6o8QAzUGQjF70YI=";
-> +    nativeBuildInputs = [ cacert git meson ];
-> +    postFetch = ''
-> +      (
-> +        cd "$out"
-> +        for prj in subprojects/*.wrap; do
+Approved.
 
-meson could be moved out, but we still need to remove `.git` as it is not binary reproducible.
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

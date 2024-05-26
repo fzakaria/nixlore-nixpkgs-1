@@ -1,39 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: My Emacs installation emits a warning
-Date: Sun, 26 May 2024 17:40:51 +0000
-Message-ID: <314602.c2132296249@nixpkgs.nixlore.dev>
-In-Reply-To: <314602@nixpkgs.nixlore.dev>
-References: <314602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext, texinfo: Remove spurious xz
+Date: Sun, 26 May 2024 17:43:16 +0000
+Message-ID: <314670.rc1615284649@nixpkgs.nixlore.dev>
+In-Reply-To: <314670.patch.e0cbd6c7c7ca@nixpkgs.nixlore.dev>
+References: <314670@nixpkgs.nixlore.dev> <314670.patch.e0cbd6c7c7ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314602#issuecomment-2132296249
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314670#discussion_r1615284649
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's because setup.el [deprecated passing a map to `:bind-into`](https://git.sr.ht/~pkal/setup/commit/30c03935774e7c34cc4de87dcf1f88ea09c190a1)
+> diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+> @@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+>    strictDeps = true;
+>    nativeBuildInputs = [
+>      xz
+> -    xz.bin
+> +    (lib.getBin xz)
 
-I believe you can fix it in your configuration with:
-```diff
---- a/home-configs/anderson/emacs/profiles/dumped/2024-03-29/org-literate/configuracao.org
-+++ b/home-configs/anderson/emacs/profiles/dumped/2024-03-29/org-literate/configuracao.org
-@@ -1150,7 +1150,7 @@ maps)= [fn:lnk-yt-gojOZ3k1mmk]
- 
-   (setup vertico
-     (:if-package vertico)
--    (:bind-into minibuffer-mode-map
-+    (:bind-into minibuffer
-      "C-l" #'vertico-directory-delete-word
-      "M-g" #'vertico-multiform-grid
-      "M-q" #'vertico-multiform-flat
-@@ -1184,7 +1184,7 @@ maps)= [fn:lnk-yt-gojOZ3k1mmk]
-      [remap repeat-complex-command] #'consult-complex-command
-      ;; Remaps for `Info-mode'.
-      [remap Info-search] #'consult-info)
--    (:bind-into isearch-mode-map
-+    (:bind-into isearch
-       "TAB" #'consult-line))
- 
-   (global-unset-key (kbd "<insert>"))
+```suggestion
 ```
+I've run diffoscope on a gettext build with and without xz and booth are equal. I think we can just drop xz entirely from here.
+
+and we can also drop the ``"--with-xz"`` arg in line 31.

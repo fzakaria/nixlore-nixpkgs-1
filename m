@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trainer: fix build
-Date: Sun, 26 May 2024 06:57:17 +0000
-Message-ID: <314698.c2132094444@nixpkgs.nixlore.dev>
-In-Reply-To: <314698@nixpkgs.nixlore.dev>
-References: <314698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-admonish: 1.16.0 -> 1.17.0
+Date: Sun, 26 May 2024 07:00:21 +0000
+Message-ID: <314718.r2079450854@nixpkgs.nixlore.dev>
+In-Reply-To: <314718@nixpkgs.nixlore.dev>
+References: <314718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314698#issuecomment-2132094444
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314718#pullrequestreview-2079450854
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.trainer
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

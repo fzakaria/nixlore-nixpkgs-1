@@ -1,23 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.wagtail: 6.0.2 -> 6.1.2
-Date: Sun, 26 May 2024 02:03:06 +0000
-Message-ID: <309466.c2131957314@nixpkgs.nixlore.dev>
-In-Reply-To: <309466@nixpkgs.nixlore.dev>
-References: <309466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckstation: 0.1-6292 -> 0.1-6658
+Date: Sun, 26 May 2024 02:47:13 +0000
+Message-ID: <309064.c2132035166@nixpkgs.nixlore.dev>
+In-Reply-To: <309064@nixpkgs.nixlore.dev>
+References: <309064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309466#issuecomment-2131957314
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309064#issuecomment-2132035166
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 8 packages failed to build:
-python311Packages.wagtail-localize
-python311Packages.wagtail-localize.dist
-python311Packages.wagtail-modeladmin
-python311Packages.wagtail-modeladmin.dist
-python312Packages.wagtail-localize
-python312Packages.wagtail-localize.dist
-python312Packages.wagtail-modeladmin
-python312Packages.wagtail-modeladmin.dist
+> the "allow edits by maintainers" checkbox does not exist.
+
+https://github.com/orgs/community/discussions/5634
+
+> Currently, if a PR is created from a fork _living under an organisation_ (rather than an individual) it's not possible to allow edits by maintainers.

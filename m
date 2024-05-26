@@ -1,35 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zerotierone: fix static compilation
-Date: Sun, 26 May 2024 15:06:44 +0000
-Message-ID: <314824.rc1615221263@nixpkgs.nixlore.dev>
-In-Reply-To: <314824.rc1615173222@nixpkgs.nixlore.dev>
-References: <314824@nixpkgs.nixlore.dev> <314824.rc1615173222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox-sandbox-shell: replace pkgsStatic with useMusl
+Date: Sun, 26 May 2024 15:07:33 +0000
+Message-ID: <314845.rc1615221373@nixpkgs.nixlore.dev>
+In-Reply-To: <314845.rc1615213728@nixpkgs.nixlore.dev>
+References: <314845@nixpkgs.nixlore.dev> <314845.rc1615213728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1615221263
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314845#discussion_r1615221373
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-> @@ -65,6 +65,19 @@ in stdenv.mkDerivation {
+> diff --git a/pkgs/os-specific/linux/busybox/sandbox-shell.nix b/pkgs/os-specific/linux/busybox/sandbox-shell.nix
+> @@ -1,9 +1,15 @@
 > [...]
-> +  # Ensure Rust compiles for the right target
-> +  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTarget;
+>  busybox.override {
+>    enableStatic = true;
+>    enableMinimal = true;
 > +
-> +  # Cargo won't compile to target/release but to target/<RUST_TARGET>/release when a target is
-> +  # explicitly defined. The build-system however expects target/release. Hence we just symlink from
-> +  # the latter to the former.
-> +  preBuild = ''
-> +    mkdir --parent -- rustybits/target/release
+> +  useMusl =
+> +    # GNU hosts use glibc which is difficult to statically link against.
+> +    # Prefer musl if the host platform supports it.
+> +    stdenv.hostPlatform.isGnu && lib.meta.availableOn stdenv.hostPlatform musl;
 
-> That may be true to some degree, but I wouldn't know where the threshold is to start using long args then. So implementing the "well understood, hence shorten" policy to me is undecidable in many instances.
+Agree about the comment, but think I would probably still keep `isGnu` here as this is much less of an issue with other `libc`s.
 
-As a guideline you can look at "how do others do it?".
-
-Here's some stats:
-- I can find `mkdir --parent` 12 times in all of nixpkgs
-- I can find `mkdir -p` 7859 times in all of nixpkgs
-
-This **is** well-understood.
+If we switch to `musl` across the board, then we'd probably want to exclude it at least for `bionic`.

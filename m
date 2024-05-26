@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dmizelle" <dmizelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/steam: add option `extraPackages` `fontPackages`, fix CJK fonts on client
-Date: Sun, 26 May 2024 17:52:32 +0000
-Message-ID: <312268.merged.1716745952@nixpkgs.nixlore.dev>
-In-Reply-To: <312268@nixpkgs.nixlore.dev>
-References: <312268@nixpkgs.nixlore.dev>
+Subject: Re: bwrap: Unexpected capabilities but not setuid, old file caps config? when run in bspwm
+Date: Sun, 26 May 2024 18:13:33 +0000
+Message-ID: <312195.c2132304377@nixpkgs.nixlore.dev>
+In-Reply-To: <312195@nixpkgs.nixlore.dev>
+References: <312195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312268
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312195#issuecomment-2132304377
+X-GitHub-Login: dmizelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de5bd2ac7c9a1c77a38e8951daa889b6052697f.
+Related to:
+
+https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2002558989
+https://github.com/NixOS/nixpkgs/issues/289640
+https://github.com/NixOS/nixpkgs/issues/162693

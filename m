@@ -1,21 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
-Date: Sun, 26 May 2024 18:54:01 +0000
-Message-ID: <314450.c2132361649@nixpkgs.nixlore.dev>
-In-Reply-To: <314450@nixpkgs.nixlore.dev>
-References: <314450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] hyprland: 0.40.0-unstable-2024-05-12 -> 0.40.0-unstable-2024-05-05, hyprwayland-scanner: 0.3.8 -> 0.3.4
+Date: Sun, 26 May 2024 18:55:25 +0000
+Message-ID: <314522.c2132363767@nixpkgs.nixlore.dev>
+In-Reply-To: <314522@nixpkgs.nixlore.dev>
+References: <314522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#issuecomment-2132361649
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314522#issuecomment-2132363767
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For macOS Support you will need to add `CoreServices` and `Accelerate`
-
-For Metal support you will need to add `Foundation` and `Metal`
-
-To the `NIX_CFLAGS_COMPILE`
-
-https://github.com/NixOS/nixpkgs/blob/e10e8912a8b8681c43857dcd9948e4499d14f80d/pkgs/by-name/ko/koboldcpp/package.nix#L99-L110
+Because of some regressions in the newer version https://github.com/NixOS/nixpkgs/pull/309075#issuecomment-2123094617.

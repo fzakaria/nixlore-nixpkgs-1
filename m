@@ -1,51 +1,51 @@
-From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
+From: "Jeremy Schlatter" <jeremy@jeremyschlatter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bend: 0.2.9 -> 0.2.22, hvm: 2.0.12 -> 2.0.17
-Date: Sun, 26 May 2024 23:23:26 +0000
-Message-ID: <314965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hvm: 2.0.12 -> 2.0.17
+Date: Sun, 26 May 2024 23:23:27 +0000
+Message-ID: <314965.patch.fb9bfe8f74d8@nixpkgs.nixlore.dev>
+In-Reply-To: <314965@nixpkgs.nixlore.dev>
+References: <314965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314965/commits/fb9bfe8f74d8391cbc201715d580c49a14c32a3b
 X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+HVM2 never needed rust nightly, so also drop `RUSTC_BOOSTRAP = true`.
 
-Bend is tightly coupled to hvm, so I am submitting both updates at the same time. If one is merged without the other, bend will fail to build.
-
-Drops `RUSTC_BOOTSTRAP = true` for both packages. Bend [no longer requires rust nightly](https://github.com/HigherOrderCO/Bend/issues/486), and it turns out hvm v2 [never did](https://github.com/HigherOrderCO/HVM/issues/352).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/HigherOrderCO/HVM/issues/352
 ---
+ pkgs/development/compilers/hvm/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314965
-base-commit: e0c43a96d20d8604b84f07d016aeb90e2ff0e437
+diff --git a/pkgs/development/compilers/hvm/default.nix b/pkgs/development/compilers/hvm/default.nix
+index b640d4e11c2d..b03b7eed2ea1 100644
+--- a/pkgs/development/compilers/hvm/default.nix
++++ b/pkgs/development/compilers/hvm/default.nix
+@@ -7,22 +7,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "hvm";
+-  version = "2.0.12";
++  version = "2.0.17";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-/55SK/5zBKXmucRQPoYt/8IHxisQlOxNEVMAZVMtCNI=";
++    hash = "sha256-UzPEupmUnph7SjCc/T4sBSGXj8yLVdQlw+X9iM16zD8=";
+   };
+ 
+-  cargoHash = "sha256-9U8Y0KaQHIfOZnCKbl94VvjS/7Qmi6UnKMDZDTXcye0=";
++  cargoHash = "sha256-AchVbf+mn4qQtzWu84Dqek+btCm6BA9mcY+8iHWqdiw=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk_11_0.frameworks.IOKit
+   ];
+ 
+-  # enable nightly features
+-  RUSTC_BOOTSTRAP = true;
+-
+   meta = with lib; {
+     description = "A massively parallel, optimal functional runtime in Rust";
+     mainProgram = "hvm";

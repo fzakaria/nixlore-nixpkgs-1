@@ -1,109 +1,78 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.cashews: init at 7.1.0
-Date: Sun, 26 May 2024 17:35:24 +0000
-Message-ID: <314899.patch.9b255814ca0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.noneprompt: init at 0.1.9
+Date: Sun, 26 May 2024 17:35:25 +0000
+Message-ID: <314899.patch.77fc6692f7f4@nixpkgs.nixlore.dev>
 In-Reply-To: <314899@nixpkgs.nixlore.dev>
 References: <314899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314899/commits/9b255814ca0d0877a2c101562d0a9481a1e56942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314899/commits/77fc6692f7f499db2b76443740b4eb82cf78f87a
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cashews/default.nix        | 70 +++++++++++++++++++
+ .../python-modules/noneprompt/default.nix     | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/cashews/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/noneprompt/default.nix
 
-diff --git a/pkgs/development/python-modules/cashews/default.nix b/pkgs/development/python-modules/cashews/default.nix
+diff --git a/pkgs/development/python-modules/noneprompt/default.nix b/pkgs/development/python-modules/noneprompt/default.nix
 new file mode 100644
-index 000000000000..3d75bc80c475
+index 000000000000..77cd49148695
 --- /dev/null
-+++ b/pkgs/development/python-modules/cashews/default.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/development/python-modules/noneprompt/default.nix
+@@ -0,0 +1,39 @@
 +{
-+  bitarray,
 +  buildPythonPackage,
-+  dill,
-+  diskcache,
-+  fetchFromGitHub,
-+  hiredis,
-+  hypothesis,
++  fetchPypi,
 +  lib,
-+  pytest,
-+  pytest-asyncio,
-+  pytest-cov,
-+  pytest-rerunfailures,
-+  pytestCheckHook,
-+  redis,
-+  setuptools,
-+  xxhash,
++  poetry-core,
++  prompt-toolkit,
++  pythonOlder,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cashews";
-+  version = "7.1.0";
++  pname = "noneprompt";
++  version = "0.1.9";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Krukov";
-+    repo = "cashews";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-VzIW6/xhKk+ZWd29BYQp6sjpBst8IVz8t/hCLc2LFT4=";
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-M4uLuJqNIu818d7bOqfBsijPE5lzvcQ8X/w+72RFfbk=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  passthru.optional-dependencies = {
-+    dill = [ dill ];
-+    diskcache = [ diskcache ];
-+    redis = [ redis ];
-+    speedup = [
-+      bitarray
-+      hiredis
-+      xxhash
-+    ];
-+  };
++  dependencies = [ prompt-toolkit ];
 +
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytest
-+    pytest-asyncio
-+    pytest-cov
-+    pytest-rerunfailures
-+    pytestCheckHook
-+  ];
++  # no test
++  doCheck = false;
 +
-+  disabledTests = [
-+    # these tests require too many dependencies
-+    "redis"
-+    "diskcache"
-+    "integration"
-+  ];
-+
-+  pythonImportsCheck = [ "cashews" ];
++  pythonImportsCheck = [ "noneprompt" ];
 +
 +  meta = {
-+    description = "Cache tools with async power";
-+    homepage = "https://github.com/Krukov/cashews/";
-+    changelog = "https://github.com/Krukov/cashews/releases/tag/${version}";
++    description = "Prompt toolkit for console interaction";
++    homepage = "https://github.com/nonebot/noneprompt";
++    changelog = "https://github.com/nonebot/noneprompt/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ moraxyc ];
++    mainProgram = "noneprompt";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b5175c1417e..2b32eb9a1a5c 100644
+index 2b32eb9a1a5c..2ba4753457d7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1945,6 +1945,8 @@ self: super: with self; {
+@@ -8652,6 +8652,8 @@ self: super: with self; {
  
-   cashaddress = callPackage ../development/python-modules/cashaddress { };
+   nomadnet = callPackage ../development/python-modules/nomadnet { };
  
-+  cashews = callPackage ../development/python-modules/cashews {  };
++  noneprompt = callPackage ../development/python-modules/noneprompt {  };
 +
-   cassandra-driver = callPackage ../development/python-modules/cassandra-driver { };
+   nox = callPackage ../development/python-modules/nox { };
  
-   castepxbin = callPackage ../development/python-modules/castepxbin { };
+   nanomsg-python = callPackage ../development/python-modules/nanomsg-python {

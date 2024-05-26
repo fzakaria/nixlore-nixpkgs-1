@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.foolscap: fix build
-Date: Sun, 26 May 2024 14:44:52 +0000
-Message-ID: <314721.c2132247275@nixpkgs.nixlore.dev>
-In-Reply-To: <314721@nixpkgs.nixlore.dev>
-References: <314721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikit-fmm: fix build on Python 3.12+
+Date: Sun, 26 May 2024 14:46:22 +0000
+Message-ID: <314704.rc1615217761@nixpkgs.nixlore.dev>
+In-Reply-To: <314704.rc1615148476@nixpkgs.nixlore.dev>
+References: <314704@nixpkgs.nixlore.dev> <314704.rc1615148476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314721#issuecomment-2132247275
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314704#discussion_r1615217761
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314866
+> diff --git a/pkgs/development/python-modules/scikit-fmm/default.nix b/pkgs/development/python-modules/scikit-fmm/default.nix
+> @@ -1,22 +1,52 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ numpy ];
+> +  # TODO: Remove these patches after another stable release is made.
+> +  # For now, these allow us to build with Python 3.12+ by switching to Meson
+> +  # and off the deprecated distutils.
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "first try at Meson build";
+
+Yeah ideally this would be `first-try-at-meson-build.patch`

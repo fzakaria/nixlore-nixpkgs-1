@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] angie: add withAcme option
-Date: Sun, 26 May 2024 06:37:31 +0000
-Message-ID: <299546.rc1615036662@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 06:59:25 +0000
+Message-ID: <299546.rc1615061308@nixpkgs.nixlore.dev>
 In-Reply-To: <299546.rc1614900859@nixpkgs.nixlore.dev>
 References: <299546@nixpkgs.nixlore.dev> <299546.rc1614900859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299546#discussion_r1615036662
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299546#discussion_r1615061308
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    "--http-acme-client-path=/var/lib/nginx/acme"
 > +  ] ++ lib.optional withQuic [
 
-Isn't it recommended to specify `lib.optional` when there is one parameter, and `lib.optionals` when there are several?
+Not that I have seen so far or know of.
+
+In your changes, you're wrapping twice the value in a list, that's precisely why I request a change.
+
+I wouldn't recommend using lib.optional here.

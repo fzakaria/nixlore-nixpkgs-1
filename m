@@ -1,15 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlib: 0.7.2 -> 0.7.3
-Date: Sun, 26 May 2024 08:39:16 +0000
-Message-ID: <314742.merged.1716712756@nixpkgs.nixlore.dev>
-In-Reply-To: <314742@nixpkgs.nixlore.dev>
-References: <314742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikit-fmm: fix build on Python 3.12+
+Date: Sun, 26 May 2024 08:41:05 +0000
+Message-ID: <314704.r2079545610@nixpkgs.nixlore.dev>
+In-Reply-To: <314704@nixpkgs.nixlore.dev>
+References: <314704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314742
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314704#pullrequestreview-2079545610
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc3294b3a4ed3c0a1d129c5f68ecf5aa14eaf439.
+Approved.
+
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

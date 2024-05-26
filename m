@@ -1,23 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devpod: 0.5.7 -> 0.5.8
-Date: Sun, 26 May 2024 08:52:27 +0000
-Message-ID: <314646.c2132141275@nixpkgs.nixlore.dev>
-In-Reply-To: <314646@nixpkgs.nixlore.dev>
-References: <314646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libitl: init at 0.1.8
+Date: Sun, 26 May 2024 08:52:48 +0000
+Message-ID: <314794.rc1615135124@nixpkgs.nixlore.dev>
+In-Reply-To: <314794.patch.ce3258ddf557@nixpkgs.nixlore.dev>
+References: <314794@nixpkgs.nixlore.dev> <314794.patch.ce3258ddf557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314646#issuecomment-2132141275
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314794#discussion_r1615135124
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/li/libitl/package.nix b/pkgs/by-name/li/libitl/package.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, stdenv, fetchFromGitHub, cmake }:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "libitl";
+> +  version = "0.1.8";
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  outputs = [ "out" ];
 
-  1 package failed to build:
+```suggestion
+```
 
-- devpod-desktop
-
-  1 package built:
-
-- devpod
+This is implied by default.

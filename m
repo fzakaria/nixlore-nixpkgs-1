@@ -1,19 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mapclassify: init at 2.6.1
-Date: Sun, 26 May 2024 10:05:01 +0000
-Message-ID: <314101.r2079561850@nixpkgs.nixlore.dev>
-In-Reply-To: <314101@nixpkgs.nixlore.dev>
-References: <314101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlog: 2.6.12 -> 2.6.13
+Date: Sun, 26 May 2024 10:05:30 +0000
+Message-ID: <314181.c2132161565@nixpkgs.nixlore.dev>
+In-Reply-To: <314181@nixpkgs.nixlore.dev>
+References: <314181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314101#pullrequestreview-2079561850
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314181#issuecomment-2132161565
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 314181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Really cool PR. All looks good to me. Thank you !
+  1 package built:
 
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+- cloudlog

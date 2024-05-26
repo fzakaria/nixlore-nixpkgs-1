@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 267 -> 269
-Date: Sun, 26 May 2024 11:16:51 +0000
-Message-ID: <314683.r2079578844@nixpkgs.nixlore.dev>
-In-Reply-To: <314683@nixpkgs.nixlore.dev>
-References: <314683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-spectre: fix `spectre_oxi` build on darwin
+Date: Sun, 26 May 2024 11:22:05 +0000
+Message-ID: <314639.c2132183428@nixpkgs.nixlore.dev>
+In-Reply-To: <314639@nixpkgs.nixlore.dev>
+References: <314639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314683#pullrequestreview-2079578844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314639#issuecomment-2132183428
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 314639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- vimPlugins.nvim-spectre

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: Build standard terminfo dirs into static ncurses
-Date: Sun, 26 May 2024 11:29:27 +0000
-Message-ID: <311411.c2132185481@nixpkgs.nixlore.dev>
-In-Reply-To: <311411@nixpkgs.nixlore.dev>
-References: <311411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Sun, 26 May 2024 12:40:08 +0000
+Message-ID: <311480.c2132206658@nixpkgs.nixlore.dev>
+In-Reply-To: <311480@nixpkgs.nixlore.dev>
+References: <311480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311411#issuecomment-2132185481
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311480#issuecomment-2132206658
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand, how did you find out you need to apply this change?
+As discussed in the matrix-channel gnome-extensions seem to have no maintainer anymore - tried multiple times to get a review - so going ahead and self-merge it.

@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygeos: drop package
-Date: Sun, 26 May 2024 09:38:49 +0000
-Message-ID: <314562.c2132154029@nixpkgs.nixlore.dev>
-In-Reply-To: <314562@nixpkgs.nixlore.dev>
-References: <314562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: use uinstall for all arm architectures
+Date: Sun, 26 May 2024 09:39:19 +0000
+Message-ID: <314622.merged.1716716359@nixpkgs.nixlore.dev>
+In-Reply-To: <314622@nixpkgs.nixlore.dev>
+References: <314622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314562#issuecomment-2132154029
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314622
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What about adding `pygeos` to https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix?
-
-Good point, done now.
+Merged into master as 65a87eee9cc1c8e3985389333903ae08bba6ad95.

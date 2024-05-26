@@ -1,50 +1,70 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python311Packages.jupyterlab: 4.2.0 -> 4.2.1
-Date: Sun, 26 May 2024 14:39:28 +0000
-Message-ID: <314865.patch.d7cf5a7f731b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python311Packages.jupyterlab-server: 2.27.1 -> 2.27.2
+Date: Sun, 26 May 2024 14:39:29 +0000
+Message-ID: <314865.patch.5ec93285fd95@nixpkgs.nixlore.dev>
 In-Reply-To: <314865@nixpkgs.nixlore.dev>
 References: <314865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314865/commits/d7cf5a7f731bc3d0df9410bb51359022acce42d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314865/commits/5ec93285fd9580df6d6880dc5c51d159db977658
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyterlab/jupyterlab/blob/v4.2.1/CHANGELOG.md
+Changelog: https://github.com/jupyterlab/jupyterlab_server/blob/v2.27.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/jupyterlab/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/jupyterlab-server/default.nix     | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
-index 7668dae613fd..166a1bb82b3f 100644
---- a/pkgs/development/python-modules/jupyterlab/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab/default.nix
-@@ -21,22 +21,22 @@
+diff --git a/pkgs/development/python-modules/jupyterlab-server/default.nix b/pkgs/development/python-modules/jupyterlab-server/default.nix
+index 7aab011ea3b1..8926c561e8ef 100644
+--- a/pkgs/development/python-modules/jupyterlab-server/default.nix
++++ b/pkgs/development/python-modules/jupyterlab-server/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "jupyterlab";
--  version = "4.2.0";
-+  version = "4.2.1";
+   pname = "jupyterlab-server";
+-  version = "2.27.1";
++  version = "2.27.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
- 
+@@ -30,16 +30,16 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NW6SBaaiq2icR8j+SRnbpsB243bQPya6rcBXSMJDXdU=";
-+    hash = "sha256-oQ+3EIWmkAggxi1DMkAFBGQC/8jw/eaWED43I4qDlQc=";
+     pname = "jupyterlab_server";
+     inherit version;
+-    hash = "sha256-CXtaxwm2dscoSsnF43PxGTClYfUs1ahuT8flqcioYx0=";
++    hash = "sha256-FcuzSdxF6VTgm6z4G5+byxCBX/Zg+yA07NdBfbOn6ic=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-jupyter-builder
-     hatchling
-   ];
+   postPatch = ''
+     sed -i "/timeout/d" pyproject.toml
+   '';
+ 
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     async-lru
-     httpx
-     packaging
+     babel
+     jinja2
+     json5
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     requests
+   ] ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     openapi = [
+       openapi-core
+       ruamel-yaml
+@@ -61,7 +61,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     requests-mock
+     strict-rfc3339
+-  ] ++ passthru.optional-dependencies.openapi;
++  ] ++ optional-dependencies.openapi;
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)

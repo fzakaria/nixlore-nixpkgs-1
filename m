@@ -1,23 +1,27 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] icoextract: use thumbnailer from upstream
-Date: Sun, 26 May 2024 02:30:15 +0000
-Message-ID: <312909.r2079342875@nixpkgs.nixlore.dev>
-In-Reply-To: <312909@nixpkgs.nixlore.dev>
-References: <312909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llmx: init at 0.0.21a0
+Date: Sun, 26 May 2024 03:04:38 +0000
+Message-ID: <312953.rc1615009269@nixpkgs.nixlore.dev>
+In-Reply-To: <312953.patch.37a42999fc81@nixpkgs.nixlore.dev>
+References: <312953@nixpkgs.nixlore.dev> <312953.patch.37a42999fc81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312909#pullrequestreview-2079342875
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312953#discussion_r1615009269
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/llmx/default.nix b/pkgs/development/python-modules/llmx/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    openai
+> +    tiktoken
+> +    diskcache
+> +    cohere
+> +    google-auth
+> +    typer
+> +    pyyaml
+> +    setuptools
 
-Diff and ofborg LGTM.
-
-Built locally and used the CLI.
-
-Thanks!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+`setuptools` should go to `build-system`.

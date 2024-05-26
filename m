@@ -1,17 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espeak-ng: disable mbrola by default because it is very big
-Date: Thu, 23 May 2024 01:25:26 +0000
-Message-ID: <261281.c2126026670@nixpkgs.nixlore.dev>
-In-Reply-To: <261281@nixpkgs.nixlore.dev>
-References: <261281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.cbmp: init at 1.1.1
+Date: Sun, 26 May 2024 21:01:40 +0000
+Message-ID: <261224.c2132394469@nixpkgs.nixlore.dev>
+In-Reply-To: <261224@nixpkgs.nixlore.dev>
+References: <261224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261281#issuecomment-2126026670
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261224#issuecomment-2132394469
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "A solution to this extreme closure size increase would be to split mbrola-voices into one package per language and make that depended on the configured locale. I do not have time to work on this, so I'd rather like to revert this than that every firefox user downloads a potential unused 0.7 GB." The proposed solution you had last time (on the revert pr) seems to be the best solution imo.
+Any update on this? I failed to package it myself, so it would be nice to merge this.
 
-Is anyone working on this? :P
+(Do a rebase and rerun generate.sh before merging of course)

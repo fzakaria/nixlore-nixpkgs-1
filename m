@@ -1,49 +1,43 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] bashInteractive: remove CC reference
-Date: Sun, 26 May 2024 19:09:51 +0000
-Message-ID: <314920.patch.380f165975cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] icu: remove compiler references
+Date: Sun, 26 May 2024 19:09:52 +0000
+Message-ID: <314920.patch.d6d72d1d1453@nixpkgs.nixlore.dev>
 In-Reply-To: <314920@nixpkgs.nixlore.dev>
 References: <314920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920/commits/380f165975cbf2607586eda30751fa4b5f34dca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920/commits/d6d72d1d1453d0a9c3c17f689bd6333262991045
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/bash/5.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/icu/make-icu.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
-index b2167b9ef7fa..2f4cb5aacbcb 100644
---- a/pkgs/shells/bash/5.nix
-+++ b/pkgs/shells/bash/5.nix
-@@ -5,6 +5,7 @@
- , updateAutotoolsGnuConfigScriptsHook
- , bison
- , util-linux
-+, removeReferencesTo
+diff --git a/pkgs/development/libraries/icu/make-icu.nix b/pkgs/development/libraries/icu/make-icu.nix
+index 575f184c163f..083a08085567 100644
+--- a/pkgs/development/libraries/icu/make-icu.nix
++++ b/pkgs/development/libraries/icu/make-icu.nix
+@@ -20,9 +20,17 @@ let
+     '';
  
-   # patch for cygwin requires readline support
- , interactive ? stdenv.isCygwin
-@@ -100,6 +101,7 @@ stdenv.mkDerivation rec {
-   # Note: Bison is needed because the patches above modify parse.y.
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook bison ]
-+    ++ lib.optional interactive removeReferencesTo
-     ++ lib.optional withDocs texinfo
-     ++ lib.optional stdenv.hostPlatform.isDarwin stdenv.cc.bintools;
+     # https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27
+-    postPatch = if (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl") && lib.versionOlder version "62.1"
+-      then "substituteInPlace i18n/digitlst.cpp --replace '<xlocale.h>' '<locale.h>'"
+-      else null; # won't find locale_t on darwin
++    postPatch = lib.optionalString ((stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl") && lib.versionOlder version "62.1") ''
++      substituteInPlace i18n/digitlst.cpp --replace '<xlocale.h>' '<locale.h>'
++    ''
++    # Remove CC/CXX references from tools/toolutil/udbgutil.cpp and do not
++    # embed build platform alias in the output for reproducibility.
++    + ''
++      substituteInPlace tools/toolutil/Makefile.in \
++        --replace-fail \
++        'CPPFLAGS+=  "-DU_BUILD=\"@build@\"" "-DU_HOST=\"@host@\"" "-DU_CC=\"@CC@\"" "-DU_CXX=\"@CXX@\""' \
++        'CPPFLAGS += "-DU_HOST=\"@host@\"" "-DU_CC=\"''${NIX_CC_BASENAME}\"" "-DU_CXX=\"''${NIX_CXX_BASENAME}\""'
++    '';
  
-@@ -123,8 +125,8 @@ stdenv.mkDerivation rec {
-   postFixup =
-     if interactive
-     then ''
--      substituteInPlace "$out/bin/bashbug" \
--        --replace '#!/bin/sh' "#!$out/bin/bash"
-+      remove-references-to -t "$NIX_CC" -- "$out"/bin/bashbug
-+      HOST_PATH=$out/bin patchShebangs --host -- "$out"/bin/bashbug
-     ''
-     # most space is taken by locale data
-     else ''
+     inherit patchFlags patches;
+ 

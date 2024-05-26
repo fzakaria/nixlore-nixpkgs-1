@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasper: 4.2.3 -> 4.2.4
-Date: Sat, 25 May 2024 14:08:43 +0000
-Message-ID: <307367.merged.1716646123@nixpkgs.nixlore.dev>
-In-Reply-To: <307367@nixpkgs.nixlore.dev>
-References: <307367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ell: 0.64 -> 0.65
+Date: Sun, 26 May 2024 06:03:05 +0000
+Message-ID: <307313.c2132078478@nixpkgs.nixlore.dev>
+In-Reply-To: <307313@nixpkgs.nixlore.dev>
+References: <307313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307367
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307313#issuecomment-2132078478
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 929d5257271c02e71e09d96f1546b219ba12fc38.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3988

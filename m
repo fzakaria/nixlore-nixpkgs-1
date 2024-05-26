@@ -1,25 +1,27 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libitl: init at 0.1.8
-Date: Sun, 26 May 2024 10:00:50 +0000
-Message-ID: <314794.rc1615147444@nixpkgs.nixlore.dev>
-In-Reply-To: <314794.patch.ce3258ddf557@nixpkgs.nixlore.dev>
-References: <314794@nixpkgs.nixlore.dev> <314794.patch.ce3258ddf557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikit-fmm: fix build on Python 3.12+
+Date: Sun, 26 May 2024 10:06:34 +0000
+Message-ID: <314704.rc1615148476@nixpkgs.nixlore.dev>
+In-Reply-To: <314704.patch.dfb4af7f3e1f@nixpkgs.nixlore.dev>
+References: <314704@nixpkgs.nixlore.dev> <314704.patch.dfb4af7f3e1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314794#discussion_r1615147444
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314704#discussion_r1615148476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libitl/package.nix b/pkgs/by-name/li/libitl/package.nix
-> @@ -0,0 +1,39 @@
-> +{ lib, stdenv, fetchFromGitHub, cmake }:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "libitl";
-> +  version = "0.1.8";
+> diff --git a/pkgs/development/python-modules/scikit-fmm/default.nix b/pkgs/development/python-modules/scikit-fmm/default.nix
+> @@ -1,22 +1,52 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ numpy ];
+> +  # TODO: Remove these patches after another stable release is made.
+> +  # For now, these allow us to build with Python 3.12+ by switching to Meson
+> +  # and off the deprecated distutils.
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "first try at Meson build";
 
-Can you clarify how this version number was selected? It doesn't seem to match any upstream tags or information.
-
-If upstream does not have a reliable, maintained versioning scheme, and you are simply following the master branch (Which appears to be the case), then you should consider using the `unstable-<date>` format instead.
+Not sure if we should replace the spaces by dashes or if that is done automatically

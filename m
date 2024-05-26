@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zerotierone: fix static compilation
-Date: Sun, 26 May 2024 17:54:00 +0000
-Message-ID: <314824.rc1615290551@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 17:56:42 +0000
+Message-ID: <314824.rc1615292324@nixpkgs.nixlore.dev>
 In-Reply-To: <314824.rc1615173321@nixpkgs.nixlore.dev>
 References: <314824@nixpkgs.nixlore.dev> <314824.rc1615173321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1615290551
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1615292324
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir --parent -- rustybits/target/release
 > +    ln --relative --symbolic -- \
 
-> I think these numbers are mixed up.
-
-Yes. :D
-
-Of course `--symbolic` was used way fewer. Anyway, I think I have made my point.
+As far as I'm concerned, we have mutual understanding. If there is a strong pressure to go for the shortened flags, I will comply. If this is mere a suggestion from your side, I acknowledge and respectfully defy it 😄

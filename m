@@ -1,15 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] vencord: 1.8.4 -> 1.8.6
-Date: Sun, 26 May 2024 12:12:26 +0000
-Message-ID: <314807.c2132197627@nixpkgs.nixlore.dev>
-In-Reply-To: <314807@nixpkgs.nixlore.dev>
-References: <314807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juju: 3.3.5 -> 3.5.0
+Date: Sun, 26 May 2024 12:14:05 +0000
+Message-ID: <314825.c2132198081@nixpkgs.nixlore.dev>
+In-Reply-To: <314825@nixpkgs.nixlore.dev>
+References: <314825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314807#issuecomment-2132197627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314825#issuecomment-2132198081
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not merging to the 24.05 release branch as long as nobody tells me that its okay to do :laughing:
+Result of `nixpkgs-review pr 314825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- juju

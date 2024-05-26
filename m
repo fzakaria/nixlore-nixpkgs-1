@@ -1,39 +1,20 @@
-From: "Kai Norman Clasen" <k.clasen@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-go: 0.14.1 -> 0.15.0
-Date: Sun, 26 May 2024 07:52:07 +0000
-Message-ID: <314787.patch.da496b0c4052@nixpkgs.nixlore.dev>
-In-Reply-To: <314787@nixpkgs.nixlore.dev>
-References: <314787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] wasmtime: fix build on aarch64
+Date: Sun, 26 May 2024 07:56:02 +0000
+Message-ID: <314788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314787/commits/da496b0c40526000e482d50a94e994a07a6fb5f6
-X-GitHub-Login: kai-tub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314788
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/simulot/immich-go/releases/tag/0.15.0
----
- pkgs/by-name/im/immich-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314409.
 
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index 439c4768ea15..9d8cfda974e1 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub, nix-update-script, testers, immich-go }:
- buildGoModule rec {
-   pname = "immich-go";
--  version = "0.14.1";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "simulot";
-     repo = "immich-go";
-     rev = "${version}";
--    hash = "sha256-5dgEyg55ffJLH8zxp6mFVsUqAzyPnY18XnX+jMethUc=";
-+    hash = "sha256-gZVjs0aFwlx5joX7iqy7uDd23d/4LjP/t6u7z8X/P8o=";
- 
-     # Inspired by: https://github.com/NixOS/nixpkgs/blob/f2d7a289c5a5ece8521dd082b81ac7e4a57c2c5c/pkgs/applications/graphics/pdfcpu/default.nix#L20-L32
-     # The intention here is to write the information into files in the `src`'s
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314788
+base-commit: 3d3a77714af4c4c0bbb98d395520a621c83adbf3

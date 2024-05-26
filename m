@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_reproxy:_1.1.1_=E2=86=92_1.2.2?=
-Date: Sun, 26 May 2024 17:20:28 +0000
-Message-ID: <314575.merged.1716744028@nixpkgs.nixlore.dev>
-In-Reply-To: <314575@nixpkgs.nixlore.dev>
-References: <314575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext, texinfo: Remove spurious xz
+Date: Sun, 26 May 2024 17:27:37 +0000
+Message-ID: <314670.rc1615276315@nixpkgs.nixlore.dev>
+In-Reply-To: <314670.rc1615162411@nixpkgs.nixlore.dev>
+References: <314670@nixpkgs.nixlore.dev> <314670.rc1615162411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314575
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314670#discussion_r1615276315
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5439ec8bd13937e3964ca663b5b30decd32bc876.
+> diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+> @@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+>    strictDeps = true;
+>    nativeBuildInputs = [
+>      xz
+> -    xz.bin
+> +    (lib.getBin xz)
+
+strictDeps is already set and --with-xz seems to be not properly checked and I think right now it is inneffective. We would probably need to move xz to buildInputs to properly work but it doesn't seem to do anything, at least nothing is linked against it.
+
+```suggestion
+```

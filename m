@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_dot-cursor:_Red_dot_cursor_for_everything_on_wi?= =?utf-8?q?ndows_and_linux,_desig=E2=80=A6?=
-Date: Sun, 26 May 2024 15:45:14 +0000
-Message-ID: <314556.closed.1716738314@nixpkgs.nixlore.dev>
-In-Reply-To: <314556@nixpkgs.nixlore.dev>
-References: <314556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] GNOME updates 2024-05-25
+Date: Sun, 26 May 2024 15:45:16 +0000
+Message-ID: <314678.c2132266463@nixpkgs.nixlore.dev>
+In-Reply-To: <314678@nixpkgs.nixlore.dev>
+References: <314678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314556
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314678#issuecomment-2132266463
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`libadwaita` rebuilds a lot of packages, shouldn't it go through staging?

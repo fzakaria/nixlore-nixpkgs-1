@@ -1,17 +1,17 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.10.30 -> 8.10.33
-Date: Sun, 26 May 2024 13:23:49 +0000
-Message-ID: <313492.r2079631221@nixpkgs.nixlore.dev>
-In-Reply-To: <313492@nixpkgs.nixlore.dev>
-References: <313492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.freud: init at 3.0.0
+Date: Sun, 26 May 2024 15:24:35 +0000
+Message-ID: <313079.c2132258488@nixpkgs.nixlore.dev>
+In-Reply-To: <313079@nixpkgs.nixlore.dev>
+References: <313079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313492#pullrequestreview-2079631221
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313079#issuecomment-2132258488
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3990

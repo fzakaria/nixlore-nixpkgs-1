@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiremock: 3.5.4 -> 3.6.0
-Date: Sun, 26 May 2024 11:47:00 +0000
-Message-ID: <314831.patch.318782758531@nixpkgs.nixlore.dev>
-In-Reply-To: <314831@nixpkgs.nixlore.dev>
-References: <314831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext, texinfo: Remove spurious xz
+Date: Sun, 26 May 2024 11:48:09 +0000
+Message-ID: <314670.rc1615171684@nixpkgs.nixlore.dev>
+In-Reply-To: <314670.rc1615162478@nixpkgs.nixlore.dev>
+References: <314670@nixpkgs.nixlore.dev> <314670.rc1615162478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314831/commits/318782758531a8e79c31c357eec1e3f7e95879f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314670#discussion_r1615171684
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiremock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+> @@ -49,7 +49,7 @@ stdenv.mkDerivation {
+>    # A native compiler is needed to build tools needed at build time
+>    depsBuildBuild = [ buildPackages.stdenv.cc perl ];
+>  
+> -  buildInputs = [ xz.bin bash libintl ]
+> +  buildInputs = [ (lib.getBin xz) bash libintl ]
 
-diff --git a/pkgs/by-name/wi/wiremock/package.nix b/pkgs/by-name/wi/wiremock/package.nix
-index 4478fed50dde..f5a86cf4aa7f 100644
---- a/pkgs/by-name/wi/wiremock/package.nix
-+++ b/pkgs/by-name/wi/wiremock/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "wiremock";
--  version = "3.5.4";
-+  version = "3.6.0";
- 
-   src = fetchurl {
-     url = "mirror://maven/org/wiremock/wiremock-standalone/${finalAttrs.version}/wiremock-standalone-${finalAttrs.version}.jar";
--    hash = "sha256-BljkiUs5POPY2e+bmB8E6z+BWJME6ENP9NDc0XR5Vl0=";
-+    hash = "sha256-tLOiGl5/HuDbhrRyu+xZ6lL408n85MXl63lecGgok9w=";
-   };
- 
-   dontUnpack = true;
+note: `xz.bin` was introduced in 2014 in https://github.com/NixOS/nixpkgs/commit/3ec413ceced044131825c090f29a48768b562797#diff-bea856dc5528c15510a6ac9eafd6765a6608ff351b3f77b75c2eb1cd7d68eb14 as part of #7701

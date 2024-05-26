@@ -1,22 +1,27 @@
-From: "physics-enthusiast" <physics-enthusiast@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libnbd: init at 1.18.2
-Date: Sun, 26 May 2024 15:25:51 +0000
-Message-ID: <313358.rc1615224579@nixpkgs.nixlore.dev>
-In-Reply-To: <313358.rc1613296469@nixpkgs.nixlore.dev>
-References: <313358@nixpkgs.nixlore.dev> <313358.rc1613296469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.freud: init at 3.0.0
+Date: Sun, 26 May 2024 15:26:29 +0000
+Message-ID: <313079.rc1615224693@nixpkgs.nixlore.dev>
+In-Reply-To: <313079.patch.06b2f7730a0a@nixpkgs.nixlore.dev>
+References: <313079@nixpkgs.nixlore.dev> <313079.patch.06b2f7730a0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313358#discussion_r1615224579
-X-GitHub-Login: physics-enthusiast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313079#discussion_r1615224693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libnbd/default.nix b/pkgs/development/libraries/libnbd/default.nix
-> @@ -4,6 +4,7 @@
->  , bash-completion
->  , pkg-config
->  , perl
-> +, withPython ? true, python3
+> diff --git a/pkgs/development/python-modules/rowan/default.nix b/pkgs/development/python-modules/rowan/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    repo = "rowan";
+> +    rev = "v${version}";
+> +    hash = "sha256-klIqyX04w1xYmYtAbLF5jwpcJ83oKOaENboxyCL70EY=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    setuptools
+> +    wheel
 
-How about just `pythonBindings`?
+Why do we need wheel here?

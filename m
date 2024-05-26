@@ -1,65 +1,40 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/ncdns: Replace custom config format handling with `pkgs.formats.toml`
-Date: Sun, 26 May 2024 20:00:36 +0000
-Message-ID: <314933.patch.adaee656c26f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/ncdns: remove dead code, mark unused parameters with `_`
+Date: Sun, 26 May 2024 20:00:37 +0000
+Message-ID: <314933.patch.b375b56327f6@nixpkgs.nixlore.dev>
 In-Reply-To: <314933@nixpkgs.nixlore.dev>
 References: <314933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314933/commits/adaee656c26fcfb6c84f0d9b742b102851b4aa5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314933/commits/b375b56327f6c8ea3756dfd3d79fddeb17e96a05
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Found using `deadnix`.
 ---
- nixos/modules/services/networking/ncdns.nix | 22 +++------------------
- 1 file changed, 3 insertions(+), 19 deletions(-)
+ nixos/modules/services/networking/ncdns.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/ncdns.nix b/nixos/modules/services/networking/ncdns.nix
-index 115726381eb7..6de8248bbee8 100644
+index 6de8248bbee8..011cdd5adaf6 100644
 --- a/nixos/modules/services/networking/ncdns.nix
 +++ b/nixos/modules/services/networking/ncdns.nix
-@@ -6,23 +6,7 @@ let
+@@ -4,7 +4,6 @@ let
+   cfg  = cfgs.ncdns;
+ 
    dataDir  = "/var/lib/ncdns";
-   username = "ncdns";
+-  username = "ncdns";
  
--  valueType = with lib.types; oneOf [ int str bool path ]
--    // { description = "setting type (integer, string, bool or path)"; };
--
--  configType = with lib.types; attrsOf (nullOr (either valueType configType))
--    // { description = ''
--          ncdns.conf configuration type. The format consists of an
--          attribute set of settings. Each setting can be either `null`,
--          a value or an attribute set. The allowed values are integers,
--          strings, booleans or paths.
--         '';
--       };
--
--  configFile = pkgs.runCommand "ncdns.conf"
--    { json = builtins.toJSON cfg.settings;
--      passAsFile = [ "json" ];
--    }
--    "${pkgs.remarshal}/bin/json2toml < $jsonPath > $out";
-+  format = pkgs.formats.toml {};
+   format = pkgs.formats.toml {};
  
-   defaultFiles = {
-     public  = "${dataDir}/bit.key";
-@@ -160,7 +144,7 @@ in
-       };
+@@ -19,7 +18,7 @@ let
+   needsKeygen = lib.all lib.id (lib.flip lib.mapAttrsToList cfg.dnssec.keys
+     (n: v: v == lib.getAttr n defaultFiles));
  
-       settings = lib.mkOption {
--        type = configType;
-+        type = format.type;
-         default = { };
-         example = lib.literalExpression ''
-           { # enable webserver
-@@ -257,7 +241,7 @@ in
-         User = "ncdns";
-         StateDirectory = "ncdns";
-         Restart = "on-failure";
--        ExecStart = "${pkgs.ncdns}/bin/ncdns -conf=${configFile}";
-+        ExecStart = "${pkgs.ncdns}/bin/ncdns -conf=${format.generate "ncdns.conf" cfg.settings}";
-       };
+-  mkDefaultAttrs = lib.mapAttrs (n: v: lib.mkDefault v);
++  mkDefaultAttrs = lib.mapAttrs (_n: v: lib.mkDefault v);
  
-       preStart = lib.optionalString (cfg.dnssec.enable && needsKeygen) ''
+ in
+ 

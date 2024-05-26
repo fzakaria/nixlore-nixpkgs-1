@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyxnat: 1.6 -> 1.6.2
-Date: Sun, 26 May 2024 22:29:16 +0000
-Message-ID: <314886.merged.1716762556@nixpkgs.nixlore.dev>
-In-Reply-To: <314886@nixpkgs.nixlore.dev>
-References: <314886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python312Packages.pyxnat: 1.6 -> 1.6.2
+Date: Sun, 26 May 2024 22:29:41 +0000
+Message-ID: <314959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314886
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314959
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a279778af727927f638dcf136a1a04cd550b3e2.
+Bot-based backport to `release-24.05`, triggered by a label in #314886.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314959
+base-commit: baf5166949ef8cb8e85e3f940eec53b9c916db64

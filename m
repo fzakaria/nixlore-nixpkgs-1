@@ -1,47 +1,154 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra: improve desktop support
-Date: Sun, 26 May 2024 06:50:33 +0000
-Message-ID: <314779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghidra: improve desktop support
+Date: Sun, 26 May 2024 06:50:34 +0000
+Message-ID: <314779.patch.27f69fa93e48@nixpkgs.nixlore.dev>
+In-Reply-To: <314779@nixpkgs.nixlore.dev>
+References: <314779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314779/commits/27f69fa93e485d747261d8068aecc9dc0e547a27
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/ghidra/build.nix          | 54 +++++++++++--------
+ .../tools/security/ghidra/with-extensions.nix |  8 ++-
+ 2 files changed, 40 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314779
-base-commit: 8debaa1f45995e3a621c1f55c09bf68e214f5878
+diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+index c0a8dca4cd0e..ba23647c9c2d 100644
+--- a/pkgs/tools/security/ghidra/build.nix
++++ b/pkgs/tools/security/ghidra/build.nix
+@@ -4,10 +4,12 @@
+ , callPackage
+ , gradle_7
+ , perl
+-, makeWrapper
++, makeBinaryWrapper
+ , openjdk17
+ , unzip
+ , makeDesktopItem
++, copyDesktopItems
++, desktopToDarwinBundle
+ , icoutils
+ , xcbuild
+ , protobuf
+@@ -53,15 +55,6 @@ let
+     ./0003-Remove-build-datestamp.patch
+   ];
+ 
+-  desktopItem = makeDesktopItem {
+-    name = "ghidra";
+-    exec = "ghidra";
+-    icon = "ghidra";
+-    desktopName = "Ghidra";
+-    genericName = "Ghidra Software Reverse Engineering Suite";
+-    categories = [ "Development" ];
+-  };
+-
+   postPatch = ''
+     # Set name of release (eg. PUBLIC, DEV, etc.)
+     sed -i -e 's/application\.release\.name=.*/application.release.name=${releaseName}/' Ghidra/application.properties
+@@ -145,9 +138,28 @@ HERE
+ in stdenv.mkDerivation (finalAttrs: {
+   inherit pname version src patches postPatch;
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "ghidra";
++      exec = "ghidra";
++      icon = "ghidra";
++      desktopName = "Ghidra";
++      genericName = "Ghidra Software Reverse Engineering Suite";
++      categories = [ "Development" ];
++      terminal = false;
++    })
++  ];
++
+   nativeBuildInputs = [
+-    gradle unzip makeWrapper icoutils protobuf
+-  ] ++ lib.optional stdenv.isDarwin xcbuild;
++    gradle
++    unzip
++    makeBinaryWrapper
++    copyDesktopItems
++    protobuf
++  ] ++ lib.optionals stdenv.isDarwin [
++    xcbuild
++    desktopToDarwinBundle
++  ];
+ 
+   dontStrip = true;
+ 
+@@ -169,6 +181,7 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+   installPhase = ''
+     runHook preInstall
++
+     mkdir -p "${pkg_path}" "$out/share/applications"
+ 
+     ZIP=build/dist/$(ls build/dist)
+@@ -178,15 +191,13 @@ in stdenv.mkDerivation (finalAttrs: {
+     mv "${pkg_path}"/*/* "${pkg_path}"
+     rmdir "''${f[@]}"
+ 
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications
+-
+-    icotool -x "Ghidra/RuntimeScripts/Windows/support/ghidra.ico"
+-    rm ghidra_4_40x40x32.png
+-    for f in ghidra_*.png; do
+-      res=$(basename "$f" ".png" | cut -d"_" -f3 | cut -d"x" -f1-2)
+-      mkdir -pv "$out/share/icons/hicolor/$res/apps"
+-      mv "$f" "$out/share/icons/hicolor/$res/apps/ghidra.png"
++    for f in Ghidra/Framework/Gui/src/main/resources/images/GhidraIcon*.png; do
++      res=$(basename "$f" ".png" | cut -d"_" -f3 | cut -c11-)
++      install -Dm444 "$f" "$out/share/icons/hicolor/''${res}x''${res}/apps/ghidra.png"
+     done;
++    # improved macOS icon support
++    install -Dm444 Ghidra/Framework/Gui/src/main/resources/images/GhidraIcon64.png $out/share/icons/hicolor/32x32@2/apps/ghidra.png
++
+     runHook postInstall
+   '';
+ 
+@@ -206,7 +217,8 @@ in stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = with lib; {
+-    description = "A software reverse engineering (SRE) suite of tools developed by NSA's Research Directorate in support of the Cybersecurity mission";
++    changelog = "https://htmlpreview.github.io/?https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_${finalAttrs.version}_build/Ghidra/Configurations/Public_Release/src/global/docs/ChangeHistory.html";
++    description = "Software reverse engineering (SRE) suite of tools";
+     mainProgram = "ghidra";
+     homepage = "https://ghidra-sre.org/";
+     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+diff --git a/pkgs/tools/security/ghidra/with-extensions.nix b/pkgs/tools/security/ghidra/with-extensions.nix
+index 8ce4a04c2d46..38165ed94f71 100644
+--- a/pkgs/tools/security/ghidra/with-extensions.nix
++++ b/pkgs/tools/security/ghidra/with-extensions.nix
+@@ -1,7 +1,9 @@
+ { lib
++, stdenv
+ , callPackage
+ , symlinkJoin
+ , makeBinaryWrapper
++, desktopToDarwinBundle
+ , ghidra
+ }:
+ 
+@@ -19,10 +21,14 @@ let
+   withExtensions = f: (symlinkJoin {
+     name = "${ghidra.pname}-with-extensions-${lib.getVersion ghidra}";
+     paths = (f allExtensions);
+-    nativeBuildInputs = [ makeBinaryWrapper ];
++    nativeBuildInputs = [ makeBinaryWrapper ]
++      ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
+     postBuild = ''
+       makeWrapper '${ghidra}/bin/ghidra' "$out/bin/ghidra" \
+         --set NIX_GHIDRAHOME "$out/lib/ghidra/Ghidra"
++      ln -s ${ghidra}/share $out/share
++    '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      convertDesktopFiles $prefix
+     '';
+     inherit (ghidra) meta;
+   });

@@ -1,23 +1,31 @@
 From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnomeExtensions: auto-update
-Date: Sun, 26 May 2024 16:55:36 +0000
-Message-ID: <314893.patch.f177c2d46fde@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gnomeExtensions: add honnip to maintainers
+Date: Sun, 26 May 2024 16:55:37 +0000
+Message-ID: <314893.patch.820a0fea9e8f@nixpkgs.nixlore.dev>
 In-Reply-To: <314893@nixpkgs.nixlore.dev>
 References: <314893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314893/commits/f177c2d46fdec2acc0ceb2ea7f590c0609e93107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314893/commits/820a0fea9e8fb9c64746affb200dd18b99632a57
 X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/gnome/extensions/extensions.json | 270 +++++++++++-------
- 1 file changed, 168 insertions(+), 102 deletions(-)
+ pkgs/desktops/gnome/extensions/buildGnomeExtension.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[nixlore: this patch is 476302 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f177c2d46fdec2acc0ceb2ea7f590c0609e93107.patch
+diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
+index 48a42fb3a040..6826e6116e61 100644
+--- a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
++++ b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
+@@ -56,7 +56,7 @@ let
+       homepage = link;
+       license = lib.licenses.gpl2Plus; # https://gjs.guide/extensions/review-guidelines/review-guidelines.html#licensing
+       platforms = lib.platforms.linux;
+-      maintainers = with lib.maintainers; [ ];
++      maintainers = [ lib.maintainers.honnip ];
+     };
+     passthru = {
+       extensionPortalSlug = pname;

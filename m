@@ -1,38 +1,41 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mihomo: format using nixfmt
-Date: Sun, 26 May 2024 06:10:25 +0000
-Message-ID: <314767.patch.818fe57b73c1@nixpkgs.nixlore.dev>
-In-Reply-To: <314767@nixpkgs.nixlore.dev>
-References: <314767@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_plausible:_2.0.0_=E2=86=92_2.1.0?=
+Date: Sun, 26 May 2024 06:15:34 +0000
+Message-ID: <314768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314767/commits/818fe57b73c18ac169c3310b1e1bf5f84be525fd
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314768
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/mihomo.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+- Package name: plausible
+- Latest released version: 2.1.0
 
-diff --git a/nixos/modules/services/networking/mihomo.nix b/nixos/modules/services/networking/mihomo.nix
-index 1b8e653be2e4..21a0f2e2bf6f 100644
---- a/nixos/modules/services/networking/mihomo.nix
-+++ b/nixos/modules/services/networking/mihomo.nix
-@@ -2,10 +2,11 @@
- # cfg.configFile contains secrets such as proxy servers' credential!
- # we dont want plaintext secrets in world-readable `/nix/store`.
- 
--{ lib
--, config
--, pkgs
--, ...
-+{
-+  lib,
-+  config,
-+  pkgs,
-+  ...
- }:
- let
-   cfg = config.services.mihomo;
+- Current version on the unstable channel: 2.0.0
+- Current version on the stable/release channel: 2.0.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@xanderio
+
+Note for maintainers: Please tag this issue in your PR.
+
+Seems like there are couple breaking changes:
+
+- community edition vs enterprise version (need to disable some features in the service module?)
+- `TOTP_VAULT_KEY` is required to setup 2FA
+- new SMTP client?
+
+Release note: <https://github.com/plausible/analytics/releases/tag/v2.1.0>
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314768

@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "shard77" <shard77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] payloadsallthethings: init at 3.0-unstable-2024-01-21
-Date: Sun, 26 May 2024 15:55:49 +0000
-Message-ID: <283621.rc1615254104@nixpkgs.nixlore.dev>
-In-Reply-To: <283621.patch.8adaa32ad38d@nixpkgs.nixlore.dev>
-References: <283621@nixpkgs.nixlore.dev> <283621.patch.8adaa32ad38d@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 17:17:56 +0000
+Message-ID: <283621.rc1615270826@nixpkgs.nixlore.dev>
+In-Reply-To: <283621.rc1615254104@nixpkgs.nixlore.dev>
+References: <283621@nixpkgs.nixlore.dev> <283621.rc1615254104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283621#discussion_r1615254104
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283621#discussion_r1615270826
+X-GitHub-Login: shard77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "A list of useful payloads and bypass for Web Application Security and Pentest/CTF";
 
-where is homepage?
+added it @AndersonTorres

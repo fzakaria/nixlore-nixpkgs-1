@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: unstable-2023-10-23 -> 2.2.2
-Date: Sun, 26 May 2024 07:37:53 +0000
-Message-ID: <314774.rc1615094305@nixpkgs.nixlore.dev>
-In-Reply-To: <314774.rc1615073593@nixpkgs.nixlore.dev>
-References: <314774@nixpkgs.nixlore.dev> <314774.rc1615073593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-admonish: 1.16.0 -> 1.17.0
+Date: Sun, 26 May 2024 07:40:04 +0000
+Message-ID: <314718.merged.1716709204@nixpkgs.nixlore.dev>
+In-Reply-To: <314718@nixpkgs.nixlore.dev>
+References: <314718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314774#discussion_r1615094305
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314718
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
-> @@ -82,13 +83,8 @@ buildPythonApplication rec {
-> [...]
-> -    (ruamel-yaml.overrideAttrs (old: {
-> -      src = fetchPypi {
-> -        pname = "ruamel.yaml";
-> -        version = "0.17.21";
-> -        hash = "sha256-i3zml6LyEnUqNcGsQURx3BbEJMlXO+SSa1b/P10jt68=";
-> -      };
-> -    }))
-> +    ruamel-yaml
-
-because I couldn't find a reason to fix the version anywhere.
+Merged into master as 963263d05c001b7351f253665414424cc0c8e1b0.

@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.hiyapyco: 0.5.6 -> 0.6.0
-Date: Sun, 26 May 2024 18:13:17 +0000
-Message-ID: <314908.patch.ba5aa8deb9ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] airlift: unbreak
+Date: Sun, 26 May 2024 18:13:18 +0000
+Message-ID: <314908.patch.43116206bfe4@nixpkgs.nixlore.dev>
 In-Reply-To: <314908@nixpkgs.nixlore.dev>
 References: <314908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314908/commits/ba5aa8deb9ee941c23caad67501f22aec9198697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314908/commits/43116206bfe4db0ce1e0be238df4cd60fdbe84b3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hiyapyco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ai/airlift/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/hiyapyco/default.nix b/pkgs/development/python-modules/hiyapyco/default.nix
-index b0c6e9f56f48..24c1c400565d 100644
---- a/pkgs/development/python-modules/hiyapyco/default.nix
-+++ b/pkgs/development/python-modules/hiyapyco/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/ai/airlift/package.nix b/pkgs/by-name/ai/airlift/package.nix
+index a5bbbb7614d9..3904bfaf36e4 100644
+--- a/pkgs/by-name/ai/airlift/package.nix
++++ b/pkgs/by-name/ai/airlift/package.nix
+@@ -21,8 +21,13 @@ python3.pkgs.buildPythonApplication rec {
+     sed -i '/argparse/d' pyproject.toml
+   '';
  
- buildPythonPackage rec {
-   pname = "hiyapyco";
--  version = "0.5.6";
-+  version = "0.6.0";
-   pyproject = true;
+-   nativeBuildInputs = [
++  pythonRelaxDeps = [
++    "hiyapyco"
++  ];
++
++  nativeBuildInputs = [
+     python3.pkgs.poetry-core
++    python3.pkgs.pythonRelaxDepsHook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "zerwes";
-     repo = pname;
-     rev = "refs/tags/release-${version}";
--    hash = "sha256-WBSOjOX4naa0XDTnO593EAvtz5EjVPWCbiZaPXdx0e4=";
-+    hash = "sha256-F+OPoFEUTHWSo5Pc46Wwt4j/x7w0BjhJhpLEdNPr7H0=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+   buildInputs = [

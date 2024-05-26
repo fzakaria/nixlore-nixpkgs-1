@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 8.14.0 -> 8.15.1
-Date: Sun, 26 May 2024 09:36:24 +0000
-Message-ID: <308625.c2132153451@nixpkgs.nixlore.dev>
-In-Reply-To: <308625@nixpkgs.nixlore.dev>
-References: <308625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssh: disable `authorizedKeysInHomedir` by default
+Date: Sun, 26 May 2024 12:54:25 +0000
+Message-ID: <309025.c2132210533@nixpkgs.nixlore.dev>
+In-Reply-To: <309025@nixpkgs.nixlore.dev>
+References: <309025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308625#issuecomment-2132153451
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309025#issuecomment-2132210533
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What build triggers this exactly? We should move the overwrite to the package that requires it directly.
+Rebased to address merge conflict, and add the release note in 24.11.  This is now ready for review & merge.
 
-The trigger is user request, see issue listed in description
+PS: Accidentally introduced some extra whitespace in the release note, now fixed.

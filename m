@@ -1,17 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginx: make geoip, image filter optional
-Date: Sun, 26 May 2024 06:41:25 +0000
-Message-ID: <313844.r2079422929@nixpkgs.nixlore.dev>
-In-Reply-To: <313844@nixpkgs.nixlore.dev>
-References: <313844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.23.1 -> 1.24.0
+Date: Sun, 26 May 2024 07:12:54 +0000
+Message-ID: <314000.r2079464525@nixpkgs.nixlore.dev>
+In-Reply-To: <314000@nixpkgs.nixlore.dev>
+References: <314000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313844#pullrequestreview-2079422929
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314000#pullrequestreview-2079464525
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>

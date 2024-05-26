@@ -1,70 +1,18 @@
-From: "Moraxyc" <i@qaq.li>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.foolscap: fix build
-Date: Sun, 26 May 2024 01:00:38 +0000
-Message-ID: <314721.patch.3a74cef93f12@nixpkgs.nixlore.dev>
-In-Reply-To: <314721@nixpkgs.nixlore.dev>
-References: <314721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okonomiyaki: Mark as broken on Python 3.12
+Date: Sun, 26 May 2024 01:05:23 +0000
+Message-ID: <314561.c2131856450@nixpkgs.nixlore.dev>
+In-Reply-To: <314561@nixpkgs.nixlore.dev>
+References: <314561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314721/commits/3a74cef93f1293eda84471090393ea68bdbc595f
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314561#issuecomment-2131856450
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/foolscap/default.nix       | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+> some due to deprecated unittest.assertRaisesRegexP and some for other reasons.
 
-diff --git a/pkgs/development/python-modules/foolscap/default.nix b/pkgs/development/python-modules/foolscap/default.nix
-index 5c322bd8debd..5db308aa20cd 100644
---- a/pkgs/development/python-modules/foolscap/default.nix
-+++ b/pkgs/development/python-modules/foolscap/default.nix
-@@ -1,32 +1,42 @@
- {
--  lib,
-   buildPythonPackage,
-   fetchPypi,
-+  lib,
-   mock,
-   pyopenssl,
-   pytestCheckHook,
-   pythonOlder,
--  service-identity,
-+  setuptools,
-   six,
-   twisted,
-   txi2p-tahoe,
-   txtorcon,
-+  versioneer,
- }:
- 
- buildPythonPackage rec {
-   pname = "foolscap";
-   version = "23.3.0";
- 
--  disabled = pythonOlder "3.7";
-+  pyproject = true;
-+  build-system = [
-+    setuptools
-+    versioneer
-+  ];
- 
--  format = "setuptools";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-Vu7oXC1brsgBwr2q59TAgx8j1AFRbi5mjRNIWZTbkUU=";
-   };
- 
--  propagatedBuildInputs = [
-+  postPatch = ''
-+    # Remove vendorized versioneer.py
-+    rm versioneer.py
-+  '';
-+
-+  dependencies = [
-     six
-     twisted
-     pyopenssl
+Is it just a problem with the test code? Or is it also a problem with the library itself?
+If only the test code is incompatible with python312, then I would suggest disabling the test.

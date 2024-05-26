@@ -1,27 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zerotierone: fix static compilation
-Date: Sun, 26 May 2024 13:13:24 +0000
-Message-ID: <314824.rc1615199453@nixpkgs.nixlore.dev>
-In-Reply-To: <314824.rc1615173321@nixpkgs.nixlore.dev>
-References: <314824@nixpkgs.nixlore.dev> <314824.rc1615173321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imfile: init at 1.1.0
+Date: Sun, 26 May 2024 13:13:36 +0000
+Message-ID: <314821.rc1615199694@nixpkgs.nixlore.dev>
+In-Reply-To: <314821.rc1615161218@nixpkgs.nixlore.dev>
+References: <314821@nixpkgs.nixlore.dev> <314821.rc1615161218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1615199453
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314821#discussion_r1615199694
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-> @@ -65,6 +65,19 @@ in stdenv.mkDerivation {
+> diff --git a/pkgs/by-name/im/imfile/package.nix b/pkgs/by-name/im/imfile/package.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTarget;
+> +    armv7l-linux = fetchurl {
+> +      url = buildUrl version "armv7l";
+> +      hash = "sha256-vYU0kBIWcJ4yfZf7B4hcB43/fObOgGva5RrHO3GRnyo=";
+> +    };
+> +  };
 > +
-> +  # Cargo won't compile to target/release but to target/<RUST_TARGET>/release when a target is
-> +  # explicitly defined. The build-system however expects target/release. Hence we just symlink from
-> +  # the latter to the former.
-> +  preBuild = ''
-> +    mkdir --parent -- rustybits/target/release
-> +    ln --relative --symbolic -- \
+> +  host = stdenv.hostPlatform.system;
+> +  src = srcs.${host} or (throw "Unsupported system: ${host}");
 
-Intentionally left long, see https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1615187793
+You have `meta.platforms` defined on line 67, therefore it is impossible to install it on a unsupported platform.

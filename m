@@ -1,48 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librsvg: 2.58.0 -> 2.58.1
-Date: Sun, 26 May 2024 06:42:10 +0000
-Message-ID: <314777.patch.82cf9702163e@nixpkgs.nixlore.dev>
-In-Reply-To: <314777@nixpkgs.nixlore.dev>
-References: <314777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin, jellyfin-web: 10.9.1 -> 10.9.3, 10.9.2 -> 10.9.3
+Date: Sun, 26 May 2024 06:42:20 +0000
+Message-ID: <314775.c2132090521@nixpkgs.nixlore.dev>
+In-Reply-To: <314775@nixpkgs.nixlore.dev>
+References: <314775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314777/commits/82cf9702163e6df4b2acf2c2cc216b7ee0aa5c4e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314775#issuecomment-2132090521
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/librsvg/-/releases/2.58.1
----
- pkgs/development/libraries/librsvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index a682b39bbcd8..b5f2ffd76b03 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -42,7 +42,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librsvg";
--  version = "2.58.0";
-+  version = "2.58.1";
- 
-   outputs = [ "out" "dev" ] ++ lib.optionals withIntrospection [
-     "devdoc"
-@@ -50,13 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
--    hash = "sha256-18REqSZAa1l5C+DerhluGO0mBZ2lc/oaqeycp2WKVZw=";
-+    hash = "sha256-NyhZYpCoV20wXQbsiv30c1Fv7unf8i4DI16sQz1Wgk4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) src;
-     name = "librsvg-deps-${finalAttrs.version}";
--    hash = "sha256-ta+3KkDtqTLGoKknUn89c+3XHzvcZyPFPFpgLH5f5uw=";
-+    hash = "sha256-FIW92Cr83YkGTOe/xjyZGZvHYSrG70GBpHc9l0sMjLg=";
-     # TODO: move this to fetchCargoTarball
-     dontConfigure = true;
-   };
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3989

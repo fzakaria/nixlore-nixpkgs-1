@@ -1,39 +1,19 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
-Date: Sun, 26 May 2024 00:31:42 +0000
-Message-ID: <311198.c2131796875@nixpkgs.nixlore.dev>
-In-Reply-To: <311198@nixpkgs.nixlore.dev>
-References: <311198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 1.28.0 -> 1.30.3
+Date: Sun, 26 May 2024 01:07:41 +0000
+Message-ID: <311423.r2079312954@nixpkgs.nixlore.dev>
+In-Reply-To: <311423@nixpkgs.nixlore.dev>
+References: <311423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#issuecomment-2131796875
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311423#pullrequestreview-2079312954
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 311198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  21 packages built:
+LGTM, thanks.
 
-- exaile
-- gramps
-- gramps.dist
-- python311Packages.berkeleydb
-- python311Packages.berkeleydb.dist
-- python311Packages.bsddb3
-- python311Packages.bsddb3.dist
-- python311Packages.pymilter
-- python311Packages.pymilter.dist
-- python311Packages.scrapy-deltafetch
-- python311Packages.scrapy-deltafetch.dist
-- python312Packages.berkeleydb
-- python312Packages.berkeleydb.dist
-- python312Packages.bsddb3
-- python312Packages.bsddb3.dist
-- python312Packages.pymilter
-- python312Packages.pymilter.dist
-- python312Packages.scrapy-deltafetch
-- python312Packages.scrapy-deltafetch.dist
-- spf-engine
-- spf-engine.dist
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

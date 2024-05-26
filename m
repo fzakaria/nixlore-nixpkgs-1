@@ -1,27 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.latex2pydata: init at 0.2.0
-Date: Sun, 26 May 2024 20:07:46 +0000
-Message-ID: <314745.rc1615319854@nixpkgs.nixlore.dev>
-In-Reply-To: <314745.rc1615223773@nixpkgs.nixlore.dev>
-References: <314745@nixpkgs.nixlore.dev> <314745.rc1615223773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] GNOME updates 2024-05-25
+Date: Sun, 26 May 2024 20:19:11 +0000
+Message-ID: <314678.c2132385001@nixpkgs.nixlore.dev>
+In-Reply-To: <314678@nixpkgs.nixlore.dev>
+References: <314678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314745#discussion_r1615319854
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314678#issuecomment-2132385001
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/latex2pydata/default.nix b/pkgs/development/python-modules/latex2pydata/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    setuptools
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
+Dropped a-i-t-legacy since it is not inherited by a released version of a-i-t yet. Also added Geary since despite the major version bump it is just minor fixes.
 
-Done.
+Running this on my system now.

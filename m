@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.orftvthek: 0.12.9 -> 0.12.12
-Date: Sun, 26 May 2024 12:28:30 +0000
-Message-ID: <314014.merged.1716726510@nixpkgs.nixlore.dev>
-In-Reply-To: <314014@nixpkgs.nixlore.dev>
-References: <314014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/servers: remove licenses.gpl2
+Date: Sun, 26 May 2024 12:37:45 +0000
+Message-ID: <313931.merged.1716727065@nixpkgs.nixlore.dev>
+In-Reply-To: <313931@nixpkgs.nixlore.dev>
+References: <313931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314014
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313931
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d0a40666f1d2db434d270925de91de72bb20003.
+Merged into master as defedd80f8a72070f5b6ff2a11355159ad943039.

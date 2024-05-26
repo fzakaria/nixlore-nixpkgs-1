@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plugwise: 0.37.8 -> 0.37.9
-Date: Sun, 26 May 2024 14:17:24 +0000
-Message-ID: <314754.r2079641744@nixpkgs.nixlore.dev>
-In-Reply-To: <314754@nixpkgs.nixlore.dev>
-References: <314754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox-sandbox-shell: replace pkgsStatic with useMusl
+Date: Sun, 26 May 2024 14:17:28 +0000
+Message-ID: <314845.c2132239421@nixpkgs.nixlore.dev>
+In-Reply-To: <314845@nixpkgs.nixlore.dev>
+References: <314845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314754#pullrequestreview-2079641744
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314845#issuecomment-2132239421
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I'm not even sure it was intentional that this used pkgsStatic in the first place — at least https://github.com/nixos/nixpkgs/commit/39769df9dfa63263850e9c4f6f771873b89198b5 doesn't include any explanation.  @domenkozar I'm guessing you don't remember why you did this five years ago, but wanted to give you a heads up.

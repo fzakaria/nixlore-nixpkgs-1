@@ -1,21 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.73.0 -> 1.74.0
-Date: Sun, 26 May 2024 10:04:50 +0000
-Message-ID: <314195.c2132161318@nixpkgs.nixlore.dev>
-In-Reply-To: <314195@nixpkgs.nixlore.dev>
-References: <314195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mapclassify: init at 2.6.1
+Date: Sun, 26 May 2024 10:05:01 +0000
+Message-ID: <314101.r2079561850@nixpkgs.nixlore.dev>
+In-Reply-To: <314101@nixpkgs.nixlore.dev>
+References: <314101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314195#issuecomment-2132161318
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314101#pullrequestreview-2079561850
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Really cool PR. All looks good to me. Thank you !
 
-- semgrep
-- semgrep-core
-- semgrep.dist
+Reviewed-by: imincik <imincik@users.noreply.github.com>

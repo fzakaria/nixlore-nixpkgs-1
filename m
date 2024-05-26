@@ -1,93 +1,49 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krane: 3.5.3 -> 3.6.0
-Date: Sun, 26 May 2024 01:29:57 +0000
-Message-ID: <314726.patch.836e86c98047@nixpkgs.nixlore.dev>
-In-Reply-To: <314726@nixpkgs.nixlore.dev>
-References: <314726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlab: 5.16.0 -> 5.16.1
+Date: Sun, 26 May 2024 01:31:23 +0000
+Message-ID: <314727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314726/commits/836e86c9804748826cdb34d901206c2e477f7ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314727
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/krane/Gemfile.lock            |  6 +++---
- .../applications/networking/cluster/krane/gemset.nix | 12 ++++++------
- 2 files changed, 9 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/krane/Gemfile.lock b/pkgs/applications/networking/cluster/krane/Gemfile.lock
-index ef009399785a..748de3d620c8 100644
---- a/pkgs/applications/networking/cluster/krane/Gemfile.lock
-+++ b/pkgs/applications/networking/cluster/krane/Gemfile.lock
-@@ -1,7 +1,7 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    activesupport (7.1.3.2)
-+    activesupport (7.1.3.3)
-       base64
-       bigdecimal
-       concurrent-ruby (~> 1.0, >= 1.0.2)
-@@ -54,7 +54,7 @@ GEM
-       multi_json
-     jwt (2.8.1)
-       base64
--    krane (3.5.3)
-+    krane (3.6.0)
-       activesupport (>= 5.0)
-       colorize (~> 0.8)
-       concurrent-ruby (~> 1.1)
-@@ -76,7 +76,7 @@ GEM
-     mime-types (3.5.2)
-       mime-types-data (~> 3.2015)
-     mime-types-data (3.2024.0507)
--    minitest (5.22.3)
-+    minitest (5.23.1)
-     multi_json (1.15.0)
-     mutex_m (0.2.0)
-     net-http (0.4.1)
-diff --git a/pkgs/applications/networking/cluster/krane/gemset.nix b/pkgs/applications/networking/cluster/krane/gemset.nix
-index 5b296b320c4e..b3e79d317efb 100644
---- a/pkgs/applications/networking/cluster/krane/gemset.nix
-+++ b/pkgs/applications/networking/cluster/krane/gemset.nix
-@@ -5,10 +5,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0blbbf2x7dn7ar4g9aij403582zb6zscbj48bz63lvaamsvlb15d";
-+      sha256 = "0z8kygxmz99krz9pwp947znkzf0jr64sml28df0vf1gzxlg7y57i";
-       type = "gem";
-     };
--    version = "7.1.3.2";
-+    version = "7.1.3.3";
-   };
-   addressable = {
-     dependencies = ["public_suffix"];
-@@ -247,10 +247,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "11jj5fpfsb1sfwgc356xv1vxl8yq65wbbshmawpagk555y0pzbpb";
-+      sha256 = "08dkvcmxa869pk6qdpsvljy16lb1kj94cgr4w9bhg93gx3m642v6";
-       type = "gem";
-     };
--    version = "3.5.3";
-+    version = "3.6.0";
-   };
-   kubeclient = {
-     dependencies = ["http" "jsonpath" "recursive-open-struct" "rest-client"];
-@@ -300,10 +300,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "07lq26b86giy3ha3fhrywk9r1ajhc2pm2mzj657jnpnbj1i6g17a";
-+      sha256 = "1gkslxvkhh44s21rbjvka3zsvfxxrf5pcl6f75rv2vyrzzbgis7i";
-       type = "gem";
-     };
--    version = "5.22.3";
-+    version = "5.23.1";
-   };
-   multi_json = {
-     groups = ["default"];
+Update to latest version: https://github.com/latex-lsp/texlab/releases/tag/v5.16.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314727
+base-commit: 95e87a98d572b8eba2bb5e98d892a730a665b67f

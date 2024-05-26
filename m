@@ -1,44 +1,49 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scikit-fmm: fix build on Python 3.12+
-Date: Sun, 26 May 2024 03:32:21 +0000
-Message-ID: <314704.c2132048897@nixpkgs.nixlore.dev>
-In-Reply-To: <314704@nixpkgs.nixlore.dev>
-References: <314704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.latex2pydata: init at 0.2.0
+Date: Sun, 26 May 2024 03:33:08 +0000
+Message-ID: <314745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314704#issuecomment-2132048897
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314745
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `fipy` failures appear unrelated:
+## Description of changes
 
-```console
-error: builder for '/nix/store/kwxjkl0851p161y9h5i6v89n7kaivhc5-python3.12-fipy-3.4.4.drv' failed with exit code 1;
-       last 10 log lines:
-       >     return get_versions()["version"]
-       >            ^^^^^^^^^^^^^^
-       >   File "/build/source/versioneer.py", line 1412, in get_versions
-       >     cfg = get_config_from_root(root)
-       >           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-       >   File "/build/source/versioneer.py", line 342, in get_config_from_root
-       >     parser = configparser.SafeConfigParser()
-       >              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       > AttributeError: module 'configparser' has no attribute 'SafeConfigParser'. Did you mean: 'RawConfigParser'?
-       > /nix/store/awyrbj9n0di7b7dx1w7w98iyk4i3k9pn-stdenv-linux/setup: line 1579: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/kwxjkl0851p161y9h5i6v89n7kaivhc5-python3.12-fipy-3.4.4.drv'.
-error: builder for '/nix/store/c3pgkryarhdxg4lvrxc9g3wb604dhjbr-python3.11-fipy-3.4.4.drv' failed with exit code 1;
-       last 10 log lines:
-       >        2.2          2.5       ]
-       >
-       >
-       > ----------------------------------------------------------------------
-       > Ran 361 tests in 12.245s
-       >
-       > FAILED (failures=1)
-       > !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-       > Skipped 83 doctest examples because the `tvtk` package cannot be imported
-       > !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-       For full logs, run 'nix log /nix/store/c3pgkryarhdxg4lvrxc9g3wb604dhjbr-python3.11-fipy-3.4.4.drv'.
-```
+Add [latex2pydata](https://github.com/gpoore/latex2pydata), which allows [LaTeX](https://www.latex-project.org/) to save data to file using [Python literal syntax](https://docs.python.org/3/reference/lexical_analysis.html#literals), and provides a Python library for loading this data in Python. This is the python library part.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314745
+base-commit: baf1c6e1a4aac1619a77336a3af65552fee3b01f

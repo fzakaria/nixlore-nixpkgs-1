@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] teleport_14: 14.3.0 -> 14.3.20, teleport_13: 13.4.14 -> 13.4.26
-Date: Sun, 26 May 2024 23:52:44 +0000
-Message-ID: <314577.merged.1716767564@nixpkgs.nixlore.dev>
-In-Reply-To: <314577@nixpkgs.nixlore.dev>
-References: <314577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [Backport release-24.05] textlint: repackage with buildNpmPackage
+Date: Sun, 26 May 2024 23:55:39 +0000
+Message-ID: <314719.merged.1716767739@nixpkgs.nixlore.dev>
+In-Reply-To: <314719@nixpkgs.nixlore.dev>
+References: <314719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314577
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314719
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 0c007b36981bdbd69ccf0c7df30a174e63660667.
+Merged into release-24.05 as d41199d0ff881097db52f6baa4f47885e68dff29.

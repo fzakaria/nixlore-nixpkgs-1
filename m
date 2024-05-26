@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unciv: 4.11.13 -> 4.11.16
-Date: Sun, 26 May 2024 23:26:58 +0000
-Message-ID: <314967.patch.54a9521d328d@nixpkgs.nixlore.dev>
-In-Reply-To: <314967@nixpkgs.nixlore.dev>
-References: <314967@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_pythonPackages.shiboken2:_mark_as_broken_on_Python_?= =?utf-8?q?=E2=89=A5_3.12?=
+Date: Sun, 26 May 2024 23:27:18 +0000
+Message-ID: <314968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314967/commits/54a9521d328d9bad8d5d7dcb32b3c72204372ba0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314968
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unciv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+shiboken2 uses distutils, which was removed in Python 3.12. This is the case in the currently packaged [shiboken2 5.15.11](https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v5.15.11-lts-lgpl), as well as in the latest 5.x upstream release [5.15.12](https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v5.15.12-lts-lgpl).
 
-diff --git a/pkgs/by-name/un/unciv/package.nix b/pkgs/by-name/un/unciv/package.nix
-index 7331b78366e7..2b65a9664b59 100644
---- a/pkgs/by-name/un/unciv/package.nix
-+++ b/pkgs/by-name/un/unciv/package.nix
-@@ -27,11 +27,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "unciv";
--  version = "4.11.13";
-+  version = "4.11.16";
- 
-   src = fetchurl {
-     url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
--    hash = "sha256-8XuwG64YUcUOblOdrKI4FxSFzn9xjZPAEz05+7rR1Pk=";
-+    hash = "sha256-hvWXqPT+GeMaBa7so0S1KjsH5fpnbcbEIWsq6KUbFTk=";
-   };
- 
-   dontUnpack = true;
+We can't use the 6.x releases, as those are for shiboken6, not shiboken2.
+
+## Description of changes
+
+- mark pythonPackages.shiboken2 as broken on Python ≥ 3.12
+
+as part of #ZurichZHF
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314968
+base-commit: e0c43a96d20d8604b84f07d016aeb90e2ff0e437

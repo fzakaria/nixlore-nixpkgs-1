@@ -1,17 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libitl: init at 0.1.8
-Date: Sun, 26 May 2024 08:53:25 +0000
-Message-ID: <314794.r2079545705@nixpkgs.nixlore.dev>
-In-Reply-To: <314794@nixpkgs.nixlore.dev>
-References: <314794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-player: 0.18.1 -> 0.18.2
+Date: Sun, 26 May 2024 08:53:44 +0000
+Message-ID: <314625.c2132141688@nixpkgs.nixlore.dev>
+In-Reply-To: <314625@nixpkgs.nixlore.dev>
+References: <314625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314794#pullrequestreview-2079545705
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314625#issuecomment-2132141688
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 314625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Welcome to Nixpkgs.
+  1 package built:
+
+- spotify-player

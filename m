@@ -1,15 +1,15 @@
-From: "biscotty666" <biscotty666@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: segmentation fault 0ad
-Date: Sun, 26 May 2024 13:55:11 +0000
-Message-ID: <312804.c2132232519@nixpkgs.nixlore.dev>
-In-Reply-To: <312804@nixpkgs.nixlore.dev>
-References: <312804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: fix test execution with Cabal >= 3.12
+Date: Sun, 26 May 2024 14:01:21 +0000
+Message-ID: <312859.merged.1716732081@nixpkgs.nixlore.dev>
+In-Reply-To: <312859@nixpkgs.nixlore.dev>
+References: <312859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312804#issuecomment-2132232519
-X-GitHub-Login: biscotty666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312859
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CPU is Intel i7. OS is NixOS.
+Merged into haskell-updates as 120f24202b4a0f0bf6986130ff15eef7c0609f50.

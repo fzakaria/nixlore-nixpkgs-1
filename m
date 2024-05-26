@@ -1,24 +1,17 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: whipper execution fails with ImportError
-Date: Sun, 26 May 2024 12:35:57 +0000
-Message-ID: <312306.c2132205454@nixpkgs.nixlore.dev>
-In-Reply-To: <312306@nixpkgs.nixlore.dev>
-References: <312306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networkd: get rid of *Config attributes in lists
+Date: Sun, 26 May 2024 20:37:11 +0000
+Message-ID: <312472.c2132388937@nixpkgs.nixlore.dev>
+In-Reply-To: <312472@nixpkgs.nixlore.dev>
+References: <312472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312306#issuecomment-2132205454
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312472#issuecomment-2132388937
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix repl
-nix-repl> :lf nixpkgs
-nix-repl> :u legacyPackages.x86_64-linux.whipper.overrideAttrs (old: { nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ legacyPackages.x86_64-linux.wrapGAppsHook ]; dontWrapGApps = true; makeWrapperArgs = old.makeWrapperArgs ++ [ "\${gappsWrapperArgs[@]}" ]; })
-[nix-shell:~]$ whipper
-usage: whipper [-R] [-v] [-h] [-e {never,failure,success,always}] [-c DRIVE_AUTO_CLOSE]
+@ElvishJerricco for systemd.network, the structure has pretty much always been a direct mapping to how the .ini files look like, no? (Sure, with a few modifications such as using lists for sections that can appear multiple times).
 
-<rest omitted for brevity>
-```
-Also no double-wrapping.
+I don't expect much to happen there given what the options are for. Also, I don't know anyone who likes the way this is currently structured and the usually recommended "workaround" is using "extraConfig" which is IMHO worse since it doesn't have any eval-time validation, so I'd strongly prefer my solution over the current state.

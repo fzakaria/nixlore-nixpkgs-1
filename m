@@ -1,21 +1,18 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: add option maxCpuCores to limit cpu-usage per backup-job
-Date: Sun, 26 May 2024 12:48:02 +0000
-Message-ID: <314668.c2132208897@nixpkgs.nixlore.dev>
-In-Reply-To: <314668@nixpkgs.nixlore.dev>
-References: <314668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.import-expression: 1.1.4 -> 1.1.5
+Date: Sun, 26 May 2024 12:48:29 +0000
+Message-ID: <314735.c2132209026@nixpkgs.nixlore.dev>
+In-Reply-To: <314735@nixpkgs.nixlore.dev>
+References: <314735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314668#issuecomment-2132208897
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314735#issuecomment-2132209026
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had another look - we can't use rcloneConfig here - as it uses `rcloneAttrToConf`:
+Thanks for the PR, if you wouldn't mind, could you update the `nativeBuildInputs` and `propagatedBuildInputs` field names to `build-system` and `dependencies` respectively, the Python wrapper was recently updated to have clearer naming on where deps go.
 
-https://github.com/NixOS/nixpkgs/blob/6d0a40666f1d2db434d270925de91de72bb20003/nixos/modules/services/backup/restic.nix#L315
-
-which prefixes the environment-variables - so maybe it's still the best option or add customEnvironement option?
-
-I know that I could do `systemd.services."restic-backups-${name}".environment` but that's more a hack for me.
+https://nixos.org/manual/nixpkgs/unstable/#buildpythonpackage-function
+https://github.com/NixOS/nixpkgs/pull/271597

@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] font-manager: 0.8.8 -> 0.8.9
-Date: Sun, 26 May 2024 14:03:10 +0000
-Message-ID: <314605.r2079639061@nixpkgs.nixlore.dev>
-In-Reply-To: <314605@nixpkgs.nixlore.dev>
-References: <314605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox-sandbox-shell: replace pkgsStatic with useMusl
+Date: Sun, 26 May 2024 14:07:20 +0000
+Message-ID: <314845.c2132236289@nixpkgs.nixlore.dev>
+In-Reply-To: <314845@nixpkgs.nixlore.dev>
+References: <314845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314605#pullrequestreview-2079639061
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314845#issuecomment-2132236289
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Great timing. I had a strange eval failure (for `./outpaths.nix`) in #303849, which did involve recursing into busybox-sandbox-shell and then pkgsStatic. Cherry-picking your commit from here, I can finally eval my branch - at least locally, let's see what ofborg does with it.

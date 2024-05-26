@@ -1,17 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mini-calc: 3.0.1 -> 3.1.0
-Date: Sun, 26 May 2024 18:56:45 +0000
-Message-ID: <314862.r2079771084@nixpkgs.nixlore.dev>
-In-Reply-To: <314862@nixpkgs.nixlore.dev>
-References: <314862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] ledfx: 2.0.96 -> 2.0.99, fix build
+Date: Sun, 26 May 2024 18:59:54 +0000
+Message-ID: <314919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314862#pullrequestreview-2079771084
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314919
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #314408.
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314919
+base-commit: 0404741d978bdd3e1d77ac682f3a961000bc8065

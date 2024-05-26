@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] angie: add withAcme option
-Date: Sat, 25 May 2024 21:41:26 +0000
-Message-ID: <299546.r2079181531@nixpkgs.nixlore.dev>
-In-Reply-To: <299546@nixpkgs.nixlore.dev>
-References: <299546@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 06:37:31 +0000
+Message-ID: <299546.rc1615036662@nixpkgs.nixlore.dev>
+In-Reply-To: <299546.rc1614900859@nixpkgs.nixlore.dev>
+References: <299546@nixpkgs.nixlore.dev> <299546.rc1614900859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299546#pullrequestreview-2079181531
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299546#discussion_r1615036662
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
+> @@ -3,21 +3,25 @@
+> [...]
+> +    hash = "sha256-pSBy+Gv3rSa0WqQOxLHM0V03/vLqvOYBGxrjY9qsBfQ=";
+>    };
+>  
+> -  configureFlags = lib.optional withQuic [
+> +  configureFlags = lib.optionals withAcme [
+> +    "--with-http_acme_module"
+> +    "--http-acme-client-path=/var/lib/nginx/acme"
+> +  ] ++ lib.optional withQuic [
+
+Isn't it recommended to specify `lib.optional` when there is one parameter, and `lib.optionals` when there are several?

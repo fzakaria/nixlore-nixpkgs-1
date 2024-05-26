@@ -1,24 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gettext, texinfo: Remove spurious xz
-Date: Sun, 26 May 2024 11:52:11 +0000
-Message-ID: <314670.rc1615172350@nixpkgs.nixlore.dev>
-In-Reply-To: <314670.rc1615162411@nixpkgs.nixlore.dev>
-References: <314670@nixpkgs.nixlore.dev> <314670.rc1615162411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teleport_15: 15.2.2 -> 15.3.7, teleport_14: 14.3.0 -> 14.3.20, teleport_13: remove
+Date: Sun, 26 May 2024 11:52:17 +0000
+Message-ID: <314573.c2132191598@nixpkgs.nixlore.dev>
+In-Reply-To: <314573@nixpkgs.nixlore.dev>
+References: <314573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314670#discussion_r1615172350
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314573#issuecomment-2132191598
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-> @@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
->    strictDeps = true;
->    nativeBuildInputs = [
->      xz
-> -    xz.bin
-> +    (lib.getBin xz)
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. `passthru.tests` pass.
 
-Similar to the other `xz.bin` this seems to have been introduced as part of #7701 in 2014:
-https://github.com/NixOS/nixpkgs/commit/4dccb224c584194e964b5fbef5fe2cee28c57803#diff-a05908b6eefb0d3630d5d06934fbfb4f0294382eeefef4438d9facb44a5bc291
+*However* if you're not certain that 13.x has 6 months more support planned, I'd suggest that now is the time to remove it, and we'll try backporting that removal to 24.05 so we don't have to support it until November.

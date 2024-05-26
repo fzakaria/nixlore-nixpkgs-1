@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] semeru-bin: init at 21, update sources
-Date: Sun, 26 May 2024 22:13:41 +0000
-Message-ID: <314378.merged.1716761621@nixpkgs.nixlore.dev>
-In-Reply-To: <314378@nixpkgs.nixlore.dev>
-References: <314378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: remove myself from "code ownership" and 2.3 maintenance
+Date: Sun, 26 May 2024 22:29:21 +0000
+Message-ID: <314065.c2132415734@nixpkgs.nixlore.dev>
+In-Reply-To: <314065@nixpkgs.nixlore.dev>
+References: <314065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314378
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314065#issuecomment-2132415734
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea7468d365a46559b32439b9335c69c1bea9aafe.
+Is it documented somewhere what needs to be done to maintain the Nix package in Nixpkgs? I consider taking it.

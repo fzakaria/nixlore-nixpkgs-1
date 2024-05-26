@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] autocorrect: 2.9.0 -> 2.11.1
-Date: Mon, 20 May 2024 09:55:47 +0000
-Message-ID: <283761.c2120101320@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 11:43:29 +0000
+Message-ID: <283761.c2132189360@nixpkgs.nixlore.dev>
 In-Reply-To: <283761@nixpkgs.nixlore.dev>
 References: <283761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283761#issuecomment-2120101320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283761#issuecomment-2132189360
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for autocorrect is: A linter and formatter for help you improve
 
 meta.homepage for autocorrect is: https://huacnlee.github.io/autocorrect
 
-meta.changelog for autocorrect is: https://github.com/huacnlee/autocorrect/releases/tag/v2.9.3
+meta.changelog for autocorrect is: https://github.com/huacnlee/autocorrect/releases/tag/v2.10.0
 
 ###### Updates performed
 - Ran passthru.UpdateScript
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/huacnlee/autocorrect/releases/tag/v2.9.3)
+- [Release on GitHub](https://github.com/huacnlee/autocorrect/releases/tag/v2.10.0)
 
-- [Compare changes on GitHub](https://github.com/huacnlee/autocorrect/compare/v2.9.0...v2.9.3)
+- [Compare changes on GitHub](https://github.com/huacnlee/autocorrect/compare/v2.9.0...v2.10.0)
 
 ###### Impact
 
@@ -37,8 +37,8 @@ meta.changelog for autocorrect is: https://github.com/huacnlee/autocorrect/relea
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.9.3 with grep in /nix/store/02rnq8vcawx478bzrp8fr79kjazws50v-autocorrect-2.9.3
-- found 2.9.3 in filename of file in /nix/store/02rnq8vcawx478bzrp8fr79kjazws50v-autocorrect-2.9.3
+- found 2.10.0 with grep in /nix/store/78wy1d45gpw9mqw7hjdxqfr9cgjkqz6y-autocorrect-2.10.0
+- found 2.10.0 in filename of file in /nix/store/78wy1d45gpw9mqw7hjdxqfr9cgjkqz6y-autocorrect-2.10.0
 
 ---
 
@@ -57,7 +57,7 @@ autocorrect
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/02rnq8vcawx478bzrp8fr79kjazws50v-autocorrect-2.9.3 \
+nix-store -r /nix/store/78wy1d45gpw9mqw7hjdxqfr9cgjkqz6y-autocorrect-2.10.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -69,16 +69,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A autocorrect https://github.com/r-ryantm/nixpkgs/archive/0eeb4940c23d99f1d8eebe29b56c9cc514e378f0.tar.gz
+nix-build -A autocorrect https://github.com/r-ryantm/nixpkgs/archive/ef097d88239fbabc056eed2f69754220280527b9.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/0eeb4940c23d99f1d8eebe29b56c9cc514e378f0#autocorrect
+nix build github:r-ryantm/nixpkgs/ef097d88239fbabc056eed2f69754220280527b9#autocorrect
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/02rnq8vcawx478bzrp8fr79kjazws50v-autocorrect-2.9.3
-ls -la /nix/store/02rnq8vcawx478bzrp8fr79kjazws50v-autocorrect-2.9.3/bin
+ls -la /nix/store/78wy1d45gpw9mqw7hjdxqfr9cgjkqz6y-autocorrect-2.10.0
+ls -la /nix/store/78wy1d45gpw9mqw7hjdxqfr9cgjkqz6y-autocorrect-2.10.0/bin
 ```
 ---
 

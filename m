@@ -1,45 +1,20 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ustreamer: enable v4p (video passthrough)
-Date: Sun, 26 May 2024 19:27:46 +0000
-Message-ID: <314924.patch.50f266fc9cfe@nixpkgs.nixlore.dev>
-In-Reply-To: <314924@nixpkgs.nixlore.dev>
-References: <314924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] haskell.compiler.ghc9{6,8}: fix elfutils splicing
+Date: Sun, 26 May 2024 19:29:37 +0000
+Message-ID: <314925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314924/commits/50f266fc9cfe760d8f0f178402444b54f2d2df1b
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314925
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/ustreamer/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #305394.
 
-diff --git a/pkgs/applications/video/ustreamer/default.nix b/pkgs/applications/video/ustreamer/default.nix
-index 294e250f7c8e..14773f254b79 100644
---- a/pkgs/applications/video/ustreamer/default.nix
-+++ b/pkgs/applications/video/ustreamer/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, libbsd, libevent, libjpeg }:
-+{ lib, stdenv, fetchFromGitHub, libbsd, libevent, libjpeg, libdrm, pkg-config }:
- 
- stdenv.mkDerivation rec {
-   pname = "ustreamer";
-@@ -11,9 +11,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-pTfct+nki1t7ltCUnxSyOkDocSr2pkoqOldkECtNfDU=";
-   };
- 
--  buildInputs = [ libbsd libevent libjpeg ];
-+  buildInputs = [ libbsd libevent libjpeg libdrm ];
- 
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+    "WITH_V4P=1"
-+  ];
- 
-   enableParallelBuilding = true;
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314925
+base-commit: 0404741d978bdd3e1d77ac682f3a961000bc8065

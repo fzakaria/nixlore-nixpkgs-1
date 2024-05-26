@@ -1,75 +1,41 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] glibcCross: fix compiler variables in libgcc
-Date: Sun, 26 May 2024 19:09:39 +0000
-Message-ID: <314920.patch.97d9c0eae60c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] gcc: do not reset ld flags when setting dynamic linker
+Date: Sun, 26 May 2024 19:09:40 +0000
+Message-ID: <314920.patch.c040cc9c5e06@nixpkgs.nixlore.dev>
 In-Reply-To: <314920@nixpkgs.nixlore.dev>
 References: <314920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920/commits/97d9c0eae60ca93cc2e5e46a978d75fcd7ec4352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920/commits/c040cc9c5e06c89c23513517009d0adbffc98cee
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-C/C++ toolchain variables use absolute paths now, so no need to add
-workarounds for these in libgcc.
+This change supresses error when
+$bintools/nix-support/libc-ldflags-before file does not exist and also
+avoids resetting ld flags when setting dynamic linker (this seems to be
+the correct behavior and doesn’t look like it breaks anything else).
 ---
- .../libraries/gcc/libgcc/default.nix          | 31 +++----------------
- 1 file changed, 4 insertions(+), 27 deletions(-)
+ pkgs/development/compilers/gcc/common/builder.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gcc/libgcc/default.nix b/pkgs/development/libraries/gcc/libgcc/default.nix
-index 600ca69f46d0..34c805755b7e 100644
---- a/pkgs/development/libraries/gcc/libgcc/default.nix
-+++ b/pkgs/development/libraries/gcc/libgcc/default.nix
-@@ -57,22 +57,16 @@ in stdenv.mkDerivation (finalAttrs: {
-     cd "$buildRoot/gcc"
-     (
-       # We "shift" the tools over to fake platforms perspective from the previous stage.
--      export AS_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$AS_FOR_BUILD
--      export CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CC_FOR_BUILD
--      export CPP_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CPP_FOR_BUILD
--      export CXX_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CXX_FOR_BUILD
--      export LD_FOR_BUILD=${buildPackages.stdenv.cc.bintools}/bin/$LD_FOR_BUILD
--
-       export AS=$AS_FOR_BUILD
-       export CC=$CC_FOR_BUILD
-       export CPP=$CPP_FOR_BUILD
-       export CXX=$CXX_FOR_BUILD
-       export LD=$LD_FOR_BUILD
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+index 9a254ef59c02..854f27bdd901 100644
+--- a/pkgs/development/compilers/gcc/common/builder.nix
++++ b/pkgs/development/compilers/gcc/common/builder.nix
+@@ -63,9 +63,12 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
+             if [[ -e "''${!curBintools}/nix-support/orig-libc" ]]; then
+                 # Figure out what extra flags when linking to pass to the gcc
+                 # compilers being generated to make sure that they use our libc.
+-                extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags") $(< "''${!curBintools}/nix-support/libc-ldflags-before" || true))
++                extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags"))
++                if [ -e "''${!curBintools}/nix-support/libc-ldflags-before" ]; then
++                    extraLDFlags+=($(< "''${!curBintools}/nix-support/libc-ldflags-before"))
++                fi
+                 if [ -e ''${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
+-                    extraLDFlags=-dynamic-linker=$(< ''${!curBintools}/nix-support/dynamic-linker)
++                    extraLDFlags+=(-dynamic-linker=$(< ''${!curBintools}/nix-support/dynamic-linker))
+                 fi
  
--      export AS_FOR_TARGET=${stdenv.cc}/bin/$AS
--      export CC_FOR_TARGET=${stdenv.cc}/bin/$CC
--      export CPP_FOR_TARGET=${stdenv.cc}/bin/$CPP
--      export LD_FOR_TARGET=${stdenv.cc.bintools}/bin/$LD
-+      export AS_FOR_TARGET=$AS
-+      export CC_FOR_TARGET=$CC
-+      export CPP_FOR_TARGET=$CPP
-+      export LD_FOR_TARGET=$LD
- 
-       # We define GENERATOR_FILE so nothing bothers looking for GNU GMP.
-       export NIX_CFLAGS_COMPILE_FOR_BUILD+=' -DGENERATOR_FILE=1'
-@@ -104,23 +98,6 @@ in stdenv.mkDerivation (finalAttrs: {
-     cd "$buildRoot/gcc/${stdenv.hostPlatform.config}/libgcc"
-     configureScript=$sourceRoot/configure
-     chmod +x "$configureScript"
--
--    export AS_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$AS_FOR_BUILD
--    export CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CC_FOR_BUILD
--    export CPP_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CPP_FOR_BUILD
--    export CXX_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CXX_FOR_BUILD
--    export LD_FOR_BUILD=${buildPackages.stdenv.cc.bintools}/bin/$LD_FOR_BUILD
--
--    export AS=${stdenv.cc}/bin/$AS
--    export CC=${stdenv.cc}/bin/$CC
--    export CPP=${stdenv.cc}/bin/$CPP
--    export CXX=${stdenv.cc}/bin/$CXX
--    export LD=${stdenv.cc.bintools}/bin/$LD
--
--    export AS_FOR_TARGET=${stdenv.cc}/bin/$AS_FOR_TARGET
--    export CC_FOR_TARGET=${stdenv.cc}/bin/$CC_FOR_TARGET
--    export CPP_FOR_TARGET=${stdenv.cc}/bin/$CPP_FOR_TARGET
--    export LD_FOR_TARGET=${stdenv.cc.bintools}/bin/$LD_FOR_TARGET
-   '';
- 
-   configurePlatforms = [ "build" "host" ];
+                 # The path to the Libc binaries such as `crti.o'.

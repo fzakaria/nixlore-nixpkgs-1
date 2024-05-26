@@ -1,32 +1,20 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: remove AndersonTorres from maintainers
-Date: Sun, 26 May 2024 02:30:18 +0000
-Message-ID: <314733.patch.a528cc04a44e@nixpkgs.nixlore.dev>
-In-Reply-To: <314733@nixpkgs.nixlore.dev>
-References: <314733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] palemoon-bin: remove AndersonTorres from maintainers
+Date: Sun, 26 May 2024 02:30:29 +0000
+Message-ID: <314734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314733/commits/a528cc04a44e2d33f9a50987181d1d4e5df1ab7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314734
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1d775406786360f74d49ff7d972d3a6d00f86231)
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314714.
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 3ffc1df51ac1..c32bfb559133 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -215,7 +215,7 @@ stdenv.mkDerivation (finalAttrs: {
-         # TODO free, redistributable? Has strict limitations on what modifications may be done & shipped by packagers
-       }
-     ];
--    maintainers = with maintainers; [ AndersonTorres OPNA2608 ];
-+    maintainers = with maintainers; [ OPNA2608 ];
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     mainProgram = "palemoon";
-     platforms = [ "x86_64-linux" ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314734
+base-commit: 7d850e3ae2f95434c8c6e3a9b94fe2d46092db84

@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlr-layout-ui: 1.6.10 -> 1.6.11
-Date: Sun, 26 May 2024 08:34:00 +0000
-Message-ID: <314795.patch.cdcccd94adf6@nixpkgs.nixlore.dev>
-In-Reply-To: <314795@nixpkgs.nixlore.dev>
-References: <314795@nixpkgs.nixlore.dev>
+Subject: Package request: fiware-orion
+Date: Sun, 26 May 2024 08:34:32 +0000
+Message-ID: <314796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314795/commits/cdcccd94adf673122a425020abf895e1cdfec6be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314796
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wlr-layout-ui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/wl/wlr-layout-ui/package.nix b/pkgs/by-name/wl/wlr-layout-ui/package.nix
-index efa72ee133d9..3d68538c16dc 100644
---- a/pkgs/by-name/wl/wlr-layout-ui/package.nix
-+++ b/pkgs/by-name/wl/wlr-layout-ui/package.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "wlr-layout-ui";
--  version = "1.6.10";
-+  version = "1.6.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fdev31";
-     repo = "wlr-layout-ui";
-     rev = "refs/tags/${version}";
--    hash = "sha256-UM1p5b5+xJY6BgPUMXjluIC9zQxe388+gBWTbNQPWYQ=";
-+    hash = "sha256-aM8KV3jzim14lBVvn/AqUsfoRWrnKtRJeFSX1Thrq3M=";
-   };
- 
-   postPatch = ''
+The Orion Context Broker is an implementation of the Publish/Subscribe Context Broker GE, providing an [NGSI interface](https://github.com/telefonicaid/fiware-orion/blob/master/doc/manuals/orion-api.md). Using this interface, clients can do several operations:
+
+Query context information. The Orion Context Broker stores context information updated from applications, so queries are resolved based on that information. Context information consists on entities (e.g. a car) and their attributes (e.g. the speed or location of the car).
+Update context information, e.g. send updates of temperature
+Get notified when changes on context information take place (e.g. the temperature has changed)
+Register context provider applications, e.g. the provider for the temperature sensor within a room
+
+**Metadata**
+
+* homepage URL: https://fiware-orion.readthedocs.io/en/master/
+* source URL: https://github.com/telefonicaid/fiware-orion
+* license: agpl3
+* platforms: unix, linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314796

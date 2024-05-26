@@ -1,30 +1,30 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.geodatasets: init at 2023.12.0
-Date: Sun, 26 May 2024 10:09:01 +0000
-Message-ID: <314813.patch.2d11dc2db17f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.libpysal: init at 4.10
+Date: Sun, 26 May 2024 10:09:02 +0000
+Message-ID: <314813.patch.3d81ae8a42c8@nixpkgs.nixlore.dev>
 In-Reply-To: <314813@nixpkgs.nixlore.dev>
 References: <314813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314813/commits/2d11dc2db17f3a96dd6214d9b1f1abe0b5c18740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314813/commits/3d81ae8a42c8a31615c47de75bc36e2d2256c124
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 535a575606cd8d5046acd35c44881df17da997fd)
+(cherry picked from commit 55f48eac29753447808f0fcffb4a18193225a7bb)
 ---
- .../python-modules/geodatasets/default.nix    | 54 +++++++++++++++++++
+ .../python-modules/libpysal/default.nix       | 86 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/geodatasets/default.nix
+ 2 files changed, 88 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libpysal/default.nix
 
-diff --git a/pkgs/development/python-modules/geodatasets/default.nix b/pkgs/development/python-modules/geodatasets/default.nix
+diff --git a/pkgs/development/python-modules/libpysal/default.nix b/pkgs/development/python-modules/libpysal/default.nix
 new file mode 100644
-index 000000000000..306c152dffa9
+index 000000000000..af52f048cb96
 --- /dev/null
-+++ b/pkgs/development/python-modules/geodatasets/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/libpysal/default.nix
+@@ -0,0 +1,86 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,32 +32,52 @@ index 000000000000..306c152dffa9
 +  pytestCheckHook,
 +  pythonOlder,
 +
++  beautifulsoup4,
++  fiona,
++  geodatasets,
 +  geopandas,
-+  pooch,
-+  pyogrio,
++  numpy,
++  packaging,
++  pandas,
++  platformdirs,
++  requests,
++  scikit-learn,
++  scipy,
 +  setuptools-scm,
++  shapely,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "geodatasets";
-+  version = "2023.12.0";
++  pname = "libpysal";
++  version = "4.10";
 +  pyproject = true;
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
 +
 +  src = fetchFromGitHub {
-+    owner = "geopandas";
-+    repo = "geodatasets";
-+    rev = version;
-+    hash = "sha256-yecAky3lCKcSgW4kkYTBNnyKyIWnGSBL600wVgGN8CE=";
++    owner = "pysal";
++    repo = "libpysal";
++    rev = "v${version}";
++    hash = "sha256-jzSkIFSIXc039KR4fS1HOI/Rj0mHwbArn2hD+zfAZDg=";
 +  };
 +
 +  build-system = [ setuptools-scm ];
 +
-+  propagatedBuildInputs = [ pooch ];
++  propagatedBuildInputs = [
++    beautifulsoup4
++    fiona
++    geopandas
++    numpy
++    packaging
++    pandas
++    platformdirs
++    requests
++    scikit-learn
++    scipy
++    shapely
++  ];
 +
 +  nativeCheckInputs = [
-+    geopandas
-+    pyogrio
++    geodatasets
 +    pytestCheckHook
 +  ];
 +
@@ -65,30 +85,42 @@ index 000000000000..306c152dffa9
 +    export HOME=$TMPDIR
 +  '';
 +
-+  pytestFlagsArray = [
-+    # disable tests which require network access
-+    "-m 'not request'"
++  # requires network access
++  disabledTestPaths = [
++    "libpysal/cg/tests/test_geoJSON.py"
++    "libpysal/examples/tests/test_available.py"
++    "libpysal/graph/tests/test_base.py"
++    "libpysal/graph/tests/test_builders.py"
++    "libpysal/graph/tests/test_contiguity.py"
++    "libpysal/graph/tests/test_kernel.py"
++    "libpysal/graph/tests/test_matching.py"
++    "libpysal/graph/tests/test_plotting.py"
++    "libpysal/graph/tests/test_triangulation.py"
++    "libpysal/graph/tests/test_utils.py"
++    "libpysal/graph/tests/test_set_ops.py"
++    "libpysal/weights/tests/test_contiguity.py"
++    "libpysal/weights/tests/test_util.py"
 +  ];
 +
-+  pythonImportsCheck = [ "geodatasets" ];
++  pythonImportsCheck = [ "libpysal" ];
 +
 +  meta = {
-+    description = "Spatial data examples";
-+    homepage = "https://geodatasets.readthedocs.io/";
++    description = "A library of spatial analysis functions";
++    homepage = "https://pysal.org/libpysal/";
 +    license = lib.licenses.bsd3;
 +    maintainers = lib.teams.geospatial.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd39738c8d42..a9700344dd91 100644
+index a9700344dd91..520e779ab990 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4709,6 +4709,8 @@ self: super: with self; {
+@@ -6690,6 +6690,8 @@ self: super: with self; {
  
-   geocoder = callPackage ../development/python-modules/geocoder { };
+   libpyfoscam = callPackage ../development/python-modules/libpyfoscam { };
  
-+  geodatasets = callPackage ../development/python-modules/geodatasets { };
++  libpysal = callPackage ../development/python-modules/libpysal { };
 +
-   geographiclib = callPackage ../development/python-modules/geographiclib { };
+   libpyvivotek = callPackage ../development/python-modules/libpyvivotek { };
  
-   geoip2 = callPackage ../development/python-modules/geoip2 { };
+   libpwquality = lib.pipe pkgs.libpwquality [

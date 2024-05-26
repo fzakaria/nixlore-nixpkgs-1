@@ -1,27 +1,27 @@
-From: "j0lol" <j0lol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] notesnook: 2.6.1 -> 3.0.6
-Date: Sun, 26 May 2024 09:25:42 +0000
-Message-ID: <314730.c2132150736@nixpkgs.nixlore.dev>
-In-Reply-To: <314730@nixpkgs.nixlore.dev>
-References: <314730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spectacle: use minimal opencv
+Date: Sun, 26 May 2024 09:25:52 +0000
+Message-ID: <314691.rc1615141184@nixpkgs.nixlore.dev>
+In-Reply-To: <314691.rc1615028768@nixpkgs.nixlore.dev>
+References: <314691@nixpkgs.nixlore.dev> <314691.rc1615028768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314730#issuecomment-2132150736
-X-GitHub-Login: j0lol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314691#discussion_r1615141184
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue on darwin aarch64: 
-```
-error: builder for '/nix/store/9wjmrz9nfmnjn4k9lhcvpxsiwwkfyaam-notesnook-3.0.6.drv' failed with exit code 1;
-       last 4 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/afwks9bv2y2fik98a62bb68j8jbhv3bs-notesnook_mac_arm64.dmg
-       > error: only HFS file systems are supported.
-       > do not know how to unpack source archive /nix/store/afwks9bv2y2fik98a62bb68j8jbhv3bs-notesnook_mac_arm64.dmg
-       For full logs, run 'nix log /nix/store/9wjmrz9nfmnjn4k9lhcvpxsiwwkfyaam-notesnook-3.0.6.drv'.
-```
+> diff --git a/pkgs/kde/gear/spectacle/default.nix b/pkgs/kde/gear/spectacle/default.nix
+> @@ -7,6 +7,13 @@
+> [...]
+>  
+> -  extraBuildInputs = [qtwayland qtmultimedia opencv];
+> +  extraBuildInputs = [
+> +    qtwayland
+> +    qtmultimedia
+> +    # https://invent.kde.org/graphics/spectacle/-/blob/master/CMakeLists.txt?ref_type=heads#L83
+> +    ((opencv.override { runAccuracyTests = false; }).overrideAttrs ({ cmakeFlags, ... }: {
+> +      cmakeFlags = cmakeFlags ++ [ "-DBUILD_LIST=core,imgproc" ];
 
-DMG looks fine?
-![image](https://github.com/NixOS/nixpkgs/assets/24716467/d8c4348d-43b9-4645-bbe9-32c75dadfd20)
+That's a good idea. Then also the override will be more minimal.

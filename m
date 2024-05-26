@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] adguard-exporter: init at 0-unstable-2020-11-07, add service
-Date: Sun, 26 May 2024 13:05:02 +0000
-Message-ID: <314291.r2078905809@nixpkgs.nixlore.dev>
-In-Reply-To: <314291@nixpkgs.nixlore.dev>
-References: <314291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] hyprland: 0.40.0-unstable-2024-05-12 -> 0.40.0-unstable-2024-05-05, hyprwayland-scanner: 0.3.8 -> 0.3.4
+Date: Sun, 26 May 2024 13:33:34 +0000
+Message-ID: <314522.c2132226188@nixpkgs.nixlore.dev>
+In-Reply-To: <314522@nixpkgs.nixlore.dev>
+References: <314522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314291#pullrequestreview-2078905809
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314522#issuecomment-2132226188
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can add a test here: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/prometheus-exporters.nix
+Why the downgrade?

@@ -1,48 +1,39 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] gcc: set CFLAGS/CXXFLAGS/LDFLAGS for host platform
-Date: Sun, 26 May 2024 19:09:41 +0000
-Message-ID: <314920.patch.43bfbc9b272d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] musl: avoid $CC reference in wrappers
+Date: Sun, 26 May 2024 19:09:42 +0000
+Message-ID: <314920.patch.055e8b4165f8@nixpkgs.nixlore.dev>
 In-Reply-To: <314920@nixpkgs.nixlore.dev>
 References: <314920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920/commits/43bfbc9b272d87979ab5c973644bc0c905eb8f40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920/commits/055e8b4165f89ffbb59850886cc848adadea6976
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discovered by accident when building without strip program that we
-actually need these variables to avoid building GCC with debug
-information (these variables default to `-g -O2`).
-
-Note that GCC 5 has been removed from Nixpkgs in 20.03 release (see
-nixos/doc/manual/release-notes/rl-2003.section.md).
 ---
- pkgs/development/compilers/gcc/common/builder.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/musl/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
-index 854f27bdd901..ba897d01a6c4 100644
---- a/pkgs/development/compilers/gcc/common/builder.nix
-+++ b/pkgs/development/compilers/gcc/common/builder.nix
-@@ -156,16 +156,15 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
-             "NATIVE_SYSTEM_HEADER_DIR=$NIX_FIXINC_DUMMY"
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index eb2487936647..ece709c3bdbd 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -89,6 +89,16 @@ stdenv.mkDerivation rec {
+     "--syslibdir=${placeholder "out"}/lib"
+   ];
  
-             "LDFLAGS_FOR_BUILD=$EXTRA_LDFLAGS_FOR_BUILD"
--            #"LDFLAGS=$EXTRA_LDFLAGS"
-+            "LDFLAGS=$EXTRA_LDFLAGS"
-             "LDFLAGS_FOR_TARGET=$EXTRA_LDFLAGS_FOR_TARGET"
++  # Set variables that affect the path used by musl-gcc and musl-clang wrappers.
++  # If $CC ends with gcc, WRAPCC_GCC is set to $CC. Same for clang. Note that
++  # musl-gcc wrapper uses REALGCC environment variable at runtime if it is set.
++  # We want to avoid reference to the $CC, so we force the default values when
++  # building (see Makefile).
++  makeFlags = [
++    "WRAPCC_GCC=gcc"
++    "WRAPCC_CLANG=clang"
++  ];
++
+   outputs = [ "out" "bin" "dev" ];
  
-             "CFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
-             "CXXFLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
-             "FLAGS_FOR_BUILD=$EXTRA_FLAGS_FOR_BUILD $EXTRA_LDFLAGS_FOR_BUILD"
- 
--            # It seems there is a bug in GCC 5
--            #"CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
--            #"CXXFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
-+            "CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
-+            "CXXFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
- 
-             "CFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-             "CXXFLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
+   dontDisableStatic = true;

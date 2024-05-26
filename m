@@ -1,97 +1,65 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/traefik: Replace custom config format handling with `pkgs.formats`
-Date: Sun, 26 May 2024 20:00:35 +0000
-Message-ID: <314933.patch.7a2e88f7c13c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/ncdns: Replace custom config format handling with `pkgs.formats.toml`
+Date: Sun, 26 May 2024 20:00:36 +0000
+Message-ID: <314933.patch.adaee656c26f@nixpkgs.nixlore.dev>
 In-Reply-To: <314933@nixpkgs.nixlore.dev>
 References: <314933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314933/commits/7a2e88f7c13ca9043d6ee1606f7d3239dde8d76b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314933/commits/adaee656c26fcfb6c84f0d9b742b102851b4aa5f
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-servers/traefik.nix  | 50 ++++---------------
- 1 file changed, 10 insertions(+), 40 deletions(-)
+ nixos/modules/services/networking/ncdns.nix | 22 +++------------------
+ 1 file changed, 3 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-index 1a65ce21112e..b02944719275 100644
---- a/nixos/modules/services/web-servers/traefik.nix
-+++ b/nixos/modules/services/web-servers/traefik.nix
-@@ -4,48 +4,18 @@ with lib;
+diff --git a/nixos/modules/services/networking/ncdns.nix b/nixos/modules/services/networking/ncdns.nix
+index 115726381eb7..6de8248bbee8 100644
+--- a/nixos/modules/services/networking/ncdns.nix
++++ b/nixos/modules/services/networking/ncdns.nix
+@@ -6,23 +6,7 @@ let
+   dataDir  = "/var/lib/ncdns";
+   username = "ncdns";
  
- let
-   cfg = config.services.traefik;
--  jsonValue = with types;
--    let
--      valueType = nullOr (oneOf [
--        bool
--        int
--        float
--        str
--        (lazyAttrsOf valueType)
--        (listOf valueType)
--      ]) // {
--        description = "JSON value";
--        emptyValue.value = { };
--      };
--    in valueType;
-+
+-  valueType = with lib.types; oneOf [ int str bool path ]
+-    // { description = "setting type (integer, string, bool or path)"; };
+-
+-  configType = with lib.types; attrsOf (nullOr (either valueType configType))
+-    // { description = ''
+-          ncdns.conf configuration type. The format consists of an
+-          attribute set of settings. Each setting can be either `null`,
+-          a value or an attribute set. The allowed values are integers,
+-          strings, booleans or paths.
+-         '';
+-       };
+-
+-  configFile = pkgs.runCommand "ncdns.conf"
+-    { json = builtins.toJSON cfg.settings;
+-      passAsFile = [ "json" ];
+-    }
+-    "${pkgs.remarshal}/bin/json2toml < $jsonPath > $out";
 +  format = pkgs.formats.toml {};
-+
-   dynamicConfigFile = if cfg.dynamicConfigFile == null then
--    pkgs.runCommand "config.toml" {
--      buildInputs = [ pkgs.remarshal ];
--      preferLocalBuild = true;
--    } ''
--      remarshal -if json -of toml \
--        < ${
--          pkgs.writeText "dynamic_config.json"
--          (builtins.toJSON cfg.dynamicConfigOptions)
--        } \
--        > $out
--    ''
-+    format.generate "config.toml" cfg.dynamicConfigOptions
-   else
-     cfg.dynamicConfigFile;
-+
-   staticConfigFile = if cfg.staticConfigFile == null then
--    pkgs.runCommand "config.toml" {
--      buildInputs = [ pkgs.yj ];
--      preferLocalBuild = true;
--    } ''
--      yj -jt -i \
--        < ${
--          pkgs.writeText "static_config.json" (builtins.toJSON
--            (recursiveUpdate cfg.staticConfigOptions {
--              providers.file.filename = "${dynamicConfigFile}";
--            }))
--        } \
--        > $out
--    ''
-+    format.generate "config.toml" (recursiveUpdate cfg.staticConfigOptions {
-+      providers.file.filename = "${dynamicConfigFile}";
-+    })
-   else
-     cfg.staticConfigFile;
  
-@@ -71,7 +41,7 @@ in {
-       description = ''
-         Static configuration for Traefik.
-       '';
--      type = jsonValue;
-+      type = format.type;
-       default = { entryPoints.http.address = ":80"; };
-       example = {
-         entryPoints.web.address = ":8080";
-@@ -95,7 +65,7 @@ in {
-       description = ''
-         Dynamic configuration for Traefik.
-       '';
--      type = jsonValue;
-+      type = format.type;
-       default = { };
-       example = {
-         http.routers.router1 = {
+   defaultFiles = {
+     public  = "${dataDir}/bit.key";
+@@ -160,7 +144,7 @@ in
+       };
+ 
+       settings = lib.mkOption {
+-        type = configType;
++        type = format.type;
+         default = { };
+         example = lib.literalExpression ''
+           { # enable webserver
+@@ -257,7 +241,7 @@ in
+         User = "ncdns";
+         StateDirectory = "ncdns";
+         Restart = "on-failure";
+-        ExecStart = "${pkgs.ncdns}/bin/ncdns -conf=${configFile}";
++        ExecStart = "${pkgs.ncdns}/bin/ncdns -conf=${format.generate "ncdns.conf" cfg.settings}";
+       };
+ 
+       preStart = lib.optionalString (cfg.dnssec.enable && needsKeygen) ''

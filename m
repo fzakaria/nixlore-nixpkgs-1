@@ -1,27 +1,17 @@
-From: "shard77" <shard77@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] payloadsallthethings: init at 3.0-unstable-2024-01-21
-Date: Sun, 26 May 2024 17:17:56 +0000
-Message-ID: <283621.rc1615270826@nixpkgs.nixlore.dev>
-In-Reply-To: <283621.rc1615254104@nixpkgs.nixlore.dev>
-References: <283621@nixpkgs.nixlore.dev> <283621.rc1615254104@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 19:00:27 +0000
+Message-ID: <283621.r2079771631@nixpkgs.nixlore.dev>
+In-Reply-To: <283621@nixpkgs.nixlore.dev>
+References: <283621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283621#discussion_r1615270826
-X-GitHub-Login: shard77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283621#pullrequestreview-2079771631
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/payloadsallthethings/package.nix b/pkgs/by-name/pa/payloadsallthethings/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    mkdir -p $out/share/payloadsallthethings
-> +    rm CONTRIBUTING.md mkdocs.yml custom.css
-> +    cp -a * $out/share/payloadsallthethings
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "A list of useful payloads and bypass for Web Application Security and Pentest/CTF";
+Approved.
 
-added it @AndersonTorres
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

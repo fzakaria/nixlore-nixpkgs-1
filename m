@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] juju: 3.3.5 -> 3.5.0
-Date: Sun, 26 May 2024 11:04:40 +0000
-Message-ID: <314825.patch.10a7ecf1943d@nixpkgs.nixlore.dev>
-In-Reply-To: <314825@nixpkgs.nixlore.dev>
-References: <314825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imfile: init at 1.1.0
+Date: Sun, 26 May 2024 11:05:37 +0000
+Message-ID: <314821.rc1615161218@nixpkgs.nixlore.dev>
+In-Reply-To: <314821.patch.612f0d422f2b@nixpkgs.nixlore.dev>
+References: <314821@nixpkgs.nixlore.dev> <314821.patch.612f0d422f2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314825/commits/10a7ecf1943d076296484499ac02bef5759277a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314821#discussion_r1615161218
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/juju/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/im/imfile/package.nix b/pkgs/by-name/im/imfile/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    armv7l-linux = fetchurl {
+> +      url = buildUrl version "armv7l";
+> +      hash = "sha256-vYU0kBIWcJ4yfZf7B4hcB43/fObOgGva5RrHO3GRnyo=";
+> +    };
+> +  };
+> +
+> +  host = stdenv.hostPlatform.system;
+> +  src = srcs.${host} or (throw "Unsupported system: ${host}");
 
-diff --git a/pkgs/applications/networking/juju/default.nix b/pkgs/applications/networking/juju/default.nix
-index 8780e74a73e8..34f703b4b134 100644
---- a/pkgs/applications/networking/juju/default.nix
-+++ b/pkgs/applications/networking/juju/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "juju";
--  version = "3.3.5";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "juju";
-     repo = "juju";
-     rev = "v${version}";
--    hash = "sha256-sp4KLRKII1oEmdbCHzs5fbE/68NbKrHE3bxO14byYFk=";
-+    hash = "sha256-35m6e7AWhYnCl+s/i78krYA8As14inI3os8HMBJwCJY=";
-   };
- 
--  vendorHash = "sha256-a50W9V1xxmItHS2DZkkXYEZ7I6aJxDo1+IriOlMPDyw=";
-+  vendorHash = "sha256-4G4GspvNMVbfJJ8MfQtrhp5MRcDw0nhHvdlNdRJgpIM=";
- 
-   subPackages = [
-     "cmd/juju"
+I think `throw` is unnecessary too.
+
+https://github.com/NixOS/nixpkgs/issues/314224#issuecomment-2132048361

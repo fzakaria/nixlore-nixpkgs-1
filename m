@@ -1,35 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bootstrappable OpenJdk
-Date: Sun, 26 May 2024 15:38:20 +0000
-Message-ID: <314873@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wezterm:_20240203-110809-5046fc22_->_20240203-1?= =?utf-8?q?10809-5046fc22-unstabl=E2=80=A6?=
+Date: Sun, 26 May 2024 15:38:43 +0000
+Message-ID: <314871.rc1615230610@nixpkgs.nixlore.dev>
+In-Reply-To: <314871.rc1615225848@nixpkgs.nixlore.dev>
+References: <314871@nixpkgs.nixlore.dev> <314871.rc1615225848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314873
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314871#discussion_r1615230610
+X-GitHub-Login: LamprosPitsillos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/313216
+> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+> @@ -37,9 +37,9 @@ rustPlatform.buildRustPackage rec {
+>    src = fetchFromGitHub {
 
-## Issue description
-
-Originally mentioned here:
-https://github.com/NixOS/nixpkgs/pull/310466#issuecomment-2121787854
-
-OpenJDK builds require a Java implementation, removing the Java dependency during the build has several advantages (see https://bootstrappable.org/benefits.html for more details)
-
-As mentioned by @doronbehar ,  the Guix project already have a bootstrappable java version:
-
-- https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/java-bootstrap.scm
-- https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/java.scm
-
-@bendlas have started [porting](https://github.com/bendlas/nixpkgs/blob/main/pkgs/development/compilers/openjdk/bootstrap-libre/default.nix) it: https://github.com/NixOS/nixpkgs/pull/310466#issuecomment-2130121677
-
-See also:
-- https://bootstrappable.org/projects/java.html
-- https://bootstrappable.org/projects/java-tools.html
-- https://bootstrappable.org/projects/jvm-languages.html
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/314873
+to the convention "version-unstable-date" i imagine ?

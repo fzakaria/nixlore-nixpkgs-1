@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] cloudsmith-cli: Fix compatibility with urllib3 2.0
-Date: Sun, 26 May 2024 15:59:37 +0000
-Message-ID: <314558.merged.1716739177@nixpkgs.nixlore.dev>
-In-Reply-To: <314558@nixpkgs.nixlore.dev>
-References: <314558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext, texinfo: Remove spurious xz
+Date: Sun, 26 May 2024 16:02:16 +0000
+Message-ID: <314670.r2079683720@nixpkgs.nixlore.dev>
+In-Reply-To: <314670@nixpkgs.nixlore.dev>
+References: <314670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314558
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314670#pullrequestreview-2079683720
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as b841269d858c36c8020d2bb8548a99b93f239635.
+Changes requested.
+
+Please put the description in the commit messages (goes for many of the other PRs too).
+
+I think it's OK to just leave the `texinfo` one as-is with the suspicious use of `buildInputs` as that's an orthogonal problem, but if you are feeling motivated you could add a `strictDeps = true` and see if `nativeBuildInputs` is better (simulating cross).

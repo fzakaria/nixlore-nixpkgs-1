@@ -1,53 +1,53 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webcord-vencord: fix runtime segfault
-Date: Sun, 26 May 2024 07:57:36 +0000
-Message-ID: <314790.patch.6913198c62b8@nixpkgs.nixlore.dev>
-In-Reply-To: <314790@nixpkgs.nixlore.dev>
-References: <314790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pam: add `security.pam.package` option
+Date: Sun, 26 May 2024 07:57:50 +0000
+Message-ID: <314791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314790/commits/6913198c62b8ea23e71fa698d343407e985cccb9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314791
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bfed80cb51cedf1185737dc642a5f28b8afb4098)
----
- pkgs/by-name/we/webcord-vencord/package.nix | 4 +++-
- pkgs/top-level/all-packages.nix             | 2 ++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/we/webcord-vencord/package.nix b/pkgs/by-name/we/webcord-vencord/package.nix
-index 352e372d00ad..2ac078def4ee 100644
---- a/pkgs/by-name/we/webcord-vencord/package.nix
-+++ b/pkgs/by-name/we/webcord-vencord/package.nix
-@@ -1,4 +1,6 @@
- {
-+  # allow overriding electron
-+  electron,
-   webcord,
-   substituteAll,
-   lib,
-@@ -6,7 +8,7 @@
- }:
- 
- # nixpkgs-update: no auto update
--webcord.overrideAttrs (old: {
-+(webcord.override { inherit electron; }).overrideAttrs (old: {
-   pname = "webcord-vencord";
- 
-   patches = (old.patches or [ ]) ++ [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3e5bcdebda2e..eb019b07a36c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35444,6 +35444,8 @@ with pkgs;
- 
-   webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_30; };
- 
-+  webcord-vencord = callPackage ../by-name/we/webcord-vencord/package.nix { electron = electron_29; };
-+
-   webex = callPackage ../applications/networking/instant-messengers/webex { };
- 
-   webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {
+this can be used to swap out which pam package is actually used by the
+system for things like `pam_unix`, `pam_limits`, etc, without forcing
+a mass rebuild the way an overlay would.
+
+see commit message for more info on why places which previously specified just the .so name for `modulePath` now specify the full path.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314791
+base-commit: 2506c28028e4ae1de7db68a469af6df6b92a26f0

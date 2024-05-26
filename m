@@ -1,37 +1,31 @@
 From: "Benjamin Lee" <benjamin@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] liburing: don't emit extra static libraries
-Date: Sun, 26 May 2024 20:57:48 +0000
-Message-ID: <314945.patch.db863ae6a444@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] liburing: fix build with static stdenv
+Date: Sun, 26 May 2024 20:57:49 +0000
+Message-ID: <314945.patch.c9ab1fcb3722@nixpkgs.nixlore.dev>
 In-Reply-To: <314945@nixpkgs.nixlore.dev>
 References: <314945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314945/commits/db863ae6a444853ba42ef89f52197041002587d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314945/commits/c9ab1fcb3722726c9f9e46680530a58c95189af7
 X-GitHub-Login: olivia-fl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the static libraries are available, rocksdb will try to link against
-them instead of the dynamic libraries.
 ---
- pkgs/development/libraries/liburing/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/liburing/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
-index 151305630b82..fc9213e38f67 100644
+index fc9213e38f67..8e04a1203389 100644
 --- a/pkgs/development/libraries/liburing/default.nix
 +++ b/pkgs/development/libraries/liburing/default.nix
-@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postInstall = ''
-+    # Always builds both static and dynamic libraries, so we need to remove the
-+    # libraries that don't match stdenv type.
-+    rm $out/lib/liburing*${
-+      if stdenv.hostPlatform.isStatic then ".so*" else ".a"
-+    }
-+
-     # Copy the examples into $bin. Most reverse dependency of
-     # this package should reference only the $out output
-     for file in $(find ./examples -executable -type f); do
+@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+   # Upstream's configure script is not autoconf generated, but a hand written one.
+   setOutputFlags = false;
++  dontDisableStatic = true;
++  dontAddStaticConfigureFlags = true;
+   configureFlags = [
+     "--includedir=${placeholder "dev"}/include"
+     "--mandir=${placeholder "man"}/share/man"

@@ -1,58 +1,27 @@
-From: "id-ekaagr" <id-ekaagr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_dot-cursor:_Red_dot_cursor_for_everything_on_wi?= =?utf-8?q?ndows_and_linux,_desig=E2=80=A6?=
-Date: Sun, 26 May 2024 05:47:00 +0000
-Message-ID: <314556.c2132075002@nixpkgs.nixlore.dev>
-In-Reply-To: <314556@nixpkgs.nixlore.dev>
-References: <314556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spectacle: use minimal opencv
+Date: Sun, 26 May 2024 05:47:44 +0000
+Message-ID: <314691.rc1615028768@nixpkgs.nixlore.dev>
+In-Reply-To: <314691.patch.6fdf7ed5f94a@nixpkgs.nixlore.dev>
+References: <314691@nixpkgs.nixlore.dev> <314691.patch.6fdf7ed5f94a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314556#issuecomment-2132075002
-X-GitHub-Login: id-ekaagr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314691#discussion_r1615028768
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @luftmensch-luftmensch 
+> diff --git a/pkgs/kde/gear/spectacle/default.nix b/pkgs/kde/gear/spectacle/default.nix
+> @@ -7,6 +7,13 @@
+> [...]
+>  
+> -  extraBuildInputs = [qtwayland qtmultimedia opencv];
+> +  extraBuildInputs = [
+> +    qtwayland
+> +    qtmultimedia
+> +    # https://invent.kde.org/graphics/spectacle/-/blob/master/CMakeLists.txt?ref_type=heads#L83
+> +    ((opencv.override { runAccuracyTests = false; }).overrideAttrs ({ cmakeFlags, ... }: {
+> +      cmakeFlags = cmakeFlags ++ [ "-DBUILD_LIST=core,imgproc" ];
 
-Will this qualify:
-
-```
-{ lib
-, stdenvNoCC
-, fetchFromGitHub
-}:
-
-stdenvNoCC.mkDerivation rec {
-  pname = "dot-cursor";
-  version = "1.4";
-
-  src = fetchFromGitHub {
-    owner = "id-ekaagr";
-    repo = "dot-cursor";
-    rev = "v${version}";
-    sha256 = "VPMt5zuKCyP4b0NosuO+pq0Cvjl9+95vX+NUTazK9Sw=";
-  };
-
-  installPhase = ''
-    install -dm 0755 $out/share/icons
-    cp -pr dot-* $out/share/icons/
-  '';
-
-  meta = {
-    description = "Red dot cursor for everything on windows and linux, designed for simplicity and focus.";
-    homepage = "https://github.com/id-ekaagr/dot-cursor";
-    license = lib.licenses.gpl3;
-    platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [
-      id-ekaagr
-    ];
-  };
-}
-```
-
-I took ideas from: https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/data/icons/bibata-cursors/default.nix
-
-This commit https://github.com/NixOS/nixpkgs/pull/314556/commits/323a0f0aa958803751864b65a4f3e0ec4dc64404 addresses all the mentioned issues.
-
-Thanks,
-Ekaagr
+Can we maybe get a real parameter on the opencv package for this?

@@ -1,51 +1,56 @@
 From: "Jeremy Schlatter" <jeremy@jeremyschlatter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hvm: 2.0.12 -> 2.0.17
-Date: Sun, 26 May 2024 23:23:27 +0000
-Message-ID: <314965.patch.fb9bfe8f74d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bend: 0.2.9 -> 0.2.22
+Date: Sun, 26 May 2024 23:23:28 +0000
+Message-ID: <314965.patch.65ad68991298@nixpkgs.nixlore.dev>
 In-Reply-To: <314965@nixpkgs.nixlore.dev>
 References: <314965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314965/commits/fb9bfe8f74d8391cbc201715d580c49a14c32a3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314965/commits/65ad689912987ca9e9bc3c623dc376db389d96f0
 X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HVM2 never needed rust nightly, so also drop `RUSTC_BOOSTRAP = true`.
+Bend no longer needs nightly, so drop `RUSTC_BOOTSTRAP = true`.
 
-See https://github.com/HigherOrderCO/HVM/issues/352
+See https://github.com/HigherOrderCO/Bend/issues/486
+
+Also drop `fetchCrate`, which was unused.
 ---
- pkgs/development/compilers/hvm/default.nix | 9 +++------
+ pkgs/by-name/be/bend/package.nix | 9 +++------
  1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/hvm/default.nix b/pkgs/development/compilers/hvm/default.nix
-index b640d4e11c2d..b03b7eed2ea1 100644
---- a/pkgs/development/compilers/hvm/default.nix
-+++ b/pkgs/development/compilers/hvm/default.nix
-@@ -7,22 +7,19 @@
+diff --git a/pkgs/by-name/be/bend/package.nix b/pkgs/by-name/be/bend/package.nix
+index b743f4da1fe6..d904cd852874 100644
+--- a/pkgs/by-name/be/bend/package.nix
++++ b/pkgs/by-name/be/bend/package.nix
+@@ -1,6 +1,5 @@
+ {
+   rustPlatform,
+-  fetchCrate,
+   fetchFromGitHub,
+   lib,
+   makeWrapper,
+@@ -9,18 +8,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "hvm";
--  version = "2.0.12";
-+  version = "2.0.17";
+   pname = "Bend";
+-  version = "0.2.9";
++  version = "0.2.22";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-/55SK/5zBKXmucRQPoYt/8IHxisQlOxNEVMAZVMtCNI=";
-+    hash = "sha256-UzPEupmUnph7SjCc/T4sBSGXj8yLVdQlw+X9iM16zD8=";
+   src = fetchFromGitHub {
+     owner = "HigherOrderCO";
+     repo = "Bend";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-MEfB2SBJN7uEwfZGoEL7DQXsr1fccdZyGyzHtNv9wow=";
++    hash = "sha256-5qcj3KfgcB5tbVSJUSOVQDAhEpPE8SFoT0g9syHbFCA=";
    };
  
--  cargoHash = "sha256-9U8Y0KaQHIfOZnCKbl94VvjS/7Qmi6UnKMDZDTXcye0=";
-+  cargoHash = "sha256-AchVbf+mn4qQtzWu84Dqek+btCm6BA9mcY+8iHWqdiw=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk_11_0.frameworks.IOKit
-   ];
- 
--  # enable nightly features
--  RUSTC_BOOTSTRAP = true;
+-  cargoHash = "sha256-+i+Y3MgCBVN3REmPwAjm2SiF9FJ0i05czmPKB8JtAFM=";
 -
-   meta = with lib; {
-     description = "A massively parallel, optimal functional runtime in Rust";
-     mainProgram = "hvm";
+-  RUSTC_BOOTSTRAP = true;
++  cargoHash = "sha256-gSAIidMEYJDZHgIWNgYJVqyhpD7M+CMCD+1mEXGztIk=";
+ 
+   nativeBuildInputs = [
+     hvm

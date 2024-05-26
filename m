@@ -1,15 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: readsb
-Date: Sat, 25 May 2024 22:57:19 +0000
-Message-ID: <300833.c2131618045@nixpkgs.nixlore.dev>
-In-Reply-To: <300833@nixpkgs.nixlore.dev>
-References: <300833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-call: init at 0.5.16; lk-jwt-service: init at main
+Date: Sun, 26 May 2024 19:36:41 +0000
+Message-ID: <300966.r2079775839@nixpkgs.nixlore.dev>
+In-Reply-To: <300966@nixpkgs.nixlore.dev>
+References: <300966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300833#issuecomment-2131618045
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300966#pullrequestreview-2079775839
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Buttars I added https://github.com/NixOS/nixpkgs/pull/314706 , to satisfy your packaging request. Lets see what the reviews say :smile:
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

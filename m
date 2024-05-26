@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave: 1.66.110 -> 1.66.115
-Date: Sun, 26 May 2024 09:01:40 +0000
-Message-ID: <314415.merged.1716714100@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 09:02:09 +0000
+Message-ID: <314415.c2132144105@nixpkgs.nixlore.dev>
 In-Reply-To: <314415@nixpkgs.nixlore.dev>
 References: <314415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314415
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314415#issuecomment-2132144105
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dce6420825d2ab7be5354cc0ef7888a01bb22b9a.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-314415-to-release-23.11 origin/release-23.11
+cd .worktree/backport-314415-to-release-23.11
+git switch --create backport-314415-to-release-23.11
+git cherry-pick -x c15976a9a23062a2197c80ddfb97fb6977b65abc
+```

@@ -1,29 +1,55 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: capture the switch output to the journal
-Date: Wed, 22 May 2024 20:02:23 +0000
-Message-ID: <287968.rc1610576826@nixpkgs.nixlore.dev>
-In-Reply-To: <287968.patch.39ca961146f1@nixpkgs.nixlore.dev>
-References: <287968@nixpkgs.nixlore.dev> <287968.patch.39ca961146f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
+Date: Sun, 26 May 2024 00:25:58 +0000
+Message-ID: <287923.c2131787603@nixpkgs.nixlore.dev>
+In-Reply-To: <287923@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287968#discussion_r1610576826
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2131787603
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/capture-pty-to-journal.sh b/nixos/modules/system/activation/capture-pty-to-journal.sh
-> @@ -0,0 +1,21 @@
-> [...]
-> +# terminal while still logging the output regardless. This is split into a
-> +# helper script to cleanly deal with shell quoting.
-> +#
-> +# This has been checked by some manual testing that this works fine even if the
-> +# journal has exploded or does not exist, such as in a container, chroot or
-> +# such cases.
-> +
-> +LABEL=${LABEL:-nixos-rebuild}
+Looks like `serverConfig` isn't able to handle >4 levels of nesting. I'm getting this error:
 
-```suggestion
-LABEL="${LABEL:-nixos-rebuild}"
+```
+error: evaluation aborted with the following error message: 'generators.mkValueStringDefault: attrsets not supported: {
+   CategorySavePathChanged = false;
+   DefaultSavePathChanged = false;
+ }'
+```
+
+
+It's reproducible with this setup:
+
+```nix
+{
+    services.qbittorrent = {
+        enable = true;
+        webuiPort = 8082;
+        torrentingPort = 4096;
+        serverConfig = {
+            BitTorrent = {
+                Session = {
+                    DisableAutoTMMTriggers = {
+                        CategorySavePathChanged = false;
+                        DefaultSavePathChanged = false;
+                    };
+                };
+            };
+            Network = {
+                Proxy = {
+                    HostnameLookupEnabled = false;
+                    Profiles = {
+                        BitTorrent = true;
+                        Misc = true;
+                        RSS = true;
+                    };
+                };
+            };
+        };
+    };
+}
 ```

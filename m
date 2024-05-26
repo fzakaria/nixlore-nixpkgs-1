@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_tinymist_0.11.9_=E2=86=92_0.11.10?=
-Date: Sun, 26 May 2024 19:51:16 +0000
-Message-ID: <314855.c2132377994@nixpkgs.nixlore.dev>
-In-Reply-To: <314855@nixpkgs.nixlore.dev>
-References: <314855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xgboost: fix build with CUDA 12.4
+Date: Sun, 26 May 2024 19:53:17 +0000
+Message-ID: <314711.c2132378498@nixpkgs.nixlore.dev>
+In-Reply-To: <314711@nixpkgs.nixlore.dev>
+References: <314711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314855#issuecomment-2132377994
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314711#issuecomment-2132378498
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, I couldn't find this PR for some reason. I must have accidentally adjusted the filters. Sorry for the inconvenience.
+Result of `nixpkgs-review pr 314711` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No worry !
+  1 package built:
+
+- xgboostWithCuda

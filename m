@@ -1,19 +1,19 @@
-From: "ilikefrogs101" <ilikefrogs101@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
-Date: Sun, 26 May 2024 06:16:33 +0000
-Message-ID: <285941.c2132081430@nixpkgs.nixlore.dev>
-In-Reply-To: <285941@nixpkgs.nixlore.dev>
-References: <285941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skrive: init at 0.10.0
+Date: Sun, 26 May 2024 10:03:03 +0000
+Message-ID: <285894.c2132160801@nixpkgs.nixlore.dev>
+In-Reply-To: <285894@nixpkgs.nixlore.dev>
+References: <285894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-2132081430
-X-GitHub-Login: ilikefrogs101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285894#issuecomment-2132160801
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm having some issues with the dependency generation, I just get an empty file for some reason. Running `nuget-to-nix` manually on the directory that contains the packages from the restore also returns empty, not sure what I am doing wrong.
+Result of `nixpkgs-review pr 285894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sorry, I do not know what you are doing wrong, does it return any errors (also you are running make-deps.nix right?)
+  1 package built:
 
-In other news, I have been working on how to get 4.3 working with nix and am just figuring out what deps i need for the wayland support
+- skrive

@@ -1,101 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-image-renderer: 3.10.2 -> 3.10.5
-Date: Sun, 26 May 2024 20:29:13 +0000
-Message-ID: <314939.patch.8dd0b1d0ab4d@nixpkgs.nixlore.dev>
-In-Reply-To: <314939@nixpkgs.nixlore.dev>
-References: <314939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trash-cli: 0.24.4.17 -> 0.24.5.26
+Date: Sun, 26 May 2024 20:32:05 +0000
+Message-ID: <314940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314939/commits/8dd0b1d0ab4d34615abd0fd3b6d8ce5ce5a42aa0
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314940
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLogs:
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v3.10.3
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v3.10.4
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v3.10.5
----
- .../monitoring/grafana-image-renderer/default.nix |  6 +++---
- .../grafana-image-renderer/package.json           | 15 ++++-----------
- 2 files changed, 7 insertions(+), 14 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/monitoring/grafana-image-renderer/default.nix b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-index 659387d52e0e..92d14466b00c 100644
---- a/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-+++ b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-@@ -7,18 +7,18 @@
- 
- mkYarnPackage rec {
-   pname = "grafana-image-renderer";
--  version = "3.10.2";
-+  version = "3.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafana-image-renderer";
-     rev = "v${version}";
--    hash = "sha256-GL9uJV4/j3tcD9DMoBuO/59OsfG+njc2FH1Bt3VP7K8=";
-+    hash = "sha256-Ah78mapwGTD5mTPN7oKk8iwXpp2RMQ8nm0QX3/jTjKU=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = src + "/yarn.lock";
--    hash = "sha256-xgaaIY5Jy8JTSJVGHwPOYgh+fASSPiyoUcmLN516jic=";
-+    hash = "sha256-o8Bxc5KyoYMYJ6FwQ6PSi7A0LhU4VNuXh5xXbEXLb4Y=";
-   };
- 
-   packageJSON = ./package.json;
-diff --git a/pkgs/servers/monitoring/grafana-image-renderer/package.json b/pkgs/servers/monitoring/grafana-image-renderer/package.json
-index 0d81a12c1109..e7435c2ebdab 100644
---- a/pkgs/servers/monitoring/grafana-image-renderer/package.json
-+++ b/pkgs/servers/monitoring/grafana-image-renderer/package.json
-@@ -18,6 +18,7 @@
-     "build": "tsc",
-     "start": "node build/app.js server --config=dev.json",
-     "create-gcom-plugin-json": "ts-node scripts/createGcomPluginJson.ts ./scripts/tmp",
-+    "push-to-gcom": "sh ./scripts/push-to-gcom.sh",
-     "test-update": "cross-env UPDATE_GOLDEN=true jest",
-     "test": "sh ./scripts/run_tests.sh",
-     "test-ci": "jest",
-@@ -32,7 +33,6 @@
-     "dompurify": "^2.4.0",
-     "express": "^4.19.2",
-     "express-prom-bundle": "^6.5.0",
--    "google-protobuf": "3.21.0",
-     "jimp": "^0.22.10",
-     "jsdom": "20.0.0",
-     "lodash": "^4.17.21",
-@@ -51,7 +51,7 @@
-     "@grafana/eslint-config": "^6.0.0",
-     "@types/dompurify": "2.3.4",
-     "@types/express": "^4.17.14",
--    "@types/jest": "^29.5.7",
-+    "@types/jest": "^29.5.12",
-     "@types/jsdom": "20.0.0",
-     "@types/multer": "1.4.7",
-     "@types/node": "^18.7.18",
-@@ -62,20 +62,13 @@
-     "axios": "1.6.7",
-     "cross-env": "7.0.3",
-     "eslint": "8.23.1",
--    "eslint-config-prettier": "8.5.0",
--    "eslint-plugin-jsdoc": "^46.5.0",
--    "eslint-plugin-prettier": "4.2.1",
--    "eslint-plugin-react": "7.31.8",
--    "eslint-plugin-react-hooks": "4.6.0",
-     "fast-png": "^6.2.0",
--    "husky": "8.0.1",
-     "jest": "^29.7.0",
-     "jsonwebtoken": "^9.0.2",
-     "lint-staged": "13.0.3",
--    "pkg": "5.8.1",
-+    "pkg": "^5.8.1",
-     "prettier": "2.7.1",
--    "superagent": "^8.1.2",
--    "supertest": "^6.3.3",
-+    "supertest": "^7.0.0",
-     "ts-jest": "^29.1.1",
-     "ts-node": "10.9.1",
-     "tsc-watch": "5.0.3",
+Diff: https://github.com/andreafrancia/trash-cli/compare/0.24.4.17...0.24.5.26
+
+Also add explicit update script.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314940
+base-commit: f33f71f6f690db1a2f0776d6711cf6f6df2db021

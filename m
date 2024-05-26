@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: vendor subprojects locally
-Date: Sun, 26 May 2024 08:25:09 +0000
-Message-ID: <314270.rc1615129741@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 08:34:15 +0000
+Message-ID: <314270.rc1615131400@nixpkgs.nixlore.dev>
 In-Reply-To: <314270.rc1614825618@nixpkgs.nixlore.dev>
 References: <314270@nixpkgs.nixlore.dev> <314270.rc1614825618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314270#discussion_r1615129741
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314270#discussion_r1615131400
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        cd "$out"
 > +        for prj in subprojects/*.wrap; do
 
-In FODs it's important to ensure we depend on the behaviour of fetcher programs as little as possible, because an update to e.g. Meson that changes how it lays things out would break hashes.  So it's best to do as much ourselves as possible.
+meson could be moved out, but we still need to remove `.git` as it is not binary reproducible.

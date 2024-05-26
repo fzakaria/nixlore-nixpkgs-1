@@ -1,31 +1,27 @@
-From: "Zh40Le1ZOOB" <Zh40Le1ZOOB@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imfile: init at 1.1.0
-Date: Sun, 26 May 2024 13:11:41 +0000
-Message-ID: <314821.rc1615198443@nixpkgs.nixlore.dev>
-In-Reply-To: <314821.rc1615161218@nixpkgs.nixlore.dev>
-References: <314821@nixpkgs.nixlore.dev> <314821.rc1615161218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zerotierone: fix static compilation
+Date: Sun, 26 May 2024 13:13:24 +0000
+Message-ID: <314824.rc1615199453@nixpkgs.nixlore.dev>
+In-Reply-To: <314824.rc1615173321@nixpkgs.nixlore.dev>
+References: <314824@nixpkgs.nixlore.dev> <314824.rc1615173321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314821#discussion_r1615198443
-X-GitHub-Login: Zh40Le1ZOOB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1615199453
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imfile/package.nix b/pkgs/by-name/im/imfile/package.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
+> @@ -65,6 +65,19 @@ in stdenv.mkDerivation {
 > [...]
-> +    armv7l-linux = fetchurl {
-> +      url = buildUrl version "armv7l";
-> +      hash = "sha256-vYU0kBIWcJ4yfZf7B4hcB43/fObOgGva5RrHO3GRnyo=";
-> +    };
-> +  };
+> +  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTarget;
 > +
-> +  host = stdenv.hostPlatform.system;
-> +  src = srcs.${host} or (throw "Unsupported system: ${host}");
+> +  # Cargo won't compile to target/release but to target/<RUST_TARGET>/release when a target is
+> +  # explicitly defined. The build-system however expects target/release. Hence we just symlink from
+> +  # the latter to the former.
+> +  preBuild = ''
+> +    mkdir --parent -- rustybits/target/release
+> +    ln --relative --symbolic -- \
 
-> I think `throw` is unnecessary too.
-> 
-> [#314224 (comment)](https://github.com/NixOS/nixpkgs/issues/314224#issuecomment-2132048361)
-
-Removing `throw` does still work correctly, but if trying to install it on a unsupported platform, the error repot will be `attribute missing` but not `unsupported platform`. I think this is not good.
+Intentionally left long, see https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1615187793

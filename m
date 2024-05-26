@@ -1,19 +1,16 @@
-From: "dmizelle" <dmizelle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bwrap: Unexpected capabilities but not setuid, old file caps config? when run in bspwm
-Date: Sun, 26 May 2024 18:13:33 +0000
-Message-ID: <312195.c2132304377@nixpkgs.nixlore.dev>
-In-Reply-To: <312195@nixpkgs.nixlore.dev>
-References: <312195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/steam: add option `extraPackages` `fontPackages`, fix CJK fonts on client
+Date: Sun, 26 May 2024 23:36:32 +0000
+Message-ID: <312268.c2132433974@nixpkgs.nixlore.dev>
+In-Reply-To: <312268@nixpkgs.nixlore.dev>
+References: <312268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312195#issuecomment-2132304377
-X-GitHub-Login: dmizelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312268#issuecomment-2132433974
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to:
-
-https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2002558989
-https://github.com/NixOS/nixpkgs/issues/289640
-https://github.com/NixOS/nixpkgs/issues/162693
+Successfully created backport PR for `release-24.05`:
+- #314970

@@ -1,67 +1,77 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] wrapCC, wrapBintools: use absolute paths
-Date: Sun, 26 May 2024 19:09:36 +0000
-Message-ID: <314920@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] wrapCC, wrapBintools: use absolute paths
+Date: Sun, 26 May 2024 19:09:37 +0000
+Message-ID: <314920.patch.d8f18a9a2fa4@nixpkgs.nixlore.dev>
+In-Reply-To: <314920@nixpkgs.nixlore.dev>
+References: <314920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920/commits/d8f18a9a2fa49f78ec04a07c8362771e15d6f89e
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+It is important to use absolute paths to support compiling for different
+platforms with the same target prefix (e.g. otherwise identical but
+statically linked platform, or enabling some CPU extensions for host
+platform that build platform does not support).
 
-This change sets {CC,CXX,LD,etc…}{,_FOR_BUILD,_FOR_TARGET} variables to absolute paths in cc-wrapper and bintools-wrapper setup hooks.
-
-It’s common to set
+For example, it is common to set
 ```nix
-{
-  depsBuildBuild = [ buildPackages.stdenv.cc ];
-}
+depsBuildBuild = [ buildPackages.stdenv.cc ];
 ```
-when cross-compiling (see doc/stdenv/cross-compilation.chapter.md), however, cc/bintools wrapper setup hook currently sets these variables to program name instead of absolute path. That obviously doesn’t work e.g. when build and host platform have the same C compiler name because only the first program from PATH is used (for example, this is part of the reason why static glibc doesn’t work in Nixpkgs and we have pkgsStatic use musl that has different target prefix).
-
-**Prerequisites:**
-- #314720
-- #314716
-- #316011
-- #316023
-- ~~#322025~~
-  #294504
-
-Note: I’ll be adding new PRs split from this one to the list above.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+and we don’t want to use CC{,_FOR_BUILD} from PATH lookup in such cases.
+See also doc/stdenv/cross-compilation.chapter.md.
 ---
+ pkgs/build-support/bintools-wrapper/setup-hook.sh | 9 ++++++---
+ pkgs/build-support/cc-wrapper/setup-hook.sh       | 7 +++++--
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314920
-base-commit: 14a81042cb8124da69182a68773b1d4f37ef547d
+diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+index c146cbea80e4..e294c5a80f56 100644
+--- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
++++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+@@ -54,13 +54,16 @@ fi
+ 
+ export NIX_BINTOOLS${role_post}=@out@
+ 
++# Note that certain tools (e.g. strip) sometimes don’t have wrappers so we also
++# check the underlying bintools package.
+ for cmd in \
+     ar as ld nm objcopy objdump readelf ranlib strip strings size windres
+ do
+     if
+-        PATH=$_PATH type -p "@targetPrefix@${cmd}" > /dev/null
++        cmd_path=$(PATH=@out@/bin:@bintools_bin@/bin type -P @targetPrefix@${cmd})
+     then
+-        export "${cmd^^}${role_post}=@targetPrefix@${cmd}";
++        export NIX_${cmd^^}_BASENAME${role_post}=@targetPrefix@${cmd}
++        export ${cmd^^}${role_post}=${cmd_path}
+     fi
+ done
+ 
+@@ -69,4 +72,4 @@ done
+ export NIX_HARDENING_ENABLE
+ 
+ # No local scope in sourced file
+-unset -v role_post cmd upper_case
++unset -v role_post cmd cmd_path
+diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+index 33a2b62a49b0..d8e68cd8480a 100644
+--- a/pkgs/build-support/cc-wrapper/setup-hook.sh
++++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
+@@ -107,8 +107,11 @@ fi
+ 
+ export NIX_CC${role_post}=@out@
+ 
+-export CC${role_post}=@named_cc@
+-export CXX${role_post}=@named_cxx@
++export NIX_CC_BASENAME${role_post}=@named_cc@
++export NIX_CXX_BASENAME${role_post}=@named_cxx@
++
++export CC${role_post}=@out@/bin/@named_cc@
++export CXX${role_post}=@out@/bin/@named_cxx@
+ 
+ # If unset, assume the default hardening flags.
+ : ${NIX_HARDENING_ENABLE="@default_hardening_flags_str@"}

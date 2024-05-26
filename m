@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinymist: 0.11.9 -> 0.11.10
-Date: Sun, 26 May 2024 07:58:46 +0000
-Message-ID: <314789.r2079499390@nixpkgs.nixlore.dev>
-In-Reply-To: <314789@nixpkgs.nixlore.dev>
-References: <314789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdroidserver: unstable-2023-10-23 -> 2.2.2
+Date: Sun, 26 May 2024 08:02:53 +0000
+Message-ID: <314774.rc1615100660@nixpkgs.nixlore.dev>
+In-Reply-To: <314774.rc1615073593@nixpkgs.nixlore.dev>
+References: <314774@nixpkgs.nixlore.dev> <314774.rc1615073593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314789#pullrequestreview-2079499390
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314774#discussion_r1615100660
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
+> @@ -82,13 +83,8 @@ buildPythonApplication rec {
+> [...]
+> -    (ruamel-yaml.overrideAttrs (old: {
+> -      src = fetchPypi {
+> -        pname = "ruamel.yaml";
+> -        version = "0.17.21";
+> -        hash = "sha256-i3zml6LyEnUqNcGsQURx3BbEJMlXO+SSa1b/P10jt68=";
+> -      };
+> -    }))
+> +    ruamel-yaml
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+See https://github.com/NixOS/nixpkgs/pull/254518.

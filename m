@@ -1,31 +1,20 @@
-From: "Honnip" <me@honnip.page>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gnomeExtensions: add honnip to maintainers
-Date: Sun, 26 May 2024 16:55:37 +0000
-Message-ID: <314893.patch.820a0fea9e8f@nixpkgs.nixlore.dev>
-In-Reply-To: <314893@nixpkgs.nixlore.dev>
-References: <314893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] remnote: 1.16.4 -> 1.16.18
+Date: Sun, 26 May 2024 16:56:51 +0000
+Message-ID: <314894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314893/commits/820a0fea9e8fb9c64746affb200dd18b99632a57
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314894
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/buildGnomeExtension.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314273.
 
-diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-index 48a42fb3a040..6826e6116e61 100644
---- a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-+++ b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-@@ -56,7 +56,7 @@ let
-       homepage = link;
-       license = lib.licenses.gpl2Plus; # https://gjs.guide/extensions/review-guidelines/review-guidelines.html#licensing
-       platforms = lib.platforms.linux;
--      maintainers = with lib.maintainers; [ ];
-+      maintainers = [ lib.maintainers.honnip ];
-     };
-     passthru = {
-       extensionPortalSlug = pname;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314894
+base-commit: b841269d858c36c8020d2bb8548a99b93f239635

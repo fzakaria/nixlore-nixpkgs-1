@@ -1,78 +1,85 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.noneprompt: init at 0.1.9
-Date: Sun, 26 May 2024 17:35:25 +0000
-Message-ID: <314899.patch.77fc6692f7f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nb-cli: init at 1.4.1
+Date: Sun, 26 May 2024 17:35:26 +0000
+Message-ID: <314899.patch.b3d6ef71b91a@nixpkgs.nixlore.dev>
 In-Reply-To: <314899@nixpkgs.nixlore.dev>
 References: <314899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314899/commits/77fc6692f7f499db2b76443740b4eb82cf78f87a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314899/commits/b3d6ef71b91a748e7347128da7b228e0b4207994
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/noneprompt/default.nix     | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/noneprompt/default.nix
+ pkgs/by-name/nb/nb-cli/package.nix | 60 ++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/nb/nb-cli/package.nix
 
-diff --git a/pkgs/development/python-modules/noneprompt/default.nix b/pkgs/development/python-modules/noneprompt/default.nix
+diff --git a/pkgs/by-name/nb/nb-cli/package.nix b/pkgs/by-name/nb/nb-cli/package.nix
 new file mode 100644
-index 000000000000..77cd49148695
+index 000000000000..5362c16e3ae2
 --- /dev/null
-+++ b/pkgs/development/python-modules/noneprompt/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/nb/nb-cli/package.nix
+@@ -0,0 +1,60 @@
 +{
-+  buildPythonPackage,
 +  fetchPypi,
 +  lib,
-+  poetry-core,
-+  prompt-toolkit,
-+  pythonOlder,
++  nb-cli,
++  python3,
++  testers,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "noneprompt";
-+  version = "0.1.9";
++python3.pkgs.buildPythonApplication rec {
++  pname = "nb-cli";
++  version = "1.4.1";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.8";
-+
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-M4uLuJqNIu818d7bOqfBsijPE5lzvcQ8X/w+72RFfbk=";
++    pname = "nb_cli";
++    inherit version;
++    hash = "sha256-kI3Uy79mv0b+h5wjrRN3My9jOFzryhkStieqaG0YFvM=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [
++    python3.pkgs.babel
++    python3.pkgs.pdm-backend
++  ];
 +
-+  dependencies = [ prompt-toolkit ];
++  dependencies = with python3.pkgs; [
++    anyio
++    cashews
++    click
++    cookiecutter
++    httpx
++    importlib-metadata
++    jinja2
++    noneprompt
++    pydantic
++    pyfiglet
++    tomlkit
++    typing-extensions
++    virtualenv
++    watchfiles
++    wcwidth
++  ];
 +
 +  # no test
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "noneprompt" ];
++  pythonImportsCheck = [ "nb_cli" ];
++
++  passthru.tests = {
++    version = testers.testVersion { package = nb-cli; };
++  };
 +
 +  meta = {
-+    description = "Prompt toolkit for console interaction";
-+    homepage = "https://github.com/nonebot/noneprompt";
-+    changelog = "https://github.com/nonebot/noneprompt/releases/tag/v${version}";
++    description = "CLI for nonebot2";
++    homepage = "https://cli.nonebot.dev";
++    changelog = "https://github.com/nonebot/nb-cli/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ moraxyc ];
-+    mainProgram = "noneprompt";
++    mainProgram = "nb";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2b32eb9a1a5c..2ba4753457d7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8652,6 +8652,8 @@ self: super: with self; {
- 
-   nomadnet = callPackage ../development/python-modules/nomadnet { };
- 
-+  noneprompt = callPackage ../development/python-modules/noneprompt {  };
-+
-   nox = callPackage ../development/python-modules/nox { };
- 
-   nanomsg-python = callPackage ../development/python-modules/nanomsg-python {

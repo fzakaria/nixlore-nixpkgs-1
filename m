@@ -1,49 +1,67 @@
-From: "youhaveme9" <youhaveme9@users.noreply.github.com>
+From: "Roshan Kumar" <roshaen09@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytubefix, python312Packages.pytubefix: init at 5.6.3
-Date: Sun, 26 May 2024 10:33:52 +0000
-Message-ID: <314822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytubefix, python312Packages.pytubefix: init at 5.6.3
+Date: Sun, 26 May 2024 10:33:53 +0000
+Message-ID: <314822.patch.b995ae738ca1@nixpkgs.nixlore.dev>
+In-Reply-To: <314822@nixpkgs.nixlore.dev>
+References: <314822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314822/commits/b995ae738ca179cc2033cc20712f382986afad03
 X-GitHub-Login: youhaveme9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A pytube fork with additional features and fixes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytubefix/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytubefix/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314822
-base-commit: 3f99d04a16741a02001167b429b9a31b3f506dfa
+diff --git a/pkgs/development/python-modules/pytubefix/default.nix b/pkgs/development/python-modules/pytubefix/default.nix
+new file mode 100644
+index 000000000000..01522c0f3c1f
+--- /dev/null
++++ b/pkgs/development/python-modules/pytubefix/default.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools-scm,
++}:
++
++buildPythonPackage rec {
++  pname = "pytubefix";
++  version = "5.6.3";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-qYNIQhwSZ3ZG3WMY6qCul1OEno1PWgMlfcFSxN3c6aw=";
++  };
++
++  nativeBuildInputs = [ setuptools-scm ];
++
++  pythonImportsCheck = [ "pytubefix" ];
++
++  meta = {
++    homepage = "https://github.com/JuanBindez/pytubefix";
++    description = "A pytube fork with additional features and fixes";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ roshaen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 34a33f42bf42..0935850e0540 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12667,6 +12667,8 @@ self: super: with self; {
+ 
+   pytube = callPackage ../development/python-modules/pytube { };
+ 
++  pytubefix = callPackage ../development/python-modules/pytubefix { };
++
+   pytun = callPackage ../development/python-modules/pytun { };
+ 
+   pyturbojpeg = callPackage ../development/python-modules/pyturbojpeg { };

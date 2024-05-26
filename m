@@ -1,83 +1,75 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] gmp: remove C compiler reference from dev output
-Date: Sun, 26 May 2024 19:09:38 +0000
-Message-ID: <314920.patch.6d4d1fc05a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] glibcCross: fix compiler variables in libgcc
+Date: Sun, 26 May 2024 19:09:39 +0000
+Message-ID: <314920.patch.97d9c0eae60c@nixpkgs.nixlore.dev>
 In-Reply-To: <314920@nixpkgs.nixlore.dev>
 References: <314920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920/commits/6d4d1fc05a5f38f044bd2c00aeed66ac4ed3c6d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920/commits/97d9c0eae60ca93cc2e5e46a978d75fcd7ec4352
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+C/C++ toolchain variables use absolute paths now, so no need to add
+workarounds for these in libgcc.
 ---
- pkgs/development/libraries/gmp/4.3.2.nix            |  4 ++++
- pkgs/development/libraries/gmp/5.1.x.nix            |  1 +
- pkgs/development/libraries/gmp/6.x.nix              |  4 ++++
- .../libraries/gmp/remove-cc-reference.patch         | 13 +++++++++++++
- 4 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/gmp/remove-cc-reference.patch
+ .../libraries/gcc/libgcc/default.nix          | 31 +++----------------
+ 1 file changed, 4 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/libraries/gmp/4.3.2.nix b/pkgs/development/libraries/gmp/4.3.2.nix
-index e809ed926eda..dc7b62c4fc84 100644
---- a/pkgs/development/libraries/gmp/4.3.2.nix
-+++ b/pkgs/development/libraries/gmp/4.3.2.nix
-@@ -9,6 +9,10 @@ let self = stdenv.mkDerivation rec {
-     sha256 = "0x8prpqi9amfcmi7r4zrza609ai9529pjaq0h4aw51i867064qck";
-   };
+diff --git a/pkgs/development/libraries/gcc/libgcc/default.nix b/pkgs/development/libraries/gcc/libgcc/default.nix
+index 600ca69f46d0..34c805755b7e 100644
+--- a/pkgs/development/libraries/gcc/libgcc/default.nix
++++ b/pkgs/development/libraries/gcc/libgcc/default.nix
+@@ -57,22 +57,16 @@ in stdenv.mkDerivation (finalAttrs: {
+     cd "$buildRoot/gcc"
+     (
+       # We "shift" the tools over to fake platforms perspective from the previous stage.
+-      export AS_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$AS_FOR_BUILD
+-      export CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CC_FOR_BUILD
+-      export CPP_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CPP_FOR_BUILD
+-      export CXX_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CXX_FOR_BUILD
+-      export LD_FOR_BUILD=${buildPackages.stdenv.cc.bintools}/bin/$LD_FOR_BUILD
+-
+       export AS=$AS_FOR_BUILD
+       export CC=$CC_FOR_BUILD
+       export CPP=$CPP_FOR_BUILD
+       export CXX=$CXX_FOR_BUILD
+       export LD=$LD_FOR_BUILD
  
-+  patches = [
-+    ./remove-cc-reference.patch
-+  ];
-+
-   #outputs TODO: split $cxx due to libstdc++ dependency
-   # maybe let ghc use a version with *.so shared with rest of nixpkgs and *.a added
-   # - see #5855 for related discussion
-diff --git a/pkgs/development/libraries/gmp/5.1.x.nix b/pkgs/development/libraries/gmp/5.1.x.nix
-index e4fb89d054da..19ec78fc0a1a 100644
---- a/pkgs/development/libraries/gmp/5.1.x.nix
-+++ b/pkgs/development/libraries/gmp/5.1.x.nix
-@@ -23,6 +23,7 @@ let self = stdenv.mkDerivation rec {
-   nativeBuildInputs = [ m4 ];
+-      export AS_FOR_TARGET=${stdenv.cc}/bin/$AS
+-      export CC_FOR_TARGET=${stdenv.cc}/bin/$CC
+-      export CPP_FOR_TARGET=${stdenv.cc}/bin/$CPP
+-      export LD_FOR_TARGET=${stdenv.cc.bintools}/bin/$LD
++      export AS_FOR_TARGET=$AS
++      export CC_FOR_TARGET=$CC
++      export CPP_FOR_TARGET=$CPP
++      export LD_FOR_TARGET=$LD
  
-   patches = [
-+    ./remove-cc-reference.patch
-     ./5.1.3-CVE-2021-43618.patch
-   ] ++ lib.optionals stdenv.isDarwin [
-     ./need-size-t.patch
-diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
-index 3187b529aa17..7e769acbeb2b 100644
---- a/pkgs/development/libraries/gmp/6.x.nix
-+++ b/pkgs/development/libraries/gmp/6.x.nix
-@@ -20,6 +20,10 @@ let self = stdenv.mkDerivation rec {
-     hash = "sha256-rCghGnz7YJuuLiyNYFjWbI/pZDT3QM9v4uR7AA0cIMs=";
-   };
+       # We define GENERATOR_FILE so nothing bothers looking for GNU GMP.
+       export NIX_CFLAGS_COMPILE_FOR_BUILD+=' -DGENERATOR_FILE=1'
+@@ -104,23 +98,6 @@ in stdenv.mkDerivation (finalAttrs: {
+     cd "$buildRoot/gcc/${stdenv.hostPlatform.config}/libgcc"
+     configureScript=$sourceRoot/configure
+     chmod +x "$configureScript"
+-
+-    export AS_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$AS_FOR_BUILD
+-    export CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CC_FOR_BUILD
+-    export CPP_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CPP_FOR_BUILD
+-    export CXX_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CXX_FOR_BUILD
+-    export LD_FOR_BUILD=${buildPackages.stdenv.cc.bintools}/bin/$LD_FOR_BUILD
+-
+-    export AS=${stdenv.cc}/bin/$AS
+-    export CC=${stdenv.cc}/bin/$CC
+-    export CPP=${stdenv.cc}/bin/$CPP
+-    export CXX=${stdenv.cc}/bin/$CXX
+-    export LD=${stdenv.cc.bintools}/bin/$LD
+-
+-    export AS_FOR_TARGET=${stdenv.cc}/bin/$AS_FOR_TARGET
+-    export CC_FOR_TARGET=${stdenv.cc}/bin/$CC_FOR_TARGET
+-    export CPP_FOR_TARGET=${stdenv.cc}/bin/$CPP_FOR_TARGET
+-    export LD_FOR_TARGET=${stdenv.cc.bintools}/bin/$LD_FOR_TARGET
+   '';
  
-+  patches = [
-+    ./remove-cc-reference.patch
-+  ];
-+
-   #outputs TODO: split $cxx due to libstdc++ dependency
-   # maybe let ghc use a version with *.so shared with rest of nixpkgs and *.a added
-   # - see #5855 for related discussion
-diff --git a/pkgs/development/libraries/gmp/remove-cc-reference.patch b/pkgs/development/libraries/gmp/remove-cc-reference.patch
-new file mode 100644
-index 000000000000..620bf1ca530f
---- /dev/null
-+++ b/pkgs/development/libraries/gmp/remove-cc-reference.patch
-@@ -0,0 +1,13 @@
-+--- a/gmp-h.in
-++++ b/gmp-h.in
-+@@ -2331,8 +2331,8 @@
-+ };
-+ 
-+ /* Define CC and CFLAGS which were used to build this version of GMP */
-+-#define __GMP_CC "@CC@"
-+-#define __GMP_CFLAGS "@CFLAGS@"
-++#define __GMP_CC "cc"
-++#define __GMP_CFLAGS ""
-+ 
-+ /* Major version number is the value of __GNU_MP__ too, above. */
-+ #define __GNU_MP_VERSION            6
+   configurePlatforms = [ "build" "host" ];

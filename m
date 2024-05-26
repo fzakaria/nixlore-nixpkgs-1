@@ -1,12 +1,12 @@
 From: "amyipdev" <amyipdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libitl: init at 0.1.8
-Date: Sun, 26 May 2024 22:30:51 +0000
-Message-ID: <314794.rc1615340598@nixpkgs.nixlore.dev>
-In-Reply-To: <314794.rc1615135124@nixpkgs.nixlore.dev>
-References: <314794@nixpkgs.nixlore.dev> <314794.rc1615135124@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 22:32:12 +0000
+Message-ID: <314794.rc1615340821@nixpkgs.nixlore.dev>
+In-Reply-To: <314794.rc1615147444@nixpkgs.nixlore.dev>
+References: <314794@nixpkgs.nixlore.dev> <314794.rc1615147444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314794#discussion_r1615340598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314794#discussion_r1615340821
 X-GitHub-Login: amyipdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,5 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation (finalAttrs: {
 > +  pname = "libitl";
 > +  version = "0.1.8";
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  outputs = [ "out" ];
 
-Done.
+(And note, this also thus results in the main shared library output being `libitl.so.0.1.8`)

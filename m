@@ -1,22 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.apricot-select: fixup dependency categories and disable tests
-Date: Sun, 26 May 2024 05:24:20 +0000
-Message-ID: <314707.c2132071226@nixpkgs.nixlore.dev>
-In-Reply-To: <314707@nixpkgs.nixlore.dev>
-References: <314707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhdl-ls: 0.80.0 -> 0.81.0
+Date: Sun, 26 May 2024 05:37:39 +0000
+Message-ID: <314749.merged.1716701859@nixpkgs.nixlore.dev>
+In-Reply-To: <314749@nixpkgs.nixlore.dev>
+References: <314749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314707#issuecomment-2132071226
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314749
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314707` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.apricot-select
-- python311Packages.apricot-select.dist
-- python312Packages.apricot-select
-- python312Packages.apricot-select.dist
+Merged into master as 0892bfb02e057d6198aae2d78bdee62423933893.

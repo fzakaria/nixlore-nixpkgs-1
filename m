@@ -1,53 +1,105 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] make(Binary)Wrapper: record created wrappers
-Date: Sun, 26 May 2024 20:17:23 +0000
-Message-ID: <314937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make(Binary)Wrapper: record created wrappers
+Date: Sun, 26 May 2024 20:17:24 +0000
+Message-ID: <314937.patch.3dd090a0631e@nixpkgs.nixlore.dev>
+In-Reply-To: <314937@nixpkgs.nixlore.dev>
+References: <314937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314937/commits/3dd090a0631e5b75897cdc21983a40c897c978ef
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Write a machine-readable list of wrappers (each line is a
+`$wrapper:$original` pair) to ${!outputBin}/nix-support/wrappers.
 
-Write a machine-readable list of wrappers (each line is a `$wrapper:$original` pair) to `${output-wrapper-is-being-written-to}/nix-support/wrappers`.
+A wrapper -> original mapping makes it easier to see through wrappers,
+especially binary wrappers, to the original executable.
 
-A wrapper -> original mapping makes it easier to see through wrappers, especially binary wrappers, to the original executable.
+One case where this helps is when you need to perform analysis on the
+actual executables and associate that analysis with exec wrappers.
 
-One case where this helps is when you need to perform analysis on the actual executables and associate that analysis with exec wrappers.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #173289.
 ---
+ .../make-binary-wrapper.sh                    | 27 +++++++++++++++++++
+ .../build-support/setup-hooks/make-wrapper.sh | 27 +++++++++++++++++++
+ 2 files changed, 54 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314937
-base-commit: 637b531dcf843e877ae4c80963ff0117ffb58299
+diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
+index 3948342a36fc..6e354b41d036 100644
+--- a/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
++++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh
+@@ -53,6 +53,33 @@ makeBinaryWrapper() {
+         -Os \
+         -x c \
+         -o "$wrapper" -
++
++    recordWrapperLore "$wrapper" "$original"
++}
++
++findWrapperOutputRoot(){
++    local wrapper="$1"
++
++    for output in $(getAllOutputNames); do
++        if [[ "$wrapper" == "${!output}"* ]]; then
++            echo "${!output}"
++            return
++        fi
++    done
++    die "Wrapper path '$wrapper' not within any output"
++}
++
++# document this wrapper in a machine-readable format
++recordWrapperLore(){
++    local wrapper="$1"
++    local original="$2"
++    local ideal_output="$(findWrapperOutputRoot "$wrapper")"
++
++    if [[ ! -d "$ideal_output/nix-support" ]]; then
++        mkdir -p "$ideal_output/nix-support"
++    fi
++
++    echo "$wrapper:$original" >> "$ideal_output/nix-support/wrappers"
+ }
+ 
+ # Syntax: wrapProgram <PROGRAM> <MAKE-WRAPPER FLAGS...>
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+index cba158bd31ea..811d9aca2ed4 100644
+--- a/pkgs/build-support/setup-hooks/make-wrapper.sh
++++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
+@@ -190,6 +190,33 @@ makeShellWrapper() {
+          "${flagsBefore-}" '"$@"' "${flagsAfter-}" >> "$wrapper"
+ 
+     chmod +x "$wrapper"
++
++    recordWrapperLore "$wrapper" "$original"
++}
++
++findWrapperOutputRoot(){
++    local wrapper="$1"
++
++    for output in $(getAllOutputNames); do
++        if [[ "$wrapper" == "${!output}"* ]]; then
++            echo "${!output}"
++            return
++        fi
++    done
++    die "Wrapper path '$wrapper' not within any output"
++}
++
++# document this wrapper in a machine-readable format
++recordWrapperLore(){
++    local wrapper="$1"
++    local original="$2"
++    local ideal_output="$(findWrapperOutputRoot "$wrapper")"
++
++    if [[ ! -d "$ideal_output/nix-support" ]]; then
++        mkdir -p "$ideal_output/nix-support"
++    fi
++
++    echo "$wrapper:$original" >> "$ideal_output/nix-support/wrappers"
+ }
+ 
+ addSuffix() {

@@ -1,69 +1,49 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos-artwork.wallpapers.catppuccin-{frappe,latte,macchiato,mocha}: init at 2024-02-15
-Date: Sun, 26 May 2024 20:56:47 +0000
-Message-ID: <314943.patch.91da428e7864@nixpkgs.nixlore.dev>
-In-Reply-To: <314943@nixpkgs.nixlore.dev>
-References: <314943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixVersions.git: 2.23.0pre20240520_b7709d14 -> 2.23.0pre20240526_7de033d6
+Date: Sun, 26 May 2024 20:57:21 +0000
+Message-ID: <314944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314943/commits/91da428e7864b3de465c47704f58aaaeb7dae0de
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314944
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/nixos-artwork/wallpapers.nix | 40 +++++++++++++++++++++
- 1 file changed, 40 insertions(+)
 
-diff --git a/pkgs/data/misc/nixos-artwork/wallpapers.nix b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-index 45d84e7c56f7..9a8b76e8f0c7 100644
---- a/pkgs/data/misc/nixos-artwork/wallpapers.nix
-+++ b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-@@ -110,6 +110,46 @@ rec {
-     license = lib.licenses.cc-by-sa-40;
-   };
- 
-+  catppuccin-frappe = mkNixBackground {
-+    name = "catppuccin-frappe-2024-02-15";
-+    description = "Catppuccin Frappé colorscheme wallpaper for NixOS";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-frappe.png";
-+      hash = "sha256-wtBffKK9rqSJo8+7Wo8OMruRlg091vdroyUZj5mDPfI=";
-+    };
-+    license = lib.licenses.cc-by-sa-40;
-+  };
-+
-+  catppuccin-latte = mkNixBackground {
-+    name = "catppuccin-latte-2024-02-15";
-+    description = "Catppuccin Latte colorscheme wallpaper for NixOS";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-latte.png";
-+      hash = "sha256-Y6WCwmHOLBStj1D9mcU2082y1fhAFHna01ajfUHxehk=";
-+    };
-+    license = lib.licenses.cc-by-sa-40;
-+  };
-+
-+  catppuccin-macchiato = mkNixBackground {
-+    name = "catppuccin-macchiato-2024-02-15";
-+    description = "Catppuccin Macchiato colorscheme wallpaper for NixOS";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-macchiato.png";
-+      hash = "sha256-SkXrLbHvBOItJ7+8vW+6iXV+2g0f8bUJf9KcCXYOZF0=";
-+    };
-+    license = lib.licenses.cc-by-sa-40;
-+  };
-+
-+  catppuccin-mocha = mkNixBackground {
-+    name = "catppuccin-mocha-2024-02-15";
-+    description = "Catppuccin Mochacolorscheme wallpaper for NixOS";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-mocha.png";
-+      hash = "sha256-fmKFYw2gYAYFjOv4lr8IkXPtZfE1+88yKQ4vjEcax1s=";
-+    };
-+    license = lib.licenses.cc-by-sa-40;
-+  };
-+
-   dracula = mkNixBackground {
-     name = "dracula-2020-07-02";
-     description = "Nix background based on the Dracula color palette";
+## Description of changes
+Changes: https://github.com/NixOS/nix/compare/b7709d14...7de033d6
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314944
+base-commit: a5f800ab48f10417fb626a07c67a10cb4fac33f6

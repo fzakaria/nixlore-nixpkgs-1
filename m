@@ -1,44 +1,56 @@
-From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_pythonPackages.shiboken2:_mark_as_broken_on_Python_?= =?utf-8?q?=E2=89=A5_3.12?=
-Date: Sun, 26 May 2024 23:27:19 +0000
-Message-ID: <314968.patch.13baded6aeb8@nixpkgs.nixlore.dev>
-In-Reply-To: <314968@nixpkgs.nixlore.dev>
-References: <314968@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?gnomeExtensions.pop-shell:_Keyboard_shortcuts_aren=E2=80=99t_li?= =?utf-8?q?sted_in_settings?=
+Date: Sun, 26 May 2024 23:30:10 +0000
+Message-ID: <314969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314968/commits/13baded6aeb86c12029544a55d0311a243bd2858
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314969
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shiboken2 uses distutils, which was removed in Python 3.12.
-This is the case in the currently packaged shiboken2 5.15.11,
-as well as in the latest 5.x upstream release 5.15.12.
+### Describe the bug
 
-We can't use the 6.x releases, as those are for shiboken6,
-not shiboken2.
+Pop Shell [reportedly](https://github.com/pop-os/shell/issues/1400#issuecomment-1194771765) defines keyboard shortcuts that can be configured via GNOME’s settings, but they are missing.
+
+### Steps To Reproduce
+
+1. Enable `gnomeExtensions.pop-shell` and re–log in.
+2. View *Settings* → *Keyboard* → *View and Customize Shortcuts*.
+
+### Expected behavior
+
+The available keyboard shortcuts include *Move, resize, and swap windows* → *Move window left outside management mode*.
+
+### Additional context
+
+I can see the keyboard shortcuts [listed in the Pop Shell source](https://github.com/pop-os/shell/blob/aafc9458a47a68c396933c637de00421f5198a2a/keybindings/10-pop-shell-move.xml) but I’m not sure how to make GNOME use them.
+
+### Notify maintainers
+
+@genofire
+
+### Metadata
+
+```console
+$ nix-info --markdown
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.91, NixOS, 23.11 (Tapir), 23.11.7237.46397778ef1f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nix-math, nixos-23.11, nixos-hardware"`
+ - channels(ak): `"community-vscode-extensions, home-manager-23.11.tar.gz, nix-colors, rust-overlay, unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/python-modules/shiboken2/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
-index 5d313334ae3a..abf29ffaff97 100644
---- a/pkgs/development/python-modules/shiboken2/default.nix
-+++ b/pkgs/development/python-modules/shiboken2/default.nix
-@@ -7,6 +7,7 @@
-   qt5,
-   libxcrypt,
-   llvmPackages_15,
-+  pythonAtLeast,
- }:
- 
- stdenv.mkDerivation {
-@@ -58,6 +59,6 @@ stdenv.mkDerivation {
-     ];
-     homepage = "https://wiki.qt.io/Qt_for_Python";
-     maintainers = with maintainers; [ gebner ];
--    broken = stdenv.isDarwin;
-+    broken = stdenv.isDarwin || pythonAtLeast "3.12";
-   };
- }
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314969

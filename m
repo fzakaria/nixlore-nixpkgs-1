@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_maintainers/scripts/bootstrap-files:_document_t?= =?utf-8?q?he_procedure_of_adding=E2=80=A6?=
-Date: Sun, 26 May 2024 10:37:47 +0000
-Message-ID: <314823.c2132170817@nixpkgs.nixlore.dev>
-In-Reply-To: <314823@nixpkgs.nixlore.dev>
-References: <314823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.58.0 -> 2.58.1
+Date: Sun, 26 May 2024 10:38:12 +0000
+Message-ID: <314777.r2079570313@nixpkgs.nixlore.dev>
+In-Reply-To: <314777@nixpkgs.nixlore.dev>
+References: <314777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314823#issuecomment-2132170817
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314777#pullrequestreview-2079570313
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @OPNA2608 who dealt with new target addition as part of https://github.com/NixOS/nixpkgs/issues/253715
+Approved.
+
+Changelog sounds okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

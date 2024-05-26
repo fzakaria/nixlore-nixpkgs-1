@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] busybox-sandbox-shell: replace pkgsStatic with useMusl
-Date: Sun, 26 May 2024 14:32:03 +0000
-Message-ID: <314845.rc1615215249@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 14:37:19 +0000
+Message-ID: <314845.rc1615216153@nixpkgs.nixlore.dev>
 In-Reply-To: <314845.rc1615213728@nixpkgs.nixlore.dev>
 References: <314845@nixpkgs.nixlore.dev> <314845.rc1615213728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314845#discussion_r1615215249
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314845#discussion_r1615216153
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # Prefer musl if the host platform supports it.
 > +    stdenv.hostPlatform.isGnu && lib.meta.availableOn stdenv.hostPlatform musl;
 
-Well, the question is, which choice is better for users?  It sounds like the musl version in, if the glibc one is still much bigger, and there's no other difference between them.
+Probably not. Though personally I don't mind using `musl` that much because `/bin/sh` is rarely used and it brings the final closure size down as a side benefit.
+
+Imo we don't need to make that decision in this PR.

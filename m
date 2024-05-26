@@ -1,51 +1,54 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.ts-comments-nvim: init at 2024-05-26
-Date: Sun, 26 May 2024 16:34:44 +0000
-Message-ID: <314885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.ts-comments-nvim: init at 2024-05-26
+Date: Sun, 26 May 2024 16:34:45 +0000
+Message-ID: <314885.patch.550a690039b5@nixpkgs.nixlore.dev>
+In-Reply-To: <314885@nixpkgs.nixlore.dev>
+References: <314885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314885/commits/550a690039b513ab6fb5f5180a2624813cd71ecf
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tiny plugin to enhance Neovim's native comments
-
-Homepage: https://github.com/folke/ts-comments.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314885
-base-commit: 92416bb8d9d60d025cc7282f685a2296f5a37da0
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 2ee527ffef92..97fb8a2c7982 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11257,6 +11257,18 @@ final: prev:
+     meta.homepage = "https://github.com/tesaguri/trust.vim/";
+   };
+ 
++  ts-comments-nvim = buildVimPlugin {
++    pname = "ts-comments.nvim";
++    version = "2024-05-26";
++    src = fetchFromGitHub {
++      owner = "folke";
++      repo = "ts-comments.nvim";
++      rev = "f7ded340b4c6b317593b867838bf7ace354a67d4";
++      sha256 = "1pajs8xsx65d5wzr6j98b0am52np2qijk8k7nc6dg6ibjfvwssyr";
++    };
++    meta.homepage = "https://github.com/folke/ts-comments.nvim/";
++  };
++
+   tslime-vim = buildVimPlugin {
+     pname = "tslime.vim";
+     version = "2020-09-09";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 8e25dd040a68..d1311289ca6a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -945,6 +945,7 @@ https://github.com/simonmclean/triptych.nvim/,HEAD,
+ https://github.com/folke/trouble.nvim/,,
+ https://github.com/Pocco81/true-zen.nvim/,,
+ https://github.com/tesaguri/trust.vim/,HEAD,
++https://github.com/folke/ts-comments.nvim/,HEAD,
+ https://github.com/jgdavey/tslime.vim/,,
+ https://github.com/Quramy/tsuquyomi/,,
+ https://github.com/folke/twilight.nvim/,,

@@ -1,75 +1,47 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.clint: refactor and clean up dependencies
-Date: Sun, 26 May 2024 06:46:34 +0000
-Message-ID: <314778.patch.c96db157d331@nixpkgs.nixlore.dev>
-In-Reply-To: <314778@nixpkgs.nixlore.dev>
-References: <314778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghidra: improve desktop support
+Date: Sun, 26 May 2024 06:50:33 +0000
+Message-ID: <314779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314778/commits/c96db157d3311fc0d7bb48a205277878258a850b
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314779
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/clint/default.nix          | 33 ++++---------------
- 1 file changed, 7 insertions(+), 26 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/clint/default.nix b/pkgs/development/python-modules/clint/default.nix
-index 33a676719c4a..87bc6568c587 100644
---- a/pkgs/development/python-modules/clint/default.nix
-+++ b/pkgs/development/python-modules/clint/default.nix
-@@ -2,45 +2,26 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  python,
--  mock,
--  blessings,
--  nose,
--  pillow,
-+  setuptools,
-+  pytestCheckHook,
-   args,
--  pkgs,
- }:
- 
- buildPythonPackage rec {
-   pname = "clint";
-   version = "0.5.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1an5lkkqk1zha47198p42ji3m94xmzx1a03dn7866m87n4r4q8h5";
-+    hash = "sha256-BSJMMrEHVWPQsW0AFfqvnaQ6ohTkohQOUfCHieekxao=";
-   };
- 
--  LC_ALL = "en_US.UTF-8";
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
--    pillow
--    blessings
--    args
--  ];
-+  dependencies = [ args ];
- 
--  # nose-progressive and clint are not actively maintained
--  # no longer compatible as behavior demand 2to3, which was removed
--  # in setuptools>=58
--  doCheck = false;
--  nativeCheckInputs = [
--    mock
--    nose
--    pkgs.glibcLocales
--  ];
--  checkPhase = ''
--    ${python.interpreter} test_clint.py
--  '';
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "clint" ];
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314779
+base-commit: 8debaa1f45995e3a621c1f55c09bf68e214f5878

@@ -1,40 +1,88 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/ncdns: remove dead code, mark unused parameters with `_`
-Date: Sun, 26 May 2024 20:00:37 +0000
-Message-ID: <314933.patch.b375b56327f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/thanos: Replace custom config format handling with `pkgs.formats.yaml`
+Date: Sun, 26 May 2024 20:00:38 +0000
+Message-ID: <314933.patch.46c93546e1d6@nixpkgs.nixlore.dev>
 In-Reply-To: <314933@nixpkgs.nixlore.dev>
 References: <314933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314933/commits/b375b56327f6c8ea3756dfd3d79fddeb17e96a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314933/commits/46c93546e1d6fe0ab337ba0453a67efa4b1340ae
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found using `deadnix`.
 ---
- nixos/modules/services/networking/ncdns.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/monitoring/thanos.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ncdns.nix b/nixos/modules/services/networking/ncdns.nix
-index 6de8248bbee8..011cdd5adaf6 100644
---- a/nixos/modules/services/networking/ncdns.nix
-+++ b/nixos/modules/services/networking/ncdns.nix
-@@ -4,7 +4,6 @@ let
-   cfg  = cfgs.ncdns;
+diff --git a/nixos/modules/services/monitoring/thanos.nix b/nixos/modules/services/monitoring/thanos.nix
+index 10f4d08f8874..097d34e6440d 100644
+--- a/nixos/modules/services/monitoring/thanos.nix
++++ b/nixos/modules/services/monitoring/thanos.nix
+@@ -28,7 +28,7 @@ let
+   cfg = config.services.thanos;
  
-   dataDir  = "/var/lib/ncdns";
--  username = "ncdns";
+   nullOpt = type: description: mkOption {
+-    type = types.nullOr type;
++    type = if type.check null then type else types.nullOr type;
+     default = null;
+     description = description;
+   };
+@@ -85,11 +85,7 @@ let
+     };
+   };
  
-   format = pkgs.formats.toml {};
+-  toYAML = name: attrs: pkgs.runCommand name {
+-    preferLocalBuild = true;
+-    json = builtins.toFile "${name}.json" (builtins.toJSON attrs);
+-    nativeBuildInputs = [ pkgs.remarshal ];
+-  } "json2yaml -i $json -o $out";
++  format = pkgs.formats.yaml {};
  
-@@ -19,7 +18,7 @@ let
-   needsKeygen = lib.all lib.id (lib.flip lib.mapAttrsToList cfg.dnssec.keys
-     (n: v: v == lib.getAttr n defaultFiles));
+   thanos = cmd: "${cfg.package}/bin/thanos ${cmd}" +
+     (let args = cfg.${cmd}.arguments;
+@@ -144,10 +140,10 @@ let
+         option = mkOption {
+           type = with types; nullOr str;
+           default = if cfg.tracing.config == null then null
+-                    else toString (toYAML "tracing.yaml" cfg.tracing.config);
++                    else toString (format.generate "tracing.yaml" cfg.tracing.config);
+           defaultText = literalExpression ''
+             if config.services.thanos.<cmd>.tracing.config == null then null
+-            else toString (toYAML "tracing.yaml" config.services.thanos.<cmd>.tracing.config);
++            else toString (format.generate "tracing.yaml" config.services.thanos.<cmd>.tracing.config);
+           '';
+           description = ''
+             Path to YAML file that contains tracing configuration.
+@@ -160,7 +156,7 @@ let
+       tracing.config =
+         {
+           toArgs = _opt: _attrs: [];
+-          option = nullOpt types.attrs ''
++          option = nullOpt format.type ''
+             Tracing configuration.
  
--  mkDefaultAttrs = lib.mapAttrs (n: v: lib.mkDefault v);
-+  mkDefaultAttrs = lib.mapAttrs (_n: v: lib.mkDefault v);
+             When not `null` the attribute set gets converted to
+@@ -209,10 +205,10 @@ let
+         option = mkOption {
+           type = with types; nullOr str;
+           default = if cfg.objstore.config == null then null
+-                    else toString (toYAML "objstore.yaml" cfg.objstore.config);
++                    else toString (format.generate "objstore.yaml" cfg.objstore.config);
+           defaultText = literalExpression ''
+             if config.services.thanos.<cmd>.objstore.config == null then null
+-            else toString (toYAML "objstore.yaml" config.services.thanos.<cmd>.objstore.config);
++            else toString (format.generate "objstore.yaml" config.services.thanos.<cmd>.objstore.config);
+           '';
+           description = ''
+             Path to YAML file that contains object store configuration.
+@@ -225,7 +221,7 @@ let
+       objstore.config =
+         {
+           toArgs = _opt: _attrs: [];
+-          option = nullOpt types.attrs ''
++          option = nullOpt format.type ''
+             Object store configuration.
  
- in
- 
+             When not `null` the attribute set gets converted to

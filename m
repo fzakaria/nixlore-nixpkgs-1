@@ -1,16 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] editline: enable sigstop
-Date: Sun, 26 May 2024 22:01:13 +0000
-Message-ID: <314657.c2132409098@nixpkgs.nixlore.dev>
-In-Reply-To: <314657@nixpkgs.nixlore.dev>
-References: <314657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.apricot-select: fixup dependency categories and disable tests
+Date: Sun, 26 May 2024 22:01:49 +0000
+Message-ID: <314707.r2079794177@nixpkgs.nixlore.dev>
+In-Reply-To: <314707@nixpkgs.nixlore.dev>
+References: <314707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314657#issuecomment-2132409098
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314707#pullrequestreview-2079794177
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok for Nix. Other language repls like Python and GHC behave like this to.
-Did you test `jush`? It's a shell, and I don't think shells should suspend on `^Z`.
+Approved.
+
+It would be great if there were comments in the code to prevent someone from accidentally enabling the tests.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,19 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] wasmtime: fix build on aarch64
-Date: Sun, 26 May 2024 08:56:16 +0000
-Message-ID: <314788.r2079549107@nixpkgs.nixlore.dev>
-In-Reply-To: <314788@nixpkgs.nixlore.dev>
-References: <314788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angie: 1.4.1 -> 1.5.1
+Date: Sun, 26 May 2024 08:56:19 +0000
+Message-ID: <314568.merged.1716713779@nixpkgs.nixlore.dev>
+In-Reply-To: <314568@nixpkgs.nixlore.dev>
+References: <314568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314788#pullrequestreview-2079549107
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314568
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I also built in on aarch64, although not with nixpkgs-review.
-
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Merged into master as 0155b603f7eb236ffff3e0c10a1767278c4ca3d0.

@@ -1,93 +1,49 @@
-From: "Giulio Cocconi" <coccogiulio8@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnu-smalltalk: Numbered the patch
-Date: Sun, 26 May 2024 09:51:46 +0000
-Message-ID: <314810.patch.7619c9693e02@nixpkgs.nixlore.dev>
-In-Reply-To: <314810@nixpkgs.nixlore.dev>
-References: <314810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] saunasfs: init at 4.2.0
+Date: Sun, 26 May 2024 09:56:56 +0000
+Message-ID: <314811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314810/commits/7619c9693e023375b37c91a0634817189e711447
-X-GitHub-Login: GiulioCocconi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314811
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnu-smalltalk/0000-fix_mkorder.patch      | 21 +++++++++++++++++++
- .../compilers/gnu-smalltalk/default.nix       |  6 +++++-
- .../compilers/gnu-smalltalk/fix_mkorder.patch | 21 -------------------
- 3 files changed, 26 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/compilers/gnu-smalltalk/0000-fix_mkorder.patch
- delete mode 100644 pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
+## Description of changes
 
-diff --git a/pkgs/development/compilers/gnu-smalltalk/0000-fix_mkorder.patch b/pkgs/development/compilers/gnu-smalltalk/0000-fix_mkorder.patch
-new file mode 100644
-index 000000000000..7b6fae2d5f03
---- /dev/null
-+++ b/pkgs/development/compilers/gnu-smalltalk/0000-fix_mkorder.patch
-@@ -0,0 +1,21 @@
-+--- a/packages/gtk/mkorder.awk
-++++ b/packages/gtk/mkorder.awk
-+@@ -33,6 +33,9 @@
-+     paths[1] = "."
-+     n_paths = 1
-+     n_prefixes = split(_prefixes, prefixes)
-++
-++	ignored_files = [ "glib/gwin32.h" ]
-++
-+     split(_libs, libs)
-+     split(_files, files)
-+     for (i = 1; (i in libs); i++)
-+@@ -60,7 +63,7 @@
-+
-+ function process_file(name, file) {
-+     file = find_file(name)
-+-    if (file in processed)
-++    if ((name in ignored_files) or (file in processed))
-+ 	return
-+     processed[file] = 1
-+     if (file == "")
-diff --git a/pkgs/development/compilers/gnu-smalltalk/default.nix b/pkgs/development/compilers/gnu-smalltalk/default.nix
-index de54a49c7fd1..c6d910903120 100644
---- a/pkgs/development/compilers/gnu-smalltalk/default.nix
-+++ b/pkgs/development/compilers/gnu-smalltalk/default.nix
-@@ -25,7 +25,11 @@ in stdenv.mkDerivation rec {
-     sha256 = "1k2ssrapfzhngc7bg1zrnd9n2vyxp9c9m70byvsma6wapbvib6l1";
-   };
- 
--  patches = [ ./fix_mkorder.patch ];
-+  patches = [
-+    # The awk script incorrectly parsed `glib/glib.h` and was trying to find `glib/gwin32.h`,
-+    # that isn't included since we're building only for linux.
-+    ./0000-fix_mkorder.patch
-+  ];
- 
-   # The dependencies and their justification are explained at
-   # http://smalltalk.gnu.org/download
-diff --git a/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch b/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
-deleted file mode 100644
-index 7b6fae2d5f03..000000000000
---- a/pkgs/development/compilers/gnu-smalltalk/fix_mkorder.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
----- a/packages/gtk/mkorder.awk
--+++ b/packages/gtk/mkorder.awk
--@@ -33,6 +33,9 @@
--     paths[1] = "."
--     n_paths = 1
--     n_prefixes = split(_prefixes, prefixes)
--+
--+	ignored_files = [ "glib/gwin32.h" ]
--+
--     split(_libs, libs)
--     split(_files, files)
--     for (i = 1; (i in libs); i++)
--@@ -60,7 +63,7 @@
--
-- function process_file(name, file) {
--     file = find_file(name)
---    if (file in processed)
--+    if ((name in ignored_files) or (file in processed))
-- 	return
--     processed[file] = 1
--     if (file == "")
+SaunaFS is a distributed Posix file system build on the code base of LizardFS.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314811
+base-commit: e2c22462ec5a6de9717499cc5b80d1d667fec256

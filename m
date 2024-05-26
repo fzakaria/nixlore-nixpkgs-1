@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.sphinx-design: 0.5.0 -> 0.6.0
-Date: Sun, 26 May 2024 06:40:04 +0000
-Message-ID: <314773.patch.e64c5efb0f59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.sphinx-design: drop support for Python 3.8
+Date: Sun, 26 May 2024 06:40:05 +0000
+Message-ID: <314773.patch.a02532fa726c@nixpkgs.nixlore.dev>
 In-Reply-To: <314773@nixpkgs.nixlore.dev>
 References: <314773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314773/commits/e64c5efb0f59ce718bb15d70a5a83436e40a7336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314773/commits/a02532fa726cb6a16b2f2e17e3d9ec389d0e8ce9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinx-design/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sphinx-design/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/sphinx-design/default.nix b/pkgs/development/python-modules/sphinx-design/default.nix
-index 1c7db81d2b2c..8c5abf5d04bb 100644
+index 8c5abf5d04bb..8615c88571c5 100644
 --- a/pkgs/development/python-modules/sphinx-design/default.nix
 +++ b/pkgs/development/python-modules/sphinx-design/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx-design";
--  version = "0.5.0";
-+  version = "0.6.0";
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
  
    format = "pyproject";
  
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
    src = fetchPypi {
      inherit version;
-     pname = "sphinx_design";
--    hash = "sha256-6OUTrOpvktFcbeOzTpVEWPJFuOdhtFtjlQ9lNzNSqwA=";
-+    hash = "sha256-7I48XFn+1ASbOlouIJNg/qsxgpNGtfagx8NCuJQIIZI=";
-   };
- 
-   nativeBuildInputs = [ flit-core ];

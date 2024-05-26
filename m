@@ -1,35 +1,56 @@
 From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add cholli
-Date: Sun, 26 May 2024 20:00:52 +0000
-Message-ID: <314934.patch.c6b5facae8e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyfa: init at 2.60.1
+Date: Sun, 26 May 2024 20:00:53 +0000
+Message-ID: <314934.patch.65c965f047b6@nixpkgs.nixlore.dev>
 In-Reply-To: <314934@nixpkgs.nixlore.dev>
 References: <314934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934/commits/c6b5facae8e69c1d2de54e0a57cfbd3305e64919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934/commits/65c965f047b699a9ebd51afa95031c5b33f2a40a
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/py/pyfa/package.nix | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/py/pyfa/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 73b917770384..ba7b0f3d34e5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3823,6 +3823,12 @@
-     github = "CHN-beta";
-     githubId = 35858462;
-   };
-+  cholli = {
-+    email = "christoph.hollizeck@hey.com";
-+    github = "Daholli";
-+    githubId = 25060097;
-+    name = "Christoph Hollizeck";
+diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+new file mode 100644
+index 000000000000..f056ee9e99a0
+--- /dev/null
++++ b/pkgs/by-name/py/pyfa/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++}:
++let
++  version = "2.60.1";
++in
++appimageTools.wrapType2 {
++  inherit version;
++  pname = "pyfa";
++
++  src = fetchurl {
++    name = "pyfa-appimage-${version}";
++    url = "https://github.com/pyfa-org/Pyfa/releases/download/v${version}/pyfa-v${version}-linux.AppImage";
++    hash = "sha256-+nyIG6pweIgC6ZiWJaO4E2Fp0/zP+DhQrUWzHnIBQXk=";
 +  };
-   choochootrain = {
-     email = "hurshal@imap.cc";
-     github = "choochootrain";
++
++  meta = {
++    description = "Python fitting assistant, cross-platform fitting tool for EVE Online";
++    homepage = "https://github.com/pyfa-org/Pyfa";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      toasteruwu
++      cholli
++    ];
++    mainProgram = "pyfa";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = lib.platforms.linux;
++  };
++}

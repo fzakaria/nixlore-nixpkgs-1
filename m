@@ -1,49 +1,73 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.latex2pydata: init at 0.2.0
-Date: Sun, 26 May 2024 03:33:08 +0000
-Message-ID: <314745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.latex2pydata: init at 0.2.0
+Date: Sun, 26 May 2024 03:33:09 +0000
+Message-ID: <314745.patch.f27746b0df54@nixpkgs.nixlore.dev>
+In-Reply-To: <314745@nixpkgs.nixlore.dev>
+References: <314745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314745/commits/f27746b0df54683256d1eb30679d7f6e1a565264
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [latex2pydata](https://github.com/gpoore/latex2pydata), which allows [LaTeX](https://www.latex-project.org/) to save data to file using [Python literal syntax](https://docs.python.org/3/reference/lexical_analysis.html#literals), and provides a Python library for loading this data in Python. This is the python library part.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/latex2pydata/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/latex2pydata/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/314745
-base-commit: baf1c6e1a4aac1619a77336a3af65552fee3b01f
+diff --git a/pkgs/development/python-modules/latex2pydata/default.nix b/pkgs/development/python-modules/latex2pydata/default.nix
+new file mode 100644
+index 000000000000..f6b9654aaad5
+--- /dev/null
++++ b/pkgs/development/python-modules/latex2pydata/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, setuptools
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "latex2pydata";
++  version = "0.2.0";
++
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-lFYGBFox7fv/vlfqZN3xsh9UIRCQ+C5Cizq9j4RTcJ0=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    homepage = "https://github.com/gpoore/latex2pydata";
++    description = "Send data from LaTeX to Python using Python literal format";
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b772f9d51e7d..f30318821f3f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6501,6 +6501,8 @@ self: super: with self; {
+ 
+   latex2mathml = callPackage ../development/python-modules/latex2mathml { };
+ 
++  latex2pydata = callPackage ../development/python-modules/latex2pydata { };
++
+   latexcodec = callPackage ../development/python-modules/latexcodec { };
+ 
+   latexify-py = callPackage ../development/python-modules/latexify-py { };

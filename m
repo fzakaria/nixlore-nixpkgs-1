@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "itsspher" <itsspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zerotierone: fix static compilation
-Date: Sun, 26 May 2024 11:57:30 +0000
-Message-ID: <314824.rc1615173450@nixpkgs.nixlore.dev>
-In-Reply-To: <314824.patch.2d02bb69f6fd@nixpkgs.nixlore.dev>
-References: <314824@nixpkgs.nixlore.dev> <314824.patch.2d02bb69f6fd@nixpkgs.nixlore.dev>
+Subject: Package request: Easy Audio Sync
+Date: Sun, 26 May 2024 12:03:59 +0000
+Message-ID: <314834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1615173450
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314834
+X-GitHub-Login: itsspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-> @@ -65,6 +65,19 @@ in stdenv.mkDerivation {
-> [...]
-> +
-> +  # Cargo won't compile to target/release but to target/<RUST_TARGET>/release when a target is
-> +  # explicitly defined. The build-system however expects target/release. Hence we just symlink from
-> +  # the latter to the former.
-> +  preBuild = ''
-> +    mkdir --parent -- rustybits/target/release
-> +    ln --relative --symbolic -- \
-> +      $PWD/rustybits/target/${stdenv.hostPlatform.rust.rustcTarget}/release/libzeroidc.a \
+**Project description**
 
-$PWD can be replaced by .
+From the project GitHub:
+Easy Audio Sync is an audio library syncing and conversion utility. The intended use is syncing an audio library with many lossless files to a mobile device with limited storage.
+
+The program's design is inspired by the [rsync](https://github.com/WayneD/rsync) utility. It supports folder-based source to destination syncing, with added audio transcoding capability, and is GUI-based instead of CLI-based.
+
+**Metadata**
+
+* homepage URL: https://github.com/complexlogic/EasyAudioSync
+* source URL: https://github.com/complexlogic/EasyAudioSync
+* license: Public Domain (Unlicense)
+* platforms: Linux, Windows, and macOS
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/314834

@@ -1,15 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clash-verge-rev: 1.6.2 -> 1.6.3
-Date: Sun, 26 May 2024 13:40:48 +0000
-Message-ID: <314841.c2132228419@nixpkgs.nixlore.dev>
+Date: Sun, 26 May 2024 13:40:56 +0000
+Message-ID: <314841.merged.1716730856@nixpkgs.nixlore.dev>
 In-Reply-To: <314841@nixpkgs.nixlore.dev>
 References: <314841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314841#issuecomment-2132228419
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314841
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as a0fb1d4929c1de5af902a252dfe28abcc0aa0b47.

@@ -1,91 +1,49 @@
-From: "Benjamin Lee" <benjamin@computer.surgery>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rocksdb: add enableLiburing option
-Date: Sun, 26 May 2024 20:57:50 +0000
-Message-ID: <314945.patch.65a6502a69c4@nixpkgs.nixlore.dev>
-In-Reply-To: <314945@nixpkgs.nixlore.dev>
-References: <314945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] grafana: 10.4.2 -> 10.4.3
+Date: Sun, 26 May 2024 21:12:05 +0000
+Message-ID: <314946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314945/commits/65a6502a69c4208fd326da0596feaa57de15328e
-X-GitHub-Login: olivia-fl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314946
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/rocksdb/default.nix |  6 ++++
- .../libraries/rocksdb/fix-findliburing.patch  | 29 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/rocksdb/fix-findliburing.patch
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index af52b6a9fa7c..9f662a8b1479 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -11,6 +11,8 @@
- , windows
- , enableJemalloc ? false
- , jemalloc
-+, enableLiburing ? true
-+, liburing
- , enableShared ? !stdenv.hostPlatform.isStatic
- , sse42Support ? stdenv.hostPlatform.sse4_2Support
- }:
-@@ -26,11 +28,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Zifn5Gu/4h6TaEqSaWQ2mFdryeAarqbHWW3fKUGGFac=";
-   };
- 
-+  patches = [ ./fix-findliburing.patch ];
-+
-   nativeBuildInputs = [ cmake ninja ];
- 
-   propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
- 
-   buildInputs = lib.optional enableJemalloc jemalloc
-+    ++ lib.optional enableLiburing liburing
-     ++ lib.optional stdenv.hostPlatform.isMinGW windows.mingw_w64_pthreads;
- 
-   outputs = [
-@@ -45,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     "-DPORTABLE=1"
-     "-DWITH_JEMALLOC=${if enableJemalloc then "1" else "0"}"
-+    "-DWITH_LIBURING=${if enableLiburing then "1" else "0"}"
-     "-DWITH_JNI=0"
-     "-DWITH_BENCHMARK_TOOLS=0"
-     "-DWITH_TESTS=1"
-diff --git a/pkgs/development/libraries/rocksdb/fix-findliburing.patch b/pkgs/development/libraries/rocksdb/fix-findliburing.patch
-new file mode 100644
-index 000000000000..c546577813ce
---- /dev/null
-+++ b/pkgs/development/libraries/rocksdb/fix-findliburing.patch
-@@ -0,0 +1,29 @@
-+From 23432b7958ecea64b49ba680767ea5dc696768c9 Mon Sep 17 00:00:00 2001
-+From: Benjamin Lee <benjamin@computer.surgery>
-+Date: Sun, 26 May 2024 17:17:01 -0700
-+Subject: [PATCH] fix findliburing
-+
-+`find_package(... NAMES lib*)` is basically always wrong. The previous
-+code was just hardcoding the static library path to work around the fact
-+that this doesn't work. This breaks the build when only dynamic liburing
-+builds are available.
-+---
-+ cmake/modules/Finduring.cmake | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/cmake/modules/Finduring.cmake b/cmake/modules/Finduring.cmake
-+index 8cb14cb27..87f2df474 100644
-+--- a/cmake/modules/Finduring.cmake
-++++ b/cmake/modules/Finduring.cmake
-+@@ -7,7 +7,7 @@
-+ find_path(uring_INCLUDE_DIR
-+   NAMES liburing.h)
-+ find_library(uring_LIBRARIES
-+-  NAMES liburing.a liburing)
-++  NAMES uring)
-+ 
-+ include(FindPackageHandleStandardArgs)
-+ find_package_handle_standard_args(uring
-+-- 
-+2.44.0
-+
+## Description of changes
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v10.4.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/314946
+base-commit: baf5166949ef8cb8e85e3f940eec53b9c916db64

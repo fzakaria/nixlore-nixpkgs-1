@@ -1,46 +1,25 @@
-From: "paparodeo" <170618376+paparodeo@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xbill: fix clang build
-Date: Sun, 26 May 2024 06:07:32 +0000
-Message-ID: <314766.patch.6b5d1912781e@nixpkgs.nixlore.dev>
-In-Reply-To: <314766@nixpkgs.nixlore.dev>
-References: <314766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okonomiyaki: Mark as broken on Python 3.12
+Date: Sun, 26 May 2024 06:10:12 +0000
+Message-ID: <314561.c2132080101@nixpkgs.nixlore.dev>
+In-Reply-To: <314561@nixpkgs.nixlore.dev>
+References: <314561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314766/commits/6b5d1912781ee42fafcc8b1bd4b008303e9f9d49
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314561#issuecomment-2132080101
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ignore implicit-function-declaration errors and regenerate autotools
-files so configure test programs compile with clang
----
- pkgs/games/xbill/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> > some due to deprecated unittest.assertRaisesRegexP and some for other reasons.
+> 
+> Is it just a problem with the test code? Or is it also a problem with the library itself? If only the test code is incompatible with python312, then I would suggest disabling the test.
 
-diff --git a/pkgs/games/xbill/default.nix b/pkgs/games/xbill/default.nix
-index 05314e6911b9..80d22025626a 100644
---- a/pkgs/games/xbill/default.nix
-+++ b/pkgs/games/xbill/default.nix
-@@ -1,10 +1,10 @@
--{ stdenv, lib, makeDesktopItem, copyDesktopItems, fetchurl, libX11, libXpm, libXt, motif, ... }:
-+{ stdenv, lib, autoreconfHook, makeDesktopItem, copyDesktopItems, fetchurl, libX11, libXpm, libXt, motif, ... }:
- 
- stdenv.mkDerivation rec {
-   pname = "xbill";
-   version = "2.1";
- 
--  nativeBuildInputs = [ copyDesktopItems ];
-+  nativeBuildInputs = [ autoreconfHook copyDesktopItems ];
-   buildInputs = [ libX11 libXpm libXt motif ];
- 
-   NIX_CFLAGS_LINK = "-lXpm";
-@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--with-x"
-     "--enable-motif"
-+  ] ++ lib.optionals stdenv.cc.isClang [
-+    "CFLAGS=-Wno-error=implicit-function-declaration"
-   ];
- 
-   src = fetchurl {
+There are three problems.
+- The dependency zipfile2 is broken so it won’t build anyway.
+- Tests with assertRaisesRegexP fail.
+- And if you fix those additional tests fail.
+
+If it was only the problem that assertRaisesRegexP is deprecated I would’ve provided a patch to replace it with assertRaisesRegex.
+The additional errors for failed tests are in the attached log file but since it won’t build without zipfile2 anyway I didn’t felt like looking into them and reported all of the issues upstream.

@@ -1,73 +1,48 @@
-From: "sveitser" <sveitser@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lua-resty-jwt: unbreak build
-Date: Mon, 27 May 2024 09:33:11 +0000
-Message-ID: <314863.c2133070351@nixpkgs.nixlore.dev>
-In-Reply-To: <314863@nixpkgs.nixlore.dev>
-References: <314863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [23.11] nextcloud28: 28.0.5 -> 28.0.6, nextcloud29: 29.0.0 -> 29.0.1
+Date: Mon, 27 May 2024 09:33:40 +0000
+Message-ID: <315045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314863#issuecomment-2133070351
-X-GitHub-Login: sveitser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315045
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how lua packaging works.
+## Description of changes
+Manual backport of https://github.com/NixOS/nixpkgs/pull/290507 https://github.com/NixOS/nixpkgs/pull/298348 #314096
 
-I tried adding
-```
-lua-resty-hmac-ffi,,,,,,
-```
-to `luarocks-packages.csv` but the update script said it can't find a rockspec file.
+## Things done
 
-I then tried
-```
-lua-resty-hmac-ffi,https://raw.githubusercontent.com/jkeys089/lua-resty-hmac/master/rockspec/lua-resty-hmac-ffi-0.06-1.rockspec,,,,,
-```
-which made the update script succeed and added
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```nix
-lua-resty-hmac-ffi = callPackage({ buildLuarocksPackage, fetchFromGitHub, lua }:
-buildLuarocksPackage {
-  pname = "lua-resty-hmac-ffi";
-  version = "0.06-1";
+---
 
-  src = fetchFromGitHub {
-    owner = "jkeys089";
-    repo = "lua-resty-hmac";
-    rev = "0.06-1";
-    hash = "sha256-CdYps8gqJqa0UzvZ8CsesEyBIb3rr0ZD+ugCr5P96NM=";
-  };
+Add a :+1: [reaction] to [pull requests you find important].
 
-  disabled = lua.luaversion != "5.1";
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  meta = {
-    homepage = "https://github.com/jkeys089/lua-resty-hmac";
-    description = "HMAC functions for ngx_lua and LuaJIT";
-    license.fullName = "BSD-2-Clause License";
-  };
-}) {};
-```
-to `generated-packages.nix`.
-
-The generated package fails to build with
-
-```
-nix-build . -A lua51Packages.lua-resty-hmac-ffi  
-this derivation will be built:
-  /nix/store/x9nxshr63vic92az9ipdsp64j8fjib48-lua5.1-lua-resty-hmac-ffi-0.06-1.drv
-building '/nix/store/x9nxshr63vic92az9ipdsp64j8fjib48-lua5.1-lua-resty-hmac-ffi-0.06-1.drv'...
-structuredAttrs is enabled
-Running phase: unpackPhase
-unpacking source archive /nix/store/qj87v712lzw6kwzd47cj36lb55yp5rq1-source
-source root is source
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-Running phase: buildPhase
-Running phase: installPhase
-
-Error: File not found: ./lua-resty-hmac-ffi-0.06-1.rockspec
-```
-
-Which seems like a strange error. I'm probably doing something wrong.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315045
+base-commit: 70e5ed1d3185d9962646c86496eee88788ffb2f4

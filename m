@@ -1,40 +1,25 @@
-From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
+From: "widlarizer" <widlarizer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Digital Ocean image does not build
-Date: Mon, 27 May 2024 15:29:19 +0000
-Message-ID: <308404.c2133699882@nixpkgs.nixlore.dev>
-In-Reply-To: <308404@nixpkgs.nixlore.dev>
-References: <308404@nixpkgs.nixlore.dev>
+Subject: Re: Runtime failure: tracy
+Date: Mon, 27 May 2024 22:31:41 +0000
+Message-ID: <308220.c2134107817@nixpkgs.nixlore.dev>
+In-Reply-To: <308220@nixpkgs.nixlore.dev>
+References: <308220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308404#issuecomment-2133699882
-X-GitHub-Login: alejandro-angulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308220#issuecomment-2134107817
+X-GitHub-Login: widlarizer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'm running into this same issue. Here's the output I'm seeing
-
+Same problem, same message, with the following system. WM: sway
 ```
-Booting from ROM...
-Probing EDD (edd=off to disable)... oloading kernel modules...
-mounting Nix store...
-mounting host's temporary directory...
-starting stage 2 (/nix/store/hwp2r3d1w6zzsvca7ir4yaw1v8kqxwgk-vm-run-stage2)
-tune2fs 1.47.0 (5-Feb-2023)
-Setting maximal mount count to -1
-Setting interval between checks to 0 seconds
-Setting time filesystem last checked to Mon May 27 06:45:15 2024
-
-dirname: missing operand
-Try 'dirname --help' for more information.
-mkdir: missing operand
-Try 'mkdir --help' for more information.
-[    2.428712] reboot: Power down
-```
-
-I worked around this by adding the following to my configuration:
-
-```nix
-boot.loader.grub.devices = lib.mkForce ["/dev/vda"];
-boot.loader.grub.device = "/dev/vda";
-```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.31, NixOS, 24.05 (Uakari), 24.05pre629726.5710852ba686`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos, nixos-23.05-23.05"`
+ - channels(emil): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```

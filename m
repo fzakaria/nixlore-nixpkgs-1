@@ -1,19 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] freebsd: various improvements and new packages
-Date: Mon, 27 May 2024 20:05:48 +0000
-Message-ID: <315176.r2081421432@nixpkgs.nixlore.dev>
-In-Reply-To: <315176@nixpkgs.nixlore.dev>
-References: <315176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sftpgo: mark as unfreeRedistributable
+Date: Mon, 27 May 2024 20:06:25 +0000
+Message-ID: <315159.r2081421884@nixpkgs.nixlore.dev>
+In-Reply-To: <315159@nixpkgs.nixlore.dev>
+References: <315159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315176#pullrequestreview-2081421432
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315159#pullrequestreview-2081421884
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Let's go!
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

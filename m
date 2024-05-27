@@ -1,32 +1,19 @@
-From: "multivac61" <multivac61@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cmake-lint
-Date: Mon, 27 May 2024 16:08:58 +0000
-Message-ID: <315133@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.mkDerivation: `passthru` attributes for executables, testExecutables and benchExecutables
+Date: Mon, 27 May 2024 16:10:18 +0000
+Message-ID: <315129.c2133781603@nixpkgs.nixlore.dev>
+In-Reply-To: <315129@nixpkgs.nixlore.dev>
+References: <315129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315133
-X-GitHub-Login: multivac61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315129#issuecomment-2133781603
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+The implementation could likely mostly live in nixpkgs with something equivalent as https://github.com/NixOS/cabal2nix/pull/617 being implemented for cabal2nix to list out executable targets. As you can see from the discussion on that PR, there are some reservations about generating this additional metadata, though, mainly code size.
 
-Fork of https://github.com/richq/cmake-lint to continue maintenance. cmakelint parses CMake files and reports style issues.
+I don't think having individual derivations for the components as you propose would be a good idea, since nixpkgs doesn't have component-level granular derivations, but has one big one for everything. Making tons of variants of the same derivation would cause a lot of needless rebuilds of the same stuff potentially since we can't share the work between derivations. I don't think the idea you propose is as useful if you want to use `.exes.foo` and `.exes.bar` which both depend on the same internal lib, but that library has to be built twice.
 
-**Metadata**
-
-* homepage URL: https://github.com/cmake-lint/cmake-lint
-* source URL: https://github.com/cmake-lint/cmake-lint
-* license: apache 2
-* platforms: vim plugin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/315133
+(Maybe not the 100% most accurate thing to transfer the issue since it does need some groundwork in cabal2nix, but clicked too fast…)

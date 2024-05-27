@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] boehmgc: disable tests on aarch64-linux
-Date: Mon, 27 May 2024 13:37:44 +0000
-Message-ID: <314255.c2133505991@nixpkgs.nixlore.dev>
-In-Reply-To: <314255@nixpkgs.nixlore.dev>
-References: <314255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-requests: 2.31.0.20240406 -> 2.32.0.20240523
+Date: Mon, 27 May 2024 13:42:11 +0000
+Message-ID: <314240.r2080956381@nixpkgs.nixlore.dev>
+In-Reply-To: <314240@nixpkgs.nixlore.dev>
+References: <314240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314255#issuecomment-2133505991
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314240#pullrequestreview-2080956381
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofBorg's rebuild-linux labels only consider x86_64-linux...
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

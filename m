@@ -1,37 +1,39 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "luoch" <toluochx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] kodi.packages.invidious: add missing infotagger dependency
-Date: Mon, 27 May 2024 11:29:54 +0000
-Message-ID: <315062.patch.40b1c4d77760@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] dbeaver-bin: add `wrapGAppsHook3`
+Date: Mon, 27 May 2024 11:29:55 +0000
+Message-ID: <315062.patch.72c76409748d@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/40b1c4d777607073831d86d7b6d01224fee3de14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/72c76409748d3c344e7622628abec427dc643af8
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee947a38e298139386ad6bb86f66d8ba38c93a54)
+(cherry picked from commit 4082d7e1153ec015299bda271c5909eef476ea42)
 ---
- pkgs/applications/video/kodi/addons/invidious/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/db/dbeaver-bin/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/video/kodi/addons/invidious/default.nix b/pkgs/applications/video/kodi/addons/invidious/default.nix
-index 36ae8608837d..b975bf48f9d4 100644
---- a/pkgs/applications/video/kodi/addons/invidious/default.nix
-+++ b/pkgs/applications/video/kodi/addons/invidious/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rel, buildKodiAddon, fetchzip, addonUpdateScript, requests, inputstream-adaptive, inputstreamhelper }:
-+{ lib, rel, buildKodiAddon, fetchzip, addonUpdateScript, infotagger, requests, inputstream-adaptive, inputstreamhelper }:
+diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
+index c4998ec7ce90..4f516930c313 100644
+--- a/pkgs/by-name/db/dbeaver-bin/package.nix
++++ b/pkgs/by-name/db/dbeaver-bin/package.nix
+@@ -5,6 +5,7 @@
+ , openjdk17
+ , gnused
+ , autoPatchelfHook
++, wrapGAppsHook3
+ }:
  
- buildKodiAddon rec {
-   pname = "invidious";
-@@ -11,6 +11,7 @@ buildKodiAddon rec {
-   };
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -15,6 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     makeWrapper
+     gnused
+     autoPatchelfHook
++    wrapGAppsHook3
+   ];
  
-   propagatedBuildInputs = [
-+    infotagger
-     requests
-     inputstream-adaptive
-     inputstreamhelper
+   src =

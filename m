@@ -1,74 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Jerry" <42114389+JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] chatty: 0.8.2 -> 0.8.3
-Date: Mon, 27 May 2024 11:29:01 +0000
-Message-ID: <315062.patch.c8423dd60f0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] linuxKernel.kernels.linux_zen: 6.9.1-zen1 -> 6.9.2-zen1
+Date: Mon, 27 May 2024 11:29:02 +0000
+Message-ID: <315062.patch.e2e8cb2abd6b@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/c8423dd60f0fac598e220999e443fce53afee86b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/e2e8cb2abd6bb4982048ee0f9e15e114217885dd
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.gnome.org/World/Chatty/-/blob/v0.8.3/NEWS
-(cherry picked from commit ead03f474aa2d9e9af2b3479b279fe9d140b3429)
+(cherry picked from commit 7359e7f57c4b2a463ff3e678a4b25a8835d98250)
 ---
- .../instant-messengers/chatty/default.nix          | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/chatty/default.nix b/pkgs/applications/networking/instant-messengers/chatty/default.nix
-index ea43f470e8bb..c939412e152f 100644
---- a/pkgs/applications/networking/instant-messengers/chatty/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/chatty/default.nix
-@@ -15,6 +15,7 @@
- , gnome-desktop
- , gspell
- , gtk4
-+, gtksourceview5
- , gst_all_1
- , json-glib
- , libgcrypt
-@@ -28,17 +29,17 @@
- , plugins ? [ ]
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "chatty";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Chatty";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-7SdoN9JjGwELOdISJwS1Afcydp/rE2uq/tHO/UrFKNU=";
-+    hash = "sha256-Ywed/8PhOgmzcka+5dyxjmWTcDBPF90LW+C2eeQmyLo=";
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 0482cbbc09c5..e0f51860e152 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -4,9 +4,9 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "6.9.1"; #zen
++    version = "6.9.2"; #zen
+     suffix = "zen1"; #zen
+-    sha256 = "1a6jqi474kf3353nx927wj5yqx6pcr3nz9qzrpb1vlrq9mwr7jls"; #zen
++    sha256 = "1fsmpryk7an6xqppvilcf3bmxs41mqpc3v4f4c81jgrikg21gxbb"; #zen
+     isLqx = false;
    };
- 
-   nativeBuildInputs = [
-@@ -59,6 +60,7 @@ stdenv.mkDerivation rec {
-     gnome-desktop
-     gspell
-     gtk4
-+    gtksourceview5
-     gst_all_1.gstreamer
-     json-glib
-     libgcrypt
-@@ -82,9 +84,9 @@ stdenv.mkDerivation rec {
-     description = "XMPP and SMS messaging via libpurple and ModemManager";
-     mainProgram = "chatty";
-     homepage = "https://gitlab.gnome.org/World/Chatty";
--    changelog = "https://gitlab.gnome.org/World/Chatty/-/blob/${src.rev}/NEWS";
-+    changelog = "https://gitlab.gnome.org/World/Chatty/-/blob/${finalAttrs.src.rev}/NEWS";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ dotlambda ];
-     platforms = platforms.linux;
-   };
--}
-+})
+   # ./update-zen.py lqx

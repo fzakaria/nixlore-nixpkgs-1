@@ -1,19 +1,60 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kernel/common-config: add MEM_ALLOC_PROFILING by default
-Date: Mon, 27 May 2024 15:34:30 +0000
-Message-ID: <315100.c2133708055@nixpkgs.nixlore.dev>
-In-Reply-To: <315100@nixpkgs.nixlore.dev>
-References: <315100@nixpkgs.nixlore.dev>
+Subject: haskellPackages.mkDerivation: `passthru` attributes for executables, testExecutables and benchExecutables
+Date: Mon, 27 May 2024 15:36:26 +0000
+Message-ID: <315129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315100#issuecomment-2133708055
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315129
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even when disabled by default, there appears to be a significant performance overhead, I don't think this should be enabled:
-> ![image](https://github.com/NixOS/nixpkgs/assets/24614168/a5ac98dc-7826-47e3-883a-b475035acfa1)
-> https://lwn.net/Articles/948695/
+Hey :wave: 
 
-Could you clarify the performance overhead you are seeing?
+I've recently migrated a project from haskell.nix to nixpkgs/cabal2nix.
+One thing I found quite useful in haskell.nix was the ability to directly reference executables, test executables and benchmark executables, e.g.:
+
+Cabal:
+
+```cabal
+executable my-package-foo
+  main-is: MyPackageFoo.hs
+
+executable my-package-bar
+  main-is: MyPackageBar.hs
+```
+
+```nix
+my-package-foo = my-package.exes.my-package-foo
+my-package-bar = my-package.exes.my-package-bar
+```
+
+I had a look at `fromPackageDescription`, as well as the `Pretty` instance of `Derivation`,
+and I think it wouldn't be too hard to generate something like this:
+
+```nix
+mkDerivation {
+  # ...
+  passthru = {
+    executables = {
+      my-package-foo = haskell.lib.compose.setBuildTarget "my-package-foo" my-package;
+      my-package-bar = haskell.lib.compose.setBuildTarget "my-package-foo" my-package;
+    };
+    testExecutables = {
+      my-package-foo-spec = haskell.lib.compose.setBuildTarget "my-package-foo-spec" my-package;
+      my-package-bar-integration = haskell.lib.compose.setBuildTarget "my-package-bar-intergration" my-package;
+    };
+    benchExecutables = # ...
+  };
+}
+```
+
+What do you think?
+Am I missing something? Would you consider this a useful feature?
+
+An obvious downside would be the need for `my-package` to be passed in via `callPackage`.
+This could be mitigated by providing executable names instead of derivations.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315129

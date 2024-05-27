@@ -1,22 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.examples: init at 1.0.2
-Date: Mon, 27 May 2024 00:13:33 +0000
-Message-ID: <299322.c2132447404@nixpkgs.nixlore.dev>
-In-Reply-To: <299322@nixpkgs.nixlore.dev>
-References: <299322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 3.1.0 -> 3.2.2
+Date: Mon, 27 May 2024 12:21:31 +0000
+Message-ID: <299269.c2133368272@nixpkgs.nixlore.dev>
+In-Reply-To: <299269@nixpkgs.nixlore.dev>
+References: <299269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299322#issuecomment-2132447404
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299269#issuecomment-2133368272
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Will merge and backport later today for lack of maintainer response.
 
-  4 packages built:
-
-- python311Packages.examples
-- python311Packages.examples.dist
-- python312Packages.examples
-- python312Packages.examples.dist
+Tests are running fine on aarch64-linux and x86_64-linux.

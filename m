@@ -1,40 +1,50 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nixVersions.git: 2.23.0pre20240520_b7709d14 -> 2.23.0pre20240526_7de033d6
-Date: Mon, 27 May 2024 11:28:56 +0000
-Message-ID: <315062.patch.a621db954a7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] grafana: 10.4.2 -> 10.4.3
+Date: Mon, 27 May 2024 11:28:57 +0000
+Message-ID: <315062.patch.e70226fa1762@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/a621db954a7c648372fb67602262e91c692743bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/e70226fa1762f6cff4493a93d007fc50e3fbda08
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/NixOS/nix/compare/b7709d14...7de033d6
-(cherry picked from commit bbc5af4fccca60d453d95ef451e027877ffc526a)
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v10.4.3
 ---
- pkgs/tools/package-management/nix/default.nix | 6 +++---
+ pkgs/servers/monitoring/grafana/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 5d3698a97e81..7fc4c5ae3703 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -172,12 +172,12 @@ in lib.makeExtensible (self: ({
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 6fdae7302d7d..bb1025d81e04 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -21,7 +21,7 @@ let
+ in
+ buildGoModule rec {
+   pname = "grafana";
+-  version = "10.4.2";
++  version = "10.4.3";
  
-   git = common rec {
-     version = "2.23.0";
--    suffix = "pre20240520_${lib.substring 0 8 src.rev}";
-+    suffix = "pre20240526_${lib.substring 0 8 src.rev}";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "b7709d14a5b3a76d1c5b35b48ea3ed2de6c3dc28";
--      hash = "sha256-v+M9oeOcfgFXVoXqdpaskTHNA0T3Pr/8IOJtCggh+To=";
-+      rev = "7de033d63fbcf97aad164e131ae3a85e5dcebce7";
-+      hash = "sha256-LtsyUsVpr9sM0n1L7MeTw8/6wGtGeXFvKAbPR5lqN8Q=";
-     };
+   subPackages = [ "pkg/cmd/grafana" "pkg/cmd/grafana-server" "pkg/cmd/grafana-cli" ];
+ 
+@@ -29,7 +29,7 @@ buildGoModule rec {
+     owner = "grafana";
+     repo = "grafana";
+     rev = "v${version}";
+-    hash = "sha256-ahG9ABJJUUgrFqqNjkJRA1Gia8T4J90jIsCMFOhZ55w=";
++    hash = "sha256-AII8NNCS3ss4QjMcDBPNWm/lKcoA1D3hW7iqFK4gQOY=";
    };
+ 
+   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
+@@ -74,7 +74,7 @@ buildGoModule rec {
+ 
+   disallowedRequisites = [ offlineCache ];
+ 
+-  vendorHash = "sha256-XmIF/ZWVO1qjSmRPTFnHgxvnliXXicGgsV8gQcKJl9U=";
++  vendorHash = "sha256-DoaQUftrimCB8bqg2X5txcwJlCJyTQSIXQV6ibF4pgc=";
+ 
+   proxyVendor = true;
  

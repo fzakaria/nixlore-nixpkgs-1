@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] GNOME updates 2024-05-25
-Date: Mon, 27 May 2024 04:43:12 +0000
-Message-ID: <314678.c2132631848@nixpkgs.nixlore.dev>
-In-Reply-To: <314678@nixpkgs.nixlore.dev>
-References: <314678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jellyfin, jellyfin-web: 10.9.1 -> 10.9.3, 10.9.2 -> 10.9.3
+Date: Mon, 27 May 2024 05:24:51 +0000
+Message-ID: <314775.c2132666690@nixpkgs.nixlore.dev>
+In-Reply-To: <314775@nixpkgs.nixlore.dev>
+References: <314775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314678#issuecomment-2132631848
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314775#issuecomment-2132666690
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor updates to GNOME 46 apps. Can be backported.
+> Jellyfin 10.9.3 is out btw, maybe this PR should update jellyfin and jellyfin-web to 10.9.3 @nyanloutre @minijackson @purcell @jojosch
+
+Done!

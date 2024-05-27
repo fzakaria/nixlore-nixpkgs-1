@@ -1,34 +1,27 @@
-From: "sveitser" <sveitser@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: unbreak build
-Date: Mon, 27 May 2024 16:00:36 +0000
-Message-ID: <315128.patch.9d97550a5562@nixpkgs.nixlore.dev>
-In-Reply-To: <315128@nixpkgs.nixlore.dev>
-References: <315128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readeck: init at 0.14.0
+Date: Mon, 27 May 2024 16:02:45 +0000
+Message-ID: <315096.rc1616228549@nixpkgs.nixlore.dev>
+In-Reply-To: <315096.patch.da1c83a15004@nixpkgs.nixlore.dev>
+References: <315096@nixpkgs.nixlore.dev> <315096.patch.da1c83a15004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315128/commits/9d97550a5562a5ff714679337e6650f1d0db19d9
-X-GitHub-Login: sveitser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315096#discussion_r1616228549
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grype/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/re/readeck/package.nix b/pkgs/by-name/re/readeck/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    runHook preBuild
+> +    make build
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp dist/readeck $out/bin
 
-diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
-index 25cf7d472839..2394ba246572 100644
---- a/pkgs/by-name/gr/grype/package.nix
-+++ b/pkgs/by-name/gr/grype/package.nix
-@@ -93,6 +93,11 @@ buildGoModule rec {
-     substituteInPlace grype/presenter/sarif/presenter_test.go \
-       --replace-fail "Test_SarifIsValid" "SkipTest_SarifIsValid"
- 
-+    # May fail on NixOS, probably due bug in how syft handles tmpfs.
-+    # See https://github.com/anchore/grype/issues/1822
-+    substituteInPlace grype/distro/distro_test.go \
-+      --replace-fail "Test_NewDistroFromRelease_Coverage" "SkipTest_NewDistroFromRelease_Coverage"
-+
-     # segfault
-     rm grype/db/v5/namespace/cpe/namespace_test.go
-   '';
+I think you can use `install` and get rid of `mkdir` and `cp`.

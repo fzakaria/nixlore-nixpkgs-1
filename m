@@ -1,17 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: don't build with CUDA newer than 11
-Date: Mon, 27 May 2024 14:15:23 +0000
-Message-ID: <314712.rc1616112846@nixpkgs.nixlore.dev>
-In-Reply-To: <314712.patch.b8c7244baec1@nixpkgs.nixlore.dev>
-References: <314712@nixpkgs.nixlore.dev> <314712.patch.b8c7244baec1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-janitor: 0.2.0 -> 0.3.1
+Date: Mon, 27 May 2024 14:21:04 +0000
+Message-ID: <314853.c2133585690@nixpkgs.nixlore.dev>
+In-Reply-To: <314853@nixpkgs.nixlore.dev>
+References: <314853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314712#discussion_r1616112846
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314853#issuecomment-2133585690
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-
-Bureaucrat hat on: would be nice to link logs of a failing build in the issue description
+That's okay I guess... Feel free to request a review from me on the follow-up PR.

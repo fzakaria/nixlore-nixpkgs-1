@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] boehmgc: disable tests on aarch64-linux
-Date: Mon, 27 May 2024 07:04:49 +0000
-Message-ID: <315024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boehmgc: disable tests on aarch64-linux
+Date: Mon, 27 May 2024 07:04:50 +0000
+Message-ID: <315024.patch.6fce09a99e3e@nixpkgs.nixlore.dev>
+In-Reply-To: <315024@nixpkgs.nixlore.dev>
+References: <315024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315024/commits/6fce09a99e3eea4abe081ebef7892c1824ecca84
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #309418.
+double whammy!
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 14c3b26610dcc86311393a2c0e3f01df048127fd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315024
-base-commit: 67a8b308bae9c26be660ccceff3e53a65e01afe1
+ pkgs/by-name/bo/boehmgc/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
+index 213d0ec9e3e3..03192ad284f5 100644
+--- a/pkgs/by-name/bo/boehmgc/package.nix
++++ b/pkgs/by-name/bo/boehmgc/package.nix
+@@ -50,8 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
+       "CFLAGS_EXTRA=-DNO_SOFT_VDB"
+     ];
+ 
+-  # `gctest` fails under emulation on aarch64-darwin
+-  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
++  # `gctest` fails under x86_64 emulation on aarch64-darwin
++  # and also on aarch64-linux (qemu-user)
++  doCheck = !((stdenv.isDarwin && stdenv.isx86_64) || (stdenv.isLinux && stdenv.isAarch64));
+ 
+   enableParallelBuilding = true;
+ 

@@ -1,21 +1,21 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "PriceHiller" <PriceHiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] finamp: init at 0.9.8-beta
-Date: Mon, 27 May 2024 17:30:30 +0000
-Message-ID: <315139.c2133864690@nixpkgs.nixlore.dev>
-In-Reply-To: <315139@nixpkgs.nixlore.dev>
-References: <315139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: 0.13.0 -> 0.13.1
+Date: Mon, 27 May 2024 17:31:56 +0000
+Message-ID: <315136.c2133866049@nixpkgs.nixlore.dev>
+In-Reply-To: <315136@nixpkgs.nixlore.dev>
+References: <315136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315139#issuecomment-2133864690
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315136#issuecomment-2133866049
+X-GitHub-Login: PriceHiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @PriceHiller since you did #312630, can you give a look at this one, please?
 
-  3 packages built:
+Works as expected for me. Shouldn't be a breaking change either -- so should be ok.
 
-- finamp
-- finamp.debug
-- finamp.pubcache
+Hashes match tags.
+
+I'm going to guess that the `Darwin x86_64` builds are still broken. (Which #312936 set out to remove -- seems to have stalled though)

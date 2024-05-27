@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.clustershell
-Date: Mon, 27 May 2024 19:03:05 +0000
-Message-ID: <315146.c2133945717@nixpkgs.nixlore.dev>
-In-Reply-To: <315146@nixpkgs.nixlore.dev>
-References: <315146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.4.43 -> 0.4.44
+Date: Mon, 27 May 2024 19:04:13 +0000
+Message-ID: <315124.c2133946679@nixpkgs.nixlore.dev>
+In-Reply-To: <315124@nixpkgs.nixlore.dev>
+References: <315124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315146#issuecomment-2133945717
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315124#issuecomment-2133946679
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the tests passing in a nix-shell: `nix-shell -A python3Packages.clustershell --run "genericBuild"`. Maybe the issue is related to the Nix build sandbox?
+@NixOS/nixpkgs-merge-bot merge

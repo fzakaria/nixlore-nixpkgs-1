@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aveltras" <aveltras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-23.11] tailscale: 1.58.2 -> 1.66.4
-Date: Mon, 27 May 2024 13:10:22 +0000
-Message-ID: <313691.c2133455150@nixpkgs.nixlore.dev>
-In-Reply-To: <313691@nixpkgs.nixlore.dev>
-References: <313691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-monitor-config: init at 0-unstable-2023-09-26
+Date: Mon, 27 May 2024 13:10:48 +0000
+Message-ID: <313993.rc1616035793@nixpkgs.nixlore.dev>
+In-Reply-To: <313993.rc1614399599@nixpkgs.nixlore.dev>
+References: <313993@nixpkgs.nixlore.dev> <313993.rc1614399599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691#issuecomment-2133455150
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313993#discussion_r1616035793
+X-GitHub-Login: aveltras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is quite a significant bump for stable. Is there no alternative?
+> diff --git a/pkgs/by-name/gn/gnome-monitor-config/package.nix b/pkgs/by-name/gn/gnome-monitor-config/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    mv src/gnome-monitor-config $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A program to help manage GNOME monitor configuration";
+> +    homepage = "https://github.com/jadahl/gnome-monitor-config";
+> +    license = licenses.gpl2Plus;
+
+done

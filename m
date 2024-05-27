@@ -1,22 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.model-checker: 0.3.21 -> 0.4.4
-Date: Mon, 27 May 2024 13:52:25 +0000
-Message-ID: <314913.c2133532425@nixpkgs.nixlore.dev>
-In-Reply-To: <314913@nixpkgs.nixlore.dev>
-References: <314913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zconfig: 4.0 -> 4.1
+Date: Mon, 27 May 2024 13:55:32 +0000
+Message-ID: <314864.c2133539448@nixpkgs.nixlore.dev>
+In-Reply-To: <314864@nixpkgs.nixlore.dev>
+References: <314864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314913#issuecomment-2133532425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314864#issuecomment-2133539448
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314913` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> For me the grype dependency of sbomnix fails to build on master x86 NixOS. It's also broken on hydra.
 
-  4 packages built:
+Works for me locally on `master` (x86_64) and so did it for the update to 0.77.4 (https://github.com/NixOS/nixpkgs/pull/310764#issuecomment-2105606795). 
 
-- python311Packages.model-checker
-- python311Packages.model-checker.dist
-- python312Packages.model-checker
-- python312Packages.model-checker.dist
+> Might make a PR for that if I get around to it later.
+
+Would be much appreciate if the failure (https://hydra.nixos.org/job/nixpkgs/trunk/grype.x86_64-linux/all) get fixed. Please mark it to be back-ported. Thanks.

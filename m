@@ -1,52 +1,46 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] freebsd: various improvements and new packages
-Date: Mon, 27 May 2024 19:53:30 +0000
-Message-ID: <315176@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] freebsd.compat: re-add lost patch
+Date: Mon, 27 May 2024 19:53:31 +0000
+Message-ID: <315176.patch.bcaca23529cd@nixpkgs.nixlore.dev>
+In-Reply-To: <315176@nixpkgs.nixlore.dev>
+References: <315176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315176/commits/bcaca23529cd7d51dc432ca661076a54036e1143
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of https://github.com/NixOS/nixpkgs/pull/296581
-
-This is a big one, but all its individual pieces would be too small on their own for my taste; if you like I can break it up further. There are a lot of commits, but each one has a detailed message and usually only touches one file. I would recommend reviewing by opening all commits in new tabs and then going one at a time.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch was applied to 14.0 but not 13.1. It is necessary for 13.1 as
+well.
 ---
+ .../bsd/freebsd/patches/13.1/compat-install-dirs.patch        | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315176
-base-commit: 963e7600133fb781f5d39aba8bfa0691b4fcbf55
+diff --git a/pkgs/os-specific/bsd/freebsd/patches/13.1/compat-install-dirs.patch b/pkgs/os-specific/bsd/freebsd/patches/13.1/compat-install-dirs.patch
+index 9bb2bea32ee9..4bc21cf8eb14 100644
+--- a/pkgs/os-specific/bsd/freebsd/patches/13.1/compat-install-dirs.patch
++++ b/pkgs/os-specific/bsd/freebsd/patches/13.1/compat-install-dirs.patch
+@@ -2,12 +2,11 @@ diff --git a/tools/build/Makefile b/tools/build/Makefile
+ index 948a5f9dfdb..592af84eeae 100644
+ --- a/tools/build/Makefile
+ +++ b/tools/build/Makefile
+-@@ -327,15 +327,15 @@ host-symlinks:
++@@ -327,14 +327,14 @@ host-symlinks:
+  # and cross-tools stages. We do this here using mkdir since mtree may not exist
+  # yet (this happens if we are crossbuilding from Linux/Mac).
+  INSTALLDIR_LIST= \
+ -	bin \
+--	lib/casper \
+ -	lib/geom \
+ -	usr/include/casper \
+ -	usr/include/private/ucl \
+@@ -16,7 +15,6 @@ index 948a5f9dfdb..592af84eeae 100644
+ -	usr/libdata/pkgconfig \
+ -	usr/libexec
+ +	${BINDIR} \
+-+	${LIBDIR}/casper \
+ +	${LIBDIR}/geom \
+ +	${INCLUDEDIR}/casper \
+ +	${INCLUDEDIR}/private/ucl \

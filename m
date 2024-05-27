@@ -1,64 +1,58 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/41] gitit: set maintainers via hackage2nix exclusively
-Date: Mon, 27 May 2024 19:24:08 +0000
-Message-ID: <315167.patch.59b26ed0604d@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/41] gitit: fix build with plugin support
+Date: Mon, 27 May 2024 19:24:09 +0000
+Message-ID: <315167.patch.2810884b1fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <315167@nixpkgs.nixlore.dev>
 References: <315167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315167/commits/59b26ed0604ddd06148be94c6dd4e95d85d50c75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315167/commits/2810884b1fc0664d97caf702ceb4e1d6b21df8c9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since it incurs a GHC reference anyways, we have to disable
+justStaticExecutables!
 ---
- pkgs/applications/misc/gitit/default.nix                  | 8 ++------
- .../haskell-modules/configuration-hackage2nix/main.yaml   | 2 ++
- pkgs/development/haskell-modules/hackage-packages.nix     | 4 +++-
- 3 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/gitit/default.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/applications/misc/gitit/default.nix b/pkgs/applications/misc/gitit/default.nix
-index 45723c07dc6d..4a4d5d6c3c17 100644
+index 4a4d5d6c3c17..a22e65549d10 100644
 --- a/pkgs/applications/misc/gitit/default.nix
 +++ b/pkgs/applications/misc/gitit/default.nix
-@@ -18,9 +18,5 @@ let
-   static = haskell.lib.compose.justStaticExecutables plugins;
+@@ -1,4 +1,4 @@
+-{ lib, haskellPackages, haskell, removeReferencesTo
++{ lib, haskellPackages, haskell
+ # “Plugins” are a fancy way of saying gitit will invoke
+ # GHC at *runtime*, which in turn makes it pull GHC
+ # into its runtime closure. Only enable if you really need
+@@ -7,16 +7,18 @@
+ , pluginSupport ? false
+ }:
  
+-# this is similar to what we do with the pandoc executable
+-
+ let
+-  plain = haskellPackages.gitit;
+-  plugins =
+-    if pluginSupport
+-    then plain
+-    else haskell.lib.compose.disableCabalFlag "plugins" plain;
+-  static = haskell.lib.compose.justStaticExecutables plugins;
++  inherit (haskell.lib.compose)
++    enableCabalFlag
++    disableCabalFlag
++    justStaticExecutables
++  ;
+ 
++  base = (if pluginSupport then enableCabalFlag else disableCabalFlag)
++    "plugins"
++    haskellPackages.gitit;
  in
--  static.overrideAttrs (drv: {
--    meta = drv.meta // {
--      maintainers = drv.meta.maintainers or []
--        ++ [ lib.maintainers.Profpatsch ];
--    };
--  })
-+
-+static
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index e3ea841b3ece..93eebf297e8e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -390,6 +390,8 @@ package-maintainers:
-     - cornelis
-   poscat:
-     - hinit
-+  Profpatsch:
-+    - gitit
-   psibi:
-     - path-pieces
-     - persistent
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 59af7cdf0e59..23f3c5c2b433 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -124526,7 +124526,9 @@ self: {
-        ];
-        description = "Wiki using happstack, git or darcs, and pandoc";
-        license = "GPL";
--       maintainers = [ lib.maintainers.sternenseemann ];
-+       maintainers = [
-+         lib.maintainers.Profpatsch lib.maintainers.sternenseemann
-+       ];
-      }) {};
  
-   "gitlab-api" = callPackage
+-static
++if pluginSupport
++then base
++else justStaticExecutables base

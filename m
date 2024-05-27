@@ -1,51 +1,71 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.stone: enable on python 3.12
-Date: Mon, 27 May 2024 12:29:08 +0000
-Message-ID: <315073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.stone: enable on python 3.12
+Date: Mon, 27 May 2024 12:29:09 +0000
+Message-ID: <315073.patch.5a11647eeaa9@nixpkgs.nixlore.dev>
+In-Reply-To: <315073@nixpkgs.nixlore.dev>
+References: <315073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315073/commits/5a11647eeaa9f05ceb37294d796e8c2395597457
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fix distutils issue
-
-https://github.com/dropbox/stone/pull/334
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/stone/default.nix          | 25 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315073
-base-commit: 77e9384f0f7cb5747e4d949ec5f74ab77650e457
+diff --git a/pkgs/development/python-modules/stone/default.nix b/pkgs/development/python-modules/stone/default.nix
+index 5f374859e017..174cca93a355 100644
+--- a/pkgs/development/python-modules/stone/default.nix
++++ b/pkgs/development/python-modules/stone/default.nix
+@@ -1,11 +1,12 @@
+ {
+-  lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
++  lib,
+   mock,
++  packaging,
+   ply,
+   pytestCheckHook,
+-  pythonAtLeast,
+   pythonOlder,
+   setuptools,
+   six,
+@@ -16,8 +17,23 @@ buildPythonPackage rec {
+   version = "3.3.6";
+   pyproject = true;
+ 
+-  # distutils removal, https://github.com/dropbox/stone/issues/323
+-  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
++  disabled = pythonOlder "3.7";
++
++  patches = [
++    # fix distutils issue
++    # fix versions in tests to conform pep 440
++    # See https://github.com/dropbox/stone/pull/334
++    (fetchpatch {
++      name = "no-distutils.patch";
++      url = "https://github.com/dropbox/stone/commit/f772d8d3b7e2ce62b14b4fb208a478bc8e54c7f2.patch";
++      hash = "sha256-SH4gG5S13n/pXppm62LvH9poGfeQGGonW7bkzdYh73Q=";
++    })
++    (fetchpatch {
++      name = "fix-test-pep-440.patch";
++      url = "https://github.com/dropbox/stone/commit/f36de56b1f87eae61829258b2f16aa8319bbcc5c.patch";
++      hash = "sha256-sBJukNk02RmQQza1qhLAkyx1OJRck0/zQOeRaXD9tkY=";
++    })
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "dropbox";
+@@ -36,6 +52,7 @@ buildPythonPackage rec {
+   dependencies = [
+     ply
+     six
++    packaging
+   ];
+ 
+   nativeCheckInputs = [

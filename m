@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] testers.lycheeLinkCheck: init
-Date: Mon, 27 May 2024 05:55:49 +0000
-Message-ID: <298665.c2132695771@nixpkgs.nixlore.dev>
-In-Reply-To: <298665@nixpkgs.nixlore.dev>
-References: <298665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelf: 0.15.2 -> 0.15.5
+Date: Mon, 27 May 2024 12:10:13 +0000
+Message-ID: <298594.c2133348238@nixpkgs.nixlore.dev>
+In-Reply-To: <298594@nixpkgs.nixlore.dev>
+References: <298594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298665#issuecomment-2132695771
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298594#issuecomment-2133348238
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315017
+Potentially breaks stuff, see #200150.

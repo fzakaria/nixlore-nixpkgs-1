@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-spectre: fix `spectre_oxi` build on darwin
-Date: Mon, 27 May 2024 11:12:41 +0000
-Message-ID: <314639.c2133250399@nixpkgs.nixlore.dev>
-In-Reply-To: <314639@nixpkgs.nixlore.dev>
-References: <314639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.latex2pydata: init at 0.2.0
+Date: Mon, 27 May 2024 11:37:35 +0000
+Message-ID: <314745.rc1615927816@nixpkgs.nixlore.dev>
+In-Reply-To: <314745.rc1615223698@nixpkgs.nixlore.dev>
+References: <314745@nixpkgs.nixlore.dev> <314745.rc1615223698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314639#issuecomment-2133250399
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314745#discussion_r1615927816
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's  brittle, next time oxi changes their flags, it will break again. Doesn't our rust infra already read the config.toml ? or pass a path to the config.toml instead ?
+> diff --git a/pkgs/development/python-modules/latex2pydata/default.nix b/pkgs/development/python-modules/latex2pydata/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    hash = "sha256-lFYGBFox7fv/vlfqZN3xsh9UIRCQ+C5Cizq9j4RTcJ0=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    setuptools
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+
+I have removed it.

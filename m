@@ -1,61 +1,17 @@
-From: =?utf-8?q?Mart=C3=ADn_Cigorraga?= <cig0.github@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lmstudio: 0.2.22 -> 0.2.24
-Date: Mon, 27 May 2024 03:19:59 +0000
-Message-ID: <314992.patch.8cf2914522af@nixpkgs.nixlore.dev>
-In-Reply-To: <314992@nixpkgs.nixlore.dev>
-References: <314992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gnomeExtensions.valent_unstable-2023-11-10_?= =?utf-8?q?=E2=86=92_unstable-2024-05-26?=
+Date: Mon, 27 May 2024 03:22:16 +0000
+Message-ID: <314868.c2132572501@nixpkgs.nixlore.dev>
+In-Reply-To: <314868@nixpkgs.nixlore.dev>
+References: <314868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314992/commits/8cf2914522af72d05f050d28f76dc31a3dd9bf40
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314868#issuecomment-2132572501
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/darwin.nix  | 4 ++--
- pkgs/by-name/lm/lmstudio/linux.nix   | 2 +-
- pkgs/by-name/lm/lmstudio/package.nix | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+Hi, I haven't been the maintainer of the Valent GNOME extension for a while.
 
-diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
-index 5fa30e699db4..91c2ce3b4ca9 100644
---- a/pkgs/by-name/lm/lmstudio/darwin.nix
-+++ b/pkgs/by-name/lm/lmstudio/darwin.nix
-@@ -10,8 +10,8 @@ stdenv.mkDerivation {
-   inherit meta pname version;
- 
-   src = fetchurl {
--    url = "https://releases.lmstudio.ai/mac/arm64/${version}/b/latest/LM-Studio-${version}-arm64.dmg";
--    hash = "sha256-kb1XoTZjhCL1+CsV+r3/EN0srzIJ43H2VMZ779dVq1k=";
-+    url = "https://releases.lmstudio.ai/mac/arm64/${version}/latest/LM-Studio-${version}-arm64.dmg";
-+    hash = "sha256-wl3uyRtqY5w8NnESBKcP+CicIh8cCkKmrcVuiijzzTQ=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
-diff --git a/pkgs/by-name/lm/lmstudio/linux.nix b/pkgs/by-name/lm/lmstudio/linux.nix
-index add6274d36d4..fce43718b00a 100644
---- a/pkgs/by-name/lm/lmstudio/linux.nix
-+++ b/pkgs/by-name/lm/lmstudio/linux.nix
-@@ -8,7 +8,7 @@
- let
-   src = fetchurl {
-     url = "https://releases.lmstudio.ai/linux/${version}/beta/LM_Studio-${version}.AppImage";
--    hash = "sha256-hcV8wDhulFAxHDBDKicpEGovwcsn9RaIi/idUz+YzD8=";
-+    hash = "sha256-1ahPRRgcYfW9eD04yeF4ft+yLn9+nIPOV5Vkv7rMiT8=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index e784a1ce51b0..4b48cc01ee2a 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "lmstudio";
--  version = "0.2.22";
-+  version = "0.2.24";
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
-     homepage = "https://lmstudio.ai/";
+Maybe @Aleksanaa, who is the maintainer of the Valent app, can also adopt the GNOME extension?

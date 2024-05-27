@@ -1,64 +1,32 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql15Packages.wal2json: 2.5 -> 2.6
-Date: Mon, 27 May 2024 14:09:29 +0000
-Message-ID: <315097.patch.4450044b7be5@nixpkgs.nixlore.dev>
-In-Reply-To: <315097@nixpkgs.nixlore.dev>
-References: <315097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polkit_gnome: move to pkgs/by-name, use finalAttrs
+Date: Mon, 27 May 2024 14:11:34 +0000
+Message-ID: <315057.rc1616107020@nixpkgs.nixlore.dev>
+In-Reply-To: <315057.patch.8d221c022f51@nixpkgs.nixlore.dev>
+References: <315057@nixpkgs.nixlore.dev> <315057.patch.8d221c022f51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315097/commits/4450044b7be531b58bbbbd12853e1c4c8229aae2
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315057#discussion_r1616107020
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/wal2json.nix | 24 +++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/po/polkit_gnome/package.nix b/pkgs/by-name/po/polkit_gnome/package.nix
+> @@ -1,20 +1,22 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "polkit-gnome";
+>    version = "0.105";
+>  
+>    src = fetchurl {
+> -    url = "mirror://gnome/sources/polkit-gnome/${version}/${pname}-${version}.tar.xz";
+> -    sha256 = "0sckmcbxyj6sbrnfc5p5lnw27ccghsid6v6wxq09mgxqcd4lk10p";
+> +    url = "mirror://gnome/sources/polkit-gnome/${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
 
-diff --git a/pkgs/servers/sql/postgresql/ext/wal2json.nix b/pkgs/servers/sql/postgresql/ext/wal2json.nix
-index 32483849019c..4a1c9b18b13b 100644
---- a/pkgs/servers/sql/postgresql/ext/wal2json.nix
-+++ b/pkgs/servers/sql/postgresql/ext/wal2json.nix
-@@ -1,14 +1,20 @@
--{ lib, callPackage, stdenv, fetchFromGitHub, postgresql }:
-+{
-+  lib,
-+  stdenv,
-+  callPackage,
-+  fetchFromGitHub,
-+  postgresql,
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "wal2json";
--  version = "2.5";
-+  version = "2.6";
- 
-   src = fetchFromGitHub {
-     owner = "eulerto";
-     repo = "wal2json";
--    rev = "wal2json_${builtins.replaceStrings ["."] ["_"] version}";
--    sha256 = "sha256-Gpc9uDKrs/dmVSFgdgHM453+TaEnhRh9t0gDbSn8FUI=";
-+    rev = "wal2json_${builtins.replaceStrings [ "." ] [ "_" ] version}";
-+    sha256 = "sha256-+QoACPCKiFfuT2lJfSUmgfzC5MXf75KpSoc2PzPxKyM=";
-   };
- 
-   buildInputs = [ postgresql ];
-@@ -20,10 +26,12 @@ stdenv.mkDerivation rec {
-     install -D -t $out/share/postgresql/extension sql/*.sql
-   '';
- 
--  passthru.tests.wal2json = lib.recurseIntoAttrs (callPackage ../../../../../nixos/tests/postgresql-wal2json.nix {
--    inherit (stdenv) system;
--    inherit postgresql;
--  });
-+  passthru.tests.wal2json = lib.recurseIntoAttrs (
-+    callPackage ../../../../../nixos/tests/postgresql-wal2json.nix {
-+      inherit (stdenv) system;
-+      inherit postgresql;
-+    }
-+  );
- 
-   meta = with lib; {
-     description = "PostgreSQL JSON output plugin for changeset extraction";
+```suggestion
+    url = "mirror://gnome/sources/polkit-gnome/${finalAttrs.version}/polkit-gnome-${finalAttrs.version}.tar.xz";
+```
+
+`finalAttrs.pname` is almost always incorrect to use; see #277994.
+The only exception would be builders such as `buildFHSEnv` that rely on `pname` to construct certain paths (but I don't believe that builder specifically even supports `finalAttrs` yet).

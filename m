@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discourse: 3.1.0 -> 3.2.2
-Date: Mon, 27 May 2024 17:33:02 +0000
-Message-ID: <299269.c2133867077@nixpkgs.nixlore.dev>
-In-Reply-To: <299269@nixpkgs.nixlore.dev>
-References: <299269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angie: add withAcme option
+Date: Mon, 27 May 2024 19:52:47 +0000
+Message-ID: <299546.merged.1716839567@nixpkgs.nixlore.dev>
+In-Reply-To: <299546@nixpkgs.nixlore.dev>
+References: <299546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299269#issuecomment-2133867077
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299546
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will look into that later tonight. Sorry!
+Merged into master as 30881b23dbb6b2d8b8e48e0495e14473b0c69d0d.

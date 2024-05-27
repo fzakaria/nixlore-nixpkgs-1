@@ -1,50 +1,68 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ladybird: search for fonts in NixOS-specific paths
-Date: Mon, 27 May 2024 09:38:31 +0000
-Message-ID: <315048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ladybird: search for fonts in NixOS-specific paths
+Date: Mon, 27 May 2024 09:38:32 +0000
+Message-ID: <315048.patch.2058c78327e6@nixpkgs.nixlore.dev>
+In-Reply-To: <315048@nixpkgs.nixlore.dev>
+References: <315048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315048/commits/2058c78327e6da183304fc441d237561edd6ff75
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 Fixes #314604
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/ladybird/default.nix         |  8 ++++++--
+ .../browsers/ladybird/nixos-font-path.patch          | 12 ++++++++++++
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/ladybird/nixos-font-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315048
-base-commit: 7148a46c2a1163faecb2915f5f1e6e6c43bcd3ee
+diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+index 3be88d290040..42a360d863d9 100644
+--- a/pkgs/applications/networking/browsers/ladybird/default.nix
++++ b/pkgs/applications/networking/browsers/ladybird/default.nix
+@@ -59,18 +59,22 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-r8HYcexrOjDYsXuCtROiNY7Rl60pVQBvVQf190gqNuY=";
+   };
+ 
+-  sourceRoot = "${finalAttrs.src.name}/Ladybird";
++  patches = [
++    ./nixos-font-path.patch
++  ];
+ 
+   postPatch = ''
+     sed -i '/iconutil/d' CMakeLists.txt
+ 
+     # Don't set absolute paths in RPATH
+-    substituteInPlace ../Meta/CMake/lagom_install_options.cmake \
++    substituteInPlace Meta/CMake/lagom_install_options.cmake \
+       --replace-fail "\''${CMAKE_INSTALL_BINDIR}" "bin" \
+       --replace-fail "\''${CMAKE_INSTALL_LIBDIR}" "lib"
+   '';
+ 
+   preConfigure = ''
++    cd Ladybird
++
+     # Setup caches for LibLocale, LibUnicode, LibTimezone, LibTLS and LibGfx
+     # Note that the versions of the input data packages must match the
+     # expected version in the package's CMake.
+diff --git a/pkgs/applications/networking/browsers/ladybird/nixos-font-path.patch b/pkgs/applications/networking/browsers/ladybird/nixos-font-path.patch
+new file mode 100644
+index 000000000000..468eb10b2c31
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/ladybird/nixos-font-path.patch
+@@ -0,0 +1,12 @@
++diff --git a/Userland/Libraries/LibCore/StandardPaths.cpp b/Userland/Libraries/LibCore/StandardPaths.cpp
++index 77ddbeb9..76481497 100644
++--- a/Userland/Libraries/LibCore/StandardPaths.cpp
+++++ b/Userland/Libraries/LibCore/StandardPaths.cpp
++@@ -205,6 +205,7 @@ ErrorOr<Vector<String>> StandardPaths::font_directories()
++         "/Library/Fonts"_string,
++         TRY(String::formatted("{}/Library/Fonts"sv, home_directory())),
++ #    else
+++        "/run/current-system/sw/share/X11/fonts"_string,
++         "/usr/share/fonts"_string,
++         "/usr/local/share/fonts"_string,
++         TRY(String::formatted("{}/.local/share/fonts"sv, home_directory())),

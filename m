@@ -1,17 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] Revert "nixos/steam: add option fontPackages"
-Date: Mon, 27 May 2024 18:23:14 +0000
-Message-ID: <315120.c2133911818@nixpkgs.nixlore.dev>
-In-Reply-To: <315120@nixpkgs.nixlore.dev>
-References: <315120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sftpgo: mark as unfreeRedistributable
+Date: Mon, 27 May 2024 18:23:44 +0000
+Message-ID: <315159.rc1616313576@nixpkgs.nixlore.dev>
+In-Reply-To: <315159.patch.94ddddda61a7@nixpkgs.nixlore.dev>
+References: <315159@nixpkgs.nixlore.dev> <315159.patch.94ddddda61a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315120#issuecomment-2133911818
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315159#discussion_r1616313576
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No need to revert, fixes coming soon, I'm working on it.
+> diff --git a/pkgs/servers/sftpgo/default.nix b/pkgs/servers/sftpgo/default.nix
+> @@ -58,7 +58,7 @@ buildGoModule rec {
+>        local filesystem, encrypted local filesystem, S3 (compatible) Object Storage,
+>        Google Cloud Storage, Azure Blob Storage, SFTP.
+>      '';
+> -    license = licenses.agpl3Only;
+> +    license = licenses.unfree; # Software is AGPLv3, web UI is unfree
 
-You're welcome to fix it on unstable, but it still needs to be reverted on 24.05. A breaking change is still a breaking change; we should not have such risky changes on a stable branch especially right before a release.
+Note to reviewers: This might need to be `unfreeRedistributable`. I may be many things, but am not a lawyer.

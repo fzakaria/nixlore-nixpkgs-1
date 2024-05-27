@@ -1,68 +1,71 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build(deps): bump cachix/cachix-action from 14 to 15
-Date: Mon, 27 May 2024 11:42:51 +0000
-Message-ID: <315065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump cachix/cachix-action from 14 to 15
+Date: Mon, 27 May 2024 11:42:52 +0000
+Message-ID: <315065.patch.3bcb4dc6fe43@nixpkgs.nixlore.dev>
+In-Reply-To: <315065@nixpkgs.nixlore.dev>
+References: <315065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315065/commits/3bcb4dc6fe432ff1cba8a824a4099109962b8050
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 14 to 15.
-
-Release notes
-*Sourced from cachix/cachix-action's releases <https://github.com/cachix/cachix-action/releases>.*
-<blockquote>
-<h2>cachix-action-v15</h2>
-<h2>What's Changed</h2>
-
-- Pass `cachixArgs` to the daemon by `@​sandydoo` <https://github.com/sandydoo> in cachix/cachix-action#177 <https://redirect.github.com/cachix/cachix-action/pull/177>
-- Support path filtering when using the daemon by `@​sandydoo` <https://github.com/sandydoo> in cachix/cachix-action#182 <https://redirect.github.com/cachix/cachix-action/pull/182>
-- Skip prep steps if using `pathsToPush` by `@​sandydoo` <https://github.com/sandydoo> in cachix/cachix-action#180 <https://redirect.github.com/cachix/cachix-action/pull/180>
-- store-scan: improve error handling when listing the store fails by `@​sandydoo` <https://github.com/sandydoo> in cachix/cachix-action#183 <https://redirect.github.com/cachix/cachix-action/pull/183>
-
-**Full Changelog**: https://github.com/cachix/cachix-action/compare/v14...v15 <https://github.com/cachix/cachix-action/compare/v14...v15>
-</blockquote>
-
-Commits
-
-- `ad2ddac` <https://github.com/cachix/cachix-action/commit/ad2ddac53f961de1989924296a1f236fcfbaa4fc> Merge pull request #184 <https://redirect.github.com/cachix/cachix-action/issues/184> from cachix/dependabot/github_actions/cachix/install-...
-- `403a1b5` <https://github.com/cachix/cachix-action/commit/403a1b5dadbdd11bf4858c4815d44727e02634f2> chore(deps): bump cachix/install-nix-action from 26 to 27
-- `132bc97` <https://github.com/cachix/cachix-action/commit/132bc971f5f5691aadd0d1de82b438c366178557> Merge pull request #183 <https://redirect.github.com/cachix/cachix-action/issues/183> from cachix/fix-179
-- `662a883` <https://github.com/cachix/cachix-action/commit/662a8831beb5acada52cd71dc06ef391c85066e6> store-scan: use runner or os temp dirs
-- `08dcf70` <https://github.com/cachix/cachix-action/commit/08dcf70a394cd1cef74b9d2ddc5ba3179b2ff586> store-scan: improve error handling when store listing fails
-- `991af99` <https://github.com/cachix/cachix-action/commit/991af99d4b9844e58d4aab92f0c7d8ecf9acbe72> Skip prep steps if using `pathsToPush` (#180 <https://redirect.github.com/cachix/cachix-action/issues/180>)
-- `74587ee` <https://github.com/cachix/cachix-action/commit/74587ee9209c44c9cc2da93ee9f97487711bf260> Merge pull request #182 <https://redirect.github.com/cachix/cachix-action/issues/182> from cachix/support-daemon-push-filter
-- `5ee8857` <https://github.com/cachix/cachix-action/commit/5ee8857e76faa3dbcbee50e47801c572b7524636> Fix syntax
-- `7431d10` <https://github.com/cachix/cachix-action/commit/7431d10acad17978eb5775c6ded207c34714bda0> Use bash in post-build hook
-- `ad440c0` <https://github.com/cachix/cachix-action/commit/ad440c0fec35d27eaeca5a4b88ebfdbbcc706ecf> Make `pushFilter` filter out just the positive matches
-- Additional commits viewable in compare view <https://github.com/cachix/cachix-action/compare/18cf96c7c98e048e10a83abd92116114cd8504be...ad2ddac53f961de1989924296a1f236fcfbaa4fc>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/cachix-action&package-manager=github_actions&previous-version=14&new-version=15)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/cachix/cachix-action/releases)
+- [Commits](https://github.com/cachix/cachix-action/compare/18cf96c7c98e048e10a83abd92116114cd8504be...ad2ddac53f961de1989924296a1f236fcfbaa4fc)
 
 ---
+updated-dependencies:
+- dependency-name: cachix/cachix-action
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot merge` will merge this PR after your CI passes on it
-- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
-- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
-- `@dependabot reopen` will reopen this PR if it is closed
-- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315065
-base-commit: baf1c6e1a4aac1619a77336a3af65552fee3b01f
+ .github/workflows/basic-eval.yml     | 2 +-
+ .github/workflows/manual-nixos.yml   | 2 +-
+ .github/workflows/manual-nixpkgs.yml | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
+index 1f787397f261..a5ada7a6e210 100644
+--- a/.github/workflows/basic-eval.yml
++++ b/.github/workflows/basic-eval.yml
+@@ -20,7 +20,7 @@ jobs:
+     steps:
+     - uses: actions/checkout@44c2b7a8a4ea60a981eaca3cf939b5f4305c123b # v4.1.5
+     - uses: cachix/install-nix-action@8887e596b4ee1134dae06b98d573bd674693f47c # v26
+-    - uses: cachix/cachix-action@18cf96c7c98e048e10a83abd92116114cd8504be # v14
++    - uses: cachix/cachix-action@ad2ddac53f961de1989924296a1f236fcfbaa4fc # v15
+       with:
+         # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
+         name: nixpkgs-ci
+diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
+index a72b1adfeac0..f841fcadc500 100644
+--- a/.github/workflows/manual-nixos.yml
++++ b/.github/workflows/manual-nixos.yml
+@@ -22,7 +22,7 @@ jobs:
+         with:
+           # explicitly enable sandbox
+           extra_nix_config: sandbox = true
+-      - uses: cachix/cachix-action@18cf96c7c98e048e10a83abd92116114cd8504be # v14
++      - uses: cachix/cachix-action@ad2ddac53f961de1989924296a1f236fcfbaa4fc # v15
+         with:
+           # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
+           name: nixpkgs-ci
+diff --git a/.github/workflows/manual-nixpkgs.yml b/.github/workflows/manual-nixpkgs.yml
+index 52aefa8472ed..7b2cef0e108b 100644
+--- a/.github/workflows/manual-nixpkgs.yml
++++ b/.github/workflows/manual-nixpkgs.yml
+@@ -24,7 +24,7 @@ jobs:
+         with:
+           # explicitly enable sandbox
+           extra_nix_config: sandbox = true
+-      - uses: cachix/cachix-action@18cf96c7c98e048e10a83abd92116114cd8504be # v14
++      - uses: cachix/cachix-action@ad2ddac53f961de1989924296a1f236fcfbaa4fc # v15
+         with:
+           # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
+           name: nixpkgs-ci

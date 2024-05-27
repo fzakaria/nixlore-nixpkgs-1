@@ -1,17 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: add libintl dependency on FreeBSD
-Date: Mon, 27 May 2024 14:59:03 +0000
-Message-ID: <313893.r2081111784@nixpkgs.nixlore.dev>
-In-Reply-To: <313893@nixpkgs.nixlore.dev>
-References: <313893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heptabase: init at 1.35.3
+Date: Mon, 27 May 2024 15:32:20 +0000
+Message-ID: <313918.c2133704756@nixpkgs.nixlore.dev>
+In-Reply-To: <313918@nixpkgs.nixlore.dev>
+References: <313918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313893#pullrequestreview-2081111784
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313918#issuecomment-2133704756
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Hmm, I just cross compiled this without any changes, and it built fine. Are we sure we need this?
+https://discourse.nixos.org/t/prs-ready-for-review/1016/130

@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hardware/nvidia-container-toolkit: mount `nvidia-driver/share`
-Date: Mon, 27 May 2024 22:13:42 +0000
-Message-ID: <314840.rc1616412507@nixpkgs.nixlore.dev>
+Date: Mon, 27 May 2024 22:16:11 +0000
+Message-ID: <314840.rc1616413149@nixpkgs.nixlore.dev>
 In-Reply-To: <314840.rc1616388961@nixpkgs.nixlore.dev>
 References: <314840@nixpkgs.nixlore.dev> <314840.rc1616388961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314840#discussion_r1616412507
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314840#discussion_r1616413149
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       { hostPath = "${lib.getLib nvidia-driver}/share";
 > +         containerPath = "${lib.getLib nvidia-driver}/share"; }
 
-I'm not sure I understand? What does the generator care about `/nix/store/...` paths?
+It discovers libraries due to `--library-search-path` at https://github.com/NixOS/nixpkgs/blob/2ab53fad627302ae55a11548f85e5a653b42136d/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix#L29

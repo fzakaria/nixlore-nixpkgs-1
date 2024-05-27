@@ -1,54 +1,31 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] domination: 1.2.9 -> 1.3.0
-Date: Mon, 27 May 2024 17:46:25 +0000
-Message-ID: <315150.patch.9180836151e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] domination: 1.3.0 -> 1.3.1
+Date: Mon, 27 May 2024 17:46:26 +0000
+Message-ID: <315150.patch.71d8de12b8ad@nixpkgs.nixlore.dev>
 In-Reply-To: <315150@nixpkgs.nixlore.dev>
 References: <315150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315150/commits/9180836151e927eda47ba422283af8a59dec1db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315150/commits/71d8de12b8adf7e1190ab4bb7c01da0ad0c55d3f
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/domination.nix        | 4 ++++
  pkgs/games/domination/default.nix | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/domination.nix b/nixos/tests/domination.nix
-index 409a7f3029c4..9e4badd2e369 100644
---- a/nixos/tests/domination.nix
-+++ b/nixos/tests/domination.nix
-@@ -10,6 +10,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     ];
- 
-     services.xserver.enable = true;
-+    sound.enable = true;
-     environment.systemPackages = [ pkgs.domination ];
-   };
- 
-@@ -18,6 +19,9 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-   testScript =
-     ''
-       machine.wait_for_x()
-+      # Add a dummy sound card, or an error reporting popup will appear,
-+      # covering the main window and preventing OCR
-+      machine.execute("modprobe snd-dummy")
-       machine.execute("domination >&2 &")
-       machine.wait_for_window("Menu")
-       machine.wait_for_text(r"(New Game|Start Server|Load Game|Help Manual|Join Game|About|Play Online)")
 diff --git a/pkgs/games/domination/default.nix b/pkgs/games/domination/default.nix
-index 8bf1c2a9ec31..cc63f0da46ff 100644
+index cc63f0da46ff..39e3559b478a 100644
 --- a/pkgs/games/domination/default.nix
 +++ b/pkgs/games/domination/default.nix
 @@ -26,7 +26,7 @@ let
  
  in stdenv.mkDerivation {
    pname = "domination";
--  version = "1.2.9";
-+  version = "1.3.0";
+-  version = "1.3.0";
++  version = "1.3.1";
  
    # The .zip releases do not contain the build.xml file
    src = fetchsvn {
@@ -56,10 +33,10 @@ index 8bf1c2a9ec31..cc63f0da46ff 100644
      # There are no tags in the repository.
      # Look for commits like "new version x.y.z info on website"
      # or "website update for x.y.z".
--    rev = "2470";
--    hash = "sha256-ghq7EGg++mTOzA3ASzXhk97fzy5/n9vyaRzxp12X3/4=";
-+    rev = "2530";
-+    hash = "sha256-LR4s8JmRs61IhQB2ASSM6MGt+ev+ENFPa5iIeE1tOyI=";
+-    rev = "2530";
+-    hash = "sha256-LR4s8JmRs61IhQB2ASSM6MGt+ev+ENFPa5iIeE1tOyI=";
++    rev = "2538";
++    hash = "sha256-wsLBHkQc1SW+PToyCXIek6qRrRga2nLLkM+5msrnsBo=";
    };
  
    nativeBuildInputs = [

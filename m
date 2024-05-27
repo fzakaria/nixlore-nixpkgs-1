@@ -1,38 +1,57 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] rPackages, R: R 4.3.3 -> 4.4.1 and bump rPackages
-Date: Mon, 27 May 2024 05:12:37 +0000
-Message-ID: <315015@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] R: 4.3.3 -> 4.4.0
+Date: Mon, 27 May 2024 05:12:38 +0000
+Message-ID: <315015.patch.abbbac60701a@nixpkgs.nixlore.dev>
+In-Reply-To: <315015@nixpkgs.nixlore.dev>
+References: <315015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315015/commits/abbbac60701a118c210ff3b72b9680946e594122
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update R and rPackages. 
-
-Hydra: https://hydra.nixos.org/jobset/nixpkgs/r-updates
-
-nixpkgs-review:
-
-```
-7 packages failed to build:
-cantor jasp-desktop labplot python311Packages.rpy2 python311Packages.rpy2.dist sage sageWithDoc
-
-41 packages built:
-R R.tex diffoscope diffoscope.dist diffoscope.man jetbrains.dataspell ocamlPackages.ocaml-r postgresql12JitPackages.plr postgresql12Packages.plr postgresql13JitPackages.plr postgresql13Packages.plr postgresql14JitPackages.plr postgresql14Packages.plr postgresql15JitPackages.plr postgresql15Packages.plr postgresql16JitPackages.plr postgresql16Packages.plr python311Packages.cnvkit python311Packages.cnvkit.dist python311Packages.radian python311Packages.radian.dist python311Packages.rchitect python311Packages.rchitect.dist python312Packages.cnvkit python312Packages.cnvkit.dist python312Packages.radian python312Packages.radian.dist python312Packages.rchitect python312Packages.rchitect.dist python312Packages.rpy2 python312Packages.rpy2.dist quarto rWrapper radianWrapper rstudio rstudio-server rstudioServerWrapper rstudioWrapper spark spark_3_4 vscode-extensions.reditorsupport.r
-```
-
-`jasp-desktop` has warnings being elevated to errors, e.g.,:
-```
-jaspObject.cpp:508:25: error: format not a string literal and no format arguments [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wformat-security-Werror=format-security8;;]
-  508 |                 Rf_error(("nested key \"" + nestedKeyToString(nestedKey, "$") + "\"does not exist in the options!").c_str());
-```
-There doesn't seem to be a newer jasp to bump to, so we could disable format security for the moment. @TomaSajt 
-
-Sage is blocked by `python3Packages.rpy2`, which is failing using 3.11 during testing due to a segfault. This segfault does not happen with python 3.12. Any suggestions @joelmo? Sage builds fine when disabling tests so this is the only problem to resolve for sage.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315015
-base-commit: 5ceeafa47de0b2e842354147fafc39d567e4cd9c
+ pkgs/applications/science/math/R/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 5ceb413a2421..3738f19b2c40 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, bzip2, gfortran, libX11, libXmu, libXt, libjpeg, libpng
++{ lib, stdenv, fetchurl, bzip2, gfortran, libX11, libXmu, libXt, libjpeg, libpng
+ , libtiff, ncurses, pango, pcre2, perl, readline, tcl, texlive, texliveSmall, tk, xz, zlib
+ , less, texinfo, graphviz, icu, pkg-config, bison, imake, which, jdk, blas, lapack
+ , curl, Cocoa, Foundation, libobjc, libcxx, tzdata
+@@ -15,13 +15,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "R";
+-  version = "4.3.3";
++  version = "4.4.0";
+ 
+   src = let
+     inherit (finalAttrs) pname version;
+   in fetchurl {
+     url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-gIUSMTk7hb84d+6eObKC51Dthkxexgy9aObhOfBSAzA=";
++    sha256 = "sha256-rOQSX5uXbSxTvMX8owx14w1O3EAVhIWcutsIDnK18DA=";
+   };
+ 
+   outputs = [ "out" "tex" ];
+@@ -37,12 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./no-usr-local-search-paths.patch
+-    (fetchpatch {
+-      # https://hiddenlayer.com/research/r-bitrary-code-execution/
+-      name = "CVE-2024-27322.patch";
+-      url = "https://github.com/r-devel/r-svn/commit/f7c46500f455eb4edfc3656c3fa20af61b16abb7.patch";
+-      hash = "sha256-CH2mMmie9E96JeGSC7UGm7/roUNhK5xv6HO53N2ixEI=";
+-    })
+   ];
+ 
+   # Test of the examples for package 'tcltk' fails in Darwin sandbox. See:

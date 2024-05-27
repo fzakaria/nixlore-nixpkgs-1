@@ -1,21 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove EOL OpenJDK versions
-Date: Mon, 27 May 2024 13:59:25 +0000
-Message-ID: <313210.c2133546356@nixpkgs.nixlore.dev>
-In-Reply-To: <313210@nixpkgs.nixlore.dev>
-References: <313210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: Enable updateAutotoolsGnuConfigScriptsHook
+Date: Mon, 27 May 2024 14:31:55 +0000
+Message-ID: <313496.r2081063912@nixpkgs.nixlore.dev>
+In-Reply-To: <313496@nixpkgs.nixlore.dev>
+References: <313496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313210#issuecomment-2133546356
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313496#pullrequestreview-2081063912
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we remove End-of-Life (EOL) OpenJDK versions?
+Approved.
 
-I'm in favor (as a first step we should probably mark them 'insecure' to give people still relying on them a heads-up?)
+Ah unfortunately there are conflicts now, but yes this does look good now!
 
-> This approach would simplify JDK maintenance within nixpkgs. Users who require an EOL version, such as Java 16, could still access it through the Temurin JDK
-
-Temurin Java 16 seems *also* unsupported, though (https://adoptium.net/support/), so we should probably eventually drop those as well? Ideally we should have no software in nixpkgs that relies on unsupported versions, and out-of-tree projects that still use such software could use something like https://codeberg.org/raboof/nix-jabba
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

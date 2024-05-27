@@ -1,80 +1,76 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python311Packages.ipyniivue: fix nativeCheckInputs typo, build js from source
-Date: Mon, 27 May 2024 22:57:17 +0000
-Message-ID: <315204.patch.71b3a52bb771@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python311Packages.openapi3: fix nativeCheckInputs typo, fix checkPhase
+Date: Mon, 27 May 2024 22:57:18 +0000
+Message-ID: <315204.patch.0dee053eb228@nixpkgs.nixlore.dev>
 In-Reply-To: <315204@nixpkgs.nixlore.dev>
 References: <315204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315204/commits/71b3a52bb7717100f19564a493e32659352bded3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315204/commits/0dee053eb228a901be9bdc55237246cf90478a86
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipyniivue/default.nix      | 30 +++++++++++++++----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ .../python-modules/openapi3/default.nix       | 29 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipyniivue/default.nix b/pkgs/development/python-modules/ipyniivue/default.nix
-index 52bb55afff10..58e9e0829bab 100644
---- a/pkgs/development/python-modules/ipyniivue/default.nix
-+++ b/pkgs/development/python-modules/ipyniivue/default.nix
-@@ -1,8 +1,11 @@
- {
+diff --git a/pkgs/development/python-modules/openapi3/default.nix b/pkgs/development/python-modules/openapi3/default.nix
+index ed2b1d5904aa..1ddd3a9bbfb6 100644
+--- a/pkgs/development/python-modules/openapi3/default.nix
++++ b/pkgs/development/python-modules/openapi3/default.nix
+@@ -2,11 +2,16 @@
    lib,
    buildPythonPackage,
+   pythonOlder,
 -  fetchPypi,
 +  fetchFromGitHub,
-+  fetchNpmDeps,
-   pythonOlder,
-+  nodejs,
-+  npmHooks,
-   hatchling,
-   hatch-vcs,
-   anywidget,
-@@ -16,15 +19,32 @@ buildPythonPackage rec {
+   requests,
+   pyyaml,
+   setuptools,
+   pytestCheckHook,
++  pytest-asyncio,
++  uvloop,
++  hypercorn,
++  starlette,
++  pydantic_1,
+ }:
  
-   disabled = pythonOlder "3.7";
+ buildPythonPackage rec {
+@@ -15,9 +20,11 @@ buildPythonPackage rec {
+   pyproject = true;
  
+   disabled = pythonOlder "3.8";
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-C0mYkguN4ZfxSLqETH3dUwXeoNcicrmAgp6e9IIT43s=";
+-    hash = "sha256-ohpJBXPYnKaa2ny+WFrbL8pJZCV/bzod9THxKBVFXSw=";
 +  src = fetchFromGitHub {
-+    owner = "niivue";
-+    repo = "ipyniivue";
-+    rev = "v${version}";
-+    hash = "sha256-6DZmHVVxJspjUhJ9pzTmTvwAnQfvTp8OL2xZONz2XbU=";
-+  };
-+
-+  npmDeps = fetchNpmDeps {
-+    name = "${pname}-${version}-npm-deps";
-+    inherit src;
-+    hash = "sha256-ZJRBGMNn5clxMavimfl6Jwqf7M2pRo+WLne0gUWOiJ8=";
++    owner = "Dorthu";
++    repo = "openapi3";
++    rev = version;
++    hash = "sha256-Crn+nRbptRycnWJzH8Tm/BBLcBSRCcNtLX8NoKnSDdA=";
    };
  
-   # We do not need the build hooks, because we do not need to
-   # build any JS components; these are present already in the PyPI artifact.
-   env.HATCH_BUILD_NO_HOOKS = true;
+   nativeBuildInputs = [ setuptools ];
+@@ -27,7 +34,19 @@ buildPythonPackage rec {
+     pyyaml
+   ];
  
-+  nativeBuildInputs = [
-+    nodejs
-+    npmHooks.npmConfigHook
+-  nativeCheckinputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++    pydantic_1
++    uvloop
++    hypercorn
++    starlette
 +  ];
 +
-+  preBuild = ''
-+    npm run build
-+  '';
-+
-   build-system = [
-     hatchling
-     hatch-vcs
-@@ -32,7 +52,7 @@ buildPythonPackage rec {
++  disabledTestPaths = [
++    # tests old fastapi behaviour
++    "tests/fastapi_test.py"
++  ];
  
-   dependencies = [ anywidget ];
+   pythonImportsCheck = [ "openapi3" ];
  
--  nativeCheckImports = [ pytestCheckHook ];
-+  nativeCheckInputs = [ pytestCheckHook ];
-   pythonImportsCheck = [ "ipyniivue" ];
- 
-   meta = with lib; {

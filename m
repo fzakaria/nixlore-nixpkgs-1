@@ -1,36 +1,20 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Difficult NixOS installation if you want to customize btrfs subvolumes
-Date: Mon, 27 May 2024 11:00:55 +0000
-Message-ID: <315059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] meshcentral: 1.1.22 -> 1.1.24
+Date: Mon, 27 May 2024 11:11:39 +0000
+Message-ID: <315060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315059
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315060
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I recently installed NixOS using the graphical installer and it worked pretty well.
+Bot-based backport to `release-24.05`, triggered by a label in #314938.
 
-Now I'm trying to install on another machine where I want a slightly more customized disk layout, which is similar to https://wiki.nixos.org/wiki/Btrfs#Configuration
-
-The graphical installer has no notion of btrfs subvolumes, and thus it becomes very complex to configure.
-
-
-### Expected behavior
-Some graphical way to configure btrfs subvolumes during nixos install.
-
-### Additional context
-As a comparison, the Fedora installer makes this much easier. It is based on Blivet-GUI, not on Parted. FWIW there's no Blivet GUI package on NixOS.
-
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/315059
+GitHub: https://github.com/NixOS/nixpkgs/pull/315060
+base-commit: 4095d7bdb911b1d14529569bea152d15ac05f44c

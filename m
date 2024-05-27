@@ -1,39 +1,135 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-icons: 0-unstable-2024-05-02 -> 0-unstable-2024-05-21
-Date: Mon, 27 May 2024 11:23:14 +0000
-Message-ID: <315061.patch.31d689245f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <315061@nixpkgs.nixlore.dev>
-References: <315061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins.cmp-async-path: switch to the codeberg repo
+Date: Mon, 27 May 2024 11:23:38 +0000
+Message-ID: <315058.c2133267890@nixpkgs.nixlore.dev>
+In-Reply-To: <315058@nixpkgs.nixlore.dev>
+References: <315058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315061/commits/31d689245f6f6dbabc281425e9cfda29690bad91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315058#issuecomment-2133267890
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-icons/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 315058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
-index c201943f9474..40fbd905de84 100644
---- a/pkgs/by-name/co/cosmic-icons/package.nix
-+++ b/pkgs/by-name/co/cosmic-icons/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "cosmic-icons";
--  version = "0-unstable-2024-05-02";
-+  version = "0-unstable-2024-05-21";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = pname;
--    rev = "f48101c38db7e725d31591ec49896a2f525886e2";
--    sha256 = "sha256-M9n09uEM4ee8FZYTsaAu+8E0YRxQAGBvylKDHv1dp5M=";
-+    rev = "9aad1ab6d5538938e69955b5f74576ac020be425";
-+    sha256 = "sha256-ln2spVA8dlXi/B0ro/FIoWiIClPmwH9E9IqhrKPedys=";
-   };
- 
-   nativeBuildInputs = [ just ];
+  117 packages built:
+
+- luarocks-packages-updater
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.LazyVim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.cmp-async-path
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-nvim-ultisnips
+- vimPlugins.compiler-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.coq_nvim
+- vimPlugins.cyberdream-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.eva01-vim
+- vimPlugins.firenvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-vim
+- vimPlugins.git-conflict-nvim
+- vimPlugins.hare-vim
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.himalaya-vim
+- vimPlugins.hop-nvim
+- vimPlugins.idris2-nvim
+- vimPlugins.image-nvim
+- vimPlugins.jsonfly-nvim
+- vimPlugins.julia-vim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp-overloads-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.modus-themes-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neoscroll-nvim
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-haskell
+- vimPlugins.nfnl
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.no-neck-pain-nvim
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-go
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-highlight-colors
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-luapad
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-snippets
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.earthfile
+- vimPlugins.nvim-treesitter-parsers.eds
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.octo-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.roslyn-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.tokyonight-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-flog
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-spirv
+- vimPlugins.vim-tmux-navigator
+- vimPlugins.vim-zettel
+- vimPlugins.wrapping-nvim
+- vimPlugins.yanky-nvim
+- vimPlugins.yats-vim
+- vimPlugins.zk-nvim
+- vimPluginsUpdater

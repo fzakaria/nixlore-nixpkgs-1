@@ -1,60 +1,42 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python312Packages.ax: disable tests on Python 3.12
-Date: Mon, 27 May 2024 11:30:09 +0000
-Message-ID: <315062.patch.1e9be252526e@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] unison-fsmonitor: 0.3.3 -> 0.3.4
+Date: Mon, 27 May 2024 11:30:10 +0000
+Message-ID: <315062.patch.dc0b24a7a3fc@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/1e9be252526ef0b68bd567c61d72416cbc6d07ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/dc0b24a7a3fc7d9978965986a4a9103b50815da4
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test suite has a number of failures (not limited to):
-
-FAILED ax/analysis/helpers/tests/test_cross_validation_helpers.py::TestCrossValidationHelpers::test_get_min_max_with_errors - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cross_validation_helpers.py::TestCrossValidationHelpers::test_obs_vs_pred_dropdown_plot - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cross_validation_helpers.py::TestCrossValidationHelpers::test_store_df_to_file - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cross_validation_helpers.py::TestCrossValidationHelpers::test_store_plot_as_dict - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cv_consistency_checks.py::TestCVConsistencyCheck::test_error_scatter_data_branin - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cv_consistency_checks.py::TestCVConsistencyCheck::test_error_scatter_trace_branin - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-
-Irritatingly enough, disabling those tests causes (or allows?) different tests to fail. After chasing these for some time, it proved easier to disable the test suite for Python 3.12.
-
-(cherry picked from commit 13e2dcabbc871b8d83793747d43ed43cf7a13d95)
+(cherry picked from commit 3b1b7987af4c3ac94c90f8f7a0e4a317d7d03353)
 ---
- pkgs/development/python-modules/ax/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/un/unison-fsmonitor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ax/default.nix b/pkgs/development/python-modules/ax/default.nix
-index ac6f96e48f2a..dddcc6e1ebeb 100644
---- a/pkgs/development/python-modules/ax/default.nix
-+++ b/pkgs/development/python-modules/ax/default.nix
-@@ -2,11 +2,13 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  ax,
-   botorch,
-   ipywidgets,
-   jinja2,
-   pandas,
-   plotly,
-+  python,
-   setuptools,
-   setuptools-scm,
-   typeguard,
-@@ -79,6 +81,11 @@ buildPythonPackage rec {
-   ];
-   pythonImportsCheck = [ "ax" ];
+diff --git a/pkgs/by-name/un/unison-fsmonitor/package.nix b/pkgs/by-name/un/unison-fsmonitor/package.nix
+index 6cc8913d3982..b351071b6d30 100644
+--- a/pkgs/by-name/un/unison-fsmonitor/package.nix
++++ b/pkgs/by-name/un/unison-fsmonitor/package.nix
+@@ -7,15 +7,15 @@
  
-+  # Many portions of the test suite fail under Python 3.12
-+  doCheck = lib.versions.majorMinor python.version != "3.12";
-+
-+  passthru.tests.check = ax.overridePythonAttrs { doCheck = true; };
-+
-   meta = with lib; {
-     description = "Ax is an accessible, general-purpose platform for understanding, managing, deploying, and automating adaptive experiments";
-     homepage = "https://ax.dev/";
+ rustPlatform.buildRustPackage rec {
+   pname = "unison-fsmonitor";
+-  version = "0.3.3";
++  version = "0.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "autozimu";
+     repo = "unison-fsmonitor";
+     rev = "v${version}";
+-    hash = "sha256-JA0WcHHDNuQOal/Zy3yDb+O3acZN3rVX1hh0rOtRR+8=";
++    hash = "sha256-U/KMKYqYVSeYBmW+PnXtvjnyUTjTJgtpwy1GPefqJOk=";
+   };
+-  cargoHash = "sha256-aqAa0F1NSJI1nckTjG5C7VLxaLjJgD+9yK/IpclSMqs=";
++  cargoHash = "sha256-eKRayFU3xq2uo6YeFqcTPLInZYlympH6Z01vOCVsVqQ=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.CoreServices

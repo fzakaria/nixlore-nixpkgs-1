@@ -1,15 +1,20 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs: 0.87.0 -> 0.88.0
-Date: Mon, 27 May 2024 12:22:54 +0000
-Message-ID: <313781.closed.1716812574@nixpkgs.nixlore.dev>
-In-Reply-To: <313781@nixpkgs.nixlore.dev>
-References: <313781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] letterpress: init at 2.1
+Date: Mon, 27 May 2024 12:35:09 +0000
+Message-ID: <313689.c2133392058@nixpkgs.nixlore.dev>
+In-Reply-To: <313689@nixpkgs.nixlore.dev>
+References: <313689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313781
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313689#issuecomment-2133392058
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm not sure if we should include this project in nixpkgs.
+
+Project's author is reluctant on supporting other packaging formats (other than flatpak):
+https://gitlab.gnome.org/World/Letterpress/-/merge_requests/16#note_2120586
+
+Also the thumb down on this PR from them is telling.

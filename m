@@ -1,15 +1,31 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mutant-emoji
-Date: Mon, 27 May 2024 20:30:53 +0000
-Message-ID: <312823.closed.1716841853@nixpkgs.nixlore.dev>
-In-Reply-To: <312823@nixpkgs.nixlore.dev>
-References: <312823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zelda64recomp: init at 1.2.2
+Date: Mon, 27 May 2024 21:40:39 +0000
+Message-ID: <313013.c2134071747@nixpkgs.nixlore.dev>
+In-Reply-To: <313013@nixpkgs.nixlore.dev>
+References: <313013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312823
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313013#issuecomment-2134071747
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 313013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built:
+
+- mm-decomp
+- n64recomp
+- python311Packages.libyaz0
+- python311Packages.libyaz0.dist
+- python311Packages.mapfile-parser
+- python311Packages.mapfile-parser.dist
+- python311Packages.rabbitizer
+- python311Packages.rabbitizer.dist
+- python312Packages.libyaz0
+- python312Packages.libyaz0.dist
+- python312Packages.rabbitizer
+- python312Packages.rabbitizer.dist
+- zelda64recomp

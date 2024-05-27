@@ -1,42 +1,32 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] unison-fsmonitor: 0.3.3 -> 0.3.4
-Date: Mon, 27 May 2024 11:30:10 +0000
-Message-ID: <315062.patch.dc0b24a7a3fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] samrewritten: change platforms to only x86_64-linux
+Date: Mon, 27 May 2024 11:30:11 +0000
+Message-ID: <315062.patch.0bf78df2e107@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/dc0b24a7a3fc7d9978965986a4a9103b50815da4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/0bf78df2e1079fb7ad0a9b9c06706a5415c10101
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b1b7987af4c3ac94c90f8f7a0e4a317d7d03353)
+Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
+(cherry picked from commit 8259c8bd4d201d82a86fd008e7a15eff2dd972e6)
 ---
- pkgs/by-name/un/unison-fsmonitor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sa/samrewritten/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/un/unison-fsmonitor/package.nix b/pkgs/by-name/un/unison-fsmonitor/package.nix
-index 6cc8913d3982..b351071b6d30 100644
---- a/pkgs/by-name/un/unison-fsmonitor/package.nix
-+++ b/pkgs/by-name/un/unison-fsmonitor/package.nix
-@@ -7,15 +7,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "unison-fsmonitor";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "autozimu";
-     repo = "unison-fsmonitor";
-     rev = "v${version}";
--    hash = "sha256-JA0WcHHDNuQOal/Zy3yDb+O3acZN3rVX1hh0rOtRR+8=";
-+    hash = "sha256-U/KMKYqYVSeYBmW+PnXtvjnyUTjTJgtpwy1GPefqJOk=";
+diff --git a/pkgs/by-name/sa/samrewritten/package.nix b/pkgs/by-name/sa/samrewritten/package.nix
+index 1cbaf4b79db8..375e3be3385a 100644
+--- a/pkgs/by-name/sa/samrewritten/package.nix
++++ b/pkgs/by-name/sa/samrewritten/package.nix
+@@ -43,6 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/PaulCombal/SamRewritten";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ ludovicopiero ];
+-    platforms = lib.platforms.linux;
++    platforms = [ "x86_64-linux" ];
    };
--  cargoHash = "sha256-aqAa0F1NSJI1nckTjG5C7VLxaLjJgD+9yK/IpclSMqs=";
-+  cargoHash = "sha256-eKRayFU3xq2uo6YeFqcTPLInZYlympH6Z01vOCVsVqQ=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
+ })

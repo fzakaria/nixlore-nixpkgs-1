@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cemu: 2.0-82 -> 2.0-85
-Date: Mon, 27 May 2024 20:34:54 +0000
-Message-ID: <315185.patch.5fd7ecdc8e42@nixpkgs.nixlore.dev>
-In-Reply-To: <315185@nixpkgs.nixlore.dev>
-References: <315185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] freebsd: various improvements and new packages
+Date: Mon, 27 May 2024 20:35:27 +0000
+Message-ID: <315176.rc1616375182@nixpkgs.nixlore.dev>
+In-Reply-To: <315176.rc1616361158@nixpkgs.nixlore.dev>
+References: <315176@nixpkgs.nixlore.dev> <315176.rc1616361158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315185/commits/5fd7ecdc8e42a93ddc1dd7e072135a784b5e0ef8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315176#discussion_r1616375182
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/cemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/ldd.nix b/pkgs/os-specific/bsd/freebsd/pkgs/ldd.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  buildInputs = [ libelf ];
+> +
+> +  env = {
+> +    NIX_CFLAGS_COMPILE = "-D_RTLD_PATH=${lib.getLib stdenv.cc.libc}/libexec/ld-elf.so.1";
+> +  };
+> +
+> +  meta.platforms = lib.platforms.freebsd;
+> +})
 
-diff --git a/pkgs/applications/emulators/cemu/default.nix b/pkgs/applications/emulators/cemu/default.nix
-index 483bd8d4d509..b8aef2760eb3 100644
---- a/pkgs/applications/emulators/cemu/default.nix
-+++ b/pkgs/applications/emulators/cemu/default.nix
-@@ -46,13 +46,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "cemu";
--  version = "2.0-82";
-+  version = "2.0-85";
- 
-   src = fetchFromGitHub {
-     owner = "cemu-project";
-     repo = "Cemu";
-     rev = "v${version}";
--    hash = "sha256-rmlkit7ZNUM0ErqoclivfBHolV0tRWyToLmsvoTslbI=";
-+    hash = "sha256-uMVbKJhdHLLKsJnj7YFIG+S5pm7rSZfBSWebhTP01Y8=";
-   };
- 
-   patches = [
+Parens were added months ago as part of a mass rebuild avoidance hack that I just found and removed prior to this PR, but not formatting-wise!

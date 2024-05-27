@@ -1,86 +1,44 @@
 From: "Vincent Vanlaer" <vincent.vanlaer@skynet.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] numad: 0.5-334278ff -> 1.0.0-3399d893
-Date: Mon, 27 May 2024 19:25:34 +0000
-Message-ID: <315168.patch.f3d5447ae648@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] numad: enable unstableGitUpdater
+Date: Mon, 27 May 2024 19:25:35 +0000
+Message-ID: <315168.patch.c80da242e456@nixpkgs.nixlore.dev>
 In-Reply-To: <315168@nixpkgs.nixlore.dev>
 References: <315168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315168/commits/f3d5447ae648f169873b09d218339e7341445c00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315168/commits/c80da242e456b7fbdf87dfd46bb615d1683d0c57
 X-GitHub-Login: VincentVanlaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The upstream repository doesn't have tags, so the base version is "0".
 ---
- pkgs/os-specific/linux/numad/default.nix      | 11 ++-----
- .../linux/numad/numad-linker-flags.patch      | 33 -------------------
- 2 files changed, 3 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/numad/numad-linker-flags.patch
+ pkgs/os-specific/linux/numad/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/numad/default.nix b/pkgs/os-specific/linux/numad/default.nix
-index 2eabbc95fa13..cd3ea8a3678e 100644
+index cd3ea8a3678e..7554aab9f374 100644
 --- a/pkgs/os-specific/linux/numad/default.nix
 +++ b/pkgs/os-specific/linux/numad/default.nix
-@@ -2,19 +2,14 @@
+@@ -1,8 +1,8 @@
+-{ lib, stdenv, fetchgit }:
++{ lib, stdenv, fetchgit, unstableGitUpdater }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
    pname = "numad";
--  version = "0.5";
-+  version = "1.0.0";
+-  version = "1.0.0";
++  version = "0-unstable-2023-09-06";
  
    src = fetchgit {
      url = "https://pagure.io/numad.git";
--    rev = "334278ff3d774d105939743436d7378a189e8693";
--    sha256 = "sha256-6nrbfooUI1ufJhsPf68li5584oKQcznXQlxfpStuX5I=";
-+    rev = "3399d89305b6560e27e70aff4ad9fb403dedf947";
-+    sha256 = "sha256-USEffVcakaAbilqijJmpro92ujvxbglcXxyBlntMxaI=";
-   };
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
  
--  hardeningDisable = [ "format" ];
--
--  patches = [
--    ./numad-linker-flags.patch
--  ];
-   postPatch = ''
-     substituteInPlace Makefile --replace "install -m" "install -Dm"
-   '';
-diff --git a/pkgs/os-specific/linux/numad/numad-linker-flags.patch b/pkgs/os-specific/linux/numad/numad-linker-flags.patch
-deleted file mode 100644
-index 97f3dc8b6cf7..000000000000
---- a/pkgs/os-specific/linux/numad/numad-linker-flags.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--From 9eb3cc5c51d846c8c8b750a4eb55545d7b5fea6c Mon Sep 17 00:00:00 2001
--From: Mike Frysinger <vapier@gentoo.org>
--Date: Wed, 23 Apr 2014 15:41:26 -0400
--Subject: [PATCH] use LDLIBS for linker flags
--
--When you put -lfoo into the dependency line of make, it forces it to
--search /lib and /usr/lib for files to link against.  This can cause
--problems when trying to cross-compile or build for different ABIs.
--Use the standard LDLIBS variable instead.
--
--URL: https://bugs.gentoo.org/505760
--Reported-by: Georgi Georgiev <chutzimir@gmail.com>
--Signed-off-by: Mike Frysinger <vapier@gentoo.org>
-----
-- Makefile | 3 ++-
-- 1 file changed, 2 insertions(+), 1 deletion(-)
--
--diff --git a/Makefile b/Makefile
--index f3838b4..f2e9a6e 100644
----- a/Makefile
--+++ b/Makefile
--@@ -31,7 +31,8 @@ docdir := ${prefix}/share/doc
-- 
-- all: numad
-- 
---numad: numad.o -lpthread
--+LDLIBS := -lpthread
--+numad: numad.o
-- 
-- AR ?= ar
-- RANLIB ?= ranlib
---- 
--1.9.2
+   makeFlags = [ "prefix=$(out)" ];
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = with lib; {
+     description = "A user-level daemon that monitors NUMA topology and processes resource consumption to facilitate good NUMA resource access";
+     mainProgram = "numad";

@@ -1,47 +1,44 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: update information for tomodachi94
-Date: Mon, 27 May 2024 20:00:37 +0000
-Message-ID: <315178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: update email for tomodachi94
+Date: Mon, 27 May 2024 20:00:38 +0000
+Message-ID: <315178.patch.14ea75807d68@nixpkgs.nixlore.dev>
+In-Reply-To: <315178@nixpkgs.nixlore.dev>
+References: <315178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315178/commits/14ea75807d68b0685e2942edbbadf1f7be48a0ab
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .mailmap                        | 1 +
+ maintainers/maintainer-list.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315178
-base-commit: 30881b23dbb6b2d8b8e48e0495e14473b0c69d0d
+diff --git a/.mailmap b/.mailmap
+index ba9bcefb55e1..ce432f161b87 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -10,6 +10,7 @@ Robert Hensing <robert@roberthensing.nl> <roberth@users.noreply.github.com>
+ Sandro Jäckel <sandro.jaeckel@gmail.com>
+ Sandro Jäckel <sandro.jaeckel@gmail.com> <sandro.jaeckel@sap.com>
+ superherointj <5861043+superherointj@users.noreply.github.com>
++Tomodachi94 <tomodachi94@protonmail.com> Tomo <68489118+Tomodachi94@users.noreply.github.com>
+ Vladimír Čunát <v@cunat.cz> <vcunat@gmail.com>
+ Vladimír Čunát <v@cunat.cz> <vladimir.cunat@nic.cz>
+ Yifei Sun <ysun@hey.com> StepBroBD <Hi@StepBroBD.com>
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cca1d76fd456..2b3ff4b17e94 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20833,7 +20833,7 @@
+     name = "Tomkoid";
+   };
+   tomodachi94 = {
+-    email = "tomodachi94+nixpkgs@protonmail.com";
++    email = "tomodachi94@protonmail.com";
+     matrix = "@tomodachi94:matrix.org";
+     github = "tomodachi94";
+     githubId = 68489118;

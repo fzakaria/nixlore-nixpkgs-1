@@ -1,19 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] rPackages, R: R 4.3.3 -> 4.4.1 and bump rPackages
-Date: Mon, 27 May 2024 09:18:13 +0000
-Message-ID: <315015.c2133040511@nixpkgs.nixlore.dev>
-In-Reply-To: <315015@nixpkgs.nixlore.dev>
-References: <315015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] nixos/{sway,river,hyprland}: improve common wayland-session module
+Date: Mon, 27 May 2024 09:19:00 +0000
+Message-ID: <314978.r2080451297@nixpkgs.nixlore.dev>
+In-Reply-To: <314978@nixpkgs.nixlore.dev>
+References: <314978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315015#issuecomment-2133040511
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314978#pullrequestreview-2080451297
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For `jasp-desktop` I guess we could just do
-```
-env.NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
-```
-I think it's fine to include it in this PR.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

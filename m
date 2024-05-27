@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.js_of_ocaml-ppx: 5.8.1 -> 5.8.2
+Subject: [PATCH 1/1] ocamlPackages.js_of_ocaml-ppx_deriving_json: 5.8.1 -> 5.8.2
 Date: Mon, 27 May 2024 03:57:56 +0000
-Message-ID: <315001.patch.df4f774429ad@nixpkgs.nixlore.dev>
-In-Reply-To: <315001@nixpkgs.nixlore.dev>
-References: <315001@nixpkgs.nixlore.dev>
+Message-ID: <315002.patch.e4419b7e0d2c@nixpkgs.nixlore.dev>
+In-Reply-To: <315002@nixpkgs.nixlore.dev>
+References: <315002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315001/commits/df4f774429ad9a1ade3aa9a2551ad46125c3a6d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315002/commits/e4419b7e0d2ceeec529ff5dc3f75dd486634c4aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

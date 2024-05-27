@@ -1,19 +1,20 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-icons: 0-unstable-2024-05-02 -> 0-unstable-2024-05-21
-Date: Mon, 27 May 2024 12:03:49 +0000
-Message-ID: <315061.r2080772678@nixpkgs.nixlore.dev>
-In-Reply-To: <315061@nixpkgs.nixlore.dev>
-References: <315061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.05] nixos/no-x-libs: fix some gst plugins
+Date: Mon, 27 May 2024 12:04:13 +0000
+Message-ID: <315067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315061#pullrequestreview-2080772678
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315067
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #314428.
 
-Tested outputs, icons look fine.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315067
+base-commit: fc39836b7a06d0dbeb77060359c645d0333a4f68

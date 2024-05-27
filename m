@@ -1,49 +1,58 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.dde-daemon: do not create /usr/share/uadp
-Date: Mon, 27 May 2024 06:43:05 +0000
-Message-ID: <315021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.dde-daemon: do not create /usr/share/uadp
+Date: Mon, 27 May 2024 06:43:06 +0000
+Message-ID: <315021.patch.8fbe3b5589ab@nixpkgs.nixlore.dev>
+In-Reply-To: <315021@nixpkgs.nixlore.dev>
+References: <315021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315021/commits/8fbe3b5589abd42111e1fdeb42e78faf6b36e6db
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fix: https://github.com/NixOS/nixpkgs/issues/314108
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../deepin/go-package/dde-daemon/default.nix  | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315021
-base-commit: 48d0c1cdfc744465b8f5ad556884064569e20fe6
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/default.nix b/pkgs/desktops/deepin/go-package/dde-daemon/default.nix
+index 4a63b779c4c5..14fe7c03c3e3 100644
+--- a/pkgs/desktops/deepin/go-package/dde-daemon/default.nix
++++ b/pkgs/desktops/deepin/go-package/dde-daemon/default.nix
+@@ -64,23 +64,26 @@ buildGoModule rec {
+ 
+   postPatch = ''
+     substituteInPlace session/eventlog/{app_event.go,login_event.go} \
+-      --replace "/bin/bash" "${runtimeShell}"
++      --replace-fail "/bin/bash" "${runtimeShell}"
+ 
+     substituteInPlace inputdevices/layout_list.go \
+-      --replace "/usr/share/X11/xkb" "${xkeyboard_config}/share/X11/xkb"
++      --replace-fail "/usr/share/X11/xkb" "${xkeyboard_config}/share/X11/xkb"
+ 
+-    substituteInPlace bin/dde-system-daemon/wallpaper.go accounts1/user.go \
+-      --replace "/usr/share/wallpapers" "/run/current-system/sw/share/wallpapers"
++    substituteInPlace accounts1/user.go \
++      --replace-fail "/usr/share/wallpapers" "/run/current-system/sw/share/wallpapers"
+ 
+     substituteInPlace timedate1/zoneinfo/zone.go \
+-      --replace "/usr/share/dde" "$out/share/dde" \
+-      --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
++      --replace-fail "/usr/share/dde" "$out/share/dde" \
++      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+ 
+     substituteInPlace accounts1/image_blur.go grub2/modify_manger.go \
+-      --replace "/usr/lib/deepin-api" "/run/current-system/sw/lib/deepin-api"
++      --replace-fail "/usr/lib/deepin-api" "/run/current-system/sw/lib/deepin-api"
+ 
+     substituteInPlace accounts1/user_chpwd_union_id.go \
+-      --replace "/usr/lib/dde-control-center" "/run/current-system/sw/lib/dde-control-center"
++      --replace-fail "/usr/lib/dde-control-center" "/run/current-system/sw/lib/dde-control-center"
++
++    substituteInPlace system/uadp1/crypto.go \
++      --replace-fail "/usr/share/uadp" "/var/lib/dde-daemon/uadp"
+ 
+     for file in $(grep "/usr/lib/deepin-daemon" * -nR |awk -F: '{print $1}')
+     do

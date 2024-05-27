@@ -1,76 +1,58 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "M1N0RM1N3R" <M1N0RM1N3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcompris: 4.0 -> 4.1 and minor cleanups
-Date: Mon, 27 May 2024 19:17:32 +0000
-Message-ID: <315166.patch.555a2e74dc09@nixpkgs.nixlore.dev>
-In-Reply-To: <315166@nixpkgs.nixlore.dev>
-References: <315166@nixpkgs.nixlore.dev>
+Subject: Re: osu-lazer-bin-2024.521.2 fails to launch; "No usable renderer was found!" error in logs
+Date: Mon, 27 May 2024 19:20:06 +0000
+Message-ID: <315127.c2133960625@nixpkgs.nixlore.dev>
+In-Reply-To: <315127@nixpkgs.nixlore.dev>
+References: <315127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315166/commits/555a2e74dc0963006ed6fe679f02b038bea274d6
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315127#issuecomment-2133960625
+X-GitHub-Login: M1N0RM1N3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/gcompris/default.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+> What GPUs do you have, and are you on xorg or wayland?
 
-diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-index c6e16da0280c..c6bb2523e5c1 100644
---- a/pkgs/games/gcompris/default.nix
-+++ b/pkgs/games/gcompris/default.nix
-@@ -16,22 +16,24 @@
- , qtsensors
- , qttools
- , qtxmlpatterns
-+, extra-cmake-modules
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gcompris";
--  version = "4.0";
-+  version = "4.1";
- 
-   src = fetchurl {
--    url = "mirror://kde/stable/gcompris/qt/src/gcompris-qt-${version}.tar.xz";
--    hash = "sha256-wcTqnK7ESv+jWHr5asedlkQ5rZV9iV4PLS8yQkvuDrY=";
-+    url = "mirror://kde/stable/gcompris/qt/src/gcompris-qt-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Pz0cOyBfiexKHUsHXm18Zw2FKu7b7vVuwy4Vu4daBoU=";
-   };
- 
-   cmakeFlags = [
--    "-DQML_BOX2D_LIBRARY=${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.1"
-+    (lib.cmakeFeature "QML_BOX2D_LIBRARY" "${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.1")
-+    (lib.cmakeBool "BUILD_TESTING" (finalAttrs.doCheck or false))
-   ];
- 
--  nativeBuildInputs = [ cmake gettext ninja qttools wrapQtAppsHook ];
-+  nativeBuildInputs = [ cmake extra-cmake-modules gettext ninja qttools wrapQtAppsHook ];
- 
-   buildInputs = [
-     qmlbox2d
-@@ -51,13 +53,14 @@ stdenv.mkDerivation rec {
-   ]);
- 
-   postInstall = ''
--    install -Dm444 ../org.kde.gcompris.desktop     -t $out/share/applications
-     install -Dm444 ../org.kde.gcompris.appdata.xml -t $out/share/metainfo
--    install -Dm444 ../images/256-apps-gcompris-qt.png $out/share/icons/hicolor/256x256/apps/gcompris-qt.png
- 
-     qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
-   '';
- 
-+  # we need a graphical environment for the tests
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "A high quality educational software suite, including a large number of activities for children aged 2 to 10";
-     homepage = "https://gcompris.net/";
-@@ -66,4 +69,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ guibou ];
-     platforms = platforms.linux;
-   };
--}
-+})
+I have the integrated graphics in my Intel 10750H (IIRC from when Winderrs would tell me that) CPU, and an RTX 2070 Super Max-Q for a dedicated GPU in this Taiwanese aluminum slab.
+Pop!_OS currently runs on X11, judging by what's in the Settings app under About...
+
+> If you're using xorg, check whether you see any glx errors in the log
+
+There was nothing in that log file. Hell, there *isn't **even*** a log file there.
+```console
+~ via 🐍 v3.10.12 
+nu ❯ sudo cat /var/log/X.0.log | grep glx
+cat: /var/log/X.0.log: No such file or directory
+```
+
+> Does the AppImage start with your iGPU?
+
+By default it does when I just double-click the AppImage, albeit at a nigh-unplayable framerate that's better measured in seconds per frame when there's more than a few notes on screen at a time. [That was fun to troubleshoot.](https://github.com/ppy/osu/discussions/28044)
+
+> Try running osu! with prime offloading
+
+That's exactly what I've been doing with my script. (OK, I have a few more vars, but what the hell) [Here's my script if you're curious.](https://gist.github.com/M1N0RM1N3R/b5245ff2d0c1206308cd8d963733ed24)
+Running that command (plus `NIXPKGS_ALLOW_UNFREE=1` so it won't yell at me for one library ppy used) yields the same result as before. The only noticeable difference in the `runtime.log` is the timestamps:
+```console
+~ via 🐍 v3.10.12 
+nu ❯ NIXPKGS_ALLOW_UNFREE=1 __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia nix run nixpkgs/nixos-unstable#osu-lazer-bin --impure
+
+~ via 🐍 v3.10.12 took 6s 
+nu ❯ 
+```
+[1716835172.auth.log](https://github.com/NixOS/nixpkgs/files/15459124/1716835172.auth.log)
+[1716835172.network.log](https://github.com/NixOS/nixpkgs/files/15459125/1716835172.network.log)
+[1716835172.runtime.log](https://github.com/NixOS/nixpkgs/files/15459126/1716835172.runtime.log)
+
+> Also take a look at system76's docs
+
+I double-checked, and I am in the NVIDIA graphics mode. That, or this command is lying to my face:
+```console
+~ via 🐍 v3.10.12 took 6s 
+nu ❯ sudo system76-power graphics
+[sudo] password for ps: 
+nvidia
+```
+
+If y'all have any more questions, I'm mostly ears. (because if I were *all* ears, I wouldn't have any vital organs)

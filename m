@@ -1,17 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "boehmgc: disable tests on aarch64-linux"
-Date: Mon, 27 May 2024 07:02:57 +0000
-Message-ID: <315023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "[Backport release-24.05] boehmgc: disable tests on aarch64-linux"
+Date: Mon, 27 May 2024 07:02:58 +0000
+Message-ID: <315023.patch.0b5ea0780155@nixpkgs.nixlore.dev>
+In-Reply-To: <315023@nixpkgs.nixlore.dev>
+References: <315023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315023/commits/0b5ea0780155885f858afe3a265c5ab923dc3121
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#314255
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315023
-base-commit: e00cc19a9a8fcebcd6f21822b253e1286b843911
+ pkgs/by-name/bo/boehmgc/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
+index 03192ad284f5..213d0ec9e3e3 100644
+--- a/pkgs/by-name/bo/boehmgc/package.nix
++++ b/pkgs/by-name/bo/boehmgc/package.nix
+@@ -50,9 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+       "CFLAGS_EXTRA=-DNO_SOFT_VDB"
+     ];
+ 
+-  # `gctest` fails under x86_64 emulation on aarch64-darwin
+-  # and also on aarch64-linux (qemu-user)
+-  doCheck = !((stdenv.isDarwin && stdenv.isx86_64) || (stdenv.isLinux && stdenv.isAarch64));
++  # `gctest` fails under emulation on aarch64-darwin
++  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
+ 
+   enableParallelBuilding = true;
+ 

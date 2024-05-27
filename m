@@ -1,19 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gyb: 1.80 -> 1.81
-Date: Sun, 26 May 2024 05:10:00 +0000
-Message-ID: <307668.c2132069014@nixpkgs.nixlore.dev>
-In-Reply-To: <307668@nixpkgs.nixlore.dev>
-References: <307668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
+Date: Mon, 27 May 2024 18:48:41 +0000
+Message-ID: <307880.c2133933502@nixpkgs.nixlore.dev>
+In-Reply-To: <307880@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307668#issuecomment-2132069014
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#issuecomment-2133933502
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- gyb
+https://discourse.nixos.org/t/need-help-from-darwin-users-syntax-errors-in-library-frameworks-foundation-framework-headers/30467/17

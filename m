@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: do not build with -static-libgcc on FreeBSD
-Date: Mon, 27 May 2024 14:45:55 +0000
-Message-ID: <313892.merged.1716821155@nixpkgs.nixlore.dev>
-In-Reply-To: <313892@nixpkgs.nixlore.dev>
-References: <313892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: run JS test suite as part of the checks
+Date: Mon, 27 May 2024 14:47:17 +0000
+Message-ID: <313982.c2133632252@nixpkgs.nixlore.dev>
+In-Reply-To: <313982@nixpkgs.nixlore.dev>
+References: <313982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313892
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313982#issuecomment-2133632252
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7024402deec2d5c4ce834855b07456fca0242578.
+Ah, I assumed it was used in a shebang -- using the implicit PATH lookup rather than a fixed path to bin/env is much nicer of course!

@@ -1,44 +1,87 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python312Packages.wled: 0.17.1 -> 0.18.0
-Date: Mon, 27 May 2024 11:30:28 +0000
-Message-ID: <315062.patch.33e988906678@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python312Packages.wled: refactor
+Date: Mon, 27 May 2024 11:30:29 +0000
+Message-ID: <315062.patch.7dfbfe1e15cf@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/33e988906678caeb25c1f6f7e3333a405a2161bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/7dfbfe1e15cf3294e475420d1e05c5928624749b
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/python-wled/compare/refs/tags/v0.17.1...v0.18.0
+- add optional-dependencies
 
-Changelog: https://github.com/frenck/python-wled/releases/tag/v0.18.0
-(cherry picked from commit ae18e3e998761659c485b7221a8949ed2a43480a)
+(cherry picked from commit 4e30caab80e639b961bfdad21c956507ff03f947)
 ---
- pkgs/development/python-modules/wled/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/wled/default.nix           | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
-index c8eaedc38340..3dbdef76f1fb 100644
+index 3dbdef76f1fb..0836376c679d 100644
 --- a/pkgs/development/python-modules/wled/default.nix
 +++ b/pkgs/development/python-modules/wled/default.nix
-@@ -17,7 +17,7 @@
+@@ -1,24 +1,26 @@
+ {
+   lib,
+   aiohttp,
++  aresponses,
+   awesomeversion,
+   backoff,
+   buildPythonPackage,
+   cachetools,
+   fetchFromGitHub,
+   poetry-core,
+-  yarl,
+-  aresponses,
+   pytest-asyncio,
+   pytest-xdist,
+   pytestCheckHook,
+   pythonOlder,
++  typer,
++  yarl,
++  zeroconf,
+ }:
  
  buildPythonPackage rec {
    pname = "wled";
--  version = "0.17.1";
-+  version = "0.18.0";
-   format = "pyproject";
+   version = "0.18.0";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-wled";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9682AbcADhd9m5XrYeDFiX+sJCCe+pnuvntJDnpzJ+U=";
-+    hash = "sha256-0BJgbyDhCPFlHxlEry7Rh/j0nv3D3kRhIqCSW+Irhqk=";
-   };
  
+@@ -32,13 +34,13 @@ buildPythonPackage rec {
    postPatch = ''
+     # Upstream doesn't set a version for the pyproject.toml
+     substituteInPlace pyproject.toml \
+-      --replace "0.0.0" "${version}" \
+-      --replace "--cov" ""
++      --replace-fail "0.0.0" "${version}" \
++      --replace-fail "--cov" ""
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     awesomeversion
+     backoff
+@@ -46,6 +48,13 @@ buildPythonPackage rec {
+     yarl
+   ];
+ 
++  passthru.optional-dependencies = {
++    cli = [
++      typer
++      zeroconf
++    ];
++  };
++
+   nativeCheckInputs = [
+     aresponses
+     pytest-asyncio

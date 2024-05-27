@@ -1,27 +1,26 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.latex2pydata: init at 0.2.0
-Date: Mon, 27 May 2024 11:37:35 +0000
-Message-ID: <314745.rc1615927816@nixpkgs.nixlore.dev>
-In-Reply-To: <314745.rc1615223698@nixpkgs.nixlore.dev>
-References: <314745@nixpkgs.nixlore.dev> <314745.rc1615223698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spectacle: use minimal opencv
+Date: Mon, 27 May 2024 12:01:42 +0000
+Message-ID: <314691.rc1615956996@nixpkgs.nixlore.dev>
+In-Reply-To: <314691.patch.28a2669abadc@nixpkgs.nixlore.dev>
+References: <314691@nixpkgs.nixlore.dev> <314691.patch.28a2669abadc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314745#discussion_r1615927816
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314691#discussion_r1615956996
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/latex2pydata/default.nix b/pkgs/development/python-modules/latex2pydata/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    hash = "sha256-lFYGBFox7fv/vlfqZN3xsh9UIRCQ+C5Cizq9j4RTcJ0=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    setuptools
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -80,6 +80,12 @@
+>  , doxygen
+>  , graphviz-nox
+>  
+> +, runAccuracyTests ? true
+> +, runPerformanceTests ? false
+> +# Modules to enable via BUILD_LIST to build a customized opencv.
+> +# An empty lists means this setting is ommited which matches upstreams default.
+> +, enabledModules ? [ ]
 
-I have removed it.
+Why not null then?

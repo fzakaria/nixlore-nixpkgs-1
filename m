@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.qt5.qtsvg
-Date: Sat, 25 May 2024 03:46:22 +0000
-Message-ID: <269756.c2130730861@nixpkgs.nixlore.dev>
-In-Reply-To: <269756@nixpkgs.nixlore.dev>
-References: <269756@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gnomeExtensions.pass-search-provider
+Date: Mon, 27 May 2024 04:23:00 +0000
+Message-ID: <270012.c2132615821@nixpkgs.nixlore.dev>
+In-Reply-To: <270012@nixpkgs.nixlore.dev>
+References: <270012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269756#issuecomment-2130730861
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270012#issuecomment-2132615821
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed the same thing when cross compiling Steam on aarch64-linux with `pkgsCross.gnu64`.
+I don't know if it works or not, but the extension is at `gnome40Extensions."gnome-extension-pass-search-provider.lavrov.github.com"`.

@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cdmistman" <cdmistman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptabase: init at 1.35.3
-Date: Mon, 27 May 2024 15:32:20 +0000
-Message-ID: <313918.c2133704756@nixpkgs.nixlore.dev>
-In-Reply-To: <313918@nixpkgs.nixlore.dev>
-References: <313918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: add baseline release
+Date: Mon, 27 May 2024 15:40:05 +0000
+Message-ID: <313760.rc1616203520@nixpkgs.nixlore.dev>
+In-Reply-To: <313760.r2081178551@nixpkgs.nixlore.dev>
+References: <313760@nixpkgs.nixlore.dev> <313760.r2081178551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313918#issuecomment-2133704756
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313760#discussion_r1616203520
+X-GitHub-Login: cdmistman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/web/bun/bun.nix b/pkgs/development/web/bun/bun.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +, openssl
+> +, writeShellScript
+> +, curl
+> +, jq
+> +, common-updater-scripts
+> +}:
+> +
+> +{ sources, version }:
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/130
+```suggestion
+{ src, version, baseline ? null }:
+```

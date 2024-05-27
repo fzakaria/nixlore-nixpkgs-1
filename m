@@ -1,17 +1,15 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghciwatch: 0.5.12 -> 0.5.16
-Date: Mon, 27 May 2024 08:04:12 +0000
-Message-ID: <315026.r2080264561@nixpkgs.nixlore.dev>
-In-Reply-To: <315026@nixpkgs.nixlore.dev>
-References: <315026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkstyle: 10.16.0 -> 10.17.0
+Date: Mon, 27 May 2024 08:05:08 +0000
+Message-ID: <314989.merged.1716797108@nixpkgs.nixlore.dev>
+In-Reply-To: <314989@nixpkgs.nixlore.dev>
+References: <314989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315026#pullrequestreview-2080264561
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314989
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MangoIV <MangoIV@users.noreply.github.com>
+Merged into master as 720438b7e2ffd0d9b36f280b1c5c5c33b857a69c.

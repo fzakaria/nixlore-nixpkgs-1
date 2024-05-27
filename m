@@ -1,41 +1,41 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] gst_all_1.gst-editing-services: 1.24.2 -> 1.24.3
-Date: Mon, 27 May 2024 13:09:09 +0000
-Message-ID: <315079.patch.433055203472@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python311Packages.gst-python: 1.24.2 -> 1.24.3
+Date: Mon, 27 May 2024 13:09:10 +0000
+Message-ID: <315079.patch.92468d5fedee@nixpkgs.nixlore.dev>
 In-Reply-To: <315079@nixpkgs.nixlore.dev>
 References: <315079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315079/commits/433055203472b26b7a4d595b61bf1b0678107441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315079/commits/92468d5fedee30db3d2e4591b83b0fbec26cc0e4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2545f0d27dc25451831553ae79940f91b259b572)
+(cherry picked from commit 29665662b761d30aae5fc3f1e5f35788cdae10d0)
 ---
- pkgs/development/libraries/gstreamer/ges/default.nix | 4 ++--
+ pkgs/development/python-modules/gst-python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-index 0838dec0fdb0..79ece373b57d 100644
---- a/pkgs/development/libraries/gstreamer/ges/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ges/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index 77e37baa7c0d..f2cc5a2edfac 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -15,7 +15,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "gst-editing-services";
+ buildPythonPackage rec {
+   pname = "gst-python";
 -  version = "1.24.2";
 +  version = "1.24.3";
  
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   format = "other";
+ 
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
  
    src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-cgF3jqXZN0QMU9dDndEqpaxoQGiK8fBJmFInUHS5kHM=";
-+    hash = "sha256-z3QyFWiLATkFzSyff+3aIeLTTIRDQJkMbqJdEKA3KT8=";
+     url = "https://gstreamer.freedesktop.org/src/gst-python/${pname}-${version}.tar.xz";
+-    hash = "sha256-vZDzvIrxfc478mtmU377SVGGn/zmQD9ZhGG5heKy144=";
++    hash = "sha256-7Ns+K6lOosgrk6jHFdWn4E+XJqiDjAprF2lJKP0ehZU=";
    };
  
-   nativeBuildInputs = [
+   # Python 2.x is not supported.

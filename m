@@ -1,44 +1,50 @@
 From: "Vincent Vanlaer" <vincent.vanlaer@skynet.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] numad: enable unstableGitUpdater
-Date: Mon, 27 May 2024 19:25:35 +0000
-Message-ID: <315168.patch.c80da242e456@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] numad: set base version to 0.5 using tag converter
+Date: Mon, 27 May 2024 19:25:36 +0000
+Message-ID: <315168.patch.24fbb752bfdf@nixpkgs.nixlore.dev>
 In-Reply-To: <315168@nixpkgs.nixlore.dev>
 References: <315168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315168/commits/c80da242e456b7fbdf87dfd46bb615d1683d0c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315168/commits/24fbb752bfdf58db65f6fda32b9620426fbe2647
 X-GitHub-Login: VincentVanlaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream repository doesn't have tags, so the base version is "0".
+Since the upstream repository doesn't have any tags set, the
+unstable git updater will use 0 as a base version.
 ---
- pkgs/os-specific/linux/numad/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/numad/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/numad/default.nix b/pkgs/os-specific/linux/numad/default.nix
-index cd3ea8a3678e..7554aab9f374 100644
+index 7554aab9f374..8ac0ac8b3183 100644
 --- a/pkgs/os-specific/linux/numad/default.nix
 +++ b/pkgs/os-specific/linux/numad/default.nix
 @@ -1,8 +1,8 @@
--{ lib, stdenv, fetchgit }:
-+{ lib, stdenv, fetchgit, unstableGitUpdater }:
+-{ lib, stdenv, fetchgit, unstableGitUpdater }:
++{ lib, stdenv, fetchgit, unstableGitUpdater, writeShellScript }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
+ stdenv.mkDerivation {
    pname = "numad";
--  version = "1.0.0";
-+  version = "0-unstable-2023-09-06";
+-  version = "0-unstable-2023-09-06";
++  version = "0.5-unstable-2023-09-06";
  
    src = fetchgit {
      url = "https://pagure.io/numad.git";
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+@@ -16,7 +16,13 @@ stdenv.mkDerivation {
  
    makeFlags = [ "prefix=$(out)" ];
  
-+  passthru.updateScript = unstableGitUpdater { };
-+
+-  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript = unstableGitUpdater {
++    tagConverter = writeShellScript "tagConverter" ''
++      read tag
++      test "$tag" = "0" \
++        && tag=0.5; echo "$tag"
++    '';
++  };
+ 
    meta = with lib; {
      description = "A user-level daemon that monitors NUMA topology and processes resource consumption to facilitate good NUMA resource access";
-     mainProgram = "numad";

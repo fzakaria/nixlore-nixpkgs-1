@@ -1,22 +1,27 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shoutrrr: init at 0.8.0
-Date: Mon, 27 May 2024 09:12:08 +0000
-Message-ID: <315038.r2080412519@nixpkgs.nixlore.dev>
-In-Reply-To: <315038@nixpkgs.nixlore.dev>
-References: <315038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hyprlock, nixos/hypridle: init module
+Date: Mon, 27 May 2024 09:12:44 +0000
+Message-ID: <315040.rc1615753252@nixpkgs.nixlore.dev>
+In-Reply-To: <315040.rc1615752012@nixpkgs.nixlore.dev>
+References: <315040@nixpkgs.nixlore.dev> <315040.rc1615752012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315038#pullrequestreview-2080412519
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315040#discussion_r1615753252
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/programs/wayland/hyprlock.nix b/nixos/modules/programs/wayland/hyprlock.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    ];
+> +
+> +    # Hyprlock needs Hypridle systemd service to be running to detect idle time
+> +    systemd.user.services.hypridle = {
+> +      description = "Hypridle as systemd service, needed for Hyprlock";
+> +      wantedBy = [ "graphical-session.target" ];
+> +      partOf = [ "graphical-session.target" ];
+> +      script = "${cfg.hypridle}/bin/hypridle";
 
-There should be two commits with such messages:
-```
-maintainers: add foxit64
-shoutrrrr: init at 0.8.0
-```
-Also read https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Yup thanks.

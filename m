@@ -1,19 +1,19 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "BaconCondensate" <BaconCondensate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] hareHook: init
-Date: Mon, 27 May 2024 17:05:41 +0000
-Message-ID: <295155.c2133841292@nixpkgs.nixlore.dev>
-In-Reply-To: <295155@nixpkgs.nixlore.dev>
-References: <295155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basalt-monado: init at 0-unstable-2024-06-21
+Date: Mon, 27 May 2024 18:45:12 +0000
+Message-ID: <295107.c2133930469@nixpkgs.nixlore.dev>
+In-Reply-To: <295107@nixpkgs.nixlore.dev>
+References: <295107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155#issuecomment-2133841292
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295107#issuecomment-2133930469
+X-GitHub-Login: BaconCondensate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm in favor of backporting this, but i will ask the release managers before doing so.
-> 
-> Just a quick idea which may avoid that: The only breaking change as i see it is the _switch_ to `hareHook` where `hare` is wrapped with `-a $arch`. Is is it possible to instead only wrap `hare` in `pkgsCross` only, and leave `hare` unwrapped in `pkgs`? Then there would be no breaking change and we could backport it even after release
+Nix/flake noob here, idk if this is the correct place to ask.  But how do you build this with monado?
+doing `nix shell github:nixos/nixpkgs/pull/295107/head#basalt-monado` and then 
+`basalt_vio --show-gui 1 --dataset-path MGO09_short_1_updown --dataset-type euroc --cam-calib /nix/store/m07mkqr8br9qpp3gcx75yk27i50m7xi2-basalt-monado-release-673cc5c6/share/basalt/msdmi_calib.json --config-path /nix/store/m07mkqr8br9qpp3gcx75yk27i50m7xi2-basalt-monado-release-673cc5c6/share/basalt/msdmi_config.json `
 
-Is there a way to distinguish when the derivation is in `pkgsCross`? If there is, I think there would no trouble in only wrapping the hare binary if in it.
+seemed to work for testing, but getting it to work with monado (eg. `monado-cli slambatch MGO09_short_1_updown/`) failed and resulted in `No SLAM system built.`

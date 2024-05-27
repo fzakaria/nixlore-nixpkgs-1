@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] boehmgc: disable tests on aarch64-linux
-Date: Mon, 27 May 2024 23:36:03 +0000
-Message-ID: <315024.r2081530155@nixpkgs.nixlore.dev>
-In-Reply-To: <315024@nixpkgs.nixlore.dev>
-References: <315024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zk: 0.14.0 -> 0.14.1
+Date: Mon, 27 May 2024 23:43:21 +0000
+Message-ID: <315020.merged.1716853401@nixpkgs.nixlore.dev>
+In-Reply-To: <315020@nixpkgs.nixlore.dev>
+References: <315020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315024#pullrequestreview-2081530155
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315020
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Merged into master as 406ed192408525daa81e4863285c93821353e287.

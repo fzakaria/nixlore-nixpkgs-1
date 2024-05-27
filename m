@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: add `wrapGAppsHook`
-Date: Mon, 27 May 2024 09:43:55 +0000
-Message-ID: <315027.r2080517551@nixpkgs.nixlore.dev>
-In-Reply-To: <315027@nixpkgs.nixlore.dev>
-References: <315027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_18: 18.1.5 -> 18.1.6
+Date: Mon, 27 May 2024 09:51:16 +0000
+Message-ID: <315005.c2133104961@nixpkgs.nixlore.dev>
+In-Reply-To: <315005@nixpkgs.nixlore.dev>
+References: <315005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315027#pullrequestreview-2080517551
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315005#issuecomment-2133104961
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Duplicate of https://github.com/NixOS/nixpkgs/pull/312703.

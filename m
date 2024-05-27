@@ -1,47 +1,64 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Kernel updates 2024-05-27 (incl 6.10-rc1)
-Date: Mon, 27 May 2024 15:51:24 +0000
-Message-ID: <315121@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] linux/common-config: update for 6.10
+Date: Mon, 27 May 2024 15:51:25 +0000
+Message-ID: <315121.patch.9f18414c6b7d@nixpkgs.nixlore.dev>
+In-Reply-To: <315121@nixpkgs.nixlore.dev>
+References: <315121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315121/commits/9f18414c6b7daa5b83210984bfb124e4f7c3340e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+We assume RISC-V uses an uncompressed kernel in
+lib/systems/platforms.nix.  Since this is the first Linux version to
+support either xz or zstd compressed kernels on RISC-V, we can't
+change platforms.nix to match the other platforms without breaking
+builds of older kernel versions, so let's just preserve the old
+behaviour.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We could in future decide to use gzip-compressed kernels on RISC-V,
+which is supported going back further.
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315121
-base-commit: e6fd6b9dc098c7f21f5ddf1354a5c5b80f212e1e
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 84090cba867e..c9bf29616062 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -441,7 +441,8 @@ let
+       # (stable) amdgpu support for bonaire and newer chipsets
+       DRM_AMDGPU_CIK = yes;
+       # Allow device firmware updates
+-      DRM_DP_AUX_CHARDEV = yes;
++      DRM_DP_AUX_CHARDEV = whenOlder "6.10" yes;
++      DRM_DISPLAY_DP_AUX_CHARDEV = whenAtLeast "6.10" yes;
+       # amdgpu display core (DC) support
+       DRM_AMD_DC_DCN1_0 = whenOlder "5.6" yes;
+       DRM_AMD_DC_DCN2_0 = whenBetween "5.3" "5.6" yes;
+@@ -470,7 +471,8 @@ let
+       MEDIA_CEC_RC = whenAtLeast "5.10" yes;
+ 
+       # Enable CEC over DisplayPort
+-      DRM_DP_CEC = yes;
++      DRM_DP_CEC = whenOlder "6.10" yes;
++      DRM_DISPLAY_DP_AUX_CEC = whenAtLeast "6.10" yes;
+     } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux") {
+       # Intel GVT-g graphics virtualization supports 64-bit only
+       DRM_I915_GVT = yes;
+@@ -927,8 +929,10 @@ let
+       # i686 issues: https://github.com/NixOS/nixpkgs/pull/117961#issuecomment-812106375
+       useZstd = stdenv.buildPlatform.is64bit && versionAtLeast version "5.9";
+     in {
+-      KERNEL_XZ            = mkIf (!useZstd) yes;
+-      KERNEL_ZSTD          = mkIf useZstd yes;
++      # stdenv.hostPlatform.linux-kernel.target assumes uncompressed on RISC-V.
++      KERNEL_UNCOMPRESSED  = mkIf stdenv.hostPlatform.isRiscV yes;
++      KERNEL_XZ            = mkIf (!stdenv.hostPlatform.isRiscV && !useZstd) yes;
++      KERNEL_ZSTD          = mkIf (!stdenv.hostPlatform.isRiscV && useZstd) yes;
+ 
+       HID_BATTERY_STRENGTH = yes;
+       # enabled by default in x86_64 but not arm64, so we do that here

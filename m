@@ -1,27 +1,19 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "cig0" <cig0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hardware/nvidia-container-toolkit: mount `nvidia-driver/share`
-Date: Mon, 27 May 2024 22:16:11 +0000
-Message-ID: <314840.rc1616413149@nixpkgs.nixlore.dev>
-In-Reply-To: <314840.rc1616388961@nixpkgs.nixlore.dev>
-References: <314840@nixpkgs.nixlore.dev> <314840.rc1616388961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notesnook: 2.6.1 -> 3.0.6
+Date: Mon, 27 May 2024 22:17:18 +0000
+Message-ID: <314730.c2134099375@nixpkgs.nixlore.dev>
+In-Reply-To: <314730@nixpkgs.nixlore.dev>
+References: <314730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314840#discussion_r1616413149
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314730#issuecomment-2134099375
+X-GitHub-Login: cig0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-> @@ -69,14 +69,16 @@
-> [...]
->  
->      hardware.nvidia-container-toolkit.mounts = let
->        nvidia-driver = config.hardware.nvidia.package;
->      in (lib.mkMerge [
->        [{ hostPath = pkgs.addDriverRunpath.driverLink;
->           containerPath = pkgs.addDriverRunpath.driverLink; }
-> +       { hostPath = "${lib.getLib nvidia-driver}/share";
-> +         containerPath = "${lib.getLib nvidia-driver}/share"; }
+> huh im not sure what the best way to deal with a .zip is
 
-It discovers libraries due to `--library-search-path` at https://github.com/NixOS/nixpkgs/blob/2ab53fad627302ae55a11548f85e5a653b42136d/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix#L29
+Is there any reason for that switch? `v.3.0.6` has `.dmg` packages available.
+
+Edit: link to their releases section -> https://github.com/streetwriters/notesnook/releases/v3.0.6

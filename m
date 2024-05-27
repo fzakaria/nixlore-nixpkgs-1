@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: add missing glib-networking dependency
-Date: Mon, 27 May 2024 20:17:43 +0000
-Message-ID: <315104.merged.1716841063@nixpkgs.nixlore.dev>
-In-Reply-To: <315104@nixpkgs.nixlore.dev>
-References: <315104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] discourse: update plugins
+Date: Mon, 27 May 2024 20:19:18 +0000
+Message-ID: <315171.merged.1716841158@nixpkgs.nixlore.dev>
+In-Reply-To: <315171@nixpkgs.nixlore.dev>
+References: <315171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315104
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315171
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba9ce78e30320c15b8fe3adf0797a4ed560cfaae.
+Merged into release-24.05 as 42e786fc8b662eafc64aa5b8e6636b3d849d5a45.

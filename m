@@ -1,42 +1,47 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] domination: 1.3.0 -> 1.3.1
-Date: Mon, 27 May 2024 17:46:26 +0000
-Message-ID: <315150.patch.71d8de12b8ad@nixpkgs.nixlore.dev>
-In-Reply-To: <315150@nixpkgs.nixlore.dev>
-References: <315150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ladybird: 0-unstable-2024-03-16 -> 0-unstable-2024-05-26
+Date: Mon, 27 May 2024 17:51:00 +0000
+Message-ID: <315151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315150/commits/71d8de12b8adf7e1190ab4bb7c01da0ad0c55d3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315151
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/domination/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/domination/default.nix b/pkgs/games/domination/default.nix
-index cc63f0da46ff..39e3559b478a 100644
---- a/pkgs/games/domination/default.nix
-+++ b/pkgs/games/domination/default.nix
-@@ -26,7 +26,7 @@ let
- 
- in stdenv.mkDerivation {
-   pname = "domination";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   # The .zip releases do not contain the build.xml file
-   src = fetchsvn {
-@@ -34,8 +34,8 @@ in stdenv.mkDerivation {
-     # There are no tags in the repository.
-     # Look for commits like "new version x.y.z info on website"
-     # or "website update for x.y.z".
--    rev = "2530";
--    hash = "sha256-LR4s8JmRs61IhQB2ASSM6MGt+ev+ENFPa5iIeE1tOyI=";
-+    rev = "2538";
-+    hash = "sha256-wsLBHkQc1SW+PToyCXIek6qRrRga2nLLkM+5msrnsBo=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315151
+base-commit: 2cd4abd34d2eddacb62f60a4c157a0a0c8d1817d

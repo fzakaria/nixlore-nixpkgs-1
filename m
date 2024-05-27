@@ -1,17 +1,32 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hardware/nvidia-container-toolkit: mount `nvidia-driver/share`
-Date: Mon, 27 May 2024 21:04:31 +0000
-Message-ID: <314840.c2134045847@nixpkgs.nixlore.dev>
-In-Reply-To: <314840@nixpkgs.nixlore.dev>
-References: <314840@nixpkgs.nixlore.dev>
+Date: Mon, 27 May 2024 21:05:37 +0000
+Message-ID: <314840.rc1616388961@nixpkgs.nixlore.dev>
+In-Reply-To: <314840.patch.79c79671a7f1@nixpkgs.nixlore.dev>
+References: <314840@nixpkgs.nixlore.dev> <314840.patch.79c79671a7f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314840#issuecomment-2134045847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314840#discussion_r1616388961
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't find a way to use exportReferencesGraph successfully here; I am not familiar with it, let me know if you think I should adapt this PR to use exportReferencesGraph instead, although I might need a tip on how to use it.
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+> @@ -69,14 +69,16 @@
+> [...]
+>  
+>      hardware.nvidia-container-toolkit.mounts = let
+>        nvidia-driver = config.hardware.nvidia.package;
+>      in (lib.mkMerge [
+>        [{ hostPath = pkgs.addDriverRunpath.driverLink;
+>           containerPath = pkgs.addDriverRunpath.driverLink; }
+> +       { hostPath = "${lib.getLib nvidia-driver}/share";
+> +         containerPath = "${lib.getLib nvidia-driver}/share"; }
 
-IMO treating symptoms is OK, especially given our limited time. We can work on the proper/general fix as the next step. The way I'd approach this is I'd replace the bash+jq+template rendering with a single python script, that can parse both the `nvidia-ctk`-generated CDI config, and the `exportReferencesGraph` json, and then complete the CDI config's "mounts"
+Might as well mount the full store path?
+
+```suggestion
+       { hostPath = "${lib.getLib nvidia-driver}";
+         containerPath = "${lib.getLib nvidia-driver}"; }
+```

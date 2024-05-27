@@ -1,27 +1,56 @@
-From: "k3yss" <k3yss@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bend: 0.2.9 -> 0.2.22, hvm: 2.0.12 -> 2.0.17
-Date: Mon, 27 May 2024 07:15:20 +0000
-Message-ID: <314965.rc1615581406@nixpkgs.nixlore.dev>
-In-Reply-To: <314965.patch.65ad68991298@nixpkgs.nixlore.dev>
-References: <314965@nixpkgs.nixlore.dev> <314965.patch.65ad68991298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dssat: init at 4.8.2.12
+Date: Mon, 27 May 2024 07:17:55 +0000
+Message-ID: <315025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314965#discussion_r1615581406
-X-GitHub-Login: k3yss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315025
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bend/package.nix b/pkgs/by-name/be/bend/package.nix
-> @@ -9,18 +8,16 @@
-> [...]
->      rev = "refs/tags/${version}";
-> -    hash = "sha256-MEfB2SBJN7uEwfZGoEL7DQXsr1fccdZyGyzHtNv9wow=";
-> +    hash = "sha256-5qcj3KfgcB5tbVSJUSOVQDAhEpPE8SFoT0g9syHbFCA=";
->    };
->  
-> -  cargoHash = "sha256-+i+Y3MgCBVN3REmPwAjm2SiF9FJ0i05czmPKB8JtAFM=";
-> -
-> -  RUSTC_BOOTSTRAP = true;
+## Description of changes
 
-Is there a reason why we removed `RUSTC_BOOTSTRAP = true` ?  It is mentioned [here](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#using-community-maintained-rust-toolchains-using-community-maintained-rust-toolchains) we need it to use rust nightly.
+DSSAT is a famous tool used for crop modeling. The first release was in 1989 but this is still in use today. It's in Fortran.
+
+https://en.wikipedia.org/wiki/DSSAT
+
+This package is only for the CLI version.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+## Notes
+
+~~This is for DSSAT47. DSSAT 48 also exists. Instead of naming the package dssat, I decided to call it dssat47 as this is common to have both dssat47 and dssat48 on the same system right now as some model files only work for dssat47.  
+I don't have yet a working package for DSSAT48 (yet).  
+What is the recommended way to deal with this situation? Should I have 2 folders dssat47 and dssat48 in `pkgs/by-name/dss/` and use `dssat47.override{}` in the dssat48 package?  
+Or should I maybe have a `dssat` package pointing to latest (48), and a separate `dssat47` package?~~
+
+Not valid anymore. Now it is only DSSAT48.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315025
+base-commit: 498e1283c511b10d6bd33e8cf7a7aed1394127de

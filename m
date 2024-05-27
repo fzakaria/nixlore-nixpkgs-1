@@ -1,49 +1,40 @@
-From: "guillaumematheron" <guillaumematheron@users.noreply.github.com>
+From: "Guillaume Matheron" <guillaume@hellowatt.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jailer: 16.1.4 -> 16.2
-Date: Mon, 27 May 2024 13:32:56 +0000
-Message-ID: <315090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jailer: 16.1.4 -> 16.2
+Date: Mon, 27 May 2024 13:32:57 +0000
+Message-ID: <315090.patch.a79aadfa640c@nixpkgs.nixlore.dev>
+In-Reply-To: <315090@nixpkgs.nixlore.dev>
+References: <315090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315090/commits/a79aadfa640cc5cbfe467ea81548d5e167ab46cd
 X-GitHub-Login: guillaumematheron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/Wisser/Jailer/releases/tag/v16.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ja/jailer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315090
-base-commit: e8641287d2de07c289c2d3f4a1329bf808d2bf0e
+diff --git a/pkgs/by-name/ja/jailer/package.nix b/pkgs/by-name/ja/jailer/package.nix
+index 867d813b1f41..b47c51a78d17 100644
+--- a/pkgs/by-name/ja/jailer/package.nix
++++ b/pkgs/by-name/ja/jailer/package.nix
+@@ -13,13 +13,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   name = "jailer";
+-  version = "16.1.4";
++  version = "16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Wisser";
+     repo = "Jailer";
+-    rev = "dcde48b2e0c7b68cc1b6f73c80fde06fdf31fdc6";
+-    sha256 = "sha256-cPOWW2z44vCc/Fw1zYZUsYafgKr82e0g+K0Db5A9F5M=";
++    rev = "bc00c6883bac0d09b549e35a10e202da477e4cb1";
++    sha256 = "sha256-nXxTKbhvrBlorNqiF3wZDEgf1VrBamWw8ZSQSUqpGT8=";
+   };
+ 
+ 

@@ -1,17 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernelshark: 2.2.1 -> 2.3.1
-Date: Sun, 26 May 2024 13:14:38 +0000
-Message-ID: <290920.r2079627876@nixpkgs.nixlore.dev>
-In-Reply-To: <290920@nixpkgs.nixlore.dev>
-References: <290920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17.mlir: cleanup
+Date: Mon, 27 May 2024 19:23:05 +0000
+Message-ID: <291050.c2133963049@nixpkgs.nixlore.dev>
+In-Reply-To: <291050@nixpkgs.nixlore.dev>
+References: <291050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290920#pullrequestreview-2079627876
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291050#issuecomment-2133963049
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-291050-to-release-23.11 origin/release-23.11
+cd .worktree/backport-291050-to-release-23.11
+git switch --create backport-291050-to-release-23.11
+git cherry-pick -x 023bc57dcc9a464314da2740ef056a740726f6ef
+```

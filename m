@@ -1,40 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] python311Packages.summarytools: remove pytestCheckHook
-Date: Mon, 27 May 2024 22:57:21 +0000
-Message-ID: <315204.patch.f993429d0c4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] python311Packages.symengine: fix nativeBuildInputs typo
+Date: Mon, 27 May 2024 22:57:22 +0000
+Message-ID: <315204.patch.10ba0eba3276@nixpkgs.nixlore.dev>
 In-Reply-To: <315204@nixpkgs.nixlore.dev>
 References: <315204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315204/commits/f993429d0c4e17e6f949cfb0bf5e3d890cf76f01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315204/commits/10ba0eba327678d5d29869cf14d20e7370980633
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there are no tests upstream
 ---
- pkgs/development/python-modules/summarytools/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/python-modules/symengine/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/summarytools/default.nix b/pkgs/development/python-modules/summarytools/default.nix
-index 58457768fe0e..40b5359cb35e 100644
---- a/pkgs/development/python-modules/summarytools/default.nix
-+++ b/pkgs/development/python-modules/summarytools/default.nix
-@@ -8,7 +8,6 @@
-   matplotlib,
-   numpy,
-   pandas,
--  pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
+index d59abb27c8d6..16893b3f6e64 100644
+--- a/pkgs/development/python-modules/symengine/default.nix
++++ b/pkgs/development/python-modules/symengine/default.nix
+@@ -42,13 +42,13 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -32,8 +31,6 @@ buildPythonPackage rec {
-     pandas
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace-fail "\"cmake\"" "\"${lib.getExe' cmake "cmake"}\"" \
+       --replace-fail "'cython>=0.29.24'" "'cython'"
+ 
+     export PATH=${cython}/bin:$PATH
+   '';
+ 
+-  nativeBuildUnputs = [ cmake ];
++  dontUseCmakeConfigure = true;
++  nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [ cython ];
+ 
+@@ -58,8 +58,10 @@ buildPythonPackage rec {
    ];
  
--  nativeCheckImports = [ pytestCheckHook ];
--
-   pythonImportsCheck = [ "summarytools" ];
+   checkPhase = ''
++    runHook preCheck
+     mkdir empty && cd empty
+     ${python.interpreter} ../bin/test_python.py
++    runHook postCheck
+   '';
  
    meta = with lib; {

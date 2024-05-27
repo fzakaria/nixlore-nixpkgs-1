@@ -1,17 +1,17 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: Enable updateAutotoolsGnuConfigScriptsHook
-Date: Mon, 27 May 2024 00:06:40 +0000
-Message-ID: <313496.c2132444019@nixpkgs.nixlore.dev>
-In-Reply-To: <313496@nixpkgs.nixlore.dev>
-References: <313496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpack: add tests, adopt, modernize
+Date: Mon, 27 May 2024 04:30:59 +0000
+Message-ID: <313259.r2079966023@nixpkgs.nixlore.dev>
+In-Reply-To: <313259@nixpkgs.nixlore.dev>
+References: <313259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313496#issuecomment-2132444019
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313259#pullrequestreview-2079966023
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done!
+Approved.
 
-The vanilla flag in pkg-config determines whether to apply a very controversial patch which changes some semantics and is not wanted by the maintainers but is universally wanted by packagers.
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>

@@ -1,71 +1,96 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/41] haskellPackages.cabal2nix-unstable: rem refs to GHC (aarch64-darwin)
-Date: Mon, 27 May 2024 19:24:11 +0000
-Message-ID: <315167.patch.46638ff2dae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/41] top-level/release-haskell.nix: update list of Haskell executables
+Date: Mon, 27 May 2024 19:24:12 +0000
+Message-ID: <315167.patch.3b45526ea234@nixpkgs.nixlore.dev>
 In-Reply-To: <315167@nixpkgs.nixlore.dev>
 References: <315167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315167/commits/46638ff2dae766645e292fdb79f076b71ab96463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315167/commits/3b45526ea234aa21f41f9cfce43bb7c7d62127a7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Address some removals.
+- Add all missing packages that use justStaticExecutables.
 ---
- .../haskell-modules/configuration-darwin.nix  | 28 +++++++++++++------
- .../haskell-modules/configuration-nix.nix     |  2 ++
- 2 files changed, 22 insertions(+), 8 deletions(-)
+ pkgs/top-level/release-haskell.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 79317c9da55f..5985d29f8b59 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -341,14 +341,26 @@ self: super: ({
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 82743a829ede..d2e9e58e4ba9 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -265,6 +265,7 @@ let
+       # top-level packages that depend on haskellPackages
+       inherit (pkgsPlatforms)
+         agda
++        alex
+         arion
+         bench
+         blucontrol
+@@ -272,6 +273,8 @@ let
+         cabal2nix
+         cachix
+         # carp broken on 2024-04-09
++        changelog-d
++        cornelis
+         cedille
+         client-ip-echo
+         darcs
+@@ -282,7 +285,10 @@ let
+         dhall-lsp-server
+         dhall-json
+         dhall-nix
++        dhall-nixpkgs
++        dhall-yaml
+         diagrams-builder
++        echidna
+         elm2nix
+         emanote
+         fffuu
+@@ -293,6 +299,7 @@ let
+         gitit
+         glirc
+         hadolint
++        happy
+         haskell-ci
+         haskell-language-server
+         hasura-graphql-engine
+@@ -308,10 +315,12 @@ let
+         hledger-web
+         hlint
+         hpack
++        hscolour
+         icepeak
+         ihaskell
+         jacinda
+         jl
++        json2yaml
+         koka
+         krank
+         lambdabot
+@@ -338,12 +347,13 @@ let
+         ormolu
+         # pakcs broken by set-extra on 2024-03-15
+         pandoc
+-        petrinizer
+         place-cursor-at
+         pinboard-notes-backup
+         pretty-simple
++        purenix
+         shake
+         shellcheck
++        shellcheck-minimal
+         sourceAndTags
+         spacecookie
+         spago
+@@ -368,7 +378,6 @@ let
+         xmobar
+         xmonadctl
+         xmonad-with-packages
+-        yi
+         zsh-git-prompt
+         ;
  
- } // lib.optionalAttrs pkgs.stdenv.isAarch64 {  # aarch64-darwin
- 
--  cabal2nix = overrideCabal (old: {
--    postInstall = ''
--      ${old.postInstall or ""}
--      remove-references-to -t ${self.hpack} "$out/bin/cabal2nix"
--      # Note: The `data` output is needed at runtime.
--      remove-references-to -t ${self.distribution-nixpkgs.out} "$out/bin/hackage2nix"
--    '';
--  }) super.cabal2nix;
-+  # Workarounds for justStaticExecutables on aarch64-darwin. Since dead code
-+  # elimination barely works on aarch64-darwin, any package that has a
-+  # dependency that uses a Paths_ module will incur a reference on GHC, making
-+  # it fail with disallowGhcReference (which is set by justStaticExecutables).
-+  #
-+  # To address this, you can either manually remove the references causing this
-+  # after verifying they are indeed erroneous (e.g. cabal2nix) or just disable
-+  # the check, sticking with the status quo. Ideally there'll be zero cases of
-+  # the latter in the future!
-+  inherit (
-+    lib.mapAttrs (_: overrideCabal (old: {
-+      postInstall = ''
-+        remove-references-to -t ${self.hpack} "$out/bin/cabal2nix"
-+        # Note: The `data` output is needed at runtime.
-+        remove-references-to -t ${self.distribution-nixpkgs.out} "$out/bin/hackage2nix"
-+
-+        ${old.postInstall or ""}
-+      '';
-+    })) super
-+  ) cabal2nix cabal2nix-unstable;
- 
-   # https://github.com/fpco/unliftio/issues/87
-   unliftio = dontCheck super.unliftio;
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index fda739cd25ad..87fcdd9f4f4d 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1038,6 +1038,8 @@ self: super: builtins.intersectAttrs super {
-         pkgs.buildPackages.makeWrapper
-       ];
-       postInstall = ''
-+        ${drv.postInstall or ""}
-+
-         wrapProgram $out/bin/cabal2nix \
-           --prefix PATH ":" "${
-             pkgs.lib.makeBinPath [ pkgs.nix pkgs.nix-prefetch-scripts ]

@@ -1,32 +1,60 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/no-x-libs: make sure gst-plugins-base has enableGl disabled
-Date: Mon, 27 May 2024 12:04:16 +0000
-Message-ID: <315067.patch.d366e8e275f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gst_all_1.gst-plugins-bad: remove wayland packages if gst-plugins-base has wayland disabled
+Date: Mon, 27 May 2024 12:04:17 +0000
+Message-ID: <315067.patch.71c298427da8@nixpkgs.nixlore.dev>
 In-Reply-To: <315067@nixpkgs.nixlore.dev>
 References: <315067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315067/commits/d366e8e275f82984425bfe6368f9e77e10d8503e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315067/commits/71c298427da887bcf014f70cc410f480d6984edf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db66127c5ba6dd50513e8dd6decff996bd352a6a)
+(cherry picked from commit 7e492aff4b23e27915771b4a979527020bbd59d2)
 ---
- nixos/modules/config/no-x-libs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/gstreamer/bad/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-index c94a40ca9435..f413c8dcc094 100644
---- a/nixos/modules/config/no-x-libs.nix
-+++ b/nixos/modules/config/no-x-libs.nix
-@@ -46,7 +46,7 @@ with lib;
-       graphviz = super.graphviz-nox;
-       gst_all_1 = super.gst_all_1 // {
-         gst-plugins-bad = super.gst_all_1.gst-plugins-bad.override { guiSupport = false; };
--        gst-plugins-base = super.gst_all_1.gst-plugins-base.override { enableWayland = false; enableX11 = false; };
-+        gst-plugins-base = super.gst_all_1.gst-plugins-base.override { enableGl = false; enableWayland = false; enableX11 = false; };
-         gst-plugins-good = super.gst_all_1.gst-plugins-good.override { enableWayland = false; enableX11 = false; gtkSupport = false; qt5Support = false; qt6Support = false; };
-         gst-plugins-rs = super.gst_all_1.gst-plugins-rs.override { withGtkPlugins = false; };
-       };
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index b94769af76f4..8cc7bdc71a64 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -140,7 +140,7 @@ stdenv.mkDerivation rec {
+     gobject-introspection
+   ] ++ lib.optionals enableDocumentation [
+     hotdoc
+-  ] ++ lib.optionals stdenv.isLinux [
++  ] ++ lib.optionals (gst-plugins-base.waylandEnabled && stdenv.isLinux) [
+     wayland # for wayland-scanner
+   ];
+ 
+@@ -211,7 +211,7 @@ stdenv.mkDerivation rec {
+     bluez
+   ] ++ lib.optionals microdnsSupport [
+     libmicrodns
+-  ] ++ lib.optionals stdenv.isLinux [
++  ] ++ lib.optionals (gst-plugins-base.waylandEnabled && stdenv.isLinux) [
+     libva # vaapi requires libva -> libdrm -> libpciaccess, which is Linux-only in nixpkgs
+     wayland
+     wayland-protocols
+@@ -305,6 +305,7 @@ stdenv.mkDerivation rec {
+   ++ lib.optionals (!stdenv.isLinux) [
+     "-Ddoc=disabled" # needs gstcuda to be enabled which is Linux-only
+     "-Dnvcodec=disabled" # Linux-only
++  ] ++ lib.optionals (!stdenv.isLinux || !gst-plugins-base.waylandEnabled) [
+     "-Dva=disabled" # see comment on `libva` in `buildInputs`
+   ] ++ lib.optionals (!stdenv.isLinux || !guiSupport) [
+     "-Ddirectfb=disabled"
+@@ -322,8 +323,8 @@ stdenv.mkDerivation rec {
+     "-Duvch264=disabled" # requires gudev
+     "-Dv4l2codecs=disabled" # requires gudev
+     "-Dladspa=disabled" # requires lrdf
+-  ] ++ lib.optionals (!stdenv.isLinux || !stdenv.isx86_64) [
+-    "-Dqsv=disabled" # Linux (and Windows) x86 only
++  ] ++ lib.optionals (!stdenv.isLinux || !stdenv.isx86_64 || !gst-plugins-base.waylandEnabled) [
++    "-Dqsv=disabled" # Linux (and Windows) x86 only, makes va required
+   ] ++ lib.optionals (!gst-plugins-base.glEnabled) [
+     "-Dgl=disabled"
+   ] ++ lib.optionals (!gst-plugins-base.waylandEnabled || !guiSupport) [

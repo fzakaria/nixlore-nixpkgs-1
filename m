@@ -1,41 +1,17 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unison-fsmonitor: 0.3.3 -> 0.3.4
-Date: Mon, 27 May 2024 12:26:38 +0000
-Message-ID: <315070.patch.3b1b7987af4c@nixpkgs.nixlore.dev>
-In-Reply-To: <315070@nixpkgs.nixlore.dev>
-References: <315070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "[Backport release-23.11] nwjs: 0.84.0 -> 0.85.0"
+Date: Mon, 27 May 2024 12:26:56 +0000
+Message-ID: <315071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315070/commits/3b1b7987af4c3ac94c90f8f7a0e4a317d7d03353
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315071
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unison-fsmonitor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Reverts NixOS/nixpkgs#304822 because 0.85.0 included breaking changes and thus breaks several packages. Referring to: https://github.com/NixOS/nixpkgs/pull/310809
 
-diff --git a/pkgs/by-name/un/unison-fsmonitor/package.nix b/pkgs/by-name/un/unison-fsmonitor/package.nix
-index 6cc8913d3982..b351071b6d30 100644
---- a/pkgs/by-name/un/unison-fsmonitor/package.nix
-+++ b/pkgs/by-name/un/unison-fsmonitor/package.nix
-@@ -7,15 +7,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "unison-fsmonitor";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "autozimu";
-     repo = "unison-fsmonitor";
-     rev = "v${version}";
--    hash = "sha256-JA0WcHHDNuQOal/Zy3yDb+O3acZN3rVX1hh0rOtRR+8=";
-+    hash = "sha256-U/KMKYqYVSeYBmW+PnXtvjnyUTjTJgtpwy1GPefqJOk=";
-   };
--  cargoHash = "sha256-aqAa0F1NSJI1nckTjG5C7VLxaLjJgD+9yK/IpclSMqs=";
-+  cargoHash = "sha256-eKRayFU3xq2uo6YeFqcTPLInZYlympH6Z01vOCVsVqQ=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315071
+base-commit: 70e5ed1d3185d9962646c86496eee88788ffb2f4

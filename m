@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: apply patches to fix libblockdev
-Date: Mon, 27 May 2024 19:57:35 +0000
-Message-ID: <315051.merged.1716839855@nixpkgs.nixlore.dev>
-In-Reply-To: <315051@nixpkgs.nixlore.dev>
-References: <315051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icewm: fix cross compilation, set strictDeps
+Date: Mon, 27 May 2024 20:32:03 +0000
+Message-ID: <314870.merged.1716841923@nixpkgs.nixlore.dev>
+In-Reply-To: <314870@nixpkgs.nixlore.dev>
+References: <314870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315051
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314870
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9a21575b5ffdeefcf505afd7059c4259aaefe524.
+Merged into master as 8ac6627be35fedc370e47140eccd4704ecb5104d.

@@ -1,41 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python311Packages.aws-secretsmanager-caching: 1.1.2 -> 1.1.3
-Date: Mon, 27 May 2024 02:19:02 +0000
-Message-ID: <314981.patch.456a2051204f@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python311Packages.pybigwig: drop support for python 3.7 and 3.8
+Date: Mon, 27 May 2024 02:19:03 +0000
+Message-ID: <314981.patch.06d78b7bf608@nixpkgs.nixlore.dev>
 In-Reply-To: <314981@nixpkgs.nixlore.dev>
 References: <314981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314981/commits/456a2051204fa767408f057fb2ac95ef72960054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314981/commits/06d78b7bf608378bdb5df63a1c1691cf299e71df
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aws-secretsmanager-caching/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pybigwig/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix b/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix
-index 6427a1417ec2..daf6adf4f00c 100644
---- a/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix
-+++ b/pkgs/development/python-modules/aws-secretsmanager-caching/default.nix
-@@ -12,15 +12,15 @@
+diff --git a/pkgs/development/python-modules/pybigwig/default.nix b/pkgs/development/python-modules/pybigwig/default.nix
+index 902ee4a50a4d..b82126e5862e 100644
+--- a/pkgs/development/python-modules/pybigwig/default.nix
++++ b/pkgs/development/python-modules/pybigwig/default.nix
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   version = "0.3.23";
+   format = "setuptools";
  
- buildPythonPackage rec {
-   pname = "aws-secretsmanager-caching";
--  version = "1.1.2";
--  pyprject = true;
-+  version = "1.1.3";
-+  pyproject = true;
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "aws_secretsmanager_caching";
-     inherit version;
--    hash = "sha256-hhdo+I1yA/pLA+YFDFi8Ekrv27xQLpxiqXh1+4XqteA=";
-+    hash = "sha256-9tbsnUPg2+T21d6982tMtpHRWpZ7NYsldfXZGXSmwP8=";
-   };
- 
-   patches = [
+   src = fetchFromGitHub {
+     owner = "deeptools";

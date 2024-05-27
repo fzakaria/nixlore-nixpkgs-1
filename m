@@ -1,65 +1,47 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: home-assistant: scripts like check_config can't see dependencies
-Date: Mon, 27 May 2024 23:31:51 +0000
-Message-ID: <315207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iroh: 0.16.2 -> 0.17.0
+Date: Mon, 27 May 2024 23:46:03 +0000
+Message-ID: <315208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315207
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315208
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-There are a few "scripts" like check_config that home-assistant uses for various things, like [checking configuration](https://www.home-assistant.io/common-tasks/core/#configuration-check). However, for reasons I don't understand these scripts can't find their dependencies.
+## Description of changes
 
-### Steps To Reproduce
-```nix
-{ config, ... }: {
-  services.home-assistant.enable = true;
-  services.home-assistant.extraPackages = (pypkgs: [ pypkgs.colorlog ]); # The bug shows up without this, but this is to show that the "obvious" solution doesn't work
-  environment.systemPackages = [ config.services.home-assistant.package ];
-}
-```
+## Things done
 
-Make sure `home-assistant.service` runs at least once (to create config dir and such) and then run `sudo -u hass hass --script check_config --config /var/lib/hass`
-
-### Expected behavior
-Script is run with no errors
-
-### Screenshots
-```console
-$ sudo -u hass hass --script check_config --config /var/lib/hass
-INFO:homeassistant.util.package:Attempting install of colorlog==6.8.2
-ERROR:homeassistant.util.package:Unable to install package colorlog==6.8.2: /nix/store/c7ycrgwv039nqglbif98yggx211sdbcl-python3-3.12.3/bin/python3.12: No module named pip
-Aborting script, could not install dependency colorlog==6.8.2
-```
-
-### Additional context
-Make sure to try it with colorlog [patched out](https://gist.github.com/shelvacu/282abea848d103818a20b379c1846fed) to get a different error; The problem here isn't (just) because check_config has its own special-snowflake dependency.
-
-You can see the relevant code in home-assistant [here](https://github.com/home-assistant/core/tree/dev/homeassistant/scripts)
-
-### Notify maintainers
-@fabaff @mweinelt @Mic92 
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.28, NixOS, 24.11 (Vicuña), 24.11.20240527.757873b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/wdzzqava3vnz11v6wa7k3gyxg7m1myrg-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/315207
+GitHub: https://github.com/NixOS/nixpkgs/pull/315208
+base-commit: 406ed192408525daa81e4863285c93821353e287

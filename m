@@ -1,49 +1,42 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "Anthony Rabbito" <hello@anthonyrabbito.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightworks: 2023.1 -> 2023.2
-Date: Mon, 27 May 2024 23:31:45 +0000
-Message-ID: <315206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightworks: 2023.1 -> 2023.2
+Date: Mon, 27 May 2024 23:31:46 +0000
+Message-ID: <315206.patch.5be55ffd3d5e@nixpkgs.nixlore.dev>
+In-Reply-To: <315206@nixpkgs.nixlore.dev>
+References: <315206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315206/commits/5be55ffd3d5e8f1e54589e7895157dbdc16cd916
 X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-tested the application by starting it, logging in, creating a new project, importing a clip and playing it.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anthony Rabbito <hello@anthonyrabbito.com>
 ---
+ pkgs/applications/video/lightworks/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315206
-base-commit: fc307abbd80812c51b1dbecd2871ef66916d9ce4
+diff --git a/pkgs/applications/video/lightworks/default.nix b/pkgs/applications/video/lightworks/default.nix
+index f08b014273c0..ea2f0bde5e33 100644
+--- a/pkgs/applications/video/lightworks/default.nix
++++ b/pkgs/applications/video/lightworks/default.nix
+@@ -27,15 +27,15 @@ let
+   ];
+ 
+   lightworks = stdenv.mkDerivation rec {
+-    version = "2023.1";
+-    rev = "141770";
++    version = "2023.2";
++    rev = "146240";
+     pname = "lightworks";
+ 
+     src =
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://cdn.lwks.com/releases/${version}/lightworks_${version}_r${rev}.deb";
+-          sha256 = "sha256-QRbghrZQbprl2wUBKNMJVBeW0Ek6nWvo4006jyPYIBg=";
++          sha256 = "sha256-sVEDCZZsY5OwuWebrhatzZiws89/tEKIdgY54PN0Ddo=";
+         }
+       else throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
+ 

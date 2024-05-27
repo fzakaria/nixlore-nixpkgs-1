@@ -1,31 +1,77 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "malteneuss" <malteneuss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] polychromatic: use pname instead of name
-Date: Mon, 27 May 2024 20:21:38 +0000
-Message-ID: <315183.patch.86d69eec17b3@nixpkgs.nixlore.dev>
-In-Reply-To: <315183@nixpkgs.nixlore.dev>
-References: <315183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextjs-ollama-llm-ui: 1.0.1 -> 1.0.2
+Date: Mon, 27 May 2024 20:33:19 +0000
+Message-ID: <315184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315183/commits/86d69eec17b30f179c6a92b0b708e571209992fe
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315184
+X-GitHub-Login: malteneuss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/polychromatic/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes Ollama response streaming instead of waiting for whole response and enables voice input.
+See https://github.com/jakobhoeg/nextjs-ollama-llm-ui/releases/tag/v1.0.2
 
-diff --git a/pkgs/applications/misc/polychromatic/default.nix b/pkgs/applications/misc/polychromatic/default.nix
-index 2a7386acc624..61c0d6f67f30 100644
---- a/pkgs/applications/misc/polychromatic/default.nix
-+++ b/pkgs/applications/misc/polychromatic/default.nix
-@@ -21,7 +21,7 @@
- }:
- 
- python3Packages.buildPythonApplication rec {
--  name = "polychromatic";
-+  pname = "polychromatic";
-   version = "0.9.1";
-   format = "other";
- 
+Fix cfg.ollamaUrl not taking effect.
+
+## Description of changes
+
+Bump version (draft, because fixes aren't released yet)
+
+Try this new version out by replacing the normal `nextjs-ollama-llm-ui` package as follows:
+```nix
+{
+  inputs.nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
+  inputs.nixpkgs-nextjs-ollama-llm-ui.url = "github:malteneuss/nixpkgs/update-nextjs-ollama-llm-ui";
+ ...
+  outputs =
+    inputs@{ self
+     , nixpkgs-unstable
+     , nixpkgs-nextjs-ollama-llm-ui
+     , ...
+    }: {
+      nixosConfigurations.mynixos = nixpkgs-unstable.lib.nixosSystem {
+        ...
+        modules = [
+           {
+            config.services.nextjs-ollama-llm-ui.package = nixpkgs-nextjs-ollama-llm-ui.legacyPackages.${system}.pkgs.nextjs-ollama-llm-ui;
+          }
+        ];
+    };
+  };
+}
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315184
+base-commit: 4af94d1c500ac03cbe0beb39c2d72e16e4a43e69

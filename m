@@ -1,27 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angie: add withAcme option
-Date: Sun, 26 May 2024 07:22:05 +0000
-Message-ID: <299546.rc1615075394@nixpkgs.nixlore.dev>
-In-Reply-To: <299546.rc1614900859@nixpkgs.nixlore.dev>
-References: <299546@nixpkgs.nixlore.dev> <299546.rc1614900859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.examples: init at 1.0.2
+Date: Mon, 27 May 2024 00:13:33 +0000
+Message-ID: <299322.c2132447404@nixpkgs.nixlore.dev>
+In-Reply-To: <299322@nixpkgs.nixlore.dev>
+References: <299322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299546#discussion_r1615075394
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299322#issuecomment-2132447404
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
-> @@ -3,21 +3,25 @@
-> [...]
-> +    hash = "sha256-pSBy+Gv3rSa0WqQOxLHM0V03/vLqvOYBGxrjY9qsBfQ=";
->    };
->  
-> -  configureFlags = lib.optional withQuic [
-> +  configureFlags = lib.optionals withAcme [
-> +    "--with-http_acme_module"
-> +    "--http-acme-client-path=/var/lib/nginx/acme"
-> +  ] ++ lib.optional withQuic [
+Result of `nixpkgs-review pr 299322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's something I personally don't like but I don't see any double wrapping in there, so I wouldn't request a chance.
+  4 packages built:
+
+- python311Packages.examples
+- python311Packages.examples.dist
+- python312Packages.examples
+- python312Packages.examples.dist

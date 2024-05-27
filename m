@@ -1,37 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.gala: Fix window placement in MultiTaskingView
-Date: Mon, 27 May 2024 16:22:26 +0000
-Message-ID: <315137.patch.42f4ab27791d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.gala: Fix window placement in MultiTaskingView
+Date: Mon, 27 May 2024 16:22:37 +0000
+Message-ID: <315137.c2133796539@nixpkgs.nixlore.dev>
 In-Reply-To: <315137@nixpkgs.nixlore.dev>
 References: <315137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315137/commits/42f4ab27791d3d2cfb6c60f609a263996e376ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315137#issuecomment-2133796539
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the fix is very related to the GLib 2.76 bump.
----
- pkgs/desktops/pantheon/desktop/gala/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
-index ec3541b7c83b..f1c9fd1b103d 100644
---- a/pkgs/desktops/pantheon/desktop/gala/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
-@@ -47,6 +47,13 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/elementary/gala/commit/351722c5a4fded46992b725e03dc94971c5bd31f.patch";
-       hash = "sha256-RvdVHQjCUNmLrROBZTF+m1vE2XudtQZjk/YW28P/vKc=";
-     })
-+
-+    # InternalUtils: Fix window placement
-+    # https://github.com/elementary/gala/pull/1913
-+    (fetchpatch {
-+      url = "https://github.com/elementary/gala/commit/2d30bee678788c5a853721d16b5b39c997b23c02.patch";
-+      hash = "sha256-vhGFaLpJZFx1VTfjY1BahQiOUvBPi0dBSXLGhYc7r8A=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+@ofborg test pantheon

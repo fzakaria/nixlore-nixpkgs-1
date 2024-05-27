@@ -1,48 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "paparodeo" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] apptainer: 1.3.1 -> 1.3.2
-Date: Mon, 27 May 2024 11:30:22 +0000
-Message-ID: <315062.patch.402b1d8c8bfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] xqilla: fix clang build
+Date: Mon, 27 May 2024 11:30:23 +0000
+Message-ID: <315062.patch.58110121d25b@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/402b1d8c8bfc34fdeb9b0151fa0b67523c20f9f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/58110121d25b7dcaf5f438e30ca87a98c67a158c
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/apptainer/apptainer/releases/tag/v1.3.2
-(cherry picked from commit 315b8a0466244c43a901a41799622de7f42b7a85)
----
- pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+use std=c++14 due to use of register storage specifier
 
-diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index 8711ab197fa7..eca8c914e6aa 100644
---- a/pkgs/applications/virtualization/singularity/packages.nix
-+++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -9,20 +9,20 @@ let
-     callPackage
-       (import ./generic.nix rec {
-         pname = "apptainer";
--        version = "1.3.1";
-+        version = "1.3.2";
-         projectName = "apptainer";
+(cherry picked from commit c398cede576cd8464decb41240b5013697f9a7eb)
+---
+ pkgs/development/tools/xqilla/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/xqilla/default.nix b/pkgs/development/tools/xqilla/default.nix
+index 352f41f47bb4..37f16d8da4bd 100644
+--- a/pkgs/development/tools/xqilla/default.nix
++++ b/pkgs/development/tools/xqilla/default.nix
+@@ -17,7 +17,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
-         src = fetchFromGitHub {
-           owner = "apptainer";
-           repo = "apptainer";
-           rev = "refs/tags/v${version}";
--          hash = "sha256-XhJecINx8jC6pRzIoM4nC6Aunj40xL8EmYIA4UizfAY=";
-+          hash = "sha256-NseigaPmRKDsBk8v7RpYf+uoEGvQHVnqOMO49kP0mQ8=";
-         };
+-  configureFlags = [ "--with-xerces=${xercesc}" ];
++  configureFlags = [
++    "--with-xerces=${xercesc}"
++    # code uses register storage specifier
++    "CXXFLAGS=-std=c++14"
++  ];
  
-         # Update by running
-         # nix-prefetch -E "{ sha256 }: ((import ./. { }).apptainer.override { vendorHash = sha256; }).goModules"
-         # at the root directory of the Nixpkgs repository
--        vendorHash = "sha256-MXW1U13uDRAx4tqZvqsuJvoD22nEL2gcxiGaa/6zwU0=";
-+        vendorHash = "sha256-W853++SSvkAYYUczbl8vnoBQZnimUdsAEXp4MCkLPBU=";
- 
-         extraDescription = " (previously known as Singularity)";
-         extraMeta.homepage = "https://apptainer.org";
+   meta = with lib; {
+     description = "An XQuery and XPath 2 library and command line utility written in C++, implemented on top of the Xerces-C library";

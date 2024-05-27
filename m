@@ -1,16 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/steam: add option `extraPackages` `fontPackages`, fix CJK fonts on client
-Date: Sun, 26 May 2024 23:36:32 +0000
-Message-ID: <312268.c2132433974@nixpkgs.nixlore.dev>
-In-Reply-To: <312268@nixpkgs.nixlore.dev>
-References: <312268@nixpkgs.nixlore.dev>
+Subject: Re: bwrap: Unexpected capabilities but not setuid, old file caps config? when run in bspwm
+Date: Mon, 27 May 2024 03:22:33 +0000
+Message-ID: <312195.c2132572694@nixpkgs.nixlore.dev>
+In-Reply-To: <312195@nixpkgs.nixlore.dev>
+References: <312195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312268#issuecomment-2132433974
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312195#issuecomment-2132572694
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #314970
+so this is a shitty temporary fix, but in the meanwhile what i did is copy the bspwm executable to a path in my home and give it cap_sys_nice with setcap.
+i then run that executable from my .xinitrc instead of the one made by nixos.
+
+this is ugly, but i'm busy and i can't spend the time to deal with it right now.

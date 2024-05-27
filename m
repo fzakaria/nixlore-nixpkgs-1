@@ -1,25 +1,48 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: 1.23.0 -> 1.24.0
-Date: Mon, 27 May 2024 16:39:49 +0000
-Message-ID: <315140.rc1616257847@nixpkgs.nixlore.dev>
-In-Reply-To: <315140.patch.3c2a75098003@nixpkgs.nixlore.dev>
-References: <315140@nixpkgs.nixlore.dev> <315140.patch.3c2a75098003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernel updates 2024-05-27 (incl 6.10-rc1)
+Date: Mon, 27 May 2024 16:44:39 +0000
+Message-ID: <315121.r2081267020@nixpkgs.nixlore.dev>
+In-Reply-To: <315121@nixpkgs.nixlore.dev>
+References: <315121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315140#discussion_r1616257847
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315121#pullrequestreview-2081267020
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21552,7 +21552,7 @@ with pkgs;
->  
->    ispc = callPackage ../development/compilers/ispc {
->      xcode = darwin.xcode_14;
-> -    llvmPackages = llvmPackages_15;
-> +    llvmPackages = llvmPackages_17;
+Changes requested.
 
-Upstream goes as far as using their own patched version of llvm:
-https://github.com/ispc/ispc/blob/main/llvm_patches/17_0_disable-A-B-A-B-and-BSWAP-in-InstCombine.patch
-I'm not sure how to replicate that here
+The Rust patch seems already applied for `/nix/store/z4sf9jia1rzqlkpgbx3985glaxk8hy9g-linux-6.10-rc1.drv`:
+
+error log
+```
+       last 25 log lines:
+       > Perhaps you used the wrong -p or --strip option?
+       > The text leading up to this was:
+       > --------------------------
+       > |diff --git a/rust/alloc/vec/mod.rs b/rust/alloc/vec/mod.rs
+       > |index 220fb9d6f45b3f..0be27fff4554a1 100644
+       > |--- a/rust/alloc/vec/mod.rs
+       > |+++ b/rust/alloc/vec/mod.rs
+       > --------------------------
+       > File to patch:
+       > Skip this patch? [y]
+       > Skipping patch.
+       > 15 out of 15 hunks ignored
+       > patching file rust/kernel/lib.rs
+       > Reversed (or previously applied) patch detected!  Assume -R? [n]
+       > Apply anyway? [n]
+       > Skipping patch.
+       > 2 out of 2 hunks ignored -- saving rejects to file rust/kernel/lib.rs.rej
+       > patching file scripts/Makefile.build
+       > Reversed (or previously applied) patch detected!  Assume -R? [n]
+       > Apply anyway? [n]
+       > Skipping patch.
+       > 1 out of 1 hunk ignored -- saving rejects to file scripts/Makefile.build.rej
+       > patching file scripts/min-tool-version.sh
+       > Hunk #1 FAILED at 33.
+       > 1 out of 1 hunk FAILED -- saving rejects to file scripts/min-tool-version.sh.rej
+       For full logs, run 'nix log /nix/store/2rarf83b3j9202d533i8bdzdspk5hd1a-linux-config-6.10-rc1.drv'.
+```

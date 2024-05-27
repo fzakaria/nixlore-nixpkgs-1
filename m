@@ -1,48 +1,42 @@
-From: "mradalbert" <mradalbert@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.zconfig: 4.0 -> 4.1 (#315284)
-Date: Mon, 27 May 2024 11:29:26 +0000
-Message-ID: <315062.patch.e3e19e2fe391@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] gnome-control-center: Add missing dependency
+Date: Mon, 27 May 2024 11:29:27 +0000
+Message-ID: <315062.patch.7792d9a799f9@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/e3e19e2fe391b6ba1504e66c429befa0e807f56d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/7792d9a799f98ce84e84d12ce22af1c6aa40ccdf
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pypi artifact has been renamed from ZConfig to zconfig.
+This was previously propagated by mutter.
+(e6719289cdd68c290fa076a6409a2d89535ade5e)
 
-Unbreaks the build.
-
-(cherry picked from commit cdda685ca98d59074ecdc8b074e34e1967d388e2)
-
-Co-authored-by: Mathis Antony <sveitser@gmail.com>
+(cherry picked from commit 63197e9e3d123ec27dbaa7a1696c04e30cab1ccb)
 ---
- pkgs/development/python-modules/zconfig/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome/core/gnome-control-center/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/zconfig/default.nix b/pkgs/development/python-modules/zconfig/default.nix
-index 3fc0d7946757..ee8eb919c3eb 100644
---- a/pkgs/development/python-modules/zconfig/default.nix
-+++ b/pkgs/development/python-modules/zconfig/default.nix
-@@ -14,15 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "zconfig";
--  version = "4.0";
-+  version = "4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    pname = "ZConfig";
--    inherit version;
--    hash = "sha256-+NZC+6a6mNCGMb4sH3GtGVfAUf70qj0/ufHgjcYdAVY=";
-+    inherit pname version;
-+    hash = "sha256-tqed2hV/NpjIdo0s7cJjIW6K8kDTz50JoCpkKREU6yA=";
-   };
- 
-   patches = lib.optional stdenv.hostPlatform.isMusl ./remove-setlocale-test.patch;
+diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
+index b3b5d2594d21..338fa59a2a80 100644
+--- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
+@@ -28,6 +28,7 @@
+ , gst_all_1
+ , gtk4
+ , ibus
++, json-glib
+ , libgtop
+ , libgudev
+ , libadwaita
+@@ -122,6 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gsound
+     gtk4
+     ibus
++    json-glib
+     libepoxy
+     libgtop
+     libgudev

@@ -1,55 +1,75 @@
-From: "lebensterben" <lebensterben@users.noreply.github.com>
+From: "Lucius Hu" <lebensterben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lunarvim: pinning neovim to 0.9.2 for compatibility
-Date: Mon, 27 May 2024 20:37:06 +0000
-Message-ID: <315186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lunarvim: pinning neovim to 0.9.2 for compatibility
+Date: Mon, 27 May 2024 20:37:07 +0000
+Message-ID: <315186.patch.c32d0c2cac11@nixpkgs.nixlore.dev>
+In-Reply-To: <315186@nixpkgs.nixlore.dev>
+References: <315186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315186/commits/c32d0c2cac111de6cf8b406f517fabbf060171e1
 X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This commit fixes the dependency package `neovim` to `0.9.2`.
 
 Though `lunarvim` version `1.4.0` supports `neovim` `v0.9.0+` as said in
 its [documentation], it turns out that only `v0.9.0` and `v0.9.2` could
-run properly without error.
+wrong properly without error.
 
 [documentation]: <https://www.lunarvim.org/docs/installation#prerequisites>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/lunarvim/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315186
-base-commit: 8ac6627be35fedc370e47140eccd4704ecb5104d
+diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
+index 6050010bdbb5..45f2c2f534ef 100644
+--- a/pkgs/by-name/lu/lunarvim/package.nix
++++ b/pkgs/by-name/lu/lunarvim/package.nix
+@@ -7,12 +7,10 @@
+ , fd
+ , fzf
+ , git
+-, gnumake
+-, gnused
++, gnumake , gnused
+ , gnutar
+ , gzip
+ , lua-language-server
+-, neovim
+ , nodejs
+ , nodePackages
+ , ripgrep
+@@ -24,6 +22,13 @@
+ , globalConfig ? ""
+ }:
+ 
++let
++  pkgs = import (builtins.fetchTarball {
++    # has neovim 0.9.2
++    url = "https://github.com/NixOS/nixpkgs/archive/9957cd48326fe8dbd52fdc50dd2502307f188b0d.tar.gz";
++  }) {};
++  neovim-pinned = pkgs.neovim;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   inherit nvimAlias viAlias vimAlias globalConfig;
+ 
+@@ -53,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gnutar
+     gzip
+     lua-language-server
+-    neovim
++    neovim-pinned
+     nodejs
+     nodePackages.neovim
+     ripgrep
+@@ -86,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace CONFIG_DIR_VAR \$HOME/.config/lvim \
+       --replace CACHE_DIR_VAR \$HOME/.cache/lvim \
+       --replace BASE_DIR_VAR $out/share/lvim \
+-      --replace nvim ${neovim}/bin/nvim
++      --replace nvim ${neovim-pinned}/bin/nvim
+ 
+     # Allow language servers to be overridden by appending instead of prepending
+     # the mason.nvim path.

@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "maxstrid" <maxstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-eco: added fetchpatch; modernize
-Date: Mon, 27 May 2024 19:16:48 +0000
-Message-ID: <314534.c2133957872@nixpkgs.nixlore.dev>
-In-Reply-To: <314534@nixpkgs.nixlore.dev>
-References: <314534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
+Date: Mon, 27 May 2024 20:35:58 +0000
+Message-ID: <314450.c2134024400@nixpkgs.nixlore.dev>
+In-Reply-To: <314450@nixpkgs.nixlore.dev>
+References: <314450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314534#issuecomment-2133957872
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#issuecomment-2134024400
+X-GitHub-Login: maxstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315165
+Result of `nixpkgs-review pr 314450` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- koboldcpp

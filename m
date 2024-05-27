@@ -1,15 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-spectre: fix `spectre_oxi` build on darwin
-Date: Mon, 27 May 2024 19:44:25 +0000
-Message-ID: <314639.merged.1716839065@nixpkgs.nixlore.dev>
-In-Reply-To: <314639@nixpkgs.nixlore.dev>
-References: <314639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xgboost: fix build with CUDA 12.4
+Date: Mon, 27 May 2024 19:47:30 +0000
+Message-ID: <314711.rc1616352088@nixpkgs.nixlore.dev>
+In-Reply-To: <314711.rc1616109490@nixpkgs.nixlore.dev>
+References: <314711@nixpkgs.nixlore.dev> <314711.rc1616109490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314639
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314711#discussion_r1616352088
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72f9049d6efcba4b47dcfa8dea2b042ec90dc949.
+> diff --git a/pkgs/development/libraries/xgboost/default.nix b/pkgs/development/libraries/xgboost/default.nix
+> @@ -77,11 +85,7 @@ stdenv.mkDerivation rec {
+>      # https://github.com/dmlc/xgboost/blob/ccf43d4ba0a94e2f0a3cc5a526197539ae46f410/CMakeLists.txt#L145
+>      "-DCMAKE_C_COMPILER=${cudaPackages.backendStdenv.cc}/bin/gcc"
+>      "-DCMAKE_CXX_COMPILER=${cudaPackages.backendStdenv.cc}/bin/g++"
+
+Oh let's not risk it with splicing... I think symbol hiding is actually safer than taking `pkgs`

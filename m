@@ -1,43 +1,31 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] kamilalisp: use pname instead of name
-Date: Mon, 27 May 2024 20:21:28 +0000
-Message-ID: <315183.patch.f0e775ee8beb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] kdiskmark: use pname instead of name
+Date: Mon, 27 May 2024 20:21:29 +0000
+Message-ID: <315183.patch.60566f0781ae@nixpkgs.nixlore.dev>
 In-Reply-To: <315183@nixpkgs.nixlore.dev>
 References: <315183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315183/commits/f0e775ee8beb2a120d79e365eceab0e2399c0b41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315183/commits/60566f0781aee3c301e761b34403b26ddd9f4a37
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/kamilalisp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/kdiskmark/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/kamilalisp/default.nix b/pkgs/development/interpreters/kamilalisp/default.nix
-index 7638b8f932e7..b2297df298ca 100644
---- a/pkgs/development/interpreters/kamilalisp/default.nix
-+++ b/pkgs/development/interpreters/kamilalisp/default.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/tools/filesystems/kdiskmark/default.nix b/pkgs/tools/filesystems/kdiskmark/default.nix
+index fd6281a43ab6..287ef7debc58 100644
+--- a/pkgs/tools/filesystems/kdiskmark/default.nix
++++ b/pkgs/tools/filesystems/kdiskmark/default.nix
+@@ -10,7 +10,7 @@
+ , fetchFromGitHub
  }:
- 
  stdenv.mkDerivation rec {
--  name = "kamilalisp";
-+  pname = "kamilalisp";
-   version = "0.3.0.1";
+-  name = "kdiskmark";
++  pname = "kdiskmark";
+   version = "3.1.4";
  
-   src = fetchurl {
-@@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -pv $out/share/java $out/bin
--    cp ${src} $out/share/java/${name}-${version}.jar
-+    cp ${src} $out/share/java/kamilalisp-${version}.jar
-     makeWrapper ${jre}/bin/java $out/bin/kamilalisp \
--      --add-flags "-jar $out/share/java/${name}-${version}.jar" \
-+      --add-flags "-jar $out/share/java/kamilalisp-${version}.jar" \
-       --set _JAVA_OPTIONS '-Dawt.useSystemAAFontSettings=on' \
-       --set _JAVA_AWT_WM_NONREPARENTING 1
-   '';
+   src = fetchFromGitHub {

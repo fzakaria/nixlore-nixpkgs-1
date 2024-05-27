@@ -1,29 +1,21 @@
 From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
-Date: Mon, 27 May 2024 21:21:38 +0000
-Message-ID: <313497.rc1616397093@nixpkgs.nixlore.dev>
-In-Reply-To: <313497.patch.1923fac7d0f1@nixpkgs.nixlore.dev>
-References: <313497@nixpkgs.nixlore.dev> <313497.patch.1923fac7d0f1@nixpkgs.nixlore.dev>
+Date: Mon, 27 May 2024 21:22:22 +0000
+Message-ID: <313497.r2081475268@nixpkgs.nixlore.dev>
+In-Reply-To: <313497@nixpkgs.nixlore.dev>
+References: <313497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#discussion_r1616397093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#pullrequestreview-2081475268
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-option/nixos-option.nix b/pkgs/tools/nix/nixos-option/nixos-option.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +    in
-> +      if lib.isAttrs config
-> +      then lib.concatStringsSep "\n" (lib.collect lib.isString (mapAttrsRecursive' renderShort config))
-> +      else renderShort [] config;
-> +
-> +in
-> +  if !lib.hasAttrByPath path' nixos.config
-> +  then throw "Couldn't resolve config path '${lib.showOption path'}'"
+I really like this rewrite, and would love to see it in nixpkgs.
 
-perhaps it would be worth it not to `throw` here, and instead return some structured error which the wrapper script can display nicely?
+There are some slight regressions compared to the existing implementation:
+ - the old implementation supported a couple more flags (notably `--help`), though these were apparently entirely undocumented
+ - the old version had a marginally nicer error message for nonexisting option paths; the new version currently just throws a (Nix) error (see below)
 
-The output for nonexistent config options is the only thing which feels worse than in the old version to me.
+Additionally, I think it'd be nice to update the man page as well — it contains some example output which has changed slightly, and the `--show-trace` option is not mentioned there.

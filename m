@@ -1,38 +1,59 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_037/100]_gnome.file-roller:_44.2_=E2=86=92_44.3?=
-Date: Mon, 27 May 2024 11:29:30 +0000
-Message-ID: <315062.patch.7a867f6430b0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_038/100]_gnome.gnome-initial-setup:_46.0_=E2=86=92_46.2?=
+Date: Mon, 27 May 2024 11:29:31 +0000
+Message-ID: <315062.patch.cedcd92cadae@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/7a867f6430b021ab1bb6c2a12948e9cf8cd02c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/cedcd92cadae4f2770bbd044517d637b477f5875
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/file-roller/-/compare/44.2...44.3
-(cherry picked from commit aa2d96b2b865121583665344b4839f8539a7e2ad)
+https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/compare/46.0...46.2
+(cherry picked from commit dd7db60d7bf346f0a8db37e60d26c8b640dd809c)
 ---
- pkgs/desktops/gnome/apps/file-roller/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gnome/core/gnome-initial-setup/default.nix     | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
-index 27c189af64cb..3c6cb7264dc3 100644
---- a/pkgs/desktops/gnome/apps/file-roller/default.nix
-+++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
-@@ -26,11 +26,11 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix b/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
+index 055c811263db..19280b1bff92 100644
+--- a/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
+@@ -34,13 +34,13 @@
+ , gsettings-desktop-schemas
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "file-roller";
--  version = "44.2";
-+  version = "44.3";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-initial-setup";
+-  version = "46.0";
++  version = "46.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/file-roller/${lib.versions.major finalAttrs.version}/file-roller-${finalAttrs.version}.tar.xz";
--    hash = "sha256-LFcXzn8F+6sTyEe2zjGxsCSIYfp6uPD/Hx4dRdHizfk=";
-+    hash = "sha256-BMinRiX+yEJn/exAMGr7QQS9My2FBh4NNtSrBTOt+ko=";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-+O6dzqfjXnNeqjvI0QQdBrtk6/HhBG5ejkjx+0QVGEc=";
++    url = "mirror://gnome/sources/gnome-initial-setup/${lib.versions.major finalAttrs.version}/gnome-initial-setup-${finalAttrs.version}.tar.xz";
++    hash = "sha256-bHktiSrbYLDeC33oglwUlD0c0nmvT5x2So9UEbYKjyc=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+@@ -94,8 +94,8 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
+-      attrPath = "gnome.${pname}";
++      packageName = "gnome-initial-setup";
++      attrPath = "gnome.gnome-initial-setup";
+     };
+   };
+ 
+@@ -106,4 +106,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = teams.gnome.members;
+   };
+-}
++})

@@ -1,37 +1,19 @@
-From: "Wu, Zhenyu" <wuzhenyu@ustc.edu>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] g3kb-switch: 1.4 -> 1.5
-Date: Mon, 27 May 2024 01:14:21 +0000
-Message-ID: <314975.patch.6393c9bad387@nixpkgs.nixlore.dev>
-In-Reply-To: <314975@nixpkgs.nixlore.dev>
-References: <314975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] nixos/steam: add option `extraPackages` `fontPackages`, fix CJK fonts on client
+Date: Mon, 27 May 2024 01:30:29 +0000
+Message-ID: <314970.r2079859646@nixpkgs.nixlore.dev>
+In-Reply-To: <314970@nixpkgs.nixlore.dev>
+References: <314970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314975/commits/6393c9bad387fde70b18016c57532f8842dc2d1d
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314970#pullrequestreview-2079859646
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/g3/g3kb-switch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/g3/g3kb-switch/package.nix b/pkgs/by-name/g3/g3kb-switch/package.nix
-index 91994eb36624..f3a2650a5bc5 100644
---- a/pkgs/by-name/g3/g3kb-switch/package.nix
-+++ b/pkgs/by-name/g3/g3kb-switch/package.nix
-@@ -7,12 +7,12 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "g3kb-switch";
--  version = "1.4";
-+  version = "1.5";
-   src = fetchFromGitHub {
-     owner = "lyokha";
-     repo = "g3kb-switch";
-     rev = version;
--    sha256 = "sha256-mcZduHcteZ+nS0YEZG5DfmpA8xrnLhwxumq6hLuLPIs=";
-+    sha256 = "sha256-kTJfV0xQmWuxibUlfC1qJX2J2nrZ4wimdf/nGciQq0Y=";
-   };
- 
-   nativeBuildInputs = [
+LGTM
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>

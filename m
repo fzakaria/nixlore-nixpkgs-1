@@ -1,58 +1,15 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.dde-daemon: do not create /usr/share/uadp
-Date: Mon, 27 May 2024 06:43:06 +0000
-Message-ID: <315021.patch.8fbe3b5589ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-daemon: do not create /usr/share/uadp
+Date: Mon, 27 May 2024 06:50:11 +0000
+Message-ID: <315021.c2132762206@nixpkgs.nixlore.dev>
 In-Reply-To: <315021@nixpkgs.nixlore.dev>
 References: <315021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315021/commits/8fbe3b5589abd42111e1fdeb42e78faf6b36e6db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315021#issuecomment-2132762206
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix: https://github.com/NixOS/nixpkgs/issues/314108
----
- .../deepin/go-package/dde-daemon/default.nix  | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/default.nix b/pkgs/desktops/deepin/go-package/dde-daemon/default.nix
-index 4a63b779c4c5..14fe7c03c3e3 100644
---- a/pkgs/desktops/deepin/go-package/dde-daemon/default.nix
-+++ b/pkgs/desktops/deepin/go-package/dde-daemon/default.nix
-@@ -64,23 +64,26 @@ buildGoModule rec {
- 
-   postPatch = ''
-     substituteInPlace session/eventlog/{app_event.go,login_event.go} \
--      --replace "/bin/bash" "${runtimeShell}"
-+      --replace-fail "/bin/bash" "${runtimeShell}"
- 
-     substituteInPlace inputdevices/layout_list.go \
--      --replace "/usr/share/X11/xkb" "${xkeyboard_config}/share/X11/xkb"
-+      --replace-fail "/usr/share/X11/xkb" "${xkeyboard_config}/share/X11/xkb"
- 
--    substituteInPlace bin/dde-system-daemon/wallpaper.go accounts1/user.go \
--      --replace "/usr/share/wallpapers" "/run/current-system/sw/share/wallpapers"
-+    substituteInPlace accounts1/user.go \
-+      --replace-fail "/usr/share/wallpapers" "/run/current-system/sw/share/wallpapers"
- 
-     substituteInPlace timedate1/zoneinfo/zone.go \
--      --replace "/usr/share/dde" "$out/share/dde" \
--      --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
-+      --replace-fail "/usr/share/dde" "$out/share/dde" \
-+      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
- 
-     substituteInPlace accounts1/image_blur.go grub2/modify_manger.go \
--      --replace "/usr/lib/deepin-api" "/run/current-system/sw/lib/deepin-api"
-+      --replace-fail "/usr/lib/deepin-api" "/run/current-system/sw/lib/deepin-api"
- 
-     substituteInPlace accounts1/user_chpwd_union_id.go \
--      --replace "/usr/lib/dde-control-center" "/run/current-system/sw/lib/dde-control-center"
-+      --replace-fail "/usr/lib/dde-control-center" "/run/current-system/sw/lib/dde-control-center"
-+
-+    substituteInPlace system/uadp1/crypto.go \
-+      --replace-fail "/usr/share/uadp" "/var/lib/dde-daemon/uadp"
- 
-     for file in $(grep "/usr/lib/deepin-daemon" * -nR |awk -F: '{print $1}')
-     do
+@ofborg test deepin

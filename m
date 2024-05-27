@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-janitor: 0.2.0 -> 0.3.1
-Date: Mon, 27 May 2024 14:21:28 +0000
-Message-ID: <314853.r2081045358@nixpkgs.nixlore.dev>
-In-Reply-To: <314853@nixpkgs.nixlore.dev>
-References: <314853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {ed,gzip,gawk,gnugrep}: Add bash to buildInputs
+Date: Mon, 27 May 2024 14:24:25 +0000
+Message-ID: <314660.merged.1716819865@nixpkgs.nixlore.dev>
+In-Reply-To: <314660@nixpkgs.nixlore.dev>
+References: <314660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314853#pullrequestreview-2081045358
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314660
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Merged into staging as 80ff741fbd2207efa759d9e9be8f17a2ab2b786c.

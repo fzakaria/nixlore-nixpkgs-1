@@ -1,30 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zerotierone: fix static compilation
-Date: Mon, 27 May 2024 20:26:13 +0000
-Message-ID: <314824.rc1616371268@nixpkgs.nixlore.dev>
-In-Reply-To: <314824.patch.2d02bb69f6fd@nixpkgs.nixlore.dev>
-References: <314824@nixpkgs.nixlore.dev> <314824.patch.2d02bb69f6fd@nixpkgs.nixlore.dev>
+Date: Mon, 27 May 2024 20:31:47 +0000
+Message-ID: <314824.merged.1716841907@nixpkgs.nixlore.dev>
+In-Reply-To: <314824@nixpkgs.nixlore.dev>
+References: <314824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314824#discussion_r1616371268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314824
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-> @@ -65,6 +65,19 @@ in stdenv.mkDerivation {
-> [...]
-> +  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTarget;
-> +
-> +  # Cargo won't compile to target/release but to target/<RUST_TARGET>/release when a target is
-> +  # explicitly defined. The build-system however expects target/release. Hence we just symlink from
-> +  # the latter to the former.
-> +  preBuild = ''
-> +    mkdir --parent -- rustybits/target/release
-> +    ln --relative --symbolic -- \
-
-```suggestion
-    mkdir -p rustybits/target/release
-    ln -rs \
-```
+Merged into master as a6134cb1744a95502037966c14c33e5e53b7e086.

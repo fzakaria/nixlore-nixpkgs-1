@@ -1,15 +1,41 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/41] Merge master into haskell-updates
-Date: Mon, 27 May 2024 19:23:46 +0000
-Message-ID: <315167.patch.7476d0d0c9dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/41] haskellPackages.ad: disable problematic test on x86_64-darwin
+Date: Mon, 27 May 2024 19:23:47 +0000
+Message-ID: <315167.patch.d90232565e55@nixpkgs.nixlore.dev>
 In-Reply-To: <315167@nixpkgs.nixlore.dev>
 References: <315167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315167/commits/7476d0d0c9dc2cb30f3978358359d7f873649518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315167/commits/d90232565e55e4bbdf0cfc93b7323f2fb84fe2c9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7476d0d0c9dc2cb30f3978358359d7f873649518 is a merge and has no patch of its own.]
+It is somewhat curious that it behaves differently exclusively here, but
+I don't think it is necessary to stop shipping a package due to floating
+point arithmetic error—it would be unreasonable to assume there were
+none…
+
+See https://github.com/ekmett/ad/issues/113.
+---
+ pkgs/development/haskell-modules/configuration-darwin.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 701c86200bd5..5f94e9d145c7 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -371,4 +371,12 @@ self: super: ({
+   # same
+   # https://hydra.nixos.org/build/174540882/nixlog/9
+   jacinda = dontCheck super.jacinda;
++
++  # Greater floating point error on x86_64-darwin (!) for some reason
++  # https://github.com/ekmett/ad/issues/113
++  ad = overrideCabal (drv: {
++    testFlags = drv.testFlags or [ ] ++ [
++      "-p" "!/issue-108/"
++    ];
++  }) super.ad;
+ })

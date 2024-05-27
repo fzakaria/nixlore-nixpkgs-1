@@ -1,84 +1,67 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
-Date: Mon, 27 May 2024 14:33:11 +0000
-Message-ID: <315102.patch.948886b42b51@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.equinox: fix equinox tests
+Date: Mon, 27 May 2024 14:33:12 +0000
+Message-ID: <315102.patch.a1e787b9ae23@nixpkgs.nixlore.dev>
 In-Reply-To: <315102@nixpkgs.nixlore.dev>
 References: <315102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102/commits/948886b42b5107f8be42c7197561b36347a61fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102/commits/a1e787b9ae2305826732525962ca1280fc62ce60
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/patrick-kidger/jaxtyping/releases/tag/v0.2.31
-
-Diff:
-https://github.com/google/jaxtyping/compare/refs/tags/v0.2.28...v0.2.31
+https://github.com/patrick-kidger/equinox/pull/742
 ---
- .../python-modules/jaxtyping/default.nix      | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ .../python-modules/equinox/default.nix        | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
-index 298ae13d5082..7d2a2b0bfa8e 100644
---- a/pkgs/development/python-modules/jaxtyping/default.nix
-+++ b/pkgs/development/python-modules/jaxtyping/default.nix
-@@ -5,9 +5,7 @@
+diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
+index d89a041be864..0e9cabdcf656 100644
+--- a/pkgs/development/python-modules/equinox/default.nix
++++ b/pkgs/development/python-modules/equinox/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   pythonOlder,
    fetchFromGitHub,
++  fetchpatch,
    hatchling,
-   pythonRelaxDepsHook,
--  numpy,
-   typeguard,
--  typing-extensions,
-   cloudpickle,
-   equinox,
-   ipython,
-@@ -21,7 +19,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "jaxtyping";
--    version = "0.2.28";
-+    version = "0.2.31";
-     pyproject = true;
- 
-     disabled = pythonOlder "3.9";
-@@ -30,18 +28,16 @@ let
-       owner = "google";
-       repo = "jaxtyping";
-       rev = "refs/tags/v${version}";
--      hash = "sha256-xDFrgPecUIfCACg/xkMQ8G1+6hNiUUDg9eCZKNpNfzs=";
-+      hash = "sha256-kuGFzp8sDLq6J/qq8ap3lD3n1pABHurXcbRUtDQyWwE=";
-     };
- 
--    nativeBuildInputs = [
-+    build-system = [
-       hatchling
-       pythonRelaxDepsHook
-     ];
- 
--    propagatedBuildInputs = [
--      numpy
-+    dependencies = [
-       typeguard
--      typing-extensions
-     ];
- 
-     pythonRelaxDeps = [ "typeguard" ];
-@@ -70,11 +66,12 @@ let
- 
-     pythonImportsCheck = [ "jaxtyping" ];
- 
--    meta = with lib; {
-+    meta = {
-       description = "Type annotations and runtime checking for JAX arrays and PyTrees";
-       homepage = "https://github.com/google/jaxtyping";
--      license = licenses.mit;
--      maintainers = with maintainers; [ GaetanLepage ];
-+      changelog = "https://github.com/patrick-kidger/jaxtyping/releases/tag/v${version}";
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ GaetanLepage ];
-     };
+   jax,
+   jaxlib,
+@@ -28,9 +29,18 @@ buildPythonPackage rec {
+     hash = "sha256-3OwHND1YEdg/SppqiB7pCdp6v+lYwTbtX07tmyEMWDo=";
    };
- in
+ 
+-  nativeBuildInputs = [ hatchling ];
++  patches = [
++    # TODO: remove when next release (0.11.5) is out
++    (fetchpatch {
++      name = "make-tests-pass-with-jaxtyping-0-2-30";
++      url = "https://github.com/patrick-kidger/equinox/commit/cf942646cddffd32519d876c653d09e064bd66b8.patch";
++      hash = "sha256-q/vbvLhqT4q+BK+q5sPVY5arzXCmH5LWxt4evAwywtM=";
++    })
++  ];
++
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     jax
+     jaxlib
+     jaxtyping
+@@ -64,11 +74,11 @@ buildPythonPackage rec {
+     "test_backward_nan"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "JAX library based around a simple idea: represent parameterised functions (such as neural networks) as PyTrees";
+     changelog = "https://github.com/patrick-kidger/equinox/releases/tag/v${version}";
+     homepage = "https://github.com/patrick-kidger/equinox";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ GaetanLepage ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+ }

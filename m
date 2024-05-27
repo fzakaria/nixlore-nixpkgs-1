@@ -1,15 +1,20 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: don't build with CUDA newer than 11
-Date: Mon, 27 May 2024 18:11:12 +0000
-Message-ID: <314712.merged.1716833472@nixpkgs.nixlore.dev>
-In-Reply-To: <314712@nixpkgs.nixlore.dev>
-References: <314712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ax: disable tests
+Date: Mon, 27 May 2024 19:12:08 +0000
+Message-ID: <314710.c2133953396@nixpkgs.nixlore.dev>
+In-Reply-To: <314710@nixpkgs.nixlore.dev>
+References: <314710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314710#issuecomment-2133953396
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7c35fd0d33b7ab96daff54106b4b7ec40f6f3a1.
+Result of `nixpkgs-review pr 314710 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "7.5" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python312Packages.ax
+- python312Packages.ax.dist

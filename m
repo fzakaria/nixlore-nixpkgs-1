@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] api-linter: 1.66.0 -> 1.66.1
-Date: Mon, 27 May 2024 15:06:51 +0000
-Message-ID: <315043.merged.1716822411@nixpkgs.nixlore.dev>
-In-Reply-To: <315043@nixpkgs.nixlore.dev>
-References: <315043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dploot: 2.7.1 -> 2.7.2
+Date: Mon, 27 May 2024 15:07:50 +0000
+Message-ID: <315036.r2081126061@nixpkgs.nixlore.dev>
+In-Reply-To: <315036@nixpkgs.nixlore.dev>
+References: <315036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315036#pullrequestreview-2081126061
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cf813b253490dd337878dbc5569a3ddd5fd6226.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

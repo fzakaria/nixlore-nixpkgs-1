@@ -1,15 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: Build standard terminfo dirs into static ncurses
-Date: Mon, 27 May 2024 00:12:10 +0000
-Message-ID: <311411.c2132446764@nixpkgs.nixlore.dev>
-In-Reply-To: <311411@nixpkgs.nixlore.dev>
-References: <311411@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
+Date: Mon, 27 May 2024 01:05:18 +0000
+Message-ID: <311198.c2132474218@nixpkgs.nixlore.dev>
+In-Reply-To: <311198@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311411#issuecomment-2132446764
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#issuecomment-2132474218
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar I was statically linking against musl with `pkgsMusl`.
+@TomaSajt if you can review again one last time this PR ?

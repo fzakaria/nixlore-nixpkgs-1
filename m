@@ -1,18 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] hareHook: init
-Date: Mon, 27 May 2024 11:52:01 +0000
-Message-ID: <295155.c2133316738@nixpkgs.nixlore.dev>
+Date: Mon, 27 May 2024 17:01:53 +0000
+Message-ID: <295155.c2133837371@nixpkgs.nixlore.dev>
 In-Reply-To: <295155@nixpkgs.nixlore.dev>
 References: <295155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155#issuecomment-2133316738
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155#issuecomment-2133837371
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm in favor of backporting this, but i will ask the release managers before doing so.
+> * [86ae868](https://github.com/NixOS/nixpkgs/commit/86ae868f0340a571696bb3f9dd6b2fa5153261d2) seems to unset HARECACHE without adding hareHook, is this intentional?
 
-Just a quick idea which may avoid that:
-The only breaking change as i see it is the _switch_ to `hareHook` where `hare` is wrapped with `-a $arch`. Is is it possible to instead only wrap `hare` in `pkgsCross` only, and leave `hare` unwrapped in `pkgs`? Then there would be no breaking change and we could backport it even after release
+That was a mistake: I've rebased and moved the removal of the `preBuild` phase to when `hareHook` is added to `nativeBuildInputs`.

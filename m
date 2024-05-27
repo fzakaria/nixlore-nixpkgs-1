@@ -1,25 +1,15 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lmstudio: 0.2.22 -> 0.2.24
-Date: Mon, 27 May 2024 19:43:18 +0000
-Message-ID: <314992.c2133980469@nixpkgs.nixlore.dev>
-In-Reply-To: <314992@nixpkgs.nixlore.dev>
-References: <314992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: apply patches to fix libblockdev
+Date: Mon, 27 May 2024 19:57:35 +0000
+Message-ID: <315051.merged.1716839855@nixpkgs.nixlore.dev>
+In-Reply-To: <315051@nixpkgs.nixlore.dev>
+References: <315051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314992#issuecomment-2133980469
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315051
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @eeedean "Please do squash the 3 separate Commits" Gotcha. When I pushed the changes in separate commits, I did it to clarify the changes at every step. I know now how to do it next time properly 🚀
-
-Great! 😸
-
-> Can I add my user to the maintainers' list within this PR, or should I create a separate one?
-
-You may do that in this PR.
-
-—-
-
-I‘m new, too and needed several attempts at my PR, when I got here 😸
+Merged into staging as 9a21575b5ffdeefcf505afd7059c4259aaefe524.

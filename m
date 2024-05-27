@@ -1,64 +1,48 @@
-From: "jezcope" <jezcope@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Direct firmware load for mediatek/BT_RAM_CODE_MT7961_1a_2_hdr.bin failed with error -2
-Date: Mon, 27 May 2024 14:38:09 +0000
-Message-ID: <315103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegram-desktop: add missing glib-networking dependency
+Date: Mon, 27 May 2024 14:38:37 +0000
+Message-ID: <315104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315103
-X-GitHub-Login: jezcope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315104
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-As of Linux kernel 6.9.1 (as currently assigned to `linux_latest`), the kernel tries to load a 
+## Description of changes
+Fixes https://github.com/NixOS/nixpkgs/issues/227930
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have a USB BT controller with mediatek MT7961
-2. Update to Linux kernel 9.6.1 (e.g. with `{ boot.kernelPackages = pkgs.linuxPackages_latest; }`
-3. Bluetooth does not work (no controller found) and journal shows:
+## Things done
 
-```
-May 27 14:59:40 gwydion kernel: bluetooth hci0: Direct firmware load for mediatek/BT_RAM_CODE_MT7961_1a_2_hdr.bin failed with error -2
-May 27 14:59:40 gwydion kernel: Bluetooth: hci0: Failed to load firmware file (-2)
-May 27 14:59:40 gwydion kernel: Bluetooth: hci0: Failed to set up firmware (-2)
-May 27 14:59:40 gwydion kernel: Bluetooth: hci0: HCI Enhanced Setup Synchronous Connection command is advertised, but not supported.
-```
-
-### Expected behavior
-Firmware loads and bluetooth functions correctly.
-
-### Additional context
-Problem is known upstream, reported in [218757 on Kernel.org Bugzilla](https://bugzilla.kernel.org/show_bug.cgi?id=218757) which gives a few workarounds. The cause is that the updated firmware is not yet available in `linux-firmware`. I have currently worked around it by reverting to a 6.8-series kernel, but symlinking the current firmware to the new name or manually downloading the updated firmware both seem to work.
-
-### Notify maintainers
-
-@TredwellGit @Ma27 @NeQuissimus @alyssais @thoughtpolice 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.10, NixOS, 24.11 (Vicuña), 24.11.20240524.bfb7a88`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.90.0-beta.1-lixpre20240506-b6799ab`
- - channels(jez): `""`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/store/z71lmgd0ydfnax1b13zbrls5idf1y7ak-source`
-```
-
-_NB. this is while booting the working system (kernel 6.8.10)_
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/315103
+GitHub: https://github.com/NixOS/nixpkgs/pull/315104
+base-commit: b98544a6c41552f4e9557a22f1673182b1f51f0d

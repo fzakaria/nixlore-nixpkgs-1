@@ -1,68 +1,66 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] testers.lycheeLinkCheck: Add online attribute for nix run
-Date: Mon, 27 May 2024 11:29:59 +0000
-Message-ID: <315062.patch.5a0b9bfa3210@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] doc/testers: Make lycheeLinkCheck section more accessible
+Date: Mon, 27 May 2024 11:30:00 +0000
+Message-ID: <315062.patch.ba88386b516f@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/5a0b9bfa3210df9953f840e7237d816b31c759d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/ba88386b516f6d57aa713dca13cbe8ce68a74557
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c2ebd3ea6028c4f364638eec942fab24db8eaa04)
+- Explain the use case for audience who's new to the concept
+- Be more explicit about what the return value "does"
+
+(cherry picked from commit 444f8bf6eba05a44912d85ea5007d183a9fe7885)
 ---
- doc/build-helpers/testers.chapter.md  |  8 +++++++-
- pkgs/build-support/testers/lychee.nix | 14 +++++++++++++-
- 2 files changed, 20 insertions(+), 2 deletions(-)
+ doc/build-helpers/testers.chapter.md | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
 diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-index 6b93531d8000..e664d12341d2 100644
+index e664d12341d2..a008dd358d93 100644
 --- a/doc/build-helpers/testers.chapter.md
 +++ b/doc/build-helpers/testers.chapter.md
-@@ -44,7 +44,13 @@ If the `moduleNames` argument is omitted, `hasPkgConfigModules` will use `meta.p
+@@ -42,15 +42,11 @@ If the `moduleNames` argument is omitted, `hasPkgConfigModules` will use `meta.p
  
- Check that internal hyperlinks are correct, using the [`lychee` package](https://search.nixos.org/packages?show=lychee&type=packages&query=lychee).
+ ## `lycheeLinkCheck` {#tester-lycheeLinkCheck}
  
--Only an offline check is performed, so that network access is not required.
-+When building the check, only an offline check is performed, so that network access is not required.
-+
-+If you'd like to run the check with network access, the returned attribute `online` can be invoked with [`nix run`](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-run) ([experimental](https://nixos.org/manual/nix/stable/contributing/experimental-features#xp-feature-nix-command)). For example:
-+
-+```shell
-+nix run nixpkgs#lychee.tests.ok.online
-+```
+-Check that internal hyperlinks are correct, using the [`lychee` package](https://search.nixos.org/packages?show=lychee&type=packages&query=lychee).
++Check a packaged static site's links with the [`lychee` package](https://search.nixos.org/packages?show=lychee&type=packages&query=lychee).
+ 
+-When building the check, only an offline check is performed, so that network access is not required.
++You may use Nix to reproducibly build documentation sites and other static sites. Some packages will install documentation in their `out` or `doc` outputs, or maybe you have dedicated package where you've made your static site reproducible by running a generator (like [Hugo](https://gohugo.io/), or [mdBook](https://rust-lang.github.io/mdBook/)) in a derivation.
+ 
+-If you'd like to run the check with network access, the returned attribute `online` can be invoked with [`nix run`](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-run) ([experimental](https://nixos.org/manual/nix/stable/contributing/experimental-features#xp-feature-nix-command)). For example:
+-
+-```shell
+-nix run nixpkgs#lychee.tests.ok.online
+-```
++If you have a static site that is buildable in Nix, you can use `lycheeLinkCheck` to check that the hyperlinks in your site are correct, and do so as part of your Nix workflow and CI.
  
  :::{.example #ex-lycheelinkcheck}
  
-diff --git a/pkgs/build-support/testers/lychee.nix b/pkgs/build-support/testers/lychee.nix
-index 1aa7db1584f6..7de375c2f45c 100644
---- a/pkgs/build-support/testers/lychee.nix
-+++ b/pkgs/build-support/testers/lychee.nix
-@@ -1,4 +1,4 @@
--deps@{ formats, lib, lychee, stdenv }:
-+deps@{ formats, lib, lychee, stdenv, writeShellApplication }:
- let
+@@ -64,6 +60,20 @@ testers.lycheeLinkCheck {
  
-   # See https://nixos.org/manual/nixpkgs/unstable/#tester-lycheeLinkCheck
-@@ -23,6 +23,18 @@ let
-         } // lib.optionalAttrs (finalAttrs.passthru.remapUrl != null) {
-           remap = [ "${remapUrl} file://${finalAttrs.site}" ];
-         } // extraConfig;
-+        online = writeShellApplication {
-+          name = "run-lychee-online";
-+          runtimeInputs = [ finalAttrs.passthru.lychee ];
-+          # Comment out to run shellcheck:
-+          checkPhase = "";
-+          text = ''
-+            site=${finalAttrs.site}
-+            configFile=${finalAttrs.configFile}
-+            echo Checking links on $site
-+            exec lychee --config $configFile $site "$@"
-+          '';
-+        };
-       };
-       buildCommand = ''
-         echo Checking internal links on $site
+ :::
+ 
++### Return value {#tester-lycheeLinkCheck-return}
++
++This tester produces a package that does not produce useful outputs, but only succeeds if the hyperlinks in your site are correct. The build log will list the broken links.
++
++You may use it in two modes:
++
++- Use the returned package directly, and the build process will check that internal hyperlinks are correct. This runs in the sandbox, so it will not check external hyperlinks, but it is quick and reliable.
++
++- Invoke the `.online` with [`nix run`](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-run) ([experimental](https://nixos.org/manual/nix/stable/contributing/experimental-features#xp-feature-nix-command)). This runs outside the sandbox, and check that bith internal and external hyperlinks are correct. Example:
++
++  ```shell
++  nix run nixpkgs#lychee.tests.ok.online
++  ```
++
+ ### Parameters {#tester-lycheeLinkCheck-params}
+ 
+ #### `site` (required) {#tester-lycheeLinkCheck-param-site}

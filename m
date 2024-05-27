@@ -1,66 +1,113 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] doc/testers: Make lycheeLinkCheck section more accessible
-Date: Mon, 27 May 2024 11:30:00 +0000
-Message-ID: <315062.patch.ba88386b516f@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] testers.lycheeLinkCheck: Test `online` runner
+Date: Mon, 27 May 2024 11:30:01 +0000
+Message-ID: <315062.patch.3995161b9d87@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/ba88386b516f6d57aa713dca13cbe8ce68a74557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/3995161b9d87d199ce0015408f0a034717458be6
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Explain the use case for audience who's new to the concept
-- Be more explicit about what the return value "does"
-
-(cherry picked from commit 444f8bf6eba05a44912d85ea5007d183a9fe7885)
+(cherry picked from commit 0291ebf782027267e7f29e098660675c01c6c48a)
 ---
- doc/build-helpers/testers.chapter.md | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ pkgs/tools/networking/lychee/default.nix      |  2 +
+ .../tools/networking/lychee/tests/network.nix | 66 +++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/tools/networking/lychee/tests/network.nix
 
-diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-index e664d12341d2..a008dd358d93 100644
---- a/doc/build-helpers/testers.chapter.md
-+++ b/doc/build-helpers/testers.chapter.md
-@@ -42,15 +42,11 @@ If the `moduleNames` argument is omitted, `hasPkgConfigModules` will use `meta.p
+diff --git a/pkgs/tools/networking/lychee/default.nix b/pkgs/tools/networking/lychee/default.nix
+index a85c2eb6765a..ede57b7470c1 100644
+--- a/pkgs/tools/networking/lychee/default.nix
++++ b/pkgs/tools/networking/lychee/default.nix
+@@ -7,6 +7,7 @@
+ , openssl
+ , Security
+ , SystemConfiguration
++, testers
+ }:
  
- ## `lycheeLinkCheck` {#tester-lycheeLinkCheck}
+ rustPlatform.buildRustPackage rec {
+@@ -47,6 +48,7 @@ rustPlatform.buildRustPackage rec {
+     #       Which is true most of the time, but not necessarily after overriding.
+     ok = callPackage ./tests/ok.nix { };
+     fail = callPackage ./tests/fail.nix { };
++    network = testers.runNixOSTest ./tests/network.nix;
+   };
  
--Check that internal hyperlinks are correct, using the [`lychee` package](https://search.nixos.org/packages?show=lychee&type=packages&query=lychee).
-+Check a packaged static site's links with the [`lychee` package](https://search.nixos.org/packages?show=lychee&type=packages&query=lychee).
- 
--When building the check, only an offline check is performed, so that network access is not required.
-+You may use Nix to reproducibly build documentation sites and other static sites. Some packages will install documentation in their `out` or `doc` outputs, or maybe you have dedicated package where you've made your static site reproducible by running a generator (like [Hugo](https://gohugo.io/), or [mdBook](https://rust-lang.github.io/mdBook/)) in a derivation.
- 
--If you'd like to run the check with network access, the returned attribute `online` can be invoked with [`nix run`](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-run) ([experimental](https://nixos.org/manual/nix/stable/contributing/experimental-features#xp-feature-nix-command)). For example:
--
--```shell
--nix run nixpkgs#lychee.tests.ok.online
--```
-+If you have a static site that is buildable in Nix, you can use `lycheeLinkCheck` to check that the hyperlinks in your site are correct, and do so as part of your Nix workflow and CI.
- 
- :::{.example #ex-lycheelinkcheck}
- 
-@@ -64,6 +60,20 @@ testers.lycheeLinkCheck {
- 
- :::
- 
-+### Return value {#tester-lycheeLinkCheck-return}
+   meta = with lib; {
+diff --git a/pkgs/tools/networking/lychee/tests/network.nix b/pkgs/tools/networking/lychee/tests/network.nix
+new file mode 100644
+index 000000000000..8d7f908a5805
+--- /dev/null
++++ b/pkgs/tools/networking/lychee/tests/network.nix
+@@ -0,0 +1,66 @@
++{ config, hostPkgs, lib, ... }:
++let
++  sitePkg = hostPkgs.runCommand "site" { } ''
++    dist=$out/dist
++    mkdir -p $dist
++    echo "<html><body><a href=\"http://example/foo.html\">foo</a></body></html>" > $dist/index.html
++    echo "<html><body><a href=\".\">index</a></body></html>" > $dist/foo.html
++  '';
++  check = config.node.pkgs.testers.lycheeLinkCheck {
++    site = sitePkg;
++  };
++in
++{
++  name = "testers-lychee-link-check-run";
++  nodes.client = { ... }: { };
++  nodes.example = {
++    networking.firewall.allowedTCPPorts = [ 80 ];
++    services.nginx = {
++      enable = true;
++      virtualHosts."example" = {
++        locations."/" = {
++          root = "/var/www/example";
++          index = "index.html";
++        };
++      };
++    };
 +
-+This tester produces a package that does not produce useful outputs, but only succeeds if the hyperlinks in your site are correct. The build log will list the broken links.
++  };
++  testScript = ''
++    start_all()
 +
-+You may use it in two modes:
++    # SETUP
 +
-+- Use the returned package directly, and the build process will check that internal hyperlinks are correct. This runs in the sandbox, so it will not check external hyperlinks, but it is quick and reliable.
++    example.succeed("""
++        mkdir -p /var/www/example
++        echo '<h1>hi</h1>' > /var/www/example/index.html
++    """)
++    client.wait_until_succeeds("""
++        curl --fail -v http://example
++    """)
 +
-+- Invoke the `.online` with [`nix run`](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-run) ([experimental](https://nixos.org/manual/nix/stable/contributing/experimental-features#xp-feature-nix-command)). This runs outside the sandbox, and check that bith internal and external hyperlinks are correct. Example:
++    # FAILURE CASE
 +
-+  ```shell
-+  nix run nixpkgs#lychee.tests.ok.online
-+  ```
++    client.succeed("""
++        exec 1>&2
++        r=0
++        ${lib.getExe check.online} || {
++          r=$?
++        }
++        if [[ $r -ne 2 ]]; then
++            echo "lycheeLinkCheck unexpected exit code $r"
++            exit 1
++        fi
++    """)
 +
- ### Parameters {#tester-lycheeLinkCheck-params}
- 
- #### `site` (required) {#tester-lycheeLinkCheck-param-site}
++    # SUCCESS CASE
++
++    example.succeed("""
++        echo '<h1>foo</h1>' > /var/www/example/foo.html
++    """)
++
++    client.succeed("""
++        ${lib.getExe check.online}
++    """)
++  '';
++}

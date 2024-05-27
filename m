@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor: 3.1.7 -> 4.0.1
-Date: Mon, 27 May 2024 04:47:35 +0000
-Message-ID: <304753.r2079978075@nixpkgs.nixlore.dev>
-In-Reply-To: <304753@nixpkgs.nixlore.dev>
-References: <304753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python/hooks/python-imports-check-hook: use $python output if existing
+Date: Mon, 27 May 2024 11:40:11 +0000
+Message-ID: <304741.r2080724934@nixpkgs.nixlore.dev>
+In-Reply-To: <304741@nixpkgs.nixlore.dev>
+References: <304741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304753#pullrequestreview-2079978075
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304741#pullrequestreview-2080724934
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+I think for python packages the `lib/site-packages` directory tree should always be in `out`. If you want to expose additional executables, use the  `bin` output.

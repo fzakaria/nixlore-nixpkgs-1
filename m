@@ -1,21 +1,34 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: svelte-language-server
-Date: Mon, 27 May 2024 16:54:22 +0000
-Message-ID: <315134.c2133830117@nixpkgs.nixlore.dev>
-In-Reply-To: <315134@nixpkgs.nixlore.dev>
-References: <315134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] finamp: init at 0.9.8-beta
+Date: Mon, 27 May 2024 16:56:47 +0000
+Message-ID: <315139.rc1616268022@nixpkgs.nixlore.dev>
+In-Reply-To: <315139.patch.0888dbc7fbb7@nixpkgs.nixlore.dev>
+References: <315139@nixpkgs.nixlore.dev> <315139.patch.0888dbc7fbb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315134#issuecomment-2133830117
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315139#discussion_r1616268022
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I seem to be able to build it without issue with
-```
-nix build nixpkgs#svelte-language-server --rebuild
-```
-It looks like you're building a personal website with the package; could you try the command above if you have flakes enabled by chance, or the equivalent nix-build command?
+> diff --git a/pkgs/by-name/fi/finamp/package.nix b/pkgs/by-name/fi/finamp/package.nix
+> @@ -0,0 +1,69 @@
+> +{
+> +  lib,
+> +  flutter,
+> +  mpv,
+> +  patchelf,
+> +  fetchFromGitHub,
+> +  makeDesktopItem,
+> +}:
 
-It looks like the reason is that the svelteserver binary isn't being marked as an executable, which is weird since it's definitely an executable when I build it.
+```suggestion
+{ lib
+, flutter
+, mpv
+, patchelf
+, fetchFromGitHub
+, makeDesktopItem
+}:
+```

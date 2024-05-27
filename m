@@ -1,41 +1,33 @@
 From: "uncenter" <47499684+uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] vscode-extensions.catppuccin.catppuccin-vsc-icons: 1.10.0 -> 1.13.0
-Date: Mon, 27 May 2024 02:19:27 +0000
-Message-ID: <314981.patch.948741f1ebb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] vscode-extensions.denoland.vscode-deno: 3.17.0 -> 3.38.0
+Date: Mon, 27 May 2024 02:19:28 +0000
+Message-ID: <314981.patch.9b5e551f16c1@nixpkgs.nixlore.dev>
 In-Reply-To: <314981@nixpkgs.nixlore.dev>
 References: <314981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314981/commits/948741f1ebb9cce1af5264aaaa2eb8128f420fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314981/commits/9b5e551f16c192243bcc2a3d90f0170a01e8b996
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 4b28ce5c75b9..3ed205a52ceb 100644
+index 3ed205a52ceb..dcf7ced051e6 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -873,14 +873,15 @@ let
-           mktplcRef = {
-             name = "catppuccin-vsc-icons";
-             publisher = "catppuccin";
--            version = "1.10.0";
--            hash = "sha256-6klrnMHAIr+loz7jf7l5EZPLBhgkJODFHL9fzl1MqFI=";
-+            version = "1.13.0";
-+            hash = "sha256-4gsblUMcN7a7UgoklBjc+2uiaSERq1vmi0exLht+Xi0=";
-           };
-           meta = {
-             changelog = "https://marketplace.visualstudio.com/items/Catppuccin.catppuccin-vsc-icons/changelog";
-             description = "Soothing pastel icon theme for VSCode";
--            license = lib.licenses.mit;
-             downloadPage = "https://marketplace.visualstudio.com/items?itemName=Catppuccin.catppuccin-vsc-icons";
-+            homepage = "https://github.com/catppuccin/vscode-icons";
-+            license = lib.licenses.mit;
-             maintainers = [ lib.maintainers.laurent-f1z1 ];
-           };
+@@ -1286,8 +1286,8 @@ let
+         mktplcRef = {
+           name = "vscode-deno";
+           publisher = "denoland";
+-          version = "3.17.0";
+-          hash = "sha256-ETwpUrYbPXHSkEBq2oM1aCBwt9ItLcXMYc3YWjHLiJE=";
++          version = "3.38.0";
++          hash = "sha256-wmcMkX1gmFhE6JukvOI3fez05dP7ZFAZz1OxmV8uu4k=";
          };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/denoland.vscode-deno/changelog";

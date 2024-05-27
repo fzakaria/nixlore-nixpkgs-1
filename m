@@ -1,135 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mradalbert" <mradalbert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins.cmp-async-path: switch to the codeberg repo
-Date: Mon, 27 May 2024 11:23:38 +0000
-Message-ID: <315058.c2133267890@nixpkgs.nixlore.dev>
-In-Reply-To: <315058@nixpkgs.nixlore.dev>
-References: <315058@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python311Packages.gssapi: disable tests on darwin
+Date: Mon, 27 May 2024 11:28:53 +0000
+Message-ID: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315058#issuecomment-2133267890
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062
+X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+(cherry picked from commit 09c7cd1ba66dcea35344e752100eb00d3211141c)
 
-  117 packages built:
+## Description of changes
+Fixes building Home Manager on darwin at 24.05
 
-- luarocks-packages-updater
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.LazyVim
-- vimPlugins.LeaderF
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.cmake-tools-nvim
-- vimPlugins.cmp-async-path
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-nvim-ultisnips
-- vimPlugins.compiler-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.coq_nvim
-- vimPlugins.cyberdream-nvim
-- vimPlugins.dropbar-nvim
-- vimPlugins.eva01-vim
-- vimPlugins.firenvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-hoogle-vim
-- vimPlugins.fzf-lua
-- vimPlugins.fzf-vim
-- vimPlugins.git-conflict-nvim
-- vimPlugins.hare-vim
-- vimPlugins.haskell-scope-highlighting-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.himalaya-vim
-- vimPlugins.hop-nvim
-- vimPlugins.idris2-nvim
-- vimPlugins.image-nvim
-- vimPlugins.jsonfly-nvim
-- vimPlugins.julia-vim
-- vimPlugins.kanagawa-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.lir-nvim
-- vimPlugins.lsp-overloads-nvim
-- vimPlugins.lsp-zero-nvim
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.modus-themes-nvim
-- vimPlugins.multicursors-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neoscroll-nvim
-- vimPlugins.neotest-dotnet
-- vimPlugins.neotest-haskell
-- vimPlugins.nfnl
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.no-neck-pain-nvim
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-go
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-highlight-colors
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-luapad
-- vimPlugins.nvim-metals
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-snippets
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.c
-- vimPlugins.nvim-treesitter-parsers.cpp
-- vimPlugins.nvim-treesitter-parsers.earthfile
-- vimPlugins.nvim-treesitter-parsers.eds
-- vimPlugins.nvim-treesitter-parsers.query
-- vimPlugins.nvim-treesitter-parsers.solidity
-- vimPlugins.octo-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.orgmode
-- vimPlugins.otter-nvim
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.rose-pine
-- vimPlugins.roslyn-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.sg-nvim
-- vimPlugins.ssr
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-manix
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.tokyonight-nvim
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.vim-dadbod-ui
-- vimPlugins.vim-flog
-- vimPlugins.vim-fzf-coauthorship
-- vimPlugins.vim-just
-- vimPlugins.vim-lsp-settings
-- vimPlugins.vim-spirv
-- vimPlugins.vim-tmux-navigator
-- vimPlugins.vim-zettel
-- vimPlugins.wrapping-nvim
-- vimPlugins.yanky-nvim
-- vimPlugins.yats-vim
-- vimPlugins.zk-nvim
-- vimPluginsUpdater
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315062
+base-commit: fc39836b7a06d0dbeb77060359c645d0333a4f68

@@ -1,87 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python312Packages.wled: refactor
-Date: Mon, 27 May 2024 11:30:29 +0000
-Message-ID: <315062.patch.7dfbfe1e15cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python312Packages.pyswitchbot: 0.45.0 -> 0.46.1
+Date: Mon, 27 May 2024 11:30:30 +0000
+Message-ID: <315062.patch.1703e65cf211@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/7dfbfe1e15cf3294e475420d1e05c5928624749b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/1703e65cf21134d6ec258ee74cd9fddda6f48287
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add optional-dependencies
+Diff: https://github.com/Danielhiversen/pySwitchbot/compare/refs/tags/0.45.0...0.46.1
 
-(cherry picked from commit 4e30caab80e639b961bfdad21c956507ff03f947)
+Changelog: https://github.com/Danielhiversen/pySwitchbot/releases/tag/0.46.1
+(cherry picked from commit 0eb6ab0e62443e52be4f55159538a78c60205abd)
 ---
- .../python-modules/wled/default.nix           | 23 +++++++++++++------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ .../development/python-modules/pyswitchbot/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
-index 3dbdef76f1fb..0836376c679d 100644
---- a/pkgs/development/python-modules/wled/default.nix
-+++ b/pkgs/development/python-modules/wled/default.nix
-@@ -1,24 +1,26 @@
- {
-   lib,
-   aiohttp,
-+  aresponses,
-   awesomeversion,
-   backoff,
-   buildPythonPackage,
-   cachetools,
-   fetchFromGitHub,
-   poetry-core,
--  yarl,
--  aresponses,
-   pytest-asyncio,
-   pytest-xdist,
-   pytestCheckHook,
-   pythonOlder,
-+  typer,
-+  yarl,
-+  zeroconf,
- }:
+diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
+index 335f0b8239a7..ce0b59dcfa86 100644
+--- a/pkgs/development/python-modules/pyswitchbot/default.nix
++++ b/pkgs/development/python-modules/pyswitchbot/default.nix
+@@ -15,21 +15,21 @@
  
  buildPythonPackage rec {
-   pname = "wled";
-   version = "0.18.0";
--  format = "pyproject";
-+  pyproject = true;
+   pname = "pyswitchbot";
+-  version = "0.45.0";
++  version = "0.46.1";
+   pyproject = true;
  
-   disabled = pythonOlder "3.11";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-@@ -32,13 +34,13 @@ buildPythonPackage rec {
-   postPatch = ''
-     # Upstream doesn't set a version for the pyproject.toml
-     substituteInPlace pyproject.toml \
--      --replace "0.0.0" "${version}" \
--      --replace "--cov" ""
-+      --replace-fail "0.0.0" "${version}" \
-+      --replace-fail "--cov" ""
-   '';
+   src = fetchFromGitHub {
+     owner = "Danielhiversen";
+     repo = "pySwitchbot";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-lQVUHZvAZ4J0DLlUl30dSz2wwXKb9MK5prkXvub0yNI=";
++    hash = "sha256-fiWjChr7NATkO6jNBlt5kqxaLSSZWcdd7TjQwMP6klY=";
+   };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     aiohttp
-     awesomeversion
-     backoff
-@@ -46,6 +48,13 @@ buildPythonPackage rec {
-     yarl
-   ];
- 
-+  passthru.optional-dependencies = {
-+    cli = [
-+      typer
-+      zeroconf
-+    ];
-+  };
-+
-   nativeCheckInputs = [
-     aresponses
-     pytest-asyncio
+     bleak
+     bleak-retry-connector
+     boto3

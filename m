@@ -1,37 +1,38 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyroute2: include version with package
-Date: Mon, 27 May 2024 05:09:13 +0000
-Message-ID: <315014.patch.2e8b63203b69@nixpkgs.nixlore.dev>
-In-Reply-To: <315014@nixpkgs.nixlore.dev>
-References: <315014@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] rPackages, R: R 4.3.3 -> 4.4.1 and bump rPackages
+Date: Mon, 27 May 2024 05:12:37 +0000
+Message-ID: <315015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315014/commits/2e8b63203b69c1bd17b417dd4b1d1d37a8fb4675
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315015
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some programs/libraries want to check the version of pyroute2 to ensure
-compatibility. We can ensure pyroute2 knows of its version by using a
-make target they have for populating this information.
----
- pkgs/development/python-modules/pyroute2/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Update R and rPackages. 
 
-diff --git a/pkgs/development/python-modules/pyroute2/default.nix b/pkgs/development/python-modules/pyroute2/default.nix
-index 4f94e2ce63fe..4860c6e0d264 100644
---- a/pkgs/development/python-modules/pyroute2/default.nix
-+++ b/pkgs/development/python-modules/pyroute2/default.nix
-@@ -41,6 +41,11 @@ buildPythonPackage rec {
-     "pyroute2.protocols"
-   ];
- 
-+  postPatch = ''
-+    patchShebangs util
-+    make VERSION
-+  '';
-+
-   meta = with lib; {
-     description = "Python Netlink library";
-     homepage = "https://github.com/svinota/pyroute2";
+Hydra: https://hydra.nixos.org/jobset/nixpkgs/r-updates
+
+nixpkgs-review:
+
+```
+7 packages failed to build:
+cantor jasp-desktop labplot python311Packages.rpy2 python311Packages.rpy2.dist sage sageWithDoc
+
+41 packages built:
+R R.tex diffoscope diffoscope.dist diffoscope.man jetbrains.dataspell ocamlPackages.ocaml-r postgresql12JitPackages.plr postgresql12Packages.plr postgresql13JitPackages.plr postgresql13Packages.plr postgresql14JitPackages.plr postgresql14Packages.plr postgresql15JitPackages.plr postgresql15Packages.plr postgresql16JitPackages.plr postgresql16Packages.plr python311Packages.cnvkit python311Packages.cnvkit.dist python311Packages.radian python311Packages.radian.dist python311Packages.rchitect python311Packages.rchitect.dist python312Packages.cnvkit python312Packages.cnvkit.dist python312Packages.radian python312Packages.radian.dist python312Packages.rchitect python312Packages.rchitect.dist python312Packages.rpy2 python312Packages.rpy2.dist quarto rWrapper radianWrapper rstudio rstudio-server rstudioServerWrapper rstudioWrapper spark spark_3_4 vscode-extensions.reditorsupport.r
+```
+
+`jasp-desktop` has warnings being elevated to errors, e.g.,:
+```
+jaspObject.cpp:508:25: error: format not a string literal and no format arguments [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wformat-security-Werror=format-security8;;]
+  508 |                 Rf_error(("nested key \"" + nestedKeyToString(nestedKey, "$") + "\"does not exist in the options!").c_str());
+```
+There doesn't seem to be a newer jasp to bump to, so we could disable format security for the moment. @TomaSajt 
+
+Sage is blocked by `python3Packages.rpy2`, which is failing using 3.11 during testing due to a segfault. This segfault does not happen with python 3.12. Any suggestions @joelmo? Sage builds fine when disabling tests so this is the only problem to resolve for sage.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315015
+base-commit: 5ceeafa47de0b2e842354147fafc39d567e4cd9c

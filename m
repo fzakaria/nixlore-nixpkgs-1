@@ -1,27 +1,27 @@
-From: "eskytthe" <eskytthe@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kube-state-metrics: init at 2.12.0
-Date: Mon, 27 May 2024 14:36:20 +0000
-Message-ID: <314208.rc1616136439@nixpkgs.nixlore.dev>
-In-Reply-To: <314208.rc1614789924@nixpkgs.nixlore.dev>
-References: <314208@nixpkgs.nixlore.dev> <314208.rc1614789924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim-startuptime: init at 1.3.2
+Date: Mon, 27 May 2024 14:38:22 +0000
+Message-ID: <314504.rc1616138671@nixpkgs.nixlore.dev>
+In-Reply-To: <314504.rc1614793531@nixpkgs.nixlore.dev>
+References: <314504@nixpkgs.nixlore.dev> <314504.rc1614793531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208#discussion_r1616136439
-X-GitHub-Login: eskytthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314504#discussion_r1616138671
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kube-state-metrics/package.nix b/pkgs/by-name/ku/kube-state-metrics/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/vi/vim-startuptime/package.nix b/pkgs/by-name/vi/vim-startuptime/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-EBSlufgzT4zgxTO5B0/RHHJJ2GgtU3U9ypd1QjC3knE=";
-> +  };
+> +buildGoModule rec {
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +  ];
 > +
-> +  excludedPackages = [ "./tools" ];
-> +
-> +  preCheck = ''
-> +    rm -r tests/e2e
+> +  pname = "vim-startuptime";
+> +  version = "1.3.2";
 
-Thanks @SebTM - so like this? Did check https://github.com/kubernetes/kube-state-metrics/tree/main/tests/e2e where there seems to be several small tests based on some kind. But yes it does not kind of work in our NixOS environment. Maybe I will later try to contact upstream. But for now this work for us. We have used kube-state-metrics for > 4 years now so about time time to upstream :-).
+I see. Thank you!

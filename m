@@ -1,21 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xgboost: fix build with CUDA 12.4
-Date: Mon, 27 May 2024 21:44:09 +0000
-Message-ID: <314711.rc1616404321@nixpkgs.nixlore.dev>
-In-Reply-To: <314711.rc1616109490@nixpkgs.nixlore.dev>
-References: <314711@nixpkgs.nixlore.dev> <314711.rc1616109490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hardware/nvidia-container-toolkit: mount `nvidia-driver/share`
+Date: Mon, 27 May 2024 21:46:51 +0000
+Message-ID: <314840.c2134076416@nixpkgs.nixlore.dev>
+In-Reply-To: <314840@nixpkgs.nixlore.dev>
+References: <314840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314711#discussion_r1616404321
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314840#issuecomment-2134076416
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xgboost/default.nix b/pkgs/development/libraries/xgboost/default.nix
-> @@ -77,11 +85,7 @@ stdenv.mkDerivation rec {
->      # https://github.com/dmlc/xgboost/blob/ccf43d4ba0a94e2f0a3cc5a526197539ae46f410/CMakeLists.txt#L145
->      "-DCMAKE_C_COMPILER=${cudaPackages.backendStdenv.cc}/bin/gcc"
->      "-DCMAKE_CXX_COMPILER=${cudaPackages.backendStdenv.cc}/bin/g++"
+> The way I'd approach this is I'd replace the bash+jq+template rendering with a single python script, that can parse both the nvidia-ctk-generated CDI config, and the exportReferencesGraph json, and then complete the CDI config's "mounts"
 
-Resolved in latest
+Sounds good to me. I am fine giving it a try in the future, not sure how the exportReferencesGraph json looks like but I'll explore that.

@@ -1,15 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openssh: allow removing settings
-Date: Mon, 27 May 2024 07:27:44 +0000
-Message-ID: <314889.c2132821500@nixpkgs.nixlore.dev>
-In-Reply-To: <314889@nixpkgs.nixlore.dev>
-References: <314889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: 0.5.12 -> 0.5.16
+Date: Mon, 27 May 2024 07:30:07 +0000
+Message-ID: <315026.r2080188780@nixpkgs.nixlore.dev>
+In-Reply-To: <315026@nixpkgs.nixlore.dev>
+References: <315026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314889#issuecomment-2132821500
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315026#pullrequestreview-2080188780
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test openssh
+Approved.
+
+Reviewed-by: MangoIV <MangoIV@users.noreply.github.com>

@@ -1,38 +1,38 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] zig_0_11: huge refactor
-Date: Mon, 27 May 2024 03:00:34 +0000
-Message-ID: <314987.patch.e1f9afc289ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] zig_0_12: huge refactor
+Date: Mon, 27 May 2024 03:00:35 +0000
+Message-ID: <314987.patch.0b575c975923@nixpkgs.nixlore.dev>
 In-Reply-To: <314987@nixpkgs.nixlore.dev>
 References: <314987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314987/commits/e1f9afc289abbe11ac67f0e3ccd11d1f775dbbc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314987/commits/0b575c975923f0995b30f700e0933aea25aee522
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- migrate it to a dedicated directory, zig/0.11
+- migrate it to a dedicated directory, zig/0.12
   - can't migrate to by-name
     - because of undecipherable darwin.apple_sdk_11_0.callPackage
 - nixfmt
 - add a simple version test
 ---
- pkgs/development/compilers/zig/0.11.nix       |  37 -------
- .../compilers/zig/0.11/default.nix            | 103 ++++++++++++++++++
- pkgs/development/compilers/zig/0.11/hook.nix  |  47 ++++++++
- .../compilers/zig/0.11/setup-hook.sh          |  70 ++++++++++++
+ pkgs/development/compilers/zig/0.12.nix       |  37 -------
+ .../compilers/zig/0.12/default.nix            | 103 ++++++++++++++++++
+ pkgs/development/compilers/zig/0.12/hook.nix  |  47 ++++++++
+ .../compilers/zig/0.12/setup-hook.sh          |  70 ++++++++++++
  pkgs/top-level/all-packages.nix               |   2 +-
  5 files changed, 221 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/development/compilers/zig/0.11.nix
- create mode 100644 pkgs/development/compilers/zig/0.11/default.nix
- create mode 100644 pkgs/development/compilers/zig/0.11/hook.nix
- create mode 100644 pkgs/development/compilers/zig/0.11/setup-hook.sh
+ delete mode 100644 pkgs/development/compilers/zig/0.12.nix
+ create mode 100644 pkgs/development/compilers/zig/0.12/default.nix
+ create mode 100644 pkgs/development/compilers/zig/0.12/hook.nix
+ create mode 100644 pkgs/development/compilers/zig/0.12/setup-hook.sh
 
-diff --git a/pkgs/development/compilers/zig/0.11.nix b/pkgs/development/compilers/zig/0.11.nix
+diff --git a/pkgs/development/compilers/zig/0.12.nix b/pkgs/development/compilers/zig/0.12.nix
 deleted file mode 100644
-index b393f42c6513..000000000000
---- a/pkgs/development/compilers/zig/0.11.nix
+index e234b600bc22..000000000000
+--- a/pkgs/development/compilers/zig/0.12.nix
 +++ /dev/null
 @@ -1,37 +0,0 @@
 -{ lib
@@ -47,21 +47,21 @@ index b393f42c6513..000000000000
 -}@args:
 -
 -import ./generic.nix args {
--  version = "0.11.0";
+-  version = "0.12.0";
 -
--  hash = "sha256-iuU1fzkbJxI+0N1PiLQM013Pd1bzrgqkbIyTxo5gB2I=";
+-  hash = "sha256-RNZiUZtaKXoab5kFrDij6YCAospeVvlLWheTc3FGMks=";
 -
 -  outputs = [ "out" "doc" ];
 -
 -  cmakeFlags = [
 -    # file RPATH_CHANGE could not write new RPATH
--    "-DCMAKE_SKIP_BUILD_RPATH=ON"
+-    (lib.cmakeBool "CMAKE_SKIP_BUILD_RPATH" true)
 -
 -    # always link against static build of LLVM
--    "-DZIG_STATIC_LLVM=ON"
+-    (lib.cmakeBool "ZIG_STATIC_LLVM" true)
 -
 -    # ensure determinism in the compiler build
--    "-DZIG_TARGET_MCPU=baseline"
+-    (lib.cmakeFeature "ZIG_TARGET_MCPU" "baseline")
 -  ];
 -
 -  postBuild = ''
@@ -69,14 +69,14 @@ index b393f42c6513..000000000000
 -  '';
 -
 -  postInstall = ''
--    install -Dm444 -t $doc/share/doc/zig-$version/html langref.html
+-    install -Dm444 langref.html -t $doc/share/doc/zig-$version/html
 -  '';
 -}
-diff --git a/pkgs/development/compilers/zig/0.11/default.nix b/pkgs/development/compilers/zig/0.11/default.nix
+diff --git a/pkgs/development/compilers/zig/0.12/default.nix b/pkgs/development/compilers/zig/0.12/default.nix
 new file mode 100644
-index 000000000000..0f19f455cbb0
+index 000000000000..831366419a93
 --- /dev/null
-+++ b/pkgs/development/compilers/zig/0.11/default.nix
++++ b/pkgs/development/compilers/zig/0.12/default.nix
 @@ -0,0 +1,103 @@
 +{
 +  lib,
@@ -93,13 +93,13 @@ index 000000000000..0f19f455cbb0
 +
 +stdenv.mkDerivation (finalAttrs: {
 +  pname = "zig";
-+  version = "0.11.0";
++  version = "0.12.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "ziglang";
 +    repo = "zig";
 +    rev = finalAttrs.version;
-+    hash = "sha256-iuU1fzkbJxI+0N1PiLQM013Pd1bzrgqkbIyTxo5gB2I=";
++    hash = "sha256-RNZiUZtaKXoab5kFrDij6YCAospeVvlLWheTc3FGMks=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -141,7 +141,7 @@ index 000000000000..0f19f455cbb0
 +  # Zig's build looks at /usr/bin/env to find dynamic linking info. This doesn't
 +  # work in Nix's sandbox. Use env from our coreutils instead.
 +  postPatch = ''
-+    substituteInPlace lib/std/zig/system/NativeTargetInfo.zig \
++    substituteInPlace lib/std/zig/system.zig \
 +      --replace "/usr/bin/env" "${lib.getExe' coreutils "env"}"
 +  '';
 +
@@ -150,7 +150,7 @@ index 000000000000..0f19f455cbb0
 +  '';
 +
 +  postInstall = ''
-+    install -Dm444 -t $doc/share/doc/zig-$version/html langref.html
++    install -Dm444 langref.html -t $doc/share/doc/zig-${finalAttrs.version}/html
 +  '';
 +
 +  installCheckPhase = ''
@@ -173,19 +173,19 @@ index 000000000000..0f19f455cbb0
 +
 +  meta = {
 +    description = "General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
-+    homepage = "https://ziglang.org/";
 +    changelog = "https://ziglang.org/download/${finalAttrs.version}/release-notes.html";
++    homepage = "https://ziglang.org/";
 +    license = lib.licenses.mit;
 +    mainProgram = "zig";
 +    maintainers = with lib.maintainers; [ andrewrk ] ++ lib.teams.zig.members;
 +    platforms = lib.platforms.unix;
 +  };
 +})
-diff --git a/pkgs/development/compilers/zig/0.11/hook.nix b/pkgs/development/compilers/zig/0.11/hook.nix
+diff --git a/pkgs/development/compilers/zig/0.12/hook.nix b/pkgs/development/compilers/zig/0.12/hook.nix
 new file mode 100644
-index 000000000000..391140d4a7ff
+index 000000000000..294aa851ce0d
 --- /dev/null
-+++ b/pkgs/development/compilers/zig/0.11/hook.nix
++++ b/pkgs/development/compilers/zig/0.12/hook.nix
 @@ -0,0 +1,47 @@
 +{
 +  lib,
@@ -221,7 +221,7 @@ index 000000000000..391140d4a7ff
 +
 +    zig_default_flags = [
 +      "-Dcpu=baseline"
-+      "-Doptimize=ReleaseSafe"
++      "--release=safe"
 +    ];
 +  };
 +
@@ -234,11 +234,11 @@ index 000000000000..391140d4a7ff
 +    inherit (zig.meta) maintainers platforms broken;
 +  };
 +} ./setup-hook.sh
-diff --git a/pkgs/development/compilers/zig/0.11/setup-hook.sh b/pkgs/development/compilers/zig/0.11/setup-hook.sh
+diff --git a/pkgs/development/compilers/zig/0.12/setup-hook.sh b/pkgs/development/compilers/zig/0.12/setup-hook.sh
 new file mode 100644
 index 000000000000..689ebec8a307
 --- /dev/null
-+++ b/pkgs/development/compilers/zig/0.11/setup-hook.sh
++++ b/pkgs/development/compilers/zig/0.12/setup-hook.sh
 @@ -0,0 +1,70 @@
 +# shellcheck shell=bash disable=SC2154,SC2086
 +
@@ -311,15 +311,15 @@ index 000000000000..689ebec8a307
 +    installPhase=zigInstallPhase
 +fi
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d2ac15f2d52..0d517efa1226 100644
+index 0d517efa1226..d80f4e4522bb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25062,7 +25062,7 @@ with pkgs;
-     llvmPackages = llvmPackages_15;
-   };
-   # requires a newer Apple SDK
--  zig_0_11 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.11.nix {
-+  zig_0_11 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.11 {
+@@ -25066,7 +25066,7 @@ with pkgs;
      llvmPackages = llvmPackages_16;
    };
    # requires a newer Apple SDK
+-  zig_0_12 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.12.nix {
++  zig_0_12 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.12 {
+     llvmPackages = llvmPackages_17;
+   };
+   zig = zig_0_12;

@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hyprlock, nixos/hypridle: init module
-Date: Mon, 27 May 2024 13:15:49 +0000
-Message-ID: <315040.r2080906486@nixpkgs.nixlore.dev>
-In-Reply-To: <315040@nixpkgs.nixlore.dev>
-References: <315040@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.skanpage does not support OCR even though tesseract is installed
+Date: Mon, 27 May 2024 13:18:04 +0000
+Message-ID: <315039.c2133470566@nixpkgs.nixlore.dev>
+In-Reply-To: <315039@nixpkgs.nixlore.dev>
+References: <315039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315040#pullrequestreview-2080906486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315039#issuecomment-2133470566
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I don’t believe this is an error in `tesseract` packaging, but probably an oversight in `skanpage` or KDE packaging.

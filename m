@@ -1,53 +1,83 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lomiri.*: Make buildable while waiting for GLib fix
-Date: Mon, 27 May 2024 15:21:57 +0000
-Message-ID: <315117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lomiri.telephony-service: Mark broken & exclude everywhere
+Date: Mon, 27 May 2024 15:21:58 +0000
+Message-ID: <315117.patch.3ef60ac4998d@nixpkgs.nixlore.dev>
+In-Reply-To: <315117@nixpkgs.nixlore.dev>
+References: <315117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315117/commits/3ef60ac4998d1e24b4c11230cdfba361af9c0130
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/309952 broke `lomiri.telephony-service` and `lomiri.lomiri-indicator-network`. The fix is https://github.com/NixOS/nixpkgs/pull/314043 or a yet-to-be-released GLib bump, but I was told on our staging matrix channel that a staging iteration for 24.05 is not possible in time for the release. Try to disable/exclude the broken bits, see if we can get the DE mostly-functional again.
-
-~~Still need to check how functional `lomiri.lomiri-indicator-network` still is. Too broken for the tests, but maybe regular desktop usage is *okay*.~~
-
-Edit: Checked on spare hardware, seems to work fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Needs a GLib change to be fixed, which needs a staging cycle, which I was told won't happen in time anymore.
+Luckily it's not a crucial component for the desktop mode.
 ---
+ nixos/modules/services/desktop-managers/lomiri.nix          | 4 ++--
+ nixos/tests/ayatana-indicators.nix                          | 2 +-
+ pkgs/desktops/lomiri/applications/lomiri/default.nix        | 2 +-
+ pkgs/desktops/lomiri/services/telephony-service/default.nix | 2 ++
+ 4 files changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315117
-base-commit: 3b70447273425db4065c99c8601fcf2aeedf28ca
+diff --git a/nixos/modules/services/desktop-managers/lomiri.nix b/nixos/modules/services/desktop-managers/lomiri.nix
+index 06930b15a008..214ec17e0dc4 100644
+--- a/nixos/modules/services/desktop-managers/lomiri.nix
++++ b/nixos/modules/services/desktop-managers/lomiri.nix
+@@ -34,7 +34,7 @@ in {
+         morph-browser
+         qtmir # not having its desktop file for Xwayland available causes any X11 application to crash the session
+         suru-icon-theme
+-        telephony-service
++        # telephony-service # currently broken: https://github.com/NixOS/nixpkgs/pull/314043
+       ]);
+     };
+ 
+@@ -79,7 +79,7 @@ in {
+       ] ++ lib.optionals (config.hardware.pulseaudio.enable || config.services.pipewire.pulse.enable) [
+         ayatana-indicator-sound
+       ]) ++ (with pkgs.lomiri; [
+-        telephony-service
++        # telephony-service # currently broken: https://github.com/NixOS/nixpkgs/pull/314043
+       ] ++ lib.optionals config.networking.networkmanager.enable [
+         lomiri-indicator-network
+       ]);
+diff --git a/nixos/tests/ayatana-indicators.nix b/nixos/tests/ayatana-indicators.nix
+index cfd4d8099d11..ccb1e059a697 100644
+--- a/nixos/tests/ayatana-indicators.nix
++++ b/nixos/tests/ayatana-indicators.nix
+@@ -35,7 +35,7 @@ in {
+         ayatana-indicator-sound
+       ] ++ (with pkgs.lomiri; [
+         lomiri-indicator-network
+-        telephony-service
++        # telephony-service # currently broken: https://github.com/NixOS/nixpkgs/pull/314043
+       ]);
+     };
+ 
+diff --git a/pkgs/desktops/lomiri/applications/lomiri/default.nix b/pkgs/desktops/lomiri/applications/lomiri/default.nix
+index f9eead00dafb..35fdd1e46617 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri/default.nix
+@@ -207,7 +207,7 @@ stdenv.mkDerivation (finalAttrs: {
+     lomiri-settings-components
+     lomiri-thumbnailer
+     qtmultimedia
+-    telephony-service
++    # telephony-service # currently broken: https://github.com/NixOS/nixpkgs/pull/314043
+   ];
+ 
+   nativeCheckInputs = [
+diff --git a/pkgs/desktops/lomiri/services/telephony-service/default.nix b/pkgs/desktops/lomiri/services/telephony-service/default.nix
+index 975f96bce992..f07d8b2baa99 100644
+--- a/pkgs/desktops/lomiri/services/telephony-service/default.nix
++++ b/pkgs/desktops/lomiri/services/telephony-service/default.nix
+@@ -197,5 +197,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.gpl3Only;
+     maintainers = teams.lomiri.members;
+     platforms = platforms.linux;
++    # Completely broken until https://github.com/NixOS/nixpkgs/pull/314043 is merged
++    broken = true;
+   };
+ })

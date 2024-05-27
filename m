@@ -1,31 +1,19 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] python311Packages.trimesh: update meta.homepage
-Date: Mon, 27 May 2024 22:57:23 +0000
-Message-ID: <315204.patch.5c7c9ed4a7db@nixpkgs.nixlore.dev>
-In-Reply-To: <315204@nixpkgs.nixlore.dev>
-References: <315204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm: fix build failure on darwin
+Date: Mon, 27 May 2024 22:59:30 +0000
+Message-ID: <315141.c2134122968@nixpkgs.nixlore.dev>
+In-Reply-To: <315141@nixpkgs.nixlore.dev>
+References: <315141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315204/commits/5c7c9ed4a7db36552d03664e1a038370df2b8693
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315141#issuecomment-2134122968
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trimesh/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I'm also confused – weren't we supposed to be able to build security tool again?
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index 272a5d535a31..3bae963820d6 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python library for loading and using triangular meshes";
--    homepage = "https://trimsh.org/";
-+    homepage = "https://trimesh.org/";
-     changelog = "https://github.com/mikedh/trimesh/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [
+So this just applies the same workaround that was used for `x509-system`. A lot of packages, including `http-client-tls` have switched over to `crypton-x509-system`, which inherits the same issue with `security`.
+
+I can try out the security-tool approach ~tomorrow~some time. Has anyone managed to build it?

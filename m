@@ -1,52 +1,62 @@
-From: "foxit64" <foxit64@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shoutrrr: init at 0.8.0
-Date: Mon, 27 May 2024 08:52:02 +0000
-Message-ID: <315038.patch.d5a3e9d2df8c@nixpkgs.nixlore.dev>
-In-Reply-To: <315038@nixpkgs.nixlore.dev>
-References: <315038@nixpkgs.nixlore.dev>
+Subject: kdePackages.skanpage does not support OCR even though tesseract is installed
+Date: Mon, 27 May 2024 08:57:28 +0000
+Message-ID: <315039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315038/commits/d5a3e9d2df8c4942b4630874a9f490fa4eb818d7
-X-GitHub-Login: foxit64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315039
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/shoutrrr/default.nix | 27 +++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/applications/misc/shoutrrr/default.nix
+### Describe the bug
 
-diff --git a/pkgs/applications/misc/shoutrrr/default.nix b/pkgs/applications/misc/shoutrrr/default.nix
-new file mode 100644
-index 000000000000..fc2ad5fe091c
---- /dev/null
-+++ b/pkgs/applications/misc/shoutrrr/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+let
-+  version = "0.8.0";
-+in
-+
-+buildGoModule {
-+  pname = "shoutrrr";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "containrrr";
-+    repo = "shoutrrr";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-DGyFo2oRZ39r1awqh5AXjOL2VShABarFbOMIcEXlWq4=";
-+  };
-+
-+  vendorHash = "sha256-+LDA3Q6OSxHwKYoO5gtNUryB9EbLe2jJtUbLXnA2Lug=";
-+
-+  meta = with lib; {
-+    description = "Notification library for gophers and their furry friends";
-+    homepage = "https://github.com/containrrr/shoutrrr";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-+    mainProgram = "shoutrrr";
-+  };
-+}
+I have `kdePackages.skanpage` and `tesseract` installed.
+
+Tesseract sees the language files:
+```
+❯ tesseract --list-langs | wc -l
+130
+```
+
+Skanpage cannot OCR my document for the reason of missing language files: 
+![image](https://github.com/NixOS/nixpkgs/assets/63082/4c23ffd7-1ae9-499d-b25c-6b87c8b4fea1)
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. Install `kdePackages.skanpage` and `tesseract`
+2. Scan a document using Skanpage
+3. Click "Export PDF"
+
+### Expected behavior
+
+Skanpage should be able to OCR my document.
+
+### Notify maintainers
+
+@schuelermine, @ilya-fedin, @LunNova, @mjm, @NickCao, @ttuegel 
+
+### Metadata
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.1, NixOS, 24.05 (Uakari), 24.05.20240524.d12251e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/hp43s4p11vbq7qfw6v8w32vlfa9z9mry-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315039

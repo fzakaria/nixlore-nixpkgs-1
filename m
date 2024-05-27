@@ -1,68 +1,49 @@
-From: "M1N0RM1N3R" <M1N0RM1N3R@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: osu-lazer-bin-2024.521.2 fails to launch; "No usable renderer was found!" error in logs
-Date: Mon, 27 May 2024 15:58:21 +0000
-Message-ID: <315127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grype: unbreak build
+Date: Mon, 27 May 2024 16:00:35 +0000
+Message-ID: <315128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315127
-X-GitHub-Login: M1N0RM1N3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315128
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When installing the package to the `~/.nix-profile` on Pop!_OS 22.04, attempting to launch it does nothing.
-Attempting to run `osu!` (the value of the `Exec` key in the generated .desktop entry) in a Bash shell also does nothing before exiting after a second or two. Doing [`echo $?`](https://stackoverflow.com/a/36837229) reveals that it returned an exit status of 0. Huh.
-I later went to look for any logs the game may have generated. I found new runtime, network, and auth logs, and I've attached a copy of those here:
+## Description of changes
 
-[1716813722.auth.log](https://github.com/NixOS/nixpkgs/files/15455980/1716813722.auth.log)
-[1716813722.network.log](https://github.com/NixOS/nixpkgs/files/15455981/1716813722.network.log)
-[1716813722.runtime.log](https://github.com/NixOS/nixpkgs/files/15455982/1716813722.runtime.log)
+Skip a failing test.
 
-The `runtime.log` file is probably the most informative...
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install the `osu-lazer-bin` package to the `~/.nix-profile` (I'm using home-manager)
-2. Add `$HOME/.nix-profile/share` to `XDG_DATA_DIRS` in your `~/.profile` script (I have it declared in `home.sessionVariables` in my `home.nix`, and I put `source $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh` at the end of my `~/.profile`), then log out and log back in.
-3. Try to launch osu!, via the launcher or the terminal. No window will open.
-4. Check in `~/.local/share/osu/logs` for any log files named `${timestamp}.${type}.log`. They'll probably look somewhat like what I attached.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-The game should launch correctly when I type `Win` `o` `s` `u` `Enter`, for one...
-
-### Screenshots
-How about 60 of them every second? (OBS installed via home-manager too :wink:)
-
-https://github.com/NixOS/nixpkgs/assets/74984624/befb3002-8628-436d-9a97-4171f2ed4195
-
-### Additional context
-The package seemed to work fine with home-manager on NixOS (using KDE Plasma), but not Pop!_OS. (which is based on Ubuntu)
-
-### Notify maintainers
-
-@delan @gepbird @spacefault @stepbrobd
-
-### Metadata
-```console
-ps@ps-aorus:~$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/y11cs26gb9b1irv5hk776mra7hgy80bl-nix-info
-copying path '/nix/store/y11cs26gb9b1irv5hk776mra7hgy80bl-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.0-76060800daily20240311-generic, Pop!_OS, 22.04 LTS, nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.21.2`
- - nixpkgs: `/nix/store/62ca8xfz3n92p57sdds15r4s07kyls6i-source`
-
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/315127
+GitHub: https://github.com/NixOS/nixpkgs/pull/315128
+base-commit: c4f9e6731d23ee1a64a179b2975c9f5788649788

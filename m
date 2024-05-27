@@ -1,15 +1,27 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM Greeter crashes in some combination used with kwin
-Date: Mon, 27 May 2024 20:24:02 +0000
-Message-ID: <311450.c2134014899@nixpkgs.nixlore.dev>
-In-Reply-To: <311450@nixpkgs.nixlore.dev>
-References: <311450@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
+Date: Mon, 27 May 2024 22:01:34 +0000
+Message-ID: <311198.rc1616409304@nixpkgs.nixlore.dev>
+In-Reply-To: <311198.patch.10e9deb7982f@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev> <311198.patch.10e9deb7982f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311450#issuecomment-2134014899
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1616409304
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue seems to happen with the latest Linux kernel. Downgrading from **linuxPackages_latest** to **linuxPackages** evades the broken Wayland issue for now.
+> diff --git a/pkgs/development/python-modules/bsddb3/default.nix b/pkgs/development/python-modules/bsddb3/default.nix
+> @@ -1,13 +1,14 @@
+> [...]
+>    setuptools,
+>    pkgs,
+> -  python,
+> -  pythonOlder,
+>  }:
+>  
+> +let
+> +  inherit (pythonPackages) buildPythonPackage pythonOlder pythonAtLeast python;
+
+I think you should revert this change to how it was before

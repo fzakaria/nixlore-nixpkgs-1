@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: fix cross compiling for i686
-Date: Mon, 27 May 2024 04:19:57 +0000
-Message-ID: <314449.merged.1716783597@nixpkgs.nixlore.dev>
-In-Reply-To: <314449@nixpkgs.nixlore.dev>
-References: <314449@nixpkgs.nixlore.dev>
+Subject: Re: Podman is broken on unstable
+Date: Mon, 27 May 2024 06:48:45 +0000
+Message-ID: <314108.c2132760216@nixpkgs.nixlore.dev>
+In-Reply-To: <314108@nixpkgs.nixlore.dev>
+References: <314108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314449
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314108#issuecomment-2132760216
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 342487013b1f58cb633aedd9232c9d193de75f52.
+Sorry, this is a mistake. I lost a patch when upgrading dde-daemon, should fix in https://github.com/NixOS/nixpkgs/pull/315021

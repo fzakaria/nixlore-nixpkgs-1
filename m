@@ -1,169 +1,22 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgeotiff: 1.7.2 -> 1.7.3
-Date: Mon, 27 May 2024 10:13:45 +0000
-Message-ID: <315042.c2133148084@nixpkgs.nixlore.dev>
-In-Reply-To: <315042@nixpkgs.nixlore.dev>
-References: <315042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dssat: init at 4.8.2.12
+Date: Mon, 27 May 2024 10:16:46 +0000
+Message-ID: <315025.r2080581557@nixpkgs.nixlore.dev>
+In-Reply-To: <315025@nixpkgs.nixlore.dev>
+References: <315025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315042#issuecomment-2133148084
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315025#pullrequestreview-2080581557
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+~i don't know off hand what the preferred method for having multiple versions is in the `by-name` hierarchy and i am not seeing any examples when i look over `pkgs/top-level/all-packages.nix`.~ [edit] see: https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#recommendation-for-new-packages-with-multiple-versions
 
-  4 packages marked as broken and skipped:
+one thing i noticed is all the files are installed into `bin` which seems undesirable. Without modifying the build system, perhaps can install in `$out/libexec/dssat47/` then either using a symlink or `makeWrapper` link the executable from `$out/bin/dssat47` to  `$out/libexec/dssat47/`. tho that still seems a little hacky, i think that data is usually stored in `$out/shared/pkg-name/`
 
-- python311Packages.worldengine
-- python311Packages.worldengine.dist
-- python312Packages.worldengine
-- python312Packages.worldengine.dist
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#new-packages
+so the meta sections needs `platforms` which could be unix but looks like it needs to mark aarch64-linux as broken.
 
-  6 packages failed to build:
-
-- apacheHttpdPackages.mod_tile
-- mysql-workbench
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python312Packages.cartopy
-- python312Packages.cartopy.dist
-
-  135 packages built:
-
-- cloudcompare
-- entwine
-- gdal (python311Packages.gdal)
-- gdalMinimal
-- gmt
-- gnudatalanguage
-- gplates
-- grass
-- libLAS
-- libgeotiff
-- libgeotiff.dev
-- librasterlite2
-- mapcache
-- mapnik
-- mapproxy
-- mapproxy.dist
-- mapserver
-- merkaartor
-- octavePackages.mapping
-- openorienteering-mapper
-- paraview
-- pdal
-- perl536Packages.Tirex
-- perl536Packages.Tirex.devdoc
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- postgresql12JitPackages.postgis
-- postgresql12JitPackages.postgis.doc
-- postgresql12Packages.postgis
-- postgresql12Packages.postgis.doc
-- postgresql13JitPackages.postgis
-- postgresql13JitPackages.postgis.doc
-- postgresql13Packages.postgis
-- postgresql13Packages.postgis.doc
-- postgresql14JitPackages.postgis
-- postgresql14JitPackages.postgis.doc
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15JitPackages.postgis
-- postgresql15JitPackages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresql16JitPackages.postgis
-- postgresql16JitPackages.postgis.doc
-- postgresql16Packages.postgis
-- postgresql16Packages.postgis.doc
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.django-bootstrap4
-- python311Packages.django-bootstrap4.dist
-- python311Packages.django-bootstrap5
-- python311Packages.django-bootstrap5.dist
-- python311Packages.fiona
-- python311Packages.fiona.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.geodatasets
-- python311Packages.geodatasets.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.libpysal
-- python311Packages.libpysal.dist
-- python311Packages.mapclassify
-- python311Packages.mapclassify.dist
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.pygmt
-- python311Packages.pygmt.dist
-- python311Packages.pyogrio
-- python311Packages.pyogrio.dist
-- python311Packages.python-mapnik
-- python311Packages.python-mapnik.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap5
-- python312Packages.django-bootstrap5.dist
-- python312Packages.fiona
-- python312Packages.fiona.dist
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.gdal
-- python312Packages.geodatasets
-- python312Packages.geodatasets.dist
-- python312Packages.geopandas
-- python312Packages.geopandas.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.pygmt
-- python312Packages.pygmt.dist
-- python312Packages.pyogrio
-- python312Packages.pyogrio.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
-- python312Packages.wktutils
-- python312Packages.wktutils.dist
-- pytrainer
-- pytrainer.dist
-- qgis
-- qgis-ltr
-- qmapshack
-- saga
-- spatialite_gui
-- sumo
-- t-rex
-- udig
-- vpv
-- xastir
+note -- i do not have commit access so can not merge a commit and just wanted to give some basic feedback.

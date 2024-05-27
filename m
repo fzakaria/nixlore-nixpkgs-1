@@ -1,49 +1,60 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sageWithDoc: add sphinx 7.3 update patch
-Date: Mon, 27 May 2024 15:17:35 +0000
-Message-ID: <315114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sageWithDoc: add sphinx 7.3 update patch
+Date: Mon, 27 May 2024 15:17:36 +0000
+Message-ID: <315114.patch.544465ef9820@nixpkgs.nixlore.dev>
+In-Reply-To: <315114@nixpkgs.nixlore.dev>
+References: <315114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315114/commits/544465ef9820c0a0569a675265a0bd05f899a158
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Import patch to fix sageWithDoc build with Sphinx 7.3.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/sage/sage-src.nix | 11 +++++++++--
+ pkgs/applications/science/math/sage/sagedoc.nix  |  4 ----
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315114
-base-commit: 74ea49c5e3c97f2717139e878685dbc41a171203
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index b1c9c62a5748..de0c2e3b1e20 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -61,12 +61,19 @@ stdenv.mkDerivation rec {
+       hash = "sha256-uCXchYx26DdxTjR1k2748KCEHPnekKS2fAM7SpyhNvM=";
+     })
+ 
+-    # https://github.com/sagemath/sage/pull/37763
++    # https://github.com/sagemath/sage/pull/37763, landed in 10.4.beta2
+     (fetchpatch {
+       name = "scipy-fault-tolerance.patch";
+-      url = "https://github.com/sagemath/sage/commit/547d502ed56f9fd44eb5d9b4ee0824746c60fef7.diff";
++      url = "https://github.com/sagemath/sage/commit/551139c09f26a5da96b1187c3f0dd17b8d80ef84.diff";
+       hash = "sha256-PR4przrZ3ieHaW2nSY7l7VhNfrUupu9yCIrXpeyoAgg=";
+     })
++
++    # first two commits from https://github.com/sagemath/sage/pull/38100
++    (fetchpatch {
++      name = "sphinx-7.3-update.patch";
++      url = "https://github.com/sagemath/sage/compare/10.4.beta7...d2932e142991b442a3eee5dc4f8949e3f7e6fe5c.patch";
++      hash = "sha256-g6w0ImE0d2ocKnbGMQikcz9eI9r3/gESlA1NrQfGimk=";
++    })
+   ];
+ 
+   # Patches needed because of package updates. We could just pin the versions of
+diff --git a/pkgs/applications/science/math/sage/sagedoc.nix b/pkgs/applications/science/math/sage/sagedoc.nix
+index 5e2191486bf0..cbf593398ac4 100644
+--- a/pkgs/applications/science/math/sage/sagedoc.nix
++++ b/pkgs/applications/science/math/sage/sagedoc.nix
+@@ -24,10 +24,6 @@ stdenv.mkDerivation rec {
+     export HOME="$TMPDIR/sage_home"
+     mkdir -p "$HOME"
+ 
+-    # adapted from src/doc/Makefile (doc-src target), which tries to call Sage from PATH
+-    mkdir -p $SAGE_DOC_SRC_OVERRIDE/en/reference/repl
+-    ${sage-with-env}/bin/sage -advanced > $SAGE_DOC_SRC_OVERRIDE/en/reference/repl/options.txt
+-
+     # needed to link them in the sage docs using intersphinx
+     export PPLPY_DOCS=${python3.pkgs.pplpy.doc}/share/doc/pplpy
+ 

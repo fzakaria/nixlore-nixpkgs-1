@@ -1,32 +1,20 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tbump
-Date: Mon, 27 May 2024 21:00:40 +0000
-Message-ID: <315190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] samrewritten: change platforms to only x86_64-linux
+Date: Mon, 27 May 2024 21:00:53 +0000
+Message-ID: <315191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315190
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315191
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-24.05`, triggered by a label in #314988.
 
-Tbump helps you bump the version of your project easily. It is a simple cli.
-
-**Metadata**
-
-* homepage URL: https://github.com/your-tools/tbump
-* source URL: https://github.com/your-tools/tbump
-* license: BSD 3-Clause
-* platforms: Anything that run python
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/315190
+GitHub: https://github.com/NixOS/nixpkgs/pull/315191
+base-commit: 42e32771867fdd8d6022aeb0f66ed7e3ab045d70

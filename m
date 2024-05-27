@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kernel/common-config: add MEM_ALLOC_PROFILING by default
-Date: Mon, 27 May 2024 14:56:40 +0000
-Message-ID: <315100.c2133648287@nixpkgs.nixlore.dev>
-In-Reply-To: <315100@nixpkgs.nixlore.dev>
-References: <315100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.21.11 -> 1.22.0
+Date: Mon, 27 May 2024 14:59:16 +0000
+Message-ID: <315093.merged.1716821956@nixpkgs.nixlore.dev>
+In-Reply-To: <315093@nixpkgs.nixlore.dev>
+References: <315093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315100#issuecomment-2133648287
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315093
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais Unknown for now, Kent tells me that they should because this was designed for production use in mind as one of the design goal. But I guess the only way to know for sure is to create some data for every distribution, starting with ours.
+Merged into master as eb29a5edca7dd25c5d00da0463d75a81e8a815e7.

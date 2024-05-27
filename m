@@ -1,27 +1,15 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shoutrrr: init at 0.8.0
-Date: Mon, 27 May 2024 13:31:49 +0000
-Message-ID: <315038.rc1616060162@nixpkgs.nixlore.dev>
-In-Reply-To: <315038.rc1615737310@nixpkgs.nixlore.dev>
-References: <315038@nixpkgs.nixlore.dev> <315038.rc1615737310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asyncwhois: 1.1.2 -> 1.1.3
+Date: Mon, 27 May 2024 13:32:10 +0000
+Message-ID: <314911.merged.1716816730@nixpkgs.nixlore.dev>
+In-Reply-To: <314911@nixpkgs.nixlore.dev>
+References: <314911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315038#discussion_r1616060162
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314911
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/shoutrrr/default.nix b/pkgs/applications/misc/shoutrrr/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    repo = "shoutrrr";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-DGyFo2oRZ39r1awqh5AXjOL2VShABarFbOMIcEXlWq4=";
-> +  };
-> +
-> +  vendorHash = "sha256-+LDA3Q6OSxHwKYoO5gtNUryB9EbLe2jJtUbLXnA2Lug=";
-> +
-> +  meta = with lib; {
-
-where?
+Merged into master as e8641287d2de07c289c2d3f4a1329bf808d2bf0e.

@@ -1,58 +1,33 @@
-From: "M1N0RM1N3R" <M1N0RM1N3R@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: osu-lazer-bin-2024.521.2 fails to launch; "No usable renderer was found!" error in logs
-Date: Mon, 27 May 2024 19:20:06 +0000
-Message-ID: <315127.c2133960625@nixpkgs.nixlore.dev>
-In-Reply-To: <315127@nixpkgs.nixlore.dev>
-References: <315127@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/41] haskellPackages: GHC 9.10 fix, infrastructure improvements
+Date: Mon, 27 May 2024 19:23:35 +0000
+Message-ID: <315167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315127#issuecomment-2133960625
-X-GitHub-Login: M1N0RM1N3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315167
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What GPUs do you have, and are you on xorg or wayland?
+Follow up to #312934.
 
-I have the integrated graphics in my Intel 10750H (IIRC from when Winderrs would tell me that) CPU, and an RTX 2070 Super Max-Q for a dedicated GPU in this Taiwanese aluminum slab.
-Pop!_OS currently runs on X11, judging by what's in the Settings app under About...
+No package updates in this one since we have some mass-rebuild changes that need testing before we can land them.
 
-> If you're using xorg, check whether you see any glx errors in the log
+~~Currently the eval is mostly cancelled on Hydra as we have a lot of builds for 23.11/24.05 scheduled at the moment.~~
 
-There was nothing in that log file. Hell, there *isn't **even*** a log file there.
-```console
-~ via 🐍 v3.10.12 
-nu ❯ sudo cat /var/log/X.0.log | grep glx
-cat: /var/log/X.0.log: No such file or directory
-```
+- [ ] #318354
+  - [ ] Backport https://github.com/NixOS/nixpkgs/commit/120f24202b4a0f0bf6986130ff15eef7c0609f50
+  - [ ] Backport https://github.com/NixOS/nixpkgs/pull/315167/commits/482ab9206612494f4a34b38ded9fc919b7d1e31c
+  - [ ] Backport d90232565e55e4bbdf0cfc93b7323f2fb84fe2c9
+- [x] Backport #316157: #316232
+- [x] Backport https://github.com/NixOS/nixpkgs/commit/69bdf62eb6620b2d8204a36c202b2b650cd577b3 (#314925)
 
-> Does the AppImage start with your iGPU?
+Builds on [haskell-updates](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates).
 
-By default it does when I just double-click the AppImage, albeit at a nigh-unplayable framerate that's better measured in seconds per frame when there's more than a few notes on screen at a time. [That was fun to troubleshoot.](https://github.com/ppy/osu/discussions/28044)
+- [Eval with GHC_PACKAGE_PATH change](https://hydra.nixos.org/eval/1806559#tabs-now-fail)
+- [Eval with justStaticExecutables change](https://hydra.nixos.org/eval/1806586#tabs-now-fail)
 
-> Try running osu! with prime offloading
-
-That's exactly what I've been doing with my script. (OK, I have a few more vars, but what the hell) [Here's my script if you're curious.](https://gist.github.com/M1N0RM1N3R/b5245ff2d0c1206308cd8d963733ed24)
-Running that command (plus `NIXPKGS_ALLOW_UNFREE=1` so it won't yell at me for one library ppy used) yields the same result as before. The only noticeable difference in the `runtime.log` is the timestamps:
-```console
-~ via 🐍 v3.10.12 
-nu ❯ NIXPKGS_ALLOW_UNFREE=1 __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia nix run nixpkgs/nixos-unstable#osu-lazer-bin --impure
-
-~ via 🐍 v3.10.12 took 6s 
-nu ❯ 
-```
-[1716835172.auth.log](https://github.com/NixOS/nixpkgs/files/15459124/1716835172.auth.log)
-[1716835172.network.log](https://github.com/NixOS/nixpkgs/files/15459125/1716835172.network.log)
-[1716835172.runtime.log](https://github.com/NixOS/nixpkgs/files/15459126/1716835172.runtime.log)
-
-> Also take a look at system76's docs
-
-I double-checked, and I am in the NVIDIA graphics mode. That, or this command is lying to my face:
-```console
-~ via 🐍 v3.10.12 took 6s 
-nu ❯ sudo system76-power graphics
-[sudo] password for ps: 
-nvidia
-```
-
-If y'all have any more questions, I'm mostly ears. (because if I were *all* ears, I wouldn't have any vital organs)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315167
+base-commit: 2c32ee395b21b9735d0c25490f080796e7d66abc

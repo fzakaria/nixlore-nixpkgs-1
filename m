@@ -1,19 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Kernel updates 2024-05-27 (incl 6.10-rc1)
-Date: Mon, 27 May 2024 15:52:53 +0000
-Message-ID: <315121.r2081205202@nixpkgs.nixlore.dev>
-In-Reply-To: <315121@nixpkgs.nixlore.dev>
-References: <315121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] firefoxpwa: 2.12.0 -> 2.12.1
+Date: Mon, 27 May 2024 15:53:29 +0000
+Message-ID: <315123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315121#pullrequestreview-2081205202
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315123
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #314738.
 
-Diff LGTM
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: K900 <K900@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315123
+base-commit: 0b1b49a45fe764c23f8d8bccef7bb2188d04fc2a

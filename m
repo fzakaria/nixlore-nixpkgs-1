@@ -1,199 +1,138 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] skypeforlinux: nixfmt
-Date: Mon, 27 May 2024 13:27:03 +0000
-Message-ID: <315088.patch.2acf70130e22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] skypeforlinux: 8.110.76.107 -> 8.119.0.201
+Date: Mon, 27 May 2024 13:27:04 +0000
+Message-ID: <315088.patch.2286bff4847d@nixpkgs.nixlore.dev>
 In-Reply-To: <315088@nixpkgs.nixlore.dev>
 References: <315088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315088/commits/2acf70130e22ec77cd5a3eea6bb294d80f9bd6d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315088/commits/2286bff4847d4be7f9f26dbd862d5809c5de3c18
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Skype is now distributed as a SNAP package
+https://answers.microsoft.com/en-us/skype/forum/all/skype-for-linux-updates/da864865-d9e9-4819-8a5d-8de8934dd312
 ---
- pkgs/by-name/sk/skypeforlinux/package.nix | 152 ++++++++++++++--------
- 1 file changed, 96 insertions(+), 56 deletions(-)
+ pkgs/by-name/sk/skypeforlinux/package.nix | 65 ++++++++++++-----------
+ 1 file changed, 35 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
-index ea3f0b672939..612afb2f3f7e 100644
+index 612afb2f3f7e..698f03392d8e 100644
 --- a/pkgs/by-name/sk/skypeforlinux/package.nix
 +++ b/pkgs/by-name/sk/skypeforlinux/package.nix
-@@ -1,7 +1,41 @@
--{ lib, stdenv, fetchurl, dpkg
--, alsa-lib, atk, cairo, cups, curl, dbus, expat, fontconfig, freetype, gdk-pixbuf, glib, glibc, gnome-keyring
--, gtk3, libappindicator-gtk3, libnotify, libpulseaudio, libsecret, libv4l, nspr, nss, pango, systemd, wrapGAppsHook3, xorg
--, at-spi2-atk, libuuid, at-spi2-core, libdrm, mesa, libxkbcommon, libxshmfence }:
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  dpkg,
-+  alsa-lib,
-+  atk,
-+  cairo,
-+  cups,
-+  curl,
-+  dbus,
-+  expat,
-+  fontconfig,
-+  freetype,
-+  gdk-pixbuf,
-+  glib,
-+  glibc,
-+  gnome-keyring,
-+  gtk3,
-+  libappindicator-gtk3,
-+  libnotify,
-+  libpulseaudio,
-+  libsecret,
-+  libv4l,
-+  nspr,
-+  nss,
-+  pango,
-+  systemd,
-+  wrapGAppsHook3,
-+  xorg,
-+  at-spi2-atk,
-+  libuuid,
-+  at-spi2-core,
-+  libdrm,
-+  mesa,
-+  libxkbcommon,
-+  libxshmfence,
-+}:
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  dpkg,
++  squashfsTools,
+   alsa-lib,
+   atk,
+   cairo,
+@@ -41,7 +41,8 @@ let
  
- let
- 
-@@ -9,56 +43,58 @@ let
+   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
    # source of the latter disappears much faster.
-   version = "8.110.76.107";
+-  version = "8.110.76.107";
++  version = "8.119.0.201";
++  revision = "348";
  
--  rpath = lib.makeLibraryPath [
--    alsa-lib
--    atk
--    at-spi2-atk
--    at-spi2-core
--    cairo
--    cups
--    curl
--    dbus
--    expat
--    fontconfig
--    freetype
--    glib
--    glibc
--    libsecret
--    libuuid
--
--    gdk-pixbuf
--    gtk3
--    libappindicator-gtk3
--
--    gnome-keyring
--
--    libnotify
--    libpulseaudio
--    nspr
--    nss
--    pango
--    stdenv.cc.cc
--    systemd
--
--    libv4l
--    libdrm
--    mesa
--    libxkbcommon
--    libxshmfence
--    xorg.libxkbfile
--    xorg.libX11
--    xorg.libXcomposite
--    xorg.libXcursor
--    xorg.libXdamage
--    xorg.libXext
--    xorg.libXfixes
--    xorg.libXi
--    xorg.libXrandr
--    xorg.libXrender
--    xorg.libXtst
--    xorg.libXScrnSaver
--    xorg.libxcb
--  ] + ":${stdenv.cc.cc.lib}/lib64";
-+  rpath =
-+    lib.makeLibraryPath [
-+      alsa-lib
-+      atk
-+      at-spi2-atk
-+      at-spi2-core
-+      cairo
-+      cups
-+      curl
-+      dbus
-+      expat
-+      fontconfig
-+      freetype
-+      glib
-+      glibc
-+      libsecret
-+      libuuid
-+
-+      gdk-pixbuf
-+      gtk3
-+      libappindicator-gtk3
-+
-+      gnome-keyring
-+
-+      libnotify
-+      libpulseaudio
-+      nspr
-+      nss
-+      pango
-+      stdenv.cc.cc
-+      systemd
-+
-+      libv4l
-+      libdrm
-+      mesa
-+      libxkbcommon
-+      libxshmfence
-+      xorg.libxkbfile
-+      xorg.libX11
-+      xorg.libXcomposite
-+      xorg.libXcursor
-+      xorg.libXdamage
-+      xorg.libXext
-+      xorg.libXfixes
-+      xorg.libXi
-+      xorg.libXrandr
-+      xorg.libXrender
-+      xorg.libXtst
-+      xorg.libXScrnSaver
-+      xorg.libxcb
-+    ]
-+    + ":${stdenv.cc.cc.lib}/lib64";
- 
+   rpath =
+     lib.makeLibraryPath [
+@@ -99,12 +100,9 @@ let
    src =
      if stdenv.hostPlatform.system == "x86_64-linux" then
-@@ -73,7 +109,8 @@ let
+       fetchurl {
+-        urls = [
+-          "https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb"
+-          "https://mirror.cs.uchicago.edu/skype/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb"
+-          "https://web.archive.org/web/https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb"
+-        ];
+-        sha256 = "sha256-ocXhISwEtwzPd1dOPjgIj5UQ/8sqq2gUtmZ8KZBAxKM=";
++        name = "skypeforlinux-${version}-${revision}.snap";
++        url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
++        hash = "sha512-sHbLmpF+5qaKTUArHceqv91NJxNpflQE2ojO9sepQBhXacn66hluC7cGb7toQnteYKUsx00TBYs2Ugk/BkT0uA==";
+       }
      else
        throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
- 
--in stdenv.mkDerivation {
-+in
-+stdenv.mkDerivation {
+@@ -112,7 +110,7 @@ let
+ in
+ stdenv.mkDerivation {
    pname = "skypeforlinux";
-   inherit version;
+-  inherit version;
++  inherit version revision;
  
-@@ -122,7 +159,10 @@ in stdenv.mkDerivation {
+   system = "x86_64-linux";
+ 
+@@ -123,20 +121,27 @@ stdenv.mkDerivation {
+     glib # For setup hook populating GSETTINGS_SCHEMA_PATH
+   ];
+ 
+-  buildInputs = [ dpkg ];
++  buildInputs = [ squashfsTools ];
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    unsquashfs "$src" /meta/{'gui/*.desktop',snap.yaml} \
++        /usr/share/{doc/skypeforlinux,'icons/hicolor/*/apps/skypeforlinux.png',kservices5,pixmaps,skypeforlinux}
++    sourceRoot=squashfs-root
++
++    runHook postUnpack
++  '';
+ 
+-  dontUnpack = true;
+   installPhase = ''
+-    mkdir -p $out
+-    dpkg -x $src $out
+-    cp -av $out/usr/* $out
+-    rm -rf $out/opt $out/usr
+-    rm $out/bin/skypeforlinux
++    runHook preInstall
+ 
+-    ln -s "$out/share/skypeforlinux/skypeforlinux" "$out/bin/skypeforlinux"
++    mkdir -p "$out/bin"
++    mv meta/gui usr/share/applications
++    mv meta/snap.yaml usr/share "$out"
++    ln -s "$out/share/skypeforlinux/skypeforlinux" "$out/bin"
+ 
+-    # Otherwise it looks "suspicious"
+-    chmod -R g-w $out
++    runHook postInstall
+   '';
+ 
+   postFixup = ''
+@@ -146,20 +151,20 @@ stdenv.mkDerivation {
+     done
+ 
+     # Fix the desktop link
+-    substituteInPlace $out/share/applications/skypeforlinux.desktop \
+-      --replace /usr/bin/ ""
+-    substituteInPlace $out/share/applications/skypeforlinux-share.desktop \
+-      --replace /usr/bin/ ""
+-    substituteInPlace $out/share/kservices5/ServiceMenus/skypeforlinux.desktop \
+-      --replace /usr/bin/ ""
++    substituteInPlace "$out/share/applications/"*.desktop \
++      --replace-fail 'Exec=skype ' 'Exec=skypeforlinux ' \
++      --replace-fail 'Icon=''${SNAP}/meta/gui/skypeforlinux.png' 'Icon=skypeforlinux'
++    substituteInPlace "$out/share/kservices5/ServiceMenus/skypeforlinux.desktop" \
++      --replace-fail 'Exec=/usr/bin/skypeforlinux ' 'Exec=skypeforlinux '
+   '';
+ 
+-  meta = with lib; {
+-    description = "Linux client for skype";
++  meta = {
++    description = "Linux client for Skype";
      homepage = "https://www.skype.com";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
--    maintainers = with maintainers; [ panaeon jraygauthier ];
-+    maintainers = with maintainers; [
-+      panaeon
-+      jraygauthier
-+    ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "skypeforlinux";
-   };
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [
++    changelog = "https://support.microsoft.com/en-us/skype/what-s-new-in-skype-for-windows-mac-linux-and-web-d32f674c-abb3-40a5-a0b7-ee269ca60831";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
+       panaeon
+       jraygauthier
+     ];

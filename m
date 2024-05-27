@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] srcOnly: reflink if possible and preserve attributes
-Date: Mon, 27 May 2024 10:19:16 +0000
-Message-ID: <314935.c2133158514@nixpkgs.nixlore.dev>
-In-Reply-To: <314935@nixpkgs.nixlore.dev>
-References: <314935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repart-image: remove --map-root-user flag from unshare
+Date: Mon, 27 May 2024 10:22:55 +0000
+Message-ID: <314890.c2133164843@nixpkgs.nixlore.dev>
+In-Reply-To: <314890@nixpkgs.nixlore.dev>
+References: <314890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314935#issuecomment-2133158514
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314890#issuecomment-2133164843
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reflinking seems safe. But couldn’t -p introduce build errors (if it has an effect)? I am uncertain when cp does not preserve mode, but could -p theoretically drop or introduce an executable flag which was expected before?
+@ofborg test appliance-repart-image

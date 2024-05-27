@@ -1,29 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shoutrrr: init at 0.8.0
-Date: Mon, 27 May 2024 09:10:53 +0000
-Message-ID: <315038.rc1615750855@nixpkgs.nixlore.dev>
-In-Reply-To: <315038.patch.d5a3e9d2df8c@nixpkgs.nixlore.dev>
-References: <315038@nixpkgs.nixlore.dev> <315038.patch.d5a3e9d2df8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildDotnetModule: allow fetching nuget dependencies at compile time
+Date: Mon, 27 May 2024 09:11:10 +0000
+Message-ID: <314990.rc1615751200@nixpkgs.nixlore.dev>
+In-Reply-To: <314990.patch.02e7e1c80cfe@nixpkgs.nixlore.dev>
+References: <314990@nixpkgs.nixlore.dev> <314990.patch.02e7e1c80cfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315038#discussion_r1615750855
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314990#discussion_r1615751200
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/shoutrrr/default.nix b/pkgs/applications/misc/shoutrrr/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.nix b/pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +buildGoModule rec {
-> +  pname = "shoutrrr";
-> +  version = "0.8.0";
+> +    echo "Installed lockfile to: $out"
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "containrrr";
-> +    repo = "shoutrrr";
-> +    rev = "v${version}";
+> +    runHook postInstall
+> +  '';
+> +
+> +  # This is the last phase that runs before we error out about the hash being wrong
+> +  postFixup = lib.optionalString (nugetSha256 == null) ''
+> +    echo "Please set nugetSha256 to the hash below!"
 
-```suggestion
-    rev = "refs/tags/v${version}";
-```
+New things should ideally only support hash

@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espflash: 3.0.0 -> 3.1.0
-Date: Mon, 27 May 2024 10:37:32 +0000
-Message-ID: <315052.r2080617622@nixpkgs.nixlore.dev>
-In-Reply-To: <315052@nixpkgs.nixlore.dev>
-References: <315052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zconfig: 4.0 -> 4.1
+Date: Mon, 27 May 2024 10:40:46 +0000
+Message-ID: <314864.c2133196405@nixpkgs.nixlore.dev>
+In-Reply-To: <314864@nixpkgs.nixlore.dev>
+References: <314864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315052#pullrequestreview-2080617622
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314864#issuecomment-2133196405
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+For me the `grype` dependency of `sbomnix` fails to build on master x86 NixOS. It's also broken on hydra.

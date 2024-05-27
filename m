@@ -1,15 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: 0.7.1 -> 0.7.2
-Date: Mon, 27 May 2024 13:13:24 +0000
-Message-ID: <314874.c2133460797@nixpkgs.nixlore.dev>
-In-Reply-To: <314874@nixpkgs.nixlore.dev>
-References: <314874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hyprlock, nixos/hypridle: init module
+Date: Mon, 27 May 2024 13:15:49 +0000
+Message-ID: <315040.r2080906486@nixpkgs.nixlore.dev>
+In-Reply-To: <315040@nixpkgs.nixlore.dev>
+References: <315040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314874#issuecomment-2133460797
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315040#pullrequestreview-2080906486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pointing this out!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

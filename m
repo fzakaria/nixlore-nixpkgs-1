@@ -1,34 +1,19 @@
-From: "Jerry" <42114389+JerrySM64@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_lqx: 6.8.10-lqx1 -> 6.8.11-lqx1
-Date: Mon, 27 May 2024 15:51:38 +0000
-Message-ID: <315122.patch.b0f847dac27a@nixpkgs.nixlore.dev>
-In-Reply-To: <315122@nixpkgs.nixlore.dev>
-References: <315122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernel updates 2024-05-27 (incl 6.10-rc1)
+Date: Mon, 27 May 2024 15:52:53 +0000
+Message-ID: <315121.r2081205202@nixpkgs.nixlore.dev>
+In-Reply-To: <315121@nixpkgs.nixlore.dev>
+References: <315121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315122/commits/b0f847dac27abb6e661487968ae1306e50c326fa
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315121#pullrequestreview-2081205202
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index e0f51860e152..89c776e611e5 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -11,9 +11,9 @@ let
-   };
-   # ./update-zen.py lqx
-   lqxVariant = {
--    version = "6.8.10"; #lqx
-+    version = "6.8.11"; #lqx
-     suffix = "lqx1"; #lqx
--    sha256 = "1j1n3r497wfdpichp38wqcg7sps3nymchdx41i7gq5nlnfwk290q"; #lqx
-+    sha256 = "1dj4znir4wp6jqs680dcxn8z6p02d518993rmrx54ch04jyy5brj"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+Diff LGTM
+
+Reviewed-by: K900 <K900@users.noreply.github.com>

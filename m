@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: apply patches to fix libblockdev
-Date: Mon, 27 May 2024 10:18:48 +0000
-Message-ID: <315051.c2133157673@nixpkgs.nixlore.dev>
-In-Reply-To: <315051@nixpkgs.nixlore.dev>
-References: <315051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.05] srcOnly: reflink if possible and preserve attributes
+Date: Mon, 27 May 2024 10:19:16 +0000
+Message-ID: <314935.c2133158514@nixpkgs.nixlore.dev>
+In-Reply-To: <314935@nixpkgs.nixlore.dev>
+References: <314935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315051#issuecomment-2133157673
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314935#issuecomment-2133158514
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libblockdev
+The reflinking seems safe. But couldn’t -p introduce build errors (if it has an effect)? I am uncertain when cp does not preserve mode, but could -p theoretically drop or introduce an executable flag which was expected before?

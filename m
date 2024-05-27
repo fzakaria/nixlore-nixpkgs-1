@@ -1,17 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Andreas02-dev" <Andreas02-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/qemu-vm: add opengl hardware acceleration option
-Date: Wed, 22 May 2024 11:21:08 +0000
-Message-ID: <279009.c2124550817@nixpkgs.nixlore.dev>
-In-Reply-To: <279009@nixpkgs.nixlore.dev>
-References: <279009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
+Date: Mon, 27 May 2024 06:35:07 +0000
+Message-ID: <278704.c2132741874@nixpkgs.nixlore.dev>
+In-Reply-To: <278704@nixpkgs.nixlore.dev>
+References: <278704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009#issuecomment-2124550817
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#issuecomment-2132741874
+X-GitHub-Login: Andreas02-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With respect to this PR, I think it's fine if non-NixOS users are unable to interactively run NixOS tests for the few tests that rely on OpenGL.
-
-It would be better if the test simply turned OpenGL off instead of hard failing, though.
+What is needed to complete this work, aside from the merge conflicts?
+I'd love to see this added to the Nextcloud module.

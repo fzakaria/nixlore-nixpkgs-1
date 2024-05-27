@@ -1,53 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gitea,nixos/gitea:_add_SuperSandro2000_as_maintaine?= =?utf-8?q?r,_remove_inactive=E2=80=A6?=
-Date: Mon, 27 May 2024 20:57:17 +0000
-Message-ID: <315189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea,nixos/gitea: add SuperSandro2000 as maintainer, remove inactive maintainers, unify maintainers
+Date: Mon, 27 May 2024 20:57:18 +0000
+Message-ID: <315189.patch.73c11de70179@nixpkgs.nixlore.dev>
+In-Reply-To: <315189@nixpkgs.nixlore.dev>
+References: <315189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315189/commits/73c11de70179fbd770944ae9802ddc2f1e479f4d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… maintainers, unify maintainers
-
-## Description of changes
-
-For the last months @ma27 and me basically already maintained gitea, so we might as well write that into code.
-
-fyi @srhb @pyrox0 @disassembler @kolaente
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitea.nix                  | 2 +-
+ pkgs/applications/version-management/gitea/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315189
-base-commit: 2835951f07de5e44a4ab051a748ab169c63b4a9a
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index a8526688b074..d43250c88268 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -722,5 +722,5 @@ in
+       timerConfig.OnCalendar = cfg.dump.interval;
+     };
+   };
+-  meta.maintainers = with lib.maintainers; [ srhb ma27 pyrox0 ];
++  meta.maintainers = with lib.maintainers; [ ma27 techknowlogick SuperSandro2000 ];
+ }
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 4b2105fda93c..f9ce3a3ee451 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -86,7 +86,7 @@ buildGoModule rec {
+     description = "Git with a cup of tea";
+     homepage = "https://gitea.io";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ disassembler kolaente ma27 techknowlogick ];
++    maintainers = with maintainers; [ ma27 techknowlogick SuperSandro2000 ];
+     broken = stdenv.isDarwin;
+     mainProgram = "gitea";
+   };

@@ -1,60 +1,48 @@
-From: "Jonas Meurer" <jmpunkt@outlook.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] fricas: 1.3.9 -> 1.3.10
-Date: Mon, 27 May 2024 11:30:21 +0000
-Message-ID: <315062.patch.a87d8c240a77@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] apptainer: 1.3.1 -> 1.3.2
+Date: Mon, 27 May 2024 11:30:22 +0000
+Message-ID: <315062.patch.402b1d8c8bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/a87d8c240a7770bad092f855a697752c11f916c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/402b1d8c8bfc34fdeb9b0151fa0b67523c20f9f8
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous builds refused to build due to memory exhaustion. This was
-already fixed by upstream in 759272d834538c54d69d3dbb9f31a2b1e51cf9a8.
-
-(cherry picked from commit 4a2bbf27a8f68e08fbfb7333214decba4bdc7745)
+Changelog: https://github.com/apptainer/apptainer/releases/tag/v1.3.2
+(cherry picked from commit 315b8a0466244c43a901a41799622de7f42b7a85)
 ---
- .../science/math/fricas/default.nix           | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/math/fricas/default.nix b/pkgs/applications/science/math/fricas/default.nix
-index 355238ace15c..41dc9d66b8a7 100644
---- a/pkgs/applications/science/math/fricas/default.nix
-+++ b/pkgs/applications/science/math/fricas/default.nix
-@@ -1,20 +1,27 @@
--{ lib, stdenv, fetchurl, sbcl, libX11, libXpm, libICE, libSM, libXt, libXau, libXdmcp }:
-+{ lib, stdenv, fetchFromGitHub, sbcl, libX11, libXpm, libICE, libSM, libXt, libXau, libXdmcp }:
+diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+index 8711ab197fa7..eca8c914e6aa 100644
+--- a/pkgs/applications/virtualization/singularity/packages.nix
++++ b/pkgs/applications/virtualization/singularity/packages.nix
+@@ -9,20 +9,20 @@ let
+     callPackage
+       (import ./generic.nix rec {
+         pname = "apptainer";
+-        version = "1.3.1";
++        version = "1.3.2";
+         projectName = "apptainer";
  
- stdenv.mkDerivation rec {
-   pname = "fricas";
--  version = "1.3.9";
-+  version = "1.3.10";
+         src = fetchFromGitHub {
+           owner = "apptainer";
+           repo = "apptainer";
+           rev = "refs/tags/v${version}";
+-          hash = "sha256-XhJecINx8jC6pRzIoM4nC6Aunj40xL8EmYIA4UizfAY=";
++          hash = "sha256-NseigaPmRKDsBk8v7RpYf+uoEGvQHVnqOMO49kP0mQ8=";
+         };
  
--  src = fetchurl {
--    url = "mirror://sourceforge/fricas/fricas/${version}/fricas-${version}-full.tar.bz2";
--    sha256 = "sha256-5RPcffM0GN0l6r8IgHJlwdxwwp2y4kIdJ5M3JnGZCzc=";
-+  src = fetchFromGitHub {
-+    owner = "fricas";
-+    repo = "fricas";
-+    rev = version;
-+    sha256 = "sha256-T1xDndDnHq/hmhTWWO3Eu0733u8+C8sJMCF6pbLU2GI=";
-   };
+         # Update by running
+         # nix-prefetch -E "{ sha256 }: ((import ./. { }).apptainer.override { vendorHash = sha256; }).goModules"
+         # at the root directory of the Nixpkgs repository
+-        vendorHash = "sha256-MXW1U13uDRAx4tqZvqsuJvoD22nEL2gcxiGaa/6zwU0=";
++        vendorHash = "sha256-W853++SSvkAYYUczbl8vnoBQZnimUdsAEXp4MCkLPBU=";
  
-   buildInputs = [ sbcl libX11 libXpm libICE libSM libXt libXau libXdmcp ];
- 
-+  # Remove when updating to next version
-+  configurePhase = ''
-+    ./configure --prefix=$out --with-lisp='sbcl --dynamic-space-size 3072'
-+  '';
-+
-   dontStrip = true;
- 
-   meta = {
--    homepage = "https://fricas.sourceforge.net/";
-+    homepage = "https://fricas.github.io";
-     description = "An advanced computer algebra system";
-     license = lib.licenses.bsd3;
- 
+         extraDescription = " (previously known as Singularity)";
+         extraMeta.homepage = "https://apptainer.org";

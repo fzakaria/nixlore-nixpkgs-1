@@ -1,226 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.huggingface-hub: 0.23.1 -> 0.23.2
-Date: Mon, 27 May 2024 08:50:39 +0000
-Message-ID: <315033.c2132984891@nixpkgs.nixlore.dev>
-In-Reply-To: <315033@nixpkgs.nixlore.dev>
-References: <315033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lmstudio: 0.2.22 -> 0.2.24
+Date: Mon, 27 May 2024 08:51:19 +0000
+Message-ID: <314992.c2132986236@nixpkgs.nixlore.dev>
+In-Reply-To: <314992@nixpkgs.nixlore.dev>
+References: <314992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315033#issuecomment-2132984891
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314992#issuecomment-2132986236
+X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315033` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We are very close!
 
-  32 packages marked as broken and skipped:
+Please do squash the 3 separate Commits [lmstudio: 0.2.22 -> 0.2.24](https://github.com/NixOS/nixpkgs/pull/314992/commits/c502cbd0e883e138f5a0d347c44d01e8ada28679), [lmstudio: 0.2.22 -> 0.2.24](https://github.com/NixOS/nixpkgs/pull/314992/commits/7383fdc95014d71555c4922625086c7b7deda1c8), [lmstudio: 0.2.22 -> 0.2.24](https://github.com/NixOS/nixpkgs/pull/314992/commits/84f31b95858289970ff9a539b23f13135242b848) into a single one. You may and should do these changes in a single commit, because they wouldn't work isolated.
 
-- khoj
-- khoj.dist
-- private-gpt
-- private-gpt.dist
-- python311Packages.chromadb
-- python311Packages.chromadb.dist
-- python311Packages.farm-haystack
-- python311Packages.farm-haystack.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python312Packages.argos-translate-files
-- python312Packages.argos-translate-files.dist
-- python312Packages.argostranslate
-- python312Packages.argostranslate.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
-- python312Packages.ctranslate2
-- python312Packages.ctranslate2.dist
-- python312Packages.farm-haystack
-- python312Packages.farm-haystack.dist
-- python312Packages.faster-whisper
-- python312Packages.faster-whisper.dist
-- python312Packages.translatehtml
-- python312Packages.translatehtml.dist
-- tts
-- tts.dist
+Also ofborg catched one issue: <pre>error: undefined variable 'cig0'</pre>
 
-  16 packages failed to build:
+  you must add a commit first, to fix that
+maintainers: add cig0 <https://github.com/NixOS/nixpkgs/pull/310914/commits/f8c7960cf2fadb08749ec90f4bf30baaa188f7c1> should only add your handle to maintainers/maintainer-list.nix <https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix>. Be aware, that this list must be ordered alphabetically, or one of the checks will fail.
 
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.fastembed
-- python311Packages.fastembed.dist
-- python312Packages.fastembed
-- python312Packages.fastembed.dist
-- python312Packages.langchain
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
+---
 
-  154 packages built:
+> While cleaning up this mess, I noticed that the folks at LM Studio changed again the format of the download link for the Mac version, removing the revision identifier:
+>
+> From https://github.com/NixOS/nixpkgs/pull/310914/files#diff-5932e72431b8e295a889e7c4defdd8aa02221a7f1103665b696e3b344dea3fb9L13 to `https://releases.lmstudio.ai/mac/arm64/0.2.24/latest/LM-Studio-0.2.24-arm64.dmg`.
+>
+> We no longer need to add the new variable (until they change the URL again, I guess!).
 
-- libretranslate (python311Packages.libretranslate)
-- libretranslate.dist (python311Packages.libretranslate.dist)
-- open-interpreter (python311Packages.open-interpreter)
-- open-interpreter.dist (python311Packages.open-interpreter.dist)
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.anthropic
-- python311Packages.anthropic.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.cohere
-- python311Packages.cohere.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.datasets
-- python311Packages.datasets.dist
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
-- python311Packages.effdet
-- python311Packages.effdet.dist
-- python311Packages.evaluate
-- python311Packages.evaluate.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python311Packages.gradio.dist
-- python311Packages.huggingface-hub
-- python311Packages.huggingface-hub.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.litellm
-- python311Packages.litellm.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.manga-ocr
-- python311Packages.manga-ocr.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python311Packages.optimum
-- python311Packages.optimum.dist
-- python311Packages.outlines
-- python311Packages.outlines.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.speechbrain
-- python311Packages.speechbrain.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python311Packages.timm
-- python311Packages.timm.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python311Packages.tokenizers
-- python311Packages.tokenizers.dist
-- python311Packages.torchinfo
-- python311Packages.torchinfo.dist
-- python311Packages.transformers
-- python311Packages.transformers.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.accelerate
-- python312Packages.accelerate.dist
-- python312Packages.anthropic
-- python312Packages.anthropic.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.datasets
-- python312Packages.datasets.dist
-- python312Packages.diffusers
-- python312Packages.diffusers.dist
-- python312Packages.effdet
-- python312Packages.effdet.dist
-- python312Packages.evaluate
-- python312Packages.evaluate.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
-- python312Packages.huggingface-hub
-- python312Packages.huggingface-hub.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.litellm
-- python312Packages.litellm.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.open-interpreter
-- python312Packages.open-interpreter.dist
-- python312Packages.optimum
-- python312Packages.optimum.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.peft
-- python312Packages.peft.dist
-- python312Packages.sentence-transformers
-- python312Packages.sentence-transformers.dist
-- python312Packages.speechbrain
-- python312Packages.speechbrain.dist
-- python312Packages.stanza
-- python312Packages.stanza.dist
-- python312Packages.timm
-- python312Packages.timm.dist
-- python312Packages.tokenizers
-- python312Packages.tokenizers.dist
-- python312Packages.torchinfo
-- python312Packages.torchinfo.dist
-- python312Packages.transformers
-- python312Packages.transformers.dist
-- rclip
-- rclip.dist
-- shell-gpt
-- shell-gpt.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+As the `latest` in the URL does rub me a little wrong, I'll write to lmstudio again, just to be sure, that this link actually will last.

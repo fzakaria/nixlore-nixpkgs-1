@@ -1,15 +1,15 @@
-From: "lebensterben" <lebensterben@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into lunarvim-neovim-compat
-Date: Mon, 27 May 2024 20:37:08 +0000
-Message-ID: <315186.patch.dd9c42821bc4@nixpkgs.nixlore.dev>
-In-Reply-To: <315186@nixpkgs.nixlore.dev>
-References: <315186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] teleport_13: remove
+Date: Mon, 27 May 2024 20:37:35 +0000
+Message-ID: <315182.c2134025631@nixpkgs.nixlore.dev>
+In-Reply-To: <315182@nixpkgs.nixlore.dev>
+References: <315182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315186/commits/dd9c42821bc4e685843e8a8ad2f69818148fbf7c
-X-GitHub-Login: lebensterben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315182#issuecomment-2134025631
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dd9c42821bc4e685843e8a8ad2f69818148fbf7c is a merge and has no patch of its own.]
+So.. the other commits were backported but not this one?

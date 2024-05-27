@@ -1,61 +1,49 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: blueman: blueman-manager fails to activate via D-BUS
-Date: Mon, 27 May 2024 19:41:52 +0000
-Message-ID: <315173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawio: 24.4.0 -> 24.4.8
+Date: Mon, 27 May 2024 19:42:48 +0000
+Message-ID: <315174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315173
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315174
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Update drawio to the [latest version](https://github.com/jgraph/drawio-desktop/releases/tag/v24.4.8)
 
-blueman used to work out perfectly fine (though I miss the tray icon for some reason):
-```
-May 27 21:21:21 laptop blueman-applet[2232]: blueman-applet 21.21.21 ERROR    DBusProxies:62 activate  : Call to org.blueman.Manager failed
-May 27 21:21:21 laptop blueman-applet[2232]: Traceback (most recent call last):
-May 27 21:21:21 laptop blueman-applet[2232]:   File "/nix/store/3q6vwm5b9y5iqkm5wps7iw38h988aj50-blueman-2.4.1/lib/python3.11/site-packages/blueman/main/DBusProxies.py", line 57, in activate
-May 27 21:21:21 laptop blueman-applet[2232]:     self.call_sync("Activate", param, Gio.DBusCallFlags.NONE, -1, None)
-May 27 21:21:21 laptop blueman-applet[2232]: gi.repository.GLib.GError: g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.blueman.Manager was not provi>
-May 27 21:21:21 laptop .waybar-wrapped[2231]: [207B blob data]
-```
-### Steps To Reproduce
-Steps to reproduce the behavior: I've got this in my nixos configuration
-```
-  services.blueman-applet.enable = true;
-   hardware.bluetooth = {
-      enable = true;
-      powerOnBoot = true;
-      # hsphfpd.enable = false; # conflicts with pipewire
-    };
+## Description of changes
 
-```
-### Expected behavior
-Be able to use the tray icon to connect my headset.
+## Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-![image](https://github.com/NixOS/nixpkgs/assets/886074/280a0804-67ea-4000-a204-b1faebd94960)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### COntext
-I suspect it sopped working after the dbus backend switch but I haven't checked. I am not familiar enough with dbus to preoperly diagnose.
-
-### Notify maintainers
-@abbradar
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-nixos-unstable
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/315173
+GitHub: https://github.com/NixOS/nixpkgs/pull/315174
+base-commit: 21e8952429bef7bcddd3a1b3d653e243fed6aa2d

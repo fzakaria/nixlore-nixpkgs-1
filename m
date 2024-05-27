@@ -1,34 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] finamp: init at 0.9.8-beta
-Date: Mon, 27 May 2024 16:56:47 +0000
-Message-ID: <315139.rc1616268022@nixpkgs.nixlore.dev>
-In-Reply-To: <315139.patch.0888dbc7fbb7@nixpkgs.nixlore.dev>
-References: <315139@nixpkgs.nixlore.dev> <315139.patch.0888dbc7fbb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.4.43 -> 0.4.44
+Date: Mon, 27 May 2024 16:57:29 +0000
+Message-ID: <315124.c2133833080@nixpkgs.nixlore.dev>
+In-Reply-To: <315124@nixpkgs.nixlore.dev>
+References: <315124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315139#discussion_r1616268022
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315124#issuecomment-2133833080
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/finamp/package.nix b/pkgs/by-name/fi/finamp/package.nix
-> @@ -0,0 +1,69 @@
-> +{
-> +  lib,
-> +  flutter,
-> +  mpv,
-> +  patchelf,
-> +  fetchFromGitHub,
-> +  makeDesktopItem,
-> +}:
-
-```suggestion
-{ lib
-, flutter
-, mpv
-, patchelf
-, fetchFromGitHub
-, makeDesktopItem
-}:
-```
+@NixOS/nixpkgs-merge-bot merge

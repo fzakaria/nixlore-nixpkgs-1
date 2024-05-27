@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.oslo-log: 5.5.1 -> 6.0.0
-Date: Mon, 27 May 2024 17:59:48 +0000
-Message-ID: <315156.patch.471ad4440231@nixpkgs.nixlore.dev>
-In-Reply-To: <315156@nixpkgs.nixlore.dev>
-References: <315156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jwt-cli: 6.0.0 -> 6.1.0
+Date: Mon, 27 May 2024 18:00:33 +0000
+Message-ID: <315107.merged.1716832833@nixpkgs.nixlore.dev>
+In-Reply-To: <315107@nixpkgs.nixlore.dev>
+References: <315107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315156/commits/471ad4440231f511e62dbd39eabdb68c5de8120b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315107
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-log/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
-index 9f18906cb875..882131c7c60b 100644
---- a/pkgs/development/python-modules/oslo-log/default.nix
-+++ b/pkgs/development/python-modules/oslo-log/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-log";
--  version = "5.5.1";
-+  version = "6.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "oslo.log";
-     inherit version;
--    hash = "sha256-SEFIUSxdsqizXIPNmX6ZU3Vf2L+oqvbuDMjHrrdCkhA=";
-+    hash = "sha256-ifDW+iy6goH4m1CKf+Sb+5far1XFJ4GH1FowaZceaH8=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 2e28da99b570923b08f82d4dc87e266b15ac715d.

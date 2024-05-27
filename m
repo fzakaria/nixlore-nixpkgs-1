@@ -1,27 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
-Date: Mon, 27 May 2024 22:23:23 +0000
-Message-ID: <311198.rc1616415176@nixpkgs.nixlore.dev>
-In-Reply-To: <311198.rc1616411243@nixpkgs.nixlore.dev>
-References: <311198@nixpkgs.nixlore.dev> <311198.rc1616411243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smplayer: 23.12.0 -> 24.5.0
+Date: Mon, 27 May 2024 23:35:40 +0000
+Message-ID: <311466.c2134141369@nixpkgs.nixlore.dev>
+In-Reply-To: <311466@nixpkgs.nixlore.dev>
+References: <311466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1616415176
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311466#issuecomment-2134141369
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bsddb3/default.nix b/pkgs/development/python-modules/bsddb3/default.nix
-> @@ -21,12 +22,9 @@ buildPythonPackage rec {
-> [...]
-> -  doCheck = pythonOlder "3.12"; # distutils usage
-> -
-> -  checkPhase = ''
-> -    ${python.interpreter} test.py
-> -  '';
-> +  # See : https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1599257522
-> +  # More details here : https://www.jcea.es/programacion/pybsddb.htm
-> +  broken = pythonAtLeast "3.10";
-
-Or do you want to mark it as broken, but still let people use it if they allow broken packages?
+I don't see why you perform all these by-name and nixfmt migrations when doing so is not reccomended. It is a lot of review churn, and this will anyway be done in treewides where the revs are added to the `git blame` ignore list.

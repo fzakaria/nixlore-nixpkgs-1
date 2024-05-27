@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: Build standard terminfo dirs into static ncurses
-Date: Mon, 27 May 2024 06:09:53 +0000
-Message-ID: <311411.c2132711681@nixpkgs.nixlore.dev>
-In-Reply-To: <311411@nixpkgs.nixlore.dev>
-References: <311411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] python311Packages.torch: add patches for CVE-2024-31580, CVE-2024-31583 & CVE-2024-31584
+Date: Mon, 27 May 2024 11:22:10 +0000
+Message-ID: <311119.merged.1716808930@nixpkgs.nixlore.dev>
+In-Reply-To: <311119@nixpkgs.nixlore.dev>
+References: <311119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311411#issuecomment-2132711681
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311119
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @doronbehar I was statically linking against musl with `pkgsMusl`.
-
-Exactly what expression did you try to evaluate? Could you share it please?
+Merged into staging-23.11 as 941dee2263a4eabbb7d72730657f2ce464ada55a.

@@ -1,67 +1,54 @@
-From: "ASHGOLDOFFICIAL" <ASHGOLDOFFICIAL@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-gnome-theme: init at 131
-Date: Mon, 27 May 2024 18:40:34 +0000
-Message-ID: <314231.c2133926744@nixpkgs.nixlore.dev>
-In-Reply-To: <314231@nixpkgs.nixlore.dev>
-References: <314231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kube-state-metrics: init at 2.12.0
+Date: Mon, 27 May 2024 19:00:06 +0000
+Message-ID: <314208.r2081374200@nixpkgs.nixlore.dev>
+In-Reply-To: <314208@nixpkgs.nixlore.dev>
+References: <314208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314231#issuecomment-2133926744
-X-GitHub-Login: ASHGOLDOFFICIAL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208#pullrequestreview-2081374200
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, there's my work-in-progress home-manager module to simplify theme usage. I would like to add `preferences` option to set some theme-specific options in Firefox. Maybe some assertion to check if some needed preferences aren't enabled/disabled in some other place. I also in progress of testing use cases.
-```nix
-{ config, lib, pkgs, ... }:
+Changes requested.
 
-let
-  cfg = config.custom.firefox-gnome-theme;
-  firefox-gnome-theme = pkgs.callPackage ../firefox-gnome-theme.nix {};
-in {
-  options.custom.firefox-gnome-theme = {
-    enable = lib.mkEnableOption "a GNOME theme for Firefox";
-    profiles = lib.mkOption {
-      default = [];
-      description = "List of profile names for which to apply the theme.";
-      example = [ "default" ];
-      type = with lib.types; listOf str;
-    };
-    theme = lib.mkOption {
-      default = "default";
-      description = "Set the colors used in the theme.";
-      example = "maia";
-      type = lib.types.enum [ "default" "maia" ];
-    };
+Had another look and checked out the code - stdenv is unused, setting doCheck can be avoided by excludePackages so if they have non e2e-tests or decide to add some they will pop-up.
+
+```nix
+{
+  lib,
+  buildGoModule,
+  fetchFromGitHub,
+}:
+
+buildGoModule rec {
+  pname = "kube-state-metrics";
+
+  version = "2.12.0";
+  vendorHash = "sha256-A/oiFEWM3TOtk4V3xpehJ+5oKSyzYKZHVlp3wjykFRA=";
+
+  src = fetchFromGitHub {
+    owner = "kubernetes";
+    repo = "kube-state-metrics";
+    rev = "v${version}";
+    sha256 = "sha256-EBSlufgzT4zgxTO5B0/RHHJJ2GgtU3U9ypd1QjC3knE=";
   };
 
-  config = lib.mkIf cfg.enable {
-    programs.firefox.profiles = builtins.listToAttrs (map (name: {
-      name = name;
-      value = let
-        importColorchemes = theme:  lib.optionalString (theme != "default") ''
-          @import "${firefox-gnome-theme}/theme/colors/light-${theme}.css";
-          @import "${firefox-gnome-theme}/theme/colors/dark-${theme}.css";
-        '';
-      in {
-        settings = {
-          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-          "svg.context-properties.content.enabled" = true;
-          "browser.theme.dark-private-windows" = lib.mkDefault false;
-          "browser.uidensity" = lib.mkDefault 0;
-          "widget.gtk.rounded-bottom-corners.enabled" = lib.mkDefault true;
-        };
+  excludedPackages = [
+    "./tests/e2e"
+    "./tools"
+  ];
 
-        userChrome = lib.mkBefore (''
-          @import "${firefox-gnome-theme}/userChrome.css";
-        '' + importColorchemes cfg.theme);
-
-        userContent = lib.mkBefore (''
-          @import "${firefox-gnome-theme}/userContent.css";
-        '' + importColorchemes cfg.theme);
-      };
-    }) cfg.profiles);
+  meta = {
+    homepage = "https://github.com/kubernetes/kube-state-metrics";
+    description = "Add-on agent to generate and expose k8s cluster-level metrics";
+    license = lib.licenses.asl20;
+    maintainers = [ lib.maintainers.eskytthe ];
+    platforms = lib.platforms.unix;
   };
 }
 ```
+
+lastly I applied `nixfmt-rfc-style` on it 😃

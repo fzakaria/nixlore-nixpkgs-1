@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyprland: 2.3.2 -> 2.3.4
+Subject: [PATCH 0/1] [Backport release-24.05] pyprland: 2.3.2 -> 2.3.4
 Date: Mon, 27 May 2024 07:54:12 +0000
-Message-ID: <315019.c2132869180@nixpkgs.nixlore.dev>
-In-Reply-To: <315019@nixpkgs.nixlore.dev>
-References: <315019@nixpkgs.nixlore.dev>
+Message-ID: <315030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315019#issuecomment-2132869180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315030
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315030
+Bot-based backport to `release-24.05`, triggered by a label in #315019.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315030
+base-commit: 67a8b308bae9c26be660ccceff3e53a65e01afe1

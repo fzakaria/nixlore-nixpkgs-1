@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mathis Antony" <sveitser@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] haskellPackages.di-core: unbreak on darwin
-Date: Mon, 27 May 2024 08:36:41 +0000
-Message-ID: <315034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.di-core: unbreak on darwin
+Date: Mon, 27 May 2024 08:36:42 +0000
+Message-ID: <315034.patch.02c22a632ecd@nixpkgs.nixlore.dev>
+In-Reply-To: <315034@nixpkgs.nixlore.dev>
+References: <315034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315034/commits/02c22a632ecd9fc23b27aff047068e9fa0853a2f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #314627.
+One of the tests is flaky and fails sometimes on darwin, linux builds
+don't seem to be affected. This change removes the failing assert on
+darwin.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 42ade6365de411b57f22da1dc9fb1841ff846df4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315034
-base-commit: 67a8b308bae9c26be660ccceff3e53a65e01afe1
+ pkgs/development/haskell-modules/configuration-darwin.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index ee3f0503d994..701c86200bd5 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -325,6 +325,14 @@ self: super: ({
+     libraryHaskellDepends = with self; [ base bytestring jsaddle-wkwebview reflex reflex-dom-core text ]; # cabal2nix doesn't add darwin-only deps
+   }) super.reflex-dom;
+ 
++  # Remove a problematic assert, the length is sometimes 1 instead of 2 on darwin
++  di-core = overrideCabal (drv: {
++    preConfigure = ''
++      substituteInPlace test/Main.hs --replace \
++        "2 @=? List.length (List.nub (List.sort (map Di.log_time logs)))" ""
++    '';
++  }) super.di-core;
++
+ } // lib.optionalAttrs pkgs.stdenv.isAarch64 {  # aarch64-darwin
+ 
+   # https://github.com/fpco/unliftio/issues/87

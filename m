@@ -1,64 +1,75 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python311Packages.pystray: 0.19.2 -> 0.19.5
-Date: Mon, 27 May 2024 11:29:22 +0000
-Message-ID: <315062.patch.af4911fc9171@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.vnoise: init at 0.1.0
+Date: Mon, 27 May 2024 11:29:23 +0000
+Message-ID: <315062.patch.28550e4aaeef@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/af4911fc9171d67dbec0e7c063f81c62b167fcc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/28550e4aaeefecc8520c041a8a9e78fabed9226a
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53bbdc1a696582e03cf0bf1f9dd6de042451e53b)
+(cherry picked from commit a16d07db1d51e76f5fe8d918b050820e26f4fb93)
 ---
- .../python-modules/pystray/default.nix         | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ .../python-modules/vnoise/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vnoise/default.nix
 
-diff --git a/pkgs/development/python-modules/pystray/default.nix b/pkgs/development/python-modules/pystray/default.nix
-index 07cd05cad527..a448933fcc78 100644
---- a/pkgs/development/python-modules/pystray/default.nix
-+++ b/pkgs/development/python-modules/pystray/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pillow,
-   xlib,
-   six,
-@@ -15,19 +16,28 @@
- 
- buildPythonPackage rec {
-   pname = "pystray";
--  version = "0.19.2";
--  format = "pyproject";
-+  version = "0.19.5";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "moses-palmer";
-     repo = "pystray";
-     rev = "v${version}";
--    hash = "sha256-8B178MSe4ujlnGBmQhIu+BoAh1doP9V5cL0ermLQTvs=";
-+    hash = "sha256-CZhbaXwKFrRBEomzfFPMQdMkTOl5lbgI64etfDRiRu4=";
-   };
- 
-+  patches = [
-+    # fix test_menu_construct_from_none test case
-+    # https://github.com/moses-palmer/pystray/pull/133
-+    (fetchpatch {
-+      url = "https://github.com/moses-palmer/pystray/commit/813007e3034d950d93a2f3e5b029611c3c9c98ad.patch";
-+      hash = "sha256-m2LfZcWXSfgxb73dac21VDdMDVz3evzcCz5QjdnfM1U=";
-+    })
-+  ];
+diff --git a/pkgs/development/python-modules/vnoise/default.nix b/pkgs/development/python-modules/vnoise/default.nix
+new file mode 100644
+index 000000000000..02f917bc17ac
+--- /dev/null
++++ b/pkgs/development/python-modules/vnoise/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, numpy
++, pytestCheckHook
++, setuptools
++}:
 +
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "'sphinx >=1.3.1'" ""
-+      --replace-fail "'sphinx >=1.3.1'" ""
-   '';
++buildPythonPackage rec {
++  pname = "vnoise";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "plottertools";
++    repo = "vnoise";
++    rev = version;
++    hash = "sha256-nflAh3vj48wneM0wy/+M+XD6GC63KZEIFb1x4SS46YI=";
++  };
++
++  nativeBuildInputs = [ setuptools ];
++
++  propagatedBuildInputs = [ numpy ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "vnoise" ];
++
++  meta = with lib; {
++    description = "Vectorized, pure-Python Perlin noise library";
++    homepage = "https://github.com/plottertools/vnoise";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a126a71dffde..28c524cfd1de 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16700,6 +16700,8 @@ self: super: with self; {
  
-   nativeBuildInputs = [
+   vncdo = callPackage ../development/python-modules/vncdo { };
+ 
++  vnoise = callPackage ../development/python-modules/vnoise { };
++
+   vobject = callPackage ../development/python-modules/vobject { };
+ 
+   volatile = callPackage ../development/python-modules/volatile { };

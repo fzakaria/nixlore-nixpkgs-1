@@ -1,94 +1,119 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "mradalbert" <mradalbert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] nixos/hypridle: init
-Date: Mon, 27 May 2024 11:29:16 +0000
-Message-ID: <315062.patch.a3d94f81752e@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] vinegar: 1.7.3 -> 1.7.4; Add childwindow patch; pinned Wine to 9.2-staging (#315297)
+Date: Mon, 27 May 2024 11:29:17 +0000
+Message-ID: <315062.patch.70c240f72231@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/a3d94f81752ed5e3ab8f18a6bfed8a634805b626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/70c240f72231c084d490405755f7b2bcf5824893
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 353aa124467c324bb7f8293544683fae0770222f)
----
- nixos/modules/module-list.nix               |  1 +
- nixos/modules/programs/wayland/hyprlock.nix |  9 +------
- nixos/modules/services/wayland/hypridle.nix | 26 +++++++++++++++++++++
- 3 files changed, 28 insertions(+), 8 deletions(-)
- create mode 100644 nixos/modules/services/wayland/hypridle.nix
+This PR adds the following:
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a8edc16bcb69..3a59e1245505 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1326,6 +1326,7 @@
-   ./services/video/unifi-video.nix
-   ./services/video/v4l2-relayd.nix
-   ./services/wayland/cage.nix
-+  ./services/wayland/hypridle.nix
-   ./services/web-apps/akkoma.nix
-   ./services/web-apps/alps.nix
-   ./services/web-apps/anuko-time-tracker.nix
-diff --git a/nixos/modules/programs/wayland/hyprlock.nix b/nixos/modules/programs/wayland/hyprlock.nix
-index 9eecb6b9bb8e..6c60765e80cc 100644
---- a/nixos/modules/programs/wayland/hyprlock.nix
-+++ b/nixos/modules/programs/wayland/hyprlock.nix
-@@ -7,22 +7,15 @@ in
-   options.programs.hyprlock = {
-     enable = lib.mkEnableOption "hyprlock, Hyprland's GPU-accelerated screen locking utility";
-     package = lib.mkPackageOption pkgs "hyprlock" { };
--    hypridlePackage = lib.mkPackageOption pkgs "hypridle" { };
+- Updates the hash and version for vinegar
+- Adds the childwindow patch (from the vinegar flatpak)
+- Ping the WINE version to 9.2-staging (this is the version of WINE vinegar ships with in their flatpak)
+
+and with this, the nix package will be the same functionally as the official Flatpak.
+
+(cherry picked from commit 03eddf9906401be18a9d37a0ff8215629a8c7ea0)
+
+Co-authored-by: Liquidovski <109692107+liquidovski@users.noreply.github.com>
+---
+ pkgs/by-name/vi/vinegar/package.nix | 64 ++++++++++++++++++++---------
+ 1 file changed, 45 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+index 19dd30209443..f77d8127367b 100644
+--- a/pkgs/by-name/vi/vinegar/package.nix
++++ b/pkgs/by-name/vi/vinegar/package.nix
+@@ -10,40 +10,66 @@
+ , vulkan-headers
+ , wine64Packages
+ , fetchpatch
++, fetchFromGitLab
++, fetchurl
++,
+ }:
+ let
+-  # wine-staging doesn't support overrideAttrs for now
++  stagingPatch = fetchFromGitLab {
++    sha256 = "sha256-VQ4j4PuXRoXbCUZ16snVO+jRvuKD4Rjn14R7bhwdAco=";
++    domain = "gitlab.winehq.org";
++    owner = "wine";
++    repo = "wine-staging";
++    rev = "v9.2";
++  };
++
+   wine = wine64Packages.staging.overrideDerivation (oldAttrs: {
+-    patches =
+-      (oldAttrs.patches or [])
++    prePatch = ''
++      patchShebangs tools
++      cp -r ${stagingPatch}/patches ${stagingPatch}/staging .
++      chmod +w patches
++      patchShebangs ./patches/gitapply.sh
++      python3 ./staging/patchinstall.py --destdir="$PWD" --all
++    '';
++    patches = (oldAttrs.patches or [ ])
+       ++ [
+-        # upstream issue: https://bugs.winehq.org/show_bug.cgi?id=55604
+-        # Here are the currently applied patches for Roblox to run under WINE:
+-        (fetchpatch {
+-          name = "vinegar-wine-segregrevert.patch";
+-          url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/e24cb9dfa996bcfeaa46504c0375660fe271148d/patches/wine/segregrevert.patch";
+-          hash = "sha256-+3Nld81nG3GufI4jAF6yrWfkJmsSCOku39rx0Hov29c=";
+-        })
+-        (fetchpatch {
+-          name = "vinegar-wine-mouselock.patch";
+-          url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/e24cb9dfa996bcfeaa46504c0375660fe271148d/patches/wine/mouselock.patch";
+-          hash = "sha256-0AGA4AQbxTL5BGVbm072moav7xVA3zpotYqM8pcEDa4=";
+-        })
+-      ];
++      (fetchurl {
++        name = "childwindow.patch";
++        hash = "sha256-u3mDvlbhQnfh2tUKb8jNJA0tTcLIaKVLfY8ktJmeRns=";
++        url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/9f43ce33a691afb50562d95adfc6719a3b58ddb7/patches/wine/childwindow.patch";
++      })
++      (fetchpatch {
++        name = "mouselock.patch";
++        hash = "sha256-0AGA4AQbxTL5BGVbm072moav7xVA3zpotYqM8pcEDa4=";
++        url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/9f43ce33a691afb50562d95adfc6719a3b58ddb7/patches/wine/mouselock.patch";
++      })
++      (fetchpatch {
++        name = "segregrevert.patch";
++        hash = "sha256-+3Nld81nG3GufI4jAF6yrWfkJmsSCOku39rx0Hov29c=";
++        url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/9f43ce33a691afb50562d95adfc6719a3b58ddb7/patches/wine/segregrevert.patch";
++      })
++    ];
++    src = fetchFromGitLab rec {
++      sha256 = "sha256-GlPH34dr9aHx7xvlcbtDMn/wrY//DP58ilXjhQXgihQ=";
++      domain = "gitlab.winehq.org";
++      owner = "wine";
++      repo = "wine";
++      rev = "wine-9.2";
++    };
+   });
+ in
+ buildGoModule rec {
+   pname = "vinegar";
+-  version = "1.7.3";
++  version = "1.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "vinegarhq";
+     repo = "vinegar";
+     rev = "v${version}";
+-    hash = "sha256-aKL+4jw/uMbbvLRCBHstCTrcQ1PTYSCwMNgXTvSvMeY=";
++    hash = "sha256-4tkcrUzW8la5WiDtGUvvsRzFqZM1gqnWWAzXc82hirM=";
    };
  
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [
-       cfg.package
--      cfg.hypridlePackage
-     ];
+-  vendorHash = "sha256-OaMfWecOPQh6quXjYkZLyBDHZ9TINSA7Ue/Y0sz5ZYY=";
++  vendorHash = "sha256-pi9FjKYXH8cqTx2rTRCyT4+pOM5HnIKosEcmcpbuywQ=";
  
-     # Hyprlock needs Hypridle systemd service to be running to detect idle time
--    systemd.user.services.hypridle = {
--      description = "Hypridle idle daemon";
--      wantedBy = [ "graphical-session.target" ];
--      partOf = [ "graphical-session.target" ];
--      script = lib.getExe cfg.hypridlePackage;
--    };
-+    services.hypridle.enable = true;
- 
-     # Hyprlock needs PAM access to authenticate, else it fallbacks to su
-     security.pam.services.hyprlock = {};
-diff --git a/nixos/modules/services/wayland/hypridle.nix b/nixos/modules/services/wayland/hypridle.nix
-new file mode 100644
-index 000000000000..5442802df987
---- /dev/null
-+++ b/nixos/modules/services/wayland/hypridle.nix
-@@ -0,0 +1,26 @@
-+{ lib, pkgs, config, ... }:
-+
-+let
-+  cfg = config.services.hypridle;
-+in
-+{
-+  options.services.hypridle = {
-+    enable = lib.mkEnableOption "hypridle, Hyprland's idle daemon";
-+    package = lib.mkPackageOption pkgs "hypridle" { };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [
-+      cfg.package
-+    ];
-+
-+    systemd.user.services.hypridle = {
-+      description = "Hypridle idle daemon";
-+      wantedBy = [ "graphical-session.target" ];
-+      partOf = [ "graphical-session.target" ];
-+      script = lib.getExe cfg.package;
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ johnrtitor ];
-+}
+   nativeBuildInputs = [ pkg-config makeBinaryWrapper ];
+   buildInputs = [ libGL libxkbcommon xorg.libX11 xorg.libXcursor xorg.libXfixes wayland vulkan-headers wine ];

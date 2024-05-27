@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Podman is broken on unstable
-Date: Mon, 27 May 2024 06:48:45 +0000
-Message-ID: <314108.c2132760216@nixpkgs.nixlore.dev>
-In-Reply-To: <314108@nixpkgs.nixlore.dev>
-References: <314108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caligula: 0.4.6 -> 0.4.7
+Date: Mon, 27 May 2024 06:59:24 +0000
+Message-ID: <314316.merged.1716793164@nixpkgs.nixlore.dev>
+In-Reply-To: <314316@nixpkgs.nixlore.dev>
+References: <314316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314108#issuecomment-2132760216
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314316
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, this is a mistake. I lost a patch when upgrading dde-daemon, should fix in https://github.com/NixOS/nixpkgs/pull/315021
+Merged into master as 04d169abe583681884b1c733acc5b2552bc63efc.

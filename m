@@ -1,51 +1,76 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcompris: 4.0 -> 4.1 and minor cleanups
-Date: Mon, 27 May 2024 19:17:31 +0000
-Message-ID: <315166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcompris: 4.0 -> 4.1 and minor cleanups
+Date: Mon, 27 May 2024 19:17:32 +0000
+Message-ID: <315166.patch.555a2e74dc09@nixpkgs.nixlore.dev>
+In-Reply-To: <315166@nixpkgs.nixlore.dev>
+References: <315166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315166/commits/555a2e74dc0963006ed6fe679f02b038bea274d6
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream update plus some minor cleanups.
-
-Closes #313701
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/gcompris/default.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315166
-base-commit: 1febaefa05c7c9d1dbc8bf99e1d2753d21f25087
+diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
+index c6e16da0280c..c6bb2523e5c1 100644
+--- a/pkgs/games/gcompris/default.nix
++++ b/pkgs/games/gcompris/default.nix
+@@ -16,22 +16,24 @@
+ , qtsensors
+ , qttools
+ , qtxmlpatterns
++, extra-cmake-modules
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gcompris";
+-  version = "4.0";
++  version = "4.1";
+ 
+   src = fetchurl {
+-    url = "mirror://kde/stable/gcompris/qt/src/gcompris-qt-${version}.tar.xz";
+-    hash = "sha256-wcTqnK7ESv+jWHr5asedlkQ5rZV9iV4PLS8yQkvuDrY=";
++    url = "mirror://kde/stable/gcompris/qt/src/gcompris-qt-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Pz0cOyBfiexKHUsHXm18Zw2FKu7b7vVuwy4Vu4daBoU=";
+   };
+ 
+   cmakeFlags = [
+-    "-DQML_BOX2D_LIBRARY=${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.1"
++    (lib.cmakeFeature "QML_BOX2D_LIBRARY" "${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.1")
++    (lib.cmakeBool "BUILD_TESTING" (finalAttrs.doCheck or false))
+   ];
+ 
+-  nativeBuildInputs = [ cmake gettext ninja qttools wrapQtAppsHook ];
++  nativeBuildInputs = [ cmake extra-cmake-modules gettext ninja qttools wrapQtAppsHook ];
+ 
+   buildInputs = [
+     qmlbox2d
+@@ -51,13 +53,14 @@ stdenv.mkDerivation rec {
+   ]);
+ 
+   postInstall = ''
+-    install -Dm444 ../org.kde.gcompris.desktop     -t $out/share/applications
+     install -Dm444 ../org.kde.gcompris.appdata.xml -t $out/share/metainfo
+-    install -Dm444 ../images/256-apps-gcompris-qt.png $out/share/icons/hicolor/256x256/apps/gcompris-qt.png
+ 
+     qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+   '';
+ 
++  # we need a graphical environment for the tests
++  doCheck = false;
++
+   meta = with lib; {
+     description = "A high quality educational software suite, including a large number of activities for children aged 2 to 10";
+     homepage = "https://gcompris.net/";
+@@ -66,4 +69,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ guibou ];
+     platforms = platforms.linux;
+   };
+-}
++})

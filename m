@@ -1,54 +1,133 @@
-From: "Jonas Meurer" <jmpunkt@outlook.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.shiboken6: restore backwards compatibility with 6.6
-Date: Mon, 27 May 2024 11:28:58 +0000
-Message-ID: <315062.patch.c412b9730832@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python311Packages.pyside6: fix build with Qt 6.7.1
+Date: Mon, 27 May 2024 11:28:59 +0000
+Message-ID: <315062.patch.df694e9b1641@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/c412b9730832f4dda96993a28227c02d0d667f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/df694e9b1641d3fe210f21a4960a579dcf667348
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pyside 6.7.0 (more specific 5d05065b57f5e37c2229ff6a2d98d936c5c7f2bb)
-introduced a change which is partly backwards compatible. This patch
-allows packages (e.g. Cutter), which depend on the backwards
-compatibility, to build again.
+(Cherry-picked from 84020441635dd16ecd5b06a23f5d57949c1358ad)
 
-(cherry picked from commit 36e236ef49b09a2e019a30b8315f7b29c2af5f33)
+Fixes #313908
 ---
- .../development/python-modules/shiboken6/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../python-modules/pyside6/default.nix        |  6 ++
+ .../python-modules/pyside6/qt-6.7.1.patch     | 87 +++++++++++++++++++
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyside6/qt-6.7.1.patch
 
-diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-index 98ebbecd521d..5bf11c0a14a5 100644
---- a/pkgs/development/python-modules/shiboken6/default.nix
-+++ b/pkgs/development/python-modules/shiboken6/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchurl,
-+  fetchpatch,
-   llvmPackages,
-   python,
-   cmake,
-@@ -23,7 +24,16 @@ stdenv'.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
+index 5f5285cccfb2..0144c91bd3e9 100644
+--- a/pkgs/development/python-modules/pyside6/default.nix
++++ b/pkgs/development/python-modules/pyside6/default.nix
+@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
  
+   inherit (shiboken6) version src;
+ 
++  patches = [
++    # stripped down version of https://github.com/pyside/pyside-setup/commit/a0d68856d67ce6e178e3cfc2fccc236707e02fcd
++    # FIXME: remove in next release
++    ./qt-6.7.1.patch
++  ];
++
    sourceRoot = "pyside-setup-everywhere-src-${version}/sources/${pname}";
  
--  patches = [ ./fix-include-qt-headers.patch ];
-+  patches = [
-+    ./fix-include-qt-headers.patch
-+    # Remove this patch when updating to 6.8.0
-+    (fetchpatch {
-+      name = "backwards-compatibility-with-6.6.x.patch";
-+      url = "https://code.qt.io/cgit/pyside/pyside-setup.git/patch/?id=4f9a20e3635f4f0957e0774588b1d9156e88a572";
-+      hash = "sha256-B2jhLWopgaSF/rUXMZFPZArDUNojlBgn7kdVyQull+I=";
-+      stripLen = 2;
-+    })
-+  ];
- 
-   nativeBuildInputs = [
-     cmake
+   # FIXME: cmake/Macros/PySideModules.cmake supposes that all Qt frameworks on macOS
+diff --git a/pkgs/development/python-modules/pyside6/qt-6.7.1.patch b/pkgs/development/python-modules/pyside6/qt-6.7.1.patch
+new file mode 100644
+index 000000000000..8a5ece82d9ce
+--- /dev/null
++++ b/pkgs/development/python-modules/pyside6/qt-6.7.1.patch
+@@ -0,0 +1,87 @@
++--- a/PySide6/QtMultimedia/CMakeLists.txt
+++++ b/PySide6/QtMultimedia/CMakeLists.txt
++@@ -12,6 +12,7 @@ ${QtMultimedia_GEN_DIR}/qaudioinput_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qaudiooutput_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qaudiosink_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qaudiosource_wrapper.cpp
+++${QtMultimedia_GEN_DIR}/qaudio_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qcameraformat_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qcameradevice_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qcamera_wrapper.cpp
++@@ -28,7 +29,6 @@ ${QtMultimedia_GEN_DIR}/qmediatimerange_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qmediatimerange_interval_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qscreencapture_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qsoundeffect_wrapper.cpp
++-${QtMultimedia_GEN_DIR}/qtaudio_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qtvideo_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qvideoframe_wrapper.cpp
++ ${QtMultimedia_GEN_DIR}/qvideoframeformat_wrapper.cpp
++diff --git a/PySide6/QtMultimedia/typesystem_multimedia.xml b/PySide6/QtMultimedia/typesystem_multimedia.xml
++index dd58f41cc..d37eb15fd 100644
++--- a/PySide6/QtMultimedia/typesystem_multimedia.xml
+++++ b/PySide6/QtMultimedia/typesystem_multimedia.xml
++@@ -9,7 +9,7 @@
++     <load-typesystem name="QtGui/typesystem_gui.xml" generate="no"/>
++     <load-typesystem name="QtNetwork/typesystem_network.xml" generate="no"/>
++ 
++-    <namespace-type name="QtAudio">
+++    <namespace-type name="QAudio">
++         <enum-type name="Error"/>
++         <enum-type name="State"/>
++         <enum-type name="VolumeScale"/>
++@@ -65,9 +65,6 @@
++         </modify-argument>
++       </modify-function>
++       <modify-function signature="stop()" allow-thread="true"/>
++-      <!-- FIXME PYSIDE 7: Remove this (QT6_DECL_NEW_OVERLOAD_TAIL) -->
++-      <declare-function signature="state()const" return-type="QtAudio::State"/>
++-      <declare-function signature="error()const" return-type="QtAudio::Error"/>
++     </object-type>
++ 
++     <object-type name="QAudioSink">
++@@ -82,9 +79,6 @@
++         </modify-argument>
++       </modify-function>
++       <modify-function signature="stop()" allow-thread="true"/>
++-      <!-- FIXME PYSIDE 7: Remove this (QT6_DECL_NEW_OVERLOAD_TAIL) -->
++-      <declare-function signature="state()const" return-type="QtAudio::State"/>
++-      <declare-function signature="error()const" return-type="QtAudio::Error"/>
++     </object-type>
++ 
++     <object-type name="QCamera">
++diff --git a/PySide6/glue/qtmultimedia.cpp b/PySide6/glue/qtmultimedia.cpp
++index d193b1bd3..ac8434b97 100644
++--- a/PySide6/glue/qtmultimedia.cpp
+++++ b/PySide6/glue/qtmultimedia.cpp
++@@ -2,6 +2,7 @@
++ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
++ 
++ // @snippet qvideoframe-bits
+++#include "object.h"
++ %BEGIN_ALLOW_THREADS
++ %RETURN_TYPE %0 = %CPPSELF.%FUNCTION_NAME(%1);
++ %END_ALLOW_THREADS
++@@ -23,5 +24,5 @@ const auto size = %CPPSELF.byteCount();
++ 
++ // @snippet qtaudio-namespace-compatibility-alias
++ Py_INCREF(pyType);
++-PyModule_AddObject(module, "QAudio", reinterpret_cast<PyObject *>(pyType));
+++PyModule_AddObject(module, "QtAudio", reinterpret_cast<PyObject *>(pyType));
++ // @snippet qtaudio-namespace-compatibility-alias
++diff --git a/libpyside/signalmanager.cpp b/libpyside/signalmanager.cpp
++index 625e4a405..557f130e0 100644
++--- a/libpyside/signalmanager.cpp
+++++ b/libpyside/signalmanager.cpp
++@@ -813,11 +813,6 @@ static PyObject *parseArguments(const QMetaMethod &method, void **args)
++     for (qsizetype i = 0; i < argsSize; ++i) {
++         void *data = args[i+1];
++         auto param = paramTypes.at(i);
++-#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
++-        // Qt 6.7 renamed namespace "QAudio"->"QtAudio" except for signals
++-        if (param.startsWith("QAudio::"_ba))
++-            param.insert(1, 't');
++-#endif
++         Shiboken::Conversions::SpecificConverter converter(param.constData());
++         if (!converter) {
++             PyErr_SetString(PyExc_TypeError, msgCannotConvertParameter(method, i).constData());
++

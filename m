@@ -1,103 +1,102 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] grafana-image-renderer: 3.10.2 -> 3.10.5
-Date: Mon, 27 May 2024 11:29:06 +0000
-Message-ID: <315062.patch.5b8d763a7f33@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nextcloudPackages.richdocuments: init
+Date: Mon, 27 May 2024 11:29:07 +0000
+Message-ID: <315062.patch.fa6a8a9d0b20@nixpkgs.nixlore.dev>
 In-Reply-To: <315062@nixpkgs.nixlore.dev>
 References: <315062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/5b8d763a7f3372f763ce79eb319dfb73c2b2a2da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315062/commits/fa6a8a9d0b2036731b0a0e82894f8b3fde6a4d2f
 X-GitHub-Login: mradalbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLogs:
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v3.10.3
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v3.10.4
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v3.10.5
+This is the "Nextcloud Office" app that offers Collabora CODE integration.
 
-(cherry picked from commit 8dd0b1d0ab4d34615abd0fd3b6d8ce5ce5a42aa0)
+You still need Collabora CODE itself running somewhere but this is one step
+towards https://github.com/NixOS/nixpkgs/issues/218878.
+
+(cherry picked from commit 04445ac13756f849fe1a09410803388de4c18e31)
 ---
- .../monitoring/grafana-image-renderer/default.nix |  6 +++---
- .../grafana-image-renderer/package.json           | 15 ++++-----------
- 2 files changed, 7 insertions(+), 14 deletions(-)
+ pkgs/servers/nextcloud/packages/27.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/28.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/29.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/nextcloud-apps.json |  1 +
+ 4 files changed, 31 insertions(+)
 
-diff --git a/pkgs/servers/monitoring/grafana-image-renderer/default.nix b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-index 659387d52e0e..92d14466b00c 100644
---- a/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-+++ b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
-@@ -7,18 +7,18 @@
- 
- mkYarnPackage rec {
-   pname = "grafana-image-renderer";
--  version = "3.10.2";
-+  version = "3.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafana-image-renderer";
-     rev = "v${version}";
--    hash = "sha256-GL9uJV4/j3tcD9DMoBuO/59OsfG+njc2FH1Bt3VP7K8=";
-+    hash = "sha256-Ah78mapwGTD5mTPN7oKk8iwXpp2RMQ8nm0QX3/jTjKU=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = src + "/yarn.lock";
--    hash = "sha256-xgaaIY5Jy8JTSJVGHwPOYgh+fASSPiyoUcmLN516jic=";
-+    hash = "sha256-o8Bxc5KyoYMYJ6FwQ6PSi7A0LhU4VNuXh5xXbEXLb4Y=";
-   };
- 
-   packageJSON = ./package.json;
-diff --git a/pkgs/servers/monitoring/grafana-image-renderer/package.json b/pkgs/servers/monitoring/grafana-image-renderer/package.json
-index 0d81a12c1109..e7435c2ebdab 100644
---- a/pkgs/servers/monitoring/grafana-image-renderer/package.json
-+++ b/pkgs/servers/monitoring/grafana-image-renderer/package.json
-@@ -18,6 +18,7 @@
-     "build": "tsc",
-     "start": "node build/app.js server --config=dev.json",
-     "create-gcom-plugin-json": "ts-node scripts/createGcomPluginJson.ts ./scripts/tmp",
-+    "push-to-gcom": "sh ./scripts/push-to-gcom.sh",
-     "test-update": "cross-env UPDATE_GOLDEN=true jest",
-     "test": "sh ./scripts/run_tests.sh",
-     "test-ci": "jest",
-@@ -32,7 +33,6 @@
-     "dompurify": "^2.4.0",
-     "express": "^4.19.2",
-     "express-prom-bundle": "^6.5.0",
--    "google-protobuf": "3.21.0",
-     "jimp": "^0.22.10",
-     "jsdom": "20.0.0",
-     "lodash": "^4.17.21",
-@@ -51,7 +51,7 @@
-     "@grafana/eslint-config": "^6.0.0",
-     "@types/dompurify": "2.3.4",
-     "@types/express": "^4.17.14",
--    "@types/jest": "^29.5.7",
-+    "@types/jest": "^29.5.12",
-     "@types/jsdom": "20.0.0",
-     "@types/multer": "1.4.7",
-     "@types/node": "^18.7.18",
-@@ -62,20 +62,13 @@
-     "axios": "1.6.7",
-     "cross-env": "7.0.3",
-     "eslint": "8.23.1",
--    "eslint-config-prettier": "8.5.0",
--    "eslint-plugin-jsdoc": "^46.5.0",
--    "eslint-plugin-prettier": "4.2.1",
--    "eslint-plugin-react": "7.31.8",
--    "eslint-plugin-react-hooks": "4.6.0",
-     "fast-png": "^6.2.0",
--    "husky": "8.0.1",
-     "jest": "^29.7.0",
-     "jsonwebtoken": "^9.0.2",
-     "lint-staged": "13.0.3",
--    "pkg": "5.8.1",
-+    "pkg": "^5.8.1",
-     "prettier": "2.7.1",
--    "superagent": "^8.1.2",
--    "supertest": "^6.3.3",
-+    "supertest": "^7.0.0",
-     "ts-jest": "^29.1.1",
-     "ts-node": "10.9.1",
-     "tsc-watch": "5.0.3",
+diff --git a/pkgs/servers/nextcloud/packages/27.json b/pkgs/servers/nextcloud/packages/27.json
+index fe5317430d84..d33fd4331e7d 100644
+--- a/pkgs/servers/nextcloud/packages/27.json
++++ b/pkgs/servers/nextcloud/packages/27.json
+@@ -269,6 +269,16 @@
+       "agpl"
+     ]
+   },
++  "richdocuments": {
++    "sha256": "161v7gb0zg3anr3322ar2m3f6y0zf5cqrwfdsb04p6pqvfpsy9wh",
++    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.2.10/richdocuments-v8.2.10.tar.gz",
++    "version": "8.2.10",
++    "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
++    "homepage": "https://collaboraoffice.com/",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "spreed": {
+     "sha256": "0knzz84ky8w1dvxrl61p63zrmalzg6b4b8syf5hx9ympr4ngpaza",
+     "url": "https://github.com/nextcloud-releases/spreed/releases/download/v17.1.9/spreed-v17.1.9.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/28.json b/pkgs/servers/nextcloud/packages/28.json
+index c54ead8b244b..ec4a34f3c10f 100644
+--- a/pkgs/servers/nextcloud/packages/28.json
++++ b/pkgs/servers/nextcloud/packages/28.json
+@@ -239,6 +239,16 @@
+       "agpl"
+     ]
+   },
++  "richdocuments": {
++    "sha256": "1rpbzcxi6n656351rlx1gpg2nwz0z5i4107adls9fh1cdvj9vqs6",
++    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.3.7/richdocuments-v8.3.7.tar.gz",
++    "version": "8.3.7",
++    "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
++    "homepage": "https://collaboraoffice.com/",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "spreed": {
+     "sha256": "0mz6cb2janafday60dw7ga42c67lpqzjpw0gli6jj90pzcc4by72",
+     "url": "https://github.com/nextcloud-releases/spreed/releases/download/v18.0.8/spreed-v18.0.8.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
+index ecbd49f39bd1..03563eeea2b1 100644
+--- a/pkgs/servers/nextcloud/packages/29.json
++++ b/pkgs/servers/nextcloud/packages/29.json
+@@ -239,6 +239,16 @@
+       "agpl"
+     ]
+   },
++  "richdocuments": {
++    "sha256": "1gbgygb7ymsg7gjb29r3caglsrimcrk7yn4kka5f8swv9b1k0qx6",
++    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.4.2/richdocuments-v8.4.2.tar.gz",
++    "version": "8.4.2",
++    "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
++    "homepage": "https://collaboraoffice.com/",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "spreed": {
+     "sha256": "106y9mbnwga7pfhydrd8rjpcr89ir3fjrdn81xykyzqwrq29fxgs",
+     "url": "https://github.com/nextcloud-releases/spreed/releases/download/v19.0.1/spreed-v19.0.1.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+index b7a48a0baca7..3affc750f982 100644
+--- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
++++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+@@ -26,6 +26,7 @@
+ , "previewgenerator": "agpl3Plus"
+ , "qownnotesapi": "agpl3Plus"
+ , "registration": "agpl3Plus"
++, "richdocuments": "agpl3Only"
+ , "spreed": "agpl3Plus"
+ , "tasks": "agpl3Plus"
+ , "twofactor_nextcloud_notification": "agpl3Only"

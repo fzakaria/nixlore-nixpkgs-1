@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shoutrrr: init at 0.8.0
-Date: Mon, 27 May 2024 12:35:19 +0000
-Message-ID: <315038.c2133392378@nixpkgs.nixlore.dev>
-In-Reply-To: <315038@nixpkgs.nixlore.dev>
-References: <315038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update email address for Jeremy Baxter
+Date: Mon, 27 May 2024 12:51:20 +0000
+Message-ID: <315029.r2080859564@nixpkgs.nixlore.dev>
+In-Reply-To: <315029@nixpkgs.nixlore.dev>
+References: <315029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315038#issuecomment-2133392378
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315029#pullrequestreview-2080859564
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3992
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

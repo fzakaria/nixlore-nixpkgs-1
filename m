@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp-light: 2024.4.9 -> 2024.5.26
-Date: Mon, 27 May 2024 17:23:15 +0000
-Message-ID: <315145.patch.9583c807cc6b@nixpkgs.nixlore.dev>
-In-Reply-To: <315145@nixpkgs.nixlore.dev>
-References: <315145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polkit_gnome: move to pkgs/by-name, use finalAttrs
+Date: Mon, 27 May 2024 17:23:33 +0000
+Message-ID: <315057.c2133858531@nixpkgs.nixlore.dev>
+In-Reply-To: <315057@nixpkgs.nixlore.dev>
+References: <315057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315145/commits/9583c807cc6bee8d366e5b21f641f30de54c3fc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315057#issuecomment-2133858531
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`getExe` is simply designed for executables in `$out/bin` or `$bin/bin`:
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index 87326c453131..68e4ba31aa17 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -25,13 +25,13 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2024.4.9";
-+  version = "2024.5.26";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-fukFcrTTE7WCuZyJ5OzPd5tX/1TtwzGHPGs/unf6qLA=";
-+    hash = "sha256-rpvvYD+dp2EV+GN1BZjTr71gvNgII078KL45PX6DNps=";
-   };
- 
-   build-system = [
+https://github.com/NixOS/nixpkgs/blob/7acc08c9833e876447675f2a89e1a154e22fa6bc/lib/meta.nix#L185-L192
+
+Therefore, the same goes for `meta.mainProgram`:
+
+https://github.com/NixOS/nixpkgs/blob/51cd84ba57e5acde737d71919b1728fb309b1296/pkgs/README.md?plain=1#L385-L391
+
+These apply to executables that are meant to be run directly from a terminal, e.g. via `nix run`. I still disagree with restructuring the package just to shoehorn it into a format for using `getExe`, as this executable is not meant to be run in this way; the executable is designed to operate within a specific desktop environment (GNOME), and is simply an internal implementation detail. Rolling-your-own-DE (as in the case of using a WM) isn't the main usecase for this executable, so exposing it in `$out/bin` doesn't make sense IMO.

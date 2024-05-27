@@ -1,67 +1,64 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "jezcope" <jezcope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.equinox: fix equinox tests
-Date: Mon, 27 May 2024 14:33:12 +0000
-Message-ID: <315102.patch.a1e787b9ae23@nixpkgs.nixlore.dev>
-In-Reply-To: <315102@nixpkgs.nixlore.dev>
-References: <315102@nixpkgs.nixlore.dev>
+Subject: Direct firmware load for mediatek/BT_RAM_CODE_MT7961_1a_2_hdr.bin failed with error -2
+Date: Mon, 27 May 2024 14:38:09 +0000
+Message-ID: <315103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102/commits/a1e787b9ae2305826732525962ca1280fc62ce60
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315103
+X-GitHub-Login: jezcope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/patrick-kidger/equinox/pull/742
----
- .../python-modules/equinox/default.nix        | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+### Describe the bug
+As of Linux kernel 6.9.1 (as currently assigned to `linux_latest`), the kernel tries to load a 
 
-diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
-index d89a041be864..0e9cabdcf656 100644
---- a/pkgs/development/python-modules/equinox/default.nix
-+++ b/pkgs/development/python-modules/equinox/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-+  fetchpatch,
-   hatchling,
-   jax,
-   jaxlib,
-@@ -28,9 +29,18 @@ buildPythonPackage rec {
-     hash = "sha256-3OwHND1YEdg/SppqiB7pCdp6v+lYwTbtX07tmyEMWDo=";
-   };
- 
--  nativeBuildInputs = [ hatchling ];
-+  patches = [
-+    # TODO: remove when next release (0.11.5) is out
-+    (fetchpatch {
-+      name = "make-tests-pass-with-jaxtyping-0-2-30";
-+      url = "https://github.com/patrick-kidger/equinox/commit/cf942646cddffd32519d876c653d09e064bd66b8.patch";
-+      hash = "sha256-q/vbvLhqT4q+BK+q5sPVY5arzXCmH5LWxt4evAwywtM=";
-+    })
-+  ];
-+
-+  build-system = [ hatchling ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     jax
-     jaxlib
-     jaxtyping
-@@ -64,11 +74,11 @@ buildPythonPackage rec {
-     "test_backward_nan"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "JAX library based around a simple idea: represent parameterised functions (such as neural networks) as PyTrees";
-     changelog = "https://github.com/patrick-kidger/equinox/releases/tag/v${version}";
-     homepage = "https://github.com/patrick-kidger/equinox";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ GaetanLepage ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have a USB BT controller with mediatek MT7961
+2. Update to Linux kernel 9.6.1 (e.g. with `{ boot.kernelPackages = pkgs.linuxPackages_latest; }`
+3. Bluetooth does not work (no controller found) and journal shows:
+
+```
+May 27 14:59:40 gwydion kernel: bluetooth hci0: Direct firmware load for mediatek/BT_RAM_CODE_MT7961_1a_2_hdr.bin failed with error -2
+May 27 14:59:40 gwydion kernel: Bluetooth: hci0: Failed to load firmware file (-2)
+May 27 14:59:40 gwydion kernel: Bluetooth: hci0: Failed to set up firmware (-2)
+May 27 14:59:40 gwydion kernel: Bluetooth: hci0: HCI Enhanced Setup Synchronous Connection command is advertised, but not supported.
+```
+
+### Expected behavior
+Firmware loads and bluetooth functions correctly.
+
+### Additional context
+Problem is known upstream, reported in [218757 on Kernel.org Bugzilla](https://bugzilla.kernel.org/show_bug.cgi?id=218757) which gives a few workarounds. The cause is that the updated firmware is not yet available in `linux-firmware`. I have currently worked around it by reverting to a 6.8-series kernel, but symlinking the current firmware to the new name or manually downloading the updated firmware both seem to work.
+
+### Notify maintainers
+
+@TredwellGit @Ma27 @NeQuissimus @alyssais @thoughtpolice 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.10, NixOS, 24.11 (Vicuña), 24.11.20240524.bfb7a88`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.90.0-beta.1-lixpre20240506-b6799ab`
+ - channels(jez): `""`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/z71lmgd0ydfnax1b13zbrls5idf1y7ak-source`
+```
+
+_NB. this is while booting the working system (kernel 6.8.10)_
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315103

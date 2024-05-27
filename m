@@ -1,40 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2024.4.9 -> 2024.5.27
-Date: Mon, 27 May 2024 12:40:52 +0000
-Message-ID: <315076.patch.fe830d285588@nixpkgs.nixlore.dev>
-In-Reply-To: <315076@nixpkgs.nixlore.dev>
-References: <315076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.stone: enable on python 3.12
+Date: Mon, 27 May 2024 12:43:49 +0000
+Message-ID: <315073.c2133406826@nixpkgs.nixlore.dev>
+In-Reply-To: <315073@nixpkgs.nixlore.dev>
+References: <315073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315076/commits/fe830d2855880886327faf015771ab1e8a1cdc68
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315073#issuecomment-2133406826
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2024.05.26
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.05.27
----
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 315073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index 87326c453131..d4e1f6df6dc4 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -25,13 +25,13 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2024.4.9";
-+  version = "2024.5.27";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-fukFcrTTE7WCuZyJ5OzPd5tX/1TtwzGHPGs/unf6qLA=";
-+    hash = "sha256-NWbA3iQNDNPRwihc5lX3LKON/GGNY01GgYsA2J1SiL4=";
-   };
- 
-   build-system = [
+  24 packages built:
+
+- authentik
+- git-annex-remote-dbx
+- git-annex-remote-dbx.dist
+- maestral (python311Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python311Packages.maestral.dist)
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.dropbox
+- python311Packages.dropbox.dist
+- python311Packages.dropbox.doc
+- python311Packages.stone
+- python311Packages.stone.dist
+- python312Packages.django-storages
+- python312Packages.django-storages.dist
+- python312Packages.dropbox
+- python312Packages.dropbox.dist
+- python312Packages.dropbox.doc
+- python312Packages.maestral
+- python312Packages.maestral.dist
+- python312Packages.stone
+- python312Packages.stone.dist
+- tandoor-recipes

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki4deck: 1.7.0 -> 1.7.1
-Date: Mon, 27 May 2024 14:59:26 +0000
-Message-ID: <314995.merged.1716821966@nixpkgs.nixlore.dev>
-In-Reply-To: <314995@nixpkgs.nixlore.dev>
-References: <314995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micronaut: 4.4.2 -> 4.4.3
+Date: Mon, 27 May 2024 15:02:28 +0000
+Message-ID: <314993.r2081118058@nixpkgs.nixlore.dev>
+In-Reply-To: <314993@nixpkgs.nixlore.dev>
+References: <314993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314993#pullrequestreview-2081118058
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fd353eeff9c4a3d9c1e170cc3d57842249290eb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

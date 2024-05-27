@@ -1,20 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ax: disable tests
-Date: Mon, 27 May 2024 22:07:51 +0000
-Message-ID: <314710.c2134092597@nixpkgs.nixlore.dev>
-In-Reply-To: <314710@nixpkgs.nixlore.dev>
-References: <314710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xgboost: fix build with CUDA 12.4
+Date: Mon, 27 May 2024 22:12:35 +0000
+Message-ID: <314711.r2081497277@nixpkgs.nixlore.dev>
+In-Reply-To: <314711@nixpkgs.nixlore.dev>
+References: <314711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314710#issuecomment-2134092597
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314711#pullrequestreview-2081497277
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314710 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "7.5" ]; }'` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+The switch from `{...}@inputs: let ... in ...` to `{ ... }: let ... in let ... in` is arbitrary, one could just as well keep `@inputs` and a single let-in. Otherwise LGTM
 
-- python312Packages.ax
-- python312Packages.ax.dist
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>

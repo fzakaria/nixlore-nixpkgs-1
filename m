@@ -1,40 +1,70 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] testers.lycheeLinkCheck: Clarify test data
-Date: Mon, 27 May 2024 05:55:59 +0000
-Message-ID: <315017.patch.6a668b71eec7@nixpkgs.nixlore.dev>
-In-Reply-To: <315017@nixpkgs.nixlore.dev>
-References: <315017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make deep diff cli tool work
+Date: Mon, 27 May 2024 05:56:10 +0000
+Message-ID: <315018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315017/commits/6a668b71eec7d2f2dce76975fa316ea81de3b88c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315018
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5acbed79ee55233dfb4e803473783a85bdbb5666)
----
- pkgs/tools/networking/lychee/tests/fail.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/lychee/tests/fail.nix b/pkgs/tools/networking/lychee/tests/fail.nix
-index cd98dd383146..5a83814d3c44 100644
---- a/pkgs/tools/networking/lychee/tests/fail.nix
-+++ b/pkgs/tools/networking/lychee/tests/fail.nix
-@@ -3,7 +3,7 @@ let
-   sitePkg = runCommand "site" { } ''
-     dist=$out/dist
-     mkdir -p $dist
--    echo "<html><body><a href=\"https://example.com/foo.html#butwhere\">foo</a></body></html>" > $dist/index.html
-+    echo "<html><body><a href=\"https://example.com/foo.html#foos-missing-anchor\">foo</a></body></html>" > $dist/index.html
-     echo "<html><body><a href=\".\">index</a></body></html>" > $dist/foo.html
-   '';
- 
-@@ -16,6 +16,6 @@ let
- 
- in
-   runCommand "link-check-fail" { inherit failure; } ''
--    grep -F butwhere $failure/testBuildFailure.log >/dev/null
-+    grep -F foos-missing-anchor $failure/testBuildFailure.log >/dev/null
-     touch $out
-   ''
+Fix deepdiff `deep diff` command. Without this change, I get:
+```bash
+$ nix-build -A deepdiff && ./result/bin/deep diff a.json b.json
+Traceback (most recent call last):
+  File "/nix/store/ppg7vv8i1jh39czxnxb41yiymr2c6iia-python3.11-deepdiff-6.7.1/bin/.deep-wrapped", line 6, in <module>
+    from deepdiff.commands import cli
+  File "/nix/store/ppg7vv8i1jh39czxnxb41yiymr2c6iia-python3.11-deepdiff-6.7.1/lib/python3.11/site-packages/deepdiff/commands.py", line 1, in <module>
+    import click
+ModuleNotFoundError: No module named 'click'
+```
+With this change, the command works correctly:
+```bash
+$ nix-build -A deepdiff && ./result/bin/deep diff a.json b.json 
+/nix/store/x7d8rkghf04jfn6fwvdpwnjxfk9k87lx-python3.11-deepdiff-6.7.1
+{
+  "values_changed": {
+    "root['a']": {
+      "new_value": 2,
+      "old_value": 1
+    }
+  }
+}
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315018
+base-commit: 757873b3468a1d413d6776c7f2e83c41c340cb91

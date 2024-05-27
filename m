@@ -1,15 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord fails to start
-Date: Sun, 26 May 2024 20:19:19 +0000
-Message-ID: <303157.c2132385021@nixpkgs.nixlore.dev>
-In-Reply-To: <303157@nixpkgs.nixlore.dev>
-References: <303157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck2: unstable-2024-03-15 -> unstable-2024-04-01
+Date: Mon, 27 May 2024 16:29:47 +0000
+Message-ID: <303473.c2133804520@nixpkgs.nixlore.dev>
+In-Reply-To: <303473@nixpkgs.nixlore.dev>
+References: <303473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303157#issuecomment-2132385021
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303473#issuecomment-2133804520
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it works fine using X11 Plasma6, but after switching to Wayland I get this error, but disabling hardware accel fixed it for now, hope I can reactivate it later! (also doesnt work on the 555 driver)
+I apologize about missing this. My nixpkgs notifications can easily get overwhelmed (sigh, do I hate GH notifs.) Let's go ahead and merge #314732 which is more up to date. Ideally, the Ryan bot should be updating these at least once every two weeks, but I understand that it's got a lot of work to do...

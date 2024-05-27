@@ -1,60 +1,63 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gst_all_1.gst-plugins-bad: remove wayland packages if gst-plugins-base has wayland disabled
-Date: Mon, 27 May 2024 12:04:17 +0000
-Message-ID: <315067.patch.71c298427da8@nixpkgs.nixlore.dev>
-In-Reply-To: <315067@nixpkgs.nixlore.dev>
-References: <315067@nixpkgs.nixlore.dev>
+Subject: Build failure: python312Packages.astroquery
+Date: Mon, 27 May 2024 12:13:32 +0000
+Message-ID: <315068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315067/commits/71c298427da887bcf014f70cc410f480d6984edf
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315068
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e492aff4b23e27915771b4a979527020bbd59d2)
----
- pkgs/development/libraries/gstreamer/bad/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index b94769af76f4..8cc7bdc71a64 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -140,7 +140,7 @@ stdenv.mkDerivation rec {
-     gobject-introspection
-   ] ++ lib.optionals enableDocumentation [
-     hotdoc
--  ] ++ lib.optionals stdenv.isLinux [
-+  ] ++ lib.optionals (gst-plugins-base.waylandEnabled && stdenv.isLinux) [
-     wayland # for wayland-scanner
-   ];
- 
-@@ -211,7 +211,7 @@ stdenv.mkDerivation rec {
-     bluez
-   ] ++ lib.optionals microdnsSupport [
-     libmicrodns
--  ] ++ lib.optionals stdenv.isLinux [
-+  ] ++ lib.optionals (gst-plugins-base.waylandEnabled && stdenv.isLinux) [
-     libva # vaapi requires libva -> libdrm -> libpciaccess, which is Linux-only in nixpkgs
-     wayland
-     wayland-protocols
-@@ -305,6 +305,7 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals (!stdenv.isLinux) [
-     "-Ddoc=disabled" # needs gstcuda to be enabled which is Linux-only
-     "-Dnvcodec=disabled" # Linux-only
-+  ] ++ lib.optionals (!stdenv.isLinux || !gst-plugins-base.waylandEnabled) [
-     "-Dva=disabled" # see comment on `libva` in `buildInputs`
-   ] ++ lib.optionals (!stdenv.isLinux || !guiSupport) [
-     "-Ddirectfb=disabled"
-@@ -322,8 +323,8 @@ stdenv.mkDerivation rec {
-     "-Duvch264=disabled" # requires gudev
-     "-Dv4l2codecs=disabled" # requires gudev
-     "-Dladspa=disabled" # requires lrdf
--  ] ++ lib.optionals (!stdenv.isLinux || !stdenv.isx86_64) [
--    "-Dqsv=disabled" # Linux (and Windows) x86 only
-+  ] ++ lib.optionals (!stdenv.isLinux || !stdenv.isx86_64 || !gst-plugins-base.waylandEnabled) [
-+    "-Dqsv=disabled" # Linux (and Windows) x86 only, makes va required
-   ] ++ lib.optionals (!gst-plugins-base.glEnabled) [
-     "-Dgl=disabled"
-   ] ++ lib.optionals (!gst-plugins-base.waylandEnabled || !guiSupport) [
+Steps to reproduce the behavior:
+1.  `nix-build -I . -A python312Packages.astroquery`
+
+### Build log
+```
+Executing setuptoolsBuildPhase
+setup.py:14: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  if LooseVersion(setuptools.__version__) < '30.3':
+Traceback (most recent call last):
+  File "/private/tmp/nix-build-python3.12-astropy-helpers-4.0.1.drv-0/astropy-helpers-4.0.1/nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 22, in <module>
+    from astropy_helpers.version_helpers import generate_version_py  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/nix-build-python3.12-astropy-helpers-4.0.1.drv-0/astropy-helpers-4.0.1/astropy_helpers/version_helpers.py", line 34, in <module>
+    from .distutils_helpers import is_distutils_display_option
+  File "/private/tmp/nix-build-python3.12-astropy-helpers-4.0.1.drv-0/astropy-helpers-4.0.1/astropy_helpers/distutils_helpers.py", line 18, in <module>
+    from .utils import silence
+  File "/private/tmp/nix-build-python3.12-astropy-helpers-4.0.1.drv-0/astropy-helpers-4.0.1/astropy_helpers/utils.py", line 4, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'
+/nix/store/9kswmdwjwz05aawgcbxg9krsxq00rgih-stdenv-darwin/setup: line 1587: pop_var_context: head of shell_variables not a function context
+```
+### Notify maintainers
+
+@smaret
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.4.0, macOS 14.4.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.21.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315068

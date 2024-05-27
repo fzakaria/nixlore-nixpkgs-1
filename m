@@ -1,37 +1,27 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "k3yss" <k3yss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boehmgc: disable tests on aarch64-linux
-Date: Mon, 27 May 2024 07:04:50 +0000
-Message-ID: <315024.patch.6fce09a99e3e@nixpkgs.nixlore.dev>
-In-Reply-To: <315024@nixpkgs.nixlore.dev>
-References: <315024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bend: 0.2.9 -> 0.2.22, hvm: 2.0.12 -> 2.0.17
+Date: Mon, 27 May 2024 07:15:20 +0000
+Message-ID: <314965.rc1615581406@nixpkgs.nixlore.dev>
+In-Reply-To: <314965.patch.65ad68991298@nixpkgs.nixlore.dev>
+References: <314965@nixpkgs.nixlore.dev> <314965.patch.65ad68991298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315024/commits/6fce09a99e3eea4abe081ebef7892c1824ecca84
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314965#discussion_r1615581406
+X-GitHub-Login: k3yss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-double whammy!
+> diff --git a/pkgs/by-name/be/bend/package.nix b/pkgs/by-name/be/bend/package.nix
+> @@ -9,18 +8,16 @@
+> [...]
+>      rev = "refs/tags/${version}";
+> -    hash = "sha256-MEfB2SBJN7uEwfZGoEL7DQXsr1fccdZyGyzHtNv9wow=";
+> +    hash = "sha256-5qcj3KfgcB5tbVSJUSOVQDAhEpPE8SFoT0g9syHbFCA=";
+>    };
+>  
+> -  cargoHash = "sha256-+i+Y3MgCBVN3REmPwAjm2SiF9FJ0i05czmPKB8JtAFM=";
+> -
+> -  RUSTC_BOOTSTRAP = true;
 
-(cherry picked from commit 14c3b26610dcc86311393a2c0e3f01df048127fd)
----
- pkgs/by-name/bo/boehmgc/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
-index 213d0ec9e3e3..03192ad284f5 100644
---- a/pkgs/by-name/bo/boehmgc/package.nix
-+++ b/pkgs/by-name/bo/boehmgc/package.nix
-@@ -50,8 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "CFLAGS_EXTRA=-DNO_SOFT_VDB"
-     ];
- 
--  # `gctest` fails under emulation on aarch64-darwin
--  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
-+  # `gctest` fails under x86_64 emulation on aarch64-darwin
-+  # and also on aarch64-linux (qemu-user)
-+  doCheck = !((stdenv.isDarwin && stdenv.isx86_64) || (stdenv.isLinux && stdenv.isAarch64));
- 
-   enableParallelBuilding = true;
- 
+Is there a reason why we removed `RUSTC_BOOTSTRAP = true` ?  It is mentioned [here](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#using-community-maintained-rust-toolchains-using-community-maintained-rust-toolchains) we need it to use rust nightly.

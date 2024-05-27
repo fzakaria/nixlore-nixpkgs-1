@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-resty-openssl: add tests
-Date: Mon, 27 May 2024 09:41:23 +0000
-Message-ID: <311938.c2133086146@nixpkgs.nixlore.dev>
-In-Reply-To: <311938@nixpkgs.nixlore.dev>
-References: <311938@nixpkgs.nixlore.dev>
+Subject: Re: Disabled `users.mutableUsers` conflicts with mutable overlay-based `/etc`
+Date: Mon, 27 May 2024 10:11:00 +0000
+Message-ID: <311665.c2133142952@nixpkgs.nixlore.dev>
+In-Reply-To: <311665@nixpkgs.nixlore.dev>
+References: <311665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311938#issuecomment-2133086146
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311665#issuecomment-2133142952
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cant comment on the perl addition but other than that looks ok to me.
-
-EDIT: your commits should be named `perlPackages.Test-Nginx: init at 0.30` and the second one `luaPackages.lua-resty-openssl ...`
+This cannot be done with the current implementation.

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nile: 1.0.3-unstable-2024-05-10 -> 1.0.3-unstable-2024-05-25
-Date: Tue, 28 May 2024 19:16:56 +0000
-Message-ID: <315221.merged.1716923816@nixpkgs.nixlore.dev>
-In-Reply-To: <315221@nixpkgs.nixlore.dev>
-References: <315221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Llvm cleanup
+Date: Tue, 28 May 2024 19:28:55 +0000
+Message-ID: <315170.c2135963102@nixpkgs.nixlore.dev>
+In-Reply-To: <315170@nixpkgs.nixlore.dev>
+References: <315170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315221
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315170#issuecomment-2135963102
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed5001417af5823d5205fb0e7f2ce1976fda6c6d.
+Yeah that makes sense to me, @pwaller

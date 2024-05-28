@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [Backport release-23.11] level-zero: 1.15.1 -> 1.16.4, intel-graphics-compiler: 1.0.14828.8 -> 1.0.16238.4, intel-compute-runtime: 23.30.26918.20 -> 24.13.29138.7
-Date: Tue, 28 May 2024 09:12:16 +0000
-Message-ID: <306833.c2134721904@nixpkgs.nixlore.dev>
-In-Reply-To: <306833@nixpkgs.nixlore.dev>
-References: <306833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] junest: init at 7.4.8
+Date: Tue, 28 May 2024 09:58:41 +0000
+Message-ID: <306644.r2082310873@nixpkgs.nixlore.dev>
+In-Reply-To: <306644@nixpkgs.nixlore.dev>
+References: <306644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306833#issuecomment-2134721904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#pullrequestreview-2082310873
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really don't want to merge a potential breaking change so late into the release cycle. Can you just update to 24.05? 😅
+Approved.
+
+Result of `nixpkgs-review pr 306644` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- junest
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

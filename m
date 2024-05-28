@@ -1,27 +1,31 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: fix linking against libc++ with lld
-Date: Tue, 28 May 2024 15:47:20 +0000
-Message-ID: <315251.rc1617538824@nixpkgs.nixlore.dev>
-In-Reply-To: <315251.rc1616821553@nixpkgs.nixlore.dev>
-References: <315251@nixpkgs.nixlore.dev> <315251.rc1616821553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] freebsd: various improvements and new packages
+Date: Tue, 28 May 2024 16:04:13 +0000
+Message-ID: <315176.rc1617562036@nixpkgs.nixlore.dev>
+In-Reply-To: <315176.rc1616641811@nixpkgs.nixlore.dev>
+References: <315176@nixpkgs.nixlore.dev> <315176.rc1616641811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315251#discussion_r1617538824
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315176#discussion_r1617562036
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-> @@ -47,10 +47,15 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/locales.nix b/pkgs/os-specific/bsd/freebsd/pkgs/locales.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +    NIX_LDFLAGS = lib.optionalString (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") "--allow-shlib-undefined";
-> +  };
->  
-> -  # Tries to link test binaries binaries dynamically and fails
-> -  doCheck = !stdenv.hostPlatform.isStatic;
-> +  # static: Tries to link test binaries binaries dynamically and fails
-> +  # llvm: Tries linking with an undefined symbol and fails.
-> +  doCheck = !stdenv.hostPlatform.isStatic && !(stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17");
+> +  localedef,
+> +  allLocales ? true,
+> +  locales ? [ "en_US.UTF-8" ],
+> +}:
+> +let
+> +  build =
+> +    name: needsLocaledef:
+> +    mkDerivation {
 
-Alright, I'll give that a shot.
+This is without a doubt the most elegant way to tackle this build using the infrastructure we have set up for building packages out of the FreeBSD source tree. Each derivation is invoking a separate makefile in a separate directory and has a separate set of build inputs to ensure no cross-contamination.
+
+The alternative would be basically overriding buildPhase and installPhase to build and install with several makefiles.
+
+What is the downside of many small derivations, even if they're not user-facing?

@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webp-pixbuf-loader: fix cross-comilation
-Date: Tue, 28 May 2024 07:44:13 +0000
-Message-ID: <315119.rc1616753165@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 07:52:51 +0000
+Message-ID: <315119.rc1616765012@nixpkgs.nixlore.dev>
 In-Reply-To: <315119.rc1616360655@nixpkgs.nixlore.dev>
 References: <315119@nixpkgs.nixlore.dev> <315119.rc1616360655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315119#discussion_r1616753165
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315119#discussion_r1616765012
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,10 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    # gdk-pixbuf disables the thumbnailer in cross-builds.
 
-Hmm, [indeed](https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/fc37708313a5fc52083cf10c9326f3509d67701f). That makes little sense to me. The only thing that could be preventing thumbnailer from working is not generating the `loaders.cache` but we are creating that ourselves using emulator:
-
-https://github.com/NixOS/nixpkgs/blob/e6719289cdd68c290fa076a6409a2d89535ade5e/pkgs/development/libraries/gdk-pixbuf/default.nix#L123-L124
-
-But I would assume this will be issue in cross here as well, yet you are keeping the line above.
-
-Also, since we do install the `.thumbnailer` file unconditionally in this package, the thumbnailer will not be fully disabled – I believe it will just fail to be discovered at runtime.
+So what are your suggested next steps? I tried enabling the thumbnailer executable in their buildsystem but this will need a more complex patch inside their buildsystem since this executable also has dependencies on `loaders.cache`. So disabling the wrapper here seemed more straightforward to me.

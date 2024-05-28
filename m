@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] GNOME updates 2024-05-25
-Date: Tue, 28 May 2024 07:10:53 +0000
-Message-ID: <314678.c2134498485@nixpkgs.nixlore.dev>
-In-Reply-To: <314678@nixpkgs.nixlore.dev>
-References: <314678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ax: disable tests
+Date: Tue, 28 May 2024 08:38:24 +0000
+Message-ID: <314710.r2082129156@nixpkgs.nixlore.dev>
+In-Reply-To: <314710@nixpkgs.nixlore.dev>
+References: <314710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314678#issuecomment-2134498485
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314710#pullrequestreview-2082129156
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I was testing it with the following patch that I forgot to commit: https://github.com/NixOS/nixpkgs/pull/315273
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

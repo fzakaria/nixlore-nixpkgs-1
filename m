@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polychromatic: 0.8.0 -> 0.9.1
-Date: Mon, 27 May 2024 21:17:43 +0000
-Message-ID: <306509.c2134055263@nixpkgs.nixlore.dev>
-In-Reply-To: <306509@nixpkgs.nixlore.dev>
-References: <306509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw-wayland-minecraft: update to glfw 3.4
+Date: Tue, 28 May 2024 08:49:03 +0000
+Message-ID: <306264.c2134674933@nixpkgs.nixlore.dev>
+In-Reply-To: <306264@nixpkgs.nixlore.dev>
+References: <306264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306509#issuecomment-2134055263
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306264#issuecomment-2134674933
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3995
+Closing in favor of #310073

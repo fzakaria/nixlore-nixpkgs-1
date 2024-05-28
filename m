@@ -1,20 +1,32 @@
-From: "id3v1669" <id3v1669@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: unstable-2023-11-18 -> unstable-2024-05-21
-Date: Tue, 28 May 2024 00:51:13 +0000
-Message-ID: <315118.c2134182306@nixpkgs.nixlore.dev>
-In-Reply-To: <315118@nixpkgs.nixlore.dev>
-References: <315118@nixpkgs.nixlore.dev>
+Subject: Package request: Phanpy
+Date: Tue, 28 May 2024 00:52:04 +0000
+Message-ID: <315218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315118#issuecomment-2134182306
-X-GitHub-Login: id3v1669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315218
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> gpu-screen-recorder-gtk should also be updated at the same time to the latest version as it might not work correctly if it doesn't match the version of gpu-screen-recorder.
-> 
-> libxfixes should be added as a new dependency (for cursor capture when recording a single window on x11). Also would it be possible to add support for this as well? #275481 if cap_sys_admin+ep capability is added for gsr-kms-server then a popup asking for recording wont show up everytime you try to record on amd/intel or on wayland, which is useful for starting replay on system startup and it also makes it less annoying to use. cap_sys_nice+ep capability can also be added on gpu-screen-recorder binary which improves screen recording performance when the game you are recording is drops below the recording video fps target, especially when you record with constant framerate mode.
+**Project description**
 
-Done, added --suffix instead of prefix and added extra dependency.
-Regarding `gpu-screen-recorder-gtk`, [commit](https://github.com/NixOS/nixpkgs/compare/master...id3v1669:nixpkgs:gpu-screen-recorder-gtk) is ready and I'll create pr for it as soon as this one is merged.
+Phanpy is an alternative web client for Mastodon with an innovative and opinionated user interface. A public instance is available at [phanpy.social](https://phanpy.social/) but users may prefer to self-host for increased security and independence.
+
+**Metadata**
+
+* homepage URL: https://phanpy.social/
+* source URL: https://github.com/cheeaun/phanpy
+* license: MIT
+* platforms: static website built with Node.js
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315218

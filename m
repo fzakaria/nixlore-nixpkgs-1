@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-24.05] testers.lycheeLinkCheck: init
-Date: Tue, 28 May 2024 16:11:35 +0000
-Message-ID: <315017.merged.1716912695@nixpkgs.nixlore.dev>
-In-Reply-To: <315017@nixpkgs.nixlore.dev>
-References: <315017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarasa-gothic: 1.0.12 -> 1.0.13
+Date: Tue, 28 May 2024 16:45:47 +0000
+Message-ID: <314994.c2135701925@nixpkgs.nixlore.dev>
+In-Reply-To: <314994@nixpkgs.nixlore.dev>
+References: <314994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315017
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314994#issuecomment-2135701925
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 682b72ac26d87608a793c7dffb5976862f70bd63.
+Result of `nixpkgs-review pr 314994` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sarasa-gothic

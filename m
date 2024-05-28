@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocraft: 2.4 -> 3.0
-Date: Tue, 28 May 2024 16:28:59 +0000
-Message-ID: <312267.merged.1716913739@nixpkgs.nixlore.dev>
-In-Reply-To: <312267@nixpkgs.nixlore.dev>
-References: <312267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/sysctl: Harden default options
+Date: Tue, 28 May 2024 19:06:27 +0000
+Message-ID: <312056.r2083652937@nixpkgs.nixlore.dev>
+In-Reply-To: <312056@nixpkgs.nixlore.dev>
+References: <312056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312267
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312056#pullrequestreview-2083652937
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72a8da2b440e7db9b23af88c4507430b7ddc9070.
+Changes requested.
+
+Absolutely not. This is not something you rush through in one commit, every single change on here needs at least a rationale, analysis of potential side effects, and preferably extensive testing. "Prevents blah attack" is not enough.

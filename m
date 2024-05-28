@@ -1,17 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Laravel: init at 5.8.1
-Date: Tue, 28 May 2024 11:17:29 +0000
-Message-ID: <314548.r2082475244@nixpkgs.nixlore.dev>
-In-Reply-To: <314548@nixpkgs.nixlore.dev>
-References: <314548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evdevhook2: init at 1.0.2
+Date: Tue, 28 May 2024 11:18:37 +0000
+Message-ID: <314246.c2134966875@nixpkgs.nixlore.dev>
+In-Reply-To: <314246@nixpkgs.nixlore.dev>
+References: <314246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314548#pullrequestreview-2082475244
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314246#issuecomment-2134966875
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (You still need to install composer separately in order for this to work).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think that could be solved by wrapping the program. Tried it out by doing https://github.com/yayayayaka/nixpkgs/commit/0e5be5f1ac41d3225cfab827c8840148c45bac86 and seems to work.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3997

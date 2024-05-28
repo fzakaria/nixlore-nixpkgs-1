@@ -1,38 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] strace: 6.8 -> 6.9
-Date: Tue, 28 May 2024 07:25:52 +0000
-Message-ID: <315279.patch.7481b7298e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] raycast: 1.73.0 -> 1.74.0
+Date: Tue, 28 May 2024 07:25:53 +0000
+Message-ID: <315279.patch.8847096d0c9e@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/7481b7298e16c9377271b16c310383475a8b5f77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/8847096d0c9ec96e70e186aa65108024acae2ffc
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v6.9
-(cherry picked from commit c2bc33647f4c4b856ee28589322b7f913050f1f8)
+Changelog: https://www.raycast.com/changelog/1-74-0
+(cherry picked from commit 525339a9e4f87b21cb2e7f6e5579e5c5fce17204)
 ---
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
+ pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 3cae7fc017d4..e1cd72ea683a 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
+index b985668b21dc..da73099da861 100644
+--- a/pkgs/os-specific/darwin/raycast/default.nix
++++ b/pkgs/os-specific/darwin/raycast/default.nix
+@@ -10,12 +10,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "6.8";
-+  version = "6.9";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "raycast";
+-  version = "1.73.0";
++  version = "1.74.0";
  
    src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-umlQqWgkzfk6WE+gTwpzOJbSprxfCtn/5QXZtB6XAUk=";
-+    sha256 = "sha256-2hiemQqC48o6WkYxAS9+z9SJ2rRZhU2C2Mr2qGXBNWo=";
+     name = "Raycast.dmg";
+     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
+-    hash = "sha256-TiHFuU54+IDBrdIMSI397ysm8uOb2/oRhSyoy+5yzTw=";
++    hash = "sha256-aPpxPjEhy1uLekHMLyI18mlSozffMA+HB1OdqpULVnw=";
    };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   dontPatch = true;

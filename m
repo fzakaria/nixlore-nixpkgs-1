@@ -1,53 +1,127 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.cleanlab: 2.6.1 -> 2.6.5
-Date: Tue, 28 May 2024 12:29:37 +0000
-Message-ID: <315338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.cleanlab: 2.6.1 -> 2.6.5
+Date: Tue, 28 May 2024 12:29:38 +0000
+Message-ID: <315338.patch.343878138d62@nixpkgs.nixlore.dev>
+In-Reply-To: <315338@nixpkgs.nixlore.dev>
+References: <315338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315338/commits/343878138d6212f20b7a6c1572638f18e694a6dc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update and fix the `cleanlab` package.
+Diff: https://github.com/cleanlab/cleanlab/compare/refs/tags/v2.6.1...v2.6.5
 
 Changelog: https://github.com/cleanlab/cleanlab/releases/tag/v2.6.5
-
-cc @happysalada
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cleanlab/default.nix       | 47 ++++++++++---------
+ 1 file changed, 26 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315338
-base-commit: 6e23642ee69a92c460c06fb66b8e8b4241b8aa2c
+diff --git a/pkgs/development/python-modules/cleanlab/default.nix b/pkgs/development/python-modules/cleanlab/default.nix
+index e90989967b11..1d42c24609f8 100644
+--- a/pkgs/development/python-modules/cleanlab/default.nix
++++ b/pkgs/development/python-modules/cleanlab/default.nix
+@@ -3,42 +3,45 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonOlder,
++  numpy,
+   scikit-learn,
+   termcolor,
+   tqdm,
+   pandas,
+   setuptools,
+   # test dependencies
++  datasets,
++  fasttext,
++  hypothesis,
++  keras,
++  matplotlib,
+   pytestCheckHook,
+   pytest-lazy-fixture,
++  skorch,
+   tensorflow,
+   torch,
+-  datasets,
+   torchvision,
+-  keras,
+-  fasttext,
+-  hypothesis,
+   wget,
+-  matplotlib,
+-  skorch,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cleanlab";
+-  version = "2.6.1";
++  version = "2.6.5";
+   pyproject = true;
+-  disabled = pythonOlder "3.7";
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "cleanlab";
+-    repo = pname;
++    repo = "cleanlab";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-+uJtm/t6Ri25V/9N/2fcOgCOBaBy8PrsM/tO1uX7FEY=";
++    hash = "sha256-wehvGh27Ey1YK+eWTjT6jRwa7yqPpx3P0HUNePoljpw=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
++    numpy
+     scikit-learn
+     termcolor
+     tqdm
+@@ -53,18 +56,18 @@ buildPythonPackage rec {
+   doCheck = true;
+ 
+   nativeCheckInputs = [
++    datasets
++    fasttext
++    hypothesis
++    keras
++    matplotlib
+     pytestCheckHook
+     pytest-lazy-fixture
++    skorch
+     tensorflow
+     torch
+-    datasets
+     torchvision
+-    keras
+-    fasttext
+-    hypothesis
+     wget
+-    matplotlib
+-    skorch
+   ];
+ 
+   disabledTests = [
+@@ -77,13 +80,15 @@ buildPythonPackage rec {
+     "tests/test_dataset.py"
+     # Requires the datasets we just prevented from downloading
+     "tests/datalab/test_cleanvision_integration.py"
++    # Fails because of issues with the keras derivation
++    "tests/test_frameworks.py"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "The standard data-centric AI package for data quality and machine learning with messy, real-world data and labels.";
+     homepage = "https://github.com/cleanlab/cleanlab";
+     changelog = "https://github.com/cleanlab/cleanlab/releases/tag/v${version}";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ happysalada ];
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ happysalada ];
+   };
+ }

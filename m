@@ -1,41 +1,71 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_22/24]_vte:_0.76.1_=E2=86=92_0.76.2?=
+Subject: [PATCH 1/1] python312Packages.aioshutil: 1.3 -> 1.4
 Date: Tue, 28 May 2024 07:00:01 +0000
-Message-ID: <315267.patch.bcdb3b18b46c@nixpkgs.nixlore.dev>
-In-Reply-To: <315267@nixpkgs.nixlore.dev>
-References: <315267@nixpkgs.nixlore.dev>
+Message-ID: <315268.patch.2ce35db12491@nixpkgs.nixlore.dev>
+In-Reply-To: <315268@nixpkgs.nixlore.dev>
+References: <315268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315267/commits/bcdb3b18b46c2655fd2a6a60b7635e311ef375a8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315268/commits/2ce35db124918dc037b3911a94622577d3408eb8
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vte/-/compare/0.76.1...0.76.2
-(cherry picked from commit c989059161765aa4b9fe298a9b12696d08e93047)
+Diff: https://github.com/kumaraditya303/aioshutil/compare/refs/tags/v1.3...v1.4
 ---
- pkgs/development/libraries/vte/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aioshutil/default.nix      | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
-index 89af6e847a88..1d93b6e6adec 100644
---- a/pkgs/development/libraries/vte/default.nix
-+++ b/pkgs/development/libraries/vte/default.nix
-@@ -32,14 +32,14 @@
+diff --git a/pkgs/development/python-modules/aioshutil/default.nix b/pkgs/development/python-modules/aioshutil/default.nix
+index 599745e19180..1aeccdce9fe9 100644
+--- a/pkgs/development/python-modules/aioshutil/default.nix
++++ b/pkgs/development/python-modules/aioshutil/default.nix
+@@ -10,18 +10,23 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.76.1";
-+  version = "0.76.2";
+ buildPythonPackage rec {
+   pname = "aioshutil";
+-  version = "1.3";
+-  format = "pyproject";
++  version = "1.4";
++  pyproject = true;
  
-   outputs = [ "out" "dev" ]
-     ++ lib.optional (gtkVersion != null) "devdoc";
+   disabled = pythonOlder "3.7";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
--    hash = "sha256-CE6D73ZXdCaaSynfl8oi7cNDuaHYFDPTALjLLQh6HsI=";
-+    hash = "sha256-49xggtW9cPiq+qrSzfyvflHaa6AKkZsR3axu+gnHKEc=";
+   src = fetchFromGitHub {
+     owner = "kumaraditya303";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-XIGjiLjoyS/7vUDIyBPvHNMyHOBa0gsg/c/vGgrhZAg=";
++    repo = "aioshutil";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-OGxD7GusRcHpz7FdUpa/dJ6/jIAVexbTvXfouVw0C+I=";
    };
  
-   patches = [
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace-fail " --cov aioshutil --cov-report xml" ""
++  '';
++
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+   nativeCheckInputs = [
+@@ -29,17 +34,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace " --cov aioshutil --cov-report xml" ""
+-  '';
+-
+   pythonImportsCheck = [ "aioshutil" ];
+ 
+   meta = with lib; {
+     description = "Asynchronous version of function of shutil module";
+     homepage = "https://github.com/kumaraditya303/aioshutil";
+-    license = with licenses; [ bsd3 ];
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

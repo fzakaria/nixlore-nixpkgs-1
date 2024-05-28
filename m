@@ -1,19 +1,19 @@
-From: "sveitser" <sveitser@users.noreply.github.com>
+From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lua-resty-jwt: unbreak build
-Date: Tue, 28 May 2024 09:07:31 +0000
-Message-ID: <314863.c2134712346@nixpkgs.nixlore.dev>
-In-Reply-To: <314863@nixpkgs.nixlore.dev>
-References: <314863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lmstudio: 0.2.22 -> 0.2.24
+Date: Tue, 28 May 2024 09:07:51 +0000
+Message-ID: <314992.c2134713041@nixpkgs.nixlore.dev>
+In-Reply-To: <314992@nixpkgs.nixlore.dev>
+References: <314992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314863#issuecomment-2134712346
-X-GitHub-Login: sveitser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314992#issuecomment-2134713041
+X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got errors with GITHUB_TOKEN and `--proc 10` but it ran succesfully to completion with defaults: `nix run nixpkgs#luarocks-packages-updater`.
+> @eeedean merge not permitted (#305350): maintainers/maintainer-list.nix is not in pkgs/by-name/
 
-It seems to be possible to add a package without updating: `nix run nixpkgs#luarocks-packages-updater -- add jkeys089/lua-resty-hmac`
+fair enough 🙃
 
-Edit: no, this doesn't seem to generate the entry in `generated-packages.nix`.
+Guess, we must wait for someone with privileges

@@ -1,44 +1,36 @@
-From: "jcelerier" <jcelerier@users.noreply.github.com>
+From: =?utf-8?q?Jean-Micha=C3=ABl_Celerier?= <jeanmichael.celerier+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ossia-score: init at 3.2.3
-Date: Tue, 28 May 2024 17:21:38 +0000
-Message-ID: <315409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jcelerier
+Date: Tue, 28 May 2024 17:21:39 +0000
+Message-ID: <315409.patch.561a1df912a9@nixpkgs.nixlore.dev>
+In-Reply-To: <315409@nixpkgs.nixlore.dev>
+References: <315409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409/commits/561a1df912a96f59785491e939e0baf5741a24e9
 X-GitHub-Login: jcelerier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Continuing the PR https://github.com/NixOS/nixpkgs/pull/174802 which looks abandoned
-
-@magnetophon @minijackson @ctem @luzpaz
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+After discussion on nixpkgs-audio matrix channel (@minijackson)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315409
-base-commit: da06c32a5f5a6306a3865b524abbdabbc4553e58
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 58e31f454f06..f6f6c226f78d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9393,6 +9393,12 @@
+     github = "jceb";
+     githubId = 101593;
+   };
++  jcelerier = {
++    name = "Jean-Michaël Celerier";
++    email = "jeanmichael.celerier@gmail.com";
++    github = "jcelerier";
++    githubId = 2772730;
++  };
+   jchw = {
+     email = "johnwchadwick@gmail.com";
+     github = "jchv";

@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-05-28
-Date: Tue, 28 May 2024 09:33:24 +0000
-Message-ID: <315304.c2134764639@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 09:33:58 +0000
+Message-ID: <315304.c2134766003@nixpkgs.nixlore.dev>
 In-Reply-To: <315304@nixpkgs.nixlore.dev>
 References: <315304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315304#issuecomment-2134764639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315304#issuecomment-2134766003
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315304` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 315304` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   57 packages built:
 

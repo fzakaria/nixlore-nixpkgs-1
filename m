@@ -1,42 +1,83 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.dtk6core: fix build on 6.7.1
-Date: Tue, 28 May 2024 05:30:04 +0000
-Message-ID: <315253.patch.73660e935146@nixpkgs.nixlore.dev>
-In-Reply-To: <315253@nixpkgs.nixlore.dev>
-References: <315253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: fix evaluation failure when `fonts.packages` contains path
+Date: Tue, 28 May 2024 05:30:59 +0000
+Message-ID: <315149.c2134374297@nixpkgs.nixlore.dev>
+In-Reply-To: <315149@nixpkgs.nixlore.dev>
+References: <315149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315253/commits/73660e935146b6d3c3b47e1fddece132254c23a9
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315149#issuecomment-2134374297
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/library/dtk6core/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> A more correct method might be:
+>
+> 1. Change the type of `programs.steam.fontPackages` to `listOf path`, aligning to `fonts.packages`.
+> 2. `let` a new package `steamFonts`, which aggregates all paths in `fontPackages` and installs to `$out/share/fonts` (like `x11Fonts` in https://github.com/nixos/nixpkgs/blob/master/nixos/modules/config/fonts/fontdir.nix#L9-L21).
+> 3. `programs.steam.extraPackages = [ steamFonts ];`
+> 4. (optional) Rename `fonts.packages` to some other name like `fonts.directories`, and rename `programs.steam.fontPackages` to `programs.steam.fontDirectories` in a separate PR.
+> 5. (further) find a way to let Steam respect system Fontconfig configurations.
 
-diff --git a/pkgs/desktops/deepin/library/dtk6core/default.nix b/pkgs/desktops/deepin/library/dtk6core/default.nix
-index d86bebdea1d8..8acd1aa98686 100644
---- a/pkgs/desktops/deepin/library/dtk6core/default.nix
-+++ b/pkgs/desktops/deepin/library/dtk6core/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , pkg-config
- , doxygen
-@@ -27,6 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./fix-pkgconfig-path.patch
-     ./fix-pri-path.patch
-+    (fetchpatch {
-+      name = "fix-build-on-qt-6_7_1.patch";
-+      url = "https://github.com/linuxdeepin/dtkcore/commit/10bd3842bbde41fbc61c35b81d280075d053119b.patch";
-+      hash = "sha256-xZ3BhiMB6S5NJtPUEjtChCB9Jr1BI0mu7AMjyNMqt9w=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+I tested 1-3 on my machine with `nixos-unstable` and it works fine.
+<https://github.com/linyinfeng/dotfiles/blob/main/nixos/modules/programs/steam/fonts.nix>
+
+It is pretty simple.
+```nix
+let
+  ...
+  steamFontsDir = pkgs.symlinkJoin {
+    name = "steam-fonts-dir";
+    paths = cfg.fontPackages;
+  };
+  steamFonts = pkgs.runCommand "steam-fonts" { preferLocalBuild = true; } ''
+    mkdir -p "$out/share"
+    ln -s "${steamFontsDir}" "$out/share/fonts"
+  '';
+in
+{
+  options.programs.steam = {
+    ...
+    fontPackages = lib.mkOption {
+      type = lib.types.listOf lib.types.path;
+      ...
+    };
+    ...
+  };
+  ...
+  config = {
+    ...
+    programs.steam.extraPackages = [ steamFonts ];
+    ...
+  };
+}
+```
+The only problem is that the resulting "/usr/share/fonts" is somehow messy, but Fontconfig does not care and the fonts work in-game.
+```
+$ steam-run eza /usr/share/fonts --tree --level 3
+/usr/share/fonts
+├── lib
+│  └── X11
+│     └── fonts
+└── share
+   ├── doc
+   │  └── liberation-fonts-2.1.5
+   ├── fonts
+   │  ├── cantarell
+   │  ├── fonts.dir
+   │  ├── fonts.scale
+   │  ├── noto
+   │  ├── opentype
+   │  ├── truetype
+   │  ├── unifont.otb
+   │  ├── unifont.pcf.gz
+   │  ├── variable
+   │  ├── wqy-microhei.ttc
+   │  └── wqy-zenhei.ttc
+   └── metainfo
+      └── org.gnome.cantarell.metainfo.xml
+```
+![image](https://github.com/NixOS/nixpkgs/assets/11229748/2c17cebf-4ce6-456e-9076-475a9f4e488f)
+
+(RimWorld in Simplified Chinese)

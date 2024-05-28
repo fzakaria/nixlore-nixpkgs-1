@@ -1,47 +1,21 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apptainer: 1.3.1 -> 1.3.2
-Date: Tue, 28 May 2024 18:24:45 +0000
-Message-ID: <315423.patch.315b8a046624@nixpkgs.nixlore.dev>
-In-Reply-To: <315423@nixpkgs.nixlore.dev>
-References: <315423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ossia-score: init at 3.2.3
+Date: Tue, 28 May 2024 18:27:27 +0000
+Message-ID: <315409.c2135870579@nixpkgs.nixlore.dev>
+In-Reply-To: <315409@nixpkgs.nixlore.dev>
+References: <315409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315423/commits/315b8a0466244c43a901a41799622de7f42b7a85
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409#issuecomment-2135870579
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/apptainer/apptainer/releases/tag/v1.3.2
----
- pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Yeah sorry, haven't had the time to update my PR, so it's good if someone else picks it back up. Thanks a lot!
 
-diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index 8711ab197fa7..eca8c914e6aa 100644
---- a/pkgs/applications/virtualization/singularity/packages.nix
-+++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -9,20 +9,20 @@ let
-     callPackage
-       (import ./generic.nix rec {
-         pname = "apptainer";
--        version = "1.3.1";
-+        version = "1.3.2";
-         projectName = "apptainer";
- 
-         src = fetchFromGitHub {
-           owner = "apptainer";
-           repo = "apptainer";
-           rev = "refs/tags/v${version}";
--          hash = "sha256-XhJecINx8jC6pRzIoM4nC6Aunj40xL8EmYIA4UizfAY=";
-+          hash = "sha256-NseigaPmRKDsBk8v7RpYf+uoEGvQHVnqOMO49kP0mQ8=";
-         };
- 
-         # Update by running
-         # nix-prefetch -E "{ sha256 }: ((import ./. { }).apptainer.override { vendorHash = sha256; }).goModules"
-         # at the root directory of the Nixpkgs repository
--        vendorHash = "sha256-MXW1U13uDRAx4tqZvqsuJvoD22nEL2gcxiGaa/6zwU0=";
-+        vendorHash = "sha256-W853++SSvkAYYUczbl8vnoBQZnimUdsAEXp4MCkLPBU=";
- 
-         extraDescription = " (previously known as Singularity)";
-         extraMeta.homepage = "https://apptainer.org";
+Some notes:
+
+this PR depends on #277145 as it uses `lib.maintainers.jcelerier`, so this doesn't build currently.
+
+For the commit conventions, an package update should look like `$package: $oldversion -> $newversion`, but since it both adds the package and updates it in the same PR, I think it's best to squash both commits, with description: `ossia-score: init at 3.2.0`.

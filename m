@@ -1,15 +1,17 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to apply a overlay to my system, unsure if bug or unclear documentation.
-Date: Tue, 28 May 2024 10:03:25 +0000
-Message-ID: <315193.c2134828925@nixpkgs.nixlore.dev>
-In-Reply-To: <315193@nixpkgs.nixlore.dev>
-References: <315193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poptracker: 0.25.7 -> 0.26.1
+Date: Tue, 28 May 2024 10:04:24 +0000
+Message-ID: <315177.r2082323611@nixpkgs.nixlore.dev>
+In-Reply-To: <315177@nixpkgs.nixlore.dev>
+References: <315177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315193#issuecomment-2134828925
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315177#pullrequestreview-2082323611
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the complaint was about you setting a link to `https://github.com/NixOS/nixpkgs/issues/url`, then setting its markdown text content to `https://wiki.nixos.org/wiki/Overlays` (the latter is actually the correct wiki page, but not where that link goes if someone clicks it)
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

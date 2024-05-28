@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] algolia-cli: 1.6.9 -> 1.6.10
-Date: Tue, 28 May 2024 01:18:34 +0000
-Message-ID: <315223.patch.a527b89d0ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <315223@nixpkgs.nixlore.dev>
-References: <315223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: fix evaluation failure when `fonts.packages` contains path
+Date: Tue, 28 May 2024 01:19:14 +0000
+Message-ID: <315149.c2134196906@nixpkgs.nixlore.dev>
+In-Reply-To: <315149@nixpkgs.nixlore.dev>
+References: <315149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315223/commits/a527b89d0ec5f62a73b004b602e8aaa97b145cb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315149#issuecomment-2134196906
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/algolia-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+1. https://github.com/NixOS/nixpkgs/pull/244332 changes it from `fonts.fonts` to `fonts.packages` , which broken the semantics that it's not packages at all.
+2. It is mainly used as an rvalue in https://github.com/NixOS/nixpkgs/blob/fb460e0ba0054cd73258bddb2af9e6e6d111bee6/nixos/modules/config/fonts/fontconfig.nix#L54 , which do actually accept a path whatever it contains.
 
-diff --git a/pkgs/development/tools/algolia-cli/default.nix b/pkgs/development/tools/algolia-cli/default.nix
-index 1f2456b8cc61..91a78a78fdce 100644
---- a/pkgs/development/tools/algolia-cli/default.nix
-+++ b/pkgs/development/tools/algolia-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "algolia-cli";
--  version = "1.6.9";
-+  version = "1.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "algolia";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-I4aANk/FurYsT2e3YFxRgbfpl7nEXgBwNiQeA2LMdkw=";
-+    hash = "sha256-hYr2T3BLoBJzcVcINNVdnK3T0Hvs+zwsDkk9iE/csTY=";
-   };
- 
-   vendorHash = "sha256-cNuBTH7L2K4TgD0H9FZ9CjhE5AGXADaniGLD9Lhrtrk=";
+> Better fixes than my last proposal are to filter out non-package elements of fonts.packages or wrap them in packages. I think the former is good enough to be a default value and keeps the module simple.
+
+I don't know whether there is user really add a path that contains CJK fonts to `fonts.packages`, and expecting that Steam to work out-of-box.
+
+> Another direction is to change the type of fonts.packages to types.listOf types.package. This is a breaking change and needs more effect.
+
+I'd better to rename it back to sth. like `fonts.directories` with type `listOf path`
+
+Whatever, the most important thing now is to fix the broken evalution, then we could discuss how to solve the semantic inconsistency problem.
+
+I would prefer to change `steam.*Packages` 's type to `listOf path`, or symlinkJoin all pathes in `fonts.packages` into a package.

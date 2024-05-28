@@ -1,17 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zelda64recomp: init at 1.2.2
-Date: Mon, 27 May 2024 21:42:35 +0000
-Message-ID: <313013.r2081485120@nixpkgs.nixlore.dev>
-In-Reply-To: <313013@nixpkgs.nixlore.dev>
-References: <313013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celeste: fix build on darwin
+Date: Tue, 28 May 2024 10:43:02 +0000
+Message-ID: <312873.c2134904666@nixpkgs.nixlore.dev>
+In-Reply-To: <312873@nixpkgs.nixlore.dev>
+References: <312873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313013#pullrequestreview-2081485120
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312873#issuecomment-2134904666
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 312873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+  1 package built:
+
+- celeste

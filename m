@@ -1,39 +1,38 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] jrl-cmakemodules: unstable-2024-04-11 -> 0-unstable-2024-05-22
-Date: Tue, 28 May 2024 09:21:40 +0000
-Message-ID: <315303.patch.d2b6d1a0a5a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pinocchio: 2.7.1 -> 3.0.0
+Date: Tue, 28 May 2024 09:21:41 +0000
+Message-ID: <315303.patch.32a22d7f488b@nixpkgs.nixlore.dev>
 In-Reply-To: <315303@nixpkgs.nixlore.dev>
 References: <315303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315303/commits/d2b6d1a0a5a8a46c368688478994548e947f1b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315303/commits/32a22d7f488b840e546bf55f706ebc301751c858
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jr/jrl-cmakemodules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/pinocchio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jr/jrl-cmakemodules/package.nix b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-index bca4ba0e8231..149b25c1aee9 100644
---- a/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-+++ b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
+index 86f0c891b2a9..a4709cd0b0f5 100644
+--- a/pkgs/development/libraries/pinocchio/default.nix
++++ b/pkgs/development/libraries/pinocchio/default.nix
+@@ -15,13 +15,13 @@
  
- stdenv.mkDerivation {
-   pname = "jrl-cmakemodules";
--  version = "0-unstable-2024-04-12";
-+  version = "0-unstable-2024-05-22";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pinocchio";
+-  version = "2.7.1";
++  version = "3.0.0";
  
    src = fetchFromGitHub {
-     owner = "jrl-umi3218";
-     repo = "jrl-cmakemodules";
--    rev = "a914fa836ab4d2f01c191c93a763cfa322820dc7";
--    hash = "sha256-/VedtcRqy4SUTZfrtg01Z1lSPFRg/858hgve+nKTqPo=";
-+    rev = "dd3e4127f2b223496859fe05be02726e9d1a071b";
-+    hash = "sha256-ySMfops0Py1U+50LEGwgIwlzPUq/miusTxK7TIpQQXs=";
+     owner = "stack-of-tasks";
+     repo = finalAttrs.pname;
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Ks5dvKi5iutjM+iovDOYGx3vsr45JWRqGOXV8+Ko4gg=";
++    hash = "sha256-h4NzfS27+jWyHbegxF+pgN6JzJdVAoM16J6G/9uNJc4=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   # example-robot-data models are used in checks.

@@ -1,62 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.ha-philipsjs: refactor
-Date: Tue, 28 May 2024 23:57:15 +0000
-Message-ID: <315468.patch.0aa0ff6949b1@nixpkgs.nixlore.dev>
-In-Reply-To: <315468@nixpkgs.nixlore.dev>
-References: <315468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse-unwrapped: 1.107.0 -> 1.108.0
+Date: Tue, 28 May 2024 23:57:35 +0000
+Message-ID: <315469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315468/commits/0aa0ff6949b1826b975b89b646c488d966968850
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315469
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1896b9a5b861d116583a20b2bad85ed3b4268293)
----
- .../python-modules/ha-philipsjs/default.nix           | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Diff: https://github.com/element-hq/synapse/compare/v1.107.0...v1.108.0
 
-diff --git a/pkgs/development/python-modules/ha-philipsjs/default.nix b/pkgs/development/python-modules/ha-philipsjs/default.nix
-index be6a4de5d40a..805665b2b756 100644
---- a/pkgs/development/python-modules/ha-philipsjs/default.nix
-+++ b/pkgs/development/python-modules/ha-philipsjs/default.nix
-@@ -9,23 +9,26 @@
-   pytestCheckHook,
-   pythonOlder,
-   respx,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "ha-philipsjs";
-   version = "3.2.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "danielperna84";
--    repo = pname;
-+    repo = "ha-philipsjs";
-     rev = "refs/tags/${version}";
-     hash = "sha256-gN7TPbNGw1vT0oAE6+Kg4V3J5dhYH+Gvv3JwptQ2aMk=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     cryptography
-     httpx
-   ];
-@@ -40,7 +43,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "haphilipsjs" ];
- 
-   meta = with lib; {
--    description = "Python library to interact with Philips TVs with jointSPACE API";
-+    description = "Library to interact with Philips TVs with jointSPACE API";
-     homepage = "https://github.com/danielperna84/ha-philipsjs";
-     changelog = "https://github.com/danielperna84/ha-philipsjs/releases/tag/${version}";
-     license = licenses.mit;
+Changelog: https://github.com/element-hq/synapse/releases/tag/v1.108.0
+
+## Description of changes
+
+Not tested on real server, `nixosTests` passes.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315469
+base-commit: fb2cf0194efda0850544c6e3239c6d941aeefee6

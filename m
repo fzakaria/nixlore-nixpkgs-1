@@ -1,16 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.3.1 -> 1.3.2
+Subject: [PATCH 1/1] apptainer: 1.3.1 -> 1.3.2
 Date: Tue, 28 May 2024 19:45:33 +0000
-Message-ID: <315423.c2135988213@nixpkgs.nixlore.dev>
-In-Reply-To: <315423@nixpkgs.nixlore.dev>
-References: <315423@nixpkgs.nixlore.dev>
+Message-ID: <315433.patch.c4e01c7a3630@nixpkgs.nixlore.dev>
+In-Reply-To: <315433@nixpkgs.nixlore.dev>
+References: <315433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315423#issuecomment-2135988213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315433/commits/c4e01c7a3630e67ce7033b14c035ef2468875d8a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315433
+Changelog: https://github.com/apptainer/apptainer/releases/tag/v1.3.2
+(cherry picked from commit 315b8a0466244c43a901a41799622de7f42b7a85)
+---
+ pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+index 8711ab197fa7..eca8c914e6aa 100644
+--- a/pkgs/applications/virtualization/singularity/packages.nix
++++ b/pkgs/applications/virtualization/singularity/packages.nix
+@@ -9,20 +9,20 @@ let
+     callPackage
+       (import ./generic.nix rec {
+         pname = "apptainer";
+-        version = "1.3.1";
++        version = "1.3.2";
+         projectName = "apptainer";
+ 
+         src = fetchFromGitHub {
+           owner = "apptainer";
+           repo = "apptainer";
+           rev = "refs/tags/v${version}";
+-          hash = "sha256-XhJecINx8jC6pRzIoM4nC6Aunj40xL8EmYIA4UizfAY=";
++          hash = "sha256-NseigaPmRKDsBk8v7RpYf+uoEGvQHVnqOMO49kP0mQ8=";
+         };
+ 
+         # Update by running
+         # nix-prefetch -E "{ sha256 }: ((import ./. { }).apptainer.override { vendorHash = sha256; }).goModules"
+         # at the root directory of the Nixpkgs repository
+-        vendorHash = "sha256-MXW1U13uDRAx4tqZvqsuJvoD22nEL2gcxiGaa/6zwU0=";
++        vendorHash = "sha256-W853++SSvkAYYUczbl8vnoBQZnimUdsAEXp4MCkLPBU=";
+ 
+         extraDescription = " (previously known as Singularity)";
+         extraMeta.homepage = "https://apptainer.org";

@@ -1,16 +1,27 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Tue, 28 May 2024 11:11:48 +0000
-Message-ID: <287923.c2134955376@nixpkgs.nixlore.dev>
-In-Reply-To: <287923@nixpkgs.nixlore.dev>
-References: <287923@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 12:20:11 +0000
+Message-ID: <287923.rc1617146623@nixpkgs.nixlore.dev>
+In-Reply-To: <287923.patch.84d174e31287@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev> <287923.patch.84d174e31287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2134955376
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#discussion_r1617146623
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm okay seems to work on some uses but my config does manage to break it.
-[see here](https://github.com/nu-nu-ko/crystal/blob/main/mods/services/web/qbittorrent.nix#L55) just seems to be the way i grab an alternative webui.. not sure how to do it proper, its too late tonight for me to look into this properly sorry, so Ill leave this here for now, thank you for your contribution
+> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +          Group = cfg.group;
+> +          ExecStart = utils.escapeSystemdExecArgs ([
+> +              (getExe cfg.package)
+> +              "--profile=${cfg.profileDir}"
+> +              "--webui-port=${toString cfg.webuiPort}"
+> +            ]
+> +            ++ lib.optional (cfg.torrentingPort != null) "--torrenting-port=${toString cfg.torrentingPort}");
+> +          TimeoutStopSec = 1800;
+
+That is really really long and will delay shutdown. Can we decrease that to 60 seconds?

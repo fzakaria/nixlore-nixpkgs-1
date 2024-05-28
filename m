@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Playwright: browser improvements, update
-Date: Sat, 25 May 2024 14:03:04 +0000
-Message-ID: <298944.c2131284227@nixpkgs.nixlore.dev>
-In-Reply-To: <298944@nixpkgs.nixlore.dev>
-References: <298944@nixpkgs.nixlore.dev>
+Subject: Re: Contributors for catppucin, why cant you just agree on a default across packages?
+Date: Tue, 28 May 2024 12:20:18 +0000
+Message-ID: <298926.c2135081424@nixpkgs.nixlore.dev>
+In-Reply-To: <298926@nixpkgs.nixlore.dev>
+References: <298926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#issuecomment-2131284227
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298926#issuecomment-2135081424
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this PR is 2 months old already. Could upgrade if needed, but as written in the resolved thread in https://github.com/NixOS/nixpkgs/pull/298944#discussion_r1588500610 I'd prefer to do so in https://github.com/NixOS/nixpkgs/pull/302759 in to keep churn to a minimum:)
+Issue can probably be closed since this now exists: https://github.com/catppuccin/nix

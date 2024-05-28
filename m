@@ -1,15 +1,39 @@
-From: "qrilka" <qrilka@users.noreply.github.com>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge pull request #311422 from NixOS/backport-309298-to-release-23.11
-Date: Tue, 28 May 2024 07:25:23 +0000
-Message-ID: <315279.patch.6c7da9d30562@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] dump_syms: fix building with LLVM 16
+Date: Tue, 28 May 2024 07:25:24 +0000
+Message-ID: <315279.patch.883185f82aab@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/6c7da9d305628d92202eb475048129cb86a89e9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/883185f82aab565de1b7395f0dd1ff2753060651
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6c7da9d305628d92202eb475048129cb86a89e9d is a merge and has no patch of its own.]
+Builds were broken on Darwin with
+https://github.com/nixos/nixpkgs/pull/241692, so this applies the
+workaround from https://github.com/nixos/nixpkgs/issues/166205
+
+(cherry picked from commit 904913ee1635be1f5528d740b16b85b7d88bcad2)
+---
+ pkgs/development/tools/dump_syms/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
+index 7cfb93d9b719..a5dab42219f8 100644
+--- a/pkgs/development/tools/dump_syms/default.nix
++++ b/pkgs/development/tools/dump_syms/default.nix
+@@ -30,6 +30,11 @@ rustPlatform.buildRustPackage {
+ 
+   cargoSha256 = "sha256-5WiGckh/jq7AHH3JWZL8tIsj1Gqr8iLX7IyppKsW96k=";
+ 
++  # Workaround for https://github.com/nixos/nixpkgs/issues/166205
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
++  };
++
+   nativeBuildInputs = [
+     pkg-config
+   ];

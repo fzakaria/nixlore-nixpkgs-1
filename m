@@ -1,25 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftpgo: mark as unfreeRedistributable
-Date: Tue, 28 May 2024 08:34:26 +0000
-Message-ID: <315159.rc1616823713@nixpkgs.nixlore.dev>
-In-Reply-To: <315159.rc1616313576@nixpkgs.nixlore.dev>
-References: <315159@nixpkgs.nixlore.dev> <315159.rc1616313576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernel updates 2024-05-27 (incl 6.10-rc1)
+Date: Tue, 28 May 2024 08:50:15 +0000
+Message-ID: <315121.c2134677196@nixpkgs.nixlore.dev>
+In-Reply-To: <315121@nixpkgs.nixlore.dev>
+References: <315121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315159#discussion_r1616823713
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315121#issuecomment-2134677196
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sftpgo/default.nix b/pkgs/servers/sftpgo/default.nix
-> @@ -58,7 +58,7 @@ buildGoModule rec {
->        local filesystem, encrypted local filesystem, S3 (compatible) Object Storage,
->        Google Cloud Storage, Azure Blob Storage, SFTP.
->      '';
-> -    license = licenses.agpl3Only;
-> +    license = licenses.unfree; # Software is AGPLv3, web UI is unfree
-
-> is allowed for use only within the SFTPGo product and therefore cannot be used in derivative works/products without an explicit grant from the SFTPGo Team ([support@sftpgo.com](mailto:support@sftpgo.com)).
-
-building from source, and redistributing that, does not count as "derivative", does it?
+linux_testing doesn't build for riscv64, I assume because of https://git.kernel.org/linus/e79dfcbfb902a99268cc8022031461da7a8e2bc8.  It will now unconditionally try install Image.zst, which we haven't built because platforms.nix says we want Image on Linux, and that can't just be changed to Image.zst because that doesn't exist in older kernels.

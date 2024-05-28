@@ -1,38 +1,51 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_15/24]_gnome.gnome-shell-extensions:_46.1_=E2=86=92_46.2?=
-Date: Tue, 28 May 2024 06:59:54 +0000
-Message-ID: <315267.patch.db48565a31d5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_16/24]_gnome.gnome-terminal:_3.52.1_=E2=86=92_3.52.2?=
+Date: Tue, 28 May 2024 06:59:55 +0000
+Message-ID: <315267.patch.42de2f336d57@nixpkgs.nixlore.dev>
 In-Reply-To: <315267@nixpkgs.nixlore.dev>
 References: <315267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315267/commits/db48565a31d576ee97d090e13996c086a8ea33b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315267/commits/42de2f336d57cfa46402a3e92e52a19f99dc54f8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell-extensions/-/compare/46.1...46.2
-(cherry picked from commit 8c463bfeb0437447b31d3fa0cae5e89ebb08f0be)
+https://gitlab.gnome.org/GNOME/gnome-terminal/-/compare/3.52.1...3.52.2
+(cherry picked from commit 41e94d87d8a6b758354bae651d61856e2c6b905a)
 ---
- pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/core/gnome-terminal/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-index 2fd711266938..9887f7f11c52 100644
---- a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-terminal/default.nix b/pkgs/desktops/gnome/core/gnome-terminal/default.nix
+index 7b3306df5719..89448159287e 100644
+--- a/pkgs/desktops/gnome/core/gnome-terminal/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-terminal/default.nix
+@@ -27,16 +27,16 @@
+ , nixosTests
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell-extensions";
--  version = "46.1";
-+  version = "46.2";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-terminal";
+-  version = "3.52.1";
++  version = "3.52.2";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
--    hash = "sha256-xbpQcA2nephvAGC+7az8AX5+yCKD8qY4SEKggHvEVT8=";
-+    hash = "sha256-1ELp0mklEl/yFaXBNCkElWVTgHQdqvuzejqZ1vDH2G8=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gnome-terminal";
+-    rev = version;
+-    hash = "sha256-npoQfe5+HTn7CsrW6MuOoiYBc3rYMAMv4apC6dFR8O4=";
++    rev = finalAttrs.version;
++    hash = "sha256-c6xMUyhQnJiIrFnnUEx6vGVvFghGvLjTxiAFq+nSj2A=";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -94,4 +94,4 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     maintainers = teams.gnome.members;
+   };
+-}
++})

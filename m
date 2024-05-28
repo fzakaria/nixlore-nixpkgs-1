@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glm: 0.9.9.8 -> 1.0.1, opensplat: 1.1.2 -> 1.1.3, fix frogatto's engine's build
-Date: Tue, 28 May 2024 13:48:59 +0000
-Message-ID: <308253.c2135266950@nixpkgs.nixlore.dev>
-In-Reply-To: <308253@nixpkgs.nixlore.dev>
-References: <308253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: darwin: use architecture-native SDK
+Date: Tue, 28 May 2024 14:50:05 +0000
+Message-ID: <308432.c2135427454@nixpkgs.nixlore.dev>
+In-Reply-To: <308432@nixpkgs.nixlore.dev>
+References: <308432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308253#issuecomment-2135266950
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308432#issuecomment-2135427454
+X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we can ask one of the ~~elders~~ committers and let them decide. I'd personally rebase changes onto `staging`, if I can't easily test them using `nixpkgs-review` due to the amount of (large) rebuilds
+@AndersonTorres FWIW both the `aarch64-darwin` and `x86_64-darwin` packages build and run fine on my Apple Silicon Mac. No word on whether or not this definitively fixes the issue on older SDKs, but these changes can't hurt compatibility (and they remove the gnutls hack.)

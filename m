@@ -1,37 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] arc-browser: 1.42.0-49714 -> 1.42.1-49918
-Date: Tue, 28 May 2024 07:25:44 +0000
-Message-ID: <315279.patch.c871670c7dad@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] Merge pull request #311921 from NixOS/backport-311255-to-release-23.11
+Date: Tue, 28 May 2024 07:25:45 +0000
+Message-ID: <315279.patch.95742536dc6d@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/c871670c7dad94b3454b8fc9a8a35e1ab92d8b3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/95742536dc6debb5a8b8b78b27001c38f369f1e7
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad2dcaa1dc27c4de32a02d226eb6bc351b2f7229)
----
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 4f8a22e89bb9..3ade24c48fab 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.42.0-49714";
-+  version = "1.42.1-49918";
- 
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-fPb4g9rGJqeXuO2ytSo/8r0RB/h/EYa763JAFNqIPY8=";
-+    hash = "sha256-O0l2o0POyeZTqxJAahc/PfA4qS7US4AQYRnE6jSdqoE=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+[nixlore: commit 95742536dc6debb5a8b8b78b27001c38f369f1e7 is a merge and has no patch of its own.]

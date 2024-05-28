@@ -1,59 +1,41 @@
-From: "6543" <6543@obermui.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] nodeinfo: init at 0.3.2
-Date: Tue, 28 May 2024 07:25:33 +0000
-Message-ID: <315279.patch.cbcecc271756@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] cargo-tally: 1.0.44 -> 1.0.45
+Date: Tue, 28 May 2024 07:25:34 +0000
+Message-ID: <315279.patch.c36089050a30@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/cbcecc27175673adce3b50ec7eb91a979927d69c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/c36089050a30da5c45a29fba7c603463330d97b4
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f0e4ac034a63b5b90c5857a03626009ba83441ab)
+(cherry picked from commit fc4c89c4473ba2f992565948b280434c0fa910b1)
 ---
- pkgs/by-name/no/nodeinfo/package.nix | 33 ++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/no/nodeinfo/package.nix
+ pkgs/development/tools/rust/cargo-tally/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/no/nodeinfo/package.nix b/pkgs/by-name/no/nodeinfo/package.nix
-new file mode 100644
-index 000000000000..2027ce803510
---- /dev/null
-+++ b/pkgs/by-name/no/nodeinfo/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  fetchFromGitea,
-+  buildGoModule,
-+}:
-+buildGoModule rec {
-+  pname = "nodeinfo";
-+  version = "0.3.2";
-+  vendorHash = "sha256-4nHdz/Js8xBUMiH+hH+hSYP25cB4yHbe+QVk0RMqLgc=";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "thefederationinfo";
-+    repo = "nodeinfo-go";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-NNrMv4AS7ybuJfTgs+p61btSIxo+iMvzH7Y5ct46Dag=";
-+  };
-+
-+  tags = "extension";
-+
-+  sourceRoot = "${src.name}/cli";
-+
-+  CGO_ENABLED = 0;
-+
-+  meta = with lib; {
-+    mainProgram = "nodeinfo";
-+    description = "A command line tool to query nodeinfo based on a given domain";
-+    homepage = "https://codeberg.org/thefederationinfo/nodeinfo-go";
-+    changelog = "https://codeberg.org/thefederationinfo/nodeinfo-go/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ _6543 ];
-+  };
-+}
+diff --git a/pkgs/development/tools/rust/cargo-tally/default.nix b/pkgs/development/tools/rust/cargo-tally/default.nix
+index 52c5df1e720a..412417a35f44 100644
+--- a/pkgs/development/tools/rust/cargo-tally/default.nix
++++ b/pkgs/development/tools/rust/cargo-tally/default.nix
+@@ -2,14 +2,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-tally";
+-  version = "1.0.44";
++  version = "1.0.45";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-CLMMrzEvw0QrlDPUfM67thzSXZ6hOfNw7mUVNdMcRgA=";
++    hash = "sha256-d0v34CUm3r9QScxrc5aKSLpNLPTK+OHAZ7JdS9A4lAw=";
+   };
+ 
+-  cargoHash = "sha256-XMuApConypaF6PNylDx9Dg2e1VvPy8m///Pnk/S14g8=";
++  cargoHash = "sha256-QNVySY5IEGXdRBwJDG2eLZ+u28X/qYcdCkFiBCpgNhE=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
+     DiskArbitration

@@ -1,20 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cleanlab: 2.6.1 -> 2.6.5
-Date: Tue, 28 May 2024 13:19:16 +0000
-Message-ID: <315338.c2135200739@nixpkgs.nixlore.dev>
-In-Reply-To: <315338@nixpkgs.nixlore.dev>
-References: <315338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-abbr: 5.7.1 -> 5.8.0
+Date: Tue, 28 May 2024 13:21:03 +0000
+Message-ID: <315308.c2135204606@nixpkgs.nixlore.dev>
+In-Reply-To: <315308@nixpkgs.nixlore.dev>
+References: <315308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315338#issuecomment-2135200739
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315308#issuecomment-2135204606
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315338` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 315308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  1 package built:
 
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
+- zsh-abbr

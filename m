@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftpgo: mark as unfreeRedistributable
-Date: Tue, 28 May 2024 12:16:26 +0000
-Message-ID: <315159.rc1617140184@nixpkgs.nixlore.dev>
-In-Reply-To: <315159.patch.94ddddda61a7@nixpkgs.nixlore.dev>
-References: <315159@nixpkgs.nixlore.dev> <315159.patch.94ddddda61a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Llvm cleanup
+Date: Tue, 28 May 2024 12:17:00 +0000
+Message-ID: <315170.c2135074816@nixpkgs.nixlore.dev>
+In-Reply-To: <315170@nixpkgs.nixlore.dev>
+References: <315170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315159#discussion_r1617140184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315170#issuecomment-2135074816
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sftpgo/default.nix b/pkgs/servers/sftpgo/default.nix
-> @@ -58,7 +58,7 @@ buildGoModule rec {
->        local filesystem, encrypted local filesystem, S3 (compatible) Object Storage,
->        Google Cloud Storage, Azure Blob Storage, SFTP.
->      '';
-> -    license = licenses.agpl3Only;
-> +    license = licenses.unfreeDistributable; # Software is AGPLv3, web UI is unfree
+Uh. If this is an auto-format, please can some outstanding things be merged first? It's a waste of contributors time to have to go and rebase things repeatedly. I realise this is a 'forever problem', that you have to pull the trigger on a tidy up at some point, but I would suggest that things that came before this was proposed should be seriously looked and merged if at all possible at before considering merging this, especially things which are already considered ready.
 
-```suggestion
-    license = with licenses; [ agpl3Only unfreeDistributable ]; # Software is AGPLv3, web UI is unfree
-```
+(Edit: selfishly, I'm thinking of https://github.com/NixOS/nixpkgs/pull/307211 as an example, but I'm sure there are others).

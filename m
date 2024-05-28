@@ -1,20 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: documentation updates
-Date: Tue, 28 May 2024 22:54:48 +0000
-Message-ID: <314395.c2136236495@nixpkgs.nixlore.dev>
-In-Reply-To: <314395@nixpkgs.nixlore.dev>
-References: <314395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicle: init services
+Date: Tue, 28 May 2024 23:03:16 +0000
+Message-ID: <314440.c2136243292@nixpkgs.nixlore.dev>
+In-Reply-To: <314440@nixpkgs.nixlore.dev>
+References: <314440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#issuecomment-2136236495
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2136243292
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wrmilling I see it is market as draft. Do you have further changes in mind?
+> How about splitting into more packages? The web stuff is not necessary to run and administer a node. I have sketched that here: [#309050 (comment)](https://github.com/NixOS/nixpkgs/pull/309050#issuecomment-2094888831)
 
-I've looked into, it mostly seems a copy of what exist in wiki.
-I'd be okay with merging this as is to move docs from Wiki to nixpkgs.
-Any further necessary change (which I'm not aware atm) can be done at nixpkgs.
-Once merged, the Wiki article can be redirected or pointed to nixpkgs. (As single source of truth.)
+Sure, though not being used to Rust packaging I went to the most expedient in this PR. I think the splitting can go in another PR, I'll amend this PR to introduce `services.radicle.httpd.{enable,package}`.

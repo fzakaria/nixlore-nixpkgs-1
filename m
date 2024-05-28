@@ -1,36 +1,39 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] php83: 8.3.6 -> 8.3.7
-Date: Tue, 28 May 2024 07:24:39 +0000
-Message-ID: <315279.patch.c83b5b572d6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] netbird-ui: 0.27.4 -> 0.27.5
+Date: Tue, 28 May 2024 07:24:40 +0000
+Message-ID: <315279.patch.15c92cb76a4f@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/c83b5b572d6eb714b4fc1d41c2ac55b3c33da348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/15c92cb76a4f416d8514220a33be507a666d5b8e
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/php/php-src/compare/php-8.3.6..php-8.3.7
-changelog: https://www.php.net/ChangeLog-8.php#8.3.7
-(cherry picked from commit ac1f62247cb081e7a1c36e789e58c73a17382f51)
+(cherry picked from commit 7356175c3cdb1648becd4ed63257a4601554cd79)
 ---
- pkgs/development/interpreters/php/8.3.nix | 4 ++--
+ pkgs/tools/networking/netbird/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index d7ac07c1fb55..1da9841f7894 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.3.6";
--    hash = "sha256-YySx3djrMCWwQQNLiNwrwLSBmwAiEp7q66N+R4AxCLw=";
-+    version = "8.3.7";
-+    hash = "sha256-AcIM3hxaVpZlGHXtIvUHhJZ5+6dA+MQhYWt9Q9f3l9o=";
-   });
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index 352603739514..52cd1b6b210c 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -31,13 +31,13 @@ let
  in
- base.withExtensions ({ all, ... }: with all; ([
+ buildGoModule rec {
+   pname = "netbird";
+-  version = "0.27.4";
++  version = "0.27.5";
+ 
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-+IcgzwLUA8OIa9od5LkGnI05FTbxC8PmOf8s5+akTrk=";
++    hash = "sha256-DWtTCx+vzOE4yE9jAUxB1oF1UubIXK4f7wptJY89az0=";
+   };
+ 
+   vendorHash = "sha256-LPq6ovulE+xdoRaQpwA0mNqw3kFxMs/am1ucO8UmDtU=";

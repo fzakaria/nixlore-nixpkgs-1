@@ -1,62 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.amcrest: replace distutils usage
-Date: Tue, 28 May 2024 23:16:58 +0000
-Message-ID: <315459.patch.f87e54303cc3@nixpkgs.nixlore.dev>
-In-Reply-To: <315459@nixpkgs.nixlore.dev>
-References: <315459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cabal-install: Fix for justStaticExecutables
+Date: Tue, 28 May 2024 23:32:47 +0000
+Message-ID: <315460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315459/commits/f87e54303cc3eb95052758fbfa2a0110136c4a31
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315460
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f294ad0274c12f5f9125a89bdd8786d69cf05bd)
----
- .../python-modules/amcrest/default.nix            | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/amcrest/default.nix b/pkgs/development/python-modules/amcrest/default.nix
-index 4fffb467ef73..0a217c6f7832 100644
---- a/pkgs/development/python-modules/amcrest/default.nix
-+++ b/pkgs/development/python-modules/amcrest/default.nix
-@@ -3,11 +3,10 @@
-   argcomplete,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   httpx,
-   mock,
-   pytestCheckHook,
--  pythonAtLeast,
--  pythonOlder,
-   requests,
-   responses,
-   setuptools,
-@@ -20,9 +19,6 @@ buildPythonPackage rec {
-   version = "1.9.8";
-   pyproject = true;
- 
--  # Still uses distutils, https://github.com/tchellomello/python-amcrest/issues/234
--  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
--
-   src = fetchFromGitHub {
-     owner = "tchellomello";
-     repo = "python-amcrest";
-@@ -30,6 +26,15 @@ buildPythonPackage rec {
-     hash = "sha256-v0jWEZo06vltEq//suGrvJ/AeeDxUG5CCFhbf03q34w=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      # https://github.com/tchellomello/python-amcrest/pull/235
-+      name = "replace-distutils.patch";
-+      url = "https://github.com/tchellomello/python-amcrest/commit/ec56049c0f5b49bc4c5bcf0acb7fea89ec1c1df4.patch";
-+      hash = "sha256-ym+Bn795y+JqhNMk4NPnOVr3DwO9DkUV0d9LEaz3CMo=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
+Fixes `cabal-install` to remove references to GHC, mostly through other libraries that are included in the binary.
+
+Should also fix `tests.haskell.shellFor`.
+
+See: #304352
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315460
+base-commit: a3713f011c88039a21cadbaf012a962c903747e5

@@ -1,15 +1,27 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teller: 1.5.6 -> 2.0.7
-Date: Tue, 28 May 2024 15:12:47 +0000
-Message-ID: <314308.c2135481775@nixpkgs.nixlore.dev>
-In-Reply-To: <314308@nixpkgs.nixlore.dev>
-References: <314308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stu: init at 0.4.2
+Date: Tue, 28 May 2024 15:17:51 +0000
+Message-ID: <314539.rc1617493503@nixpkgs.nixlore.dev>
+In-Reply-To: <314539.rc1617083281@nixpkgs.nixlore.dev>
+References: <314539@nixpkgs.nixlore.dev> <314539.rc1617083281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314308#issuecomment-2135481775
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314539#discussion_r1617493503
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbraud I agree that [your proposal to use testers.versionCheck](https://github.com/NixOS/nixpkgs/pull/314308#discussion_r1617190315) would be better than the manual `installCheckPhase`, but I would propose to consider migrating to this approach in a future PR where we attempt to reenable the selection of tests in the `checkPhase` that can be executed successfully in the nix sandbox. Definitely feel free to counter if you feel strongly this should be better resolved prior to merging this PR or know of a simpler way of resolving it than I can currently imagine ;).
+> diff --git a/pkgs/by-name/st/stu/package.nix b/pkgs/by-name/st/stu/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  testers,
+> +}:
+> +let
+> +  version = "0.4.2";
+> +in
+> +rustPlatform.buildRustPackage {
+> +  pname = "stu";
+> +  inherit version;
+
+I personally don't care but it's probably a good idea to follow nix.dev or is there another standard that contradicts it?

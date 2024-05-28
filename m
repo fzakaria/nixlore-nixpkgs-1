@@ -1,64 +1,62 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/24]_gvfs:_1.54.0_=E2=86=92_1.54.1?=
-Date: Tue, 28 May 2024 06:59:45 +0000
-Message-ID: <315267.patch.8d22b745599a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/24]_gnome.rygel:_0.42.5_=E2=86=92_0.42.6?=
+Date: Tue, 28 May 2024 06:59:46 +0000
+Message-ID: <315267.patch.7dbd33416b51@nixpkgs.nixlore.dev>
 In-Reply-To: <315267@nixpkgs.nixlore.dev>
 References: <315267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315267/commits/8d22b745599ad39e196d71c4572dde1023ec2f9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315267/commits/7dbd33416b51ba4839fc57052be65b84dab107b0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.54.0...1.54.1
-(cherry picked from commit 1886558b274e70dc1466787439dc3c6d77953481)
+https://gitlab.gnome.org/GNOME/rygel/-/compare/rygel-0.42.5...rygel-0.42.6
+(cherry picked from commit 46f9348479b395644d04570f3d14a67f2c4b143f)
 ---
- pkgs/development/libraries/gvfs/default.nix | 14 +++++++-------
+ pkgs/desktops/gnome/core/rygel/default.nix | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
-index aba944becf76..6c79fc49c26b 100644
---- a/pkgs/development/libraries/gvfs/default.nix
-+++ b/pkgs/development/libraries/gvfs/default.nix
-@@ -46,13 +46,13 @@
- , gsettings-desktop-schemas
+diff --git a/pkgs/desktops/gnome/core/rygel/default.nix b/pkgs/desktops/gnome/core/rygel/default.nix
+index 9cc4e1ee8d71..10e805371398 100644
+--- a/pkgs/desktops/gnome/core/rygel/default.nix
++++ b/pkgs/desktops/gnome/core/rygel/default.nix
+@@ -26,16 +26,16 @@
+ , gnome
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gvfs";
--  version = "1.54.0";
-+  version = "1.54.1";
+   pname = "rygel";
+-  version = "0.42.5";
++  version = "0.42.6";
+ 
+   # TODO: split out lib
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor version}/gvfs-${version}.tar.xz";
--    hash = "sha256-9T2B34bC6GzdJRgsLYpmmiI3HoNiPe0bnVQW3Pxt42Y=";
-+    url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-rEo7zLf+FQIVjvD95cl5q0RxJVfQKKjk8wop8PvZ0Z8=";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "ETNgLS5nEKreayKqmNkzhMjVY5bzRHY0E+luARC32J8=";
++    url = "mirror://gnome/sources/rygel/${lib.versions.majorMinor finalAttrs.version}/rygel-${finalAttrs.version}.tar.xz";
++    sha256 = "R9JXBLYQiDdeJqq6Vr5HwXGJRy5vgMdSq+hvAu9OMwQ=";
    };
  
    patches = [
-@@ -138,13 +138,13 @@ stdenv.mkDerivation rec {
-   ];
- 
-   doCheck = false; # fails with "ModuleNotFoundError: No module named 'gi'"
--  doInstallCheck = doCheck;
-+  doInstallCheck = finalAttrs.doCheck;
- 
-   separateDebugInfo = true;
+@@ -92,8 +92,8 @@ stdenv.mkDerivation rec {
  
    passthru = {
      updateScript = gnome.updateScript {
 -      packageName = pname;
-+      packageName = "gvfs";
+-      attrPath = "gnome.${pname}";
++      packageName = "rygel";
++      attrPath = "gnome.rygel";
        versionPolicy = "odd-unstable";
      };
    };
-@@ -155,4 +155,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
+@@ -105,4 +105,4 @@ stdenv.mkDerivation rec {
      maintainers = teams.gnome.members;
+     platforms = platforms.linux;
    };
 -}
 +})

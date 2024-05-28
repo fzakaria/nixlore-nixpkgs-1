@@ -1,15 +1,17 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] Revert "nixos/steam: add option fontPackages"
-Date: Tue, 28 May 2024 02:55:10 +0000
-Message-ID: <315120.c2134264575@nixpkgs.nixlore.dev>
-In-Reply-To: <315120@nixpkgs.nixlore.dev>
-References: <315120@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gitea,nixos/gitea:_add_SuperSandro2000_as_maint?= =?utf-8?q?ainer,_remove_inactive=E2=80=A6?=
+Date: Tue, 28 May 2024 03:11:32 +0000
+Message-ID: <315189.r2081660874@nixpkgs.nixlore.dev>
+In-Reply-To: <315189@nixpkgs.nixlore.dev>
+References: <315189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315120#issuecomment-2134264575
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315189#pullrequestreview-2081660874
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clear enough, I agree
+Approved.
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>

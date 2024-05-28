@@ -1,53 +1,55 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "Ian M. Jones" <ian@ianmjones.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmnitohtml: 0.1.2 -> 0.1.3
-Date: Tue, 28 May 2024 20:07:18 +0000
-Message-ID: <315438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmnitohtml: 0.1.2 -> 0.1.3
+Date: Tue, 28 May 2024 20:07:19 +0000
+Message-ID: <315438.patch.b2fd24537155@nixpkgs.nixlore.dev>
+In-Reply-To: <315438@nixpkgs.nixlore.dev>
+References: <315438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315438/commits/b2fd24537155ffb605b0dcf93b5d8b6b2901a472
 X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update gmnitohtml to v0.1.3.
-
-Changelog: https://git.sr.ht/~adnano/gmnitohtml/refs/0.1.3
-
-Nothing really in the changelog, it's just a dependencies update, and docs have moved into a sub-directory.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gmnitohtml/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315438
-base-commit: 5c4c61ee71c7fa71a31c56a0f4e01ccd97e7b18c
+diff --git a/pkgs/applications/misc/gmnitohtml/default.nix b/pkgs/applications/misc/gmnitohtml/default.nix
+index 837379890b4c..a1a080ac029e 100644
+--- a/pkgs/applications/misc/gmnitohtml/default.nix
++++ b/pkgs/applications/misc/gmnitohtml/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "gmnitohtml";
+-  version = "0.1.2";
++  version = "0.1.3";
+ 
+   src = fetchFromSourcehut {
+     owner = "~adnano";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-nKNSLVBBdZI5mkbEUkMv0CIOQIyH3OX+SEFf5O47DFY=";
++    hash = "sha256-9lsZgh/OyxAu1rsixD6XUgQzR1xDGOxGt0sR12zrs2M=";
+   };
+-  vendorHash = "sha256-Cx8x8AISRVTA4Ufd73vOVky97LX23NkizHDingr/zVk=";
++  vendorHash = "sha256-ppplXXqb2DM/AU+B+LefndrBiiTgCRNw6hEupfeWr+o=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+@@ -18,11 +18,11 @@ buildGoModule rec {
+   nativeBuildInputs = [ scdoc installShellFiles ];
+ 
+   postBuild = ''
+-    make gmnitohtml.1
++    make docs
+   '';
+ 
+   postInstall = ''
+-    installManPage gmnitohtml.1
++    installManPage docs/gmnitohtml.1
+   '';
+ 
+   doInstallCheck = true;

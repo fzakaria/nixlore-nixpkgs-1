@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] vinegar: 1.7.3 -> 1.7.4; add childwindow patch; pin WINE ver. to 9.2-staging
-Date: Tue, 28 May 2024 08:52:14 +0000
-Message-ID: <315297.c2134681195@nixpkgs.nixlore.dev>
-In-Reply-To: <315297@nixpkgs.nixlore.dev>
-References: <315297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] grype: unbreak build
+Date: Tue, 28 May 2024 08:55:01 +0000
+Message-ID: <315281.r2082168041@nixpkgs.nixlore.dev>
+In-Reply-To: <315281@nixpkgs.nixlore.dev>
+References: <315281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315297#issuecomment-2134681195
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315281#pullrequestreview-2082168041
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315297` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

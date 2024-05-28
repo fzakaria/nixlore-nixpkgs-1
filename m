@@ -1,19 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
-Date: Tue, 28 May 2024 12:01:41 +0000
-Message-ID: <314450.c2135046373@nixpkgs.nixlore.dev>
-In-Reply-To: <314450@nixpkgs.nixlore.dev>
-References: <314450@nixpkgs.nixlore.dev>
+Subject: Re: xmake create has bug
+Date: Tue, 28 May 2024 12:02:49 +0000
+Message-ID: <314313.c2135048403@nixpkgs.nixlore.dev>
+In-Reply-To: <314313@nixpkgs.nixlore.dev>
+References: <314313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#issuecomment-2135046373
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314313#issuecomment-2135048403
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314450` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- koboldcpp
+For `xmake create`'s bug, `xmake -y` or `xmake f -y` can work.

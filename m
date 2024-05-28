@@ -1,13 +1,13 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "feathecutie" <feathecutie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Tue, 28 May 2024 03:00:15 +0000
-Message-ID: <287923.c2134267634@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 10:11:10 +0000
+Message-ID: <287923.c2134843986@nixpkgs.nixlore.dev>
 In-Reply-To: <287923@nixpkgs.nixlore.dev>
 References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2134267634
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2134843986
+X-GitHub-Login: feathecutie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,13 +21,57 @@ Content-Transfer-Encoding: 8bit
 >  }'
 > ```
 
-I know its ugly / non ideal / not a proper solution, but in the meantime you can simply add the `\` yourself like so.
+I haven't tested this yet (rebuilding my system would take a while), but I'm fairly certain something like the following patch should work:
+
+```diff
+diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+index 1cf5586ace8e..2e9ffe879619 100644
+--- a/nixos/modules/services/torrent/qbittorrent.nix
++++ b/nixos/modules/services/torrent/qbittorrent.nix
+@@ -7,7 +7,7 @@
+ }:
+ let
+   cfg = config.services.qbittorrent;
+-  inherit (builtins) concatStringsSep isAttrs;
++  inherit (builtins) concatStringsSep isAttrs isString;
+   inherit (lib)
+     literalExpression
+     getExe
+@@ -16,8 +16,9 @@ let
+     mkPackageOption
+     mkIf
+     maintainers
+-    mapAttrsToList
+     escape
++    collect
++    mapAttrsRecursive
+     ;
+   inherit (lib.types)
+     str
+@@ -31,14 +32,18 @@ let
+     mkKeyValue =
+       let
+         sep = "=";
+       in
+       k: v:
+-      if isAttrs v then
+-        concatStringsSep "\n" (
+-          mapAttrsToList (k2: v2: "${escape [ sep ] "${k}\\${k2}"}${sep}${mkValueStringDefault { } v2}") v
+-        )
+-      else
+-        mkKeyValueDefault { } sep k v;
++        if isAttrs v then
++          concatStringsSep "\n"
++            (
++              collect
++                isString
++                (mapAttrsRecursive (path: value: "${escape [ sep ] (concatStringsSep "\\" path)}${sep}${mkValueStringDefault {} value}"))
++            )
++        else
++          mkKeyValueDefault { } sep k v;
+   };
+ in
+ {
 ```
-  gendeepINI {
-    one = {
-      two = {
-        "three\\four" = "yes";
-      };
-    };
-  }
-```
+
+This uses [`mapAttrsRecusive`](https://nixos.org/manual/nixpkgs/stable/#function-library-lib.attrsets.mapAttrsRecursive) to replace every leaf of the attrset with its proper key value string and then uses [`collect`](https://nixos.org/manual/nixpkgs/stable/#function-library-lib.attrsets.collect) to flatten out this nested attrset of strings into a flat list.

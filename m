@@ -1,21 +1,26 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] freebsd: various improvements and new packages
-Date: Tue, 28 May 2024 06:04:31 +0000
-Message-ID: <315176.rc1616639364@nixpkgs.nixlore.dev>
-In-Reply-To: <315176.patch.98587064a0d6@nixpkgs.nixlore.dev>
-References: <315176@nixpkgs.nixlore.dev> <315176.patch.98587064a0d6@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 06:05:27 +0000
+Message-ID: <315176.rc1616640247@nixpkgs.nixlore.dev>
+In-Reply-To: <315176.patch.785360286701@nixpkgs.nixlore.dev>
+References: <315176@nixpkgs.nixlore.dev> <315176.patch.785360286701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315176#discussion_r1616639364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315176#discussion_r1616640247
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libedit.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libedit.nix
-> @@ -0,0 +1,7 @@
-> +{ mkDerivation, libncurses-tinfo }:
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libcasper.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libcasper.nix
+> @@ -0,0 +1,26 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  mkDerivation,
+> +  libnv,
+> +}:
 > +mkDerivation {
-> +  path = "lib/libedit";
+> +  path = "lib/libcasper/libcasper";
 
-Is this different from all the libedit variants we have packaged at the top level?
+We removed libcasper before, and now we're adding it back?

@@ -1,19 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "sedbytes" <sedbytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] akkoma: 3.13.1 -> 3.13.2
-Date: Tue, 28 May 2024 14:59:16 +0000
-Message-ID: <313794.r2083090678@nixpkgs.nixlore.dev>
-In-Reply-To: <313794@nixpkgs.nixlore.dev>
-References: <313794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bombsquad: 1.7.34 -> 1.7.35
+Date: Tue, 28 May 2024 16:27:45 +0000
+Message-ID: <313805.c2135670105@nixpkgs.nixlore.dev>
+In-Reply-To: <313805@nixpkgs.nixlore.dev>
+References: <313805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313794#pullrequestreview-2083090678
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313805#issuecomment-2135670105
+X-GitHub-Login: sedbytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Successfully ran all tests locally on Linux x86-64.
-
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+@drupol do you mind merging this? (asking you since you merged the init PR)

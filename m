@@ -1,13 +1,13 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] polychromatic: 0.8.0 -> 0.9.1
-Date: Tue, 28 May 2024 21:07:34 +0000
-Message-ID: <306509.rc1617893031@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 21:43:21 +0000
+Message-ID: <306509.rc1617923965@nixpkgs.nixlore.dev>
 In-Reply-To: <306509.rc1617847185@nixpkgs.nixlore.dev>
 References: <306509@nixpkgs.nixlore.dev> <306509.rc1617847185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306509#discussion_r1617893031
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306509#discussion_r1617923965
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  gobject-introspection,
 > +  wrapGAppsHook,
 
-I suspect your branch is not up2date with master but when running nixpkgs-review and offborg-eval it's rebased I think :)
+Possible, but I rebased before the new 9.1 update. No reason fort the change anyway, so thank you for noticing that.

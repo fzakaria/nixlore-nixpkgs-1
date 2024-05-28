@@ -1,17 +1,15 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: update to 19.0.0-unstable-2024-06-12
-Date: Tue, 28 May 2024 06:56:10 +0000
-Message-ID: <304141.c2134475707@nixpkgs.nixlore.dev>
-In-Reply-To: <304141@nixpkgs.nixlore.dev>
-References: <304141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] justStaticExecutables: Forbid references to GHC
+Date: Tue, 28 May 2024 11:03:06 +0000
+Message-ID: <304352.c2134939959@nixpkgs.nixlore.dev>
+In-Reply-To: <304352@nixpkgs.nixlore.dev>
+References: <304352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304141#issuecomment-2134475707
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304352#issuecomment-2134939959
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I pinpoined the issue being a part of when I [commonified LLVM](https://github.com/NixOS/nixpkgs/commit/dc4d5c21937ec81d41e0211d74d6e562955bf5be#diff-ba04eed4b6799d1eef9fb33b5210a045f4cb584f51399b9d1d1899bc8d2fcc82R88-R92). I fixed the issue.
-
-Nice! Just updated to [6573d](https://github.com/NixOS/nixpkgs/commit/6573d708078d1deac209591da825252a83038f04) and the issue is fixed!
+@9999years Evals newer than 1806586 of [haskell-updates](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates) contain your change. There are already a few regressions I've seen on aarch64-darwin. This is not really surprising as GHC can't properly eliminate dead code on that platform. It may be prudent to ignore `disallowGhcReference` on that platform.

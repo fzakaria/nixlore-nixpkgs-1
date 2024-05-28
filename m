@@ -1,18 +1,18 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] isabelle: 2023 -> 2024
-Date: Tue, 28 May 2024 14:08:10 +0000
-Message-ID: <314295.c2135311629@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 14:08:12 +0000
+Message-ID: <314295.c2135311746@nixpkgs.nixlore.dev>
 In-Reply-To: <314295@nixpkgs.nixlore.dev>
 References: <314295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314295#issuecomment-2135311629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314295#issuecomment-2135311746
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 314295` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 314295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   3 packages failed to build:
 

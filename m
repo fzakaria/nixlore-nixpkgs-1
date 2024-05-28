@@ -1,47 +1,110 @@
-From: "jdev082" <jdev082@users.noreply.github.com>
+From: "jdev082" <jdev082@jdev.eu.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] catalyst: init at 3.8.4
-Date: Tue, 28 May 2024 23:42:33 +0000
-Message-ID: <315462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] catalyst: init at 3.8.2
+Date: Tue, 28 May 2024 23:42:34 +0000
+Message-ID: <315462.patch.692fc2bc974b@nixpkgs.nixlore.dev>
+In-Reply-To: <315462@nixpkgs.nixlore.dev>
+References: <315462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315462/commits/692fc2bc974b036af3e7ca972aa4addc741401ec
 X-GitHub-Login: jdev082
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add [Catalyst](https://github.com/CatalystDevOrg/Catalyst) to nixpkgs.
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: jdev082 <jdev082@jdev.eu.org>
 ---
+ pkgs/by-name/ca/catalyst/package.nix | 84 ++++++++++++++++++++++++++++
+ 1 file changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/ca/catalyst/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315462
-base-commit: 1f9d2cf67508efd9b5e81cdf7af556bbbfe02377
+diff --git a/pkgs/by-name/ca/catalyst/package.nix b/pkgs/by-name/ca/catalyst/package.nix
+new file mode 100644
+index 000000000000..ab4b15b00aed
+--- /dev/null
++++ b/pkgs/by-name/ca/catalyst/package.nix
+@@ -0,0 +1,84 @@
++{ stdenv
++, lib
++, fetchurl
++, appimageTools
++, makeWrapper
++, electron_30
++, electronPackage ? electron_30
++, asar
++}:
++
++let
++  electron = electronPackage;
++in
++stdenv.mkDerivation rec {
++  pname = "catalyst";
++  version = "3.8.2";
++
++  src = fetchurl {
++    url = "https://github.com/CatalystDevOrg/Catalyst/releases/download/v${version}/catalyst-${version}.AppImage";
++    hash = "sha256-HHc8oGfYnCDw3HfHBQbl2ibF+/jPoIF8qIRMDoZQV5s=";
++    name = "${pname}-${version}.AppImage";
++  };
++
++  buildInputs = [
++    asar
++  ];
++
++  appimageContents = appimageTools.extractType2 {
++    name = "${pname}-${version}";
++    inherit src;
++  };
++
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/${pname} $out/share/applications
++    mkdir -p $out/share/${pname}/resources/
++
++    cp -a ${appimageContents}/locales $out/share/${pname}
++    cp -a ${appimageContents}/catalyst.desktop $out/share/applications/${pname}.desktop
++    cp -a ${appimageContents}/usr/share/icons $out/share
++    asar extract ${appimageContents}/resources/app.asar resources/
++    rm -rf resources/.github
++    rm -rf resources/.vscode
++    rm -rf resources/.eslintrc.json
++    rm -rf resources/.gitignore
++    rm -rf resources/.pnpm-debug.log
++    rm -rf resources/contributing.md
++    rm -rf resources/pnpm-lock.yaml
++    rm -rf resources/README.md
++    rm -rf resources/CODE_OF_CONDUCT.md
++    rm -rf *.nix
++    substituteInPlace resources/src/index.html \
++      --replace-fail 'catalyst-default-distrib' 'catalyst-default-nixpkgs'
++
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
++
++    asar pack resources/ $out/share/${pname}/resources/app.asar
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
++      --add-flags $out/share/${pname}/resources/app.asar \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc ]}"
++  '';
++
++  meta = with lib; {
++    description = "A minimal, functional, and customizable user-focused FOSS web browser ";
++    homepage = "https://getcatalyst.eu.org";
++    license = licenses.mit;
++    mainProgram = "catalyst";
++    maintainers = with lib.maintainers; [ jdev082 ];
++    platforms = [ "x86_64-linux" ];
++  };
++}

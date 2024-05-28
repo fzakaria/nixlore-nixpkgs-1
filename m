@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Wanja Hentze" <wanja.hentze@bevuta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [Backport release-23.11] Linux Hardened Kernels 2024-05-03
-Date: Tue, 28 May 2024 17:38:54 +0000
-Message-ID: <315413@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] linux/hardened/update.py: fix removal of unsupported versions
+Date: Tue, 28 May 2024 17:38:55 +0000
+Message-ID: <315413.patch.05cd654554ea@nixpkgs.nixlore.dev>
+In-Reply-To: <315413@nixpkgs.nixlore.dev>
+References: <315413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315413/commits/05cd654554ea919af4d5ee71b4b824466ebf4df1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #308833.
+The update script notices when a version is no longer supported,
+but fails to actually remove it from the json file.
+This commit fixes that.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 51f8375daaaf40d3fe80d18883335b50c234d405)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315413
-base-commit: ea528339add2321ba94174f37396d418cb8ed2f2
+ pkgs/os-specific/linux/kernel/hardened/update.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
+index cb624ebe86b9..1e34ca209aa9 100755
+--- a/pkgs/os-specific/linux/kernel/hardened/update.py
++++ b/pkgs/os-specific/linux/kernel/hardened/update.py
+@@ -211,6 +211,7 @@ with open(NIXPKGS_KERNEL_PATH / "kernels-org.json") as kernel_versions_json:
+ 
+ # Remove patches for unpackaged kernel versions.
+ for kernel_key in sorted(patches.keys() - kernel_versions.keys()):
++    del patches[kernel_key]
+     commit_patches(kernel_key=kernel_key, message="remove")
+ 
+ g = Github(os.environ.get("GITHUB_TOKEN"))

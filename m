@@ -1,45 +1,87 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Nano Twerpus" <nanotwerp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-23.11] jellyfin, jellyfin-web: 10.9.1 -> 10.9.3, 10.9.2 -> 10.9.3
-Date: Tue, 28 May 2024 07:57:43 +0000
-Message-ID: <315288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jellyfin: 10.9.1 -> 10.9.3
+Date: Tue, 28 May 2024 07:57:44 +0000
+Message-ID: <315288.patch.e67051c92aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <315288@nixpkgs.nixlore.dev>
+References: <315288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315288/commits/e67051c92aebf9acd7522dd346e3a713544d4457
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The `default.nix` was also formatted with `nixfmt-rfc-style` to be `RFC 166`-compliant.
 
-Backport of #314775
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit a7441feb23f2ba370fb3ae130f51113c5c72b8f2)
 ---
+ pkgs/servers/jellyfin/default.nix | 40 +++++++++++++++++--------------
+ 1 file changed, 22 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315288
-base-commit: 4c4f4dcf4f6e0d028c3157e2c7eb5e491a329ec1
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index 1f726811b21a..b122231c1f28 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -1,31 +1,29 @@
+-{ lib
+-, fetchFromGitHub
+-, fetchurl
+-, nixosTests
+-, stdenv
+-, dotnetCorePackages
+-, buildDotnetModule
+-, ffmpeg
+-, fontconfig
+-, freetype
+-, jellyfin-web
+-, sqlite
++{
++  lib,
++  fetchFromGitHub,
++  nixosTests,
++  stdenv,
++  dotnetCorePackages,
++  buildDotnetModule,
++  ffmpeg,
++  fontconfig,
++  freetype,
++  jellyfin-web,
++  sqlite,
+ }:
+ 
+ buildDotnetModule rec {
+   pname = "jellyfin";
+-  version = "10.9.1"; # ensure that jellyfin-web has matching version
++  version = "10.9.3"; # ensure that jellyfin-web has matching version
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin";
+     rev = "v${version}";
+-    sha256 = "sha256-ZvXz4gnpYE9bMvOHbmLhqJLUomPmk1K9ysw+Wlsyhr4=";
++    sha256 = "sha256-gJMz2LfxC0JXqGYNKNz1zRbWZOH1UxbcoGtmdymZ/Oo=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    sqlite
+-  ];
++  propagatedBuildInputs = [ sqlite ];
+ 
+   projectFile = "Jellyfin.Server/Jellyfin.Server.csproj";
+   executables = [ "jellyfin" ];
+@@ -57,7 +55,13 @@ buildDotnetModule rec {
+     homepage = "https://jellyfin.org/";
+     # https://github.com/jellyfin/jellyfin/issues/610#issuecomment-537625510
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ nyanloutre minijackson purcell jojosch ];
++    maintainers = with maintainers; [
++      nyanloutre
++      minijackson
++      purcell
++      jojosch
++    ];
++    mainProgram = "jellyfin";
+     platforms = dotnet-runtime.meta.platforms;
+   };
+ }

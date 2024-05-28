@@ -1,26 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.strings: add `trim`
-Date: Tue, 28 May 2024 20:18:46 +0000
-Message-ID: <315411.rc1617845217@nixpkgs.nixlore.dev>
-In-Reply-To: <315411.rc1617816541@nixpkgs.nixlore.dev>
-References: <315411@nixpkgs.nixlore.dev> <315411.rc1617816541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] fricas: 1.3.9 -> 1.3.10
+Date: Tue, 28 May 2024 20:19:24 +0000
+Message-ID: <315439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411#discussion_r1617845217
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315439
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -158,6 +158,24 @@ rec {
->    */
->    replicate = n: s: concatStrings (lib.lists.replicate n s);
->  
-> +  /*
-> +    Remove leading and trailing whitespace from a string.
-> +
-> +    Whitespace is defined as any characters matching the regex
-> +    `[[:space:]]`.
+Bot-based backport to `release-24.05`, triggered by a label in #315195.
 
-That would definitely avoid the ambiguity! I'm also wondering if non-Ascii spaces included in `[:space:]` would even get matched by Nix
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315439
+base-commit: 1c9af90d8b6ca499fd939cdd707e520e4c2c2c35

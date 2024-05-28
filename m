@@ -1,40 +1,22 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phoc: Add missing dependency
-Date: Tue, 28 May 2024 07:26:40 +0000
-Message-ID: <315280.patch.b53ea07f5ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <315280@nixpkgs.nixlore.dev>
-References: <315280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.resend: 1.1.0 -> 2.0.0
+Date: Tue, 28 May 2024 07:30:39 +0000
+Message-ID: <315278.c2134530176@nixpkgs.nixlore.dev>
+In-Reply-To: <315278@nixpkgs.nixlore.dev>
+References: <315278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315280/commits/b53ea07f5ce927636a1fa5d45aa8e0f5b15cc99c
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315278#issuecomment-2134530176
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was previously propagated by mutter.
-(e6719289cdd68c290fa076a6409a2d89535ade5e)
----
- pkgs/applications/misc/phoc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 315278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
-index 534556e231de..7f75f856e7fd 100644
---- a/pkgs/applications/misc/phoc/default.nix
-+++ b/pkgs/applications/misc/phoc/default.nix
-@@ -13,6 +13,7 @@
- , gnome-desktop
- , glib
- , gtk3
-+, json-glib
- , wayland
- , libdrm
- , libxkbcommon
-@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gnome-desktop
-     # For keybindings settings schemas
-     gnome.mutter
-+    json-glib
-     wayland
-     finalAttrs.wlroots
-     xorg.xcbutilwm
+  4 packages built:
+
+- python311Packages.resend
+- python311Packages.resend.dist
+- python312Packages.resend
+- python312Packages.resend.dist

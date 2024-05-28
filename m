@@ -1,46 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] dump_syms: 2.3.0 -> 2.3.1
-Date: Tue, 28 May 2024 07:25:27 +0000
-Message-ID: <315279.patch.71c4c5640501@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] firefox-unwrapped: 125.0.3 -> 126.0
+Date: Tue, 28 May 2024 07:25:28 +0000
+Message-ID: <315279.patch.ba56038507ec@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/71c4c5640501f7b22d5da689fd93c1db95caa3dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/ba56038507ec644bd816ebf469be4f6f220c5a40
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/dump_syms/releases/tag/v2.3.1
-(cherry picked from commit a99657c1d46b99e7a4f72540833c370927552b63)
+https://www.mozilla.org/en-US/firefox/126.0/releasenotes/
+(cherry picked from commit 2e312d3a5bc46f8b66cefbf77fdcf41c9759ae24)
 ---
- pkgs/development/tools/dump_syms/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
-index d708edca0a35..9db9cee57ba5 100644
---- a/pkgs/development/tools/dump_syms/default.nix
-+++ b/pkgs/development/tools/dump_syms/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 8443b8ad768f..616c2701fb0a 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "125.0.3";
++    version = "126.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "18e705a3093290311ccb5f27f01e43fe243ece94c1769a9ccc4fa53d370e32a1ec6a107cdeb531e9468b9aca1a1fe668161adb7acc1ec65fd383837882c7d484";
++      sha512 = "56025b051d544ca294911a1d6a66f09945f71012131881b64313dafb579730810a4b091950c90a21d4fd3f393ba23670d8409086e1677d80d0bbbe347c303527";
+     };
  
- let
-   pname = "dump_syms";
--  version = "2.3.0";
-+  version = "2.3.1";
- in
- rustPackages_1_76.rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -26,10 +26,10 @@ rustPackages_1_76.rustPlatform.buildRustPackage {
-     owner = "mozilla";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-F+yXFT6PsHpluxyF+aUiuLTLqlsjfQ5tk/JjcHgJkQ8=";
-+    hash = "sha256-mSup3AMYsPu/Az6QXhdCFSxGcIpel4zNN0g/95gPDS0=";
-   };
- 
--  cargoSha256 = "sha256-I5CfrLWVTUwOtZrje3eATFen5u9MEH79Rk30ZNhaG98=";
-+  cargoSha256 = "sha256-INzCyF/tvCp4L6Btrw8AGTBAgdFiBlywzO3+SSE4beI=";
- 
-   # Workaround for https://github.com/nixos/nixpkgs/issues/166205
-   env = lib.optionalAttrs stdenv.cc.isClang {
+     extraPatches = [

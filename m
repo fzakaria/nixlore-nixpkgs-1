@@ -1,26 +1,26 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: unstable-2023-11-18 -> unstable-2024-05-21
-Date: Tue, 28 May 2024 15:31:54 +0000
-Message-ID: <315118.rc1617517498@nixpkgs.nixlore.dev>
-In-Reply-To: <315118.rc1617430110@nixpkgs.nixlore.dev>
-References: <315118@nixpkgs.nixlore.dev> <315118.rc1617430110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix linking against libc++ with lld
+Date: Tue, 28 May 2024 15:46:48 +0000
+Message-ID: <315251.rc1617538074@nixpkgs.nixlore.dev>
+In-Reply-To: <315251.rc1616819389@nixpkgs.nixlore.dev>
+References: <315251@nixpkgs.nixlore.dev> <315251.rc1616819389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315118#discussion_r1617517498
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315251#discussion_r1617538074
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gpu-screen-recorder/default.nix b/pkgs/applications/video/gpu-screen-recorder/default.nix
-> @@ -49,7 +51,7 @@ stdenv.mkDerivation {
->      mv $out/bin/gpu-screen-recorder $out/bin/.wrapped/
->      makeWrapper "$out/bin/.wrapped/gpu-screen-recorder" "$out/bin/gpu-screen-recorder" \
->      --prefix LD_LIBRARY_PATH : ${libglvnd}/lib \
-> -    --prefix PATH : $out/bin
-> +    --suffix PATH : $out/bin
->    '';
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -47,10 +47,15 @@ stdenv.mkDerivation rec {
+>      ++ lib.optional (stdenv.isDarwin && stdenv.isx86_64) "--with-lg-vaddr=48"
+>    ;
 >  
->    meta = with lib; {
+> -  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-error=array-bounds";
+> +  env = {
+> +    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-error=array-bounds";
+> +    # Tries to reference undefined shlibs
+> +    NIX_LDFLAGS = lib.optionalString (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") "--allow-shlib-undefined";
 
-It's apparently in bad form. I don't sway one way or the other, it's just most recent PRs I've seen/made they wanted this change done. https://github.com/NixOS/nixpkgs/pull/294383/files https://github.com/NixOS/rfcs/pull/120/files
+Yes, I had the errors mentioned in the original issue report without this

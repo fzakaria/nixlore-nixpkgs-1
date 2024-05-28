@@ -1,56 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] dump_syms: 2.2.2 -> 2.3.0
-Date: Tue, 28 May 2024 07:25:25 +0000
-Message-ID: <315279.patch.012a10f060e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] dump_syms: add SystemConfiguration to fix darwin build
+Date: Tue, 28 May 2024 07:25:26 +0000
+Message-ID: <315279.patch.aaac636603a9@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/012a10f060e245582949a073dbda7c1c9981ba90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/aaac636603a908151aadd78d8e185c26f169d5db
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/dump_syms/releases/tag/v2.3.0
-(cherry picked from commit 4f700901bd6c71f7e0795bdce2907b80c3e8f159)
+(cherry picked from commit 921136781da98c331f155ad9b42d89a9c9803a22)
 ---
- pkgs/development/tools/dump_syms/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/dump_syms/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix              | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
-index a5dab42219f8..261072797c6c 100644
+index 261072797c6c..d708edca0a35 100644
 --- a/pkgs/development/tools/dump_syms/default.nix
 +++ b/pkgs/development/tools/dump_syms/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , stdenv
--, rustPlatform
-+, rustPackages_1_76
- , fetchFromGitHub
- , pkg-config
- , openssl
-@@ -16,19 +16,19 @@
+@@ -7,6 +7,7 @@
  
- let
-   pname = "dump_syms";
--  version = "2.2.2";
-+  version = "2.3.0";
- in
--rustPlatform.buildRustPackage {
-+rustPackages_1_76.rustPlatform.buildRustPackage {
-   inherit pname version;
+ # darwin
+ , Security
++, SystemConfiguration
  
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8kyicTtY7h1CDM4UGOHsppRRTraU6JLe24MKtoduiz0=";
-+    hash = "sha256-F+yXFT6PsHpluxyF+aUiuLTLqlsjfQ5tk/JjcHgJkQ8=";
+ # tests
+ , firefox-esr-unwrapped
+@@ -43,6 +44,7 @@ rustPackages_1_76.rustPlatform.buildRustPackage {
+     openssl
+   ] ++ lib.optionals (stdenv.isDarwin) [
+     Security
++    SystemConfiguration
+   ];
+ 
+   checkFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be626048bb85..60680549b54f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7670,7 +7670,7 @@ with pkgs;
    };
  
--  cargoSha256 = "sha256-5WiGckh/jq7AHH3JWZL8tIsj1Gqr8iLX7IyppKsW96k=";
-+  cargoSha256 = "sha256-I5CfrLWVTUwOtZrje3eATFen5u9MEH79Rk30ZNhaG98=";
+   dump_syms = callPackage ../development/tools/dump_syms {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
  
-   # Workaround for https://github.com/nixos/nixpkgs/issues/166205
-   env = lib.optionalAttrs stdenv.cc.isClang {
+   dumpasn1 = callPackage ../tools/security/dumpasn1 { };

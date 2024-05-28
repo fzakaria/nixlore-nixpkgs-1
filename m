@@ -1,42 +1,74 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_10/24]_libadwaita:_1.5.0_=E2=86=92_1.5.1?=
-Date: Tue, 28 May 2024 06:59:49 +0000
-Message-ID: <315267.patch.eabea84579a7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_11/24]_libmsgraph:_0.2.1_=E2=86=92_0.2.2?=
+Date: Tue, 28 May 2024 06:59:50 +0000
+Message-ID: <315267.patch.39437a77eb23@nixpkgs.nixlore.dev>
 In-Reply-To: <315267@nixpkgs.nixlore.dev>
 References: <315267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315267/commits/eabea84579a7f5f8bacb83f1fbb541b93a0b1d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315267/commits/39437a77eb23d46d4a85b19140e7f86db3dcea22
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.5.0...1.5.1
-(cherry picked from commit 4653e5d070eb404d91ff9cc5705b65ff55c0f47b)
+https://gitlab.gnome.org/GNOME/msgraph/-/compare/0.2.1...0.2.2
+(cherry picked from commit 8a08782e4dfc5b8d31063e2eb5d047f030bf9c79)
 ---
- pkgs/development/libraries/libadwaita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libmsgraph/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index 1301f9fe923d..7f7f93c37949 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/by-name/li/libmsgraph/package.nix b/pkgs/by-name/li/libmsgraph/package.nix
+index a3cb929f8041..011d4bab9a81 100644
+--- a/pkgs/by-name/li/libmsgraph/package.nix
++++ b/pkgs/by-name/li/libmsgraph/package.nix
+@@ -7,23 +7,23 @@
+ , ninja
+ , pkg-config
+ , uhttpmock_1_0
++, libxml2
+ , glib
+ , gnome-online-accounts
+ , json-glib
+-, librest_1_0
+ , libsoup_3
+ , gnome
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libadwaita";
--  version = "1.5.0";
-+  version = "1.5.1";
+   pname = "libmsgraph";
+-  version = "0.2.1";
++  version = "0.2.2";
  
    outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = finalAttrs.version;
--    hash = "sha256-uEaBI2jHlMdVprMGRZe/8HszO3nEBUJaJtvJjrMOjE4=";
-+    hash = "sha256-dH0VPIt6SGTDcb1I72cKnNlyqZ3dptvKmMDjOd17BfA=";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/msgraph/${lib.versions.majorMinor finalAttrs.version}/msgraph-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-4OWeqorj4KSOwKbC/tBHCFanCSSOkhK2odA33leS7Ls=";
++    hash = "sha256-EsyVT3ULsTes6FAP6TVdJubgDvbMqrKVDp02DpJ1gzU=";
    };
  
-   depsBuildBuild = [
+   nativeBuildInputs = [
+@@ -36,21 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     uhttpmock_1_0
++    libxml2
+   ];
+ 
+   propagatedBuildInputs = [
+     glib
+     gnome-online-accounts
+     json-glib
+-    librest_1_0
+     libsoup_3
+   ];
+ 
+-  mesonFlags = [
+-    # https://gitlab.gnome.org/GNOME/msgraph/-/merge_requests/9
+-    "-Dc_args=-Wno-error=format-security"
+-  ];
+-
+   postFixup = ''
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+     moveToOutput "share/doc/msgraph-0" "$devdoc"

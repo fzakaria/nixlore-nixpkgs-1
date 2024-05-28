@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jcelerier" <jcelerier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: fix broken source downloads
-Date: Tue, 21 May 2024 09:57:47 +0000
-Message-ID: <277159.closed.1716285467@nixpkgs.nixlore.dev>
-In-Reply-To: <277159@nixpkgs.nixlore.dev>
-References: <277159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add @jcelerier
+Date: Tue, 28 May 2024 17:30:41 +0000
+Message-ID: <277145.c2135774525@nixpkgs.nixlore.dev>
+In-Reply-To: <277145@nixpkgs.nixlore.dev>
+References: <277145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277159
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277145#issuecomment-2135774525
+X-GitHub-Login: jcelerier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+sorry, this fell a bit far in the backlog...

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ustreamer: enable v4p (video passthrough)
-Date: Tue, 28 May 2024 08:35:34 +0000
-Message-ID: <314924.c2134648501@nixpkgs.nixlore.dev>
-In-Reply-To: <314924@nixpkgs.nixlore.dev>
-References: <314924@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_staging-24.05]_pythonPackages.shiboke?= =?utf-8?q?n2:_mark_as_broken_on_Python_=E2=89=A5_3.12?=
+Date: Tue, 28 May 2024 08:40:26 +0000
+Message-ID: <315035.r2082134607@nixpkgs.nixlore.dev>
+In-Reply-To: <315035@nixpkgs.nixlore.dev>
+References: <315035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314924#issuecomment-2134648501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315035#pullrequestreview-2082134607
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ustreamer
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

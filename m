@@ -1,59 +1,188 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.strings: add `trim`
-Date: Tue, 28 May 2024 17:29:58 +0000
-Message-ID: <315411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.strings: add `trim` and `trimWith`
+Date: Tue, 28 May 2024 17:29:59 +0000
+Message-ID: <315411.patch.aad87c2aa8d0@nixpkgs.nixlore.dev>
+In-Reply-To: <315411@nixpkgs.nixlore.dev>
+References: <315411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411/commits/aad87c2aa8d00fe8a9c4d8198cf166d652f8f28c
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`strings.trim` returns a copy of the string with all leading and trailing whitespace removed.
+`strings.trim` returns a copy of the string with all leading and trailing
+whitespace removed.
 
-`strings.trimWith` does the same thing, but calling code can decide whether to trim the start and/or end of the string.
-
-The obvious regex `[[:string:]]*(.*)[[:string:]]*` wouldn't work, because the `(.*)` is greedy and matches trailing whitespace. Since [ERE](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap09.html#tag_09_04) doesn't support lazy/reluctant matches (`.*?`) introduced in perl-style regexes, we need to use a regex that fails to match blank/empty strings. This case is handled using `optionalString`.
-
-## Description of changes
-
-`trim` is a fairly core function included in most standard libraries. I've personally come across a couple scenarios where I would've liked to have been able to trim strings.
-
-I've added a few basic tests.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Pinging recent contributors to lib.string: @infinisil @AndersonTorres @FireyFly @eclairevoyant @h7x4
-
+`strings.trimWith` does the same thing, but calling code can decide
+whether to trim the start and/or end of the string.
 ---
+ lib/default.nix    |  2 +-
+ lib/strings.nix    | 62 +++++++++++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 66 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 129 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315411
-base-commit: b7aed13df5ea800264d72cb76b9db5031afc322f
+diff --git a/lib/default.nix b/lib/default.nix
+index d637ca203f0e..63a31101eee7 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -105,7 +105,7 @@ let
+       hasInfix hasPrefix hasSuffix stringToCharacters stringAsChars escape
+       escapeShellArg escapeShellArgs
+       isStorePath isStringLike
+-      isValidPosixName toShellVar toShellVars
++      isValidPosixName toShellVar toShellVars trim trimWith
+       escapeRegex escapeURL escapeXML replaceChars lowerChars
+       upperChars toLower toUpper addContextFrom splitString
+       removePrefix removeSuffix versionOlder versionAtLeast
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 67bb669d04e0..18ef707750bb 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -157,6 +157,68 @@ rec {
+   */
+   replicate = n: s: concatStrings (lib.lists.replicate n s);
+ 
++  /*
++    Remove leading and trailing whitespace from a string.
++
++    Whitespace is defined as any of the following characters:
++      " ", "\t" "\r" "\n"
++
++    Type: trim :: string -> string
++
++    Example:
++      trim "   hello, world!   "
++      => "hello, world!"
++  */
++  trim = trimWith {
++    start = true;
++    end = true;
++  };
++
++  /*
++    Remove leading and/or trailing whitespace from a string.
++
++    Whitespace is defined as any of the following characters:
++      " ", "\t" "\r" "\n"
++
++    Type: trimWith :: Attrs -> string -> string
++
++    Example:
++      trimWith { start = true; } "   hello, world!   "}
++      => "hello, world!   "
++      trimWith { end = true; } "   hello, world!   "}
++      => "   hello, world!"
++  */
++  trimWith =
++    {
++      # Trim leading whitespace
++      start ? false,
++      # Trim trailing whitespace
++      end ? false,
++    }:
++    s:
++    let
++      # Define our own whitespace character class instead of using
++      # `[:space:]`, which is not well-defined.
++      chars = " \t\r\n";
++
++      # To match up until trailing whitespace, we need to capture a
++      # group that ends with a non-whitespace character.
++      regex =
++        if start && end then
++          "[${chars}]*(.*[^${chars}])[${chars}]*"
++        else if start then
++          "[${chars}]*(.*)"
++        else if end then
++          "(.*[^${chars}])[${chars}]*"
++        else
++          "(.*)";
++
++      # If the string was empty or entirely whitespace,
++      # then the regex may not match and `res` will be `null`.
++      res = match regex s;
++    in
++      optionalString (res != null) (head res);
++
+   /* Construct a Unix-style, colon-separated search path consisting of
+      the given `subDir` appended to each of the given paths.
+ 
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 4294d29b47ef..d59f5586b82d 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -369,6 +369,72 @@ runTests {
+     expected = "hellohellohellohellohello";
+   };
+ 
++  # Test various strings are trimmed correctly
++  testTrimString = {
++    expr =
++    let
++      testValues = f: mapAttrs (_: f) {
++        empty = "";
++        cr = "\r";
++        lf = "\n";
++        tab = "\t";
++        spaces = "   ";
++        leading = "  Hello, world";
++        trailing = "Hello, world   ";
++        mixed = " Hello, world ";
++        mixed-tabs = " \t\tHello, world \t \t ";
++        multiline = "  Hello,\n  world!  ";
++        multiline-crlf = "  Hello,\r\n  world!  ";
++      };
++    in
++      {
++        leading = testValues (strings.trimWith { start = true; });
++        trailing = testValues (strings.trimWith { end = true; });
++        both = testValues strings.trim;
++      };
++    expected = {
++      leading = {
++        empty = "";
++        cr = "";
++        lf = "";
++        tab = "";
++        spaces = "";
++        leading = "Hello, world";
++        trailing = "Hello, world   ";
++        mixed = "Hello, world ";
++        mixed-tabs = "Hello, world \t \t ";
++        multiline = "Hello,\n  world!  ";
++        multiline-crlf = "Hello,\r\n  world!  ";
++      };
++      trailing = {
++        empty = "";
++        cr = "";
++        lf = "";
++        tab = "";
++        spaces = "";
++        leading = "  Hello, world";
++        trailing = "Hello, world";
++        mixed = " Hello, world";
++        mixed-tabs = " \t\tHello, world";
++        multiline = "  Hello,\n  world!";
++        multiline-crlf = "  Hello,\r\n  world!";
++      };
++      both = {
++        empty = "";
++        cr = "";
++        lf = "";
++        tab = "";
++        spaces = "";
++        leading = "Hello, world";
++        trailing = "Hello, world";
++        mixed = "Hello, world";
++        mixed-tabs = "Hello, world";
++        multiline = "Hello,\n  world!";
++        multiline-crlf = "Hello,\r\n  world!";
++      };
++    };
++  };
++
+   testSplitStringsSimple = {
+     expr = strings.splitString "." "a.b.c.d";
+     expected = [ "a" "b" "c" "d" ];

@@ -1,17 +1,15 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.wagtail: 6.0.2 -> 6.1.2
-Date: Mon, 27 May 2024 20:40:45 +0000
-Message-ID: <309466.r2081444668@nixpkgs.nixlore.dev>
-In-Reply-To: <309466@nixpkgs.nixlore.dev>
-References: <309466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.84 -> 0.0.85
+Date: Tue, 28 May 2024 11:34:26 +0000
+Message-ID: <309116.closed.1716896066@nixpkgs.nixlore.dev>
+In-Reply-To: <309116@nixpkgs.nixlore.dev>
+References: <309116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309466#pullrequestreview-2081444668
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309116
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sephii <sephii@users.noreply.github.com>
+Closed without merging.

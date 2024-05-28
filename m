@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sobte" <Sobte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powerpipe: 0.3.0 -> 0.3.1
-Date: Tue, 28 May 2024 17:17:52 +0000
-Message-ID: <315405.patch.667d27d9374a@nixpkgs.nixlore.dev>
-In-Reply-To: <315405@nixpkgs.nixlore.dev>
-References: <315405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] windows11-fonts: init at 10.0.26100.1742-3, windows10-fonts: init at 10.0.19045.2006-1
+Date: Tue, 28 May 2024 17:18:00 +0000
+Message-ID: <315274.rc1617653307@nixpkgs.nixlore.dev>
+In-Reply-To: <315274.rc1617129701@nixpkgs.nixlore.dev>
+References: <315274@nixpkgs.nixlore.dev> <315274.rc1617129701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315405/commits/667d27d9374af26922507410fa059c47d7f2f088
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315274#discussion_r1617653307
+X-GitHub-Login: Sobte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/powerpipe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/data/fonts/windows-fonts/default.nix b/pkgs/data/fonts/windows-fonts/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +              + name
+> +              + ''
+> +                /share/fonts/truetype/*.{ttf,ttc} $out/share/fonts/truetype
+> +                              install -Dm644 Windows/System32/Licenses/neutral/*/*/license.rtf -t $''
+> +              + name
+> +              + ''
+> +                /share/licenses
+> +              ''
 
-diff --git a/pkgs/by-name/po/powerpipe/package.nix b/pkgs/by-name/po/powerpipe/package.nix
-index 007ded352267..ecc090646ad2 100644
---- a/pkgs/by-name/po/powerpipe/package.nix
-+++ b/pkgs/by-name/po/powerpipe/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "powerpipe";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "powerpipe";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lG2MYLb/8bv8SOLPZvZNtf5WM1qOJWEBTpLU2MzPbLs=";
-+    hash = "sha256-tvGCgpuWMCzBldgxf4caKiUe7EpraJJeOVBwNqU60oc=";
-   };
- 
--  vendorHash = "sha256-K8SfPWn4IGQNPdax0Qe4KD+XttvDe2xj361zz55u6tA=";
-+  vendorHash = "sha256-C3memfHNSlkiwhwB5zCXCtUOII3IjFD5FHGd8uPGmpU=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = [
+My source code is this:
+
+```nix
+''install -Dm644 ${source.${name}} -t $'' + name + ''/share/fonts/truetype
+  ln -s $'' + name + ''/share/fonts/truetype/*.{ttf,ttc} $out/share/fonts/truetype
+  install -Dm644 Windows/System32/Licenses/neutral/*/*/license.rtf -t $'' + name + '' /share/licenses
+''
+```
+
+Because it needs to go through nixfmt-rfc-style, it becomes commit like this, I tried to change it, it should be much better if I declare a variable.
+
+Current Code:
+```nix
+let
+  outHome = "$" + name;
+in
+(''
+  install -Dm644 ${source.${name}} -t ${outHome}/share/fonts/truetype
+  ln -s ${outHome}/share/fonts/truetype/*.{ttf,ttc} $out/share/fonts/truetype
+  install -Dm644 Windows/System32/Licenses/neutral/*/*/license.rtf -t ${outHome}/share/licenses
+'')
+```

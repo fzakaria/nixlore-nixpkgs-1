@@ -1,16 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.8.10-lqx1 -> 6.8.11-lqx1
-Date: Tue, 28 May 2024 18:02:50 +0000
-Message-ID: <315122.c2135831682@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 18:03:04 +0000
+Message-ID: <315122.c2135832049@nixpkgs.nixlore.dev>
 In-Reply-To: <315122@nixpkgs.nixlore.dev>
 References: <315122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315122#issuecomment-2135831682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315122#issuecomment-2135832049
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #315417
+Successfully created backport PR for `release-24.05`:
+- #315418

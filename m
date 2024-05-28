@@ -1,15 +1,38 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] experienced-pixel-dungeon: 2.17.2 -> 2.18
-Date: Tue, 28 May 2024 13:57:05 +0000
-Message-ID: <315326.merged.1716904625@nixpkgs.nixlore.dev>
-In-Reply-To: <315326@nixpkgs.nixlore.dev>
-References: <315326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] violet: init at 0.4.6
+Date: Tue, 28 May 2024 13:57:10 +0000
+Message-ID: <315319.rc1617295762@nixpkgs.nixlore.dev>
+In-Reply-To: <315319.patch.8f2509d79f29@nixpkgs.nixlore.dev>
+References: <315319@nixpkgs.nixlore.dev> <315319.patch.8f2509d79f29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315326
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315319#discussion_r1617295762
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3438f8404703e36c37e2a83d486302c9500d5bcc.
+> diff --git a/pkgs/by-name/vi/violet/package.nix b/pkgs/by-name/vi/violet/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Lightweight STUN/TURN server";
+> +    homepage = "https://github.com/paullouisageneau/violet";
+> +    license = licenses.gpl2Only;
+> +    maintainers = with maintainers; [ oluceps ];
+> +    mainProgram = "violet";
+> +    platforms = platforms.all;
+> +  };
+
+```suggestion
+  meta = {
+    description = "Lightweight STUN/TURN server";
+    homepage = "https://github.com/paullouisageneau/violet";
+    license = lib.licenses.gpl2Only;
+    mainProgram = "violet";
+    maintainers = with lib.maintainers; [ oluceps ];
+    platforms = lib.platforms.all;
+  };
+```
+
+https://github.com/NixOS/nixpkgs/issues/208242

@@ -1,56 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "deinferno" <deinferno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texpresso: 0-unstable-2024-05-09 -> 0-unstable-2024-05-23
-Date: Tue, 28 May 2024 04:03:27 +0000
-Message-ID: <315241.patch.110d28defd33@nixpkgs.nixlore.dev>
-In-Reply-To: <315241@nixpkgs.nixlore.dev>
-References: <315241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmware-workstation: 17.5.1 -> 17.5.2
+Date: Tue, 28 May 2024 04:03:55 +0000
+Message-ID: <315242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315241/commits/110d28defd33c0c4323d95a8e79a26fd1854f6aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315242
+X-GitHub-Login: deinferno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texpresso/default.nix  | 4 ++--
- pkgs/tools/typesetting/tex/texpresso/tectonic.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/typesetting/tex/texpresso/default.nix b/pkgs/tools/typesetting/tex/texpresso/default.nix
-index 52e8be777c09..f64dc3aae07e 100644
---- a/pkgs/tools/typesetting/tex/texpresso/default.nix
-+++ b/pkgs/tools/typesetting/tex/texpresso/default.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "texpresso";
--  version = "0-unstable-2024-05-09";
-+  version = "0-unstable-2024-05-23";
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "let-def";
-     repo = "texpresso";
--    rev = "8b6cfcd10c03596bc3645ac8425a48b105d8650d";
-+    rev = "01cafac1ec6d33d5e169a0202f23a6f565cc55b8";
-     hash = "sha256-uLGanGEUGzxIYFbU3U8LLV3bpn/IN9XltvWCmwSlD7E=";
-   };
- 
-diff --git a/pkgs/tools/typesetting/tex/texpresso/tectonic.nix b/pkgs/tools/typesetting/tex/texpresso/tectonic.nix
-index 838a51324a09..603c4d5ad3f4 100644
---- a/pkgs/tools/typesetting/tex/texpresso/tectonic.nix
-+++ b/pkgs/tools/typesetting/tex/texpresso/tectonic.nix
-@@ -6,8 +6,8 @@ tectonic-unwrapped.override (old: {
-       src = fetchFromGitHub {
-         owner = "let-def";
-         repo = "tectonic";
--        rev = "b38cb3b2529bba947d520ac29fbb7873409bd270";
--        hash = "sha256-ap7fEPHsASAphIQkjcvk1CC7egTdxaUh7IpSS5os4W8=";
-+        rev = "bc522fabfdd17099deac2e12662b2a0810ceb104";
-+        hash = "sha256-0esXnUML6C9DYrpmBBB+ACypLvnLsYE9fuNiiCFfYzw=";
-         fetchSubmodules = true;
-       };
-       cargoHash = "sha256-62sxvPIiY3len1wsl7QelK3u4ekftIjcTqoIGZMYb5A=";
+This PR should close #310121
+
+This derivation now uses https://softwareupdate.vmware.com as source, as of changes to distribution stated in [this blog](https://blogs.vmware.com/workstation/2024/05/vmware-workstation-pro-now-available-free-for-personal-use.html)
+
+Those changes by Broadcom causes derivation to become a little more complex by now needing to download all the components separately.
+Many thanks to @kulczwoj for providing overlay that this PR was based on.
+
+Change in software itself are minor for now.
+
+Also fixes SQLite INSERT INTO syntax.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315242
+base-commit: c01818d57c9d47b9d9b85ab84b5dc04e6c830d63

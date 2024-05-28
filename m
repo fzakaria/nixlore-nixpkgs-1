@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.13.2 -> 0.15.0-prerelease.20
-Date: Tue, 28 May 2024 06:37:51 +0000
-Message-ID: <306846.closed.1716878271@nixpkgs.nixlore.dev>
-In-Reply-To: <306846@nixpkgs.nixlore.dev>
-References: <306846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [Backport release-23.11] level-zero: 1.15.1 -> 1.16.4, intel-graphics-compiler: 1.0.14828.8 -> 1.0.16238.4, intel-compute-runtime: 23.30.26918.20 -> 24.13.29138.7
+Date: Tue, 28 May 2024 09:12:16 +0000
+Message-ID: <306833.c2134721904@nixpkgs.nixlore.dev>
+In-Reply-To: <306833@nixpkgs.nixlore.dev>
+References: <306833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306846
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306833#issuecomment-2134721904
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I really don't want to merge a potential breaking change so late into the release cycle. Can you just update to 24.05? 😅

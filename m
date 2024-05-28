@@ -1,38 +1,43 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] arc-browser: 1.41.0-49440 -> 1.42.0-49714
-Date: Tue, 28 May 2024 07:24:16 +0000
-Message-ID: <315279.patch.94d92058a920@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] cargo-bloat: 0.12.0 -> 0.12.1
+Date: Tue, 28 May 2024 07:24:17 +0000
+Message-ID: <315279.patch.5c342df61292@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/94d92058a920612b9c929138c375e8f78c1d6e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/5c342df61292330733d5ac89074f3c5888c98c5f
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://resources.arc.net/hc/en-us/articles/20498293324823-Arc-for-macOS-2024-Release-Notes#may92024
-(cherry picked from commit cb9c880672247c4e59b2bf517c66b935bf4ce0d4)
+(cherry picked from commit 8e4c17768e7397bef3cf775d644f383ae63e5c80)
 ---
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cargo-bloat/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 094249825dd6..4f8a22e89bb9 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/by-name/ca/cargo-bloat/package.nix b/pkgs/by-name/ca/cargo-bloat/package.nix
+index b0026988c9a1..4c77fbbb384c 100644
+--- a/pkgs/by-name/ca/cargo-bloat/package.nix
++++ b/pkgs/by-name/ca/cargo-bloat/package.nix
+@@ -2,16 +2,16 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.41.0-49440";
-+  version = "1.42.0-49714";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-bloat";
+-  version = "0.12.0";
++  version = "0.12.1";
  
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-+3XK94LX2UBof7cUpVzc4DTyp9xMH2v5n7LQD4gdANA=";
-+    hash = "sha256-fPb4g9rGJqeXuO2ytSo/8r0RB/h/EYa763JAFNqIPY8=";
+   src = fetchFromGitHub {
+     owner = "RazrFalcon";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-vPk6ERl0VM1TjK/JRMcXqCvKqSTuw78MsmQ0xImQyd4=";
++    hash = "sha256-B71VX7cJe1giOLmk3cQE8Zxr7fKGyQkoXRuM+NzBcb8=";
    };
  
-   nativeBuildInputs = [ undmg ];
+-  cargoHash = "sha256-6fMFGLH16Z1O+ETlr0685TXHup1vJetfzPdNC2Lw9uM=";
++  cargoHash = "sha256-BBFLyMx1OPT2XAM6pofs2kV/3n3FrNu0Jkyr/Y3smnI=";
+ 
+   meta = with lib; {
+     description = "A tool and Cargo subcommand that helps you find out what takes most of the space in your executable";

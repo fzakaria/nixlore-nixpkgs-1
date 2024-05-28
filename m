@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeal: 0.7.0 -> 0.7.1
-Date: Tue, 28 May 2024 00:27:00 +0000
-Message-ID: <315216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeal: 0.7.0 -> 0.7.1
+Date: Tue, 28 May 2024 00:27:01 +0000
+Message-ID: <315216.patch.b85b47183eab@nixpkgs.nixlore.dev>
+In-Reply-To: <315216@nixpkgs.nixlore.dev>
+References: <315216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315216/commits/b85b47183eabafab402ffb1109e915bfc0750186
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,72 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/zealdocs/zeal/compare/v0.7.0...v0.7.1
 
 Changelog: https://github.com/zealdocs/zeal/releases/tag/v0.7.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/documentation/zeal/default.nix | 26 +++++++-----------------
+ 1 file changed, 7 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315216
-base-commit: 406ed192408525daa81e4863285c93821353e287
+diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
+index 3dd2f1c02c94..6bf32351425a 100644
+--- a/pkgs/data/documentation/zeal/default.nix
++++ b/pkgs/data/documentation/zeal/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch2
+ , cmake
+ , extra-cmake-modules
+ , pkg-config
+@@ -22,30 +21,15 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zeal";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "zealdocs";
+     repo = "zeal";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-s1FaazHVtWE697BO0hIOgZVowdkq68R9x327ZnJRnlo=";
++    hash = "sha256-918hWy5be5mHINLbFJPiE29wlL1kRUD4MS3AjML/6fs=";
+   };
+ 
+-  patches = [
+-    # fix build with qt 6.6.0
+-    # treewide: replace deprecated qAsConst with std::as_const()
+-    # https://github.com/zealdocs/zeal/pull/1565
+-    (fetchpatch2 {
+-      url = "https://github.com/zealdocs/zeal/commit/d50a0115d58df2b222ede4c3a76b9686f4716465.patch";
+-      hash = "sha256-Ub6RCZGpLSOjvK17Jrm+meZuZGXcC4kI3QYl5HbsLWU=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace 'ZEAL_VERSION_SUFFIX "-dev"' 'ZEAL_VERSION_SUFFIX ""'
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules
+@@ -64,6 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals isQt5 [ qtx11extras ];
+ 
++  cmakeFlags = [
++    (lib.cmakeBool "ZEAL_RELEASE_BUILD" true)
++  ];
++
+   meta = {
+     description = "A simple offline API documentation browser";
+     longDescription = ''
+@@ -71,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+       app), available for Linux and Windows.
+     '';
+     homepage = "https://zealdocs.org/";
+-    changelog = "https://github.com/zealdocs/zeal/releases";
++    changelog = "https://github.com/zealdocs/zeal/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ peterhoeg AndersonTorres ];
+     mainProgram = "zeal";

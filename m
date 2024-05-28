@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logiops: 0.3.3 -> 0.3.4
-Date: Tue, 28 May 2024 19:13:40 +0000
-Message-ID: <315244.merged.1716923620@nixpkgs.nixlore.dev>
-In-Reply-To: <315244@nixpkgs.nixlore.dev>
-References: <315244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texpresso: 0-unstable-2024-05-09 -> 0-unstable-2024-05-23
+Date: Tue, 28 May 2024 19:14:16 +0000
+Message-ID: <315241.r2083666050@nixpkgs.nixlore.dev>
+In-Reply-To: <315241@nixpkgs.nixlore.dev>
+References: <315241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315241#pullrequestreview-2083666050
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b21094c13c1e653661ecd8c7a14ade8852ab1fd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

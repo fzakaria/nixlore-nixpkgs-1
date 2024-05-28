@@ -1,34 +1,43 @@
-From: "EricWF" <EricWF@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_git: update to 19.0.0-unstable-2024-06-12
-Date: Tue, 28 May 2024 05:26:01 +0000
-Message-ID: <304141.c2134369147@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 05:38:36 +0000
+Message-ID: <304141.c2134382807@nixpkgs.nixlore.dev>
 In-Reply-To: <304141@nixpkgs.nixlore.dev>
 References: <304141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304141#issuecomment-2134369147
-X-GitHub-Login: EricWF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304141#issuecomment-2134382807
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `stddef.h` header that's missing should be found in the `<clang-install-prefix>/lib/clang/<version>/include/stddef.h`.
-On my debian system, the actual path is `/usr/local/lib/clang/19/include/stddef.h`.
-
-In the first case you're building C++, in the second you're building C. In both cases, Clang should be providing the header.
-
-You can add `-v` to the command invocation and Clang should dump the include paths its using, along with diagnostics about any include paths that were added, but don't exist. For example:
-
-`clang -v -xc /dev/null -fsyntax-only`
-```c++
-ignoring nonexistent directory "/usr/lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include"
-ignoring nonexistent directory "/include"
+@EricWF This is the result:
+```
+clang version 19.0.0git
+Target: aarch64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /nix/store/lkwv21jayla68rijvyncn7ajlddxw4d1-clang-19.0.0-unstable-2024-05-26/bin
+Found candidate GCC installation: /nix/store/8y16aj4mk0rbck2hlg538322d5r1gi7m-gcc-13.2.0/lib/gcc/aarch64-unknown-linux-gnu/13.2.0
+Found candidate GCC installation: /nix/store/8y16aj4mk0rbck2hlg538322d5r1gi7m-gcc-13.2.0/lib64/gcc/aarch64-unknown-linux-gnu/13.2.0
+Selected GCC installation: /nix/store/8y16aj4mk0rbck2hlg538322d5r1gi7m-gcc-13.2.0/lib64/gcc/aarch64-unknown-linux-gnu/13.2.0
+Candidate multilib: .;@m64
+Selected multilib: .;@m64
+clang++: warning: -Wl,-dynamic-linker=/nix/store/10pd749c2v3m35d4hk5xdfylyfr1hzqz-glibc-2.39-5/lib/ld-linux-aarch64.so.1: 'linker' input unused [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-L/nix/store/10pd749c2v3m35d4hk5xdfylyfr1hzqz-glibc-2.39-5/lib' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-L/nix/store/8y16aj4mk0rbck2hlg538322d5r1gi7m-gcc-13.2.0/lib/gcc/aarch64-unknown-linux-gnu/13.2.0' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-L/nix/store/i578g2ws943hl9crhapvy35l6j662xpj-gcc-13.2.0-lib/lib' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-L/nix/store/8y16aj4mk0rbck2hlg538322d5r1gi7m-gcc-13.2.0//lib' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-L/nix/store/d1yb0arh6k658anwsgl8d5sks6zcqrgm-gcc-13.2.0-libgcc/lib' [-Wunused-command-line-argument]
+clang++: warning: argument unused during compilation: '-L/nix/store/ivrv22snibgapyj3x4f88zdbqpd99d4x-clang-19.0.0-unstable-2024-05-26-lib/lib' [-Wunused-command-line-argument]
+ (in-process)
+ "/nix/store/lkwv21jayla68rijvyncn7ajlddxw4d1-clang-19.0.0-unstable-2024-05-26/bin/clang++" -cc1 -triple aarch64-unknown-linux-gnu -fsyntax-only -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name null -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +fp-armv8 -target-feature +neon -target-abi aapcs -debugger-tuning=gdb -fdebug-compilation-dir=/home/thecomputerguy -v -fcoverage-compilation-dir=/home/thecomputerguy -nostdsysteminc -resource-dir /nix/store/r0xch7m9d9kx40b501xbqhxnycrh3w62-clang-wrapper-19.0.0-unstable-2024-05-26/resource-root -idirafter /nix/store/dyyak1vqjbj3q9jihmai954jgzdkarsy-glibc-2.39-5-dev/include -isystem /nix/store/8y16aj4mk0rbck2hlg538322d5r1gi7m-gcc-13.2.0/include/c++/13.2.0 -isystem /nix/store/8y16aj4mk0rbck2hlg538322d5r1gi7m-gcc-13.2.0/include/c++/13.2.0/aarch64-unknown-linux-gnu -internal-isystem /nix/store/r0xch7m9d9kx40b501xbqhxnycrh3w62-clang-wrapper-19.0.0-unstable-2024-05-26/resource-root/include -ferror-limit 19 -fno-signed-char -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -target-feature +outline-atomics -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -x c /dev/null
+clang -cc1 version 19.0.0git based upon LLVM 19.0.0git default target aarch64-unknown-linux-gnu
+ignoring nonexistent directory "/nix/store/r0xch7m9d9kx40b501xbqhxnycrh3w62-clang-wrapper-19.0.0-unstable-2024-05-26/resource-root/include"
 #include "..." search starts here:
 #include <...> search starts here:
- /usr/local/lib/clang/19/include
- /usr/local/include
- /usr/include/x86_64-linux-gnu
- /usr/include
+ /nix/store/8y16aj4mk0rbck2hlg538322d5r1gi7m-gcc-13.2.0/include/c++/13.2.0
+ /nix/store/8y16aj4mk0rbck2hlg538322d5r1gi7m-gcc-13.2.0/include/c++/13.2.0/aarch64-unknown-linux-gnu
+ /nix/store/dyyak1vqjbj3q9jihmai954jgzdkarsy-glibc-2.39-5-dev/include
 End of search list.
 ```
-Could you verify that the `lib/clang/<version>/include` is present and contains the `stddef.h` header?

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayatana-indicator-power: 24.1.0 -> 24.5.0
-Date: Tue, 28 May 2024 19:25:12 +0000
-Message-ID: <315333.merged.1716924312@nixpkgs.nixlore.dev>
-In-Reply-To: <315333@nixpkgs.nixlore.dev>
-References: <315333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-psx-hw: unstable-2024-05-17 -> unstable-2024-05-24
+Date: Tue, 28 May 2024 19:25:26 +0000
+Message-ID: <315332.r2083684754@nixpkgs.nixlore.dev>
+In-Reply-To: <315332@nixpkgs.nixlore.dev>
+References: <315332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315332#pullrequestreview-2083684754
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 586a10a7e8ad21392568829bdd075549d2e1c787.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

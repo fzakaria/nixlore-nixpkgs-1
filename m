@@ -1,19 +1,17 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lmstudio: 0.2.22 -> 0.2.24
-Date: Tue, 28 May 2024 09:07:51 +0000
-Message-ID: <314992.c2134713041@nixpkgs.nixlore.dev>
-In-Reply-To: <314992@nixpkgs.nixlore.dev>
-References: <314992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] ledfx: 2.0.96 -> 2.0.99, fix build
+Date: Tue, 28 May 2024 09:12:38 +0000
+Message-ID: <314919.r2082208371@nixpkgs.nixlore.dev>
+In-Reply-To: <314919@nixpkgs.nixlore.dev>
+References: <314919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314992#issuecomment-2134713041
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314919#pullrequestreview-2082208371
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @eeedean merge not permitted (#305350): maintainers/maintainer-list.nix is not in pkgs/by-name/
+Approved.
 
-fair enough 🙃
-
-Guess, we must wait for someone with privileges
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

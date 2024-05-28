@@ -1,22 +1,18 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "pjungkamp" <pjungkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lmstudio: build fails with hash-mismatch
-Date: Tue, 28 May 2024 22:05:31 +0000
-Message-ID: <315452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add "/run/opengl-driver" to jellyfin runtimeDeps
+Date: Tue, 28 May 2024 22:06:03 +0000
+Message-ID: <315415.c2136182212@nixpkgs.nixlore.dev>
+In-Reply-To: <315415@nixpkgs.nixlore.dev>
+References: <315415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315452
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315415#issuecomment-2136182212
+X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-[user@nixos]$ NIXPKGS_ALLOW_UNFREE=1 nix shell --impure github:NixOS/nixpkgs/master#lmstudio
-error: hash mismatch in fixed-output derivation '/nix/store/ckijj426ghwa7aj1cr0zba8lkn0z6kf4-LM_Studio-0.2.22.AppImage.drv':
-         specified: sha256-hcV8wDhulFAxHDBDKicpEGovwcsn9RaIi/idUz+YzD8=
-            got:    sha256-HoAVUU5Z5ueGMSybhT0OKV611v1yU5am0wy0GsCUmvk=
-```
-https://github.com/NixOS/nixpkgs/blob/bfb7a882678e518398ce9a31a881538679f6f092/pkgs/by-name/lm/lmstudio/linux.nix#L11
+I'm annoyed that this override was necessary.
+Overriding ffmpeg shouldn't be needed to get Jellyfin with QSV running.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/315452
+Intel Media SDK can act as a proxy that dispatches to onevpl-intel-gpu. This allows the ffmpeg package compiled without `--enable-libvpl` (but with `--enable-libmfx`) to dispatch to onevpl-intel-gpu and thus use QSV on platforms like alder lake and newer.

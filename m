@@ -1,27 +1,28 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests: add postgresql wal2json test
-Date: Tue, 28 May 2024 11:11:49 +0000
-Message-ID: <315095.rc1617038534@nixpkgs.nixlore.dev>
-In-Reply-To: <315095.rc1616377110@nixpkgs.nixlore.dev>
-References: <315095@nixpkgs.nixlore.dev> <315095.rc1616377110@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 11:12:44 +0000
+Message-ID: <315095.c2134956948@nixpkgs.nixlore.dev>
+In-Reply-To: <315095@nixpkgs.nixlore.dev>
+References: <315095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315095#discussion_r1617038534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315095#issuecomment-2134956948
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql-wal2json.nix b/nixos/tests/postgresql-wal2json.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +with pkgs.lib;
-> +
-> +let
-> +  makeTest = import ./make-test-python.nix;
-> +  makePostgresqlWal2jsonTest = subTestName: postgresqlPackage: let
-> +  in makeTest {
-> +    name = "postgresql-wa2json-${subTestName}";
+Thanks for the review!
 
-Fixed, thanks!
+I've added it to passthru tests, and also made it so that it runs only the specific postgres version.
+
+i.e. the following works for me now:
+
+```
+$ nix-build . -A pkgs.postgresql_16.pkgs.wal2json.passthru.tests.wal2json
+/nix/store/vm8qmafiigqgi2bwibr8bicggnzzrm7h-vm-test-run-postgresql-wal2json-postgresql
+$ nix-build . -A nixosTests.postgresql-wal2json
+/nix/store/kfm1axvmm6ry13j32a8pqvbvw6b4nzjm-vm-test-run-postgresql-wal2json-postgresql_12
+....
+/nix/store/9c39cz802b5k1knkbxs5d2ggnw0lvlkn-vm-test-run-postgresql-wal2json-postgresql_16_jit
+```

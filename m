@@ -1,21 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] grype: unbreak build
-Date: Tue, 28 May 2024 09:08:36 +0000
-Message-ID: <315281.c2134714601@nixpkgs.nixlore.dev>
-In-Reply-To: <315281@nixpkgs.nixlore.dev>
-References: <315281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] tailscale: fix tailscale ssh
+Date: Tue, 28 May 2024 09:09:48 +0000
+Message-ID: <315301.r2082202198@nixpkgs.nixlore.dev>
+In-Reply-To: <315301@nixpkgs.nixlore.dev>
+References: <315301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315281#issuecomment-2134714601
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315301#pullrequestreview-2082202198
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315281` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- grype
-- sbomnix
-- sbomnix.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

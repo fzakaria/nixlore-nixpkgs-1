@@ -1,35 +1,100 @@
 From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] maintainers: add pandapip1
-Date: Tue, 28 May 2024 07:25:09 +0000
-Message-ID: <315279.patch.8ac38986629f@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] pythonPackages.optree: init 0.11.0
+Date: Tue, 28 May 2024 07:25:10 +0000
+Message-ID: <315279.patch.53ee3b2cf74b@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/8ac38986629fd7fb9c6dc87a45ba3e9479f15e8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/53ee3b2cf74b3e96a8e8725f484100b1b3460fe5
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 254a66bf4ec3ed03f48efd71fc8bed49f1f1c441)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/optree/default.nix         | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/optree/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c23b36585d4f..9bdad4805dfa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13940,6 +13940,12 @@
-     githubId = 1788628;
-     name = "pandaman";
-   };
-+  pandapip1 = {
-+    email = "gavinnjohn@gmail.com";
-+    github = "Pandapip1";
-+    githubId = 45835846;
-+    name = "Gavin John";
+diff --git a/pkgs/development/python-modules/optree/default.nix b/pkgs/development/python-modules/optree/default.nix
+new file mode 100644
+index 000000000000..d592c6d51f39
+--- /dev/null
++++ b/pkgs/development/python-modules/optree/default.nix
+@@ -0,0 +1,60 @@
++{ stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, lib
++, cmake
++, setuptools
++, typing-extensions
++, pybind11
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "optree";
++  version = "0.11.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "metaopt";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-VnnnEoXkYJO+S7baH+JZvsW18Tk3TiY9+Cd230OlZWo=";
 +  };
-   panicgh = {
-     email = "nbenes.gh@xandea.de";
-     github = "panicgh";
++
++  dontUseCmakeConfigure = true;
++
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++  nativeBuildInputs = [
++    setuptools
++    pybind11
++    cmake
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++  # prevent import failures from pytest
++  preCheck = ''
++    rm -r optree
++  '';
++  disabledTests = [
++    # Fails because the 'test_treespec' module can't be found
++    "test_treespec_pickle_missing_registration"
++  ];
++  pythonImportsCheck = [
++    "optree"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/metaopt/optree";
++    changelog = "https://github.com/metaopt/optree/releases/tag/v${version}";
++    description = "Optimized PyTree Utilities";
++    maintainers = with maintainers; [ pandapip1 ];
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2c35edd35826..4ca788dc3dcc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8620,6 +8620,8 @@ self: super: with self; {
+ 
+   optimum = callPackage ../development/python-modules/optimum { };
+ 
++  optree = callPackage ../development/python-modules/optree { };
++
+   optuna = callPackage ../development/python-modules/optuna { };
+ 
+   opuslib = callPackage ../development/python-modules/opuslib { };

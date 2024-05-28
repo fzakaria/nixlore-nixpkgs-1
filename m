@@ -1,21 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: unbreak build
-Date: Tue, 28 May 2024 07:22:23 +0000
-Message-ID: <315128.c2134516815@nixpkgs.nixlore.dev>
-In-Reply-To: <315128@nixpkgs.nixlore.dev>
-References: <315128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] freebsd: various improvements and new packages
+Date: Tue, 28 May 2024 07:26:16 +0000
+Message-ID: <315176.rc1616729720@nixpkgs.nixlore.dev>
+In-Reply-To: <315176.rc1616635879@nixpkgs.nixlore.dev>
+References: <315176@nixpkgs.nixlore.dev> <315176.rc1616635879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315128#issuecomment-2134516815
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315176#discussion_r1616729720
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/boot-install.nix b/pkgs/os-specific/bsd/freebsd/pkgs/boot-install.nix
+> @@ -1,10 +1,20 @@
+> [...]
+> +# Wrap GNU coreutils' install
+>  buildPackages.writeShellScriptBin "boot-install" (
+>    freebsd-lib.install-wrapper
+>    + ''
+> +    fixed_args=()
+> +    while [[ ''${#args[0]} > 0 ]]; do
+> +      case "''${args[0]}" in
+> +        -l)
 
-  3 packages built:
-
-- grype
-- sbomnix
-- sbomnix.dist
+Done

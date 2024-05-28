@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: motif
-Date: Tue, 28 May 2024 10:49:17 +0000
-Message-ID: <302449.closed.1716893357@nixpkgs.nixlore.dev>
-In-Reply-To: <302449@nixpkgs.nixlore.dev>
-References: <302449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openfortivpn-webview: init at 1.2.0
+Date: Tue, 28 May 2024 14:06:43 +0000
+Message-ID: <302409.rc1617311204@nixpkgs.nixlore.dev>
+In-Reply-To: <302409.patch.a45a079bbc27@nixpkgs.nixlore.dev>
+References: <302409@nixpkgs.nixlore.dev> <302409.patch.a45a079bbc27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302449
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302409#discussion_r1617311204
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/op/openfortivpn-webview/package.nix b/pkgs/by-name/op/openfortivpn-webview/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +in
+> +
+> +buildNpmPackage {
+> +  inherit pname version;
+> +
+> +  src = (fetchFromGitHub {
+> +    owner = "gm-vm";
+> +    repo = pname;
+
+Interpolating `pname` is discouraged, especially in `repo`

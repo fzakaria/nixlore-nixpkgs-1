@@ -1,42 +1,39 @@
-From: "emilylange" <git@emilylange.de>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] matrix-sliding-sync: 0.99.16 -> 0.99.17
-Date: Tue, 28 May 2024 07:24:33 +0000
-Message-ID: <315279.patch.9f8bf7503bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] gnome.gnome-shell: Fix screencast proxy bus name
+Date: Tue, 28 May 2024 07:24:34 +0000
+Message-ID: <315279.patch.4f1510cd16e0@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/9f8bf7503bd85d5208575f4bd81c8b1fc999a468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/4f1510cd16e020758d968b0f0b302bea0f024f2c
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/sliding-sync/releases/tag/v0.99.17
+As said in the upstream MR this is needed for the GLib CVE-2024-34397 fix.
 
-diff: https://github.com/matrix-org/sliding-sync/compare/refs/tags/v0.99.16...v0.99.17
-(cherry picked from commit 5bec1d93b5ef1a3c788e52f25f687f566a377ff7)
+(cherry picked from commit 5ceece11fb642597f84010dfd593404296895896)
 ---
- pkgs/servers/matrix-synapse/sliding-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/core/gnome-shell/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-index c8f545813538..b0fc3c27f9c2 100644
---- a/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-+++ b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index aa74bec26696..cac2e62384ba 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -103,6 +103,13 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://src.fedoraproject.org/rpms/gnome-shell/raw/9a647c460b651aaec0b8a21f046cc289c1999416/f/0001-gdm-Work-around-failing-fingerprint-auth.patch";
+       sha256 = "pFvZli3TilUt6YwdZztpB8Xq7O60XfuWUuPMMVSpqLw=";
+     })
++
++    # screencast: Correct expected bus name for streams
++    # https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/3303
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/50a011a19dcc6997ea6173c07bb80b2d9888d363.patch";
++      hash = "sha256-ccEpdWgDxwnj7ouzFekpoln5Y2PtgRikWetwK+0U9Fg=";
++    })
+   ];
  
- buildGoModule rec {
-   pname = "matrix-sliding-sync";
--  version = "0.99.16";
-+  version = "0.99.17";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "sliding-sync";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RMA6Nwdajd1ABaNGq4iGNhX+/FCVy8HcNPpcW/mWtcc=";
-+    hash = "sha256-tzhz2Jlhvn2blO5jdWNS++V28kNXmmg+a2BU7g5zTx0=";
-   };
- 
-   vendorHash = "sha256-THjvc0TepIBFOTte7t63Dmadf3HMuZ9m0YzQMI5e5Pw=";
+   nativeBuildInputs = [

@@ -1,17 +1,26 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiln: 0.4.0 -> 0.4.1
-Date: Tue, 28 May 2024 20:17:44 +0000
-Message-ID: <315434.r2083772886@nixpkgs.nixlore.dev>
-In-Reply-To: <315434@nixpkgs.nixlore.dev>
-References: <315434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: add `trim`
+Date: Tue, 28 May 2024 20:18:46 +0000
+Message-ID: <315411.rc1617845217@nixpkgs.nixlore.dev>
+In-Reply-To: <315411.rc1617816541@nixpkgs.nixlore.dev>
+References: <315411@nixpkgs.nixlore.dev> <315411.rc1617816541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315434#pullrequestreview-2083772886
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411#discussion_r1617845217
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -158,6 +158,24 @@ rec {
+>    */
+>    replicate = n: s: concatStrings (lib.lists.replicate n s);
+>  
+> +  /*
+> +    Remove leading and trailing whitespace from a string.
+> +
+> +    Whitespace is defined as any characters matching the regex
+> +    `[[:space:]]`.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+That would definitely avoid the ambiguity! I'm also wondering if non-Ascii spaces included in `[:space:]` would even get matched by Nix

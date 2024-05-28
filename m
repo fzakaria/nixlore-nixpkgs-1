@@ -1,28 +1,23 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add postgresql wal2json test
-Date: Tue, 28 May 2024 11:12:44 +0000
-Message-ID: <315095.c2134956948@nixpkgs.nixlore.dev>
-In-Reply-To: <315095@nixpkgs.nixlore.dev>
-References: <315095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sftpgo: mark as unfreeRedistributable
+Date: Tue, 28 May 2024 11:18:39 +0000
+Message-ID: <315159.rc1617046648@nixpkgs.nixlore.dev>
+In-Reply-To: <315159.rc1616313576@nixpkgs.nixlore.dev>
+References: <315159@nixpkgs.nixlore.dev> <315159.rc1616313576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315095#issuecomment-2134956948
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315159#discussion_r1617046648
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review!
+> diff --git a/pkgs/servers/sftpgo/default.nix b/pkgs/servers/sftpgo/default.nix
+> @@ -58,7 +58,7 @@ buildGoModule rec {
+>        local filesystem, encrypted local filesystem, S3 (compatible) Object Storage,
+>        Google Cloud Storage, Azure Blob Storage, SFTP.
+>      '';
+> -    license = licenses.agpl3Only;
+> +    license = licenses.unfree; # Software is AGPLv3, web UI is unfree
 
-I've added it to passthru tests, and also made it so that it runs only the specific postgres version.
-
-i.e. the following works for me now:
-
-```
-$ nix-build . -A pkgs.postgresql_16.pkgs.wal2json.passthru.tests.wal2json
-/nix/store/vm8qmafiigqgi2bwibr8bicggnzzrm7h-vm-test-run-postgresql-wal2json-postgresql
-$ nix-build . -A nixosTests.postgresql-wal2json
-/nix/store/kfm1axvmm6ry13j32a8pqvbvw6b4nzjm-vm-test-run-postgresql-wal2json-postgresql_12
-....
-/nix/store/9c39cz802b5k1knkbxs5d2ggnw0lvlkn-vm-test-run-postgresql-wal2json-postgresql_16_jit
-```
+Looks like there is a typo in your commit, which is why eval is failing.

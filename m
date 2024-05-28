@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] ledfx: 2.0.96 -> 2.0.99, fix build
-Date: Tue, 28 May 2024 09:13:17 +0000
-Message-ID: <314919.merged.1716887597@nixpkgs.nixlore.dev>
-In-Reply-To: <314919@nixpkgs.nixlore.dev>
-References: <314919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lmstudio: 0.2.22 -> 0.2.24
+Date: Tue, 28 May 2024 09:13:48 +0000
+Message-ID: <314992.r2082210912@nixpkgs.nixlore.dev>
+In-Reply-To: <314992@nixpkgs.nixlore.dev>
+References: <314992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314919
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314992#pullrequestreview-2082210912
+X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 576f015f2f01440b69df96f6ef082adaba32261d.
+Changes requested.
+
+I just skimmed through [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) again and it states:
+> When adding yourself as maintainer in the same pull request, make a separate commit with the message maintainers: add <handle>. Add the commit **before those making changes to the package or module**. See [Nixpkgs Maintainers](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) for details.
+
+Therefore, you might want to change the order of the commits to have adding yourself into the maintainers list before doing the changes to the package.
+
+Also from a practical standpoint it makes sense: The package would be broken in the commits between "adding yourself to the list of maintainers in the package" and "adding yourself into the maintainers-list.nix".

@@ -1,19 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utterly-nord-plasma: switch to kdePackages to support flexible Qt/KF version (especially Qt6)
-Date: Tue, 28 May 2024 18:48:44 +0000
-Message-ID: <315351.c2135902654@nixpkgs.nixlore.dev>
-In-Reply-To: <315351@nixpkgs.nixlore.dev>
-References: <315351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ossia-score: init at 3.2.3
+Date: Tue, 28 May 2024 18:50:14 +0000
+Message-ID: <315409.c2135904787@nixpkgs.nixlore.dev>
+In-Reply-To: <315409@nixpkgs.nixlore.dev>
+References: <315409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315351#issuecomment-2135902654
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315409#issuecomment-2135904787
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315351` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+That would be pretty nice! I think you would have to have a `.nix` file very similar to the one you're currently contributing, with two main differences:
 
-  1 package built:
+- use `src = ./.;` (or `src = ../.;` if from a subdirectory) instead of using `fetchFromGitHub ...`
+- you'll have to import nixpkgs since it would be a separate repo
 
-- utterly-nord-plasma
+You could use `https://github.com/cachix/install-nix-action` to install Nix for your GitHub action.

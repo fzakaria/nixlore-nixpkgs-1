@@ -1,39 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] raycast: 1.73.0 -> 1.74.0
-Date: Tue, 28 May 2024 07:25:53 +0000
-Message-ID: <315279.patch.8847096d0c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] Merge pull request #312189 from NixOS/backport-311977-to-release-23.11
+Date: Tue, 28 May 2024 07:25:54 +0000
+Message-ID: <315279.patch.62d4594a0805@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/8847096d0c9ec96e70e186aa65108024acae2ffc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/62d4594a080534b8f16b97a914d848501f3bfee5
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.raycast.com/changelog/1-74-0
-(cherry picked from commit 525339a9e4f87b21cb2e7f6e5579e5c5fce17204)
----
- pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index b985668b21dc..da73099da861 100644
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -10,12 +10,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.73.0";
-+  version = "1.74.0";
- 
-   src = fetchurl {
-     name = "Raycast.dmg";
-     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
--    hash = "sha256-TiHFuU54+IDBrdIMSI397ysm8uOb2/oRhSyoy+5yzTw=";
-+    hash = "sha256-aPpxPjEhy1uLekHMLyI18mlSozffMA+HB1OdqpULVnw=";
-   };
- 
-   dontPatch = true;
+[nixlore: commit 62d4594a080534b8f16b97a914d848501f3bfee5 is a merge and has no patch of its own.]

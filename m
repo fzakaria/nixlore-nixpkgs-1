@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] libewf-legacy: 20140814 -> 20140816
-Date: Tue, 28 May 2024 07:25:51 +0000
-Message-ID: <315279.patch.72371738ccc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] strace: 6.8 -> 6.9
+Date: Tue, 28 May 2024 07:25:52 +0000
+Message-ID: <315279.patch.7481b7298e16@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/72371738ccc05d9f766873bb000c5fa81842e75e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/7481b7298e16c9377271b16c310383475a8b5f77
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5fab9b7e2acb7ca125c588e19b336e4986aee157)
+ChangeLog: https://github.com/strace/strace/releases/tag/v6.9
+(cherry picked from commit c2bc33647f4c4b856ee28589322b7f913050f1f8)
 ---
- pkgs/by-name/li/libewf-legacy/package.nix | 4 ++--
+ pkgs/development/tools/misc/strace/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libewf-legacy/package.nix b/pkgs/by-name/li/libewf-legacy/package.nix
-index f6505afdacec..536a28eceebe 100644
---- a/pkgs/by-name/li/libewf-legacy/package.nix
-+++ b/pkgs/by-name/li/libewf-legacy/package.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index 3cae7fc017d4..e1cd72ea683a 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libewf-legacy";
--  version = "20140814";
-+  version = "20140816";
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "6.8";
++  version = "6.9";
  
    src = fetchurl {
-     url = "https://github.com/libyal/libewf-legacy/releases/download/${finalAttrs.version}/libewf-${finalAttrs.version}.tar.gz";
--    hash = "sha256-OM3QXwnaIDeo66UNjzmu6to53SxgCMn/rE9VTPlX5BQ=";
-+    hash = "sha256-ay0Hj7OGFnm6g5Qv6lHp5gKcN+wuoMN/V0QlbW9wJak=";
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-umlQqWgkzfk6WE+gTwpzOJbSprxfCtn/5QXZtB6XAUk=";
++    sha256 = "sha256-2hiemQqC48o6WkYxAS9+z9SJ2rRZhU2C2Mr2qGXBNWo=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   depsBuildBuild = [ buildPackages.stdenv.cc ];

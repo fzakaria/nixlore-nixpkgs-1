@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algolia-cli: 1.6.9 -> 1.6.10
-Date: Tue, 28 May 2024 19:16:31 +0000
-Message-ID: <315223.merged.1716923791@nixpkgs.nixlore.dev>
-In-Reply-To: <315223@nixpkgs.nixlore.dev>
-References: <315223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nile: 1.0.3-unstable-2024-05-10 -> 1.0.3-unstable-2024-05-25
+Date: Tue, 28 May 2024 19:16:52 +0000
+Message-ID: <315221.r2083670011@nixpkgs.nixlore.dev>
+In-Reply-To: <315221@nixpkgs.nixlore.dev>
+References: <315221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315221#pullrequestreview-2083670011
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60d04576931387e214ce3eaf59ffbd8a109d6473.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

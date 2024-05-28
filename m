@@ -1,28 +1,29 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/radicle: init services
-Date: Tue, 28 May 2024 22:14:36 +0000
-Message-ID: <314440.rc1617946766@nixpkgs.nixlore.dev>
-In-Reply-To: <314440.rc1617736728@nixpkgs.nixlore.dev>
-References: <314440@nixpkgs.nixlore.dev> <314440.rc1617736728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: documentation updates
+Date: Tue, 28 May 2024 22:46:02 +0000
+Message-ID: <314395.rc1617967173@nixpkgs.nixlore.dev>
+In-Reply-To: <314395.patch.fb6d337506f9@nixpkgs.nixlore.dev>
+References: <314395@nixpkgs.nixlore.dev> <314395.patch.fb6d337506f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#discussion_r1617946766
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#discussion_r1617967173
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
-> @@ -0,0 +1,515 @@
+> diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
+> @@ -1,114 +1,21 @@
 > [...]
-> +                  };
-> +                };
-> +              };
-> +              routingMaxAge = mkOption {
-> +                type = types.ints.positive;
-> +                default = 7 * 24 * 60 * 60; # 1 week
-> +                defaultText = "7 * 24 * 60 * 60";
-> +                description = "How long to keep a routing table entry before being pruned";
+> -K3s, Kubernetes, and other clustered software has the property of not being able to update atomically. Most software in nixpkgs, like for example bash, can be updated as part of a "nixos-rebuild switch" without having to worry about the old and the new bash interacting in some way.
+> +K3s is a simplified [Kubernetes](https://wiki.nixos.org/wiki/Kubernetes) version that bundles  Kubernetes cluster components into a few small binaries optimized for Edge and IoT devices.
+>  
+> -K3s/Kubernetes, on the other hand, is typically run across several NixOS machines, and each NixOS machine is updated independently. As such, different versions of the package and NixOS module must maintain compatibility with each other through temporary version skew during updates.
+> +## Usage
+>  
+> -The upstream Kubernetes project [documents this in their version-skew policy](https://kubernetes.io/releases/version-skew-policy/#supported-component-upgrade-order).
+> +* [Module Usage](docs/USAGE.md).
 
-I copied verbatim the description from https://app.radicle.xyz/nodes/seed.radicle.garden/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/radicle/src/node/config.rs#L99 
-Let's make an exception for clarity ;-)
+```suggestion
+* [Module Usage](docs/USAGE.md)
+```

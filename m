@@ -1,17 +1,17 @@
-From: "cig0" <cig0@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lmstudio: 0.2.22 -> 0.2.24
-Date: Mon, 27 May 2024 23:52:12 +0000
-Message-ID: <314992.c2134149138@nixpkgs.nixlore.dev>
-In-Reply-To: <314992@nixpkgs.nixlore.dev>
-References: <314992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] boehmgc: disable tests on aarch64-linux
+Date: Tue, 28 May 2024 00:01:04 +0000
+Message-ID: <315024.r2081540015@nixpkgs.nixlore.dev>
+In-Reply-To: <315024@nixpkgs.nixlore.dev>
+References: <315024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314992#issuecomment-2134149138
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315024#pullrequestreview-2081540015
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eeedean All lights green -- your turn!
+Approved.
 
-Edit: I missed the Darwin builds 🫣
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

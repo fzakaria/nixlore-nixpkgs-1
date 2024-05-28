@@ -1,17 +1,40 @@
-From: "FlyingWombat" <FlyingWombat@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Mon, 13 May 2024 19:46:44 +0000
-Message-ID: <279789.c2108672195@nixpkgs.nixlore.dev>
-In-Reply-To: <279789@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffon: init at 2.0.3
+Date: Tue, 28 May 2024 11:18:09 +0000
+Message-ID: <279560.rc1617045886@nixpkgs.nixlore.dev>
+In-Reply-To: <279560.patch.ae94be272036@nixpkgs.nixlore.dev>
+References: <279560@nixpkgs.nixlore.dev> <279560.patch.ae94be272036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2108672195
-X-GitHub-Login: FlyingWombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279560#discussion_r1617045886
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed Archlinux has [this patch](https://github.com/archlinux/linux/commit/c3c26154d77465013db79d1a3fad0fd2563257f0) in their kernel, to "skip simpledrm if nvidia-drm.modeset=1 is set". It could be relevant to the issues that @jys1670 mentioned were introduced with 1ed5df1e703135d2d6814a761ce67e6e8073af30 -- if the user has an Nvidia gpu.
+> diff --git a/pkgs/by-name/mu/muffon/package.nix b/pkgs/by-name/mu/muffon/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    homepage = "https://muffon.netlify.app/";
+> +    changelog = "https://github.com/staniel359/muffon/releases/tag/v${version}";
+> +    license = licenses.agpl3;
+> +    maintainers = with maintainers; [ octodi ];
+> +    mainProgram = "muffon";
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    platforms = [ "x86_64-linux" ];
+> +  };
 
-Though, I have an AMD gpu and still get the same err=-22 when loading edid firmware.
+Avoid using `with lib;` as the version reference will escape the with binding.
+Further, just `agpl3` isn't a thing anymore, either agpl3Only or agpl3Plus, muffon looks like agpl3Only to me.
+```suggestion
+  meta = {
+    description = "Advanced multi-source music streaming client";
+    homepage = "https://muffon.netlify.app/";
+    changelog = "https://github.com/staniel359/muffon/releases/tag/v${version}";
+    license = lib.licenses.agpl3Only;
+    maintainers = with lib.maintainers; [ octodi ];
+    mainProgram = "muffon";
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+    platforms = [ "x86_64-linux" ];
+  };
+```

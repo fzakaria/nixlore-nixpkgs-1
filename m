@@ -1,15 +1,40 @@
-From: "qrilka" <qrilka@users.noreply.github.com>
+From: "ifurther" <55025025+ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Merge pull request #311149 from NixOS/backport-311085-to-release-23.11
-Date: Tue, 28 May 2024 07:24:55 +0000
-Message-ID: <315279.patch.44072e24566c@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] teamviewer: add qtgraphicaleffects
+Date: Tue, 28 May 2024 07:24:56 +0000
+Message-ID: <315279.patch.56403345bbef@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/44072e24566c5bcc0b7aa9178a0104f4cfffab19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/56403345bbefd74071c8e949c04150dff5188886
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 44072e24566c5bcc0b7aa9178a0104f4cfffab19 is a merge and has no patch of its own.]
+(cherry picked from commit c414bf8e78733bf432098fdcb7b654f29b2665a7)
+---
+ pkgs/applications/networking/remote/teamviewer/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 82a98c0579c7..9422223ae03a 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -10,6 +10,7 @@
+ , qtwebengine
+ , qtx11extras
+ , qtquickcontrols2
++, qtgraphicaleffects
+ , getconf
+ , glibc
+ , libXrandr
+@@ -51,7 +52,7 @@ mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
+-  buildInputs = [ qtbase qtwebengine qtx11extras qtquickcontrols2 icu63 ];
++  buildInputs = [ qtbase qtwebengine qtx11extras qtquickcontrols2 qtgraphicaleffects icu63 ];
+ 
+   installPhase = ''
+     mkdir -p $out/share/teamviewer $out/bin $out/share/applications

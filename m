@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "awebeer256" <awebeer256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python/hooks/python-imports-check-hook: use $python output if existing
-Date: Mon, 27 May 2024 13:54:16 +0000
-Message-ID: <304741.c2133536069@nixpkgs.nixlore.dev>
-In-Reply-To: <304741@nixpkgs.nixlore.dev>
-References: <304741@nixpkgs.nixlore.dev>
+Subject: Re: Can't login to sync in LibreWolf
+Date: Tue, 28 May 2024 19:12:14 +0000
+Message-ID: <304575.c2135937683@nixpkgs.nixlore.dev>
+In-Reply-To: <304575@nixpkgs.nixlore.dev>
+References: <304575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304741#issuecomment-2133536069
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304575#issuecomment-2135937683
+X-GitHub-Login: awebeer256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we'd add a default output to the import check hook it should probably be `python`, not `py`. And then packages with the `py` output should probably be normalized, if they want to use the hook.
+That doesn't work for me.

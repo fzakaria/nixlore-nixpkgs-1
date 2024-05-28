@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05] nixos/no-x-libs: fix some gst plugins
-Date: Tue, 28 May 2024 09:11:27 +0000
-Message-ID: <315067.r2082205752@nixpkgs.nixlore.dev>
-In-Reply-To: <315067@nixpkgs.nixlore.dev>
-References: <315067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernel updates 2024-05-27 (incl 6.10-rc1)
+Date: Tue, 28 May 2024 09:42:59 +0000
+Message-ID: <315121.rc1616923124@nixpkgs.nixlore.dev>
+In-Reply-To: <315121.patch.9f18414c6b7d@nixpkgs.nixlore.dev>
+References: <315121@nixpkgs.nixlore.dev> <315121.patch.9f18414c6b7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315067#pullrequestreview-2082205752
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315121#discussion_r1616923124
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -927,8 +929,9 @@ let
+>        # i686 issues: https://github.com/NixOS/nixpkgs/pull/117961#issuecomment-812106375
+>        useZstd = stdenv.buildPlatform.is64bit && versionAtLeast version "5.9";
+>      in {
+> -      KERNEL_XZ            = mkIf (!useZstd) yes;
+> -      KERNEL_ZSTD          = mkIf useZstd yes;
+> +      KERNEL_UNCOMPRESSED  = mkIf stdenv.hostPlatform.isRiscV yes;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+A comment on the rationale for riscv may be useful here.

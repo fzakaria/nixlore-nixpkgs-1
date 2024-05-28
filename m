@@ -1,15 +1,17 @@
-From: "thyTwilightGoth" <thyTwilightGoth@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to apply a overlay to my system, unsure if bug or unclear documentation.
-Date: Tue, 28 May 2024 02:28:00 +0000
-Message-ID: <315193.closed.1716863280@nixpkgs.nixlore.dev>
-In-Reply-To: <315193@nixpkgs.nixlore.dev>
-References: <315193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] android-studio-full: init
+Date: Tue, 28 May 2024 02:31:13 +0000
+Message-ID: <315233.r2081635069@nixpkgs.nixlore.dev>
+In-Reply-To: <315233@nixpkgs.nixlore.dev>
+References: <315233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315193
-X-GitHub-Login: thyTwilightGoth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315233#pullrequestreview-2081635069
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: crertel <crertel@users.noreply.github.com>

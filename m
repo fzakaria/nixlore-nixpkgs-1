@@ -1,15 +1,20 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/steam: add option `extraPackages` `fontPackages`, fix CJK fonts on client
-Date: Mon, 27 May 2024 15:32:14 +0000
-Message-ID: <312268.c2133704578@nixpkgs.nixlore.dev>
-In-Reply-To: <312268@nixpkgs.nixlore.dev>
-References: <312268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/sysctl: Harden default options
+Date: Tue, 28 May 2024 14:11:42 +0000
+Message-ID: <312056.c2135320082@nixpkgs.nixlore.dev>
+In-Reply-To: <312056@nixpkgs.nixlore.dev>
+References: <312056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312268#issuecomment-2133704578
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312056#issuecomment-2135320082
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gador Could you please turn to https://github.com/NixOS/nixpkgs/pull/315149 to discuss , this thread has too many participants.
+> Some of the provided sysctl values are also provided in the security module and are opt-in by default:
+
+I'm aware. It makes sense to bring them out of the security module for a couple reasons:
+
+1. RFC 42
+2. Generally, these flags aren't breaking, and I've updated the typing so that the packages that *do* need specific sysctl options can set them.

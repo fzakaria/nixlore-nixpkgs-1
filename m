@@ -1,33 +1,48 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: fix evaluation failure when `fonts.packages` contains path
-Date: Tue, 28 May 2024 05:24:37 +0000
-Message-ID: <315149.c2134367724@nixpkgs.nixlore.dev>
-In-Reply-To: <315149@nixpkgs.nixlore.dev>
-References: <315149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin.dtk6core: fix build on 6.7.1
+Date: Tue, 28 May 2024 05:30:03 +0000
+Message-ID: <315253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315149#issuecomment-2134367724
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315253
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I still think changing the type of fonts.packages to package is a good idea. A bit stronger type leads to much simpler steam module code.
->
-> I think `fonts.packages` is not a good name, but its type `list path` is reasonable since these paths are mainly used as `<dir>FONT_PATH</dir>` in a configuration file of Fontconfig. Fontconfig recursively searches these paths for font files. So `fonts.packages` should be a list of paths of directories containing font files (no matter in which subdirectories). `list path` provides flexibility, so that user can easily add some non-standard font packages to their environment, for example, `ghostscript`'s fonts and TeXLive's font packages.
->
+## Description of changes
+https://github.com/linuxdeepin/dtkcore/pull/420
 
-My assumption is that adding "non-standard" fonts to `fonts.packages` is a niche use case.  If it is not true, then we should not change the type of `fonts.packages`.
+## Things done
 
->
-> A more correct method might be:
->
-> 1. Change the type of `programs.steam.fontPackages` to `listOf path`, aligning to `fonts.packages`.
-> 2. `let` a new package `steamFonts`, which aggregates all paths in `fontPackages` and installs to `$out/share/fonts` (like `x11Fonts` in https://github.com/nixos/nixpkgs/blob/master/nixos/modules/config/fonts/fontdir.nix#L9-L21).
-> 3. `programs.steam.extraPackages = [ steamFonts ];`
-> 4. (optional) Rename `fonts.packages` to some other name like `fonts.directories`, and rename `programs.steam.fontPackages` to `programs.steam.fontDirectories` in a separate PR.
-> 5. (further) find a way to let Steam respect system Fontconfig configurations.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I agree that your proposal is more correct.
+---
 
-However, given that using "non-standard" fonts in steam is probably a niche use case, the current implementation of this PR reaches a better balance between correctness (or use case coverage) and module complexity.  Just my two cents.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315253
+base-commit: 1e1044aedc569c7eb63ae02990863482b48800d0

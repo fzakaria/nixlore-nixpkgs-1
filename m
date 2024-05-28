@@ -1,80 +1,49 @@
-From: "Honnip" <me@honnip.page>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gnomeExtensions.mullvad-indicator: remove outdated patch
-Date: Tue, 28 May 2024 07:47:15 +0000
-Message-ID: <315285.patch.817585194448@nixpkgs.nixlore.dev>
-In-Reply-To: <315285@nixpkgs.nixlore.dev>
-References: <315285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages.libcxx: remove option for external libcxx
+Date: Tue, 28 May 2024 07:52:48 +0000
+Message-ID: <315286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315285/commits/8175851944484b8bfd88413e04ab4a8f896a92fa
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315286
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 709d32685862eef770bc7586d4a41f9465ab791d)
----
- .../gnome/extensions/extensionOverrides.nix   | 10 --------
- ...ullvadindicator_at_pobega.github.com.patch | 25 -------------------
- 2 files changed, 35 deletions(-)
- delete mode 100644 pkgs/desktops/gnome/extensions/extensionOverridesPatches/mullvadindicator_at_pobega.github.com.patch
+## Description of changes
 
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-index 373715d357ed..572f937738ed 100644
---- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-+++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-@@ -14,8 +14,6 @@
- , netcat-gnu
- , nvme-cli
- , procps
--, pulseaudio
--, python3
- , smartmontools
- , substituteAll
- , touchegg
-@@ -106,14 +104,6 @@ super: lib.trivial.pipe super [
-     ];
-   }))
- 
--  (patchExtension "mullvadindicator@pobega.github.com" (old: {
--    patches = [
--      # Patch from https://github.com/Pobega/gnome-shell-extension-mullvad-indicator/pull/36
--      # tweaked to drop the Makefile changes to fix application
--      ./extensionOverridesPatches/mullvadindicator_at_pobega.github.com.patch
--    ];
--  }))
--
-   (patchExtension "pano@elhan.io" (old: {
-     patches = [
-       (substituteAll {
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/mullvadindicator_at_pobega.github.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/mullvadindicator_at_pobega.github.com.patch
-deleted file mode 100644
-index 772da9427110..000000000000
---- a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/mullvadindicator_at_pobega.github.com.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--From ea472538fc73e9ab81e50183444dbb256d32ecc0 Mon Sep 17 00:00:00 2001
--From: Sergio Rubio <rubiojr@rbel.co>
--Date: Wed, 27 Mar 2024 20:43:38 +0100
--Subject: [PATCH] Bump GNOME desktop version
--
--The extension is 46 compatible.
--
-----
-- metadata.json | 3 ++-
-- 1 file changed, 2 insertions(+), 1 deletions(-)
--
--diff --git a/metadata.json b/metadata.json
--index bc0e272..e647258 100644
----- a/metadata.json
--+++ b/metadata.json
--@@ -3,7 +3,8 @@
--   "description": "Mullvad connection status indicator",
--   "uuid": "mullvadindicator@pobega.github.com",
--   "shell-version": [
---    "45"
--+    "45",
--+    "46"
--   ],
--   "url": "https://github.com/Pobega/gnome-shell-extension-mullvad-indicator",
--   "settings-schema": "org.gnome.shell.extensions.MullvadIndicator",
+This patch was suggested by a, uh, now-deleted user at https://github.com/NixOS/nixpkgs/pull/311777#discussion_r1605547523
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315286
+base-commit: 8244f2c24d8a89b79f21d1b8b366e031c3fe8111

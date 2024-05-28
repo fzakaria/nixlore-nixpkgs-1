@@ -1,31 +1,37 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] warp-terminal: add maintainer donteatoreo
-Date: Tue, 28 May 2024 07:24:51 +0000
-Message-ID: <315279.patch.88cf77c50e65@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] clamav: 1.2.2 -> 1.2.3
+Date: Tue, 28 May 2024 07:24:52 +0000
+Message-ID: <315279.patch.f81f6c2e99fd@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/88cf77c50e6548a18e8c05738a30be57929099a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/f81f6c2e99fdabea4ece0786ddb731a074a483af
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+addressing CVE-2024-20380
 ---
- pkgs/by-name/wa/warp-terminal/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/security/clamav/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/warp-terminal/package.nix b/pkgs/by-name/wa/warp-terminal/package.nix
-index 3b0f5b3bf3dd..5295ac109c80 100644
---- a/pkgs/by-name/wa/warp-terminal/package.nix
-+++ b/pkgs/by-name/wa/warp-terminal/package.nix
-@@ -99,7 +99,7 @@ meta = with lib; {
-   homepage = "https://www.warp.dev";
-   license = licenses.unfree;
-   sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--  maintainers = with maintainers; [ emilytrau Enzime imadnyc ];
-+  maintainers = with maintainers; [ emilytrau Enzime imadnyc donteatoreo ];
-   platforms = platforms.darwin ++ [ "x86_64-linux" ];
- };
+diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
+index c423aef04511..3a3dcd285598 100644
+--- a/pkgs/tools/security/clamav/default.nix
++++ b/pkgs/tools/security/clamav/default.nix
+@@ -6,11 +6,11 @@
  
+ stdenv.mkDerivation rec {
+   pname = "clamav";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchurl {
+     url = "https://www.clamav.net/downloads/production/${pname}-${version}.tar.gz";
+-    hash = "sha256-3oYS4BGwbxKvP4bjigrWq8W3T+WqVOenhGp6UWtMP/E=";
++    hash = "sha256-nPcjBDn1JowskHe8hySVtv5SxlJ09VmkXQzZF9fNGWA=";
+   };
+ 
+   patches = [

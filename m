@@ -1,60 +1,50 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ax: disable tests on Python 3.12
-Date: Tue, 28 May 2024 08:39:59 +0000
-Message-ID: <315295.patch.a6d2eba009ac@nixpkgs.nixlore.dev>
-In-Reply-To: <315295@nixpkgs.nixlore.dev>
-References: <315295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anisfilter: update homepage url
+Date: Tue, 28 May 2024 08:40:27 +0000
+Message-ID: <315296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315295/commits/a6d2eba009ac68b19b5a61d2e024425d23276c1d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315296
+X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test suite has a number of failures (not limited to):
+## Description of changes
 
-FAILED ax/analysis/helpers/tests/test_cross_validation_helpers.py::TestCrossValidationHelpers::test_get_min_max_with_errors - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cross_validation_helpers.py::TestCrossValidationHelpers::test_obs_vs_pred_dropdown_plot - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cross_validation_helpers.py::TestCrossValidationHelpers::test_store_df_to_file - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cross_validation_helpers.py::TestCrossValidationHelpers::test_store_plot_as_dict - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cv_consistency_checks.py::TestCVConsistencyCheck::test_error_scatter_data_branin - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
-FAILED ax/analysis/helpers/tests/test_cv_consistency_checks.py::TestCVConsistencyCheck::test_error_scatter_trace_branin - SystemError: <sys.legacy_event_handler object at 0x7ffc5029cdb0> returned a...
+Better version of https://github.com/NixOS/nixpkgs/pull/315279
+Just changes URL, no special testing appears to be necessary
 
-Irritatingly enough, disabling those tests causes (or allows?) different tests to fail. After chasing these for some time, it proved easier to disable the test suite for Python 3.12.
+## Things done
 
-(cherry picked from commit 13e2dcabbc871b8d83793747d43ed43cf7a13d95)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/ax/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ax/default.nix b/pkgs/development/python-modules/ax/default.nix
-index ac6f96e48f2a..dddcc6e1ebeb 100644
---- a/pkgs/development/python-modules/ax/default.nix
-+++ b/pkgs/development/python-modules/ax/default.nix
-@@ -2,11 +2,13 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  ax,
-   botorch,
-   ipywidgets,
-   jinja2,
-   pandas,
-   plotly,
-+  python,
-   setuptools,
-   setuptools-scm,
-   typeguard,
-@@ -79,6 +81,11 @@ buildPythonPackage rec {
-   ];
-   pythonImportsCheck = [ "ax" ];
- 
-+  # Many portions of the test suite fail under Python 3.12
-+  doCheck = lib.versions.majorMinor python.version != "3.12";
-+
-+  passthru.tests.check = ax.overridePythonAttrs { doCheck = true; };
-+
-   meta = with lib; {
-     description = "Ax is an accessible, general-purpose platform for understanding, managing, deploying, and automating adaptive experiments";
-     homepage = "https://ax.dev/";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315296
+base-commit: ce45c8b72b089487f52463b4a3be9e5e84b697ac

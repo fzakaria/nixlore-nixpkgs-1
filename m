@@ -1,28 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.2.2 -> 4.3.0
-Date: Tue, 28 May 2024 20:44:03 +0000
-Message-ID: <315441.c2136073658@nixpkgs.nixlore.dev>
-In-Reply-To: <315441@nixpkgs.nixlore.dev>
-References: <315441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.3.1 -> 1.3.2
+Date: Tue, 28 May 2024 20:49:44 +0000
+Message-ID: <315423.c2136081520@nixpkgs.nixlore.dev>
+In-Reply-To: <315423@nixpkgs.nixlore.dev>
+References: <315423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315441#issuecomment-2136073658
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315423#issuecomment-2136081520
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315441` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+CVE-2024-3727 affects `apptainer` on Nixpkgs 23.11 (Apptainer 1.2.5), as the latter [uses](https://github.com/apptainer/apptainer/blob/v1.2.5/go.mod#L20) an affected version (5.25.0) of go module `github.com/containers/image/v5 `.
 
-  10 packages built:
+> Backport failed for release-23.11, because it was unable to cherry-pick the commit(s).
 
-- weechat
-- weechat-unwrapped
-- weechat-unwrapped.guile
-- weechat-unwrapped.lua
-- weechat-unwrapped.man
-- weechat-unwrapped.perl
-- weechat-unwrapped.php
-- weechat-unwrapped.python
-- weechat-unwrapped.ruby
-- weechat-unwrapped.tcl
+Quite a few non-trivial changes are applied to `apptainer` and `singularity` packages between Nixpkgs 23.11 and 24.05. Automatic backport by cherry-picking is expected to fail.
+
+> Please cherry-pick the changes locally and resolve any conflicts.
+
+Instead of cherry-picking, it makes more sense to do a version bump manually based on `release-23.11` and pick changes necessary for the update from the `master` branch.

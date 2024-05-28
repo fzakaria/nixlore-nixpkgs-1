@@ -1,29 +1,27 @@
-From: "id3v1669" <id3v1669@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: unstable-2023-11-18 -> unstable-2024-05-21
-Date: Tue, 28 May 2024 16:33:10 +0000
-Message-ID: <315118.rc1617598015@nixpkgs.nixlore.dev>
-In-Reply-To: <315118.rc1617430110@nixpkgs.nixlore.dev>
-References: <315118@nixpkgs.nixlore.dev> <315118.rc1617430110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] freebsd: various improvements and new packages
+Date: Tue, 28 May 2024 16:47:46 +0000
+Message-ID: <315176.rc1617616863@nixpkgs.nixlore.dev>
+In-Reply-To: <315176.rc1616641811@nixpkgs.nixlore.dev>
+References: <315176@nixpkgs.nixlore.dev> <315176.rc1616641811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315118#discussion_r1617598015
-X-GitHub-Login: id3v1669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315176#discussion_r1617616863
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gpu-screen-recorder/default.nix b/pkgs/applications/video/gpu-screen-recorder/default.nix
-> @@ -49,7 +51,7 @@ stdenv.mkDerivation {
->      mv $out/bin/gpu-screen-recorder $out/bin/.wrapped/
->      makeWrapper "$out/bin/.wrapped/gpu-screen-recorder" "$out/bin/gpu-screen-recorder" \
->      --prefix LD_LIBRARY_PATH : ${libglvnd}/lib \
-> -    --prefix PATH : $out/bin
-> +    --suffix PATH : $out/bin
->    '';
->  
->    meta = with lib; {
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/locales.nix b/pkgs/os-specific/bsd/freebsd/pkgs/locales.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  localedef,
+> +  allLocales ? true,
+> +  locales ? [ "en_US.UTF-8" ],
+> +}:
+> +let
+> +  build =
+> +    name: needsLocaledef:
+> +    mkDerivation {
 
-> It's apparently in bad form. I don't sway one way or the other, it's just most recent PRs I've seen/made they wanted this change done. https://github.com/NixOS/nixpkgs/pull/294383/files https://github.com/NixOS/rfcs/pull/120/files
-
-Done.
-But instead of `with lib.maintainers`, I used `lib.maintainers.xxx` as there is only one maintainer.
+I indeed want to have a `libc0` so we can stop doing all the extra libs in `postInstall` for that too (future work I am planning on).

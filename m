@@ -1,89 +1,91 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.docker-py: drop in favor of docker
-Date: Tue, 28 May 2024 08:26:20 +0000
-Message-ID: <315293.patch.4ea81dd5286e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python312Packages.docker: 7.0.0 -> 7.1.0
+Date: Tue, 28 May 2024 08:26:21 +0000
+Message-ID: <315293.patch.d2db3bae0fe9@nixpkgs.nixlore.dev>
 In-Reply-To: <315293@nixpkgs.nixlore.dev>
 References: <315293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315293/commits/4ea81dd5286ea9f2508bc21054a211ab87a11574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315293/commits/d2db3bae0fe94392f7537783724a9a0ba1327ca2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/docker/docker-py/releases/tag/7.1.0
 ---
- .../python-modules/docker-py/default.nix      | 37 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/docker-py/default.nix
+ .../python-modules/docker/default.nix         | 31 ++++++++++---------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docker-py/default.nix b/pkgs/development/python-modules/docker-py/default.nix
-deleted file mode 100644
-index 159722a7a756..000000000000
---- a/pkgs/development/python-modules/docker-py/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
+diff --git a/pkgs/development/python-modules/docker/default.nix b/pkgs/development/python-modules/docker/default.nix
+index 38b3ab00e068..77a7d2526645 100644
+--- a/pkgs/development/python-modules/docker/default.nix
++++ b/pkgs/development/python-modules/docker/default.nix
+@@ -2,12 +2,12 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
 -  fetchPypi,
--  six,
--  requests,
--  websocket-client,
--  docker-pycreds,
--}:
--
--buildPythonPackage rec {
--  version = "1.10.6";
--  format = "setuptools";
--  pname = "docker-py";
--
++  fetchFromGitHub,
+   pythonOlder,
+ 
+   # build-system
+-  setuptools,
+-  setuptools-scm,
++  hatchling,
++  hatch-vcs,
+ 
+   # dependencies
+   packaging,
+@@ -24,29 +24,32 @@
+ 
+ buildPythonPackage rec {
+   pname = "docker";
+-  version = "7.0.0";
+-  format = "pyproject";
++  version = "7.1.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "05f49f6hnl7npmi7kigg0ibqk8s3fhzx1ivvz1kqvlv4ay3paajc";
--  };
--
--  # The tests access the network.
--  doCheck = false;
--
+-    hash = "sha256-Mjc2+5LNlBj8XnEzvJU+EanaBPRIP4KLUn21U/Hn5aM=";
++  src = fetchFromGitHub {
++    owner = "docker";
++    repo = "docker-py";
++    rev = "refs/tags/${version}";
++    hash = "sha256-sk6TZLek+fRkKq7kG9g6cR9lvfPC8v8qUXKb7Tq4pLU=";
+   };
+ 
+-  nativeBuildInputs = [
+-    setuptools
+-    setuptools-scm
++  build-system = [
++    hatchling
++    hatch-vcs
+   ];
+ 
 -  propagatedBuildInputs = [
--    six
--    requests
--    websocket-client
--    docker-pycreds
--  ];
--
--  meta = {
--    description = "Python library for the Docker Remote API";
--    homepage = "https://github.com/docker/docker-py/";
--    license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.pmiddend ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9d18dc422d50..737e82255bfe 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -141,6 +141,7 @@ mapAliases ({
-   django_treebeard = django-treebeard; # added 2023-07-25
-   dns = dnspython; # added 2017-12-10
-   docker_pycreds = docker-pycreds; # added 2024-01-03
-+  docker-py = throw "docker-py was renamed to docker in version 2.0.0 back in 2016"; # added 2024-05-29
-   doctest-ignore-unicode = throw "doctest-ignore-unicode has been removed since it has been unmaintained for 11 years"; # added 2024-05-20
-   dogpile_cache = dogpile-cache; # added 2021-10-28
-   dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d20910a5302c..e9531beff69e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3468,8 +3468,6 @@ self: super: with self; {
++  dependencies = [
+     packaging
+     requests
+     urllib3
+   ];
  
-   docker-pycreds = callPackage ../development/python-modules/docker-pycreds { };
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     ssh = [ paramiko ];
++    tls = [];
+     websockets = [ websocket-client ];
+   };
  
--  docker-py = callPackage ../development/python-modules/docker-py { };
--
-   dockerspawner = callPackage ../development/python-modules/dockerspawner { };
+@@ -54,7 +57,7 @@ buildPythonPackage rec {
  
-   docloud = callPackage ../development/python-modules/docloud { };
+   nativeCheckInputs = [
+     pytestCheckHook
+-  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+   pytestFlagsArray = [ "tests/unit" ];
+ 

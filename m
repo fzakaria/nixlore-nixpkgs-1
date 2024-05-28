@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdevhook2: init at 1.0.2
-Date: Tue, 28 May 2024 11:18:37 +0000
-Message-ID: <314246.c2134966875@nixpkgs.nixlore.dev>
-In-Reply-To: <314246@nixpkgs.nixlore.dev>
-References: <314246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kube-state-metrics: init at 2.12.0
+Date: Tue, 28 May 2024 11:31:01 +0000
+Message-ID: <314208.r2082519896@nixpkgs.nixlore.dev>
+In-Reply-To: <314208@nixpkgs.nixlore.dev>
+References: <314208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314246#issuecomment-2134966875
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314208#pullrequestreview-2082519896
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3997
+LGTM 👍🏻
+
+Result of `nixpkgs-review pr 314208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kube-state-metrics
+
+Please squash if possible - yes ✌🏻
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

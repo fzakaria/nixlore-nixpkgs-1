@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pretix: 2024.4.0 -> 2024.5.0
-Date: Tue, 28 May 2024 09:59:17 +0000
-Message-ID: <315213.merged.1716890357@nixpkgs.nixlore.dev>
-In-Reply-To: <315213@nixpkgs.nixlore.dev>
-References: <315213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernel updates 2024-05-27 (incl 6.10-rc1)
+Date: Tue, 28 May 2024 10:00:11 +0000
+Message-ID: <315121.rc1616946877@nixpkgs.nixlore.dev>
+In-Reply-To: <315121.rc1616923124@nixpkgs.nixlore.dev>
+References: <315121@nixpkgs.nixlore.dev> <315121.rc1616923124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315213
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315121#discussion_r1616946877
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6fd6b9dc098c7f21f5ddf1354a5c5b80f212e1e.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -927,8 +929,9 @@ let
+>        # i686 issues: https://github.com/NixOS/nixpkgs/pull/117961#issuecomment-812106375
+>        useZstd = stdenv.buildPlatform.is64bit && versionAtLeast version "5.9";
+>      in {
+> -      KERNEL_XZ            = mkIf (!useZstd) yes;
+> -      KERNEL_ZSTD          = mkIf useZstd yes;
+> +      KERNEL_UNCOMPRESSED  = mkIf stdenv.hostPlatform.isRiscV yes;
+
+Added.

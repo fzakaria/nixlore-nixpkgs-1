@@ -1,17 +1,17 @@
-From: "RSWilli" <RSWilli@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unknown Display 31" detected in latest kernel+wayland+nvidia
-Date: Mon, 27 May 2024 15:36:57 +0000
-Message-ID: <302059.c2133711750@nixpkgs.nixlore.dev>
-In-Reply-To: <302059@nixpkgs.nixlore.dev>
-References: <302059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assimp: 5.3.1 -> 5.4.1
+Date: Tue, 28 May 2024 06:58:36 +0000
+Message-ID: <302471.r2081913280@nixpkgs.nixlore.dev>
+In-Reply-To: <302471@nixpkgs.nixlore.dev>
+References: <302471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302059#issuecomment-2133711750
-X-GitHub-Login: RSWilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302471#pullrequestreview-2081913280
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a fedora kernel patch that skips simpledrm if nvidia-modeset=1 is set. I don't know if this could help fixing this issue:
+Approved.
 
-https://src.fedoraproject.org/rpms/kernel/c/02afc25d13905b4f3444da24a66c61087792c68f?branch=f38
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>

@@ -1,32 +1,31 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gnome.adwaita-icon-theme-legacy
-Date: Tue, 28 May 2024 21:34:20 +0000
-Message-ID: <315451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add "/run/opengl-driver" to jellyfin runtimeDeps
+Date: Tue, 28 May 2024 21:39:48 +0000
+Message-ID: <315415.c2136154136@nixpkgs.nixlore.dev>
+In-Reply-To: <315415@nixpkgs.nixlore.dev>
+References: <315415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315451
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315415#issuecomment-2136154136
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Hi @PJungkamp. Just to be clear,  what problem this is solving? I've been using VPL for QSV with jellyfin successfully for a while now, though I am overriding ffmpeg to use libvpl:
 
-Adwaita's FDO-icon naming specification-compliant icon theme.
+```
+    ffmpeg_6 = prev.ffmpeg_6.overrideAttrs (old: rec {
+      configureFlags =
+        # Remove deprecated Intel Media SDK support
+        (builtins.filter (e: e != "--enable-libmfx") old.configureFlags)
+        # Add Intel VPL support
+        ++ [ "--enable-libvpl" ];
+      buildInputs = old.buildInputs ++ [
+        # VPL dispatcher
+        pkgs.libvpl
+      ];
+    });
+```
 
-**Metadata**
-
-* homepage URL: https://gitlab.gnome.org/GNOME/adwaita-icon-theme-legacy
-* source URL: https://gitlab.gnome.org/GNOME/adwaita-icon-theme-legacy
-* license: cc-by-sa
-* platforms: unix, linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/315451
+Perhaps something worth considering; Intel Media SDK looks to be deprecated https://github.com/Intel-Media-SDK/MediaSDK

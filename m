@@ -1,50 +1,15 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] maintainers: add johnrtitor
-Date: Tue, 28 May 2024 07:24:31 +0000
-Message-ID: <315279.patch.ea38d7535a23@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] Merge pull request #310728 from emilylange/release-23.11-unbreak-eval
+Date: Tue, 28 May 2024 07:24:32 +0000
+Message-ID: <315279.patch.71bae31b7dbc@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/ea38d7535a23e0ac2c9828e1c7ef2670cee59042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/71bae31b7dbc335528ca7e96f479ec93462323ff
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5dc9a0758fee085743e775c84cc912b86c3e6ad)
----
- maintainers/maintainer-list.nix                 | 6 ++++++
- pkgs/development/tools/lightningcss/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 25a1ca738278..c23b36585d4f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8842,6 +8842,12 @@
-     githubId = 6321578;
-     name = "John Rinehart";
-   };
-+  johnrtitor = {
-+    email = "masumrezarock100@gmail.com";
-+    github = "johnrtitor";
-+    githubId = 50095635;
-+    name = "Masum Reza";
-+  };
-   john-shaffer = {
-     email = "jdsha@proton.me";
-     github = "john-shaffer";
-diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
-index 47a4b1e94b8d..57bb27279ab1 100644
---- a/pkgs/development/tools/lightningcss/default.nix
-+++ b/pkgs/development/tools/lightningcss/default.nix
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://lightningcss.dev/";
-     changelog = "https://github.com/parcel-bundler/lightningcss/releases/tag/v${version}";
-     license = licenses.mpl20;
--    maintainers = with maintainers; [ toastal ];
-+    maintainers = with maintainers; [ johnrtitor toastal ];
-     mainProgram = "lightningcss";
-     # never built on aarch64-linux since first introduction in nixpkgs
-     broken = stdenv.isLinux && stdenv.isAarch64;
+[nixlore: commit 71bae31b7dbc335528ca7e96f479ec93462323ff is a merge and has no patch of its own.]

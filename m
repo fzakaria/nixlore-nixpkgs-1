@@ -1,24 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_16.libclc: fix cross eval
-Date: Mon, 27 May 2024 19:46:13 +0000
-Message-ID: <269270.c2133982924@nixpkgs.nixlore.dev>
-In-Reply-To: <269270@nixpkgs.nixlore.dev>
-References: <269270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pghero: init at 3.5.0
+Date: Tue, 28 May 2024 23:46:18 +0000
+Message-ID: <269460.rc1617999757@nixpkgs.nixlore.dev>
+In-Reply-To: <269460.rc1545325806@nixpkgs.nixlore.dev>
+References: <269460@nixpkgs.nixlore.dev> <269460.rc1545325806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269270#issuecomment-2133982924
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269460#discussion_r1617999757
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/misc/pghero.nix b/nixos/modules/services/misc/pghero.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +        Restart = "always";
+> +
+> +        WorkingDirectory = "${cfg.package}/share/pghero";
+> +
+> +        EnvironmentFile = cfg.environmentFiles;
+> +        SupplementaryGroups = cfg.extraGroups;
+> +
+> +        DynamicUser = true;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-269270-to-release-23.11 origin/release-23.11
-cd .worktree/backport-269270-to-release-23.11
-git switch --create backport-269270-to-release-23.11
-git cherry-pick -x 8b68c650d882f0935f1c7e184f0a2a7e339d4a6d
-```
+> At the point postgres starts, the user/group for pghero don't exist yet and I am not sure how postgres handles that.
+
+Same as if PgHero is deployed after PostgreSQL? I’m not really sure what is the issue you are trying to highlight here.
+
+At work, we are using exactly this configuration for production servers (DynamicUser that connects via local peer/ident authentication). NixOS test also covers this case (I’ve added the comment to document that).

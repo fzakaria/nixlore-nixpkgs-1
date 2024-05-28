@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoc: Add missing dependency
-Date: Tue, 28 May 2024 07:32:20 +0000
-Message-ID: <315280.merged.1716881540@nixpkgs.nixlore.dev>
-In-Reply-To: <315280@nixpkgs.nixlore.dev>
-References: <315280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] phoc: Add missing dependency
+Date: Tue, 28 May 2024 07:32:51 +0000
+Message-ID: <315282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315280
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315282
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef4db778059ce8bd4779a7ce4bcd638ecc807f23.
+Bot-based backport to `release-24.05`, triggered by a label in #315280.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315282
+base-commit: 064b8bf531fbfd5d6a3f46a3b5bcb8e6fd403e45

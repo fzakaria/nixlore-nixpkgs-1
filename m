@@ -1,212 +1,24 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.djangorestframework: 3.14.0 -> 3.15.1
-Date: Tue, 28 May 2024 06:42:49 +0000
-Message-ID: <315187.c2134457473@nixpkgs.nixlore.dev>
-In-Reply-To: <315187@nixpkgs.nixlore.dev>
-References: <315187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] android-studio-full: init
+Date: Tue, 28 May 2024 06:46:59 +0000
+Message-ID: <315233.rc1616682096@nixpkgs.nixlore.dev>
+In-Reply-To: <315233.patch.7f03a67b0b4f@nixpkgs.nixlore.dev>
+References: <315233@nixpkgs.nixlore.dev> <315233.patch.7f03a67b0b4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315187#issuecomment-2134457473
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315233#discussion_r1616682096
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -515,8 +515,11 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
+>    - can now be used to disable the upstream fallback servers entirely by setting it to `[]`
+>    - to get previous behaviour of upstream defaults, set it to `null`
+>    - default value has changed from `[]` to `null`, in order to preserve default behaviour
+> +  - can now be used to disable the upstream fallback servers entirely by setting it to an empty list. To get the previous behaviour of the upstream defaults set it to null, the new default, instead.
+>  
+> -can now be used to disable the upstream fallback servers entirely by setting it to an empty list. To get the previous behaviour of the upstream defaults set it to null, the new default, instead.
 
-  14 packages marked as broken and skipped:
-
-- baserow
-- baserow.dist
-- netbox_3_6
-- python311Packages.djangorestframework-guardian
-- python311Packages.djangorestframework-guardian.dist
-- python312Packages.django-countries
-- python312Packages.django-countries.dist
-- python312Packages.django-graphiql-debug-toolbar
-- python312Packages.django-graphiql-debug-toolbar.dist
-- python312Packages.djangorestframework-guardian
-- python312Packages.djangorestframework-guardian.dist
-- python312Packages.graphene-django
-- python312Packages.graphene-django.dist
-- seahub
-
-  9 packages failed to build:
-
-- paperless-ngx
-- pretalx
-- pretalx.dist
-- pretalx.static
-- pretix
-- pretix.dist
-- python312Packages.django-dynamic-preferences
-- python312Packages.django-dynamic-preferences.dist
-- tandoor-recipes
-
-  165 packages built:
-
-- authentik
-- mailman-web
-- mailman-web.dist
-- netbox (netbox_3_7)
-- peering-manager
-- python311Packages.deal
-- python311Packages.deal.dist
-- python311Packages.dj-rest-auth
-- python311Packages.dj-rest-auth.dist
-- python311Packages.django-celery-beat
-- python311Packages.django-celery-beat.dist
-- python311Packages.django-countries
-- python311Packages.django-countries.dist
-- python311Packages.django-dynamic-preferences
-- python311Packages.django-dynamic-preferences.dist
-- python311Packages.django-filter
-- python311Packages.django-filter.dist
-- python311Packages.django-graphiql-debug-toolbar
-- python311Packages.django-graphiql-debug-toolbar.dist
-- python311Packages.django-i18nfield
-- python311Packages.django-i18nfield.dist
-- python311Packages.django-login-required-middleware
-- python311Packages.django-login-required-middleware.dist
-- python311Packages.django-modelcluster
-- python311Packages.django-modelcluster.dist
-- python311Packages.django-oauth-toolkit
-- python311Packages.django-oauth-toolkit.dist
-- python311Packages.django-payments
-- python311Packages.django-payments.dist
-- python311Packages.django-phonenumber-field
-- python311Packages.django-phonenumber-field.dist
-- python311Packages.django-postgresql-netfields
-- python311Packages.django-postgresql-netfields.dist
-- python311Packages.django-rest-auth
-- python311Packages.django-rest-auth.dist
-- python311Packages.django-rest-polymorphic
-- python311Packages.django-rest-polymorphic.dist
-- python311Packages.django-rest-registration
-- python311Packages.django-rest-registration.dist
-- python311Packages.django-taggit
-- python311Packages.django-taggit.dist
-- python311Packages.django-timezone-field
-- python311Packages.django-timezone-field.dist
-- python311Packages.django-two-factor-auth
-- python311Packages.django-two-factor-auth.dist
-- python311Packages.djangorestframework
-- python311Packages.djangorestframework-camel-case
-- python311Packages.djangorestframework-camel-case.dist
-- python311Packages.djangorestframework-dataclasses
-- python311Packages.djangorestframework-dataclasses.dist
-- python311Packages.djangorestframework-guardian2
-- python311Packages.djangorestframework-guardian2.dist
-- python311Packages.djangorestframework-recursive
-- python311Packages.djangorestframework-recursive.dist
-- python311Packages.djangorestframework-simplejwt
-- python311Packages.djangorestframework-simplejwt.dist
-- python311Packages.djangorestframework.dist
-- python311Packages.drf-jwt
-- python311Packages.drf-jwt.dist
-- python311Packages.drf-nested-routers
-- python311Packages.drf-nested-routers.dist
-- python311Packages.drf-spectacular
-- python311Packages.drf-spectacular.dist
-- python311Packages.drf-ujson2
-- python311Packages.drf-ujson2.dist
-- python311Packages.drf-writable-nested
-- python311Packages.drf-writable-nested.dist
-- python311Packages.drf-yasg
-- python311Packages.drf-yasg.dist
-- python311Packages.graphene-django
-- python311Packages.graphene-django.dist
-- python311Packages.icontract
-- python311Packages.icontract.dist
-- python311Packages.permissionedforms
-- python311Packages.permissionedforms.dist
-- python311Packages.pylddwrap
-- python311Packages.pylddwrap.dist
-- python311Packages.rules
-- python311Packages.rules.dist
-- python311Packages.vaa
-- python311Packages.vaa.dist
-- python311Packages.wagtail
-- python311Packages.wagtail-factories
-- python311Packages.wagtail-factories.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
-- python311Packages.wagtail-modeladmin
-- python311Packages.wagtail-modeladmin.dist
-- python311Packages.wagtail.dist
-- python312Packages.deal
-- python312Packages.deal.dist
-- python312Packages.dj-rest-auth
-- python312Packages.dj-rest-auth.dist
-- python312Packages.django-celery-beat
-- python312Packages.django-celery-beat.dist
-- python312Packages.django-filter
-- python312Packages.django-filter.dist
-- python312Packages.django-i18nfield
-- python312Packages.django-i18nfield.dist
-- python312Packages.django-login-required-middleware
-- python312Packages.django-login-required-middleware.dist
-- python312Packages.django-modelcluster
-- python312Packages.django-modelcluster.dist
-- python312Packages.django-oauth-toolkit
-- python312Packages.django-oauth-toolkit.dist
-- python312Packages.django-payments
-- python312Packages.django-payments.dist
-- python312Packages.django-phonenumber-field
-- python312Packages.django-phonenumber-field.dist
-- python312Packages.django-postgresql-netfields
-- python312Packages.django-postgresql-netfields.dist
-- python312Packages.django-rest-auth
-- python312Packages.django-rest-auth.dist
-- python312Packages.django-rest-polymorphic
-- python312Packages.django-rest-polymorphic.dist
-- python312Packages.django-rest-registration
-- python312Packages.django-rest-registration.dist
-- python312Packages.django-taggit
-- python312Packages.django-taggit.dist
-- python312Packages.django-timezone-field
-- python312Packages.django-timezone-field.dist
-- python312Packages.django-two-factor-auth
-- python312Packages.django-two-factor-auth.dist
-- python312Packages.djangorestframework
-- python312Packages.djangorestframework-camel-case
-- python312Packages.djangorestframework-camel-case.dist
-- python312Packages.djangorestframework-dataclasses
-- python312Packages.djangorestframework-dataclasses.dist
-- python312Packages.djangorestframework-guardian2
-- python312Packages.djangorestframework-guardian2.dist
-- python312Packages.djangorestframework-recursive
-- python312Packages.djangorestframework-recursive.dist
-- python312Packages.djangorestframework-simplejwt
-- python312Packages.djangorestframework-simplejwt.dist
-- python312Packages.djangorestframework.dist
-- python312Packages.drf-jwt
-- python312Packages.drf-jwt.dist
-- python312Packages.drf-nested-routers
-- python312Packages.drf-nested-routers.dist
-- python312Packages.drf-spectacular
-- python312Packages.drf-spectacular.dist
-- python312Packages.drf-ujson2
-- python312Packages.drf-ujson2.dist
-- python312Packages.drf-writable-nested
-- python312Packages.drf-writable-nested.dist
-- python312Packages.drf-yasg
-- python312Packages.drf-yasg.dist
-- python312Packages.icontract
-- python312Packages.icontract.dist
-- python312Packages.permissionedforms
-- python312Packages.permissionedforms.dist
-- python312Packages.pylddwrap
-- python312Packages.pylddwrap.dist
-- python312Packages.rules
-- python312Packages.rules.dist
-- python312Packages.vaa
-- python312Packages.vaa.dist
-- python312Packages.wagtail
-- python312Packages.wagtail-factories
-- python312Packages.wagtail-factories.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
-- python312Packages.wagtail-modeladmin
-- python312Packages.wagtail-modeladmin.dist
-- python312Packages.wagtail.dist
+I don't know what was up with this but the random place I chose to enter the changelog entry had this formatting mistake.

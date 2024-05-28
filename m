@@ -1,61 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.amcrest: replace distutils usage
-Date: Tue, 28 May 2024 23:09:12 +0000
-Message-ID: <315458.patch.5f294ad0274c@nixpkgs.nixlore.dev>
-In-Reply-To: <315458@nixpkgs.nixlore.dev>
-References: <315458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: add `trim`
+Date: Tue, 28 May 2024 23:09:45 +0000
+Message-ID: <315411.rc1617980552@nixpkgs.nixlore.dev>
+In-Reply-To: <315411.rc1617816541@nixpkgs.nixlore.dev>
+References: <315411@nixpkgs.nixlore.dev> <315411.rc1617816541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315458/commits/5f294ad0274c12f5f9125a89bdd8786d69cf05bd
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411#discussion_r1617980552
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/amcrest/default.nix            | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -158,6 +158,24 @@ rec {
+>    */
+>    replicate = n: s: concatStrings (lib.lists.replicate n s);
+>  
+> +  /*
+> +    Remove leading and trailing whitespace from a string.
+> +
+> +    Whitespace is defined as any characters matching the regex
+> +    `[[:space:]]`.
 
-diff --git a/pkgs/development/python-modules/amcrest/default.nix b/pkgs/development/python-modules/amcrest/default.nix
-index 4fffb467ef73..0a217c6f7832 100644
---- a/pkgs/development/python-modules/amcrest/default.nix
-+++ b/pkgs/development/python-modules/amcrest/default.nix
-@@ -3,11 +3,10 @@
-   argcomplete,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   httpx,
-   mock,
-   pytestCheckHook,
--  pythonAtLeast,
--  pythonOlder,
-   requests,
-   responses,
-   setuptools,
-@@ -20,9 +19,6 @@ buildPythonPackage rec {
-   version = "1.9.8";
-   pyproject = true;
- 
--  # Still uses distutils, https://github.com/tchellomello/python-amcrest/issues/234
--  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
--
-   src = fetchFromGitHub {
-     owner = "tchellomello";
-     repo = "python-amcrest";
-@@ -30,6 +26,15 @@ buildPythonPackage rec {
-     hash = "sha256-v0jWEZo06vltEq//suGrvJ/AeeDxUG5CCFhbf03q34w=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      # https://github.com/tchellomello/python-amcrest/pull/235
-+      name = "replace-distutils.patch";
-+      url = "https://github.com/tchellomello/python-amcrest/commit/ec56049c0f5b49bc4c5bcf0acb7fea89ec1c1df4.patch";
-+      hash = "sha256-ym+Bn795y+JqhNMk4NPnOVr3DwO9DkUV0d9LEaz3CMo=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
+> Maybe let's start with: what are the main use cases for a trim function in nix? Then that should determine what subset of spaces we use here.
+
+I believe 99% of the use will be removing leading/trailing ordinary spaces and newlines. So `[ \n]`.
+
+> That, and (I haven't tested) since nix is not UTF-8 aware and only works with bytes, would have to see if a single character class can even match multiple bytes.
+
+I agree there's likely little to no need to trim unicode whitespace. I think limiting ourselves to just ASCII is fine.
+
+Perhaps `[ \t\r\n]`? Maybe nbsp too, though that probably isn't necessary.

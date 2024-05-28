@@ -1,43 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] cargo-bloat: 0.12.0 -> 0.12.1
-Date: Tue, 28 May 2024 07:24:17 +0000
-Message-ID: <315279.patch.5c342df61292@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] chromedriver: 124.0.6367.155 -> 124.0.6367.201
+Date: Tue, 28 May 2024 07:24:18 +0000
+Message-ID: <315279.patch.f46348f197fb@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/5c342df61292330733d5ac89074f3c5888c98c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/f46348f197fb103dd88d08fc1f901a9ec6366afb
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e4c17768e7397bef3cf775d644f383ae63e5c80)
+(cherry picked from commit 7a81d0861f806d03d18b5432a715a08badfc5060)
 ---
- pkgs/by-name/ca/cargo-bloat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-bloat/package.nix b/pkgs/by-name/ca/cargo-bloat/package.nix
-index b0026988c9a1..4c77fbbb384c 100644
---- a/pkgs/by-name/ca/cargo-bloat/package.nix
-+++ b/pkgs/by-name/ca/cargo-bloat/package.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-bloat";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "RazrFalcon";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-vPk6ERl0VM1TjK/JRMcXqCvKqSTuw78MsmQ0xImQyd4=";
-+    hash = "sha256-B71VX7cJe1giOLmk3cQE8Zxr7fKGyQkoXRuM+NzBcb8=";
-   };
- 
--  cargoHash = "sha256-6fMFGLH16Z1O+ETlr0685TXHup1vJetfzPdNC2Lw9uM=";
-+  cargoHash = "sha256-BBFLyMx1OPT2XAM6pofs2kV/3n3FrNu0Jkyr/Y3smnI=";
- 
-   meta = with lib; {
-     description = "A tool and Cargo subcommand that helps you find out what takes most of the space in your executable";
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 245cdd073fc0..bb647ef32e5e 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,11 +1,11 @@
+ {
+   stable = {
+     chromedriver = {
+-      hash_darwin = "sha256-4MZwD2jgjOrBTtkjxW0XH+lZfP8wj7Z6eg7LwFziCPU=";
++      hash_darwin = "sha256-jnWmH6MzqZzzIAblvJFv5jKFJ2LILyGy+eOqb6sWmWc=";
+       hash_darwin_aarch64 =
+-        "sha256-P9qi8rR8DW+WOT+ev2EgA93StnGrBiIHu2UbkEhS+0M=";
+-      hash_linux = "sha256-eudgRu3OMuTBTeX8zrm6ShgmjcsNhzaBYEAP/4n1SJk=";
+-      version = "124.0.6367.155";
++        "sha256-FO0kncAPj/cBwlGN2RdFGR7Bn5pKzTRlf2IQ422mm5c=";
++      hash_linux = "sha256-3khPV+WPcYHrlGNFXhmRrja2+wWsr77BVgHLbSe0IF8=";
++      version = "124.0.6367.201";
+     };
+     deps = {
+       gn = {

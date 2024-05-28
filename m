@@ -1,17 +1,24 @@
-From: "Sobte" <Sobte@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] windows11-fonts: init at 10.0.26100.1742-3, windows10-fonts: init at 10.0.19045.2006-1
-Date: Tue, 28 May 2024 11:13:16 +0000
-Message-ID: <315274.c2134957820@nixpkgs.nixlore.dev>
-In-Reply-To: <315274@nixpkgs.nixlore.dev>
-References: <315274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netsurf.libparserutils: use libiconv for darwin
+Date: Tue, 28 May 2024 11:15:19 +0000
+Message-ID: <315316.c2134961343@nixpkgs.nixlore.dev>
+In-Reply-To: <315316@nixpkgs.nixlore.dev>
+References: <315316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315274#issuecomment-2134957820
-X-GitHub-Login: Sobte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315316#issuecomment-2134961343
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For @Cryolitia's reviews in https://github.com/NixOS/nixpkgs/pull/313500#discussion_r1616555026
+Result of `nixpkgs-review pr 315316` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Tks, I have changed it to use outputs
+  6 packages built:
+
+- netsurf.browser
+- netsurf.libcss
+- netsurf.libdom
+- netsurf.libhubbub
+- netsurf.libparserutils
+- netsurf.libsvgtiny

@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tanka: 0.26.0 -> 0.27.1
-Date: Tue, 28 May 2024 16:15:41 +0000
-Message-ID: <315391.patch.75219f7f8c75@nixpkgs.nixlore.dev>
-In-Reply-To: <315391@nixpkgs.nixlore.dev>
-References: <315391@nixpkgs.nixlore.dev>
+Subject: Re: Teleport unable to find getent binary
+Date: Tue, 28 May 2024 16:17:33 +0000
+Message-ID: <315389.c2135642781@nixpkgs.nixlore.dev>
+In-Reply-To: <315389@nixpkgs.nixlore.dev>
+References: <315389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315391/commits/75219f7f8c75b1c46e0fed84de905b910e8b0324
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315389#issuecomment-2135642781
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tanka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Sounds like we need to add `getent` into Teleport's PATH, either only for the Teleport systemd service, or for the `teleport` binary. We already do a similar thing for `tsh` https://github.com/NixOS/nixpkgs/blob/c01818d57c9d47b9d9b85ab84b5dc04e6c830d63/pkgs/servers/teleport/generic.nix#L163
 
-diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
-index 61f56f425216..536dee55f2de 100644
---- a/pkgs/applications/networking/cluster/tanka/default.nix
-+++ b/pkgs/applications/networking/cluster/tanka/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tanka";
--  version = "0.26.0";
-+  version = "0.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xKB/SKiw3cKqdpl869Bs/NO1Jbrla8Un0hH4kIGqAPs=";
-+    sha256 = "sha256-4ChTYwRp9R8U97hH1Bgrxr5a/5IoWRAmFgJbD7oJpO4=";
-   };
- 
--  vendorHash = "sha256-+BCUQ+czqWkxbDoSvCaAxewTN0SuI+hCHEQpLOvNGj4=";
-+  vendorHash = "sha256-u2l3cX8PKHUCPkHuCOyED2LLWygYCDJEhfTjycEBzHI=";
- 
-   doCheck = false;
- 
+Could you test with:
+
+```nix
+systemd.services.teleport.path = [ pkgs.getent ];
+```
+
+and verify that it helps?
+
+There's a few other external binaries that Teleport calls if you're using the [host user creation](https://goteleport.com/docs/server-access/guides/host-user-creation/) feature, so we might want to include those as well. https://github.com/gravitational/teleport/blob/631c1fcae219d8f33b119059b70a27638a0da470/lib/utils/host/hostusers.go

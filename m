@@ -1,15 +1,36 @@
-From: "qrilka" <qrilka@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] Merge pull request #310214 from risicle/ris-argocd-2.9.12-r23.11
-Date: Tue, 28 May 2024 07:24:37 +0000
-Message-ID: <315279.patch.6c4014bc64d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] php82: 8.2.18 -> 8.2.19
+Date: Tue, 28 May 2024 07:24:38 +0000
+Message-ID: <315279.patch.c6e1400fc15b@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/6c4014bc64d7e0c989ff93eeaf9d2c853e372e3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/c6e1400fc15b2c9690a201db11f50483d244e2bc
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6c4014bc64d7e0c989ff93eeaf9d2c853e372e3f is a merge and has no patch of its own.]
+diff: https://github.com/php/php-src/compare/php-8.2.18..php-8.2.19
+changelog: https://www.php.net/ChangeLog-8.php#8.2.19
+(cherry picked from commit 7b31aeefa1def0af93b4ef7b8886326c37514c35)
+---
+ pkgs/development/interpreters/php/8.2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
+index d839e372570a..a63f1391616d 100644
+--- a/pkgs/development/interpreters/php/8.2.nix
++++ b/pkgs/development/interpreters/php/8.2.nix
+@@ -2,8 +2,8 @@
+ 
+ let
+   base = callPackage ./generic.nix (_args // {
+-    version = "8.2.18";
+-    hash = "sha256-ygsHwlQgAyD1GKxbPfVAqc8U2GbzyT7cMBO1Lgb6x5Y=";
++    version = "8.2.19";
++    hash = "sha256-PBj3zlG3x7JreX4flwedOGswNH6wToF/XmyOmydeKmo=";
+   });
+ in
+ base.withExtensions ({ all, ... }: with all; ([

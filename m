@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.05] nixosTests.gnome-extensions: fix test
-Date: Tue, 28 May 2024 07:47:12 +0000
-Message-ID: <315285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTests.gnome-extensions: `emoji-selector` has been removed
+Date: Tue, 28 May 2024 07:47:13 +0000
+Message-ID: <315285.patch.268c53b55a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <315285@nixpkgs.nixlore.dev>
+References: <315285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315285/commits/268c53b55a6ab4d6a1d35893e301398395c9236a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #315046.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d7062ba870086eca86f903774e190ae0aa982ac7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315285
-base-commit: 064b8bf531fbfd5d6a3f46a3b5bcb8e6fd403e45
+ nixos/tests/gnome-extensions.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/tests/gnome-extensions.nix b/nixos/tests/gnome-extensions.nix
+index 51ccabd7e6a6..b2b54e4b13a1 100644
+--- a/nixos/tests/gnome-extensions.nix
++++ b/nixos/tests/gnome-extensions.nix
+@@ -84,7 +84,6 @@ import ./make-test-python.nix (
+       "dash-to-dock"
+       "dash-to-panel"
+       "ddterm"
+-      "emoji-selector"
+       "gsconnect"
+       "system-monitor-next"
+       "desktop-icons-ng-ding"

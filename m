@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webex: 43.11.0.28947 -> 44.5.0.29672
-Date: Tue, 28 May 2024 19:33:22 +0000
-Message-ID: <315430.patch.1a78aa641b56@nixpkgs.nixlore.dev>
-In-Reply-To: <315430@nixpkgs.nixlore.dev>
-References: <315430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.puae: unstable-2024-05-20 -> unstable-2024-05-25
+Date: Tue, 28 May 2024 19:35:37 +0000
+Message-ID: <315365.r2083704749@nixpkgs.nixlore.dev>
+In-Reply-To: <315365@nixpkgs.nixlore.dev>
+References: <315365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315430/commits/1a78aa641b561ad087723e5cb60caa17e35daa7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315365#pullrequestreview-2083704749
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/webex/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/webex/default.nix b/pkgs/applications/networking/instant-messengers/webex/default.nix
-index 6793c187e54a..7ec3f7392612 100644
---- a/pkgs/applications/networking/instant-messengers/webex/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/webex/default.nix
-@@ -56,11 +56,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "webex";
--  version = "43.11.0.28947";
-+  version = "44.5.0.29672";
- 
-   src = fetchurl {
--    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20240311173044/Webex_ubuntu.7z";
--    sha256 = "f84669a2cd974435c6c0f8a6dc5a62c4ef01a3848e36ffcc8077f718be4a3b86";
-+    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20240521091053/Webex_ubuntu.7z";
-+    sha256 = "e155c280d15f2db4b5e638f244319dbec938d6de267f2fed1b4ba2b55fbb8a9b";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

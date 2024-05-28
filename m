@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: fix tailscale ssh
-Date: Tue, 28 May 2024 09:04:26 +0000
-Message-ID: <311176.c2134705935@nixpkgs.nixlore.dev>
-In-Reply-To: <311176@nixpkgs.nixlore.dev>
-References: <311176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bqn: update
+Date: Tue, 28 May 2024 11:25:23 +0000
+Message-ID: <311543.r2082500271@nixpkgs.nixlore.dev>
+In-Reply-To: <311543@nixpkgs.nixlore.dev>
+References: <311543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311176#issuecomment-2134705935
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311543#pullrequestreview-2082500271
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315301
+Approved.
+
+Looks OK, can merge after `nixpkgs-review`
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

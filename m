@@ -1,40 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] matrix-sliding-sync: 0.99.15 -> 0.99.16
-Date: Tue, 28 May 2024 07:24:21 +0000
-Message-ID: <315279.patch.fc51353e8e8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] Merge pull request #310598 from NixOS/backport-310456-to-release-23.11
+Date: Tue, 28 May 2024 07:24:22 +0000
+Message-ID: <315279.patch.ac4d26706c8f@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/fc51353e8e8d78e527844698bd9f5e630b795c37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/ac4d26706c8ff1e6395936a2fd2884ab06c78b12
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/matrix-org/sliding-sync/compare/refs/tags/v0.99.15...v0.99.16
-(cherry picked from commit 4ac1b549fecb657061f7d554ccd192fceb5e8638)
----
- pkgs/servers/matrix-synapse/sliding-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-index 107f2c1abb8b..c8f545813538 100644
---- a/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-+++ b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "matrix-sliding-sync";
--  version = "0.99.15";
-+  version = "0.99.16";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "sliding-sync";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9JYR9fBxtv+3E+l+l26jryqEstnOUm657VsKsDRzD9g=";
-+    hash = "sha256-RMA6Nwdajd1ABaNGq4iGNhX+/FCVy8HcNPpcW/mWtcc=";
-   };
- 
-   vendorHash = "sha256-THjvc0TepIBFOTte7t63Dmadf3HMuZ9m0YzQMI5e5Pw=";
+[nixlore: commit ac4d26706c8ff1e6395936a2fd2884ab06c78b12 is a merge and has no patch of its own.]

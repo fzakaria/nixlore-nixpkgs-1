@@ -1,23 +1,17 @@
-From: "danobi" <danobi@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liblldb.so.18.1 shared library dependencies not correctly set
-Date: Tue, 28 May 2024 04:05:04 +0000
-Message-ID: <315214.c2134307949@nixpkgs.nixlore.dev>
-In-Reply-To: <315214@nixpkgs.nixlore.dev>
-References: <315214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylyrics: 0.3.8 -> 0.3.9
+Date: Tue, 28 May 2024 04:06:58 +0000
+Message-ID: <315135.r2081695415@nixpkgs.nixlore.dev>
+In-Reply-To: <315135@nixpkgs.nixlore.dev>
+References: <315135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315214#issuecomment-2134307949
-X-GitHub-Login: danobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315135#pullrequestreview-2081695415
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building on my other arch computer and I get the same failure.
+Approved.
 
-However, on my fedora 39 machine, it succeeds.
-
-But perhaps more concerning is that our github actions built binaries are failing too: https://github.com/bpftrace/bpftrace/blob/master/INSTALL.md#appimage-install
-
-The workflow that builds it is here: https://github.com/bpftrace/bpftrace/blob/master/.github/workflows/binary.yml
-
-I think default GHA runners use ubuntu, so that is very odd.
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>

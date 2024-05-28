@@ -1,27 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latexminted: init at 0.1.0b2
-Date: Tue, 28 May 2024 21:01:26 +0000
-Message-ID: <315336.rc1617887710@nixpkgs.nixlore.dev>
-In-Reply-To: <315336.rc1617281925@nixpkgs.nixlore.dev>
-References: <315336@nixpkgs.nixlore.dev> <315336.rc1617281925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiln: 0.4.0 -> 0.4.1
+Date: Tue, 28 May 2024 21:02:29 +0000
+Message-ID: <315434.merged.1716930149@nixpkgs.nixlore.dev>
+In-Reply-To: <315434@nixpkgs.nixlore.dev>
+References: <315434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315336#discussion_r1617887710
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315434
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/latexminted/package.nix b/pkgs/by-name/la/latexminted/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  format = "pyproject";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-O+p08Yg7seL3Nn4B+osV5EizLDfDTCh+YILRYgENPs4=";
-> +  };
-> +
-> +  nativeBuildInputs = with python3Packages; [
-
-Done.
+Merged into master as de386e4beba8a342072c4743a7f8e11513274ae0.

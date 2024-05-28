@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfplumber: Enable tests depending on ghostscript
-Date: Tue, 28 May 2024 21:57:10 +0000
-Message-ID: <314601.c2136172871@nixpkgs.nixlore.dev>
-In-Reply-To: <314601@nixpkgs.nixlore.dev>
-References: <314601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pam: add `security.pam.package` option
+Date: Tue, 28 May 2024 23:22:32 +0000
+Message-ID: <314791.r2083991631@nixpkgs.nixlore.dev>
+In-Reply-To: <314791@nixpkgs.nixlore.dev>
+References: <314791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314601#issuecomment-2136172871
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314791#pullrequestreview-2083991631
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-314601-to-release-24.05 origin/release-24.05
-cd .worktree/backport-314601-to-release-24.05
-git switch --create backport-314601-to-release-24.05
-git cherry-pick -x e077c8a077cbcaa41c47f302fb36108211d77c7e
-```
+Reviewed-by: Majiir <Majiir@users.noreply.github.com>

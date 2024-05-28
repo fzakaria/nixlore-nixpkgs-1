@@ -1,17 +1,29 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standardize on specific JDK Versions
-Date: Tue, 28 May 2024 07:17:17 +0000
-Message-ID: <313211.c2134508872@nixpkgs.nixlore.dev>
-In-Reply-To: <313211@nixpkgs.nixlore.dev>
-References: <313211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
+Date: Tue, 28 May 2024 08:38:14 +0000
+Message-ID: <313497.rc1616829071@nixpkgs.nixlore.dev>
+In-Reply-To: <313497.patch.1923fac7d0f1@nixpkgs.nixlore.dev>
+References: <313497@nixpkgs.nixlore.dev> <313497.patch.1923fac7d0f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313211#issuecomment-2134508872
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#discussion_r1616829071
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This could be addressed by creating `jdk_latest` and `jdk_latest_lts` aliases, and let packages that don't need a specific version use those, so that it's clear they want to remain on (either definition of) the latest.
+> diff --git a/pkgs/tools/nix/nixos-option/nixos-option.sh b/pkgs/tools/nix/nixos-option/nixos-option.sh
+> @@ -0,0 +1,47 @@
+> [...]
+> +    -r|--recursive)
+> +      recursive=true
+> +      shift
+> +      ;;
+> +
+> +    -I)
+> +      nix_args+=("$1" "$2")
+> +      shift; shift
 
-What would be the difference between `jdk` and `jdk_latest`?
+```suggestion
+      shift 2
+```

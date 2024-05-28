@@ -1,183 +1,49 @@
-From: "Maxwell Henderson" <mxwhenderson@gmail.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] koboldcpp: init at 1.66
-Date: Tue, 28 May 2024 12:58:19 +0000
-Message-ID: <315349.patch.f63ff69547d3@nixpkgs.nixlore.dev>
-In-Reply-To: <315349@nixpkgs.nixlore.dev>
-References: <315349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.RNifti: fixed build
+Date: Tue, 28 May 2024 13:04:04 +0000
+Message-ID: <315350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315349/commits/f63ff69547d3dbd5ad6b91ce94f98436f456dcf9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315350
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This responds to issue #295900 by adding the koboldcpp package
+## Description of changes
 
-Co-authored-by: DontEatOreo <57304299+DontEatOreo@users.noreply.github.com>
-(cherry picked from commit 55291de1466113c0208f788ea7de756becb16f78)
+Added zlib.dev to nativeBuildInputs and tested with the example from the Readme.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ko/koboldcpp/package.nix | 154 ++++++++++++++++++++++++++
- 1 file changed, 154 insertions(+)
- create mode 100644 pkgs/by-name/ko/koboldcpp/package.nix
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-new file mode 100644
-index 000000000000..e0c5aec6a2df
---- /dev/null
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -0,0 +1,154 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  makeWrapper,
-+  gitUpdater,
-+  python311Packages,
-+  tk,
-+
-+  darwin,
-+
-+  koboldLiteSupport ? true,
-+
-+  config,
-+  cudaPackages ? { },
-+
-+  openblasSupport ? !stdenv.isDarwin,
-+  openblas,
-+
-+  cublasSupport ? config.cudaSupport,
-+
-+  clblastSupport ? stdenv.isLinux,
-+  clblast,
-+  ocl-icd,
-+
-+  vulkanSupport ? true,
-+  vulkan-loader,
-+
-+  metalSupport ? stdenv.isDarwin && stdenv.isAarch64,
-+
-+  # You can find list of x86_64 options here: https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
-+  # For ARM here: https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html
-+  # If you set "march" to "native", specify "mtune" as well; otherwise, it will be set to "generic". (credit to: https://lemire.me/blog/2018/07/25/it-is-more-complicated-than-i-thought-mtune-march-in-gcc/)
-+  # For example, if you have an AMD Ryzen CPU, you will set "march" to "x86-64" and "mtune" to "znver2"
-+  march ? "",
-+  mtune ? "",
-+}:
-+
-+let
-+  makeBool = option: bool: (if bool then "${option}=1" else "");
-+
-+  effectiveStdenv = if cublasSupport then cudaPackages.backendStdenv else stdenv;
-+in
-+effectiveStdenv.mkDerivation (finalAttrs: {
-+  pname = "koboldcpp";
-+  version = "1.66";
-+
-+  src = fetchFromGitHub {
-+    owner = "LostRuins";
-+    repo = "koboldcpp";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    sha256 = "sha256-3Gsbfxh3K3xa6Ofs9M9cfKWg0sxrolL8Ivx40iqvlA8=";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    python311Packages.wrapPython
-+  ];
-+
-+  pythonInputs = builtins.attrValues { inherit (python311Packages) tkinter customtkinter packaging; };
-+
-+  buildInputs =
-+    [ tk ]
-+    ++ finalAttrs.pythonInputs
-+    ++ lib.optionals effectiveStdenv.isDarwin [
-+      darwin.apple_sdk_11_0.frameworks.Accelerate
-+      darwin.apple_sdk_11_0.frameworks.CoreVideo
-+      darwin.apple_sdk_11_0.frameworks.CoreGraphics
-+      darwin.apple_sdk_11_0.frameworks.CoreServices
-+    ]
-+    ++ lib.optionals metalSupport [
-+      darwin.apple_sdk_11_0.frameworks.MetalKit
-+      darwin.apple_sdk_11_0.frameworks.Foundation
-+      darwin.apple_sdk_11_0.frameworks.MetalPerformanceShaders
-+    ]
-+    ++ lib.optionals openblasSupport [ openblas ]
-+    ++ lib.optionals cublasSupport [
-+      cudaPackages.libcublas
-+      cudaPackages.cuda_nvcc
-+      cudaPackages.cuda_cudart
-+      cudaPackages.cuda_cccl
-+    ]
-+    ++ lib.optionals clblastSupport [
-+      clblast
-+      ocl-icd
-+    ]
-+    ++ lib.optionals vulkanSupport [ vulkan-loader ];
-+
-+  pythonPath = finalAttrs.pythonInputs;
-+
-+  darwinLdFlags = lib.optionals stdenv.isDarwin [
-+    "-F${darwin.apple_sdk_11_0.frameworks.CoreServices}/Library/Frameworks"
-+    "-F${darwin.apple_sdk_11_0.frameworks.Accelerate}/Library/Frameworks"
-+    "-framework CoreServices"
-+    "-framework Accelerate"
-+  ];
-+  metalLdFlags = lib.optionals metalSupport [
-+    "-F${darwin.apple_sdk_11_0.frameworks.Foundation}/Library/Frameworks"
-+    "-F${darwin.apple_sdk_11_0.frameworks.Metal}/Library/Frameworks"
-+    "-framework Foundation"
-+    "-framework Metal"
-+  ];
-+
-+  env.NIX_LDFLAGS = lib.concatStringsSep " " (finalAttrs.darwinLdFlags ++ finalAttrs.metalLdFlags);
-+
-+  env.NIX_CFLAGS_COMPILE =
-+    lib.optionalString (march != "") "-march=${march}" + lib.optionalString (mtune != "") "-mtune=${mtune}";
-+
-+  makeFlags = [
-+    (makeBool "LLAMA_OPENBLAS" openblasSupport)
-+    (makeBool "LLAMA_CUBLAS" cublasSupport)
-+    (makeBool "LLAMA_CLBLAST" clblastSupport)
-+    (makeBool "LLAMA_VULKAN" vulkanSupport)
-+    (makeBool "LLAMA_METAL" metalSupport)
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/bin"
-+
-+    install -Dm755 koboldcpp.py "$out/bin/koboldcpp.unwrapped"
-+    cp *.so "$out/bin"
-+    cp *.embd "$out/bin"
-+
-+    ${lib.optionalString (!koboldLiteSupport) ''
-+      rm "$out/bin/kcpp_docs.embd"
-+      rm "$out/bin/klite.embd"
-+    ''}
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapPythonProgramsIn "$out/bin" "$pythonPath"
-+    makeWrapper "$out/bin/koboldcpp.unwrapped" "$out/bin/koboldcpp" \
-+    --prefix PATH ${lib.makeBinPath [ tk ]}
-+  '';
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-+  meta = {
-+    description = "A way to run various GGML and GGUF models";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      maxstrid
-+      donteatoreo
-+    ];
-+    mainProgram = "koboldcpp";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315350
+base-commit: fdc6bf98372798f79ec01cc7cd93e135b7041bb1

@@ -1,27 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stu: init at 0.4.2
-Date: Tue, 28 May 2024 12:00:54 +0000
-Message-ID: <314539.rc1617118838@nixpkgs.nixlore.dev>
-In-Reply-To: <314539.rc1617083281@nixpkgs.nixlore.dev>
-References: <314539@nixpkgs.nixlore.dev> <314539.rc1617083281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koboldcpp: init at 1.66
+Date: Tue, 28 May 2024 12:01:07 +0000
+Message-ID: <314450.c2135045318@nixpkgs.nixlore.dev>
+In-Reply-To: <314450@nixpkgs.nixlore.dev>
+References: <314450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314539#discussion_r1617118838
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314450#issuecomment-2135045318
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stu/package.nix b/pkgs/by-name/st/stu/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  testers,
-> +}:
-> +let
-> +  version = "0.4.2";
-> +in
-> +rustPlatform.buildRustPackage {
-> +  pname = "stu";
-> +  inherit version;
+Result of `nixpkgs-review pr 314450` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I suggested the `let in` following https://nix.dev/guides/best-practices.html, and having this practise suggested to me by anderson torres.
+  1 package built:
+
+- koboldcpp

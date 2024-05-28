@@ -1,15 +1,16 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sageWithDoc: add sphinx 7.3 update patch
-Date: Tue, 28 May 2024 08:58:28 +0000
-Message-ID: <315114.merged.1716886708@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 08:58:56 +0000
+Message-ID: <315114.c2134694433@nixpkgs.nixlore.dev>
 In-Reply-To: <315114@nixpkgs.nixlore.dev>
 References: <315114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315114
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315114#issuecomment-2134694433
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c9b433fc8bb653840cd6ffea568188693864b03.
+Successfully created backport PR for `release-24.05`:
+- #315300

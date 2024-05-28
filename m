@@ -1,29 +1,28 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: documentation updates
-Date: Tue, 28 May 2024 22:46:17 +0000
-Message-ID: <314395.rc1617967323@nixpkgs.nixlore.dev>
-In-Reply-To: <314395.patch.fb6d337506f9@nixpkgs.nixlore.dev>
-References: <314395@nixpkgs.nixlore.dev> <314395.patch.fb6d337506f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicle: init services
+Date: Tue, 28 May 2024 22:48:11 +0000
+Message-ID: <314440.rc1617968435@nixpkgs.nixlore.dev>
+In-Reply-To: <314440.rc1617738982@nixpkgs.nixlore.dev>
+References: <314440@nixpkgs.nixlore.dev> <314440.rc1617738982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314395#discussion_r1617967323
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#discussion_r1617968435
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
-> @@ -1,114 +1,21 @@
+> diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
+> @@ -0,0 +1,515 @@
 > [...]
-> +* [Nvidia GPU Passthru](docs/examples/NVIDIA.md)
-> +* [Storage Examples](docs/examples/STORAGE.md)
->  
-> -K3s is built on top of K8s, and typically provides a similar release cadence and support window (simply by cherry-picking over k8s patches). As such, we assume k3s's support lifecycle is identical to upstream K8s.
-> +## Cluster Maintenance and Troubleshooting
->  
-> -This is documented upstream [here](https://kubernetes.io/releases/patch-releases/#support-period).
-> +* [Cluster Upkeep](docs/CLUSTER_UPKEEP.md).
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services = let
+> +      commonConfig = serviceName:
+> +        {
+> +          environment = env // {
+> +            RUST_BACKTRACE = "1";
+> +            RUST_LOG = mkDefault "info";
 
-```suggestion
-* [Cluster Upkeep](docs/CLUSTER_UPKEEP.md)
-```
+No, I don't think it's necessary, I took it from https://app.radicle.xyz/nodes/seed.radicle.garden/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/systemd/radicle-node.service#L24 and left it in case some hardening options were causing troubles, but I guess it does not belong to a production environment.
+I'll remove [RUST_BACKTRACE](https://doc.rust-lang.org/std/backtrace/), I can always set it on my personal config if need be.

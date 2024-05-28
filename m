@@ -1,20 +1,49 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-24.05] glib: Apply fix for memory issues
-Date: Tue, 28 May 2024 09:27:53 +0000
-Message-ID: <315305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glib: Apply fix for memory issues
+Date: Tue, 28 May 2024 09:27:54 +0000
+Message-ID: <315305.patch.9089677efac9@nixpkgs.nixlore.dev>
+In-Reply-To: <315305@nixpkgs.nixlore.dev>
+References: <315305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315305/commits/9089677efac9258bf9dadb54b1db88c7b4044e4c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-24.05`, triggered by a label in #314043.
+See https://gitlab.gnome.org/GNOME/glib/-/merge_requests/4073 and related upstream issues for details.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 35f36cd087e6e6ab119407351f034e83159626ee)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315305
-base-commit: 3e92301cb2f14c70c4f5464f20e19bdfeb9cbb58
+ pkgs/development/libraries/glib/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index feef4630afd8..e9bef5697084 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , gettext
+ , meson
+ , ninja
+@@ -73,6 +74,15 @@ stdenv.mkDerivation (finalAttrs: {
+     ./quark_init_on_demand.patch
+     ./gobject_init_on_demand.patch
+   ] ++ [
++    # Fix double-free & segfault issues on menu and dbus connection action group export failures
++    # https://gitlab.gnome.org/GNOME/glib/-/merge_requests/4073
++    # Remove when version > 2.80.2
++    (fetchpatch {
++      name = "GLib-Fix-memory-problems-on-gmenuexporter-and-gactiongroupexporter-error-paths.patch";
++      url = "https://gitlab.gnome.org/GNOME/glib/-/commit/b9490a499a004618c883f180b1081a166ff1a86b.patch";
++      hash = "sha256-c6uZ9NEhg26/2RdgjQ4s5ErCDm5HH6T/tfJXTwh/H6o=";
++    })
++
+     # This patch lets GLib's GDesktopAppInfo API watch and notice changes
+     # to the Nix user and system profiles.  That way, the list of available
+     # applications shown by the desktop environment is immediately updated

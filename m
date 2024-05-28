@@ -1,32 +1,40 @@
 From: "Sam Grimee" <sgrimee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] librenms: remove lnms file ownership check
-Date: Tue, 28 May 2024 16:15:39 +0000
-Message-ID: <315390.patch.a1e97465bcc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/librenms: fix lnms wrapper to ensure run by correct user
+Date: Tue, 28 May 2024 16:15:40 +0000
+Message-ID: <315390.patch.54c06746407c@nixpkgs.nixlore.dev>
 In-Reply-To: <315390@nixpkgs.nixlore.dev>
 References: <315390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315390/commits/a1e97465bcc06e2f8176c74f840725c41e8f0cd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315390/commits/54c06746407cbd768a24f61dff6cc68463f685db
 X-GitHub-Login: sgrimee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes issue #322344
+Complementary to the fix for #322344
 ---
- pkgs/servers/monitoring/librenms/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/monitoring/librenms.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/librenms/default.nix b/pkgs/servers/monitoring/librenms/default.nix
-index 4ba6a97b6c38..9405bc54b4dc 100644
---- a/pkgs/servers/monitoring/librenms/default.nix
-+++ b/pkgs/servers/monitoring/librenms/default.nix
-@@ -98,6 +98,8 @@ in phpPackage.buildComposerProject rec {
-     substituteInPlace $out/LibreNMS/__init__.py --replace '"/usr/bin/env", "php"' '"${phpPackage}/bin/php"'
-     substituteInPlace $out/snmp-scan.py --replace '"/usr/bin/env", "php"' '"${phpPackage}/bin/php"'
+diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
+index bf50fa6e6662..b06dbe66fbde 100644
+--- a/nixos/modules/services/monitoring/librenms.nix
++++ b/nixos/modules/services/monitoring/librenms.nix
+@@ -37,9 +37,15 @@ let
  
-+    substituteInPlace $out/lnms --replace '\App\Checks::runningUser();' '//\App\Checks::runningUser(); //removed as nix forces ownership to root'
+   lnmsWrapper = pkgs.writeShellScriptBin "lnms" ''
+     cd ${package}
+-    exec ${package}/lnms $*
++    sudo=exec
++    if [[ "$USER" != ${cfg.user} ]]; then
++    sudo='exec /run/wrappers/bin/sudo -u ${cfg.user}'
++    fi
++    $sudo ${package}/lnms "$@"
+   '';
+ 
 +
-     wrapProgram $out/daily.sh --prefix PATH : ${phpPackage}/bin
- 
-     rm -rf $out/logs $out/rrd $out/bootstrap/cache $out/storage $out/.env
++
+   configFile = pkgs.writeText "config.php" ''
+     <?php
+     $new_config = json_decode(file_get_contents("${cfg.dataDir}/config.json"), true);

@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] chromium: 124.0.6367.201 -> 124.0.6367.207
-Date: Tue, 28 May 2024 07:25:21 +0000
-Message-ID: <315279.patch.78f81a72be24@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] ungoogled-chromium: 124.0.6367.201-1 -> 124.0.6367.207-1
+Date: Tue, 28 May 2024 07:25:22 +0000
+Message-ID: <315279.patch.9d1b9c5c9fe8@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/78f81a72be24d342fc6790871c92309753c09d8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/9d1b9c5c9fe8bf9ba6ed14bda78034388cd5a533
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,17 +20,23 @@ CVE-2024-4761 exists in the wild.
 CVEs:
 CVE-2024-4761
 
-(cherry picked from commit 331571e31391985d826d3b0856576b7e400026e7)
+(cherry picked from commit 4ac880061a691b9a43412fae9f6c539f0a0bc20d)
 ---
- .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index b67f9d49bf98..b3758b5abf82 100644
+index b3758b5abf82..1c0daf237292 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,8 +15,8 @@
+@@ -27,11 +27,11 @@
          version = "2024-03-14";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-fy4SydGRRyDhJZ7IADG54+rGWh2i+2SrSkuCglphhm8=";
+-        rev = "124.0.6367.201-1";
++        hash = "sha256-7Z9j+meVRZYLmreCzHlJe71E9kj5YJ4rrfpQ/deNTpM=";
++        rev = "124.0.6367.207-1";
        };
      };
 -    hash = "sha256-nSI+tkJxOedMtYgtiqW37v0ZjgxxU5o/0sH9bPAchBg=";
@@ -38,5 +44,4 @@ index b67f9d49bf98..b3758b5abf82 100644
 +    hash = "sha256-IeIWk4y1dufEnhxqvZbQlFVD8dsoceysiEHqJ2G4Oz8=";
 +    version = "124.0.6367.207";
    };
-   ungoogled-chromium = {
-     deps = {
+ }

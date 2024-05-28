@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.shiboken2:_mark_as_broken_on_Pyt?= =?utf-8?q?hon_=E2=89=A5_3.12?=
-Date: Tue, 28 May 2024 08:33:25 +0000
-Message-ID: <314968.c2134644310@nixpkgs.nixlore.dev>
-In-Reply-To: <314968@nixpkgs.nixlore.dev>
-References: <314968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ustreamer: 6.4 -> 6.12
+Date: Tue, 28 May 2024 08:34:58 +0000
+Message-ID: <314923.merged.1716885298@nixpkgs.nixlore.dev>
+In-Reply-To: <314923@nixpkgs.nixlore.dev>
+References: <314923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314968#issuecomment-2134644310
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for staging-24.05 with exitcode 1
+Merged into master as e803d375d3612f15121209650b8b09f5824341a7.

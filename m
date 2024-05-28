@@ -1,24 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] _1password-gui: 8.10.30 -> 8.10.33
-Date: Tue, 28 May 2024 19:59:57 +0000
-Message-ID: <313492.c2136009586@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 20:00:10 +0000
+Message-ID: <313492.c2136009881@nixpkgs.nixlore.dev>
 In-Reply-To: <313492@nixpkgs.nixlore.dev>
 References: <313492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313492#issuecomment-2136009586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313492#issuecomment-2136009881
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-313492-to-release-23.11 origin/release-23.11
-cd .worktree/backport-313492-to-release-23.11
-git switch --create backport-313492-to-release-23.11
-git cherry-pick -x 4fba1588a6f3f79b064a55c75f3847b62bfe2903
-```
+Successfully created backport PR for `release-24.05`:
+- #315436

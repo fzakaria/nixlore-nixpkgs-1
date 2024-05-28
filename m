@@ -1,31 +1,20 @@
-From: "Bruno Rodrigues" <b-rodrigues@linux.fritz.box>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.quarto: use replace-fail instead of replace and update pattern
-Date: Tue, 28 May 2024 12:57:36 +0000
-Message-ID: <315348.patch.e555b9f29781@nixpkgs.nixlore.dev>
-In-Reply-To: <315348@nixpkgs.nixlore.dev>
-References: <315348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] koboldcpp: init at 1.66
+Date: Tue, 28 May 2024 12:58:17 +0000
+Message-ID: <315349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315348/commits/e555b9f29781adb5cf706aac3272c02f34a638a0
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315349
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314450.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 80df4bbe8dd4..01c39be2812a 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1303,7 +1303,7 @@ let
-       propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ pkgs.quarto ];
-       postPatch = ''
-         substituteInPlace "R/quarto.R" \
--          --replace "path_env <- Sys.getenv(\"QUARTO_PATH\", unset = NA)" "path_env <- Sys.getenv(\"QUARTO_PATH\", unset = '${lib.getBin pkgs.quarto}/bin/quarto')"
-+          --replace-fail "Sys.getenv(\"QUARTO_PATH\", unset = NA_character_)" "Sys.getenv(\"QUARTO_PATH\", unset = '${lib.getBin pkgs.quarto}/bin/quarto')"
-       '';
-     });
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315349
+base-commit: 49ad86994656f611e1c23abaf492d151c0059352

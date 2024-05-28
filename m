@@ -1,27 +1,212 @@
-From: "CoelacanthusHex" <CoelacanthusHex@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma6: black screen with a cursor after login
-Date: Tue, 28 May 2024 06:39:00 +0000
-Message-ID: <315246.c2134452531@nixpkgs.nixlore.dev>
-In-Reply-To: <315246@nixpkgs.nixlore.dev>
-References: <315246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.djangorestframework: 3.14.0 -> 3.15.1
+Date: Tue, 28 May 2024 06:42:49 +0000
+Message-ID: <315187.c2134457473@nixpkgs.nixlore.dev>
+In-Reply-To: <315187@nixpkgs.nixlore.dev>
+References: <315187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315246#issuecomment-2134452531
-X-GitHub-Login: CoelacanthusHex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315187#issuecomment-2134457473
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some guess, from
-```
-May 28 12:42:16 pc plasmashell[3466]: kde.plasmashell: Aborting shell load: The activity manager daemon (kactivitymanagerd) is not running.
-May 28 12:42:16 pc plasmashell[3466]: kde.plasmashell: If this Plasma has been installed into a custom prefix, verify that its D-Bus services dir is known to the system for the daemon to be activatable.
-May 28 12:42:16 pc kactivitymanagerd[3506]: kf.windowsystem: virtual void KX11Extras::connectNotify(const QMetaMethod&) may only be used on X11
-May 28 12:42:16 pc kactivitymanagerd[3506]: kf.windowsystem: virtual void KX11Extras::connectNotify(const QMetaMethod&) may only be used on X11
-May 28 12:42:16 pc plasmashell[3466]: kde.plasmashell: Aborting shell load: The activity manager daemon (kactivitymanagerd) is not running.
-May 28 12:42:16 pc plasmashell[3466]: kde.plasmashell: If this Plasma has been installed into a custom prefix, verify that its D-Bus services dir is known to the system for the daemon to be activatable.
-May 28 12:42:16 pc systemd[2838]: Started KActivityManager Activity manager Service.
-```
-it may be a race condition. Try `systemctl --user restart plasmashell.service` to check this guess.
+Result of `nixpkgs-review pr 315187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If not caused by this, write `export QT_LOGGING_RULES="org.kde.kactivities.*.debug=true"` in `~/.config/plasma-workspace/env/debug.sh` to enable debug log for KActivityManagerd (sadly, there is no debug log in KActivities library), and then open a tty/ssh and execute `dbus-monitor --session "interface='org.kde.ActivityManager'" &> dbus.log` to monitor any request to KAMD. Then switch back to SDDM and log in to Plasma. Finally, post the dbus.log and journalctl output here.
+  14 packages marked as broken and skipped:
+
+- baserow
+- baserow.dist
+- netbox_3_6
+- python311Packages.djangorestframework-guardian
+- python311Packages.djangorestframework-guardian.dist
+- python312Packages.django-countries
+- python312Packages.django-countries.dist
+- python312Packages.django-graphiql-debug-toolbar
+- python312Packages.django-graphiql-debug-toolbar.dist
+- python312Packages.djangorestframework-guardian
+- python312Packages.djangorestframework-guardian.dist
+- python312Packages.graphene-django
+- python312Packages.graphene-django.dist
+- seahub
+
+  9 packages failed to build:
+
+- paperless-ngx
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python312Packages.django-dynamic-preferences
+- python312Packages.django-dynamic-preferences.dist
+- tandoor-recipes
+
+  165 packages built:
+
+- authentik
+- mailman-web
+- mailman-web.dist
+- netbox (netbox_3_7)
+- peering-manager
+- python311Packages.deal
+- python311Packages.deal.dist
+- python311Packages.dj-rest-auth
+- python311Packages.dj-rest-auth.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-countries
+- python311Packages.django-countries.dist
+- python311Packages.django-dynamic-preferences
+- python311Packages.django-dynamic-preferences.dist
+- python311Packages.django-filter
+- python311Packages.django-filter.dist
+- python311Packages.django-graphiql-debug-toolbar
+- python311Packages.django-graphiql-debug-toolbar.dist
+- python311Packages.django-i18nfield
+- python311Packages.django-i18nfield.dist
+- python311Packages.django-login-required-middleware
+- python311Packages.django-login-required-middleware.dist
+- python311Packages.django-modelcluster
+- python311Packages.django-modelcluster.dist
+- python311Packages.django-oauth-toolkit
+- python311Packages.django-oauth-toolkit.dist
+- python311Packages.django-payments
+- python311Packages.django-payments.dist
+- python311Packages.django-phonenumber-field
+- python311Packages.django-phonenumber-field.dist
+- python311Packages.django-postgresql-netfields
+- python311Packages.django-postgresql-netfields.dist
+- python311Packages.django-rest-auth
+- python311Packages.django-rest-auth.dist
+- python311Packages.django-rest-polymorphic
+- python311Packages.django-rest-polymorphic.dist
+- python311Packages.django-rest-registration
+- python311Packages.django-rest-registration.dist
+- python311Packages.django-taggit
+- python311Packages.django-taggit.dist
+- python311Packages.django-timezone-field
+- python311Packages.django-timezone-field.dist
+- python311Packages.django-two-factor-auth
+- python311Packages.django-two-factor-auth.dist
+- python311Packages.djangorestframework
+- python311Packages.djangorestframework-camel-case
+- python311Packages.djangorestframework-camel-case.dist
+- python311Packages.djangorestframework-dataclasses
+- python311Packages.djangorestframework-dataclasses.dist
+- python311Packages.djangorestframework-guardian2
+- python311Packages.djangorestframework-guardian2.dist
+- python311Packages.djangorestframework-recursive
+- python311Packages.djangorestframework-recursive.dist
+- python311Packages.djangorestframework-simplejwt
+- python311Packages.djangorestframework-simplejwt.dist
+- python311Packages.djangorestframework.dist
+- python311Packages.drf-jwt
+- python311Packages.drf-jwt.dist
+- python311Packages.drf-nested-routers
+- python311Packages.drf-nested-routers.dist
+- python311Packages.drf-spectacular
+- python311Packages.drf-spectacular.dist
+- python311Packages.drf-ujson2
+- python311Packages.drf-ujson2.dist
+- python311Packages.drf-writable-nested
+- python311Packages.drf-writable-nested.dist
+- python311Packages.drf-yasg
+- python311Packages.drf-yasg.dist
+- python311Packages.graphene-django
+- python311Packages.graphene-django.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist
+- python311Packages.permissionedforms
+- python311Packages.permissionedforms.dist
+- python311Packages.pylddwrap
+- python311Packages.pylddwrap.dist
+- python311Packages.rules
+- python311Packages.rules.dist
+- python311Packages.vaa
+- python311Packages.vaa.dist
+- python311Packages.wagtail
+- python311Packages.wagtail-factories
+- python311Packages.wagtail-factories.dist
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-localize.dist
+- python311Packages.wagtail-modeladmin
+- python311Packages.wagtail-modeladmin.dist
+- python311Packages.wagtail.dist
+- python312Packages.deal
+- python312Packages.deal.dist
+- python312Packages.dj-rest-auth
+- python312Packages.dj-rest-auth.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python312Packages.django-filter
+- python312Packages.django-filter.dist
+- python312Packages.django-i18nfield
+- python312Packages.django-i18nfield.dist
+- python312Packages.django-login-required-middleware
+- python312Packages.django-login-required-middleware.dist
+- python312Packages.django-modelcluster
+- python312Packages.django-modelcluster.dist
+- python312Packages.django-oauth-toolkit
+- python312Packages.django-oauth-toolkit.dist
+- python312Packages.django-payments
+- python312Packages.django-payments.dist
+- python312Packages.django-phonenumber-field
+- python312Packages.django-phonenumber-field.dist
+- python312Packages.django-postgresql-netfields
+- python312Packages.django-postgresql-netfields.dist
+- python312Packages.django-rest-auth
+- python312Packages.django-rest-auth.dist
+- python312Packages.django-rest-polymorphic
+- python312Packages.django-rest-polymorphic.dist
+- python312Packages.django-rest-registration
+- python312Packages.django-rest-registration.dist
+- python312Packages.django-taggit
+- python312Packages.django-taggit.dist
+- python312Packages.django-timezone-field
+- python312Packages.django-timezone-field.dist
+- python312Packages.django-two-factor-auth
+- python312Packages.django-two-factor-auth.dist
+- python312Packages.djangorestframework
+- python312Packages.djangorestframework-camel-case
+- python312Packages.djangorestframework-camel-case.dist
+- python312Packages.djangorestframework-dataclasses
+- python312Packages.djangorestframework-dataclasses.dist
+- python312Packages.djangorestframework-guardian2
+- python312Packages.djangorestframework-guardian2.dist
+- python312Packages.djangorestframework-recursive
+- python312Packages.djangorestframework-recursive.dist
+- python312Packages.djangorestframework-simplejwt
+- python312Packages.djangorestframework-simplejwt.dist
+- python312Packages.djangorestframework.dist
+- python312Packages.drf-jwt
+- python312Packages.drf-jwt.dist
+- python312Packages.drf-nested-routers
+- python312Packages.drf-nested-routers.dist
+- python312Packages.drf-spectacular
+- python312Packages.drf-spectacular.dist
+- python312Packages.drf-ujson2
+- python312Packages.drf-ujson2.dist
+- python312Packages.drf-writable-nested
+- python312Packages.drf-writable-nested.dist
+- python312Packages.drf-yasg
+- python312Packages.drf-yasg.dist
+- python312Packages.icontract
+- python312Packages.icontract.dist
+- python312Packages.permissionedforms
+- python312Packages.permissionedforms.dist
+- python312Packages.pylddwrap
+- python312Packages.pylddwrap.dist
+- python312Packages.rules
+- python312Packages.rules.dist
+- python312Packages.vaa
+- python312Packages.vaa.dist
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist

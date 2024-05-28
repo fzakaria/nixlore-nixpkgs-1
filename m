@@ -1,67 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.yara-python: 4.5.0 -> 4.5.1
-Date: Tue, 28 May 2024 07:09:31 +0000
-Message-ID: <315275.patch.05f8ebf40301@nixpkgs.nixlore.dev>
-In-Reply-To: <315275@nixpkgs.nixlore.dev>
-References: <315275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.heatzypy: 2.5.4 -> 2.5.5
+Date: Tue, 28 May 2024 07:09:38 +0000
+Message-ID: <315276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315275/commits/05f8ebf40301313f84fdb25149e2fcdcd33dbd39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315276
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/VirusTotal/yara-python/compare/refs/tags/v4.5.0...v4.5.1
+Diff: https://github.com/Cyr-ius/heatzypy/compare/refs/tags/2.5.4...2.5.5
 
-Changelog: https://github.com/VirusTotal/yara-python/releases/tag/v4.5.1
+Changelog: https://github.com/cyr-ius/heatzypy/releases/tag/2.5.5
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/yara-python/default.nix          | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yara-python/default.nix b/pkgs/development/python-modules/yara-python/default.nix
-index ae1b88bec239..fb894f05c22a 100644
---- a/pkgs/development/python-modules/yara-python/default.nix
-+++ b/pkgs/development/python-modules/yara-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "yara-python";
--  version = "4.5.0";
-+  version = "4.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,18 +18,18 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-python";
--    rev = "v${version}";
--    hash = "sha256-RcrzzJQdzn+BXEp5M3ziGL6qSgfUN3wJ3JxwgjzVeuk=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-P+OQljzp+ZwVOXAgJqK7GNrqBep40MyVtMKDtT4ZUr8=";
-   };
- 
-   # undefined symbol: yr_finalize
-   # https://github.com/VirusTotal/yara-python/issues/7
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "include_dirs=['yara/libyara/include', 'yara/libyara/', '.']" "libraries = ['yara']"
-+      --replace-fail "include_dirs=['yara/libyara/include', 'yara/libyara/', '.']" "libraries = ['yara']"
-   '';
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
-   buildInputs = [ yara ];
- 
-@@ -44,7 +44,8 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python interface for YARA";
-     homepage = "https://github.com/VirusTotal/yara-python";
--    license = with licenses; [ asl20 ];
-+    changelog = "https://github.com/VirusTotal/yara-python/releases/tag/v${version}";
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315276
+base-commit: caab6315d804120c9bb7f820cbdcaf479713e27d

@@ -1,33 +1,35 @@
-From: "FireyFly" <FireyFly@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
-Date: Mon, 27 May 2024 22:41:45 +0000
-Message-ID: <313497.rc1616420024@nixpkgs.nixlore.dev>
-In-Reply-To: <313497.rc1616397093@nixpkgs.nixlore.dev>
-References: <313497@nixpkgs.nixlore.dev> <313497.rc1616397093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libnbd: init at 1.18.2
+Date: Tue, 28 May 2024 00:23:56 +0000
+Message-ID: <313358.rc1616447850@nixpkgs.nixlore.dev>
+In-Reply-To: <313358.rc1613296469@nixpkgs.nixlore.dev>
+References: <313358@nixpkgs.nixlore.dev> <313358.rc1613296469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#discussion_r1616420024
-X-GitHub-Login: FireyFly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313358#discussion_r1616447850
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-option/nixos-option.nix b/pkgs/tools/nix/nixos-option/nixos-option.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +    in
-> +      if lib.isAttrs config
-> +      then lib.concatStringsSep "\n" (lib.collect lib.isString (mapAttrsRecursive' renderShort config))
-> +      else renderShort [] config;
-> +
-> +in
-> +  if !lib.hasAttrByPath path' nixos.config
-> +  then throw "Couldn't resolve config path '${lib.showOption path'}'"
+> diff --git a/pkgs/development/libraries/libnbd/default.nix b/pkgs/development/libraries/libnbd/default.nix
+> @@ -4,6 +4,7 @@
+>  , bash-completion
+>  , pkg-config
+>  , perl
+> +, withPython ? true, python3
 
-hmm, at first I just returned strings in case of errors, but then figured we probably want nonzero exit codes and so opted to `throw` instead
+This is a small hint from an [old book](https://www.amazon.com/Practice-Programming-Addison-Wesley-Professional-Computing/dp/020161586X) about naming ~~variables~~ attributes:
+Boolean variables should have Boolean-ish names.
 
-Maybe it'd be an idea to still `throw` but format the errors from `nixos-option` itself with a specific prefix that we can look for in stderr in the wrapper script, and if present cut off the stacktrace and only show the error message (plus perhaps also improve the message a bit)
+In Scheme this is easy: just add a question mark at the end.
+But this is not Guix, so we need another convention.
 
-I like sticking to throwing in the .nix script since it makes it less strictly coupled to being used with the wrapper script
+The purpose of this attribute is to control if the Python module will be built. Then a good name would be `buildPythonModule`, or maybe `buildPythonBindings` (to not clash with the already used function name `buildPythonModule`). 
 
-Good point re `--help`--we could handle that and show the manpage in the wrapper script easily enough. The manpage & release notes should be updated but I wanted feedback on the functionality first ^^
+Think on this like asking a question, "do you want to build the Python bindings?" Yes = true, No = false.
+
+On the other hand, the other two are a bit ambiguous:
+
+- `withPython` looks like it will bring all Python ecosystem bundled
+- `pythonBindings` looks like a list of Python bindings provided after the build.

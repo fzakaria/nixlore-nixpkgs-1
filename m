@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-23.11] tailscale: 1.58.2 -> 1.66.4
-Date: Tue, 28 May 2024 09:02:49 +0000
-Message-ID: <313691.c2134702594@nixpkgs.nixlore.dev>
-In-Reply-To: <313691@nixpkgs.nixlore.dev>
-References: <313691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: Apply fix for memory issues
+Date: Tue, 28 May 2024 09:27:28 +0000
+Message-ID: <314043.merged.1716888448@nixpkgs.nixlore.dev>
+In-Reply-To: <314043@nixpkgs.nixlore.dev>
+References: <314043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691#issuecomment-2134702594
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314043
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Technically tailscale is when used together with tailscale.com a software which is tied to an online service like Discord or yt-dlp and those get backported usually.
+Merged into staging as 79d4b41c9e8d4660227c2dfa20a406e97d3dfbb0.

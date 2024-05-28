@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
-Date: Tue, 28 May 2024 17:23:08 +0000
-Message-ID: <312900.r2083466072@nixpkgs.nixlore.dev>
-In-Reply-To: <312900@nixpkgs.nixlore.dev>
-References: <312900@nixpkgs.nixlore.dev>
+Subject: Re: Package request: markdown.nvim
+Date: Tue, 28 May 2024 20:09:07 +0000
+Message-ID: <312975.closed.1716926947@nixpkgs.nixlore.dev>
+In-Reply-To: <312975@nixpkgs.nixlore.dev>
+References: <312975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#pullrequestreview-2083466072
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312975
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The commits should be squashed
+Closed.

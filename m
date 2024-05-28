@@ -1,49 +1,40 @@
-From: "networkException" <git@nwex.de>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] ungoogled-chromium: 124.0.6367.155-1 -> 124.0.6367.201-1
-Date: Tue, 28 May 2024 07:24:20 +0000
-Message-ID: <315279.patch.91e1ae5ba6ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] matrix-sliding-sync: 0.99.15 -> 0.99.16
+Date: Tue, 28 May 2024 07:24:21 +0000
+Message-ID: <315279.patch.fc51353e8e8d@nixpkgs.nixlore.dev>
 In-Reply-To: <315279@nixpkgs.nixlore.dev>
 References: <315279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/91e1ae5ba6ece103a71be4e1068f19b2686a2c25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315279/commits/fc51353e8e8d78e527844698bd9f5e630b795c37
 X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/05/stable-channel-update-for-desktop_9.html
-
-This update includes 1 security fix. Google is aware that an exploit for
-CVE-2024-4671 exists in the wild.
-
-CVEs:
-CVE-2024-4671
-
-(cherry picked from commit 77fd2159ff495902f5e5aa1fe60895d24e556de0)
+Diff: https://github.com/matrix-org/sliding-sync/compare/refs/tags/v0.99.15...v0.99.16
+(cherry picked from commit 4ac1b549fecb657061f7d554ccd192fceb5e8638)
 ---
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/matrix-synapse/sliding-sync/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 956dae603eeb..9e91cd5725df 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -28,12 +28,12 @@
-         version = "2024-03-14";
-       };
-       ungoogled-patches = {
--        hash = "sha256-RS6flauUQjd+NPqUIppwlgtjOKxJa5+OTnL4aI3gRcs=";
--        rev = "124.0.6367.155-1";
-+        hash = "sha256-fy4SydGRRyDhJZ7IADG54+rGWh2i+2SrSkuCglphhm8=";
-+        rev = "124.0.6367.201-1";
-       };
-     };
--    hash = "sha256-Qv1xYofY4Tgj+WT1a8ehOo7R52CwZz2vCK9MDSnjmsg=";
--    hash_deb_amd64 = "sha256-lFG5l3K2Yo1BYbXS9bK+9gWx6JxFrPxpT+zI7dBXQ6E=";
--    version = "124.0.6367.155";
-+    hash = "sha256-nSI+tkJxOedMtYgtiqW37v0ZjgxxU5o/0sH9bPAchBg=";
-+    hash_deb_amd64 = "sha256-RvQdpDmWRcsASh1b8M0Zg+AvZprE5qhi14shfo0WlfE=";
-+    version = "124.0.6367.201";
+diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
+index 107f2c1abb8b..c8f545813538 100644
+--- a/pkgs/servers/matrix-synapse/sliding-sync/default.nix
++++ b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "matrix-sliding-sync";
+-  version = "0.99.15";
++  version = "0.99.16";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "sliding-sync";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-9JYR9fBxtv+3E+l+l26jryqEstnOUm657VsKsDRzD9g=";
++    hash = "sha256-RMA6Nwdajd1ABaNGq4iGNhX+/FCVy8HcNPpcW/mWtcc=";
    };
- }
+ 
+   vendorHash = "sha256-THjvc0TepIBFOTte7t63Dmadf3HMuZ9m0YzQMI5e5Pw=";

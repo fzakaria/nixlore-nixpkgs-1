@@ -1,33 +1,26 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rPackages.MANOR: fix build
-Date: Tue, 28 May 2024 19:46:11 +0000
-Message-ID: <315435.patch.c7864c9ad22a@nixpkgs.nixlore.dev>
-In-Reply-To: <315435@nixpkgs.nixlore.dev>
-References: <315435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: add `trim`
+Date: Tue, 28 May 2024 19:49:17 +0000
+Message-ID: <315411.rc1617816541@nixpkgs.nixlore.dev>
+In-Reply-To: <315411.patch.aad87c2aa8d0@nixpkgs.nixlore.dev>
+References: <315411@nixpkgs.nixlore.dev> <315411.patch.aad87c2aa8d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315435/commits/c7864c9ad22a7aaa03bf98e74a8d06e9903cc2ba
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411#discussion_r1617816541
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -158,6 +158,24 @@ rec {
+>    */
+>    replicate = n: s: concatStrings (lib.lists.replicate n s);
+>  
+> +  /*
+> +    Remove leading and trailing whitespace from a string.
+> +
+> +    Whitespace is defined as any characters matching the regex
+> +    `[[:space:]]`.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d6a943dfaeb1..8c53cbf7a98c 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1211,6 +1211,10 @@ let
-       hardeningDisable = [ "format" ];
-     });
- 
-+    MANOR = old.MANOR.overrideAttrs (attrs: {
-+      hardeningDisable = [ "format" ];
-+    });
-+
-     rGADEM = old.rGADEM.overrideAttrs (attrs: {
-       hardeningDisable = [ "format" ];
-     });
+It would be good to be more specific here. You could mention that it uses [`builtins.match`](https://nix.dev/manual/nix/2.18/language/builtins.html?highlight=builtins.match#builtins-match) underneath, though digging down into what it uses for `[:space:]` makes me believe that it might be dependent on the `LC_CTYPE` env var, which would be bad..

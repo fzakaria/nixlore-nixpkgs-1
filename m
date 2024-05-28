@@ -1,27 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cleanlab: 2.6.1 -> 2.6.5
-Date: Tue, 28 May 2024 19:59:11 +0000
-Message-ID: <315338.rc1617826318@nixpkgs.nixlore.dev>
-In-Reply-To: <315338.rc1617823417@nixpkgs.nixlore.dev>
-References: <315338@nixpkgs.nixlore.dev> <315338.rc1617823417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] _1password-gui: 8.10.30 -> 8.10.33
+Date: Tue, 28 May 2024 20:00:09 +0000
+Message-ID: <315436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315338#discussion_r1617826318
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315436
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cleanlab/default.nix b/pkgs/development/python-modules/cleanlab/default.nix
-> @@ -9,36 +9,37 @@
-> [...]
-> +    hash = "sha256-wehvGh27Ey1YK+eWTjT6jRwa7yqPpx3P0HUNePoljpw=";
->    };
->  
-> -  nativeBuildInputs = [ setuptools ];
-> +  build-system = [ setuptools ];
->  
-> -  propagatedBuildInputs = [
-> +  dependencies = [
+Bot-based backport to `release-24.05`, triggered by a label in #313492.
 
-Good catch. Done.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315436
+base-commit: 1c9af90d8b6ca499fd939cdd707e520e4c2c2c35

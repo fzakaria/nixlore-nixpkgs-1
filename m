@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] letterpress: init at 2.1
-Date: Tue, 28 May 2024 17:04:20 +0000
-Message-ID: <313689.merged.1716915860@nixpkgs.nixlore.dev>
-In-Reply-To: <313689@nixpkgs.nixlore.dev>
-References: <313689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] akkoma: 3.13.1 -> 3.13.2
+Date: Tue, 28 May 2024 17:19:55 +0000
+Message-ID: <313794.r2083460305@nixpkgs.nixlore.dev>
+In-Reply-To: <313794@nixpkgs.nixlore.dev>
+References: <313794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313689
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313794#pullrequestreview-2083460305
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f807ccb60bcce2aea44501e1d4fb65ea95d50461.
+Approved.
+
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>

@@ -1,63 +1,159 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] android-studio-full: init
-Date: Tue, 28 May 2024 01:49:26 +0000
-Message-ID: <315233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] {android-studio,androidenv}: add withSdk passthru and androidPkgs
+Date: Tue, 28 May 2024 01:49:27 +0000
+Message-ID: <315233.patch.88ef7a859897@nixpkgs.nixlore.dev>
+In-Reply-To: <315233@nixpkgs.nixlore.dev>
+References: <315233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315233/commits/88ef7a859897a84bd526b0cdeae034daf03ce1c2
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Create the following APIs that bridge the gap between Android Studio and androidenv:
-
-- `androidStudioPackages.<flavor>.withSdk`: Wraps Android Studio in an Android SDK created with androidenv. Exports ANDROID_SDK_ROOT and ANDROID_NDK_ROOT to the environment of the Android Studio process, if detected. This makes new projects default to the androidenv composition instead of needing to download SDKs separately, which causes emulators to break with dynamic linker errors when users try to run Android Studio out of the box on nixpkgs. Since androidenv already solves this problem, this improves the out of the box experience with Android Studio in nixpkgs.
-- `androidStudioPackages.<flavor>.full`: Wraps Android Studio in a default "full" SDK composition
-- `android-studio-full`: Alias for android-studio.full
-
-Remove the following old androidenv composition:
-
-- `androidenv.androidPkgs_9_0`
-
-Add the following new androidenv composition:
-
-- `androidenv.androidPkgs`
-
-We should probably discuss this API change since it downloads a ton of Android system images, but is a way to have a relatively "full" version of androidPkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Rename androidPkgs_9_0 to androidPkgs, and treat it more like a "full"
+androidenv package.
 ---
+ .../editors/android-studio/common.nix         | 48 +++++++++++++++----
+ .../androidenv/compose-android-packages.nix   |  4 +-
+ .../development/mobile/androidenv/default.nix |  8 ++--
+ .../graphics/snapdragon-profiler/default.nix  |  2 +-
+ pkgs/tools/networking/gnirehtet/default.nix   |  2 +-
+ 5 files changed, 49 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315233
-base-commit: c3759101288ea92aec42ab7b8aed4e967cfb8eb3
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+index 291a280bdf0f..ac210d20d2f8 100644
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -1,7 +1,7 @@
+ { channel, pname, version, sha256Hash }:
+ 
+ { alsa-lib
+-, bash
++, runtimeShell
+ , buildFHSEnv
+ , cacert
+ , coreutils
+@@ -214,17 +214,48 @@ let
+         '')
+     ];
+   };
+-in runCommand
+-  drvName
+-  {
+-    startScript = ''
+-      #!${bash}/bin/bash
+-      ${fhsEnv}/bin/${drvName}-fhs-env ${androidStudio}/bin/studio.sh "$@"
++  mkAndroidStudioWrapper = {androidStudio, androidSdk ? null}: runCommand drvName {
++    startScript = let
++      hasAndroidSdk = androidSdk != null;
++      androidSdkRoot = lib.optionalString hasAndroidSdk "${androidSdk}/libexec/android-sdk";
++    in ''
++      #!${runtimeShell}
++      ${lib.optionalString hasAndroidSdk ''
++        echo "=== nixpkgs Android Studio wrapper" >&2
++
++        # Default ANDROID_SDK_ROOT to the packaged one, if not provided.
++        ANDROID_SDK_ROOT="''${ANDROID_SDK_ROOT-${androidSdkRoot}}"
++
++        if [ -d "$ANDROID_SDK_ROOT" ]; then
++          export ANDROID_SDK_ROOT
++          # Legacy compatibility.
++          export ANDROID_HOME="$ANDROID_SDK_ROOT"
++          echo "  - ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >&2
++
++          # See if we can export ANDROID_NDK_ROOT too.
++          ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk-bundle"
++          if [ ! -d "$ANDROID_NDK_ROOT" ]; then
++            ANDROID_NDK_ROOT="$(ls "$ANDROID_SDK_ROOT/ndk/"* 2>/dev/null | head -n1)"
++          fi
++
++          if [ -d "$ANDROID_NDK_ROOT" ]; then
++            export ANDROID_NDK_ROOT
++            echo "  - ANDROID_NDK_ROOT=$ANDROID_NDK_ROOT" >&2
++          else
++            unset ANDROID_NDK_ROOT
++          fi
++        else
++          unset ANDROID_SDK_ROOT
++          unset ANDROID_HOME
++        fi
++      ''}
++      exec ${fhsEnv}/bin/${drvName}-fhs-env ${androidStudio}/bin/studio.sh "$@"
+     '';
+     preferLocalBuild = true;
+     allowSubstitutes = false;
+     passthru = {
+       unwrapped = androidStudio;
++      withSdk = androidSdk: mkAndroidStudioWrapper { inherit androidStudio androidSdk; };
+     };
+     meta = with lib; {
+       description = "The Official IDE for Android (${channel} channel)";
+@@ -261,4 +292,5 @@ in runCommand
+ 
+     ln -s ${androidStudio}/bin/studio.png $out/share/pixmaps/${pname}.png
+     ln -s ${desktopItem}/share/applications $out/share/applications
+-  ''
++  '';
++in mkAndroidStudioWrapper { inherit androidStudio; }
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+index 985ef9a8e23d..72dc64a7e0c2 100644
+--- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
++++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+@@ -11,8 +11,8 @@
+ , platformVersions ? []
+ , includeSources ? false
+ , includeSystemImages ? false
+-, systemImageTypes ? [ "google_apis_playstore" ]
+-, abiVersions ? [ "armeabi-v7a" "arm64-v8a" ]
++, systemImageTypes ? [ "google_apis" "google_apis_playstore" ]
++, abiVersions ? [ "x86" "x86_64" "armeabi-v7a" "arm64-v8a" ]
+ , cmakeVersions ? [ ]
+ , includeNDK ? false
+ , ndkVersion ? "26.3.11579264"
+diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
+index 3de6bf6e478c..6c6f974be706 100644
+--- a/pkgs/development/mobile/androidenv/default.nix
++++ b/pkgs/development/mobile/androidenv/default.nix
+@@ -15,9 +15,11 @@ rec {
+     inherit composeAndroidPackages;
+   };
+ 
+-  androidPkgs_9_0 = composeAndroidPackages {
+-    platformVersions = [ "28" ];
+-    abiVersions = [ "x86" "x86_64"];
++  androidPkgs = composeAndroidPackages {
++    platformVersions = [ "28" "29" "30" "31" "32" "33" "34" ];
++    includeEmulator = true;
++    includeSystemImages = true;
++    includeNDK = true;
+   };
+ 
+   test-suite = pkgs.callPackage ./test-suite.nix {};
+diff --git a/pkgs/tools/graphics/snapdragon-profiler/default.nix b/pkgs/tools/graphics/snapdragon-profiler/default.nix
+index aa8477d5717d..a4ece4ae1ab2 100644
+--- a/pkgs/tools/graphics/snapdragon-profiler/default.nix
++++ b/pkgs/tools/graphics/snapdragon-profiler/default.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     cp -r * $out/lib/snapdragon-profiler
+     makeWrapper "${mono}/bin/mono" $out/bin/snapdragon-profiler \
+       --add-flags "$out/lib/snapdragon-profiler/SnapdragonProfiler.exe" \
+-      --suffix PATH : ${lib.makeBinPath [ jre androidenv.androidPkgs_9_0.platform-tools coreutils ]} \
++      --suffix PATH : ${lib.makeBinPath [ jre androidenv.androidPkgs.platform-tools coreutils ]} \
+       --prefix MONO_GAC_PREFIX : ${gtk-sharp-2_0} \
+       --suffix LD_LIBRARY_PATH : $(echo $NIX_LDFLAGS | sed 's/ -L/:/g;s/ -rpath /:/g;s/-rpath //') \
+       --chdir "$out/lib/snapdragon-profiler" # Fixes themes not loading correctly
+diff --git a/pkgs/tools/networking/gnirehtet/default.nix b/pkgs/tools/networking/gnirehtet/default.nix
+index 2281822d2e77..95ef1c7402d9 100644
+--- a/pkgs/tools/networking/gnirehtet/default.nix
++++ b/pkgs/tools/networking/gnirehtet/default.nix
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
+   postInstall = ''
+     wrapProgram $out/bin/gnirehtet \
+     --set GNIREHTET_APK ${apk}/gnirehtet.apk \
+-    --set ADB ${androidenv.androidPkgs_9_0.platform-tools}/bin/adb
++    --set ADB ${androidenv.androidPkgs.platform-tools}/bin/adb
+   '';
+ 
+   meta = with lib; {

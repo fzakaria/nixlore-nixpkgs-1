@@ -1,13 +1,13 @@
-From: "id3v1669" <id3v1669@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gpu-screen-recorder: unstable-2023-11-18 -> unstable-2024-05-21
-Date: Tue, 28 May 2024 15:24:12 +0000
-Message-ID: <315118.rc1617506039@nixpkgs.nixlore.dev>
+Date: Tue, 28 May 2024 15:31:54 +0000
+Message-ID: <315118.rc1617517498@nixpkgs.nixlore.dev>
 In-Reply-To: <315118.rc1617430110@nixpkgs.nixlore.dev>
 References: <315118@nixpkgs.nixlore.dev> <315118.rc1617430110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315118#discussion_r1617506039
-X-GitHub-Login: id3v1669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315118#discussion_r1617517498
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    meta = with lib; {
 
-Why? As far as I see most packages follow that syntax as a standard to avoid duplication of `lib.xxx`
+It's apparently in bad form. I don't sway one way or the other, it's just most recent PRs I've seen/made they wanted this change done. https://github.com/NixOS/nixpkgs/pull/294383/files https://github.com/NixOS/rfcs/pull/120/files

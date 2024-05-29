@@ -1,19 +1,35 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Hunkarada" <Hunkarada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon-bin: 33.1.0 -> 33.1.1
-Date: Wed, 29 May 2024 19:49:56 +0000
-Message-ID: <315707.c2138151968@nixpkgs.nixlore.dev>
-In-Reply-To: <315707@nixpkgs.nixlore.dev>
-References: <315707@nixpkgs.nixlore.dev>
+Subject: Unity3d misses vulkan-loader lib
+Date: Wed, 29 May 2024 19:54:31 +0000
+Message-ID: <315708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315707#issuecomment-2138151968
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315708
+X-GitHub-Login: Hunkarada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Contrary to what I'm used to from source-built times, the final gitea tag doesn't exist yet)
+### Describe the bug
+When I wanted to use unity3d (untiyhub package) with vulkan rendering api, it throw error about unsupported device, and unity used opengl 4.5 for rendering. After adding
+ `unityhub.override {
+ extraPkgs = pkgs: [pkgs.vulkan-loader]; }`
+to my system package list, everything works as intended.
 
-https://www.palemoon.org/releasenotes.shtml
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install unityhub
+2. create new project with hdrp support
+3. see error about unsupported api
+4. change player settings to use vulkan instead of opengl
+5. nothing changes
+6. add vulkan-loader as extraPkgs
+7. everything works as intended
 
-> Security issues addressed: CVE-2024-4772 DiD, CVE-2024-4771, CVE-2024-4769 and CVE-2024-4770.
+### Expected behavior
+Vulkan api should work in unityhub
+
+PS: Currently, I don't know, needs unity3d any other vulkan-related packages for creating games or not. Needs testing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315708

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrrram: init at 1.0.3
+Subject: Re: [PATCH 0/1] azote: init at 1.12.9
 Date: Wed, 29 May 2024 00:44:32 +0000
-Message-ID: <315445.c2136322264@nixpkgs.nixlore.dev>
-In-Reply-To: <315445@nixpkgs.nixlore.dev>
-References: <315445@nixpkgs.nixlore.dev>
+Message-ID: <315453.c2136322272@nixpkgs.nixlore.dev>
+In-Reply-To: <315453@nixpkgs.nixlore.dev>
+References: <315453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315445#issuecomment-2136322264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315453#issuecomment-2136322272
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

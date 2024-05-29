@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-analyse: fix starting server
-Date: Wed, 29 May 2024 19:13:02 +0000
-Message-ID: <313750.merged.1717009982@nixpkgs.nixlore.dev>
-In-Reply-To: <313750@nixpkgs.nixlore.dev>
-References: <313750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.126.3 -> 0.126.4
+Date: Wed, 29 May 2024 19:35:09 +0000
+Message-ID: <313829.merged.1717011309@nixpkgs.nixlore.dev>
+In-Reply-To: <313829@nixpkgs.nixlore.dev>
+References: <313829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313750
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313829
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 574745b2fc4e9726efbf92059ef4f9d28da16b3a.
+Merged into master as 1f1bda965c8e6e19d7656caf4821632b7e77d317.

@@ -1,12 +1,12 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jemalloc: fix linking against libc++ with lld
-Date: Wed, 29 May 2024 01:52:16 +0000
-Message-ID: <315251.rc1618069650@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 02:00:09 +0000
+Message-ID: <315251.rc1618076367@nixpkgs.nixlore.dev>
 In-Reply-To: <315251.rc1618063510@nixpkgs.nixlore.dev>
 References: <315251@nixpkgs.nixlore.dev> <315251.rc1618063510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315251#discussion_r1618069650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315251#discussion_r1618076367
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  checkFlags = lib.optional (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") "LDFLAGS=-lc++";
 > +
 
-> so this is not restricted to LLVM17+ as it is an issue for all LLVMs nor does it seem to be related to lld.
+> the condition doesn't seem correct as it should be something like `libcxx.isLLVM` i think.
 
-Interesting, with `pkgsLLVM` there are a good number of cases where LLVM 17 introduces certain defaults that cause linking with lld to have build issues with various packages. (Notably ncurses)
-
-> so libjemalloc.so when built with pkgsLLVM is not adding `libc++.so`, but one can look at the undefined symbols, `nm -u result/lib/libjemalloc.so` and see that there are undefined symbols that are defined in `libc++.so`. so while checkFlags works, it seems something is off with the build. as noted before, adding `LDFLAGS=-lc++` conditionally to configureFlags would work it is curious why it is not added in the first place.
-
-So add the `LDFLAGS` to both `configureFlags` & `checkFlags`?
+Strange, `libcxx.isLLVM` and `pkgsLLVM.libcxx.isLLVM` are true. I think the check was fine before but without the version check.

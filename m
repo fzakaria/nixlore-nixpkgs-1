@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] virtualbox & virtualboxGuestAdditions: cleanup
-Date: Wed, 29 May 2024 02:58:08 +0000
-Message-ID: <303790.c2136426763@nixpkgs.nixlore.dev>
-In-Reply-To: <303790@nixpkgs.nixlore.dev>
-References: <303790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] imgui: ship vcpkg' (cmake) distribution info
+Date: Wed, 29 May 2024 12:48:13 +0000
+Message-ID: <303682.c2137334002@nixpkgs.nixlore.dev>
+In-Reply-To: <303682@nixpkgs.nixlore.dev>
+References: <303682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303790#issuecomment-2136426763
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#issuecomment-2137334002
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Well if there should be any objections they can be resolved in future PRs.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1695
+RE: Ofborg
+
+- Aarch64-linux builds fine locally (can't post a nixpkgs-review because my aarch64 builder doesn't have enough storage for the whole thing 🙈)
+- I can't test Darwin, it's something to follow up on

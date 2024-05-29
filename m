@@ -1,15 +1,15 @@
-From: "Suya1671" <Suya1671@users.noreply.github.com>
+From: "sysedwinistrator" <sysedwinistrator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: svelte-language-server
-Date: Wed, 29 May 2024 09:35:55 +0000
-Message-ID: <315134.closed.1716975355@nixpkgs.nixlore.dev>
-In-Reply-To: <315134@nixpkgs.nixlore.dev>
-References: <315134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: 0.13.0 -> 0.13.1
+Date: Wed, 29 May 2024 10:34:06 +0000
+Message-ID: <315210.c2137090470@nixpkgs.nixlore.dev>
+In-Reply-To: <315210@nixpkgs.nixlore.dev>
+References: <315210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315134
-X-GitHub-Login: Suya1671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315210#issuecomment-2137090470
+X-GitHub-Login: sysedwinistrator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Please change the target branch of your PR to master. After being merged into master, the commit will be automatically merged into nixos-unstable once it has been built successfully on Hydra.

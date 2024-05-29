@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-05-25
-Date: Wed, 29 May 2024 11:42:16 +0000
-Message-ID: <315478.c2137207708@nixpkgs.nixlore.dev>
-In-Reply-To: <315478@nixpkgs.nixlore.dev>
-References: <315478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: use `Type=notify`
+Date: Wed, 29 May 2024 11:48:59 +0000
+Message-ID: <315533.c2137219590@nixpkgs.nixlore.dev>
+In-Reply-To: <315533@nixpkgs.nixlore.dev>
+References: <315533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315478#issuecomment-2137207708
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315533#issuecomment-2137219590
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's better to wait a little and for the critical bugs to be ironed out. There have been filesystem corruptions that were fixed a few patch versions in. One time even in .8: https://www.phoronix.com/news/Linux-4.19-4.20-BLK-MQ-Fix. Xanmod usually promotes EDGE to MAIN in a similar time frame so I think that's good to copy.
-
-Let's do all of that in a separate PR though.
+we could also in theory cherry-pick the version bump into here, that makes it easier and likely the bot will not care (and close the PR when its merged on next check iteration).

@@ -1,66 +1,66 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos-artwork.wallpapers.binary-{black,blue,red,white}: init at 2024-02-15
-Date: Wed, 29 May 2024 13:43:37 +0000
-Message-ID: <315638.patch.272b46a1f74a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos-artwork.wallpapers.catppuccin-{frappe,latte,macchiato,mocha}: init at 2024-02-15
+Date: Wed, 29 May 2024 13:43:38 +0000
+Message-ID: <315638.patch.37dd4d823083@nixpkgs.nixlore.dev>
 In-Reply-To: <315638@nixpkgs.nixlore.dev>
 References: <315638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315638/commits/272b46a1f74a9a69b0513662da273c7d160a1ec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315638/commits/37dd4d823083e4a7e4d6b3ed3053cd0957e1ef38
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8fbd83c8a1dd3ec020bde979765ec8f3dddf860c)
+(cherry picked from commit 91da428e7864b3de465c47704f58aaaeb7dae0de)
 ---
  pkgs/data/misc/nixos-artwork/wallpapers.nix | 40 +++++++++++++++++++++
  1 file changed, 40 insertions(+)
 
 diff --git a/pkgs/data/misc/nixos-artwork/wallpapers.nix b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-index 4ef8b187d42d..45d84e7c56f7 100644
+index 45d84e7c56f7..9a8b76e8f0c7 100644
 --- a/pkgs/data/misc/nixos-artwork/wallpapers.nix
 +++ b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-@@ -70,6 +70,46 @@ in
+@@ -110,6 +110,46 @@ rec {
+     license = lib.licenses.cc-by-sa-40;
+   };
  
- rec {
- 
-+  binary-black = mkNixBackground {
-+    name = "binary-black-2024-02-15";
-+    description = "Black binary wallpaper for Nix";
++  catppuccin-frappe = mkNixBackground {
++    name = "catppuccin-frappe-2024-02-15";
++    description = "Catppuccin Frappé colorscheme wallpaper for NixOS";
 +    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/8957e93c95867faafec7f9988cedddd6837859fa/wallpapers/nix-wallpaper-binary-black.png";
-+      hash = "sha256-mhSh0wz2ntH/kri3PF5ZrFykjjdQLhmlIlDDGFQIYWw=";
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-frappe.png";
++      hash = "sha256-wtBffKK9rqSJo8+7Wo8OMruRlg091vdroyUZj5mDPfI=";
 +    };
 +    license = lib.licenses.cc-by-sa-40;
 +  };
 +
-+  binary-blue = mkNixBackground {
-+    name = "binary-blue-2024-02-15";
-+    description = "Blue binary wallpaper for Nix";
++  catppuccin-latte = mkNixBackground {
++    name = "catppuccin-latte-2024-02-15";
++    description = "Catppuccin Latte colorscheme wallpaper for NixOS";
 +    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/8957e93c95867faafec7f9988cedddd6837859fa/wallpapers/nix-wallpaper-binary-blue.png";
-+      hash = "sha256-oVIRSgool/CsduGingDr0FuJJIkGtfQHXYn0JBI2eho=";
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-latte.png";
++      hash = "sha256-Y6WCwmHOLBStj1D9mcU2082y1fhAFHna01ajfUHxehk=";
 +    };
 +    license = lib.licenses.cc-by-sa-40;
 +  };
 +
-+  binary-red = mkNixBackground {
-+    name = "binary-red-2024-02-15";
-+    description = "Red binary wallpaper for Nix";
++  catppuccin-macchiato = mkNixBackground {
++    name = "catppuccin-macchiato-2024-02-15";
++    description = "Catppuccin Macchiato colorscheme wallpaper for NixOS";
 +    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/8957e93c95867faafec7f9988cedddd6837859fa/wallpapers/nix-wallpaper-binary-red.png";
-+      hash = "sha256-18UvtroyuAnluJ3EoLJWJAwN8T83s/ImPtsr5QTqvAA=";
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-macchiato.png";
++      hash = "sha256-SkXrLbHvBOItJ7+8vW+6iXV+2g0f8bUJf9KcCXYOZF0=";
 +    };
 +    license = lib.licenses.cc-by-sa-40;
 +  };
 +
-+  binary-white = mkNixBackground {
-+    name = "binary-white-2024-02-15";
-+    description = "White binary wallpaper for Nix";
++  catppuccin-mocha = mkNixBackground {
++    name = "catppuccin-mocha-2024-02-15";
++    description = "Catppuccin Mochacolorscheme wallpaper for NixOS";
 +    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/8957e93c95867faafec7f9988cedddd6837859fa/wallpapers/nix-wallpaper-binary-white.png";
-+      hash = "sha256-imj+OmuhTNxRtE54715wWQUA7pe1f32+q3qi2V37i8U=";
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-mocha.png";
++      hash = "sha256-fmKFYw2gYAYFjOv4lr8IkXPtZfE1+88yKQ4vjEcax1s=";
 +    };
 +    license = lib.licenses.cc-by-sa-40;
 +  };

@@ -1,52 +1,32 @@
-From: "hdhog" <hdhog@hdhog.ru>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feat: added nomad 1.8.0
-Date: Wed, 29 May 2024 16:57:16 +0000
-Message-ID: <315678.patch.1b4057ccf3a0@nixpkgs.nixlore.dev>
-In-Reply-To: <315678@nixpkgs.nixlore.dev>
-References: <315678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] Revert "[24.05] Revert "nixos/steam: add option fontPackages"", backport #315149
+Date: Wed, 29 May 2024 17:19:22 +0000
+Message-ID: <315674.rc1619235750@nixpkgs.nixlore.dev>
+In-Reply-To: <315674.rc1619189345@nixpkgs.nixlore.dev>
+References: <315674@nixpkgs.nixlore.dev> <315674.rc1619189345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315678/commits/1b4057ccf3a0879b7b65b12f21b0fa13891d0693
-X-GitHub-Login: hdhog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315674#discussion_r1619235750
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/nomad/default.nix             | 12 ++++++++++++
- pkgs/top-level/all-packages.nix                      |  1 +
- 2 files changed, 13 insertions(+)
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -172,6 +185,8 @@ in {
+>        };
+>      };
+>  
+> +    programs.steam.extraPackages = cfg.fontPackages;
 
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index 679ec253bdf0..d90124cbc4dd 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -91,4 +91,16 @@ rec {
-       export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
-     '';
-   };
-+
-+  nomad_1_8 = generic {
-+    buildGoModule = buildGo121Module;
-+    version = "1.8.0";
-+    sha256 = "sha256-j/9wvnxYhv6h344904cO2Fi6pNeSV5IfcqS4mSjDqpo=";
-+    vendorHash = "sha256-jNdLLs/mfARl5Uk9RalwSDFLAKqIISEkek3l1wV8EYE=";
-+    license = lib.licenses.bsl11;
-+    passthru.tests.nomad = nixosTests.nomad;
-+    preCheck = ''
-+      export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
-+    '';
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b644950f1661..4006307f1252 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10945,6 +10945,7 @@ with pkgs;
-     nomad_1_5
-     nomad_1_6
-     nomad_1_7
-+    nomad_1_8
-     ;
- 
-   nomad-autoscaler = callPackage ../applications/networking/cluster/nomad-autoscaler { };
+> Why do you think so?
+
+Previously, `extraPackages` defaulted to `[ ]`.
+
+https://github.com/NixOS/nixpkgs/blob/daa52e1d9e89a4df5b844d26225db10fc9475739/nixos/modules/programs/steam.nix#L75-L77
+
+And now you have `programs.steam.extraPackages = cfg.fontPackages;` in addition. It's not breaking if `fontPackages` also defaults to `[ ]`, but it effectively has the value of `config.fonts.packages` instead. So, 
+
+> It should fix the CJK font display on Steam and introduce no other side effects.
+
+This will not fix the display if no CJK font is installed system-wide. But in addition, there is the side effect of having all fonts passed via `extraPkgs` to `steamPackages.steam-fhsenv` on every installation with Steam enabled.

@@ -1,19 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "postgnostic" <postgnostic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.docarray: init at 0.40.0
-Date: Sun, 26 May 2024 01:22:53 +0000
-Message-ID: <296615.r2079317037@nixpkgs.nixlore.dev>
-In-Reply-To: <296615@nixpkgs.nixlore.dev>
-References: <296615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iio-hyprland: init at 0-unstable-2024-07-24; nixos/iio-hyprland: init module
+Date: Wed, 29 May 2024 18:00:01 +0000
+Message-ID: <296607.c2137974188@nixpkgs.nixlore.dev>
+In-Reply-To: <296607@nixpkgs.nixlore.dev>
+References: <296607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296615#pullrequestreview-2079317037
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296607#issuecomment-2137974188
+X-GitHub-Login: postgnostic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-> Just realized that tests are not collected because they are not shipped in the Pypi distribution... What is considered best practice in that case? Fetching from GitHub to get the tests or fetching from Pypi to get the official release?
-
-Please fetch the source from GitHub.
+@eclairevoyant could you please review the changes?

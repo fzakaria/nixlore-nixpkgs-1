@@ -1,33 +1,31 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] turbovnc.tests: Don't override already-empty password to empty
-Date: Wed, 29 May 2024 03:23:46 +0000
-Message-ID: <315499.patch.cd519b610143@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] turbovnc.tests: Replace comment link by newer NixOS manual link
+Date: Wed, 29 May 2024 03:23:47 +0000
+Message-ID: <315499.patch.613d50c1d540@nixpkgs.nixlore.dev>
 In-Reply-To: <315499@nixpkgs.nixlore.dev>
 References: <315499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315499/commits/cd519b610143de0d38c834c92c1c830648d4cb1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315499/commits/613d50c1d540afd87276d6947886ca95c90cff1e
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/turbovnc-headless-server.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/tests/turbovnc-headless-server.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/turbovnc-headless-server.nix b/nixos/tests/turbovnc-headless-server.nix
-index 44c4dcbc4fc8..dcb4848592d5 100644
+index dcb4848592d5..e4eff4f07844 100644
 --- a/nixos/tests/turbovnc-headless-server.nix
 +++ b/nixos/tests/turbovnc-headless-server.nix
-@@ -26,9 +26,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+@@ -24,7 +24,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     };
+ 
      # So that we can ssh into the VM, see e.g.
-     # http://blog.patapon.info/nixos-local-vm/#accessing-the-vm-with-ssh
+-    # http://blog.patapon.info/nixos-local-vm/#accessing-the-vm-with-ssh
++    # https://nixos.org/manual/nixos/stable/#sec-nixos-test-port-forwarding
      services.openssh.enable = true;
--    users.extraUsers.root.password = "";
--    users.extraUsers.root.hashedPasswordFile = null; # avoids ambiguity warning during eval (`test-instrumentation.nix` sets it)
      users.mutableUsers = false;
-+    # `test-instrumentation.nix` already sets an empty root password.
-     # The following have to all be set to allow an empty SSH login password.
-     services.openssh.settings.PermitRootLogin = "yes";
-     services.openssh.settings.PermitEmptyPasswords = "yes";
+     # `test-instrumentation.nix` already sets an empty root password.

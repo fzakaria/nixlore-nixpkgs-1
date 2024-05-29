@@ -1,20 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.emacspeak: 59.0 -> 60.0
-Date: Wed, 29 May 2024 11:11:42 +0000
-Message-ID: <315408.c2137156075@nixpkgs.nixlore.dev>
-In-Reply-To: <315408@nixpkgs.nixlore.dev>
-References: <315408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-05-25
+Date: Wed, 29 May 2024 11:16:39 +0000
+Message-ID: <315478.c2137164344@nixpkgs.nixlore.dev>
+In-Reply-To: <315478@nixpkgs.nixlore.dev>
+References: <315478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315408#issuecomment-2137156075
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315478#issuecomment-2137164344
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error while executing inside nixpkgs-review:
-
-> For information about GNU Emacs and the GNU system, type C-h C-a.
-> byte-code: Symbol’s function definition is void: cl-member
-> funcall-interactively: Text is read-only
->
+Could you init xanmod 6.9 or does it have to become "MAIN" release first? right now it's EDGE.

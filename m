@@ -1,17 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet-electron: fix darwin build
-Date: Wed, 29 May 2024 13:27:44 +0000
-Message-ID: <313493.c2137416832@nixpkgs.nixlore.dev>
-In-Reply-To: <313493@nixpkgs.nixlore.dev>
-References: <313493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
+Date: Wed, 29 May 2024 13:54:22 +0000
+Message-ID: <313497.c2137476936@nixpkgs.nixlore.dev>
+In-Reply-To: <313497@nixpkgs.nixlore.dev>
+References: <313497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313493#issuecomment-2137416832
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#issuecomment-2137476936
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have access to a macOS machine to test this, nor am I familiar with the innards. As such, I don't really feel qualified to review this.
+I've added flake support in this commit https://github.com/azuwis/nixpkgs/commit/1bd0fb37624cc63976e8421a7d2102807f15b366, feel free to merge it into this PR.
 
-@Lassulus wdyt?
+Or should I open another PR?

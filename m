@@ -1,16 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/mastodon: update redis host and port configurations
-Date: Wed, 29 May 2024 10:46:04 +0000
-Message-ID: <289582.c2137112123@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 16:41:13 +0000
+Message-ID: <289582.r2085919267@nixpkgs.nixlore.dev>
 In-Reply-To: <289582@nixpkgs.nixlore.dev>
 References: <289582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289582#issuecomment-2137112123
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289582#pullrequestreview-2085919267
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I forgot to check the previous fix.
-Update PR.
+Approved.
+
+Now both tests build for me on x86_64. Thanks!
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>

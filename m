@@ -1,82 +1,20 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dgoss: sync with goss
-Date: Wed, 29 May 2024 08:27:30 +0000
-Message-ID: <315551.patch.636742652d69@nixpkgs.nixlore.dev>
-In-Reply-To: <315551@nixpkgs.nixlore.dev>
-References: <315551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/netboot: only install syslinux on platforms where it's available
+Date: Wed, 29 May 2024 08:28:31 +0000
+Message-ID: <315552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315551/commits/636742652d6942a4c4982d99b32937ad17cfccf0
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315552
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dg/dgoss/package.nix | 31 +++++++++++++++----------------
- pkgs/by-name/go/goss/package.nix  |  2 --
- 2 files changed, 15 insertions(+), 18 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #313405.
 
-diff --git a/pkgs/by-name/dg/dgoss/package.nix b/pkgs/by-name/dg/dgoss/package.nix
-index cf396e70829e..55014119c826 100644
---- a/pkgs/by-name/dg/dgoss/package.nix
-+++ b/pkgs/by-name/dg/dgoss/package.nix
-@@ -1,22 +1,17 @@
--{ lib
--, fetchFromGitHub
--, resholve
--, bash
--, coreutils
--, goss
--, which
-+{
-+  bash,
-+  coreutils,
-+  gnused,
-+  goss,
-+  lib,
-+  resholve,
-+  which,
- }:
- 
- resholve.mkDerivation rec {
-   pname = "dgoss";
--  version = "0.4.6";
--
--  src = fetchFromGitHub {
--    owner = "goss-org";
--    repo = "goss";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-4LJD70Y6nxRWdcaPe074iP2MVUMDgoTOwWbC1JecVcI=";
--  };
-+  version = goss.version;
-+  src = goss.src;
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -30,7 +25,11 @@ resholve.mkDerivation rec {
-     default = {
-       scripts = [ "bin/dgoss" ];
-       interpreter = "${bash}/bin/bash";
--      inputs = [ coreutils which ];
-+      inputs = [
-+        coreutils
-+        gnused
-+        which
-+      ];
-       keep = {
-         "$CONTAINER_RUNTIME" = true;
-       };
-diff --git a/pkgs/by-name/go/goss/package.nix b/pkgs/by-name/go/goss/package.nix
-index 0715ee1901e6..672800e410d4 100644
---- a/pkgs/by-name/go/goss/package.nix
-+++ b/pkgs/by-name/go/goss/package.nix
-@@ -14,8 +14,6 @@
- 
- buildGoModule rec {
-   pname = "goss";
--
--  # Don't forget to update dgoss to the same version.
-   version = "0.4.7";
- 
-   src = fetchFromGitHub {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315552
+base-commit: fafeae3d248c41c6c8a2ab5e09f9e2d3de706ef8

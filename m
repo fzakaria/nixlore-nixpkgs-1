@@ -1,82 +1,30 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] linux_rt: set pname
-Date: Wed, 29 May 2024 19:03:01 +0000
-Message-ID: <315701.patch.b4bc6ed34fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] linux_rpi: set pname
+Date: Wed, 29 May 2024 19:03:02 +0000
+Message-ID: <315701.patch.eb7362f5c41c@nixpkgs.nixlore.dev>
 In-Reply-To: <315701@nixpkgs.nixlore.dev>
 References: <315701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315701/commits/b4bc6ed34fd3530eb90cf0565bef8aebd644ae0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315701/commits/eb7362f5c41c6d256e3d6457ecbf2a3bd829e68a
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 1 +
- pkgs/os-specific/linux/kernel/linux-rt-5.15.nix | 1 +
- pkgs/os-specific/linux/kernel/linux-rt-5.4.nix  | 1 +
- pkgs/os-specific/linux/kernel/linux-rt-6.1.nix  | 1 +
- pkgs/os-specific/linux/kernel/linux-rt-6.6.nix  | 1 +
- 5 files changed, 5 insertions(+)
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-index e19b0699a33f..a4324e918b4d 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-@@ -11,6 +11,7 @@ let
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-   inherit version;
-+  pname = "linux-rt";
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index f1449998984b..e0ce6549235d 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -8,6 +8,7 @@ in
+ lib.overrideDerivation (buildLinux (args // {
+   version = "${modDirVersion}-${tag}";
+   inherit modDirVersion;
++  pname = "linux-rpi";
  
-   # modDirVersion needs a patch number, change X.Y-rtZ to X.Y.0-rtZ.
-   modDirVersion = lib.versions.pad 3 version;
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-index 5e43eca364d4..47634d116e9a 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-@@ -11,6 +11,7 @@ let
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-   inherit version;
-+  pname = "linux-rt";
- 
-   # modDirVersion needs a patch number, change X.Y-rtZ to X.Y.0-rtZ.
-   modDirVersion = if (builtins.match "[^.]*[.][^.]*-.*" version) == null then version
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-index 463385036292..2fc18c76e570 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-@@ -11,6 +11,7 @@ let
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-   inherit version;
-+  pname = "linux-rt";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-index ac0f7d6d9d88..981a36574aaa 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-@@ -11,6 +11,7 @@ let
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-   inherit version;
-+  pname = "linux-rt";
- 
-   # modDirVersion needs a patch number, change X.Y-rtZ to X.Y.0-rtZ.
-   modDirVersion = if (builtins.match "[^.]*[.][^.]*-.*" version) == null then version
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-index 5a2e8959090f..e8265adb0009 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-@@ -11,6 +11,7 @@ let
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-   inherit version;
-+  pname = "linux-rt";
- 
-   # modDirVersion needs a patch number, change X.Y-rtZ to X.Y.0-rtZ.
-   modDirVersion = if (builtins.match "[^.]*[.][^.]*-.*" version) == null then version
+   src = fetchFromGitHub {
+     owner = "raspberrypi";

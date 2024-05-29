@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] editline: enable sigstop
-Date: Wed, 29 May 2024 04:48:24 +0000
-Message-ID: <314657.merged.1716958104@nixpkgs.nixlore.dev>
-In-Reply-To: <314657@nixpkgs.nixlore.dev>
-References: <314657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] wasmtime: fix build on aarch64
+Date: Wed, 29 May 2024 06:33:03 +0000
+Message-ID: <314788.merged.1716964383@nixpkgs.nixlore.dev>
+In-Reply-To: <314788@nixpkgs.nixlore.dev>
+References: <314788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314657
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314788
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 112ada33205f6a32eece319202a6ba291f62db1d.
+Merged into release-24.05 as 3fb5c5a23ac1e484429ebe16ced431eb8f33b703.

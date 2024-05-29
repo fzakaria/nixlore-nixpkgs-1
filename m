@@ -1,49 +1,74 @@
-From: "tsandrini" <tsandrini@users.noreply.github.com>
+From: "tsandrini" <tomas.sandrini@seznam.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-fern: rename from fern-vim so the alias works
-Date: Wed, 29 May 2024 11:29:16 +0000
-Message-ID: <315596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-fern: rename from fern-vim so the alias works
+Date: Wed, 29 May 2024 11:29:17 +0000
+Message-ID: <315596.patch.f88c41a97b9f@nixpkgs.nixlore.dev>
+In-Reply-To: <315596@nixpkgs.nixlore.dev>
+References: <315596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315596/commits/f88c41a97b9f4027778d60d6ec923c1937e8b712
 X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Resolves https://github.com/NixOS/nixpkgs/issues/313595
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vim/plugins/generated.nix         | 24 +++++++++----------
+ .../editors/vim/plugins/vim-plugin-names      |  2 +-
+ 2 files changed, 13 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315596
-base-commit: 3cf52f6b0b569d2f0be92cd428f0534ad3a99d24
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d63856025ebc..8d86fafcd24b 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3633,18 +3633,6 @@ final: prev:
+     meta.homepage = "https://github.com/bakpakin/fennel.vim/";
+   };
+ 
+-  fern-vim = buildVimPlugin {
+-    pname = "fern.vim";
+-    version = "2024-05-08";
+-    src = fetchFromGitHub {
+-      owner = "lambdalisue";
+-      repo = "vim-fern";
+-      rev = "a675dff495a0a0fd15663ebbae585c19825a64c5";
+-      sha256 = "1bxd4x5iac6c1ca5vxw2y1bxxlzjhn6gkxfnw91q68cj7lik5575";
+-    };
+-    meta.homepage = "https://github.com/lambdalisue/vim-fern/";
+-  };
+-
+   ferret = buildVimPlugin {
+     pname = "ferret";
+     version = "2024-03-28";
+@@ -12960,6 +12948,18 @@ final: prev:
+     meta.homepage = "https://github.com/int3/vim-extradite/";
+   };
+ 
++  vim-fern = buildVimPlugin {
++    pname = "fern.vim";
++    version = "2024-05-08";
++    src = fetchFromGitHub {
++      owner = "lambdalisue";
++      repo = "vim-fern";
++      rev = "a675dff495a0a0fd15663ebbae585c19825a64c5";
++      sha256 = "1bxd4x5iac6c1ca5vxw2y1bxxlzjhn6gkxfnw91q68cj7lik5575";
++    };
++    meta.homepage = "https://github.com/lambdalisue/vim-fern/";
++  };
++
+   vim-fetch = buildVimPlugin {
+     pname = "vim-fetch";
+     version = "2023-05-29";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 96365ee1f5e8..af1e99b87d15 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -302,7 +302,7 @@ https://github.com/konfekt/fastfold/,,
+ https://github.com/lilydjwg/fcitx.vim/,fcitx5,
+ https://github.com/freddiehaddad/feline.nvim/,,
+ https://github.com/bakpakin/fennel.vim/,,
+-https://github.com/lambdalisue/fern.vim/,,
++https://github.com/lambdalisue/vim-fern,,
+ https://github.com/wincent/ferret/,,
+ https://github.com/j-hui/fidget.nvim/,,
+ https://github.com/bogado/file-line/,,

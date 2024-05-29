@@ -1,17 +1,44 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "multivac61" <multivac61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdf: init at 0-unstable-2024-05-29
-Date: Wed, 29 May 2024 13:53:01 +0000
-Message-ID: <315575.c2137473702@nixpkgs.nixlore.dev>
-In-Reply-To: <315575@nixpkgs.nixlore.dev>
-References: <315575@nixpkgs.nixlore.dev>
+Subject: `nlohmann_json` not included in include directories when generating `compile_commands.json`
+Date: Wed, 29 May 2024 13:53:56 +0000
+Message-ID: <315641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315575#issuecomment-2137473702
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315641
+X-GitHub-Login: multivac61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's probably worth making an issue on upstream to add a license
+## Issue description
+When using nix to build a toy example that includes `nlohmann_json` I am unable to generate the accurate `nlohmann_json` include directories (provided by the nix build).
 
-Seems good to me! Thank you. I'll wait for the LICENSE addition as someone also on reddit [post](https://www.reddit.com/r/unixporn/comments/1d2v85k/comment/l64acxq/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button) pointed out
+
+### Steps to reproduce
+Please see the attached repo for reproducible example of the issue: https://github.com/multivac61/nlohmann_json_nix_bug
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+- system: `"aarch64-darwin"`                                   
+- host os: `Darwin 23.5.0, macOS 14.5`                         
+- multi-user?: `yes`                                           
+- sandbox: `no`                                                
+- version: `nix-env (Nix) 2.22.1`                              
+- channels(root): `"unstable"`                                 
+- nixpkgs: `/nix/store/0aavdx9m5ms1cj5pb1dx0brbrbigy8ij-source`
+
+and 
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.1, NixOS, 24.05 (Uakari), 24.05.20240517.4a6b83b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.22.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/0aavdx9m5ms1cj5pb1dx0brbrbigy8ij-source`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315641

@@ -1,17 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.4.5 -> 0.4.6
-Date: Wed, 29 May 2024 06:18:01 +0000
-Message-ID: <315525.r2084387961@nixpkgs.nixlore.dev>
-In-Reply-To: <315525@nixpkgs.nixlore.dev>
-References: <315525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] deepin.dde-daemon: do not create /usr/share/uadp
+Date: Wed, 29 May 2024 06:19:49 +0000
+Message-ID: <315531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315525#pullrequestreview-2084387961
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315531
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #315021.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315531
+base-commit: 0ff3d75bf8c57034fac143e01b9607364c508f71

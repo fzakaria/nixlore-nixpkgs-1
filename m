@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-05-25
-Date: Wed, 29 May 2024 11:53:30 +0000
-Message-ID: <315478.c2137227844@nixpkgs.nixlore.dev>
-In-Reply-To: <315478@nixpkgs.nixlore.dev>
-References: <315478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.awkward: 2.6.4 -> 2.6.5
+Date: Wed, 29 May 2024 11:54:27 +0000
+Message-ID: <315539.merged.1716983667@nixpkgs.nixlore.dev>
+In-Reply-To: <315539@nixpkgs.nixlore.dev>
+References: <315539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315478#issuecomment-2137227844
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315539
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+Merged into master as cfbcb7ccbbf248d564c89a3bd57b806ad9123398.

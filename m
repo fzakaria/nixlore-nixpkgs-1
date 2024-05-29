@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundler: 2.5.10 -> 2.5.11, ruby.rubygems: 3.5.10 -> 3.5.11
-Date: Wed, 29 May 2024 09:20:47 +0000
-Message-ID: <315565.merged.1716974447@nixpkgs.nixlore.dev>
-In-Reply-To: <315565@nixpkgs.nixlore.dev>
-References: <315565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tf2onnx: mark as broken
+Date: Wed, 29 May 2024 09:23:34 +0000
+Message-ID: <315568.c2136952374@nixpkgs.nixlore.dev>
+In-Reply-To: <315568@nixpkgs.nixlore.dev>
+References: <315568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315565
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315568#issuecomment-2136952374
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d115928840b3a4b74660d35218e7bc91c188561e.
+Result of `nixpkgs-review pr 315568` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

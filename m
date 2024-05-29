@@ -1,19 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.136.2 -> 0.137.2
-Date: Wed, 29 May 2024 22:15:26 +0000
-Message-ID: <315730.r2086677826@nixpkgs.nixlore.dev>
-In-Reply-To: <315730@nixpkgs.nixlore.dev>
-References: <315730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] coan: fix compile error in configure.ac
+Date: Wed, 29 May 2024 22:16:27 +0000
+Message-ID: <315733.c2138349523@nixpkgs.nixlore.dev>
+In-Reply-To: <315733@nixpkgs.nixlore.dev>
+References: <315733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315730#pullrequestreview-2086677826
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315733#issuecomment-2138349523
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff OK, Build (on nixos-unstable x86_64) OK
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+ZHF #309482

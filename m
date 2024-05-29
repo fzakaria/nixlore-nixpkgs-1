@@ -1,74 +1,49 @@
-From: "Raphael Zimmermann" <raphael.zimmermann@ergon.ch>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle: determine native version automatically
-Date: Wed, 29 May 2024 12:32:56 +0000
-Message-ID: <315611.patch.126558b99fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <315611@nixpkgs.nixlore.dev>
-References: <315611@nixpkgs.nixlore.dev>
+Subject: Re: CoolerControl v1.2.2: daemon does not detect the nvidia proprietary drivers.
+Date: Wed, 29 May 2024 12:33:58 +0000
+Message-ID: <315594.c2137305032@nixpkgs.nixlore.dev>
+In-Reply-To: <315594@nixpkgs.nixlore.dev>
+References: <315594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315611/commits/126558b99fe3e80dd66d4bf1b00bc498cb134560
-X-GitHub-Login: raphiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315594#issuecomment-2137305032
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/gradle/default.nix         | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+> the coolercontrold binary just doesn't search the correct paths
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index e22779f6d9ca..77d993e4810f 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -3,7 +3,7 @@
- rec {
-   gen =
- 
--    { version, nativeVersion, hash,
-+    { version, hash,
- 
-       # The default JDK/JRE that will be used for derived Gradle packages.
-       # A current LTS version of a JDK is a good choice.
-@@ -87,15 +87,17 @@ rec {
- 
-       fixupPhase = let arch = if stdenv.is64bit then "amd64" else "i386";
-       in ''
-+        jar_files=($out/lib/gradle/lib/native-platform-linux-${arch}*.jar)
-+        nativeVersion=$(echo ''${jar_files[0]} | sed -n 's|.*\/native-platform-linux-${arch}-\(ncurses5-\|ncurses6-\)\{0,1\}\(.*\)\.jar|\2|p')
-         for variant in "" "-ncurses5" "-ncurses6"; do
-           mkdir "patching$variant"
-           pushd "patching$variant"
--          jar xf $out/lib/gradle/lib/native-platform-linux-${arch}$variant-${nativeVersion}.jar
-+          jar xf $out/lib/gradle/lib/native-platform-linux-${arch}$variant-$nativeVersion.jar
-           patchelf \
-             --set-rpath "${stdenv.cc.cc.lib}/lib64:${lib.makeLibraryPath [ stdenv.cc.cc ncurses5 ncurses6 ]}" \
-             net/rubygrapefruit/platform/linux-${arch}$variant/libnative-platform*.so
--          jar cf native-platform-linux-${arch}$variant-${nativeVersion}.jar .
--          mv native-platform-linux-${arch}$variant-${nativeVersion}.jar $out/lib/gradle/lib/
-+          jar cf native-platform-linux-${arch}$variant-$nativeVersion.jar .
-+          mv native-platform-linux-${arch}$variant-$nativeVersion.jar $out/lib/gradle/lib/
-           popd
-         done
- 
-@@ -161,21 +163,18 @@ rec {
- 
-   gradle_8 = gen {
-     version = "8.7";
--    nativeVersion = "0.22-milestone-25";
-     hash = "sha256-VEw11r2Emuil7QvOo5umd9xA9J330YNVYVgtogCblh0=";
-     defaultJava = jdk21;
-   };
- 
-   gradle_7 = gen {
-     version = "7.6.4";
--    nativeVersion = "0.22-milestone-25";
-     hash = "sha256-vtHaM8yg9VerE2kcd/OLtnOIEZ5HlNET4FEDm4Cvm7E=";
-     defaultJava = jdk17;
-   };
- 
-   gradle_6 = gen {
-     version = "6.9.4";
--    nativeVersion = "0.22-milestone-20";
-     hash = "sha256-PiQCKFON6fGHcqV06ZoLqVnoPW7zUQFDgazZYxeBOJo=";
-     defaultJava = jdk11;
-   };
+The tools should be on PATH if you check the generated service file.
+
+```nix
+    # Nvidia support
+    (lib.mkIf cfg.nvidiaSupport {
+      systemd.services.coolercontrold.path = with config.boot.kernelPackages; [
+        nvidia_x11 # nvidia-smi
+        nvidia_x11.settings # nvidia-settings
+      ];
+    })
+```
+
+And restarting the daemon would support that I think, since it shouldn't pick up any new paths from the env AFAIU.
+
+> ```
+> Error communicating with nvidia-smi. If you have a Nvidia card with proprietary drivers, nvidia-smi and nvidia-settings are required.
+> No GPU devices detected
+> ```
+
+I'm pretty sure the second part of that message comes from `nvidia-smi` itself.
+
+https://gitlab.com/coolercontrol/coolercontrol/-/blob/029cbe9a8a8bb26c0b8d4a9404a871e60a800e67/coolercontrold/src/repositories/gpu_repo.rs#L189-196
+https://gitlab.com/coolercontrol/coolercontrol/-/blob/029cbe9a8a8bb26c0b8d4a9404a871e60a800e67/coolercontrold/src/repositories/utils.rs#L70-126
+
+So `nvidia-smi` might not like whatever state your system is in whenever `coolercontrold` first launches?
+
+I sadly don't have any nvidia system to test this with… I think if you try something like this you could delay the service startup to check if the above guess is correct?
+
+```nix
+systemd.services.coolercontrold.serviceConfig.ExecStartPre = "${lib.getExe' pkgs.coreutils "sleep"} 10";
+```
+
+(Or override the package with an overlay and patch it into the service that way if this doesn't work the way I think it does)

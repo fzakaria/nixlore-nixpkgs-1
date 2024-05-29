@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.5.0 -> 11.6.0
-Date: Wed, 29 May 2024 06:28:34 +0000
-Message-ID: <315481.merged.1716964114@nixpkgs.nixlore.dev>
-In-Reply-To: <315481@nixpkgs.nixlore.dev>
-References: <315481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkSSLCert: 2.81.0 -> 2.81.1
+Date: Wed, 29 May 2024 06:29:40 +0000
+Message-ID: <315477.r2084416805@nixpkgs.nixlore.dev>
+In-Reply-To: <315477@nixpkgs.nixlore.dev>
+References: <315477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315477#pullrequestreview-2084416805
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9e6a14504f156d021a05a8c985c32109df1d35f.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

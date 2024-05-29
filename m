@@ -1,52 +1,46 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "paparodeo" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] disnix: include stdlib.h to fix implicit function declaration
-Date: Wed, 29 May 2024 01:18:40 +0000
-Message-ID: <315482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] disnix: include stdlib.h to fix implicit function declaration
+Date: Wed, 29 May 2024 01:18:41 +0000
+Message-ID: <315482.patch.a42de3dcecee@nixpkgs.nixlore.dev>
+In-Reply-To: <315482@nixpkgs.nixlore.dev>
+References: <315482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315482/commits/a42de3dcecee279b783f01320de0138a9afa0e28
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*needs backport release-24.05 tag*
-## Description of changes
-
-opened upstream PR and applied patch: https://github.com/svanderburg/disnix/pull/21
-https://hydra.nixos.org/build/259671025
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/svanderburg/disnix/commit/aa969f1d152acb35fc70c6c8db249b61f5a9eb41.patch
 ---
+ pkgs/tools/package-management/disnix/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315482
-base-commit: 6c25325ec30a566f5c0446ceee61ada081903872
+diff --git a/pkgs/tools/package-management/disnix/default.nix b/pkgs/tools/package-management/disnix/default.nix
+index 27f055c089cb..6b72c775a522 100644
+--- a/pkgs/tools/package-management/disnix/default.nix
++++ b/pkgs/tools/package-management/disnix/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, glib, libxml2, libxslt, getopt, dysnomia, libintl, libiconv }:
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config, glib, libxml2, libxslt, getopt, dysnomia, libintl, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "disnix";
+@@ -9,6 +9,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0mc0wy8fca60w0d56cljq2cw1xigbp2dklb43fxa5xph94j3i49a";
+   };
+ 
++  patches = [
++    # https://github.com/svanderburg/disnix/pull/21
++    # fix implicit function declaration
++    (fetchpatch {
++      name = "add-stdlib.h.patch";
++      url = "https://github.com/svanderburg/disnix/commit/aa969f1d152acb35fc70c6c8db249b61f5a9eb41.patch";
++      hash = "sha256-RZNVVdZ7Rx8n7qzbJOw8BHL8f07mvh8IKpfsWexuVLU=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ glib libxml2 libxslt getopt libintl libiconv dysnomia ];
+ 

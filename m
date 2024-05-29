@@ -1,37 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kea: 2.4.1 -> 2.6.0
-Date: Wed, 29 May 2024 23:38:34 +0000
-Message-ID: <315743.patch.5540ce2c2887@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/test/kea: set subnet id
+Date: Wed, 29 May 2024 23:38:35 +0000
+Message-ID: <315743.patch.cecc91b1b4c4@nixpkgs.nixlore.dev>
 In-Reply-To: <315743@nixpkgs.nixlore.dev>
 References: <315743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315743/commits/5540ce2c2887693dceda447ef2f75a7f43ba23cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315743/commits/cecc91b1b4c468d286ad15ba0dea4cf55412a27c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://downloads.isc.org/isc/kea/2.6.0/Kea-2.6.0-ReleaseNotes.txt
+They have become mandatory as of Kea 2.6.0.
 ---
- pkgs/tools/networking/kea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/kea.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
-index 5bdb7bd7607b..b5247085fbae 100644
---- a/pkgs/tools/networking/kea/default.nix
-+++ b/pkgs/tools/networking/kea/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/nixos/tests/kea.nix b/nixos/tests/kea.nix
+index 98a8e93a0760..653e280ec8b7 100644
+--- a/nixos/tests/kea.nix
++++ b/nixos/tests/kea.nix
+@@ -57,6 +57,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...}: {
+           };
  
- stdenv.mkDerivation rec {
-   pname = "kea";
--  version = "2.4.1"; # only even minor versions are stable
-+  version = "2.6.0"; # only even minor versions are stable
- 
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/${pname}/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-gVxh9cJxyqSh2zHdZW61Cn9uqXPaNpD3yFgUCOGAExo=";
-+    hash = "sha256-IHzq4z6zuB7E5qxWBSSahbk3eTM7YqrfOeSJ8R283I0=";
-   };
- 
-   patches = [
+           subnet4 = [ {
++            id = 1;
+             subnet = "10.0.0.0/29";
+             pools = [ {
+               pool = "10.0.0.3 - 10.0.0.3";

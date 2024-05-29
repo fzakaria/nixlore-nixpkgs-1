@@ -1,70 +1,105 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Vilsol" <Vilsol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos-artwork.wallpapers.catppuccin-{frappe,latte,macchiato,mocha}: init at 2024-02-15
-Date: Wed, 29 May 2024 13:43:38 +0000
-Message-ID: <315638.patch.37dd4d823083@nixpkgs.nixlore.dev>
-In-Reply-To: <315638@nixpkgs.nixlore.dev>
-References: <315638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/coolercontrol: Use user-preferred nvidia package
+Date: Wed, 29 May 2024 13:44:29 +0000
+Message-ID: <315627.c2137454274@nixpkgs.nixlore.dev>
+In-Reply-To: <315627@nixpkgs.nixlore.dev>
+References: <315627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315638/commits/37dd4d823083e4a7e4d6b3ed3053cd0957e1ef38
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315627#issuecomment-2137454274
+X-GitHub-Login: Vilsol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91da428e7864b3de465c47704f58aaaeb7dae0de)
----
- pkgs/data/misc/nixos-artwork/wallpapers.nix | 40 +++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+Looks like that fixes the main issue!
+```console
+May 29 16:40:03 cortex coolercontrold[449998]: Logging Level: INFO
+May 29 16:40:03 cortex coolercontrold[449998]: Initializing...
+May 29 16:40:03 cortex coolercontrold[449998]: Configuration file check successful
+May 29 16:40:14 cortex coolercontrold[449998]: Communication established with Liqctld.
+May 29 16:40:14 cortex coolercontrold[449998]: Initialized Liquidctl Devices: ["Corsair Lighting Node Pro"]
+May 29 16:40:14 cortex coolercontrold[449998]: Initialized CPU Devices: ["Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz"]
+May 29 16:40:15 cortex coolercontrold[449998]: Xauthority found in file path: /run/user/1000/gdm/Xauthority
+May 29 16:40:15 cortex coolercontrold[449998]: Initialized GPU Devices: ["NVIDIA GeForce RTX 2080 Ti"]
+May 29 16:40:15 cortex coolercontrold[449998]: Error reading temperature value from: "/sys/class/hwmon/hwmon5"/temp1_input - No data available (os error 61)
+May 29 16:40:15 cortex coolercontrold[449998]: Initialized Hwmon Devices: ["nvme0", "nvme1", "acpitz"]
+May 29 16:40:15 cortex coolercontrold[449998]: Initialized Custom Sensors: []
+May 29 16:40:15 cortex coolercontrold[449998]: Applying all saved device settings
+May 29 16:40:15 cortex coolercontrold[449998]: API bound to IPv4 and IPv6 addresses: 127.0.0.1:11987, [::1]:11987
+May 29 16:40:15 cortex coolercontrold[449998]: Daemon successfully initialized
+```
 
-diff --git a/pkgs/data/misc/nixos-artwork/wallpapers.nix b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-index 45d84e7c56f7..9a8b76e8f0c7 100644
---- a/pkgs/data/misc/nixos-artwork/wallpapers.nix
-+++ b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-@@ -110,6 +110,46 @@ rec {
-     license = lib.licenses.cc-by-sa-40;
-   };
- 
-+  catppuccin-frappe = mkNixBackground {
-+    name = "catppuccin-frappe-2024-02-15";
-+    description = "Catppuccin Frappé colorscheme wallpaper for NixOS";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-frappe.png";
-+      hash = "sha256-wtBffKK9rqSJo8+7Wo8OMruRlg091vdroyUZj5mDPfI=";
-+    };
-+    license = lib.licenses.cc-by-sa-40;
-+  };
-+
-+  catppuccin-latte = mkNixBackground {
-+    name = "catppuccin-latte-2024-02-15";
-+    description = "Catppuccin Latte colorscheme wallpaper for NixOS";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-latte.png";
-+      hash = "sha256-Y6WCwmHOLBStj1D9mcU2082y1fhAFHna01ajfUHxehk=";
-+    };
-+    license = lib.licenses.cc-by-sa-40;
-+  };
-+
-+  catppuccin-macchiato = mkNixBackground {
-+    name = "catppuccin-macchiato-2024-02-15";
-+    description = "Catppuccin Macchiato colorscheme wallpaper for NixOS";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-macchiato.png";
-+      hash = "sha256-SkXrLbHvBOItJ7+8vW+6iXV+2g0f8bUJf9KcCXYOZF0=";
-+    };
-+    license = lib.licenses.cc-by-sa-40;
-+  };
-+
-+  catppuccin-mocha = mkNixBackground {
-+    name = "catppuccin-mocha-2024-02-15";
-+    description = "Catppuccin Mochacolorscheme wallpaper for NixOS";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/97444e18b7fe97705e8caedd29ae05e62cb5d4b7/wallpapers/nixos-wallpaper-catppuccin-mocha.png";
-+      hash = "sha256-fmKFYw2gYAYFjOv4lr8IkXPtZfE1+88yKQ4vjEcax1s=";
-+    };
-+    license = lib.licenses.cc-by-sa-40;
-+  };
-+
-   dracula = mkNixBackground {
-     name = "dracula-2020-07-02";
-     description = "Nix background based on the Dracula color palette";
+However that does seem to create other issues, as after that, this gets spammed in the logs. This also happens if I manually run the executable from console, so this might be an issue with the package itself, not the daemon.
+```console
+May 29 16:40:16 cortex coolercontrold[449998]: Error applying scheduled speed setting: Error output received when trying to set nvidia fan speed settings. Some errors don't affect setting the fan speed. YMMV: ERROR: libGL setup error : libGL.so.1: ca>
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+May 29 16:40:18 cortex coolercontrold[449998]: Error applying scheduled speed setting: Error output received when trying to set nvidia fan speed settings. Some errors don't affect setting the fan speed. YMMV: ERROR: libGL setup error : libGL.so.1: ca>
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+May 29 16:40:19 cortex coolercontrold[449998]: Error applying scheduled speed setting: Error output received when trying to set nvidia fan speed settings. Some errors don't affect setting the fan speed. YMMV: ERROR: libGL setup error : libGL.so.1: ca>
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+May 29 16:40:20 cortex coolercontrold[449998]: Error applying scheduled speed setting: Error output received when trying to set nvidia fan speed settings. Some errors don't affect setting the fan speed. YMMV: ERROR: libGL setup error : libGL.so.1: ca>
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+May 29 16:40:21 cortex coolercontrold[449998]: Error applying scheduled speed setting: Error output received when trying to set nvidia fan speed settings. Some errors don't affect setting the fan speed. YMMV: ERROR: libGL setup error : libGL.so.1: ca>
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+May 29 16:40:22 cortex coolercontrold[449998]: Error applying scheduled speed setting: Error output received when trying to set nvidia fan speed settings. Some errors don't affect setting the fan speed. YMMV: ERROR: libGL setup error : libGL.so.1: ca>
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+
+
+
+                                               ERROR: libEGL setup error : libEGL.so.1: cannot open shared object file: No such file or directory
+May 29 16:40:23 cortex coolercontrold[449998]: Error applying scheduled speed setting: Error output received when trying to set nvidia fan speed settings. Some errors don't affect setting the fan speed. YMMV: ERROR: libGL setup error : libGL.so.1: ca>
+```
+
+but what's weird is that I have no idea where it's trying to pull the lib from?
+```console
+$ ldd /nix/store/racw52cqg7llndjqgndj3mr14nd7njav-coolercontrold-1.2.2/bin/coolercontrold
+	linux-vdso.so.1 (0x00007ffca00f4000)
+	libgcc_s.so.1 => /nix/store/xvzz97yk73hw03v5dhhz3j47ggwf1yq1-gcc-13.2.0-lib/lib/libgcc_s.so.1 (0x00007f8a7221c000)
+	libm.so.6 => /nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib/libm.so.6 (0x00007f8a7111d000)
+	libc.so.6 => /nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib/libc.so.6 (0x00007f8a70f30000)
+	/nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib/ld-linux-x86-64.so.2 => /nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52/lib64/ld-linux-x86-64.so.2 (0x00007f8a72243000)
+```
+
+I would really like to know if there was some other easier way of testing than doing this? Maybe with overlays, but I'm not yet that familiar with them:
+```nix
+nixpkgs-unstable.url = "github:OPNA2608/nixpkgs/fix/coolercontrold-nvidia-package";
+```

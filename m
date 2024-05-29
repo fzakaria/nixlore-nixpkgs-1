@@ -1,50 +1,52 @@
-From: "Philip Hayes" <philiphayes9@gmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotenvy: init at 0.15.7
-Date: Wed, 29 May 2024 17:40:56 +0000
-Message-ID: <315685.patch.2d797856ddf3@nixpkgs.nixlore.dev>
-In-Reply-To: <315685@nixpkgs.nixlore.dev>
-References: <315685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.{xdebug.php-debug,phind.phind}: init
+Date: Wed, 29 May 2024 17:41:00 +0000
+Message-ID: <315686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315685/commits/2d797856ddf380815e8c25729f2e15a1a79f03c4
-X-GitHub-Login: phlip9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315686
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotenvy/package.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/do/dotenvy/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/do/dotenvy/package.nix b/pkgs/by-name/do/dotenvy/package.nix
-new file mode 100644
-index 000000000000..210f75fe8cd3
---- /dev/null
-+++ b/pkgs/by-name/do/dotenvy/package.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchCrate, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "dotenvy";
-+  version = "0.15.7";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-virK/TpYBmwTf5UCQCqC/df8iKYAzPBfsQ1nQkFKF2Y=";
-+  };
-+
-+  cargoHash = "sha256-qjFTv15FSvgYgQ4nTEIo0KUqaCbg6E+W5B2B5BH6sp4=";
-+
-+  cargoBuildFlags = [ "--bin=dotenvy" "--features=cli" ];
-+
-+  # just run unittests and skip doc-tests
-+  cargoTestFlags = [ "--lib" ];
-+
-+  meta = {
-+    description = "Loads environment variables from a .env file";
-+    homepage = "https://github.com/allan2/dotenvy";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ phlip9 ];
-+  };
-+}
+adding extensions
+
+- xdebug.php-debug https://marketplace.visualstudio.com/items?itemName=xdebug.php-debug
+- phind.phind https://marketplace.visualstudio.com/items?itemName=phind.phind
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315686
+base-commit: a36653dd26f1b8dc381e7652a19f9de1fbad4706

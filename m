@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gitea,nixos/gitea:_add_SuperSandro2000_as_maint?= =?utf-8?q?ainer,_remove_inactive=E2=80=A6?=
-Date: Wed, 29 May 2024 13:49:30 +0000
-Message-ID: <315189.c2137465481@nixpkgs.nixlore.dev>
-In-Reply-To: <315189@nixpkgs.nixlore.dev>
-References: <315189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringfairy: init at 0.1.2-unstable-2024-05-11
+Date: Wed, 29 May 2024 13:53:46 +0000
+Message-ID: <315199.rc1618934096@nixpkgs.nixlore.dev>
+In-Reply-To: <315199.patch.c24ce99dbec9@nixpkgs.nixlore.dev>
+References: <315199@nixpkgs.nixlore.dev> <315199.patch.c24ce99dbec9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315189#issuecomment-2137465481
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315199#discussion_r1618934096
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315640
+> diff --git a/pkgs/by-name/ri/ringfairy/package.nix b/pkgs/by-name/ri/ringfairy/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pkg-config,
+> +  openssl,
+> +  stdenv,
+> +  darwin,
+> +}:
+> +rustPlatform.buildRustPackage {
+> +  pname = "ringfairy";
+> +  version = "unstable-2024-05-11";
+
+```suggestion
+  version = "0-unstable-2024-05-11";
+```

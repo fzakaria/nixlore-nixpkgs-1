@@ -1,57 +1,64 @@
-From: "Kha1r0" <Kha1r0@users.noreply.github.com>
+From: "lomenzel" <lomenzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Calamares Install Error with Swapon (MacBook Air 7,2 with 120GB SSD & 8GB Ram)
-Date: Wed, 29 May 2024 23:28:26 +0000
-Message-ID: <315741@nixpkgs.nixlore.dev>
+Subject: Build failure: libidn2
+Date: Wed, 29 May 2024 23:31:51 +0000
+Message-ID: <315742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315741
-X-GitHub-Login: Kha1r0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315742
+X-GitHub-Login: lomenzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Using Calamares to install NixOS from USB with all the default settings, specifically automatic partitioning with a swap partition with hibernate.
-See https://termbin.com/1ab6 for more detail.
-I have tried checksumming, different USB Drives, USB Ports, different Formatting of the SSD beforehand.
-It has also worked before, maybe 2-3 months ago.
-
 ### Steps To Reproduce
+
 Steps to reproduce the behavior:
-1. Download default x86 GNOME iso
-2. checksum
-3. flash with balena etcher macOS
-4. boot into it
-5. select pretty much all the defaults, specifically automatic formatting with swap with hibernate
-6. click install
-7. fails after about 10s
+1. enable programs.steam
 
-### Expected behavior
-a normal install.
+### Build log
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-![image](https://github.com/NixOS/nixpkgs/assets/115714947/0814a4cb-b757-4611-b3f3-58f09c231c78)
+```
+error: builder for '/nix/store/vscv4yqqm99f379v2icqjy3z24frjbfq-libidn2-2.3.7.drv' failed with exit code 1;
+       last 1 log lines:
+       > error: executing '/nix/store/3c54hwp1zji0h8yl66860cp8zp2vsrzv-bash-5.2p26/bin/bash': No such file or directory
+       For full logs, run 'nix log /nix/store/vscv4yqqm99f379v2icqjy3z24frjbfq-libidn2-2.3.7.drv'.
+```
 
 ### Additional context
-Add any other context about the problem here.
--
+happens on master and on nixos-unstable
 
 ### Notify maintainers
 
+@jagajaga
+@jonringer
 ### Metadata
+
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-(Note that this is from the live environment)
+
 ```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+leonard@desktop: /home/leonard/.config/nix-config git:(master) 
+➜   nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.1.91, NixOS, 23.11 (Tapir), 23.11.7313.9d29cd266ceb`
+ - host os: `Linux 6.9.1, NixOS, 24.11 (Vicuña), 24.11.20240527.9ca3f64`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11.7313.9d29cd266ceb"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/b2xy0gk6sd3fc8zamarfzach5f3wpkvi-source`
 ```
+```console
+leonard@laptop: /home/leonard  
+➜   nix-shell -p nix-info --run "nix-info -m"                      
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.1, NixOS, 24.11 (Vicuña), 24.11.20240524.bfb7a88`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(leonard): `""`
+ - channels(root): `"nixos-23.11, nixpkgs-unstable"`
+ - nixpkgs: `/nix/store/z71lmgd0ydfnax1b13zbrls5idf1y7ak-source`
+```
+
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -60,4 +67,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/315741
+GitHub: https://github.com/NixOS/nixpkgs/issues/315742

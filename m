@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoind-abc: 0.29.4 -> 0.29.5
-Date: Wed, 29 May 2024 00:34:37 +0000
-Message-ID: <315475.patch.ac3fa3a05aef@nixpkgs.nixlore.dev>
-In-Reply-To: <315475@nixpkgs.nixlore.dev>
-References: <315475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.3.1 -> 1.3.2
+Date: Wed, 29 May 2024 00:36:06 +0000
+Message-ID: <315423.c2136316531@nixpkgs.nixlore.dev>
+In-Reply-To: <315423@nixpkgs.nixlore.dev>
+References: <315423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315475/commits/ac3fa3a05aefcf49c88d327bb52e28e638fb1f99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315423#issuecomment-2136316531
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/bitcoin-abc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Is it nontrivial to bump the dependency in Apptainer 1.2.5?
 
-diff --git a/pkgs/applications/blockchains/bitcoin-abc/default.nix b/pkgs/applications/blockchains/bitcoin-abc/default.nix
-index 7a41062d6bf1..f866800a9145 100644
---- a/pkgs/applications/blockchains/bitcoin-abc/default.nix
-+++ b/pkgs/applications/blockchains/bitcoin-abc/default.nix
-@@ -25,13 +25,13 @@
- 
- mkDerivation rec {
-   pname = "bitcoin" + lib.optionalString (!withGui) "d" + "-abc";
--  version = "0.29.4";
-+  version = "0.29.5";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoin-ABC";
-     repo = "bitcoin-abc";
-     rev = "v${version}";
--    hash = "sha256-RT9sdwwF39arW2AnoQ9KnRzYqhnQhpjWU1eykTiKWSo=";
-+    hash = "sha256-1gw8VgAVflFjYq3/Rd+GgvCmpG2fjtpPvKU2TtxubWs=";
-   };
- 
-   nativeBuildInputs = [ pkg-config cmake ];
+It'll most likely be trivial, as most updates I could recall were simple version bumps. The actual case depends on the test result after bumping.
+
+Everything will be alright if `apptainer` and `apptainer.tests` builds, and `nix run .#apptainer exec "$(nix build --no-link --print-out-paths .#apptainer.tests.image-hello-cowsay)" hello` runs.

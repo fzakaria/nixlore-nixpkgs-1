@@ -1,16 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] buildLinux: allow changing the pname
-Date: Wed, 29 May 2024 19:02:57 +0000
-Message-ID: <315701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] buildLinux: allow changing the pname
+Date: Wed, 29 May 2024 19:02:58 +0000
+Message-ID: <315701.patch.83782220043f@nixpkgs.nixlore.dev>
+In-Reply-To: <315701@nixpkgs.nixlore.dev>
+References: <315701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315701/commits/83782220043f32ff942ce0f76981526e8ec76c60
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Linux kernel drvs were all just "linux-x.y.z". This allows variants to
 distinguish themselves in package names (i.e. "linux-libre").
@@ -18,37 +18,44 @@ distinguish themselves in package names (i.e. "linux-libre").
 Repology uses pname for matching
 https://github.com/repology/repology-rules/issues/445. This should fix our
 kernel variants not showing up on Repology.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/generic.nix       | 2 +-
+ pkgs/os-specific/linux/kernel/manual-config.nix | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315701
-base-commit: ef12b15a5b6308b84d2fdcdc50e922fafac7e832
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 37c138402d00..081cfcaa8b60 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -97,7 +97,7 @@ let
+   # For further context, see https://github.com/NixOS/nixpkgs/pull/143113#issuecomment-953319957
+   basicArgs = builtins.removeAttrs
+     args
+-    (lib.filter (x: ! (builtins.elem x [ "version" "src" ])) (lib.attrNames args));
++    (lib.filter (x: ! (builtins.elem x [ "version" "pname" "src" ])) (lib.attrNames args));
+ 
+   # Combine the `features' attribute sets of all the kernel patches.
+   kernelFeatures = lib.foldr (x: y: (x.features or {}) // y) ({
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index cab04ad0c7d8..3cb4d5db1909 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -20,6 +20,8 @@ let
+ in lib.makeOverridable ({
+   # The kernel version
+   version,
++  # The kernel pname (should be set for variants)
++  pname ? "linux",
+   # Position of the Linux build expression
+   pos ? null,
+   # Additional kernel make flags
+@@ -408,8 +410,7 @@ assert lib.versionOlder version "5.8" -> libelf != null;
+ assert lib.versionAtLeast version "5.8" -> elfutils != null;
+ 
+ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPatches configfile) // {
+-  pname = "linux";
+-  inherit version;
++  inherit pname version;
+ 
+   enableParallelBuilding = true;
+ 

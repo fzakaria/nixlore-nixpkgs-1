@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-firmware:_45.0_=E2=86=92_46.0?=
-Date: Wed, 29 May 2024 09:10:55 +0000
-Message-ID: <315431.c2136926645@nixpkgs.nixlore.dev>
-In-Reply-To: <315431@nixpkgs.nixlore.dev>
-References: <315431@nixpkgs.nixlore.dev>
+Subject: Re: Can't update my system due to a weird bug with `systemd-boot-builder.py`
+Date: Wed, 29 May 2024 09:13:39 +0000
+Message-ID: <315547.c2136932254@nixpkgs.nixlore.dev>
+In-Reply-To: <315547@nixpkgs.nixlore.dev>
+References: <315547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315431#issuecomment-2136926645
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315547#issuecomment-2136932254
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315564
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-daemon-service-wont-start-but-sudo-nix-daemon-works/46072/2

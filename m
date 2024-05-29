@@ -1,29 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: Use valkey package by default
-Date: Wed, 29 May 2024 09:37:41 +0000
-Message-ID: <315557.rc1618567866@nixpkgs.nixlore.dev>
-In-Reply-To: <315557.patch.b36059a40bf4@nixpkgs.nixlore.dev>
-References: <315557@nixpkgs.nixlore.dev> <315557.patch.b36059a40bf4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetty: 12.0.8 -> 12.0.9, jetty_11: remove
+Date: Wed, 29 May 2024 09:38:22 +0000
+Message-ID: <315562.rc1618568829@nixpkgs.nixlore.dev>
+In-Reply-To: <315562.patch.f8229cecb29a@nixpkgs.nixlore.dev>
+References: <315562@nixpkgs.nixlore.dev> <315562.patch.f8229cecb29a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315557#discussion_r1618567866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315562#discussion_r1618568829
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -54,7 +54,13 @@ in {
-> [...]
-> -      package = mkPackageOption pkgs "redis" { };
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.valkey;
-> +        defaultText = literalExpression "pkgs.valkey";
-> +        description = "Which package to use for the Redis service.";
-> +        relatedPackages = [ "valkey" "redis" ];
-> +      };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25800,9 +25800,8 @@ with pkgs;
+>  
+>    jboss_mysql_jdbc = callPackage ../servers/http/jboss/jdbc/mysql { };
+>  
+> +  jetty_12 = callPackage ../servers/http/jetty { };
+>    jetty = jetty_12;
 
-Did you think about guarding this behind system.stateVersion? What's the reasoning to not do it?
-
-I am fully sure Valkey is fully compatible but there is probably some software out there which might be not that small, which matches the product name in some case and we could break that and I would like to avoid doing that silently.
+```suggestion
+  jetty = callPackage ../servers/http/jetty { };
+```

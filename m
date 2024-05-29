@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audible-cli: 0.3.1 -> 0.3.2b3
-Date: Wed, 29 May 2024 09:34:50 +0000
-Message-ID: <315572.patch.5eaf39dc0343@nixpkgs.nixlore.dev>
-In-Reply-To: <315572@nixpkgs.nixlore.dev>
-References: <315572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: Use valkey package by default
+Date: Wed, 29 May 2024 09:37:41 +0000
+Message-ID: <315557.rc1618567866@nixpkgs.nixlore.dev>
+In-Reply-To: <315557.patch.b36059a40bf4@nixpkgs.nixlore.dev>
+References: <315557@nixpkgs.nixlore.dev> <315557.patch.b36059a40bf4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315572/commits/5eaf39dc03435326a20926f5eb24b9eafa543619
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315557#discussion_r1618567866
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audible-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+> @@ -54,7 +54,13 @@ in {
+> [...]
+> -      package = mkPackageOption pkgs "redis" { };
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.valkey;
+> +        defaultText = literalExpression "pkgs.valkey";
+> +        description = "Which package to use for the Redis service.";
+> +        relatedPackages = [ "valkey" "redis" ];
+> +      };
 
-diff --git a/pkgs/by-name/au/audible-cli/package.nix b/pkgs/by-name/au/audible-cli/package.nix
-index 7e78e2a8d395..3a5b0aa2d91e 100644
---- a/pkgs/by-name/au/audible-cli/package.nix
-+++ b/pkgs/by-name/au/audible-cli/package.nix
-@@ -2,14 +2,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "audible-cli";
--  version = "0.3.1";
-+  version = "0.3.2b3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkb79";
-     repo = "audible-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AYL7lcYYY7gK12Id94aHRWRlCiznnF4r+lpI5VFpAWY=";
-+    hash = "sha256-gGHluJWDAE4pm0QHIx6RDHIOG1d/LGk2k2CR+OQJrWg=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+Did you think about guarding this behind system.stateVersion? What's the reasoning to not do it?
+
+I am fully sure Valkey is fully compatible but there is probably some software out there which might be not that small, which matches the product name in some case and we could break that and I would like to avoid doing that silently.

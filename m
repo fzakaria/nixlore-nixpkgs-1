@@ -1,31 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.certomancer: 0.11.0 -> 0.12.0
-Date: Wed, 29 May 2024 06:37:09 +0000
-Message-ID: <315532.c2136645732@nixpkgs.nixlore.dev>
-In-Reply-To: <315532@nixpkgs.nixlore.dev>
-References: <315532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] Release note tweaks
+Date: Wed, 29 May 2024 06:37:12 +0000
+Message-ID: <315520.merged.1716964632@nixpkgs.nixlore.dev>
+In-Reply-To: <315520@nixpkgs.nixlore.dev>
+References: <315520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315532#issuecomment-2136645732
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315520
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315532` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages failed to build:
-
-- maigret
-- maigret.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- sasview
-- sasview.dist
-
-  2 packages built:
-
-- python311Packages.certomancer
-- python311Packages.certomancer.dist
+Merged into release-24.05 as 6d452319127aa3c70171216c11bf29932a142e1c.

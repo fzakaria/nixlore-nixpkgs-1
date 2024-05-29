@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] motif: fix build with clang
-Date: Tue, 28 May 2024 10:49:45 +0000
-Message-ID: <302635.c2134916356@nixpkgs.nixlore.dev>
-In-Reply-To: <302635@nixpkgs.nixlore.dev>
-References: <302635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: move Kerberos support into a dedicated package
+Date: Wed, 29 May 2024 09:11:34 +0000
+Message-ID: <302688.c2136928083@nixpkgs.nixlore.dev>
+In-Reply-To: <302688@nixpkgs.nixlore.dev>
+References: <302688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302635#issuecomment-2134916356
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302688#issuecomment-2136928083
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315315
+Rebased, we should be good.

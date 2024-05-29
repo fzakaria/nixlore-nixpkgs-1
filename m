@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gophish: init at 0.5.1
-Date: Wed, 29 May 2024 06:31:02 +0000
-Message-ID: <315335.merged.1716964262@nixpkgs.nixlore.dev>
-In-Reply-To: <315335@nixpkgs.nixlore.dev>
-References: <315335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.4.1 -> 1.5.0
+Date: Wed, 29 May 2024 06:33:14 +0000
+Message-ID: <315521.r2084422367@nixpkgs.nixlore.dev>
+In-Reply-To: <315521@nixpkgs.nixlore.dev>
+References: <315521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315335
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315521#pullrequestreview-2084422367
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61504a0f66c21aae92672a4fb27ad3c313abeff8.
+Approved.
+
+WFM x86_64-linux
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

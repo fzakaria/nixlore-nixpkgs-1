@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cartridges: 2.8.4 -> 2.8.5
-Date: Wed, 29 May 2024 06:56:36 +0000
-Message-ID: <315538.patch.899dbdd089d9@nixpkgs.nixlore.dev>
-In-Reply-To: <315538@nixpkgs.nixlore.dev>
-References: <315538@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.05]_hol=5Flight:_2023-11-0?= =?utf-8?q?3_=E2=86=92_2024-05-10?=
+Date: Wed, 29 May 2024 06:57:21 +0000
+Message-ID: <315511.merged.1716965841@nixpkgs.nixlore.dev>
+In-Reply-To: <315511@nixpkgs.nixlore.dev>
+References: <315511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315538/commits/899dbdd089d9443e14b3216b241455f570eee3cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315511
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cartridges/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/cartridges/default.nix b/pkgs/applications/misc/cartridges/default.nix
-index 6481805cc996..dc897a1ca0f0 100644
---- a/pkgs/applications/misc/cartridges/default.nix
-+++ b/pkgs/applications/misc/cartridges/default.nix
-@@ -13,13 +13,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cartridges";
--  version = "2.8.4";
-+  version = "2.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "kra-mo";
-     repo = "cartridges";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-x6utIvU4LxM/CJogy5JrFrDTLFmXbgItgqtT+lM7FGA=";
-+    hash = "sha256-7T+q3T8z8SCpAn3ayodZeETOsTwL+hhVWzY2JyBEoi4=";
-   };
- 
-   pythonPath = with python3Packages; [
+Merged into release-24.05 as 4d899ff0140753e30cc6e3f7d3a68e4e92f9f74b.

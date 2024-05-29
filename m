@@ -1,26 +1,27 @@
-From: "tsandrini" <tsandrini@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-fern: rename from fern-vim so the alias works
-Date: Wed, 29 May 2024 11:39:43 +0000
-Message-ID: <315596.c2137203316@nixpkgs.nixlore.dev>
-In-Reply-To: <315596@nixpkgs.nixlore.dev>
-References: <315596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scorecard: 4.12.0 -> 4.13.1
+Date: Wed, 29 May 2024 11:49:47 +0000
+Message-ID: <315589.rc1618745949@nixpkgs.nixlore.dev>
+In-Reply-To: <315589.patch.5b52f8bfda0c@nixpkgs.nixlore.dev>
+References: <315589@nixpkgs.nixlore.dev> <315589.patch.5b52f8bfda0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315596#issuecomment-2137203316
-X-GitHub-Login: tsandrini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315589#discussion_r1618745949
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 315596"`
+> diff --git a/pkgs/tools/security/scorecard/default.nix b/pkgs/tools/security/scorecard/default.nix
+> @@ -56,6 +56,9 @@ buildGoModule rec {
+>      }
+>      # Ensure other e2e tests that have escaped the e2e dir dont run
+>      export SKIP_GINKGO=1
+> +
+> +    # TODO
 
-```shell
-1 package added:
-vimPlugins.vim-fern (init at 2024-05-08)
+Would `checkFlags` work in this case?
 
-1 package removed:
-vimplugin-fern.vim (†2024-05-08)
+See pkgs/tools/admin/aws-sso-cli/default.nix for an example
 
-1 package built:
-vimPlugins.vim-fern
-```
+Also if the comment could be updated that'd be great

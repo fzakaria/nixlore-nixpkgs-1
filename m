@@ -1,17 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `gnomeExtensions.system-monitor`: patch to add `GTop` to the extension's path
-Date: Wed, 29 May 2024 12:21:33 +0000
-Message-ID: <310143.c2137279414@nixpkgs.nixlore.dev>
-In-Reply-To: <310143@nixpkgs.nixlore.dev>
-References: <310143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.apfs: 0.3.8 -> 0.3.9
+Date: Wed, 29 May 2024 12:53:49 +0000
+Message-ID: <310130.c2137345779@nixpkgs.nixlore.dev>
+In-Reply-To: <310130@nixpkgs.nixlore.dev>
+References: <310130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310143#issuecomment-2137279414
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310130#issuecomment-2137345779
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy What commit is that you are building from? It's not `064730b54f13497b5a1a91a7f816124d513097e0` from this MR?
-
-I cherry-picked it on unstable to confirm it's working.
+@ofborg build linux.passthru.tests
+@ofborg build linux_4_19.passthru.tests
+@ofborg build linux_6_9.passthru.tests

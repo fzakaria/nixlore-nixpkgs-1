@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syft: 1.4.1 -> 1.5.0
-Date: Wed, 29 May 2024 06:33:30 +0000
-Message-ID: <315521.c2136640903@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 06:33:39 +0000
+Message-ID: <315521.merged.1716964419@nixpkgs.nixlore.dev>
 In-Reply-To: <315521@nixpkgs.nixlore.dev>
 References: <315521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315521#issuecomment-2136640903
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315521
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as ed2952471654ae3553726989bc6a32538df147a5.

@@ -1,30 +1,20 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.beer: fix build
-Date: Wed, 29 May 2024 20:59:27 +0000
-Message-ID: <315718.patch.88d44edacb2c@nixpkgs.nixlore.dev>
-In-Reply-To: <315718@nixpkgs.nixlore.dev>
-References: <315718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] disnix: include stdlib.h to fix implicit function declaration
+Date: Wed, 29 May 2024 21:00:08 +0000
+Message-ID: <315719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315718/commits/88d44edacb2c5ab37e02993fdd849a4789a784e1
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315719
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.05`, triggered by a label in #315482.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 80df4bbe8dd4..4a2623786c78 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -944,6 +944,7 @@ let
-     "aroma_affymetrix"
-     "aroma_cn"
-     "aroma_core"
-+    "beer"
-     "ceramic"
-     "connections"
-     "csodata"
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315719
+base-commit: f6f09ae1237d9bf6479be4c6c52dd3da14683906

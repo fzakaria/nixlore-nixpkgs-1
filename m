@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-shear: 0.0.25 -> 0.0.26
-Date: Wed, 29 May 2024 13:36:20 +0000
-Message-ID: <315614.c2137436619@nixpkgs.nixlore.dev>
-In-Reply-To: <315614@nixpkgs.nixlore.dev>
-References: <315614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: init at 0-unstable-2024-05-29
+Date: Wed, 29 May 2024 13:36:42 +0000
+Message-ID: <315575.c2137437355@nixpkgs.nixlore.dev>
+In-Reply-To: <315575@nixpkgs.nixlore.dev>
+References: <315575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315614#issuecomment-2137436619
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315575#issuecomment-2137437355
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/131

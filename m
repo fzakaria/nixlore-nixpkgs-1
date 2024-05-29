@@ -1,27 +1,57 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "coolavery" <coolavery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] textpieces: 3.4.1 -> 4.0.6, refactor
-Date: Wed, 29 May 2024 15:51:45 +0000
-Message-ID: <315651.rc1619127420@nixpkgs.nixlore.dev>
-In-Reply-To: <315651.patch.f1e5059633bf@nixpkgs.nixlore.dev>
-References: <315651@nixpkgs.nixlore.dev> <315651.patch.f1e5059633bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] delfin: 0.4.4 -> 0.4.5
+Date: Wed, 29 May 2024 15:56:54 +0000
+Message-ID: <315670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315651#discussion_r1619127420
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315670
+X-GitHub-Login: coolavery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/textpieces/package.nix b/pkgs/by-name/te/textpieces/package.nix
-> @@ -1,86 +1,67 @@
-> [...]
-> -    pythonEnv
-> -    vala
-> +    cargo
-> +    rustc
-> +    rustPlatform.cargoSetupHook
->      blueprint-compiler
->      wrapGAppsHook4
->      appstream-glib
+## Description of changes
 
-This is [no longer used](https://gitlab.com/liferooter/textpieces/-/commit/6f9d3106c0449b9899376115f716a738df94bd38). We probably do not need to validate appstream data anyway.
+[Changelog](https://codeberg.org/avery42/delfin/releases/tag/v0.4.5):
+
+- Support Jellyfin 10.9 API
+- Support Jellyfin 10.9 trickplay
+- Account and server list design improvements - thanks to Ashley Rudelsheim
+- Show hours in video player timestamp
+- Add 1.75x playback speed
+- Keyboard navigation improvements
+-  Translation updates from Weblate - thanks to Eryk Michalak, Fjuro, owofied, Tuba2, Vistaus, yanndvd, and yareg
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315670
+base-commit: e6154cf4028b84cc640b11e479ba1d1de06f2346

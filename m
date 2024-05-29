@@ -1,23 +1,40 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] root: 6.30.06 -> 6.32.00
-Date: Wed, 29 May 2024 12:18:24 +0000
-Message-ID: <310309.c2137273311@nixpkgs.nixlore.dev>
-In-Reply-To: <310309@nixpkgs.nixlore.dev>
-References: <310309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.apfs: 0.3.8 -> 0.3.9
+Date: Wed, 29 May 2024 12:21:25 +0000
+Message-ID: <310130.c2137279153@nixpkgs.nixlore.dev>
+In-Reply-To: <310130@nixpkgs.nixlore.dev>
+References: <310130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310309#issuecomment-2137273311
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310130#issuecomment-2137279153
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build failures seem related to the new version of `root` needing C++17 support, not just in its own build but when building reverse-dependencies as well (which include its headers)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-PS: I checked, and `root` seems to do the right thing in the `.cmake` files it ships:
-```
-./ROOTUseFile.cmake:set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${ROOT_CXX_FLAGS}")
-./ROOTUseFile.cmake:set(CMAKE_CXX_STANDARD ${ROOT_CXX_STANDARD})
-./ROOTConfig.cmake:set(ROOT_CXX_STANDARD 17)
-./ROOTConfig.cmake:set(ROOT_CXX_STANDARD 17)
-```
+  22 packages built:
+
+- linuxKernel.packages.linux_4_19.apfs
+- linuxKernel.packages.linux_4_19_hardened.apfs
+- linuxKernel.packages.linux_5_10.apfs
+- linuxKernel.packages.linux_5_10_hardened.apfs
+- linuxKernel.packages.linux_5_15.apfs
+- linuxKernel.packages.linux_5_15_hardened.apfs
+- linuxKernel.packages.linux_5_4.apfs
+- linuxKernel.packages.linux_5_4_hardened.apfs
+- linuxKernel.packages.linux_6_1.apfs
+- linuxKernel.packages.linux_6_1_hardened.apfs
+- linuxKernel.packages.linux_6_6.apfs
+- linuxKernel.packages.linux_hardened.apfs (linuxKernel.packages.linux_6_6_hardened.apfs)
+- linuxKernel.packages.linux_6_8.apfs
+- linuxKernel.packages.linux_6_8_hardened.apfs
+- linuxKernel.packages.linux_6_9.apfs
+- linuxKernel.packages.linux_6_9_hardened.apfs
+- linuxKernel.packages.linux_latest_libre.apfs
+- linuxKernel.packages.linux_libre.apfs
+- linuxKernel.packages.linux_lqx.apfs
+- linuxKernel.packages.linux_xanmod.apfs
+- linuxKernel.packages.linux_xanmod_latest.apfs (linuxKernel.packages.linux_xanmod_stable.apfs)
+- linuxKernel.packages.linux_zen.apfs

@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openbsd: init at 7.5
-Date: Wed, 29 May 2024 17:59:18 +0000
-Message-ID: <311836.c2137972989@nixpkgs.nixlore.dev>
-In-Reply-To: <311836@nixpkgs.nixlore.dev>
-References: <311836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-keyring: support cross compilation
+Date: Wed, 29 May 2024 18:06:00 +0000
+Message-ID: <311773.merged.1717005960@nixpkgs.nixlore.dev>
+In-Reply-To: <311773@nixpkgs.nixlore.dev>
+References: <311773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#issuecomment-2137972989
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311773
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glad to see this PR has been merged, thank you for your work, @ali-abrar, can't wait to try it out! 💯
+Merged into master as b79309a470a1836ccff89f0efc9cfca7dfe11b51.

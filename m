@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] protonmail-desktop: 1.0.2 -> 1.0.3
-Date: Wed, 29 May 2024 12:18:00 +0000
-Message-ID: <315607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protonmail-desktop: 1.0.2 -> 1.0.3
+Date: Wed, 29 May 2024 12:18:01 +0000
+Message-ID: <315607.patch.bbd1576a5f28@nixpkgs.nixlore.dev>
+In-Reply-To: <315607@nixpkgs.nixlore.dev>
+References: <315607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315607/commits/bbd1576a5f28cb71dfa15115574da772fd273d59
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #315382.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3eff38ff21e50eecb2e62cc969956306fdc3ce90)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315607
-base-commit: 9600c69366c711335f13305fd9518b7dcd3cae18
+ pkgs/by-name/pr/protonmail-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
+index fce6e7bef53e..8d65ba26b294 100644
+--- a/pkgs/by-name/pr/protonmail-desktop/package.nix
++++ b/pkgs/by-name/pr/protonmail-desktop/package.nix
+@@ -10,11 +10,11 @@ let
+   mainProgram = "proton-mail";
+ in stdenv.mkDerivation rec {
+   pname = "protonmail-desktop";
+-  version = "1.0.2";
++  version = "1.0.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/ProtonMail/inbox-desktop/releases/download/v${version}/proton-mail_${version}_amd64.deb";
+-    hash = "sha256-c+0iFBpcg+t983oOttPokA5sLGsIQFIsC+GbsVY6hmI=";
++    hash = "sha256-opavVpXQmA/VDZ+K/k0NJFwQHUUJhg+bUm/w8Ertopw=";
+   };
+ 
+   dontConfigure = true;

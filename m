@@ -1,35 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s_1_28: 1.28.9+k3s1 -> 1.28.10+k3s1
-Date: Wed, 29 May 2024 07:23:00 +0000
-Message-ID: <315541.patch.228ec58c44cd@nixpkgs.nixlore.dev>
-In-Reply-To: <315541@nixpkgs.nixlore.dev>
-References: <315541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] lix: build in release mode with link time optimizations
+Date: Wed, 29 May 2024 07:24:06 +0000
+Message-ID: <315542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315541/commits/228ec58c44cdee0703ae2b06a5b555a868cfe165
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315542
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/cluster/k3s/1_28/versions.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314071.
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
-index 67991dfd6fc7..1778aa32efa9 100644
---- a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
-+++ b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
-@@ -1,8 +1,8 @@
- {
--  k3sVersion = "1.28.9+k3s1";
--  k3sCommit = "289a1a3edbc0f6ee5a7f91bf96aa1ed1b743bd1f";
--  k3sRepoSha256 = "0kms6r10k6v037r5lxxrp90bnynrgyrn61kqnzy2f5avny4blikh";
--  k3sVendorHash = "sha256-iUp2Maua3BnrC4Jq2ij0uOW5gYYZfz6e+TEdDtN0PT8=";
-+  k3sVersion = "1.28.10+k3s1";
-+  k3sCommit = "a4c5612ea3dd202135e7c691c534c671a7d43690";
-+  k3sRepoSha256 = "00r06kc98nvbmaai8m2pbqsl0v6y3kbc3rz3l7lb9wy4qhiyxrww";
-+  k3sVendorHash = "sha256-8PbpjPVX+Yimhwbydu9YOTIMRTf/iLG21Ee/QMowp5Y=";
-   chartVersions = import ./chart-versions.nix;
-   k3sRootVersion = "0.12.2";
-   k3sRootSha256 = "1gjynvr350qni5mskgm7pcc7alss4gms4jmkiv453vs8mmma9c9k";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315542
+base-commit: fafeae3d248c41c6c8a2ab5e09f9e2d3de706ef8

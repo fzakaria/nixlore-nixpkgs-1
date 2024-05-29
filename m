@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.unstructured: 0.14.2 -> 0.14.3
-Date: Wed, 29 May 2024 22:30:52 +0000
-Message-ID: <315698.merged.1717021852@nixpkgs.nixlore.dev>
-In-Reply-To: <315698@nixpkgs.nixlore.dev>
-References: <315698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-ctranslate2: 0.4.3 -> 0.4.4
+Date: Wed, 29 May 2024 22:31:12 +0000
+Message-ID: <315723.merged.1717021872@nixpkgs.nixlore.dev>
+In-Reply-To: <315723@nixpkgs.nixlore.dev>
+References: <315723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315723
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf1a82c246a5ed8c5614c8c598f63ac2fac66ff5.
+Merged into master as 10ab8d9b1e6c0e69088a244ae315358a1bc9af45.

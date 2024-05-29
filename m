@@ -1,84 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos.tests.musescore: fix and improve
-Date: Wed, 29 May 2024 08:35:07 +0000
-Message-ID: <315555.patch.138ad7b73ac3@nixpkgs.nixlore.dev>
-In-Reply-To: <315555@nixpkgs.nixlore.dev>
-References: <315555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.yt-dlp: 2024.4.9 -> 2024.5.27
+Date: Wed, 29 May 2024 08:36:04 +0000
+Message-ID: <315554.closed.1716971764@nixpkgs.nixlore.dev>
+In-Reply-To: <315554@nixpkgs.nixlore.dev>
+References: <315554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315555/commits/138ad7b73ac34a289403ba9bf4d5b0da691ab3e4
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315554
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use the print dialog to create a sample score.
-- Copy also the sample score from the vm to $out of the test.
-- Create a bit more screenshots
-- Only use machine.wait_for_window, never machine.wait_for_text which
-  requires OCR which is slow.
-- Set XDG_RUNTIME_DIR so it won't dump core.
----
- nixos/tests/musescore.nix | 34 ++++++++++++----------------------
- 1 file changed, 12 insertions(+), 22 deletions(-)
-
-diff --git a/nixos/tests/musescore.nix b/nixos/tests/musescore.nix
-index 0720631ed284..559c91ed8e55 100644
---- a/nixos/tests/musescore.nix
-+++ b/nixos/tests/musescore.nix
-@@ -43,13 +43,10 @@ in
-     )
- 
-     # Start MuseScore window
--    machine.execute("DISPLAY=:0.0 mscore >&2 &")
-+    machine.execute("env XDG_RUNTIME_DIR=$PWD DISPLAY=:0.0 mscore >&2 &")
- 
-     # Wait until MuseScore has launched
--    machine.wait_for_window("MuseScore 4")
--
--    # Wait until the window has completely initialised
--    machine.wait_for_text("MuseScore 4")
-+    machine.wait_for_window("MuseScore Studio")
- 
-     machine.screenshot("MuseScore0")
- 
-@@ -75,29 +72,22 @@ in
-     machine.screenshot("MuseScore2")
- 
-     # Go to the export dialogue and create a PDF
--    machine.send_key("alt-f")
--    machine.sleep(1)
--    machine.send_key("e")
--
--    # Wait until the export dialogue appears.
--    machine.wait_for_text("Export")
-+    machine.send_key("ctrl-p")
- 
--    machine.screenshot("MuseScore3")
-+    # Wait until the Print dialogue appears.
-+    machine.wait_for_window("Print")
- 
--    machine.send_key("shift-tab")
--    machine.sleep(1)
--    machine.send_key("ret")
-+    machine.screenshot("MuseScore4")
-+    machine.send_key("alt-p")
-     machine.sleep(1)
--    machine.send_key("ret")
- 
--    machine.screenshot("MuseScore4")
-+    machine.screenshot("MuseScore5")
- 
-     # Wait until PDF is exported
--    machine.wait_for_file('"/root/Documents/MuseScore4/Scores/Untitled score.pdf"')
-+    machine.wait_for_file('"/root/Untitled score.pdf"')
- 
--    # Check that it contains the title of the score
--    machine.succeed('pdfgrep "Untitled score" "/root/Documents/MuseScore4/Scores/Untitled score.pdf"')
--
--    machine.screenshot("MuseScore5")
-+    ## Check that it contains the title of the score
-+    machine.succeed('pdfgrep "Untitled score" "/root/Untitled score.pdf"')
-+    machine.copy_from_vm("/root/Untitled score.pdf")
-   '';
- })
+Closed without merging.

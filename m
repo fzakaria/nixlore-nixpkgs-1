@@ -1,17 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "matthias-Q" <matthias-Q@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torch: allow lazy loading libnvrtc
-Date: Tue, 28 May 2024 21:48:15 +0000
-Message-ID: <297590.c2136163586@nixpkgs.nixlore.dev>
-In-Reply-To: <297590@nixpkgs.nixlore.dev>
-References: <297590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add: bdt (boring data tool)
+Date: Wed, 29 May 2024 10:40:54 +0000
+Message-ID: <297786.c2137102827@nixpkgs.nixlore.dev>
+In-Reply-To: <297786@nixpkgs.nixlore.dev>
+References: <297786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297590#issuecomment-2136163586
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297786#issuecomment-2137102827
+X-GitHub-Login: matthias-Q
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I saw your fix mentioned in another thread which seems like a good temporary solution. Is it not acceptable to patch it like that at this moment?
-
-Yes and you're welcome to go ahead and implement it!
+@SuperSandro2000 I rebased/squashed and edited commit messages. Hopefully they are now according to the contribution guidelines. Sorry for the hassle.

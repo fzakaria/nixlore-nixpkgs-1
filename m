@@ -1,35 +1,15 @@
-From: "Hunkarada" <Hunkarada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unity3d misses vulkan-loader lib
-Date: Wed, 29 May 2024 19:54:31 +0000
-Message-ID: <315708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] evcc: 0.126.3 -> 0.126.4
+Date: Wed, 29 May 2024 19:54:39 +0000
+Message-ID: <315706.c2138159367@nixpkgs.nixlore.dev>
+In-Reply-To: <315706@nixpkgs.nixlore.dev>
+References: <315706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315708
-X-GitHub-Login: Hunkarada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315706#issuecomment-2138159367
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When I wanted to use unity3d (untiyhub package) with vulkan rendering api, it throw error about unsupported device, and unity used opengl 4.5 for rendering. After adding
- `unityhub.override {
- extraPkgs = pkgs: [pkgs.vulkan-loader]; }`
-to my system package list, everything works as intended.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install unityhub
-2. create new project with hdrp support
-3. see error about unsupported api
-4. change player settings to use vulkan instead of opengl
-5. nothing changes
-6. add vulkan-loader as extraPkgs
-7. everything works as intended
-
-### Expected behavior
-Vulkan api should work in unityhub
-
-PS: Currently, I don't know, needs unity3d any other vulkan-related packages for creating games or not. Needs testing.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/315708
+@ofborg test evcc

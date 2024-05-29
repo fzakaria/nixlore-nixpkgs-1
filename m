@@ -1,21 +1,24 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nlohmann_json` not included in include directories when generating `compile_commands.json`
-Date: Wed, 29 May 2024 14:12:19 +0000
-Message-ID: <315641.c2137519755@nixpkgs.nixlore.dev>
-In-Reply-To: <315641@nixpkgs.nixlore.dev>
-References: <315641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushell: 0.93.0 -> 0.94.0
+Date: Wed, 29 May 2024 14:15:59 +0000
+Message-ID: <315618.c2137528124@nixpkgs.nixlore.dev>
+In-Reply-To: <315618@nixpkgs.nixlore.dev>
+References: <315618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315641#issuecomment-2137519755
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315618#issuecomment-2137528124
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's a bit hard to tell who the maintainer/s of the package is as none is listed in the source
+Result of `nixpkgs-review pr 315618` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Indeed, that should be fixed.
+  6 packages failed to build:
 
-Especially since `nix` itself depends on it:
-
-https://github.com/NixOS/nix/blob/5786e1ae7c300b3c7434e7df99b41f180dc42e37/src/nix/main.cc#L24
+- nushell
+- nushellFull
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.query
+- tests.writers.simple.nu

@@ -1,19 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-keyring: support cross compilation
-Date: Wed, 29 May 2024 04:14:28 +0000
-Message-ID: <311773.r2084227156@nixpkgs.nixlore.dev>
-In-Reply-To: <311773@nixpkgs.nixlore.dev>
-References: <311773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 29 May 2024 07:11:13 +0000
+Message-ID: <311836.r2084489323@nixpkgs.nixlore.dev>
+In-Reply-To: <311836@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311773#pullrequestreview-2084227156
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#pullrequestreview-2084489323
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds for me.
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

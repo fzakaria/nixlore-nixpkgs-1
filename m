@@ -1,19 +1,23 @@
-From: "jonas-w" <jonas-w@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris-unwrapped: 0.5.16 -> 0.5.17
-Date: Wed, 29 May 2024 07:02:06 +0000
-Message-ID: <314682.r2084471695@nixpkgs.nixlore.dev>
-In-Reply-To: <314682@nixpkgs.nixlore.dev>
-References: <314682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiremock: 3.5.4 -> 3.6.0
+Date: Wed, 29 May 2024 07:57:37 +0000
+Message-ID: <314831.r2084605479@nixpkgs.nixlore.dev>
+In-Reply-To: <314831@nixpkgs.nixlore.dev>
+References: <314831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314682#pullrequestreview-2084471695
-X-GitHub-Login: jonas-w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314831#pullrequestreview-2084605479
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built on x86_64, and confirmed that it fixed the issue https://github.com/lutris/lutris/issues/5282
+Result of `nixpkgs-review pr 314831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: jonas-w <jonas-w@users.noreply.github.com>
+  1 package built:
+
+- wiremock
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

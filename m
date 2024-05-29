@@ -1,31 +1,37 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] turbovnc.tests: Fix negative test failing due to string grep
-Date: Wed, 29 May 2024 03:23:44 +0000
-Message-ID: <315499.patch.1be779cf3c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] turbovnc.tests: Fix passwordless test VM root login
+Date: Wed, 29 May 2024 03:23:45 +0000
+Message-ID: <315499.patch.1f77a3c14be9@nixpkgs.nixlore.dev>
 In-Reply-To: <315499@nixpkgs.nixlore.dev>
 References: <315499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315499/commits/1be779cf3c62c85798b3a89cb7a7609649671353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315499/commits/1f77a3c14be992021d02c4bfe9578ea93e8c0003
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/turbovnc-headless-server.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/turbovnc-headless-server.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/tests/turbovnc-headless-server.nix b/nixos/tests/turbovnc-headless-server.nix
-index a155f9f907b2..0bbed231cebd 100644
+index 0bbed231cebd..44c4dcbc4fc8 100644
 --- a/nixos/tests/turbovnc-headless-server.nix
 +++ b/nixos/tests/turbovnc-headless-server.nix
-@@ -124,7 +124,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-         machine.wait_until_succeeds("test -f /tmp/glxgears-should-fail.stderr")
-         wait_until_terminated_or_succeeds(
-             termination_check_shell_command="pidof glxgears",
--            success_check_shell_command="grep 'libGL error: failed to load driver: swrast' /tmp/glxgears-should-fail.stderr",
-+            success_check_shell_command="grep 'MESA-LOADER: failed to open swrast' /tmp/glxgears-should-fail.stderr",
-             get_detail_message_fn=lambda: "Contents of /tmp/glxgears-should-fail.stderr:\n"
-             + machine.succeed("cat /tmp/glxgears-should-fail.stderr"),
-         )
+@@ -26,9 +26,13 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     # So that we can ssh into the VM, see e.g.
+     # http://blog.patapon.info/nixos-local-vm/#accessing-the-vm-with-ssh
+     services.openssh.enable = true;
+-    services.openssh.settings.PermitRootLogin = "yes";
+     users.extraUsers.root.password = "";
++    users.extraUsers.root.hashedPasswordFile = null; # avoids ambiguity warning during eval (`test-instrumentation.nix` sets it)
+     users.mutableUsers = false;
++    # The following have to all be set to allow an empty SSH login password.
++    services.openssh.settings.PermitRootLogin = "yes";
++    services.openssh.settings.PermitEmptyPasswords = "yes";
++    security.pam.services.sshd.allowNullPassword = true; # the default `UsePam yes` makes this necessary
+   };
+ 
+   testScript = ''

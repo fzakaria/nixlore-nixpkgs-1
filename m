@@ -1,15 +1,20 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdf: init at 0-unstable-2024-05-29
-Date: Wed, 29 May 2024 13:49:10 +0000
-Message-ID: <315575.c2137464646@nixpkgs.nixlore.dev>
-In-Reply-To: <315575@nixpkgs.nixlore.dev>
-References: <315575@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.05]_gitea,nixos/gitea:_add_Sup?= =?utf-8?q?erSandro2000_as_maintainer,_remove_inactive=E2=80=A6?=
+Date: Wed, 29 May 2024 13:49:29 +0000
+Message-ID: <315640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315575#issuecomment-2137464646
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315640
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's probably worth making an issue on upstream to add a license
+Bot-based backport to `release-24.05`, triggered by a label in #315189.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315640
+base-commit: ba4cdca40c8967d240278833daa10ae4ef61ac9b

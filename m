@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wiremock: 3.5.4 -> 3.6.0
-Date: Wed, 29 May 2024 07:58:37 +0000
-Message-ID: <314831.merged.1716969517@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 07:58:38 +0000
+Message-ID: <314831.c2136783123@nixpkgs.nixlore.dev>
 In-Reply-To: <314831@nixpkgs.nixlore.dev>
 References: <314831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314831#issuecomment-2136783123
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91460dce8691736f1a4c84e23b1038e0e506e799.
+Merge completed

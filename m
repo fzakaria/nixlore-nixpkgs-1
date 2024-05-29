@@ -1,12 +1,12 @@
 From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jemalloc: fix linking against libc++ with lld
-Date: Wed, 29 May 2024 01:41:15 +0000
-Message-ID: <315251.rc1618063510@nixpkgs.nixlore.dev>
-In-Reply-To: <315251.patch.6d9f4caa6505@nixpkgs.nixlore.dev>
-References: <315251@nixpkgs.nixlore.dev> <315251.patch.6d9f4caa6505@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 01:47:22 +0000
+Message-ID: <315251.rc1618066732@nixpkgs.nixlore.dev>
+In-Reply-To: <315251.rc1618063510@nixpkgs.nixlore.dev>
+References: <315251@nixpkgs.nixlore.dev> <315251.rc1618063510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315251#discussion_r1618063510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315251#discussion_r1618066732
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,27 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +  checkFlags = lib.optional (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") "LDFLAGS=-lc++";
 > +
 
-so this is not restricted to LLVM17+ as it is an issue for all LLVMs nor does it seem to  be related to lld. the condition doesn't seem correct as it should be something like `libcxx.isLLVM` i think. but i think the underlying issue is that libjemalloc.so is not linking to `libc++.so`.
-
-when built with gcc toolchain, there is a c++ lib linked in but this is not the case with pkgsLLVM
-
-eg:
+on x64 darwin it seems to link to libc++ fine.
 ```console
 $ nix-build -A jemalloc
 [...]
-$ patchelf --print-needed result/lib/libjemalloc.so
-libm.so.6
-libstdc++.so.6
-libgcc_s.so.1
-libpthread.so.0
-libc.so.6
-$ nix-build --expr 'with import ./. {}; pkgsLLVM.jemalloc.overrideAttrs { doCheck = false; }'
-[...]
-$ patchelf --print-needed result/lib/libjemalloc.so
-libm.so.6
-libunwind.so.1
-libpthread.so.0
-libc.so.6
+$ otool -L result/lib/libjemalloc.dylib
+result/lib/libjemalloc.dylib:
+        /nix/store/h4fzlgr53fngqx2dk7j5xwzvc5jc3hdm-jemalloc-5.3.0/lib/libjemalloc.2.dylib (compatibility version 0.0.0, current version 0.0.0)
+        /nix/store/2yjr5xx0qn1cd72lc3l1mw8k90fg5lxs-libcxx-16.0.6/lib/libc++.1.0.dylib (compatibility version 1.0.0, current version 1.0.0)
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1238.60.2)
 ```
-
-so libjemalloc.so when built with pkgsLLVM is not adding `libc++.so`, but one can look at the undefined symbols, `nm -u result/lib/libjemalloc.so` and see that there are undefined symbols that are defined in `libc++.so`. so while checkFlags works, it seems something is off with the build. as noted before, adding `LDFLAGS=-lc++` conditionally to configureFlags would work it is curious why it is not added in the first place.

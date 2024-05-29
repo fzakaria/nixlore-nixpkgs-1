@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.esper: 3.2 -> 3.3
-Date: Wed, 29 May 2024 02:53:22 +0000
-Message-ID: <315492.patch.8e93919f88dc@nixpkgs.nixlore.dev>
-In-Reply-To: <315492@nixpkgs.nixlore.dev>
-References: <315492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azote: init at 1.12.9
+Date: Wed, 29 May 2024 02:54:31 +0000
+Message-ID: <315453.rc1618114911@nixpkgs.nixlore.dev>
+In-Reply-To: <315453.rc1618081015@nixpkgs.nixlore.dev>
+References: <315453@nixpkgs.nixlore.dev> <315453.rc1618081015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315492/commits/8e93919f88dc890bf9d6c4c018e19c0c515458bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315453#discussion_r1618114911
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/esper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/az/azote/package.nix b/pkgs/by-name/az/azote/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    gtk3
+> +    libappindicator-gtk3
+> +  ];
+> +
+> +  prePatch =
+> +    # FIXME: not replacing full lines due to escaping issues
 
-diff --git a/pkgs/development/python-modules/esper/default.nix b/pkgs/development/python-modules/esper/default.nix
-index f07667238231..eefabc28e4a0 100644
---- a/pkgs/development/python-modules/esper/default.nix
-+++ b/pkgs/development/python-modules/esper/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "esper";
--  version = "3.2";
-+  version = "3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "benmoran56";
-     repo = "esper";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oH3POxrQPge9BZHG5Y/n9/sWjiCA19mqpoCZfPM6BzA=";
-+    hash = "sha256-DZAF2B40ulSn2MQadklT32Svcm1j0e/hIxrxISO07TI=";
-   };
- 
-   build-system = [ flit-core ];
+It was a line containing something like `xxx.zzz "foo \"bar\" baz"` and I can't get --replace-fail to match it

@@ -1,17 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "multivac61" <multivac61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] ginkgo: 2.18.0 -> 2.19.0
-Date: Wed, 29 May 2024 14:04:57 +0000
-Message-ID: <315625.r2085528147@nixpkgs.nixlore.dev>
-In-Reply-To: <315625@nixpkgs.nixlore.dev>
-References: <315625@nixpkgs.nixlore.dev>
+Subject: Re: `nlohmann_json` not included in include directories when generating `compile_commands.json`
+Date: Wed, 29 May 2024 14:05:42 +0000
+Message-ID: <315641.c2137504045@nixpkgs.nixlore.dev>
+In-Reply-To: <315641@nixpkgs.nixlore.dev>
+References: <315641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315625#pullrequestreview-2085528147
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315641#issuecomment-2137504045
+X-GitHub-Login: multivac61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+It's a bit hard to tell who the maintainer/s of the package is as none is listed in the source: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/libraries/nlohmann_json/default.nix

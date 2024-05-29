@@ -1,21 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v8: 9.7.106.18 -> 12.5.227.9
-Date: Wed, 29 May 2024 14:24:34 +0000
-Message-ID: <314404.c2137548399@nixpkgs.nixlore.dev>
-In-Reply-To: <314404@nixpkgs.nixlore.dev>
-References: <314404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicle: init services
+Date: Wed, 29 May 2024 18:15:24 +0000
+Message-ID: <314440.rc1619298738@nixpkgs.nixlore.dev>
+In-Reply-To: <314440.rc1618493064@nixpkgs.nixlore.dev>
+References: <314440@nixpkgs.nixlore.dev> <314440.rc1618493064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314404#issuecomment-2137548399
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#discussion_r1619298738
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`plv8` is going to be annoying:
-* it requires some adjustments to take some v8 changes into account. From an initial look that does not seem too big but this is probably not the kind of patch we want to have to maintain...
-* it looks like there are some naming conflicts between v8 and Postgres < 16
-* upstream is unlikely to upgrade soon, they build/vendor v8 via [`v8-cmake`](https://github.com/bnoordhuis/v8-cmake) which is still using v8 11
-* we do not have a nixpkgs maintainer for the `plv8` package anymore :cry:
+> diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +        privateKeyFile = pkgs.writeText "id_ed25519" ''
+> +          -----BEGIN OPENSSH PRIVATE KEY-----
+> +          b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
+> +          QyNTUxOQAAACCk95gwwCfu2ezgoPOHsATixXUqvm7k2mfNx6t3lBf71gAAAJDAzemhwM3p
+> +          oQAAAAtzc2gtZWQyNTUxOQAAACCk95gwwCfu2ezgoPOHsATixXUqvm7k2mfNx6t3lBf71g
+> +          AAAECMhq3OzhskoKMnQ6nMExCcRIxchCHX75shzdy0qfJcUaT3mDDAJ+7Z7OCg84ewBOLF
+> +          dSq+buTaZ83Hq3eUF/vWAAAAB3JhZGljbGUBAgMEBQY=
+> +          -----END OPENSSH PRIVATE KEY-----
 
-The only viable way I see is to provide a `v8_11` based on [the vendored version of Node 20](https://github.com/nodejs/node/tree/v20.14.0/deps/v8) in order to get the recent security fixes. Hopefully it is close enough to what `plv8` expects and does not require too many build adjustments from the current `v8`.
+you're right, I hesitated to use `ssh-keys.nix` for no good reason.

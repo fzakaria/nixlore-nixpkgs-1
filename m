@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sabnzbd: 4.3.1 -> 4.3.2
-Date: Wed, 29 May 2024 15:00:32 +0000
-Message-ID: <315657.patch.b6517002af55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sabctools: 8.1.0 -> 8.2.0
+Date: Wed, 29 May 2024 15:00:33 +0000
+Message-ID: <315657.patch.85764d93886c@nixpkgs.nixlore.dev>
 In-Reply-To: <315657@nixpkgs.nixlore.dev>
 References: <315657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315657/commits/b6517002af55bcc9ca2fbe04ab29ad84498a3d51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315657/commits/85764d93886cd31a717746ae205fccc14c816db8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/sabnzbd/sabnzbd/blob/8a42abd1e78b0c29081a4d717c5b457f7bb3a473/requirements.txt#L4C12-L4C17
 ---
- pkgs/by-name/sa/sabnzbd/package.nix | 4 ++--
+ pkgs/development/python-modules/sabctools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sa/sabnzbd/package.nix b/pkgs/by-name/sa/sabnzbd/package.nix
-index 99a8e66514f6..5eac94f6aa6e 100644
---- a/pkgs/by-name/sa/sabnzbd/package.nix
-+++ b/pkgs/by-name/sa/sabnzbd/package.nix
-@@ -48,14 +48,14 @@ let
-   ]);
-   path = lib.makeBinPath [ coreutils par2cmdline-turbo unrar unzip p7zip util-linux ];
- in stdenv.mkDerivation rec {
--  version = "4.3.1";
-+  version = "4.3.2";
-   pname = "sabnzbd";
+diff --git a/pkgs/development/python-modules/sabctools/default.nix b/pkgs/development/python-modules/sabctools/default.nix
+index 05812deb884d..b41c3c18a799 100644
+--- a/pkgs/development/python-modules/sabctools/default.nix
++++ b/pkgs/development/python-modules/sabctools/default.nix
+@@ -7,12 +7,12 @@
+ }:
+ buildPythonPackage rec {
+   pname = "sabctools";
+-  version = "8.1.0"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
++  version = "8.2.0"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-OlACGAYP4nMZZAVJduzj0AGTzSwM+lE7+H2xgmQVSWg=";
-+    sha256 = "sha256-EJf5yTyGbWqS9qaCWdxnJqaSFzVu3h5N3CGGzAEsBtI=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-PYfbmR9wT3SHT+oFyQF2F13g7FgdvY/l9p0D65c/+RU=";
++    hash = "sha256-dOMNZoKWQxHJt6yHiNKVtpnYvLJkK8nktOm+djsSTcM=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [ setuptools ];

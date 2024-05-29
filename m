@@ -1,31 +1,33 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] doc/meta: mention how Hydra and other tools don't run passthru.tests
-Date: Wed, 29 May 2024 12:38:53 +0000
-Message-ID: <315616.patch.2093ef28d941@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] doc/meta: small link target shortenning
+Date: Wed, 29 May 2024 12:38:54 +0000
+Message-ID: <315616.patch.f4e7ce7719ef@nixpkgs.nixlore.dev>
 In-Reply-To: <315616@nixpkgs.nixlore.dev>
 References: <315616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315616/commits/2093ef28d9410f274af967c44f7386a6749ae89e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315616/commits/f4e7ce7719ef657ee9de9fb23e750c44e46989df
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Shorten the path from the link to the to actual content about
+passthru.tests - the content was moved into pkgs/README.md .
 ---
- doc/stdenv/meta.chapter.md | 2 ++
- 1 file changed, 2 insertions(+)
+ doc/stdenv/meta.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index 575d3368326d..da0546a4367a 100644
+index da0546a4367a..c47c4be87d5d 100644
 --- a/doc/stdenv/meta.chapter.md
 +++ b/doc/stdenv/meta.chapter.md
-@@ -125,6 +125,8 @@ $ cd path/to/nixpkgs
- $ nix-build -A your-package.tests
- ```
+@@ -137,7 +137,7 @@ Prefer `passthru.tests` for tests that are introduced in nixpkgs because:
+ * we can run `passthru.tests` independently
+ * `installCheckPhase` adds overhead to each build
  
-+Note that Hydra and [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) don't build these derivations by default, and that ([`@ofborg`](https://github.com/NixOS/ofborg)) only builds them when evaluating PRs for that particular package (or when manually instructed).
-+
- #### Package tests {#var-meta-tests-packages}
+-For more on how to write and run package tests, see [](#sec-package-tests).
++For more on how to write and run package tests, see [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests).
  
- Tests that are part of the source package are often executed in the `installCheckPhase`.
+ #### NixOS tests {#var-meta-tests-nixos}
+ 

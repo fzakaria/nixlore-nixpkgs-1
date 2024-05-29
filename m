@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "JZL" <JZL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sabctools: 8.1.0 -> 8.2.3
-Date: Wed, 29 May 2024 16:12:29 +0000
-Message-ID: <312768.c2137789024@nixpkgs.nixlore.dev>
-In-Reply-To: <312768@nixpkgs.nixlore.dev>
-References: <312768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html2text: 1.3.2a -> 2.2.3
+Date: Wed, 29 May 2024 17:44:08 +0000
+Message-ID: <312788.c2137948302@nixpkgs.nixlore.dev>
+In-Reply-To: <312788@nixpkgs.nixlore.dev>
+References: <312788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312768#issuecomment-2137789024
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312788#issuecomment-2137948302
+X-GitHub-Login: JZL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This must match what sabnzbd expects, so cannot be bumped independently.
+I apologize for the mistake and the delay - done
+
+Thanks

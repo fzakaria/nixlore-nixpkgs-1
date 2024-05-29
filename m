@@ -1,17 +1,17 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
-Date: Wed, 29 May 2024 13:54:22 +0000
-Message-ID: <313497.c2137476936@nixpkgs.nixlore.dev>
-In-Reply-To: <313497@nixpkgs.nixlore.dev>
-References: <313497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-electron: fix darwin build
+Date: Wed, 29 May 2024 14:04:58 +0000
+Message-ID: <313493.c2137501906@nixpkgs.nixlore.dev>
+In-Reply-To: <313493@nixpkgs.nixlore.dev>
+References: <313493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#issuecomment-2137476936
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313493#issuecomment-2137501906
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added flake support in this commit https://github.com/azuwis/nixpkgs/commit/1bd0fb37624cc63976e8421a7d2102807f15b366, feel free to merge it into this PR.
+I did my testing on a [MacOS Ventura virtual machine](https://github.com/MatthewCroughan/NixThePlanet), the GUI seemed to work properly, I could join calls, though the VM doesn't pass through audio for some reason, so I cannot say if the audio works or not.
 
-Or should I open another PR?
+![image](https://github.com/NixOS/nixpkgs/assets/62384384/6ef973d2-959c-4350-aa12-2ac6a23076bd)

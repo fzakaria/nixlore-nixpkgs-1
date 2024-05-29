@@ -1,99 +1,70 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos-artwork.wallpapers.{gear,moonscape,recursive,waterfall,watersplash}: init at 2022-04-19
-Date: Wed, 29 May 2024 13:43:36 +0000
-Message-ID: <315638.patch.0be46595fbb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos-artwork.wallpapers.binary-{black,blue,red,white}: init at 2024-02-15
+Date: Wed, 29 May 2024 13:43:37 +0000
+Message-ID: <315638.patch.272b46a1f74a@nixpkgs.nixlore.dev>
 In-Reply-To: <315638@nixpkgs.nixlore.dev>
 References: <315638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315638/commits/0be46595fbb16f667082fb9a999dc18b1e528cfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315638/commits/272b46a1f74a9a69b0513662da273c7d160a1ec7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6ae8972a5f4ee9d0aa63318767ffa61c9b15b40)
+(cherry picked from commit 8fbd83c8a1dd3ec020bde979765ec8f3dddf860c)
 ---
- pkgs/data/misc/nixos-artwork/wallpapers.nix | 50 +++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ pkgs/data/misc/nixos-artwork/wallpapers.nix | 40 +++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
 diff --git a/pkgs/data/misc/nixos-artwork/wallpapers.nix b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-index 19f85ea9eea1..4ef8b187d42d 100644
+index 4ef8b187d42d..45d84e7c56f7 100644
 --- a/pkgs/data/misc/nixos-artwork/wallpapers.nix
 +++ b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-@@ -80,6 +80,16 @@ rec {
-     license = lib.licenses.cc-by-sa-40;
-   };
+@@ -70,6 +70,46 @@ in
  
-+  gear = mkNixBackground {
-+    name = "gear-2022-04-19";
-+    description = "3D wallpaper for Nix";
+ rec {
+ 
++  binary-black = mkNixBackground {
++    name = "binary-black-2024-02-15";
++    description = "Black binary wallpaper for Nix";
 +    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/bcdd2770f5f4839fddc9b503e68db2bc3a87ca4d/wallpapers/nix-wallpaper-gear.png";
-+      hash = "sha256-2sT6b49/iClTs9QuUvpmZ5gcIeXI9kebs5IqgQN1RL8=";
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/8957e93c95867faafec7f9988cedddd6837859fa/wallpapers/nix-wallpaper-binary-black.png";
++      hash = "sha256-mhSh0wz2ntH/kri3PF5ZrFykjjdQLhmlIlDDGFQIYWw=";
 +    };
 +    license = lib.licenses.cc-by-sa-40;
 +  };
 +
-   gnome-dark = simple-dark-gray-bottom;
- 
-   gradient-grey = mkNixBackground {
-@@ -92,6 +102,16 @@ rec {
-     # license not clarified
-   };
- 
-+  moonscape = mkNixBackground {
-+    name = "moonscape-2022-04-19";
-+    description = "3D wallpaper for Nix";
++  binary-blue = mkNixBackground {
++    name = "binary-blue-2024-02-15";
++    description = "Blue binary wallpaper for Nix";
 +    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/bcdd2770f5f4839fddc9b503e68db2bc3a87ca4d/wallpapers/nix-wallpaper-moonscape.png";
-+      hash = "sha256-AR3W8avHzQLxMNLfD/A1efyZH+vAdTLKllEhJwBl0xc=";
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/8957e93c95867faafec7f9988cedddd6837859fa/wallpapers/nix-wallpaper-binary-blue.png";
++      hash = "sha256-oVIRSgool/CsduGingDr0FuJJIkGtfQHXYn0JBI2eho=";
 +    };
 +    license = lib.licenses.cc-by-sa-40;
 +  };
 +
-   mosaic-blue = mkNixBackground {
-     name = "mosaic-blue-2016-02-19";
-     description = "Mosaic blue background for Nix";
-@@ -142,6 +162,16 @@ rec {
-     license = lib.licenses.cc-by-sa-40;
-   };
- 
-+  recursive = mkNixBackground {
-+    name = "recursive-2022-04-19";
-+    description = "3D wallpaper for Nix";
++  binary-red = mkNixBackground {
++    name = "binary-red-2024-02-15";
++    description = "Red binary wallpaper for Nix";
 +    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/bcdd2770f5f4839fddc9b503e68db2bc3a87ca4d/wallpapers/nix-wallpaper-recursive.png";
-+      hash = "sha256-YvFrlysNGMwJ7eMFOoz0KI8AjoPN3ao+AVOgnVZzkFE=";
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/8957e93c95867faafec7f9988cedddd6837859fa/wallpapers/nix-wallpaper-binary-red.png";
++      hash = "sha256-18UvtroyuAnluJ3EoLJWJAwN8T83s/ImPtsr5QTqvAA=";
 +    };
 +    license = lib.licenses.cc-by-sa-40;
 +  };
 +
-   simple-blue = mkNixBackground {
-     name = "simple-blue-2016-02-19";
-     description = "Simple blue background for Nix";
-@@ -222,4 +252,24 @@ rec {
-     license = lib.licenses.cc0;
-   };
- 
-+  waterfall = mkNixBackground {
-+    name = "waterfall-2022-04-19";
-+    description = "3D wallpaper for Nix";
++  binary-white = mkNixBackground {
++    name = "binary-white-2024-02-15";
++    description = "White binary wallpaper for Nix";
 +    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/bcdd2770f5f4839fddc9b503e68db2bc3a87ca4d/wallpapers/nix-wallpaper-waterfall.png";
-+      hash = "sha256-ULFNUZPU9khDG6rtkMskLe5sYpUcrJVvcFvEkpvXjMM=";
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/8957e93c95867faafec7f9988cedddd6837859fa/wallpapers/nix-wallpaper-binary-white.png";
++      hash = "sha256-imj+OmuhTNxRtE54715wWQUA7pe1f32+q3qi2V37i8U=";
 +    };
 +    license = lib.licenses.cc-by-sa-40;
 +  };
 +
-+  watersplash = mkNixBackground {
-+    name = "watersplash-2022-04-19";
-+    description = "3D wallpaper for Nix";
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/bcdd2770f5f4839fddc9b503e68db2bc3a87ca4d/wallpapers/nix-wallpaper-watersplash.png";
-+      hash = "sha256-6Gdjzq3hTvUH7GeZmZnf+aOQruFxReUNEryAvJSgycQ=";
-+    };
-+    license = lib.licenses.cc-by-sa-40;
-+  };
-+
- }
+   dracula = mkNixBackground {
+     name = "dracula-2020-07-02";
+     description = "Nix background based on the Dracula color palette";

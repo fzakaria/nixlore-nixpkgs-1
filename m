@@ -1,17 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: fix linking against libc++ with lld
-Date: Wed, 29 May 2024 18:54:38 +0000
-Message-ID: <315251.c2138063441@nixpkgs.nixlore.dev>
-In-Reply-To: <315251@nixpkgs.nixlore.dev>
-References: <315251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] android-studio-full: init
+Date: Wed, 29 May 2024 20:20:12 +0000
+Message-ID: <315233.r2086353280@nixpkgs.nixlore.dev>
+In-Reply-To: <315233@nixpkgs.nixlore.dev>
+References: <315233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315251#issuecomment-2138063441
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315233#pullrequestreview-2086353280
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
 
-It looks like ofborg eval compared against `master` as base branch instead of `staging` and miscalculated (this also seems to be the reason for code-owner pings)
+Reviewed-by: alapshin <alapshin@users.noreply.github.com>

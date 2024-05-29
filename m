@@ -1,19 +1,16 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badlion-client: 3.15.0 -> 4.3.0
-Date: Wed, 29 May 2024 09:10:42 +0000
-Message-ID: <315505.c2136926200@nixpkgs.nixlore.dev>
-In-Reply-To: <315505@nixpkgs.nixlore.dev>
-References: <315505@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-firmware:_45.0_=E2=86=92_46.0?=
+Date: Wed, 29 May 2024 09:10:55 +0000
+Message-ID: <315431.c2136926645@nixpkgs.nixlore.dev>
+In-Reply-To: <315431@nixpkgs.nixlore.dev>
+References: <315431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315505#issuecomment-2136926200
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315431#issuecomment-2136926645
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, could be because it is not the latest release available. I’ve just grabbed the last one from the wayback machine, perhaps it needs a little push to archive the current release.
-
-You can save pages on https://web.archive.org/save .
-
-Try this one: https://web.archive.org/web/20240529090437/https://client-updates-cdn77.badlion.net/BadlionClient
+Successfully created backport PR for `release-24.05`:
+- #315564

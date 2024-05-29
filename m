@@ -1,48 +1,102 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanopb: Fix self-inclusive src
-Date: Wed, 29 May 2024 17:37:51 +0000
-Message-ID: <315684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanopb: Fix self-inclusive src
+Date: Wed, 29 May 2024 17:37:52 +0000
+Message-ID: <315684.patch.892f87e2147b@nixpkgs.nixlore.dev>
+In-Reply-To: <315684@nixpkgs.nixlore.dev>
+References: <315684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315684/commits/892f87e2147b0d44471c78b00fbfd1c211d17fc6
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Fixes issue described in #301014
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../nanopb/test-message-with-annotations/default.nix   |  7 +++++--
+ .../nanopb/test-message-with-options/default.nix       | 10 ++++++++--
+ .../libraries/nanopb/test-simple-proto2/default.nix    |  7 +++++--
+ .../libraries/nanopb/test-simple-proto3/default.nix    |  8 +++++---
+ 4 files changed, 23 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315684
-base-commit: d3117698716d6accc1a267af3943ffdb8dd75ff4
+diff --git a/pkgs/development/libraries/nanopb/test-message-with-annotations/default.nix b/pkgs/development/libraries/nanopb/test-message-with-annotations/default.nix
+index 9eca4dbb9368..c2ffe6135fbb 100644
+--- a/pkgs/development/libraries/nanopb/test-message-with-annotations/default.nix
++++ b/pkgs/development/libraries/nanopb/test-message-with-annotations/default.nix
+@@ -1,9 +1,12 @@
+-{ stdenv, protobuf, nanopb }:
++{ lib, stdenv, protobuf, nanopb }:
+ 
+ stdenv.mkDerivation {
+   name = "nanopb-test-message-with-annotations";
+   meta.timeout = 60;
+-  src = ./.;
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [ ./withannotations.proto ];
++  };
+ 
+   # protoc requires any .proto file to be compiled to reside within it's
+   # proto_path. By default the current directory is automatically added to the
+diff --git a/pkgs/development/libraries/nanopb/test-message-with-options/default.nix b/pkgs/development/libraries/nanopb/test-message-with-options/default.nix
+index 0030158df91b..f6bf28f3b645 100644
+--- a/pkgs/development/libraries/nanopb/test-message-with-options/default.nix
++++ b/pkgs/development/libraries/nanopb/test-message-with-options/default.nix
+@@ -1,9 +1,15 @@
+-{ stdenv, protobuf, nanopb }:
++{ lib, stdenv, protobuf, nanopb }:
+ 
+ stdenv.mkDerivation {
+   name = "nanopb-test-message-with-options";
+   meta.timeout = 60;
+-  src = ./.;
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [
++      ./withoptions.proto
++      ./withoptions.options
++    ];
++  };
+ 
+   # protoc requires any .proto file to be compiled to reside within it's
+   # proto_path. By default the current directory is automatically added to the
+diff --git a/pkgs/development/libraries/nanopb/test-simple-proto2/default.nix b/pkgs/development/libraries/nanopb/test-simple-proto2/default.nix
+index d1d3e1a855a7..f8cd35cbf397 100644
+--- a/pkgs/development/libraries/nanopb/test-simple-proto2/default.nix
++++ b/pkgs/development/libraries/nanopb/test-simple-proto2/default.nix
+@@ -1,9 +1,12 @@
+-{ stdenv, protobuf, nanopb }:
++{ lib, stdenv, protobuf, nanopb }:
+ 
+ stdenv.mkDerivation {
+   name = "nanopb-test-simple-proto2";
+   meta.timeout = 60;
+-  src = ./.;
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [ ./simple.proto ];
++  };
+ 
+   # protoc requires any .proto file to be compiled to reside within it's
+   # proto_path. By default the current directory is automatically added to the
+diff --git a/pkgs/development/libraries/nanopb/test-simple-proto3/default.nix b/pkgs/development/libraries/nanopb/test-simple-proto3/default.nix
+index 71507054458f..d92698d21ece 100644
+--- a/pkgs/development/libraries/nanopb/test-simple-proto3/default.nix
++++ b/pkgs/development/libraries/nanopb/test-simple-proto3/default.nix
+@@ -1,10 +1,12 @@
+-{ stdenv, protobuf, nanopb }:
++{ lib, stdenv, protobuf, nanopb }:
+ 
+ stdenv.mkDerivation {
+   name = "nanopb-test-simple-proto3";
+   meta.timeout = 60;
+-  src = ./.;
+-
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [ ./simple.proto ];
++  };
+   # protoc requires any .proto file to be compiled to reside within it's
+   # proto_path. By default the current directory is automatically added to the
+   # proto_path. I tried using --proto_path ${./.} ${./simple.proto} and it did

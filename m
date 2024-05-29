@@ -1,53 +1,77 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boxfs: add missing includes to fix clang build
-Date: Wed, 29 May 2024 10:07:44 +0000
-Message-ID: <315583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boxfs: add missing includes to fix clang build
+Date: Wed, 29 May 2024 10:07:45 +0000
+Message-ID: <315583.patch.fd29e43fcbc5@nixpkgs.nixlore.dev>
+In-Reply-To: <315583@nixpkgs.nixlore.dev>
+References: <315583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315583/commits/fd29e43fcbc5ab51c8c27ac84260228911d8f508
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*needs backport release-24.05 tag*
-## Description of changes
-
-add ctype.h and libxml/parser.h to fix clang build
-
-https://hydra.nixos.org/build/260126224/nixlog/1/tail
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/boxfs/default.nix             |  5 ++++-
+ .../filesystems/boxfs/libapp-include-ctype.diff      | 11 +++++++++++
+ .../filesystems/boxfs/work-around-API-borkage.patch  | 12 ++++++++++--
+ 3 files changed, 25 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/tools/filesystems/boxfs/libapp-include-ctype.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315583
-base-commit: ac82a513e55582291805d6f09d35b6d8b60637a1
+diff --git a/pkgs/tools/filesystems/boxfs/default.nix b/pkgs/tools/filesystems/boxfs/default.nix
+index ef611afd5d09..04106ee68b31 100644
+--- a/pkgs/tools/filesystems/boxfs/default.nix
++++ b/pkgs/tools/filesystems/boxfs/default.nix
+@@ -32,7 +32,10 @@ in stdenv.mkDerivation {
+     cp -a --no-preserve=mode ${libapp} libapp
+     cp -a --no-preserve=mode ${libjson} libjson
+   '';
+-  patches = [ ./work-around-API-borkage.patch ];
++  patches = [
++    ./work-around-API-borkage.patch
++    ./libapp-include-ctype.diff
++  ];
+ 
+   buildInputs = [ curl fuse libxml2 ];
+   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/tools/filesystems/boxfs/libapp-include-ctype.diff b/pkgs/tools/filesystems/boxfs/libapp-include-ctype.diff
+new file mode 100644
+index 000000000000..ab0492165e86
+--- /dev/null
++++ b/pkgs/tools/filesystems/boxfs/libapp-include-ctype.diff
+@@ -0,0 +1,11 @@
++diff --git a/libapp/libapp/app.c b/libapp/libapp/app.c
++index 0188795..f9f1cfa 100644
++--- a/libapp/libapp/app.c
+++++ b/libapp/libapp/app.c
++@@ -1,5 +1,6 @@
++ #include "app.h"
++ 
+++#include <ctype.h>
++ #include <stdlib.h>
++ #include <string.h>
++ #include <libgen.h>
+diff --git a/pkgs/tools/filesystems/boxfs/work-around-API-borkage.patch b/pkgs/tools/filesystems/boxfs/work-around-API-borkage.patch
+index b74e7f324665..a473111e7aa5 100644
+--- a/pkgs/tools/filesystems/boxfs/work-around-API-borkage.patch
++++ b/pkgs/tools/filesystems/boxfs/work-around-API-borkage.patch
+@@ -1,8 +1,16 @@
+ diff --git a/boxapi.c b/boxapi.c
+-index 4964273..1a32e0d 100644
++index 4964273..e4b7404 100644
+ --- a/boxapi.c
+ +++ b/boxapi.c
+-@@ -38,8 +38,8 @@
++@@ -29,6 +29,7 @@
++ #include <curl/curl.h>
++ 
++ #include <libxml/hash.h>
+++#include <libxml/parser.h>
++ 
++ #include <libapp/app.h>
++ /* Building blocks for OpenBox api endpoints
++@@ -38,8 +39,8 @@
+  //    AUTH
+  #define API_KEY_VAL "f9ss11y2w0hg5r04jsidxlhk4pil28cf"
+  #define API_SECRET  "r3ZHAIhsOL2FoHjgERI9xf74W5skIM0w"

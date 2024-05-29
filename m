@@ -1,29 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: fix linking against libc++ with lld
-Date: Wed, 29 May 2024 02:00:09 +0000
-Message-ID: <315251.rc1618076367@nixpkgs.nixlore.dev>
-In-Reply-To: <315251.rc1618063510@nixpkgs.nixlore.dev>
-References: <315251@nixpkgs.nixlore.dev> <315251.rc1618063510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: fix evaluation failure when `fonts.packages` contains path
+Date: Wed, 29 May 2024 02:02:33 +0000
+Message-ID: <315149.r2084118504@nixpkgs.nixlore.dev>
+In-Reply-To: <315149@nixpkgs.nixlore.dev>
+References: <315149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315251#discussion_r1618076367
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315149#pullrequestreview-2084118504
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-> @@ -49,9 +49,12 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  # Tries to link test binaries binaries dynamically and fails
-> +  # static: Tries to link test binaries binaries dynamically and fails
-> +  # llvm: Tries linking with an undefined symbol and fails.
->    doCheck = !stdenv.hostPlatform.isStatic;
->  
-> +  checkFlags = lib.optional (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") "LDFLAGS=-lc++";
-> +
+Approved.
 
-> the condition doesn't seem correct as it should be something like `libcxx.isLLVM` i think.
+Eh okay, though not great, still a good solution suitable for backport
 
-Strange, `libcxx.isLLVM` and `pkgsLLVM.libcxx.isLLVM` are true. I think the check was fine before but without the version check.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

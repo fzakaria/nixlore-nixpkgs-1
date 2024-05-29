@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Hobr" <Hobr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: update to 19.0.0-unstable-2024-06-12
-Date: Wed, 29 May 2024 01:54:58 +0000
-Message-ID: <304141.c2136376881@nixpkgs.nixlore.dev>
-In-Reply-To: <304141@nixpkgs.nixlore.dev>
-References: <304141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> feature_11
+Date: Wed, 29 May 2024 08:43:09 +0000
+Message-ID: <304476.c2136870377@nixpkgs.nixlore.dev>
+In-Reply-To: <304476@nixpkgs.nixlore.dev>
+References: <304476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304141#issuecomment-2136376881
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#issuecomment-2136870377
+X-GitHub-Login: Hobr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build llvmPackages_git.clang
+Because the software's MacOS IME input function depends on wxWidgets's private objects, so now it will also build wxWidgets for linking the obj in Darwin.

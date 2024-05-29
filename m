@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sherlock: 0-unstable-2024-05-22 -> 0-unstable-2024-05-29
-Date: Wed, 29 May 2024 15:39:39 +0000
-Message-ID: <315665.patch.0d9bf2ceb136@nixpkgs.nixlore.dev>
-In-Reply-To: <315665@nixpkgs.nixlore.dev>
-References: <315665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] webex: 43.11.0.28947 -> 44.5.0.29672
+Date: Wed, 29 May 2024 15:40:32 +0000
+Message-ID: <315666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315665/commits/0d9bf2ceb136725ecaa277983546b7ead1638648
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315666
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sherlock/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #315430.
 
-diff --git a/pkgs/tools/security/sherlock/default.nix b/pkgs/tools/security/sherlock/default.nix
-index 17cb861024dc..21797990f553 100644
---- a/pkgs/tools/security/sherlock/default.nix
-+++ b/pkgs/tools/security/sherlock/default.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sherlock";
--  version = "0-unstable-2024-05-22";
-+  version = "0-unstable-2024-05-29";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "sherlock-project";
-     repo = "sherlock";
--    rev = "ab5fcbb90f592ea97239ceab5e8ca3a8d3f7f08b";
--    hash = "sha256-F793Co7CdpNrMFM7SHy/hrmzPKo5hiSHF3BqGtjmJbc=";
-+    rev = "d42dadfc45b0eb1f509587f2babe455a094da604";
-+    hash = "sha256-SLQxqPHfPgu7WpyVSvm/sqJfPjPoevMJq/BWND2Pspk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315666
+base-commit: b10cf81fac346b5179dd9d02c00769eb7f34edd7

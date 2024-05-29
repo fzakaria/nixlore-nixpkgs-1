@@ -1,15 +1,23 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utterly-nord-plasma: switch to kdePackages to support flexible Qt/KF version (especially Qt6)
-Date: Wed, 29 May 2024 17:54:44 +0000
-Message-ID: <315351.merged.1717005284@nixpkgs.nixlore.dev>
-In-Reply-To: <315351@nixpkgs.nixlore.dev>
-References: <315351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: Add additional check dependencies
+Date: Wed, 29 May 2024 17:59:57 +0000
+Message-ID: <315543.rc1619281528@nixpkgs.nixlore.dev>
+In-Reply-To: <315543.rc1618471414@nixpkgs.nixlore.dev>
+References: <315543@nixpkgs.nixlore.dev> <315543.rc1618471414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315351
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315543#discussion_r1619281528
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea4716583179bd1de724a158c1c68ba1041b1bca.
+> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+> @@ -93,6 +95,11 @@ python3.pkgs.buildPythonApplication rec {
+>      OpenAL
+>      OpenGL
+>      openldap
+> +  ] ++ lib.optionals (stdenv.cc.isClang && !stdenv.isDarwin) [
+> +    # https://github.com/mesonbuild/meson/blob/bd3f1b2/test%20cases/common/184%20openmp/meson.build
+
+done

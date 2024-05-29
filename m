@@ -1,51 +1,20 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: bitwarden-cli (aarch64-darwin)
-Date: Wed, 29 May 2024 15:40:43 +0000
-Message-ID: <315667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] webex: 43.11.0.28947 -> 44.5.0.29672
+Date: Wed, 29 May 2024 15:41:00 +0000
+Message-ID: <315668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315667
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315668
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Bot-based backport to `release-24.05`, triggered by a label in #315430.
 
-```console
-$ nix build github:nixos/nixpkgs#bitwarden-cli --print-build-logs
-```
-
-### Build log
-
-https://gist.github.com/n8henrie/45020d467d57f3283bbe7b9ea57b1d13
-
-### Notify maintainers
-
-@dotlambda
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.5.0, macOS 14.5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.4`
- - channels(n8henrie): `""`
- - channels(root): `""`
- - nixpkgs: `/nix/store/x44yrfrlx00rsbab7lqc5f71qwjazb56-source`
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/315667
+GitHub: https://github.com/NixOS/nixpkgs/pull/315668
+base-commit: b27a2e0874280b18d6fe8b4f081102172fa67cd0

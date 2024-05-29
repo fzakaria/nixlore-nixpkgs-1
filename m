@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dopamine: init at 3.0.0-preview.26
-Date: Wed, 29 May 2024 00:44:33 +0000
-Message-ID: <315465.c2136322284@nixpkgs.nixlore.dev>
-In-Reply-To: <315465@nixpkgs.nixlore.dev>
-References: <315465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.107.0 -> 1.108.0
+Date: Wed, 29 May 2024 00:44:34 +0000
+Message-ID: <315469.c2136322290@nixpkgs.nixlore.dev>
+In-Reply-To: <315469@nixpkgs.nixlore.dev>
+References: <315469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315465#issuecomment-2136322284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315469#issuecomment-2136322290
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

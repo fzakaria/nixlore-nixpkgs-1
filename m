@@ -1,32 +1,37 @@
-From: "Break Yang" <BreakDS@gmail.com>
+From: "Hate9" <Hate9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/torch/bin.nix
-Date: Wed, 29 May 2024 18:43:14 +0000
-Message-ID: <315694.patch.1aaf139d422f@nixpkgs.nixlore.dev>
-In-Reply-To: <315694@nixpkgs.nixlore.dev>
-References: <315694@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_Cantata_CDrummond_=E2=86=92_fork?=
+Date: Wed, 29 May 2024 18:45:10 +0000
+Message-ID: <315695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315694/commits/1aaf139d422f6b457dbff923f8c4db2e31db4616
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315695
+X-GitHub-Login: Hate9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Someone <else@someonex.net>
----
- pkgs/development/python-modules/torch/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Package name: cantata
+- Latest released version: git 45bac9e
+- Current version on the unstable channel: 2.5.0
+- Current version on the stable/release channel: 2.5.0
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
-index d19660b2717f..aab040499f9d 100644
---- a/pkgs/development/python-modules/torch/bin.nix
-+++ b/pkgs/development/python-modules/torch/bin.nix
-@@ -101,7 +101,7 @@ buildPythonPackage {
-   #
-   # This is a quick hack to add `libnvrtc` to the runpath so that torch can find
-   # it when it is needed at runtime.
--  extraRunpaths = [ "${lib.getLib cudaPackages.cuda_nvrtc}/lib" ];
-+  extraRunpaths = lib.optionals stdenv.hostPlatform.isLinux [ "${lib.getLib cudaPackages.cuda_nvrtc}/lib" ];
-   postPhases = lib.optionals stdenv.isLinux [ "postPatchelfPhase" ];
-   postPatchelfPhase = ''
-     while IFS= read -r -d $'\0' elf ; do
+**Notify maintainers**
+@peterhoeg
+
+**Context:**
+The CDrummond upstream has been archived and received no updates for about 3 years. [Fenuks' fork](https://github.com/fenuks/cantata) is still receiving updates. Alternatively, you could instead switch to (or add) [Nullobsi's fork](https://github.com/nullobsi/cantata), which is updated to use qt6, and is also actively being updated.
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315695

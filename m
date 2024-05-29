@@ -1,21 +1,21 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/radicle: init services
-Date: Wed, 29 May 2024 09:45:25 +0000
-Message-ID: <314440.c2136996085@nixpkgs.nixlore.dev>
-In-Reply-To: <314440@nixpkgs.nixlore.dev>
-References: <314440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: 2.25.0 -> 2.25.1
+Date: Wed, 29 May 2024 10:15:09 +0000
+Message-ID: <314489.c2137057057@nixpkgs.nixlore.dev>
+In-Reply-To: <314489@nixpkgs.nixlore.dev>
+References: <314489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2136996085
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314489#issuecomment-2137057057
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my module, I implemented a check to catch invalid configuration in `settings`. Any particular reason not to have this?
+@imincik Ah, thank you. I opened https://github.com/NixOS/nixpkgs/pull/315582 to fix the invocation issue.
 
-https://github.com/radicle-nix/radicle-nix/blob/9c1adbb7d85d12df6236e006c12ac089cb18341b/os/module/services/radicle.nix#L34-L48
+> Also, there is a mistake in `update.sh` script.
+> 
+> [This condition](https://github.com/NixOS/nixpkgs/blob/1a3083329d464245d1187849a32a49bb9d52559c/pkgs/servers/geospatial/geoserver/update.sh#L17) will terminate the script before extensions could be updated.
 
-Here with a more obviously useless key:
-
-https://github.com/radicle-nix/radicle-nix/blob/9c1adbb7d85d12df6236e006c12ac089cb18341b/hm/module/programs/radicle.nix#L45-L59
+I think this is correct as is. It will either update both (server+exts) or none.

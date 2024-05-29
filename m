@@ -1,80 +1,46 @@
-From: "Cameron Dart" <8763518+SkamDart@users.noreply.github.com>
+From: "MarchCraft" <MarchCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bulk-downloader-for-reddit: init at 2.6.2
-Date: Wed, 29 May 2024 21:24:17 +0000
-Message-ID: <315727.patch.5a3d6799dc85@nixpkgs.nixlore.dev>
-In-Reply-To: <315727@nixpkgs.nixlore.dev>
-References: <315727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wlinhibit: init
+Date: Wed, 29 May 2024 21:25:24 +0000
+Message-ID: <315728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315727/commits/5a3d6799dc851ddb65f1abb1fbd8275d9b62ea47
-X-GitHub-Login: SkamDart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315728
+X-GitHub-Login: MarchCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bu/bulk-downloader-for-reddit/package.nix | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/bu/bulk-downloader-for-reddit/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/bu/bulk-downloader-for-reddit/package.nix b/pkgs/by-name/bu/bulk-downloader-for-reddit/package.nix
-new file mode 100644
-index 000000000000..c2d7eba049a0
---- /dev/null
-+++ b/pkgs/by-name/bu/bulk-downloader-for-reddit/package.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "bulk-downloader-for-reddit";
-+  version = "2.6.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "aliparlakci";
-+    repo = "bulk-downloader-for-reddit";
-+    rev = "v${version}";
-+    hash = "sha256-nmjULsp4xufbAEKlWjbXWTnmv1WfdLJJher2oyr+x0Y=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    python3.pkgs.setuptools
-+    python3.pkgs.wheel
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    appdirs
-+    beautifulsoup4
-+    click
-+    dict2xml
-+    praw
-+    pyyaml
-+    requests
-+    yt-dlp
-+  ];
-+
-+  passthru.optional-dependencies = with python3.pkgs; {
-+    dev = [
-+      black
-+      flake8-pyproject
-+      isort
-+      pre-commit
-+      pytest
-+      tox
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "bdfr" ];
-+
-+  meta = {
-+    description = "Downloads and archives content from reddit";
-+    homepage = "https://github.com/aliparlakci/bulk-downloader-for-reddit/";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ skamdart ];
-+    mainProgram = "bdfr";
-+  };
-+}
+wlinhibit is an extremely simple program to prevent your wayland compositor from going idle.
+if it runs idle inhibit is active, if not not. its that simple.
+https://github.com/0x5a4/wlinhibit
+
+
+## Things done
+
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315728
+base-commit: 4b767327607ca25b0a5edfb760a579fb925e192b

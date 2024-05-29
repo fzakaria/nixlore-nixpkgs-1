@@ -1,40 +1,50 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos-artwork.wallpapers.gradient-grey: init at 2018-10-20
-Date: Wed, 29 May 2024 13:43:34 +0000
-Message-ID: <315638.patch.77423ffbc3f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos-artwork.wallpapers.nineish-solarized-dark,nixos-artwork.wallpapers.nineish-solarized-light: init at 2021-07-20
+Date: Wed, 29 May 2024 13:43:35 +0000
+Message-ID: <315638.patch.3bfcb467d31c@nixpkgs.nixlore.dev>
 In-Reply-To: <315638@nixpkgs.nixlore.dev>
 References: <315638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315638/commits/77423ffbc3f37a495bf0be0b237027ed8f396f82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315638/commits/3bfcb467d31c2f22834fe2db4e776d8f92f31c70
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2daa66fdee75d48887c65b64d2c29cc0d1f0ff2e)
+(cherry picked from commit 5968598e5f2938fb5b3c7cfcec419ade47d59611)
 ---
- pkgs/data/misc/nixos-artwork/wallpapers.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/data/misc/nixos-artwork/wallpapers.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/data/misc/nixos-artwork/wallpapers.nix b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-index 67a12fc0c43e..d220867b439a 100644
+index d220867b439a..19f85ea9eea1 100644
 --- a/pkgs/data/misc/nixos-artwork/wallpapers.nix
 +++ b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-@@ -82,6 +82,16 @@ rec {
+@@ -122,6 +122,26 @@ rec {
+     license = lib.licenses.cc-by-sa-40;
+   };
  
-   gnome-dark = simple-dark-gray-bottom;
- 
-+  gradient-grey = mkNixBackground {
-+    name = "gradient-grey-2018-10-20";
-+    description = "Simple grey gradient background for NixOS";
++  nineish-solarized-dark = mkNixBackground {
++    name = "nineish-dark-gray-2021-07-20";
++    description = "Solarized dark Nix background inspired by simpler times";
 +    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/3f7695afe75239720a32d6c38df7c9888b5ed581/wallpapers/NixOS-Gradient-grey.png";
-+      hash = "sha256-Tf4Xruf608hpl7YwL4Mq9l9egBOCN+W4KFKnqrgosLE=";
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/f99638d8d1a11d97a99ff7e0e1e7df58c28643ff/wallpapers/nix-wallpaper-nineish-solarized-dark.png";
++      hash = "sha256-ZBrk9izKvsY4Hzsr7YovocCbkRVgUN9i/y1B5IzOOKo=";
 +    };
-+    # license not clarified
++    license = lib.licenses.cc-by-sa-40;
 +  };
 +
-   mosaic-blue = mkNixBackground {
-     name = "mosaic-blue-2016-02-19";
-     description = "Mosaic blue background for Nix";
++  nineish-solarized-light = mkNixBackground {
++    name = "nineish-dark-light-2021-07-20";
++    description = "Solarized light Nix background inspired by simpler times";
++    src = fetchurl {
++      url = "https://raw.githubusercontent.com/NixOS/nixos-artwork/f99638d8d1a11d97a99ff7e0e1e7df58c28643ff/wallpapers/nix-wallpaper-nineish-solarized-light.png";
++      hash = "sha256-gb5s5ePdw7kuIL3SI8VVhOcLcHu0cHMJJ623vg1kz40=";
++    };
++    license = lib.licenses.cc-by-sa-40;
++  };
++
+   simple-blue = mkNixBackground {
+     name = "simple-blue-2016-02-19";
+     description = "Simple blue background for Nix";

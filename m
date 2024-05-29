@@ -1,12 +1,12 @@
 From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] azote: init at 1.12.9
-Date: Wed, 29 May 2024 02:56:22 +0000
-Message-ID: <315453.rc1618116029@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 02:58:50 +0000
+Message-ID: <315453.rc1618117408@nixpkgs.nixlore.dev>
 In-Reply-To: <315453.rc1618081015@nixpkgs.nixlore.dev>
 References: <315453@nixpkgs.nixlore.dev> <315453.rc1618081015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315453#discussion_r1618116029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315453#discussion_r1618117408
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  prePatch =
 > +    # FIXME: not replacing full lines due to escaping issues
 
-https://github.com/nwg-piotr/azote/blob/master/azote%2Fmain.py#L474-L474
+Should I use a patch file instead?

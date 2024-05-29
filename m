@@ -1,62 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Superfluous use of `finalAttrs.{pname,version}` introducing overriding traps
-Date: Wed, 29 May 2024 08:58:31 +0000
-Message-ID: <310373.c2136901017@nixpkgs.nixlore.dev>
-In-Reply-To: <310373@nixpkgs.nixlore.dev>
-References: <310373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] root: 6.30.06 -> 6.32.00
+Date: Wed, 29 May 2024 11:06:49 +0000
+Message-ID: <310309.c2137147368@nixpkgs.nixlore.dev>
+In-Reply-To: <310309@nixpkgs.nixlore.dev>
+References: <310309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310373#issuecomment-2136901017
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310309#issuecomment-2137147368
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be interested in some kind of function based src attribute.
+Result of `nixpkgs-review pr 310309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Something like this:
+  3 packages failed to build:
 
-```nix
-stdenv.mkDerivation {
-  pname = "foo";
-  version = "1.2.3";
+- hepmc3
+- python311Packages.hepmc3
+- python312Packages.hepmc3
 
-  srcHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  5 packages built:
 
-  srcFor = { version, hash, ... }: fetchFromGitHub {
-    owner = "foobar";
-    repo = "foo";
-    rev = "refs/tags/${version}";
-    inherit hash;
-  };
-};
-```
-
-```nix
-stdenv.mkDerivation {
-  pname = "foo";
-  version = "1.2.3";
-
-  srcRev = "f853c074c86ce58df79fab3cfb80ae69133a31e1";
-  srcHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-
-  srcFor = { rev, hash, ... }: fetchFromGitHub {
-    owner = "foobar";
-    repo = "foo";
-    inherit rev hash;
-  };
-};
-```
-
-Where `mkDerivation` will assign `src` like this:
-
-```nix
-  src = attrs.src or srcFor = {
-    inherit (finalAttrs) version;
-    inherit (stdenv) system;
-    rev = finalAttrs.srcRev or null;
-    hash = finalAttrs.srcHash;
-  };
-```
-
-A bigger shortcoming of this would be that it only works for derivations that need a single source.
+- ns-3
+- root
+- root.debug
+- xfitter
+- yoda-with-root

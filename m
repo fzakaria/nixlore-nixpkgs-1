@@ -1,15 +1,27 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add "/run/opengl-driver" to jellyfin runtimeDeps
-Date: Wed, 29 May 2024 02:55:11 +0000
-Message-ID: <315415.c2136424669@nixpkgs.nixlore.dev>
-In-Reply-To: <315415@nixpkgs.nixlore.dev>
-References: <315415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azote: init at 1.12.9
+Date: Wed, 29 May 2024 02:56:22 +0000
+Message-ID: <315453.rc1618116029@nixpkgs.nixlore.dev>
+In-Reply-To: <315453.rc1618081015@nixpkgs.nixlore.dev>
+References: <315453@nixpkgs.nixlore.dev> <315453.rc1618081015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315415#issuecomment-2136424669
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315453#discussion_r1618116029
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree the override is annoying. But the purpose is to make sure people who know what they need, can do the override, while being 100% sure we don't break people on older hardware. This is mostly my inexperience with intel gpu drivers and dispatch, so I'm sorry I don't know for sure.
+> diff --git a/pkgs/by-name/az/azote/package.nix b/pkgs/by-name/az/azote/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    gtk3
+> +    libappindicator-gtk3
+> +  ];
+> +
+> +  prePatch =
+> +    # FIXME: not replacing full lines due to escaping issues
+
+https://github.com/nwg-piotr/azote/blob/master/azote%2Fmain.py#L474-L474

@@ -1,16 +1,15 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: use `Type=notify`
-Date: Wed, 29 May 2024 17:41:37 +0000
-Message-ID: <315533.c2137944278@nixpkgs.nixlore.dev>
-In-Reply-To: <315533@nixpkgs.nixlore.dev>
-References: <315533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utterly-nord-plasma: switch to kdePackages to support flexible Qt/KF version (especially Qt6)
+Date: Wed, 29 May 2024 17:54:44 +0000
+Message-ID: <315351.merged.1717005284@nixpkgs.nixlore.dev>
+In-Reply-To: <315351@nixpkgs.nixlore.dev>
+References: <315351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315533#issuecomment-2137944278
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315351
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this PR will not reach 24.05 without backports anyway I don't think it is a good idea to mix these two PRs.
-Also I don't have that much experience on how the nextcloud release process for nixpkgs works, but if it really would be easier that way I can try.
+Merged into master as ea4716583179bd1de724a158c1c68ba1041b1bca.

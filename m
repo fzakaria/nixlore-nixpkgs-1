@@ -1,40 +1,22 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbcl: configuration check: GC requires threads
-Date: Wed, 29 May 2024 16:32:46 +0000
-Message-ID: <315675.patch.636e5933e5ac@nixpkgs.nixlore.dev>
-In-Reply-To: <315675@nixpkgs.nixlore.dev>
-References: <315675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] Revert "[24.05] Revert "nixos/steam: add option fontPackages"", backport #315149
+Date: Wed, 29 May 2024 16:39:08 +0000
+Message-ID: <315674.rc1619189345@nixpkgs.nixlore.dev>
+In-Reply-To: <315674.patch.eb7b193537fb@nixpkgs.nixlore.dev>
+References: <315674@nixpkgs.nixlore.dev> <315674.patch.eb7b193537fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315675/commits/636e5933e5ac6114d0f58d236728a041f0a50e4c
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315674#discussion_r1619189345
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceforge.net/p/sbcl/mailman/message/58776519/
----
- pkgs/development/compilers/sbcl/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -172,6 +185,8 @@ in {
+>        };
+>      };
+>  
+> +    programs.steam.extraPackages = cfg.fontPackages;
 
-diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index 75ead6184aa8..a6b679b05a1a 100644
---- a/pkgs/development/compilers/sbcl/default.nix
-+++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -7,7 +7,7 @@
-   # to get rid of ${glibc} dependency.
- , purgeNixReferences ? false
- , coreCompression ? true
--, markRegionGC ? true
-+, markRegionGC ? threadSupport
- , version
-   # Set this to a lisp binary to use a custom bootstrap lisp compiler for SBCL.
-   # Leave as null to use the default.  This is useful for local development of
-@@ -157,6 +157,7 @@ stdenv.mkDerivation (self: rec {
-   '';
- 
-   enableFeatures = with lib;
-+    assert assertMsg (markRegionGC -> threadSupport) "SBCL mark region GC requires thread support";
-     optional threadSupport "sb-thread" ++
-     optional linkableRuntime "sb-linkable-runtime" ++
-     optional coreCompression "sb-core-compression" ++
+Isn't this a breaking change?

@@ -1,17 +1,19 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Vilsol" <Vilsol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dynamodb-local: 2.4.0 -> 2.5.0
-Date: Wed, 29 May 2024 14:30:03 +0000
-Message-ID: <315621.r2085600250@nixpkgs.nixlore.dev>
-In-Reply-To: <315621@nixpkgs.nixlore.dev>
-References: <315621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/coolercontrol: Use user-preferred nvidia package
+Date: Wed, 29 May 2024 14:30:35 +0000
+Message-ID: <315627.c2137562808@nixpkgs.nixlore.dev>
+In-Reply-To: <315627@nixpkgs.nixlore.dev>
+References: <315627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315621#pullrequestreview-2085600250
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315627#issuecomment-2137562808
+X-GitHub-Login: Vilsol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Indeed I do get the same errors when opening `nvidia-settings`, but the issue you linked doesn't seem to be relevant to that.
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+However, opening `nvidia-settings` logs it about 10 times and then stops. `coolercontrold` logs it every time it tries to change the fan speed. But I guess that is out of scope for this PR, so...
+
+LGTM

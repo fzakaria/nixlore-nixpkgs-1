@@ -1,15 +1,15 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add zstd compression support for llvm 15 and above
-Date: Sat, 18 May 2024 11:18:19 +0000
-Message-ID: <274166.closed.1716031099@nixpkgs.nixlore.dev>
-In-Reply-To: <274166@nixpkgs.nixlore.dev>
-References: <274166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frr: adapt to frr-9
+Date: Wed, 29 May 2024 08:19:27 +0000
+Message-ID: <274425.c2136823177@nixpkgs.nixlore.dev>
+In-Reply-To: <274425@nixpkgs.nixlore.dev>
+References: <274425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274166
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274425#issuecomment-2136823177
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think #274286 is somehow a security issue (configured static routes getting ignored without much noise), so it would be great this PR could be finally reviewed and merged. :grin:

@@ -1,44 +1,46 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.phind.phind: init 0.22.2
-Date: Wed, 29 May 2024 17:41:01 +0000
-Message-ID: <315686.patch.b0394aa5718a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.xdebug.php-debug: init at 1.34.0
+Date: Wed, 29 May 2024 17:41:02 +0000
+Message-ID: <315686.patch.24e8d20aaf99@nixpkgs.nixlore.dev>
 In-Reply-To: <315686@nixpkgs.nixlore.dev>
 References: <315686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315686/commits/b0394aa5718a6f087c98015f3469491240afe1ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315686/commits/24e8d20aaf99ee363ea5165018473ecebfc27209
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix         | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5f3bb150e643..7c8718018cd1 100644
+index 7c8718018cd1..ab38449dcd5d 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3294,6 +3294,21 @@ let
+@@ -4748,6 +4748,23 @@ let
          };
        };
  
-+      phind.phind = buildVscodeMarketplaceExtension {
++      xdebug.php-debug = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "phind";
-+          publisher = "phind";
-+          version = "0.22.2";
-+          hash = "sha256-nN/7IVa4WaA5V39CHx0nrvWBmBNtISvAINTQzk02x1w=";
++          name = "php-debug";
++          publisher = "xdebug";
++          version = "1.34.0";
++          hash = "sha256-WAcXWCMmvuw7nkfGcOgmK+s+Nw6XpvNR4POXD85E/So=";
 +        };
 +        meta = {
-+          description = "Using Phind AI service to provide answers based on the code context";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=phind.phind";
-+          license = lib.licenses.unfree;
++          description = "PHP Debug Adapter";
++          license = lib.licenses.mit;
++          homepage = "https://github.com/xdebug/vscode-php-debug";
++          changelog = "https://github.com/xdebug/vscode-php-debug/blob/main/CHANGELOG.md";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=xdebug.php-debug";
 +          maintainers = [ lib.maintainers.onny ];
 +        };
 +      };
 +
-       phoenixframework.phoenix = buildVscodeMarketplaceExtension {
+       xyz.local-history = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "phoenix";
+           name = "local-history";

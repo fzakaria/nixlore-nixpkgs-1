@@ -1,12 +1,12 @@
 From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ringfairy: init at 0.1.2-unstable-2024-05-11
-Date: Wed, 29 May 2024 13:53:46 +0000
-Message-ID: <315199.rc1618934096@nixpkgs.nixlore.dev>
-In-Reply-To: <315199.patch.c24ce99dbec9@nixpkgs.nixlore.dev>
-References: <315199@nixpkgs.nixlore.dev> <315199.patch.c24ce99dbec9@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 13:55:53 +0000
+Message-ID: <315199.rc1618937923@nixpkgs.nixlore.dev>
+In-Reply-To: <315199.rc1618934096@nixpkgs.nixlore.dev>
+References: <315199@nixpkgs.nixlore.dev> <315199.rc1618934096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315199#discussion_r1618934096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315199#discussion_r1618937923
 X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "ringfairy";
 > +  version = "unstable-2024-05-11";
 
-```suggestion
-  version = "0-unstable-2024-05-11";
-```
+It has some tagged releases but they're all marked `-alpha` so idk if those should be used or 0-

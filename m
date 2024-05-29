@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckstation: 0.1-6292 -> 0.1-6658
-Date: Wed, 29 May 2024 20:53:59 +0000
-Message-ID: <309064.rc1619462557@nixpkgs.nixlore.dev>
-In-Reply-To: <309064.rc1591114048@nixpkgs.nixlore.dev>
-References: <309064@nixpkgs.nixlore.dev> <309064.rc1591114048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-brother-dcpt310: init at 1.0.1
+Date: Wed, 29 May 2024 21:07:16 +0000
+Message-ID: <309096.rc1619477937@nixpkgs.nixlore.dev>
+In-Reply-To: <309096.rc1607335994@nixpkgs.nixlore.dev>
+References: <309096@nixpkgs.nixlore.dev> <309096.rc1607335994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309064#discussion_r1619462557
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309096#discussion_r1619477937
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/duckstation/package.nix b/pkgs/by-name/du/duckstation/package.nix
-> @@ -1,35 +1,42 @@
+> diff --git a/pkgs/by-name/cu/cups-brother-dcpt310/package.nix b/pkgs/by-name/cu/cups-brother-dcpt310/package.nix
+> @@ -0,0 +1,117 @@
 > [...]
-> +  stdenv,
-> +  substituteAll,
-> +  vulkan-loader,
-> +  wayland,
->  }:
-> -
-> +let
-> +  inherit (qt6)
+> +    rm "$out/opt/brother/Printers/dcpt310/cupswrapper/cupswrapperdcpt310"
+> +
+> +    mkdir -p "$out/lib/cups/filter" "$out/share/cups/model"
+> +
+> +    ln -s "$out/opt/brother/Printers/dcpt310/cupswrapper/brother_lpdwrapper_dcpt310" \
+> +      "$out/lib/cups/filter/brother_lpdwrapper_dcpt310"
+> +    ln -s "$out/opt/brother/Printers/dcpt310/cupswrapper/brother_dcpt310_printer_en.ppd" \
+> +      "$out/share/cups/model/brother_dcpt310_printer_en.ppd"
 
-Closing as solved.
+Yup, that's what I mean.

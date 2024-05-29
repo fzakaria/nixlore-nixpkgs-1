@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lomiri.*: Make buildable while waiting for GLib fix
-Date: Wed, 29 May 2024 06:44:09 +0000
-Message-ID: <315117.c2136655097@nixpkgs.nixlore.dev>
-In-Reply-To: <315117@nixpkgs.nixlore.dev>
-References: <315117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] android-studio-full: init
+Date: Wed, 29 May 2024 07:08:30 +0000
+Message-ID: <315233.c2136690809@nixpkgs.nixlore.dev>
+In-Reply-To: <315233@nixpkgs.nixlore.dev>
+References: <315233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315117#issuecomment-2136655097
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315233#issuecomment-2136690809
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315535
+Agree, this looks great. Looking forward to getting it merged

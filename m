@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-05-28
-Date: Wed, 29 May 2024 08:40:49 +0000
-Message-ID: <315304.r2084716632@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 08:41:01 +0000
+Message-ID: <315304.merged.1716972061@nixpkgs.nixlore.dev>
 In-Reply-To: <315304@nixpkgs.nixlore.dev>
 References: <315304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315304#pullrequestreview-2084716632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315304
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 04f9c64cf02c6ce40acde423cfb1b7d0693b21fa.

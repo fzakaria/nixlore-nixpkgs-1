@@ -1,26 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "gcleroux" <gcleroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] hareHook: init
-Date: Wed, 29 May 2024 09:41:55 +0000
-Message-ID: <295155.r2084886165@nixpkgs.nixlore.dev>
-In-Reply-To: <295155@nixpkgs.nixlore.dev>
-References: <295155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazecor: add wayland support
+Date: Wed, 29 May 2024 17:45:57 +0000
+Message-ID: <295447.rc1619265996@nixpkgs.nixlore.dev>
+In-Reply-To: <295447.rc1615264287@nixpkgs.nixlore.dev>
+References: <295447@nixpkgs.nixlore.dev> <295447.rc1615264287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155#pullrequestreview-2084886165
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295447#discussion_r1619265996
+X-GitHub-Login: gcleroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
+> @@ -35,14 +38,18 @@ appimageTools.wrapAppImage rec {
+>    # to allow non-root modifications to the keyboards.
+>  
+>    extraInstallCommands = ''
+> -    install -m 444 -D ${src}/Bazecor.desktop -t $out/share/applications
+> -    substituteInPlace $out/share/applications/Bazecor.desktop \
+> -      --replace 'Exec=Bazecor' 'Exec=bazecor'
+> +    source "${makeWrapper}/nix-support/setup-hook"
 
-LGTM
+I could be wrong, but iirc I don't think there's a nativeBuildInputs with appimageTools. 
 
-@nixos/nixos-release-managers #303285: 
-we want to backport this to 24.05 before release. This is technically a breaking change since `hareHook` is now to be used instead of `hare` when building hare packages, but the hare ecosystem is still quite small, and backporting will massively reduce maintenance burden. I defer the backport decision to you, can you give us the go-ahead? 
-
-The non-breaking change alternative is to wrap `${hare}/bin/hare`, which this PR tries to avoid
-
-_(since i find `@`ing teams to rarely work: @wegank @Mic92)_
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+If it's not available, we would need to rework the PR completely to use `mkDerivation` instead and it would make more sense to use apimageTools imo.

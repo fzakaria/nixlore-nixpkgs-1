@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphw00f: 1.1.15 -> 1.1.16
-Date: Wed, 29 May 2024 19:28:14 +0000
-Message-ID: <315704.patch.520a48b20f11@nixpkgs.nixlore.dev>
-In-Reply-To: <315704@nixpkgs.nixlore.dev>
-References: <315704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: update and release packages by official release channels
+Date: Wed, 29 May 2024 19:29:33 +0000
+Message-ID: <315599.rc1619378450@nixpkgs.nixlore.dev>
+In-Reply-To: <315599.patch.b9d3fadcce9a@nixpkgs.nixlore.dev>
+References: <315599@nixpkgs.nixlore.dev> <315599.patch.b9d3fadcce9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315704/commits/520a48b20f11921c043d0577154c82d81cd43196
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315599#discussion_r1619378450
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/graphw00f/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
+> @@ -1,79 +1,35 @@
+> [...]
+> +
+> +  rke2_1_29 = common ((import ./1_29/versions.nix) // {
+> +    updateScript = [ ./update-script.sh "v1.29" ];
+> +  }) extraArgs;
+> +
+> +  rke2_1_30 = common ((import ./1_30/versions.nix) // {
+> +    updateScript = [ ./update-script.sh "v1.30" ];
+> +  }) extraArgs;
 
-diff --git a/pkgs/tools/security/graphw00f/default.nix b/pkgs/tools/security/graphw00f/default.nix
-index 9edcf7c1f939..711b2f5b2116 100644
---- a/pkgs/tools/security/graphw00f/default.nix
-+++ b/pkgs/tools/security/graphw00f/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "graphw00f";
--  version = "1.1.15";
-+  version = "1.1.16";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "dolevf";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-wAymwT2PRyX7m/yh6BAa8YNkH7pE69bKHKZ15phuUJo=";
-+    hash = "sha256-amyW+k6eXc4pyRLgrEXfOmMtReZvS8zDDBy+FSY6wHA=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Typically we only keep at most 3 versions of everything

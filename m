@@ -1,37 +1,19 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: sourcehut: fix some binary paths
-Date: Wed, 29 May 2024 16:23:51 +0000
-Message-ID: <314917.c2137810786@nixpkgs.nixlore.dev>
-In-Reply-To: <314917@nixpkgs.nixlore.dev>
-References: <314917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unused occurence of fetchFromGitHub argument
+Date: Wed, 29 May 2024 16:24:52 +0000
+Message-ID: <314910.r2085881664@nixpkgs.nixlore.dev>
+In-Reply-To: <314910@nixpkgs.nixlore.dev>
+References: <314910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314917#issuecomment-2137810786
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314910#pullrequestreview-2085881664
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is quite curious indeed. Do you happen to have any sample of the corrupted files? I wonder what the imports have been overwritten with, and what has triggered the issue in the first place...
+Approved.
 
-Basically, any Python script got their first **two** lines overwritten with a nix-specific shebang line and `sys.argv[0]` setting.
-I first noticed it with with [gitsrht-periodic](https://git.sr.ht/~sircmpwn/git.sr.ht/tree/master/item/gitsrht-periodic), as that service would fail pretty fast and loudly.
+After this gets merged, it should probably be added to `.git-blame-ignore-revs`, ty for noticing and fixing this :D
 
-Luckily, I still had that derivation in the nix store of my git box!
-
-So for `gitsrht-periodic`, it looked like this:
-```python
-#!/nix/store/46vbvisyrds919mkhp0r81bhc55xm9qp-python3-3.11.8-env/bin/python3.11
-import sys;import site;import functools;sys.argv[0] = '/nix/store/p19mjplyiwb5mwcbmh8gs9b4i8xrlv8i-python3.11-gitsrht-0.85.9/bin/gitsrht-periodic';functools.reduce(lambda k, p: site.addsitedir(p, k), ['/nix/store/p19mjplyiwb5mwcbmh8gs9b4i8xrlv8i-python3.11-gitsrht-0.85.9/lib/python3.11/site-packages','/nix/store/7jfdsqksb71q4bkiibpffkfw71zy95n3-python3.11-srht-0.71.8/lib/python3.11/site-packages','/nix/store/1v8qnsgyx053glwdvwgi1dagqizjg27p-python3.11-flask-2.3.3/lib/python3.11/site-packages','/nix/store/fslvacr1jmwrlhmf5dnc4avgfg4zvz92-python3.11-click-8.1.7/lib/python3.11/site-packages','/nix/store/k04inikvzwml2fwh37sskwl8d0l7cab7-python3.11-blinker-1.7.0/lib/python3.11/site-packages','/nix/store/4l5rj8gy1y7s5fpk9d8djhmd3hs76f40-python3.11-itsdangerous-2.1.2/lib/python3.11/site-packages','/nix/store/y6bfrc0p3yllqw6c28mnzr5cdmdbqvh0-python3.11-jinja2-3.1.3/lib/python3.11/site-packages','/nix/store/m0awn8yi9vf8k3925af2m72r8rfn4c0w-python3.11-markupsafe-2.1.5/lib/python3.11/site-packages','/nix/store/hwpaiq2gwscwway6dnc6lc9wwmn2pdf1-python3.11-werkzeug-2.3.8/lib/python3.11/site-packages','/nix/store/m5rffrxmqir29hp7gqgp7r2dish320sq-python3.11-humanize-4.9.0/lib/python3.11/site-packages','/nix/store/9zxcqdlg01xqfisb6r2x588152zsp9gf-python3.11-sqlalchemy-1.4.52/lib/python3.11/site-packages','/nix/store/cily0qv2c4mfaxcj1y3f0kd0jsp7dvl8-python3.11-greenlet-3.0.3/lib/python3.11/site-packages','/nix/store/5frr44wi23ijl8jqrxhr0s3b69mg6g32-python3.11-sqlalchemy-utils-0.41.1/lib/python3.11/site-packages','/nix/store/r4dj963bh54llsrnznl7iys2n9wkcbqm-python3.11-psycopg2-2.9.9/lib/python3.11/site-packages','/nix/store/xjh7wxjr2c5n7i3ka8c47xnaj2m25hnw-python3.11-markdown-3.5.2/lib/python3.11/site-packages','/nix/store/dbrb7ir3w5zn41y9390jxzj6rywygspl-python3.11-mistletoe-1.3.0/lib/python3.11/site-packages','/nix/store/3kghw9mw6bpvxbb4p0y28rqnwjlhyjk5-python3.11-bleach-6.1.0/lib/python3.11/site-packages','/nix/store/5008f6jqxbs9ygxphndi4d8f694l2av7-python3.11-html5lib-1.1/lib/python3.11/site-packages','/nix/store/9z56ljqk4ahpx4fj01d82yr0dra6kyvl-python3.11-six-1.16.0/lib/python3.11/site-packages','/nix/store/2w2v00sn8z0ixp9j3fh7imzvk0bf0v8z-python3.11-webencodings-0.5.1/lib/python3.11/site-packages','/nix/store/vy23p29z57xd9r7lmpdqhdbqv8rkvw7n-python3.11-packaging-24.0/lib/python3.11/site-packages','/nix/store/4718wmk03wr3554kmf09vy80vkdjvq56-python3.11-setuptools-69.1.1/lib/python3.11/site-packages','/nix/store/lwz9pmmfsj76vgwbcf6k0k2h1wp4ma4h-python3.11-requests-2.31.0/lib/python3.11/site-packages','/nix/store/z80yc5pjvp5zb9qk00wlfqi3i7bb0arf-python3.11-brotlicffi-1.1.0.0/lib/python3.11/site-packages','/nix/store/faax7x0w8v0l6x491fxr4n67ig9ay0ks-python3.11-cffi-1.16.0/lib/python3.11/site-packages','/nix/store/wh9jgyzk1fs8nifdchwzpa5mhdp3w0jj-python3.11-pycparser-2.21/lib/python3.11/site-packages','/nix/store/6n2xvcf6q91spf4yh8blkplbxlrrppas-python3.11-certifi-2023.11.17/lib/python3.11/site-packages','/nix/store/p399rwfcx5f484mi8mqpix5w99dywgya-python3.11-charset-normalizer-3.3.2/lib/python3.11/site-packages','/nix/store/2hkwndic1dilzx804j9s7g1gbv534aqs-python3.11-idna-3.6/lib/python3.11/site-packages','/nix/store/ap9lk8ikrypqnbwi738ygi31clqyvir6-python3.11-urllib3-2.2.1/lib/python3.11/site-packages','/nix/store/kd3qkj6j3vfrwmdqg0qss5m6pl2j0h96-python3.11-beautifulsoup4-4.12.3/lib/python3.11/site-packages','/nix/store/712l49an61zhd6bb8aks9ydkj423zc84-python3.11-chardet-5.2.0/lib/python3.11/site-packages','/nix/store/f1bavyxqhv96a8rv2gh980s9s3d65y5l-python3.11-soupsieve-2.5/lib/python3.11/site-packages','/nix/store/f6pf2qbr3gdb2xffkjbpnifgvn1232d7-python3.11-pygments-2.17.2/lib/python3.11/site-packages','/nix/store/haifj9sl4gwf5zrj3j55rc04p887b83r-python3.11-cryptography-42.0.5/lib/python3.11/site-packages','/nix/store/fm1nilbc1rm2wrn55md2ln2iq721lvqy-python3.11-prometheus-client-0.20.0/lib/python3.11/site-packages','/nix/store/4b3zvmvvh2bwp0y639wmm83llxm1pqid-python3.11-alembic-1.13.1/lib/python3.11/site-packages','/nix/store/3v2k58xvidgdpyaj8l2f8gxr882fv1dh-python3.11-mako-1.3.2/lib/python3.11/site-packages','/nix/store/h6pyqc5m90y7lysa3myl3lqrqifkwmmy-python3.11-typing-extensions-4.10.0/lib/python3.11/site-packages','/nix/store/wk0n6pa6k4fgn88ph5iizv803whhfq8c-python3.11-redis-5.0.1/lib/python3.11/site-packages','/nix/store/03mld4849xjrg6gzimdm19j61j2zzj68-python3.11-async-timeout-4.0.3/lib/python3.11/site-packages','/nix/store/6nfn8jw03jh8i4yq8xh5cvxamm37ihih-python3.11-deprecated-1.2.14/lib/python3.11/site-packages','/nix/store/bqp1hxq98dv2ynjz5m7j5z73a0gllsm3-python3.11-wrapt-1.16.0/lib/python3.11/site-packages','/nix/store/qyawnn49aam32wv9iiigphbpnbacwb2z-python3.11-celery-5.3.6/lib/python3.11/site-packages','/nix/store/j96l98s6wvw8byf5abpy4w10flgb1prq-python3.11-billiard-4.2.0/lib/python3.11/site-packages','/nix/store/sszh0zsdzmmfcj4mvgxp2z2ax3pgwj8x-python3.11-click-didyoumean-0.3.0/lib/python3.11/site-packages','/nix/store/wavv1fmh3a7v1ycgbngycvlycfj8q5z0-python3.11-click-plugins-1.1.1/lib/python3.11/site-packages','/nix/store/kmypm0vyq63bvwwhsp0b576r90v2mhk6-python3.11-click-repl-0.3.0/lib/python3.11/site-packages','/nix/store/sv3fwj87naw4waw5w31mffs5lj86snz1-python3.11-prompt-toolkit-3.0.43/lib/python3.11/site-packages','/nix/store/7nr6ahqcdg1h7m5zcsig1bgxnw3mcl38-python3.11-wcwidth-0.2.13/lib/python3.11/site-packages','/nix/store/l711cr09589xgyf1fvgyhz3iy83kr6ad-python3.11-kombu-5.3.5/lib/python3.11/site-packages','/nix/store/3lp46bmhlpi0kdc69bz76g3v08ccqy4m-python3.11-amqp-5.2.0/lib/python3.11/site-packages','/nix/store/i7a2r9lx792rfqbrgzwq4jy6inadzcma-python3.11-vine-5.1.0/lib/python3.11/site-packages','/nix/store/bvihsbc449fdw7h57bn84vwxmpp2is7f-python3.11-python-dateutil-2.9.0.post0/lib/python3.11/site-packages','/nix/store/2h4i0p0g6p4ql3nmpnkckgdqp9py4ymz-python3.11-tzdata-2024.1/lib/python3.11/site-packages','/nix/store/r4yrw3dc6my6lmkp7igns9x0irxdmw2l-python3.11-tinycss2-1.2.1/lib/python3.11/site-packages','/nix/store/647ics2v1hzaq80hvfncsrahv263xf64-python3.11-importlib-metadata-7.0.2/lib/python3.11/site-packages','/nix/store/x1w1ph2xgcyps4d5h5xkccd2638fyzlm-python3.11-toml-0.10.2/lib/python3.11/site-packages','/nix/store/rpnk7ymcn24cm02k1vg6jlnhp29ing57-python3.11-zipp-3.17.0/lib/python3.11/site-packages','/nix/store/f97lcq25qs9hz3jawc44ximwmyj6jf5a-python3.11-scmsrht-0.22.24/lib/python3.11/site-packages','/nix/store/icck8rwgc1pi9993447wfnb3jva97lxz-python3.11-pyyaml-6.0.1/lib/python3.11/site-packages','/nix/store/zdkhsrbqd6mkwws62x71p6jn9cjrc4m2-python3.11-buildsrht-0.89.15/lib/python3.11/site-packages','/nix/store/536mb1bhl2b6igz0lxf779wh6hxv1rf3-python3.11-ansi2html-1.9.1/lib/python3.11/site-packages','/nix/store/iac1b3wmr7z46r8491qymq1xapy09lym-python3.11-lxml-5.1.0/lib/python3.11/site-packages','/nix/store/hppgapizmrd51s1nyn7jw2npiim70jrl-python3.11-pygit2-1.14.1/lib/python3.11/site-packages','/nix/store/fbdv5k5asz8i6jr2dvs58znr4ccg28px-python3.11-cached-property-1.5.2/lib/python3.11/site-packages','/nix/store/k9zssdvc1bi0xa7k39j5gql062i2r321-python3.11-minio-7.2.5/lib/python3.11/site-packages','/nix/store/p9sz5155kscfrm1yvh40mghs4g689swz-python3.11-argon2-cffi-23.1.0/lib/python3.11/site-packages','/nix/store/38mw90syc6a79icpyghjm8wzyyv1cb7g-python3.11-argon2-cffi-bindings-21.2.0/lib/python3.11/site-packages','/nix/store/9clfhjfv61m52l3xrpvwamqf1gbcdqfj-python3.11-pycryptodome-3.20.0/lib/python3.11/site-packages'], site._init_pathinfo());
-import sys
-import math
-import random
-import sqlalchemy as sa
-import subprocess
-import gitsrht.repos as gr
-import prometheus_client
-```
-
-`import os` simply got lost somewhere, which obviously then would lead to the `gitsrht-periodic` service failing. 
-
-So it looks like this is actually _some_ curious bug in the python `withPackages` implementation, but unfortunately I do not really have the time to debug this in depth.
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

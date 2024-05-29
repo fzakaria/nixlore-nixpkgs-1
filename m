@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] lix: build in release mode with link time optimizations
-Date: Wed, 29 May 2024 07:24:06 +0000
-Message-ID: <315542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lix: build in release mode with link time optimizations
+Date: Wed, 29 May 2024 07:24:07 +0000
+Message-ID: <315542.patch.f0e4df797b77@nixpkgs.nixlore.dev>
+In-Reply-To: <315542@nixpkgs.nixlore.dev>
+References: <315542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315542/commits/f0e4df797b77f8f96b6c63f506a7e1d8e5c88ba2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #314071.
+This makes the binary size further reduced and may improve (?)
+performance.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+(cherry picked from commit 84419e5c378577c04e4ec3869c3afd1533432031)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315542
-base-commit: fafeae3d248c41c6c8a2ab5e09f9e2d3de706ef8
+ pkgs/tools/package-management/lix/common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
+index a544707b4f35..fe77830d56f1 100644
+--- a/pkgs/tools/package-management/lix/common.nix
++++ b/pkgs/tools/package-management/lix/common.nix
+@@ -182,8 +182,11 @@ let
+         ''}
+       '';
+ 
++    mesonBuildType = "release";
+     mesonFlags =
+       [
++        # LTO optimization
++        (lib.mesonBool "b_lto" (!stdenv.isDarwin))
+         (lib.mesonEnable "gc" true)
+         (lib.mesonBool "enable-tests" true)
+         (lib.mesonBool "enable-docs" enableDocumentation)

@@ -1,19 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binlore: migrate override lore to package passthru
-Date: Tue, 28 May 2024 15:40:43 +0000
-Message-ID: <311811.r2083255185@nixpkgs.nixlore.dev>
-In-Reply-To: <311811@nixpkgs.nixlore.dev>
-References: <311811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expect: Fix compilation on FreeBSD
+Date: Wed, 29 May 2024 01:58:28 +0000
+Message-ID: <311770.c2136380082@nixpkgs.nixlore.dev>
+In-Reply-To: <311770@nixpkgs.nixlore.dev>
+References: <311770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311811#pullrequestreview-2083255185
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311770#issuecomment-2136380082
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Actually, it is _not_ fixed. I must have done a merge with an out of date branch when I was testing previously, but it's really not working now:
 
-Raised minor concerns about documentation out-of-band; which @abathur will handle with infinisil / docs team, and async from this because staging PRs aren't particularly suited for iterating on docs and such.
+```
+/nix/store/q4avkpjcp6ka9vqbm3n282zzxyknpyy8-binutils/bin/ld: cannot find -lexpect5454: No such file or directory
+```
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+It's simply linking a file that does not exist and is not scheduled to be built. I really believe that the makefiles are simply busted for freebsd, since from my intensive reverse engineering it just seemed like everything was working as intended.
+
+edit: it is failing in all stdenvs, not just boot-0

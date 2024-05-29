@@ -1,46 +1,58 @@
-From: "Ali Abrar" <ali.abrar@obsidian.systems>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] llvmPackages: libcxx: link stdlib
-Date: Wed, 29 May 2024 17:43:08 +0000
-Message-ID: <315687.patch.1a8bcb4c2eb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] llvmPackages.compiler-rt: Add flag to force libcompiler-rt.a creation
+Date: Wed, 29 May 2024 17:43:09 +0000
+Message-ID: <315687.patch.036333d851f0@nixpkgs.nixlore.dev>
 In-Reply-To: <315687@nixpkgs.nixlore.dev>
 References: <315687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315687/commits/1a8bcb4c2eb85e1e3a74456397601b4cf7efbef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315687/commits/036333d851f0985fee3c7bd3839cb15abfa94154
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/NixOS/nixpkgs/pull/246577/files#r1600650238
+See the code comments for details
 
-This code was breaking some thing for me, and I believe it was a
-mistake. I hink we *do* wanna link libc, since libc++ depends on it, but
-*don't* want to link an already-existing C++ standard library
-implementation. `-nostdlib++` without `-nostdlib` therefore seems
-correct to me.
+Also replace a bad hard-coded `freebsd` with a flexible `*` wildcard in
+the `doFakeLibgcc` implementation.
 
-Without this change, we do indeed fail to link OpenBSD.
-
-(cherry picked from commit d0b08ab5de26f0764c5ebbb4d05a1d642ba96f01)
+(cherry picked from commit ad6fa01c066f86f233f82023bd4b47431937b3e9)
 ---
- pkgs/development/compilers/llvm/common/libcxx/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ .../compilers/llvm/common/compiler-rt/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-index 5b4c2ca56ae1..de2efed85936 100644
---- a/pkgs/development/compilers/llvm/common/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-@@ -93,12 +93,6 @@ let
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index 4f44d6396d30..7d47436b714f 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -14,7 +14,18 @@
+ , libllvm
+ , linuxHeaders
+ , libxcrypt
++
++# Some platforms have switched to using compiler-rt, but still want a
++# libgcc.a for ABI compat purposes. The use case would be old code that
++# expects to link `-lgcc` but doesn't care exactly what its contents
++# are, so long as it provides some builtins.
+ , doFakeLibgcc ? stdenv.hostPlatform.isFreeBSD
++
++# In recent releases, the compiler-rt build seems to produce
++# many `libclang_rt*` libraries, but not a single unified
++# `libcompiler_rt` library, at least under certain configurations. Some
++# platforms stil expect this, however, so we symlink one into place.
++, forceLinkCompilerRt ? stdenv.hostPlatform.isOpenBSD
+ }:
  
-   cmakeFlags = [
-     "-DLLVM_ENABLE_RUNTIMES=${lib.concatStringsSep ";" runtimes}"
--  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
--    # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
--    # but that does not appear to be the case for example when building
--    # pkgsLLVM.libcxxabi (which uses clangNoCompilerRtWithLibc).
--    "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
--    "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
-   ] ++ lib.optionals stdenv.hostPlatform.isWasm [
-     "-DCMAKE_C_COMPILER_WORKS=ON"
-     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+ let
+@@ -149,7 +160,9 @@ stdenv.mkDerivation ({
+     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
+     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
+   '' + lib.optionalString doFakeLibgcc ''
+-     ln -s $out/lib/freebsd/libclang_rt.builtins-*.a $out/lib/libgcc.a
++     ln -s $out/lib/*/libclang_rt.builtins-*.a $out/lib/libgcc.a
++  '' + lib.optionalString forceLinkCompilerRt ''
++     ln -s $out/lib/*/libclang_rt.builtins-*.a $out/lib/libcompiler_rt.a
+   '';
+ 
+   meta = llvm_meta // {

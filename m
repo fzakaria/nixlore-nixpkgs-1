@@ -1,49 +1,53 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.awkward-cpp: 33 -> 34
-Date: Wed, 29 May 2024 07:07:21 +0000
-Message-ID: <315539.patch.b1f4deeb0ba0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.awkward: 2.6.4 -> 2.6.5
+Date: Wed, 29 May 2024 07:07:22 +0000
+Message-ID: <315539.patch.b98c8afb700e@nixpkgs.nixlore.dev>
 In-Reply-To: <315539@nixpkgs.nixlore.dev>
 References: <315539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315539/commits/b1f4deeb0ba0bab5b98394d94ddd011c934b8278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315539/commits/b98c8afb700e413697e5f472ab00668ca6e1b8f3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/scikit-hep/awkward/compare/refs/tags/v2.6.4...v2.6.5
+
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.6.5
 ---
- .../development/python-modules/awkward-cpp/default.nix | 10 +++++-----
+ pkgs/development/python-modules/awkward/default.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index e7a85e47a9a7..9b4a45c2f405 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index d0d028be234a..f7f613148f9e 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -25,7 +25,7 @@
  
  buildPythonPackage rec {
-   pname = "awkward-cpp";
--  version = "33";
-+  version = "34";
+   pname = "awkward";
+-  version = "2.6.4";
++  version = "2.6.5";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VQrevM0ynRjQLpUibQuJaYGI/TPkTwdFCULGkogZJ9g=";
-+    hash = "sha256-OayBTXafOK3ppfbDm4Wwe7wFr1Y0L7FXQu3OEjf54Ek=";
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     owner = "scikit-hep";
+     repo = "awkward";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-hoNxNxWfoSlBg6CsKvgEknM4vd+rN/9EFD5nC2y45OA=";
++    hash = "sha256-HDO626bK5BH/mdLuGkeYIOz8X2N9/rkTLhQNzG1erYA=";
    };
  
    build-system = [
-@@ -35,11 +35,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "awkward_cpp" ];
+@@ -80,11 +80,11 @@ buildPythonPackage rec {
+     # Disable tests dependending on jax on darwin
+   ] ++ lib.optionals stdenv.isDarwin [ "tests/test_2603_custom_behaviors_with_jax.py" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "CPU kernels and compiled extensions for Awkward Array";
+     description = "Manipulate JSON-like data with NumPy-like idioms";
      homepage = "https://github.com/scikit-hep/awkward";
      changelog = "https://github.com/scikit-hep/awkward/releases/tag/v${version}";
 -    license = licenses.bsd3;

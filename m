@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pwvucontrol: 0.3.1 -> 0.4.1
+Subject: Re: [PATCH 0/1] dopamine: init at 3.0.0-preview.26
 Date: Wed, 29 May 2024 00:44:33 +0000
-Message-ID: <315461.c2136322275@nixpkgs.nixlore.dev>
-In-Reply-To: <315461@nixpkgs.nixlore.dev>
-References: <315461@nixpkgs.nixlore.dev>
+Message-ID: <315465.c2136322284@nixpkgs.nixlore.dev>
+In-Reply-To: <315465@nixpkgs.nixlore.dev>
+References: <315465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315461#issuecomment-2136322275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315465#issuecomment-2136322284
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

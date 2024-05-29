@@ -1,54 +1,52 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] badlion-client: 3.15.0 -> 4.3.0
-Date: Wed, 29 May 2024 03:59:42 +0000
-Message-ID: <315505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] badlion-client: 3.15.0 -> 4.3.0
+Date: Wed, 29 May 2024 03:59:43 +0000
+Message-ID: <315505.patch.e1f0444f49e6@nixpkgs.nixlore.dev>
+In-Reply-To: <315505@nixpkgs.nixlore.dev>
+References: <315505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315505/commits/e1f0444f49e6d38ab6c43a89bb3746b3ed146745
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`badlion-client`: 3.15.0 → 4.3.0
-(version from the extracted `app.asar`)
-
-Also use web.archive.org URL since it doesn’t look like there are any stable URLs with binary downloads.
-
-For reviewers: I don’t have x86_64-linux desktop, I’d appreciate if someone can actually test this before merging.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also use web.archive.org URL since it doesn’t look like there are any
+stable URLs with binary downloads.
 ---
+ pkgs/games/badlion-client/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315505
-base-commit: a9b66fbc1e563df82f87f12c78891464cbe60c0d
+diff --git a/pkgs/games/badlion-client/default.nix b/pkgs/games/badlion-client/default.nix
+index 9900551d8cd6..a06f89d3d394 100644
+--- a/pkgs/games/badlion-client/default.nix
++++ b/pkgs/games/badlion-client/default.nix
+@@ -2,11 +2,13 @@
+ 
+ let
+   pname = "badlion-client";
+-  version = "3.15.0";
++  version = "4.3.0";
+ 
+   src = fetchurl {
+-    url = "https://client-updates-cdn77.badlion.net/BadlionClient";
+-    hash = "sha256-HqMgY9+Xnp4uSTWr//REZGv3p7ivwLX97vxGD5wqu9E=";
++    name = "badlion-client-linux";
++    # https://www.badlion.net/download/client/latest/linux
++    url = "https://web.archive.org/web/20240529090437if_/https://client-updates-cdn77.badlion.net/BadlionClient";
++    hash = "sha256-9elNLSqCO21m1T2D+WABKotD9FfW3FrcOxbnPdyVd+w=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit pname version src; };
+@@ -25,7 +27,8 @@ in
+       description = "The Most Complete All-In-One Mod Library for Minecraft with 100+ Mods, FPS Improvements, and more";
+       homepage = "https://client.badlion.net";
+       license = with licenses; [ unfree ];
+-      maintainers = with maintainers; [];
+-      platforms = platforms.linux;
++      maintainers = with maintainers; [ ];
++      mainProgram = "badlion-client";
++      platforms = [ "x86_64-linux" ];
+     };
+   }

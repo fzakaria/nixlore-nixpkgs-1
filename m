@@ -1,34 +1,20 @@
-From: "zzzsyyy" <me@zzzsy.top>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.8.10 -> 6.8.11
-Date: Wed, 29 May 2024 12:34:08 +0000
-Message-ID: <315612.patch.af2b420fd858@nixpkgs.nixlore.dev>
-In-Reply-To: <315612@nixpkgs.nixlore.dev>
-References: <315612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-05-25
+Date: Wed, 29 May 2024 12:34:19 +0000
+Message-ID: <315613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315612/commits/af2b420fd85826e43bf6905524a44ae9c926c8f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315613
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 20776fcfee1370eddb75bfa153685296d63921ad)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #315478.
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 0624157dcb87..545bb02e95ec 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.8.10";
--    hash = "sha256-lGzZThINyeZrMBDaGVujXB+DzIdfFBo7Z/Bhyj21I2g=";
-+    version = "6.8.11";
-+    hash = "sha256-nEAUw7qFXab7J6x8coSsoB2meeOX4TQver2WztkFJJI=";
-     variant = "main";
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315613
+base-commit: 9600c69366c711335f13305fd9518b7dcd3cae18

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.swh-*: init
-Date: Wed, 29 May 2024 12:00:13 +0000
-Message-ID: <315400.r2085187532@nixpkgs.nixlore.dev>
-In-Reply-To: <315400@nixpkgs.nixlore.dev>
-References: <315400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.79.0 -> 0.79.1
+Date: Wed, 29 May 2024 12:03:25 +0000
+Message-ID: <315488.c2137246009@nixpkgs.nixlore.dev>
+In-Reply-To: <315488@nixpkgs.nixlore.dev>
+References: <315488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315400#pullrequestreview-2085187532
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315488#issuecomment-2137246009
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bunch of generic issues that must be fixed across all packages.
+hmm ofborg seems borked for this PR in particular :eyes:

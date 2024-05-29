@@ -1,28 +1,21 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: package und use upstream systemd unit
-Date: Wed, 29 May 2024 18:49:22 +0000
-Message-ID: <313634.rc1619337876@nixpkgs.nixlore.dev>
-In-Reply-To: <313634.rc1609960417@nixpkgs.nixlore.dev>
-References: <313634@nixpkgs.nixlore.dev> <313634.rc1609960417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-analyse: fix starting server
+Date: Wed, 29 May 2024 19:12:49 +0000
+Message-ID: <313750.r2086203203@nixpkgs.nixlore.dev>
+In-Reply-To: <313750@nixpkgs.nixlore.dev>
+References: <313750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313634#discussion_r1619337876
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313750#pullrequestreview-2086203203
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
-> @@ -73,61 +73,56 @@ in {
-> [...]
-> +            ""
-> +            "${cfg.package}/bin/stalwart-mail --config=${configFile}"
-> +          ];
-> +
-> +          StandardOutput = "journal";
-> +          StandardError = "journal";
-> +
-> +          DynamicUser = true;
+Approved.
 
-Removed usage of `DynamicUser` in:
-https://github.com/NixOS/nixpkgs/pull/315697
+The other PR contains regression - that's the reason why it's not merged yet.
+
+I've confirmed that this PR works though so it can be merged.
+
+Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>

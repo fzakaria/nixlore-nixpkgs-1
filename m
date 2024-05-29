@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell_generic-builder:_fix_issues_with_GHC=5F?= =?utf-8?q?PACKAGE=5FPATH_in_checkPha=E2=80=A6?=
-Date: Wed, 29 May 2024 16:26:23 +0000
-Message-ID: <311912.c2137815274@nixpkgs.nixlore.dev>
-In-Reply-To: <311912@nixpkgs.nixlore.dev>
-References: <311912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Wed, 29 May 2024 17:42:32 +0000
+Message-ID: <311836.merged.1717004552@nixpkgs.nixlore.dev>
+In-Reply-To: <311836@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311912#issuecomment-2137815274
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved via: https://github.com/NixOS/nixpkgs/pull/312859
+Merged into master as 61c678f71e564386a2f093503c6aab798ca054ae.

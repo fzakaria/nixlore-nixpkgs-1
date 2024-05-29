@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.pantheon-agent-polkit: 1.0.5 -> 8.0.0
-Date: Wed, 29 May 2024 13:19:26 +0000
-Message-ID: <315374.merged.1716988766@nixpkgs.nixlore.dev>
-In-Reply-To: <315374@nixpkgs.nixlore.dev>
-References: <315374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_28: 1.28.9+k3s1 -> 1.28.10+k3s1
+Date: Wed, 29 May 2024 13:21:37 +0000
+Message-ID: <315541.c2137403563@nixpkgs.nixlore.dev>
+In-Reply-To: <315541@nixpkgs.nixlore.dev>
+References: <315541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315374
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315541#issuecomment-2137403563
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3661378fefd06b501dd7dfda86d62e631757e1db.
+@ofborg build k3s_1_28.passthru.tests.etcd, k3s_1_28.passthru.tests.single-node, k3s_1_28.passthru.tests.multi-node

@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudlog: 2.6.13 -> 2.6.14
-Date: Wed, 29 May 2024 16:43:59 +0000
-Message-ID: <315676.patch.e3eb571efc73@nixpkgs.nixlore.dev>
-In-Reply-To: <315676@nixpkgs.nixlore.dev>
-References: <315676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] Revert "[24.05] Revert "nixos/steam: add option fontPackages"", backport #315149
+Date: Wed, 29 May 2024 16:44:41 +0000
+Message-ID: <315674.rc1619196019@nixpkgs.nixlore.dev>
+In-Reply-To: <315674.rc1619189345@nixpkgs.nixlore.dev>
+References: <315674@nixpkgs.nixlore.dev> <315674.rc1619189345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315676/commits/e3eb571efc73126b82600164969b77dce8630713
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315674#discussion_r1619196019
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/cloudlog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -172,6 +185,8 @@ in {
+>        };
+>      };
+>  
+> +    programs.steam.extraPackages = cfg.fontPackages;
 
-diff --git a/pkgs/applications/radio/cloudlog/default.nix b/pkgs/applications/radio/cloudlog/default.nix
-index 76ed366bce64..9c131e34bc25 100644
---- a/pkgs/applications/radio/cloudlog/default.nix
-+++ b/pkgs/applications/radio/cloudlog/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "cloudlog";
--  version = "2.6.13";
-+  version = "2.6.14";
- 
-   src = fetchFromGitHub {
-     owner = "magicbug";
-     repo = "Cloudlog";
-     rev = version;
--    hash = "sha256-jhg6Rdd/QhsKZHaeE/2Rh0o0uLD5Jd+3mfXmkpbFcEM=";
-+    hash = "sha256-nsn/pvlFRDGUnm/X5pyzlKWgP6OlfVn3Mdj6vOJZMWQ=";
-   };
- 
-   postPatch = ''
+Why do you think so?

@@ -1,27 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "zelkourban" <zelkourban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.31.0 -> 1.32.2
-Date: Wed, 29 May 2024 04:54:25 +0000
-Message-ID: <313092.rc1618176107@nixpkgs.nixlore.dev>
-In-Reply-To: <313092.rc1611327223@nixpkgs.nixlore.dev>
-References: <313092@nixpkgs.nixlore.dev> <313092.rc1611327223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e1s: 1.0.34 -> 1.0.36
+Date: Wed, 29 May 2024 07:29:04 +0000
+Message-ID: <313394.c2136723471@nixpkgs.nixlore.dev>
+In-Reply-To: <313394@nixpkgs.nixlore.dev>
+References: <313394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313092#discussion_r1618176107
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313394#issuecomment-2136723471
+X-GitHub-Login: zelkourban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/buf/default.nix b/pkgs/development/tools/buf/default.nix
-> @@ -10,16 +10,16 @@
-> [...]
-> +  version = "1.32.1";
->  
->    src = fetchFromGitHub {
->      owner = "bufbuild";
->      repo = pname;
->      rev = "v${version}";
-> -    hash = "sha256-CNt7ZfUMRQNNVusaBgEW64WH1TFYz8yEBfKksGVRVUM=";
-> +    hash = "sha256-VTScGJBcrrAG5p3irMsTrW13kstiNXR/oDQ2NVX2hiI=";
-
-Can do.
+Built and tested new version successfully.

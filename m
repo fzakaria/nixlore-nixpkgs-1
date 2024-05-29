@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labwc-menu-generator: 0-unstable-2024-03-27 -> 0-unstable-2024-05-27
-Date: Wed, 29 May 2024 22:19:34 +0000
-Message-ID: <315734.patch.44e976e794da@nixpkgs.nixlore.dev>
-In-Reply-To: <315734@nixpkgs.nixlore.dev>
-References: <315734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make luaPackages.sqlite work out of the box
+Date: Wed, 29 May 2024 22:20:10 +0000
+Message-ID: <315732.c2138353208@nixpkgs.nixlore.dev>
+In-Reply-To: <315732@nixpkgs.nixlore.dev>
+References: <315732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315734/commits/44e976e794daaddbfb940cde6c20fc956fcd8463
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315732#issuecomment-2138353208
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/labwc-menu-generator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 315732` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/la/labwc-menu-generator/package.nix b/pkgs/by-name/la/labwc-menu-generator/package.nix
-index 79c43706cc73..f3883e3855af 100644
---- a/pkgs/by-name/la/labwc-menu-generator/package.nix
-+++ b/pkgs/by-name/la/labwc-menu-generator/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "labwc-menu-generator";
--  version = "0-unstable-2024-03-27";
-+  version = "0-unstable-2024-05-27";
- 
-   src = fetchFromGitHub {
-     owner = "labwc";
-     repo = "labwc-menu-generator";
--    rev = "7b62ce9c25db9ee21c9f93e536615569378bcb20";
--    hash = "sha256-CZ+p06D3/Ou29f2RRL9MBvzM+Qisdq0h8ySjzUqhGZM=";
-+    rev = "efed0194947c45123287ea057c5fdb13894854cd";
-+    hash = "sha256-ZmuntI3NfIYkM2Fxt3J4pKOOilzgphF240mCer3cJ6c=";
-   };
- 
-   nativeBuildInputs = [
+  1 package marked as broken and skipped:
+
+- lua54Packages.sqlite
+
+  9 packages built:
+
+- lua51Packages.sqlite
+- lua51Packages.toml
+- lua52Packages.sqlite
+- lua52Packages.toml
+- lua53Packages.sqlite
+- lua53Packages.toml
+- lua54Packages.toml
+- luajitPackages.sqlite
+- luajitPackages.toml

@@ -1,53 +1,75 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "Break Yang" <breakds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.torch: add libnvrtc to torch's runpath
-Date: Wed, 29 May 2024 18:43:12 +0000
-Message-ID: <315694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.torch: add libnvrtc to torch's runpath
+Date: Wed, 29 May 2024 18:43:13 +0000
+Message-ID: <315694.patch.73ddfdca3f56@nixpkgs.nixlore.dev>
+In-Reply-To: <315694@nixpkgs.nixlore.dev>
+References: <315694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315694/commits/73ddfdca3f56f11aeb8e923606175c028586eaf6
 X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Aim bandage and work around https://github.com/NixOS/nixpkgs/issues/296179
-
-This is a temporary solution before https://github.com/NixOS/nixpkgs/pull/297590 is ready. Many modern machine learning models will not be able to run if this is not fixed. This fix is based on @SomeoneSerge's https://github.com/SomeoneSerge/dust3r.nix/commit/8715f78a6f875fa5a1795da8f56e05fe2b2811d6
-
-The same fix has been tested here: https://github.com/nixvital/ml-pkgs/commit/518e76b2494e52e00c7f552ec0037824d4a708cf and I can verify it resolves the issue.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/torch/bin.nix   | 17 +++++++++++++++++
+ .../python-modules/torch/default.nix            | 17 +++++++++++++++++
+ 2 files changed, 34 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315694
-base-commit: cd18e2ae9ab8e2a0a8d715b60c91b54c0ac35ff9
+diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+index 7f90712f50db..d19660b2717f 100644
+--- a/pkgs/development/python-modules/torch/bin.nix
++++ b/pkgs/development/python-modules/torch/bin.nix
+@@ -97,6 +97,23 @@ buildPythonPackage {
+     addAutoPatchelfSearchPath "$out/${python.sitePackages}/torch/lib"
+   '';
+ 
++  # See https://github.com/NixOS/nixpkgs/issues/296179
++  #
++  # This is a quick hack to add `libnvrtc` to the runpath so that torch can find
++  # it when it is needed at runtime.
++  extraRunpaths = [ "${lib.getLib cudaPackages.cuda_nvrtc}/lib" ];
++  postPhases = lib.optionals stdenv.isLinux [ "postPatchelfPhase" ];
++  postPatchelfPhase = ''
++    while IFS= read -r -d $'\0' elf ; do
++      for extra in $extraRunpaths ; do
++        echo patchelf "$elf" --add-rpath "$extra" >&2
++        patchelf "$elf" --add-rpath "$extra"
++      done
++    done < <(
++      find "''${!outputLib}" "$out" -type f -iname '*.so' -print0
++    )
++  '';
++
+   # The wheel-binary is not stripped to avoid the error of `ImportError: libtorch_cuda_cpp.so: ELF load command address/offset not properly aligned.`.
+   dontStrip = true;
+ 
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index f6f66aa9d0b4..8970fd5b3dff 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -611,6 +611,23 @@ buildPythonPackage rec {
+       install_name_tool -change @rpath/libc10.dylib $lib/lib/libc10.dylib $lib/lib/libshm.dylib
+     '';
+ 
++  # See https://github.com/NixOS/nixpkgs/issues/296179
++  #
++  # This is a quick hack to add `libnvrtc` to the runpath so that torch can find
++  # it when it is needed at runtime.
++  extraRunpaths = lib.optionals cudaSupport [ "${lib.getLib cudaPackages.cuda_nvrtc}/lib" ];
++  postPhases = lib.optionals stdenv.isLinux [ "postPatchelfPhase" ];
++  postPatchelfPhase = ''
++    while IFS= read -r -d $'\0' elf ; do
++      for extra in $extraRunpaths ; do
++        echo patchelf "$elf" --add-rpath "$extra" >&2
++        patchelf "$elf" --add-rpath "$extra"
++      done
++    done < <(
++      find "''${!outputLib}" "$out" -type f -iname '*.so' -print0
++    )
++  '';
++
+   # Builds in 2+h with 2 cores, and ~15m with a big-parallel builder.
+   requiredSystemFeatures = [ "big-parallel" ];
+ 

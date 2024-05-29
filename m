@@ -1,25 +1,40 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't update my system due to a weird bug with `systemd-boot-builder.py`
-Date: Wed, 29 May 2024 08:34:20 +0000
-Message-ID: <315547.c2136850995@nixpkgs.nixlore.dev>
-In-Reply-To: <315547@nixpkgs.nixlore.dev>
-References: <315547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] musescore: 4.3.0 -> 4.3.1
+Date: Wed, 29 May 2024 08:35:05 +0000
+Message-ID: <315555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315547#issuecomment-2136850995
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315555
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I'm on the same nixpkgs revision and didn't have such an issue.
+###### Motivation for this change
 
-My first reaction would be to run a memory test, random segfaults like this could be due to a dying memory module.
 
-If the memtest comes back clean, I'd look at the core dumps (check with `coredumpctl`) and create an issue in the nix repo including the core dumps.
+###### Things done
 
-It seems to me that the actual issue here is that nix is segfaulting on your system, I don't think that anything is wrong with the systemd-boot script here (but since it uses nix, it's expected to crash if nix crashes unexpectedly, not much we can do there).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Are you ok with closing this issue and opening an issue in the nix repo regarding the nix segfaults instead?
-
-Definitely run memtest for a couple of hours before opening such an issue though, to exclude hardware failure.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315555
+base-commit: 83b38c6d30f020e91a23dc2d42c0155f1544e0fb

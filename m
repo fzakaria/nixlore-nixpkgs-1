@@ -1,49 +1,68 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pkcs11-provider: 0.3 -> 0.4
-Date: Wed, 29 May 2024 05:37:29 +0000
-Message-ID: <315516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkcs11-provider: 0.3 -> 0.4
+Date: Wed, 29 May 2024 05:37:30 +0000
+Message-ID: <315516.patch.b7c0afd1fa6e@nixpkgs.nixlore.dev>
+In-Reply-To: <315516@nixpkgs.nixlore.dev>
+References: <315516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315516/commits/b7c0afd1fa6e85e802d642dcb68703ace4ae4fd3
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updating library.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pk/pkcs11-provider/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315516
-base-commit: 5adc0bf5ad3f7b6c676fc07406ed3fb7a458a279
+diff --git a/pkgs/by-name/pk/pkcs11-provider/package.nix b/pkgs/by-name/pk/pkcs11-provider/package.nix
+index 37f622bc9480..8d5704d99d7b 100644
+--- a/pkgs/by-name/pk/pkcs11-provider/package.nix
++++ b/pkgs/by-name/pk/pkcs11-provider/package.nix
+@@ -1,33 +1,38 @@
+ { lib, stdenv, fetchFromGitHub
+ , openssl, nss, p11-kit
+ , opensc, gnutls, expect
+-, autoreconfHook, autoconf-archive, pkg-config
++, meson, ninja, pkg-config
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pkcs11-provider";
+-  version = "0.3";
++  version = "0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "latchset";
+     repo = "pkcs11-provider";
+     rev = "v${version}";
+-    hash = "sha256-jEQYsINRZ7bi2UqOXUUmGpm+1h+1qBNe18KvfAw2JzU=";
++    hash = "sha256-f4BbW2awSXS1srSkn1CTRCqNp+2pvVpc4YL79Ht0w0A=";
+   };
+ 
+   buildInputs = [ openssl nss p11-kit ];
+-  nativeBuildInputs = [ autoreconfHook pkg-config autoconf-archive ];
++  nativeBuildInputs = [ meson ninja pkg-config ];
+ 
+   # don't add SoftHSM to here: https://github.com/openssl/openssl/issues/22508
+   nativeCheckInputs = [ p11-kit.bin opensc nss.tools gnutls openssl.bin expect ];
+ 
+   postPatch = ''
+     patchShebangs --build .
++  '';
+ 
+-    # Makefile redirects to logfiles; make sure we can catch them.
+-    for name in softokn softhsm; do
+-      ln -s /dev/stderr tests/setup-$name.log
++  preInstall = ''
++    # Meson tries to install to `$out/$out` and `$out/''${openssl.out}`; so join them.
++    mkdir -p "$out"
++    for dir in "$out" "${openssl.out}"; do
++      mkdir -p .install/"$(dirname -- "$dir")"
++      ln -s "$out" ".install/$dir"
+     done
++    export DESTDIR="$(realpath .install)"
+   '';
+ 
+   enableParallelBuilding = true;

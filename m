@@ -1,46 +1,74 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knxd: fix cross-compilation
-Date: Wed, 29 May 2024 17:27:54 +0000
-Message-ID: <315681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] knxd: fix cross-compilation
+Date: Wed, 29 May 2024 17:27:55 +0000
+Message-ID: <315681.patch.76665d0f3476@nixpkgs.nixlore.dev>
+In-Reply-To: <315681@nixpkgs.nixlore.dev>
+References: <315681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315681/commits/76665d0f3476efbf80c51fddc74768f8e9d3172d
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross, `withSystemd = false`)
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/knxd/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315681
-base-commit: d1e34f6138adc925c9c50803fcae2a61881126c7
+diff --git a/pkgs/servers/knxd/default.nix b/pkgs/servers/knxd/default.nix
+index 2ae193037449..38e09d579745 100644
+--- a/pkgs/servers/knxd/default.nix
++++ b/pkgs/servers/knxd/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, buildPackages
+ , fetchFromGitHub
+ , autoreconfHook
+ , pkg-config
+@@ -12,19 +13,19 @@
+ , withUsb ? stdenv.isLinux, libusb1
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "knxd";
+   version = "0.14.61";
+ 
+   src = fetchFromGitHub {
+     owner = "knxd";
+     repo = "knxd";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-b8svjGaxW8YqonhXewebDUitezKoMcZxcUFGd2EKZQ4=";
+   };
+ 
+   postPatch = ''
+-    sed -i '2i echo ${version}; exit' tools/version.sh
++    sed -i '2i echo ${finalAttrs.version}; exit' tools/version.sh
+     sed -i '2i exit' tools/get_libfmt
+   '';
+ 
+@@ -35,8 +36,12 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withUsb libusb1
+     ++ lib.optional stdenv.isDarwin argp-standalone;
+ 
+-  configureFlags = lib.optional (!withSystemd) "--disable-systemd"
+-    ++ lib.optional (!withUsb) "--disable-usb";
++  configureFlags = [
++    (lib.enableFeature withSystemd "systemd")
++    (lib.enableFeature withUsb "usb")
++  ];
++
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+   installFlags = lib.optionals withSystemd [
+     "systemdsystemunitdir=$(out)/lib/systemd/system"
+@@ -50,5 +55,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ sikmir ];
+     platforms = platforms.unix;
+   };
+-}
+-
++})

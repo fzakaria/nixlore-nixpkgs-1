@@ -1,46 +1,67 @@
-From: "MarchCraft" <MarchCraft@users.noreply.github.com>
+From: "Felix Nilles" <felix@dienilles.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wlinhibit: init
-Date: Wed, 29 May 2024 21:25:24 +0000
-Message-ID: <315728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wlinhibit: init
+Date: Wed, 29 May 2024 21:25:25 +0000
+Message-ID: <315728.patch.8b9bc5beff4a@nixpkgs.nixlore.dev>
+In-Reply-To: <315728@nixpkgs.nixlore.dev>
+References: <315728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315728/commits/8b9bc5beff4ab191a48e27778bbff59922abe14d
 X-GitHub-Login: MarchCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-wlinhibit is an extremely simple program to prevent your wayland compositor from going idle.
-if it runs idle inhibit is active, if not not. its that simple.
-https://github.com/0x5a4/wlinhibit
-
-
-## Things done
-
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315728
-base-commit: 4b767327607ca25b0a5edfb760a579fb925e192b
+ pkgs/by-name/wl/wlinhibit/package.nix | 42 +++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/wl/wlinhibit/package.nix
+
+diff --git a/pkgs/by-name/wl/wlinhibit/package.nix b/pkgs/by-name/wl/wlinhibit/package.nix
+new file mode 100644
+index 000000000000..b134786a5f38
+--- /dev/null
++++ b/pkgs/by-name/wl/wlinhibit/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  wayland,
++  wayland-protocols,
++}:
++stdenv.mkDerivation rec {
++  pname = "wlinhibit";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "0x5a4";
++    repo = "wlinhibit";
++    rev = "v0.1.1";
++    hash = "sha256-YQHJ9sLHSV8GJP7IpRzmtDbeB86y/a48mLcYy4iDciw=";
++  };
++
++
++  buildInputs = [
++    wayland
++    wayland-protocols
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  meta = {
++    description = "simple, stupid idle inhibitor for wayland";
++    license = lib.licenses.mit;
++    homepage = "https://github.com/0x5a4/wlinhibit";
++    platforms = lib.platforms.linux;
++  };
++}

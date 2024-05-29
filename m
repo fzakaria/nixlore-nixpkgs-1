@@ -1,72 +1,84 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] musescore: 4.3.0 -> 4.3.1
-Date: Wed, 29 May 2024 08:35:06 +0000
-Message-ID: <315555.patch.cb4edfcc55ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos.tests.musescore: fix and improve
+Date: Wed, 29 May 2024 08:35:07 +0000
+Message-ID: <315555.patch.138ad7b73ac3@nixpkgs.nixlore.dev>
 In-Reply-To: <315555@nixpkgs.nixlore.dev>
 References: <315555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315555/commits/cb4edfcc55ab74dcdac4214aaf166558cef88ac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315555/commits/138ad7b73ac34a289403ba9bf4d5b0da691ab3e4
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Use the print dialog to create a sample score.
+- Copy also the sample score from the vm to $out of the test.
+- Create a bit more screenshots
+- Only use machine.wait_for_window, never machine.wait_for_text which
+  requires OCR which is slow.
+- Set XDG_RUNTIME_DIR so it won't dump core.
 ---
- pkgs/applications/audio/musescore/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ nixos/tests/musescore.nix | 34 ++++++++++++----------------------
+ 1 file changed, 12 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
-index a5058f9b7834..bd282f719bda 100644
---- a/pkgs/applications/audio/musescore/default.nix
-+++ b/pkgs/applications/audio/musescore/default.nix
-@@ -20,6 +20,9 @@
- , qtdeclarative
- , qtgraphicaleffects
- , flac
-+, libopusenc
-+, libopus
-+, tinyxml-2
- , qtquickcontrols
- , qtquickcontrols2
- , qtscript
-@@ -47,13 +50,13 @@ let
-   } else portaudio;
- in stdenv'.mkDerivation (finalAttrs: {
-   pname = "musescore";
--  version = "4.3.0";
-+  version = "4.3.1";
+diff --git a/nixos/tests/musescore.nix b/nixos/tests/musescore.nix
+index 0720631ed284..559c91ed8e55 100644
+--- a/nixos/tests/musescore.nix
++++ b/nixos/tests/musescore.nix
+@@ -43,13 +43,10 @@ in
+     )
  
-   src = fetchFromGitHub {
-     owner = "musescore";
-     repo = "MuseScore";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-X3zvrIf5DOC5PWcnuw0aClm++IWUED1ZzAyjnp7Mo+g=";
-+    sha256 = "sha256-EqPofl2l+UBkmuzym4bL0EyFx+SOxVy0EXtxbw9Sqiw=";
-   };
+     # Start MuseScore window
+-    machine.execute("DISPLAY=:0.0 mscore >&2 &")
++    machine.execute("env XDG_RUNTIME_DIR=$PWD DISPLAY=:0.0 mscore >&2 &")
  
-   cmakeFlags = [
-@@ -62,8 +65,12 @@ in stdenv'.mkDerivation (finalAttrs: {
-     # not useful on NixOS, see:
-     # https://github.com/musescore/MuseScore/issues/15571
-     "-DMUE_BUILD_CRASHPAD_CLIENT=OFF"
--    # Use our freetype
-+    # Use our versions of system libraries
-     "-DMUE_COMPILE_USE_SYSTEM_FREETYPE=ON"
-+    "-DMUE_COMPILE_USE_SYSTEM_TINYXML=ON"
-+    # Implies also -DMUE_COMPILE_USE_SYSTEM_OPUS=ON
-+    "-DMUE_COMPILE_USE_SYSTEM_OPUSENC=ON"
-+    "-DMUE_COMPILE_USE_SYSTEM_FLAC=ON"
-     # From some reason, in $src/build/cmake/SetupBuildEnvironment.cmake,
-     # upstream defaults to compiling to x86_64 only, unless this cmake flag is
-     # set
-@@ -102,6 +109,9 @@ in stdenv'.mkDerivation (finalAttrs: {
-     portaudio'
-     portmidi
-     flac
-+    libopusenc
-+    libopus
-+    tinyxml-2
-     qtbase
-     qtdeclarative
-     qtgraphicaleffects
+     # Wait until MuseScore has launched
+-    machine.wait_for_window("MuseScore 4")
+-
+-    # Wait until the window has completely initialised
+-    machine.wait_for_text("MuseScore 4")
++    machine.wait_for_window("MuseScore Studio")
+ 
+     machine.screenshot("MuseScore0")
+ 
+@@ -75,29 +72,22 @@ in
+     machine.screenshot("MuseScore2")
+ 
+     # Go to the export dialogue and create a PDF
+-    machine.send_key("alt-f")
+-    machine.sleep(1)
+-    machine.send_key("e")
+-
+-    # Wait until the export dialogue appears.
+-    machine.wait_for_text("Export")
++    machine.send_key("ctrl-p")
+ 
+-    machine.screenshot("MuseScore3")
++    # Wait until the Print dialogue appears.
++    machine.wait_for_window("Print")
+ 
+-    machine.send_key("shift-tab")
+-    machine.sleep(1)
+-    machine.send_key("ret")
++    machine.screenshot("MuseScore4")
++    machine.send_key("alt-p")
+     machine.sleep(1)
+-    machine.send_key("ret")
+ 
+-    machine.screenshot("MuseScore4")
++    machine.screenshot("MuseScore5")
+ 
+     # Wait until PDF is exported
+-    machine.wait_for_file('"/root/Documents/MuseScore4/Scores/Untitled score.pdf"')
++    machine.wait_for_file('"/root/Untitled score.pdf"')
+ 
+-    # Check that it contains the title of the score
+-    machine.succeed('pdfgrep "Untitled score" "/root/Documents/MuseScore4/Scores/Untitled score.pdf"')
+-
+-    machine.screenshot("MuseScore5")
++    ## Check that it contains the title of the score
++    machine.succeed('pdfgrep "Untitled score" "/root/Untitled score.pdf"')
++    machine.copy_from_vm("/root/Untitled score.pdf")
+   '';
+ })

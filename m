@@ -1,135 +1,53 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] yt-dlp: 2024.4.9 -> 2024.5.27
-Date: Wed, 29 May 2024 09:27:57 +0000
-Message-ID: <315556.c2136960962@nixpkgs.nixlore.dev>
-In-Reply-To: <315556@nixpkgs.nixlore.dev>
-References: <315556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coan: fix compile error in configure.ac
+Date: Wed, 29 May 2024 09:31:10 +0000
+Message-ID: <315569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315556#issuecomment-2136960962
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315569
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315556` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+*needs backport release-24.05 tag*
+## Description of changes
 
-  117 packages built:
+fix the big-endian compile error (implicit return type) when built with clang
 
-- adl
-- ani-cli
-- anime-downloader
-- anime-downloader.dist
-- botamusique
-- castero
-- castero.dist
-- catt
-- catt.dist
-- celluloid
-- clipgrab
-- cplay-ng
-- cplay-ng.dist
-- curseradio
-- curseradio.dist
-- deepin.dde-gsettings-schemas
-- deepin.deepin-movie-reborn
-- deepin.deepin-movie-reborn.dev
-- delfin
-- dmlive
-- dra-cla
-- ff2mpv
-- ff2mpv-go
-- gallery-dl
-- gallery-dl.dist
-- gonic
-- gtk-pipe-viewer
-- gtk-pipe-viewer.devdoc
-- haruna
-- home-assistant-component-tests.media_extractor
-- hydrus
-- hydrus.doc
-- hypnotix
-- invidtui
-- jellyfin-media-player
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- jftui
-- kdePackages.audiotube
-- kdePackages.audiotube.debug
-- kdePackages.audiotube.dev
-- kdePackages.audiotube.devtools
-- kdePackages.plasmatube
-- kdePackages.plasmatube.debug
-- kdePackages.plasmatube.dev
-- kdePackages.plasmatube.devtools
-- klipperscreen
-- libsForQt5.audiotube
-- libsForQt5.plasmatube
-- libsForQt5.tokodon
-- liquidsoap
-- media-downloader
-- memento
-- minitube
-- monophony
-- moodle-dl
-- moodle-dl.dist
-- mov-cli
-- mov-cli.dist
-- mpc-qt
-- mpv
-- mpvScripts.mpv-playlistmanager
-- mpvpaper
-- parabolic
-- parrot
-- persepolis
-- photoqt
-- pipe-viewer
-- pipe-viewer.devdoc
-- plex-media-player
-- plex-mpv-shim
-- plex-mpv-shim.dist
-- python311Packages.mpv
-- python311Packages.mpv.dist
-- python311Packages.tubeup
-- python311Packages.tubeup.dist
-- python311Packages.yark
-- python311Packages.yark.dist
-- yt-dlp (python311Packages.yt-dlp)
-- yt-dlp-light (python311Packages.yt-dlp-light)
-- yt-dlp-light.dist (python311Packages.yt-dlp-light.dist)
-- yt-dlp.dist (python311Packages.yt-dlp.dist)
-- python312Packages.mpv
-- python312Packages.mpv.dist
-- python312Packages.tubeup
-- python312Packages.tubeup.dist
-- python312Packages.yark
-- python312Packages.yark.dist
-- python312Packages.yt-dlp
-- python312Packages.yt-dlp-light
-- python312Packages.yt-dlp-light.dist
-- python312Packages.yt-dlp.dist
-- qimgv
-- radioboat
-- sharedown
-- somafm-cli
-- spotdl
-- spotdl.dist
-- stremio
-- sublime-music
-- sublime-music.dist
-- subtitleedit
-- svp
-- tartube-yt-dlp
-- tartube-yt-dlp.dist
-- tomato-c
-- wtwitch
-- yewtube
-- yewtube.dist
-- youtube-tui
-- ytcc
-- ytcc.dist
-- ytdownloader
-- ytfzf
-- ytmdl
-- ytmdl.dist
-- ytui-music
+https://hydra.nixos.org/build/260166605/nixlog/1/tail
+ZHF: https://github.com/NixOS/nixpkgs/issues/309482
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315569
+base-commit: 12f94650676ad7ee0a953134edb135a24f20604a

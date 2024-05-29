@@ -1,17 +1,15 @@
-From: "Vilsol" <Vilsol@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/coolercontrol: Use user-preferred nvidia package
-Date: Wed, 29 May 2024 14:30:52 +0000
-Message-ID: <315627.r2085602412@nixpkgs.nixlore.dev>
-In-Reply-To: <315627@nixpkgs.nixlore.dev>
-References: <315627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynamodb-local: 2.4.0 -> 2.5.0
+Date: Wed, 29 May 2024 14:30:54 +0000
+Message-ID: <315621.c2137563623@nixpkgs.nixlore.dev>
+In-Reply-To: <315621@nixpkgs.nixlore.dev>
+References: <315621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315627#pullrequestreview-2085602412
-X-GitHub-Login: Vilsol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315621#issuecomment-2137563623
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Vilsol <Vilsol@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

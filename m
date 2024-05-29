@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-component: 0.13.0 -> 0.13.1
-Date: Wed, 29 May 2024 03:38:05 +0000
-Message-ID: <315504.patch.c1daa171c2ab@nixpkgs.nixlore.dev>
-In-Reply-To: <315504@nixpkgs.nixlore.dev>
-References: <315504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.13.50 -> 2.13.53
+Date: Wed, 29 May 2024 03:56:25 +0000
+Message-ID: <315503.r2084214059@nixpkgs.nixlore.dev>
+In-Reply-To: <315503@nixpkgs.nixlore.dev>
+References: <315503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315504/commits/c1daa171c2ab00db1753be8c6eb0d2976fc6768b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315503#pullrequestreview-2084214059
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-component/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/rust/cargo-component/default.nix b/pkgs/development/tools/rust/cargo-component/default.nix
-index 12e88a77b4bd..181b1aede3f6 100644
---- a/pkgs/development/tools/rust/cargo-component/default.nix
-+++ b/pkgs/development/tools/rust/cargo-component/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-component";
--  version = "0.13.0";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "cargo-component";
-     rev = "v${version}";
--    hash = "sha256-e1oticOXOimLXwymRbZ/eQEiqmvqWKgvPuBkdYarkxI=";
-+    hash = "sha256-vZ7UYfFwm3w9a9V8tVuJwotKa2PVhFexzg1XCOdvyzk=";
-   };
- 
--  cargoHash = "sha256-pn4johqO1K9FKtitH2wNDtf1QUcGlJMvC0WTwG9myD0=";
-+  cargoHash = "sha256-i8KOOIc5kqTY0mpe/jhRTrCmJqkVdqgJNZ+thHZuMk8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] evcc: 0.126.3 -> 0.126.4
-Date: Wed, 29 May 2024 20:25:26 +0000
-Message-ID: <315706.merged.1717014326@nixpkgs.nixlore.dev>
-In-Reply-To: <315706@nixpkgs.nixlore.dev>
-References: <315706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-24.05] nixos-artwork.wallpapers.*: Update
+Date: Wed, 29 May 2024 20:25:33 +0000
+Message-ID: <315638.c2138205438@nixpkgs.nixlore.dev>
+In-Reply-To: <315638@nixpkgs.nixlore.dev>
+References: <315638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315706
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315638#issuecomment-2138205438
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 51948c171512da14651923199611c7a728554c49.
+@ofborg build nixos-artwork.wallpapers

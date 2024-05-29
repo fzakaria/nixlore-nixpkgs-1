@@ -1,15 +1,15 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goss: 0.4.6 -> 0.4.7
-Date: Wed, 29 May 2024 08:27:45 +0000
-Message-ID: <312932.c2136838748@nixpkgs.nixlore.dev>
+Date: Wed, 29 May 2024 08:27:51 +0000
+Message-ID: <312932.closed.1716971271@nixpkgs.nixlore.dev>
 In-Reply-To: <312932@nixpkgs.nixlore.dev>
 References: <312932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312932#issuecomment-2136838748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312932
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseeded by #315551
+Closed without merging.

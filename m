@@ -1,78 +1,49 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs.pkgs.evil-markdown: convert to melpaBuild
-Date: Thu, 30 May 2024 15:55:47 +0000
-Message-ID: <315936.patch.7186aa28aede@nixpkgs.nixlore.dev>
-In-Reply-To: <315936@nixpkgs.nixlore.dev>
-References: <315936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs.pkgs.yes-no: convert to melpaBuild
+Date: Thu, 30 May 2024 15:56:09 +0000
+Message-ID: <315937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315936/commits/7186aa28aedecd64dfb6389f83593c5e01c2427f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315937
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual-packages/evil-markdown/default.nix | 34 ++++++++++++-------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
-index d4079a53dcaa..1f6dc680d5b6 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
-@@ -1,34 +1,42 @@
- { lib
--, trivialBuild
--, fetchFromGitHub
--, emacs
- , evil
-+, fetchFromGitHub
- , markdown-mode
-+, melpaBuild
-+, writeText
- }:
- 
--trivialBuild rec {
-+let
-   pname = "evil-markdown";
--  version = "0.pre+unstable=2021-07-21";
--
-+  ename = "evil-markdown";
-+  version = "20210721.723";
-   src = fetchFromGitHub {
-     owner = "Somelauw";
-     repo = "evil-markdown";
-     rev = "8e6cc68af83914b2fa9fd3a3b8472573dbcef477";
-     hash = "sha256-HBBuZ1VWIn6kwK5CtGIvHM1+9eiNiKPH0GUsyvpUVN8=";
-   };
-+in
-+melpaBuild {
-+  inherit pname ename version src;
- 
--  buildInputs = propagatedUserEnvPkgs;
--
--  propagatedUserEnvPkgs = [
-+  packageRequires = [
-     evil
-     markdown-mode
-   ];
- 
--  meta = with lib; {
-+  commit = src.rev;
-+
-+  recipe = writeText "recipe" ''
-+    (evil-markdown
-+     :repo "Somelauw/evil-markdown"
-+     :fetcher github)
-+  '';
-+
-+  meta = {
-     homepage = "https://github.com/Somelauw/evil-markdown";
-     description = "Integrates Emacs evil and markdown";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ leungbk ];
--    inherit (emacs.meta) platforms;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ leungbk ];
-   };
- }
+Part of  https://github.com/NixOS/nixpkgs/issues/278925
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315937
+base-commit: 0449b029e099413902dfdef4622b0caa26250b46

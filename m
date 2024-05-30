@@ -1,98 +1,161 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] v8: mark vulnerable, move dependents to `nodejs.libv8`
-Date: Thu, 30 May 2024 10:03:51 +0000
-Message-ID: <315851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] postgresqlPackages.plv8: 3.1.10 -> 3.2.2
+Date: Thu, 30 May 2024 10:03:52 +0000
+Message-ID: <315851.patch.773c17e75258@nixpkgs.nixlore.dev>
+In-Reply-To: <315851@nixpkgs.nixlore.dev>
+References: <315851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315851/commits/773c17e75258d2aa44dcef17123f129447f0ea11
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-nixpkgs `v8` package is basically unmaintained (no upgrade in 3 years) and it appears we can move all the dependents to `nodejs.liblv8`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review pr 315851` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages marked as broken and skipped:
-
-- postgresql12JitPackages.plv8
-- postgresql13JitPackages.plv8
-- postgresql14JitPackages.plv8
-- postgresql15JitPackages.plv8
-- postgresql16JitPackages.plv8
-- postgresqlJitPackages.plv8
-- rubyPackages.libv8
-- rubyPackages_3_1.libv8
-- rubyPackages_3_2.libv8
-- rubyPackages_3_3.libv8
-
-  31 packages built:
-
-- discourse
-- discourseAllPlugins
-- gitlab
-- gitlab-ee
-- gollum
-- jasp-desktop
-- mailcatcher
-- postgresql12Packages.plv8
-- postgresql13Packages.plv8
-- postgresql14Packages.plv8
-- postgresqlPackages.plv8 (postgresql15Packages.plv8)
-- postgresql16Packages.plv8
-- rubyPackages.coffee-script (rubyPackages_3_1.coffee-script)
-- rubyPackages.execjs (rubyPackages_3_1.execjs)
-- rubyPackages.github-pages (rubyPackages_3_1.github-pages)
-- rubyPackages.jekyll-coffeescript (rubyPackages_3_1.jekyll-coffeescript)
-- rubyPackages.jekyll-webmention_io (rubyPackages_3_1.jekyll-webmention_io)
-- rubyPackages.uglifier (rubyPackages_3_1.uglifier)
-- rubyPackages_3_2.coffee-script
-- rubyPackages_3_2.execjs
-- rubyPackages_3_2.github-pages
-- rubyPackages_3_2.jekyll-coffeescript
-- rubyPackages_3_2.jekyll-webmention_io
-- rubyPackages_3_2.uglifier
-- rubyPackages_3_3.coffee-script
-- rubyPackages_3_3.execjs
-- rubyPackages_3_3.github-pages
-- rubyPackages_3_3.jekyll-coffeescript
-- rubyPackages_3_3.jekyll-webmention_io
-- rubyPackages_3_3.uglifier
-- zammad
-
+Changes:
+https://github.com/plv8/plv8/blob/v3.2.2/Changes
 ---
+ ...001-build-Allow-using-V8-from-system.patch | 55 +++++++++----------
+ .../sql/postgresql/ext/plv8/default.nix       | 17 +++---
+ 2 files changed, 34 insertions(+), 38 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315851
-base-commit: d8a5a620da8e1cae5348ede15cd244705e02598c
+diff --git a/pkgs/servers/sql/postgresql/ext/plv8/0001-build-Allow-using-V8-from-system.patch b/pkgs/servers/sql/postgresql/ext/plv8/0001-build-Allow-using-V8-from-system.patch
+index 05f607911f20..e6099771ea1a 100644
+--- a/pkgs/servers/sql/postgresql/ext/plv8/0001-build-Allow-using-V8-from-system.patch
++++ b/pkgs/servers/sql/postgresql/ext/plv8/0001-build-Allow-using-V8-from-system.patch
+@@ -1,47 +1,44 @@
+ diff --git a/Makefile b/Makefile
+-index 38879cc..6e78eeb 100644
++index a705c11..08b952b 100644
+ --- a/Makefile
+ +++ b/Makefile
+-@@ -20,6 +20,7 @@ OBJS = $(SRCS:.cc=.o)
++@@ -13,11 +13,14 @@ OBJS = $(SRCS:.cc=.o)
+  MODULE_big = plv8-$(PLV8_VERSION)
+  EXTENSION = plv8
+  PLV8_DATA = plv8.control plv8--$(PLV8_VERSION).sql
+ +USE_SYSTEM_V8 = 0
+  
+- 
+- # Platform detection
+-@@ -41,6 +42,7 @@ PGXS := $(shell $(PG_CONFIG) --pgxs)
+- PG_VERSION_NUM := $(shell cat `$(PG_CONFIG) --includedir-server`/pg_config*.h \
+- 		   | perl -ne 'print $$1 and exit if /PG_VERSION_NUM\s+(\d+)/')
++ ifeq ($(OS),Windows_NT)
++ 	# noop for now
++ else
+++	ifeq ($(USE_SYSTEM_V8),0)
++ 	SHLIB_LINK += -Ldeps/v8-cmake/build
+++	endif
++ 	UNAME_S := $(shell uname -s)
++ 	ifeq ($(UNAME_S),Darwin)
++ 		CCFLAGS += -stdlib=libc++
++@@ -34,6 +37,7 @@ ifeq ($(NUMPROC),0)
++ 	NUMPROC = 1
++ endif
+  
+ +ifeq ($(USE_SYSTEM_V8),0)
+- AUTOV8_DIR = build/v8
+- AUTOV8_OUT = build/v8/out.gn/obj
+- AUTOV8_STATIC_LIBS = -lv8_libplatform -lv8_libbase
+-@@ -66,6 +68,7 @@ v8:
+- 	make -f Makefiles/Makefile.macos v8
+- endif
+- endif
++ SHLIB_LINK += -Ldeps/v8-cmake/build
++ 
++ all: v8 $(OBJS)
++@@ -46,11 +50,16 @@ deps/v8-cmake/build/libv8_libbase.a:
++ 	@cd deps/v8-cmake && mkdir -p build && cd build && cmake -Denable-fPIC=ON -DCMAKE_BUILD_TYPE=Release ../ && make -j $(NUMPROC)
++ 
++ v8: deps/v8-cmake/build/libv8_libbase.a
+++else
+++all: $(OBJS)
+ +endif
+  
+  # enable direct jsonb conversion by default
+  CCFLAGS += -DJSONB_DIRECT_CONVERSION
+-@@ -83,6 +86,7 @@ ifdef BIGINT_GRACEFUL
+- endif
+- 
+  
+ +ifeq ($(USE_SYSTEM_V8),0)
+- # We're gonna build static link.  Rip it out after include Makefile
+- SHLIB_LINK := $(filter-out -lv8, $(SHLIB_LINK))
+- 
+-@@ -101,6 +105,7 @@ else
+- 		SHLIB_LINK += -lrt -std=c++14 
+- 	endif
+- endif
++ CCFLAGS += -Ideps/v8-cmake/v8/include -std=c++17
+ +endif
+  
+- DATA = $(PLV8_DATA)
+- ifndef DISABLE_DIALECT
+--- 
+-2.37.3
+-
++ ifdef EXECUTION_TIMEOUT
++ 	CCFLAGS += -DEXECUTION_TIMEOUT
+diff --git a/pkgs/servers/sql/postgresql/ext/plv8/default.nix b/pkgs/servers/sql/postgresql/ext/plv8/default.nix
+index 2e8ac591a2dd..615dcb3a80ae 100644
+--- a/pkgs/servers/sql/postgresql/ext/plv8/default.nix
++++ b/pkgs/servers/sql/postgresql/ext/plv8/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, v8
++, nodejs_20
+ , perl
+ , postgresql
+ , jitSupport
+@@ -11,15 +11,17 @@
+ , gnugrep
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++let
++  libv8 = nodejs_20.libv8;
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "plv8";
+-  version = "3.1.10";
++  version = "3.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "plv8";
+     repo = "plv8";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-g1A/XPC0dX2360Gzvmo9/FSQnM6Wt2K4eR0pH0p9fz4=";
++    hash = "sha256-azO33v22EF+/sTNmwswxyDR0PhrvWfTENuLu6JgSGJ0=";
+   };
+ 
+   patches = [
+@@ -33,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    v8
++    libv8
+     postgresql
+   ];
+ 
+@@ -43,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Nixpkgs build a v8 monolith instead of separate v8_libplatform.
+     "USE_SYSTEM_V8=1"
+     "SHLIB_LINK=-lv8"
+-    "V8_OUTDIR=${v8}/lib"
++    "V8_OUTDIR=${libv8}/lib"
+   ];
+ 
+   installFlags = [
+@@ -56,9 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs ./generate_upgrade.sh
+-    # https://github.com/plv8/plv8/pull/506
+-    substituteInPlace generate_upgrade.sh \
+-      --replace " 2.3.10 " " 2.3.10 2.3.11 2.3.12 2.3.13 2.3.14 2.3.15 "
+   '';
+ 
+   postInstall = ''

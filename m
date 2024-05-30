@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke2: update and release packages by official release channels
-Date: Thu, 30 May 2024 10:24:31 +0000
-Message-ID: <315599.merged.1717064671@nixpkgs.nixlore.dev>
-In-Reply-To: <315599@nixpkgs.nixlore.dev>
-References: <315599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dict: fix build on darwin
+Date: Thu, 30 May 2024 10:26:53 +0000
+Message-ID: <315848.r2087881327@nixpkgs.nixlore.dev>
+In-Reply-To: <315848@nixpkgs.nixlore.dev>
+References: <315848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315599
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315848#pullrequestreview-2087881327
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8a5a620da8e1cae5348ede15cd244705e02598c.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

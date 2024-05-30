@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storj-uplink: 1.104.5 -> 1.105.2
-Date: Thu, 30 May 2024 15:47:45 +0000
-Message-ID: <315394.merged.1717084065@nixpkgs.nixlore.dev>
-In-Reply-To: <315394@nixpkgs.nixlore.dev>
-References: <315394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lego: 4.16.1 -> 4.17.3
+Date: Thu, 30 May 2024 15:48:01 +0000
+Message-ID: <315491.c2140016372@nixpkgs.nixlore.dev>
+In-Reply-To: <315491@nixpkgs.nixlore.dev>
+References: <315491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315394
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315491#issuecomment-2140016372
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7af63678cb285becd5b3904243b2530062be7826.
+Result of `nixpkgs-review pr 315491` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lego

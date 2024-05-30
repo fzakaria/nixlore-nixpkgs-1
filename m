@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
-Date: Wed, 29 May 2024 16:44:44 +0000
-Message-ID: <309595.c2137849680@nixpkgs.nixlore.dev>
-In-Reply-To: <309595@nixpkgs.nixlore.dev>
-References: <309595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo,clippy,rustc,rustfmt: 1.77.2 -> 1.78.0
+Date: Thu, 30 May 2024 09:19:57 +0000
+Message-ID: <309580.merged.1717060797@nixpkgs.nixlore.dev>
+In-Reply-To: <309580@nixpkgs.nixlore.dev>
+References: <309580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#issuecomment-2137849680
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309580
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @imincik An alternative could be to make the float16 feature optional in HDF5 and turn it off by default. I assume that this feature targets AI workloads. I could give it a try.
-
-I suggest to wait for fix in GDAL (https://github.com/OSGeo/gdal/pull/10052)
+Merged into staging as 30d447f9096af9c8adb28d42b52413a5c81ed776.

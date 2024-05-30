@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.sphinxawesome-theme: init at 5.1.4
-Date: Thu, 30 May 2024 11:59:19 +0000
-Message-ID: <314095.rc1620573191@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 12:01:07 +0000
+Message-ID: <314095.rc1620575874@nixpkgs.nixlore.dev>
 In-Reply-To: <314095.rc1620561658@nixpkgs.nixlore.dev>
 References: <314095@nixpkgs.nixlore.dev> <314095.rc1620561658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314095#discussion_r1620573191
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314095#discussion_r1620575874
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail "^7.2,<7.3" ">=7.3"
 > +  '';
 
-Does this help?
+perfect!

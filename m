@@ -1,15 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] webex: 43.11.0.28947 -> 44.5.0.29672
-Date: Thu, 30 May 2024 12:38:24 +0000
-Message-ID: <315666.merged.1717072704@nixpkgs.nixlore.dev>
-In-Reply-To: <315666@nixpkgs.nixlore.dev>
-References: <315666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make luaPackages.sqlite work out of the box
+Date: Thu, 30 May 2024 12:38:49 +0000
+Message-ID: <315732.c2139466000@nixpkgs.nixlore.dev>
+In-Reply-To: <315732@nixpkgs.nixlore.dev>
+References: <315732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315666
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315732#issuecomment-2139466000
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4da08daf9eafaafe9a23a1154f87e51c15f99806.
+Result of `nixpkgs-review pr 315732` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- lua54Packages.sqlite
+
+  9 packages built:
+
+- lua51Packages.sqlite
+- lua51Packages.toml
+- luaPackages.sqlite (lua52Packages.sqlite)
+- luaPackages.toml (lua52Packages.toml)
+- lua53Packages.sqlite
+- lua53Packages.toml
+- lua54Packages.toml
+- luajitPackages.sqlite
+- luajitPackages.toml

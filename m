@@ -1,37 +1,43 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "llvmPackages.libcxx: Fix compiling for OpenBSD"
-Date: Thu, 30 May 2024 05:04:22 +0000
-Message-ID: <315790.patch.8110970af91e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "llvmPackages.clang: Fix special-case for OpenBSD to be less special"
+Date: Thu, 30 May 2024 05:04:23 +0000
+Message-ID: <315790.patch.30d42ba5694d@nixpkgs.nixlore.dev>
 In-Reply-To: <315790@nixpkgs.nixlore.dev>
 References: <315790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315790/commits/8110970af91e4fc0c44c0addba58c72770d60c95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315790/commits/30d42ba5694da36ffab9f68c12e4468e1af8190d
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0c6d2eee3c9edd7d2d357c09e4dac7369e6afd2f.
+This reverts commit 222a29eb534527fc82d96cd681242c6e788cabc1.
 ---
  pkgs/development/compilers/llvm/18/default.nix | 7 +------
  1 file changed, 1 insertion(+), 6 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/18/default.nix b/pkgs/development/compilers/llvm/18/default.nix
-index f50af308cc4d..0deba2954aaa 100644
+index 0deba2954aaa..5b2b09bbb6ec 100644
 --- a/pkgs/development/compilers/llvm/18/default.nix
 +++ b/pkgs/development/compilers/llvm/18/default.nix
-@@ -396,12 +396,7 @@ in let
-     # so: we use the clang from this LLVM package set instead of the regular
-     # stdenv's compiler.
-     libcxx = callPackage ../common/libcxx {
--      patches = [
+@@ -1,6 +1,6 @@
+ { lowPrio, newScope, pkgs, lib, stdenv, cmake, ninja
+ , preLibcCrossHeaders
+-, libxml2, python3, fetchFromGitHub, fetchpatch, substituteAll, overrideCC, wrapCCWith, wrapBintoolsWith
++, libxml2, python3, fetchFromGitHub, substituteAll, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+ , targetLlvmLibraries # libraries, but from the next stage, for cross
+ , targetLlvm
+@@ -146,11 +146,6 @@ in let
+         # https://reviews.llvm.org/D51899
+         ./clang/gnu-install-dirs.patch
+         ../common/clang/add-nostdlibinc-flag.patch
 -        (fetchpatch {
--          url = "https://github.com/llvm/llvm-project/commit/1118c2e05e67a36ed8ca250524525cdb66a55256.patch";
--          sha256 = "sha256-2lDO9UsglvYAxDG3/iTXqGVHn1Hq3O7wtkCUb9I/Buc=";
+-          url = "https://github.com/llvm/llvm-project/commit/48c1364200b5649dda2f9ccbe382b0bd908b99de.patch";
+-          sha256 = "sha256-beSydky0P/06YDLk0GJDtcREpMcU2FspxuYU6EnQGfA=";
+-          stripLen = 1;
 -        })
--      ] ++ lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
-+      patches = lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
-         # https://github.com/llvm/llvm-project/issues/64226
-         ./libcxx/0001-darwin-10.12-mbstate_t-fix.patch
-       ];
+         (substituteAll {
+           src = ../common/clang/clang-at-least-16-LLVMgold-path.patch;
+           libllvmLibdir = "${tools.libllvm.lib}/lib";

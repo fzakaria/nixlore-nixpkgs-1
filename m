@@ -1,27 +1,50 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: add stdenv passthru chapter
-Date: Thu, 30 May 2024 17:20:01 +0000
-Message-ID: <315909.rc1621152442@nixpkgs.nixlore.dev>
-In-Reply-To: <315909.patch.03aaabda293a@nixpkgs.nixlore.dev>
-References: <315909@nixpkgs.nixlore.dev> <315909.patch.03aaabda293a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simp: init at 3.5.3
+Date: Thu, 30 May 2024 17:21:44 +0000
+Message-ID: <315825.rc1621158153@nixpkgs.nixlore.dev>
+In-Reply-To: <315825.patch.cf949dce2c86@nixpkgs.nixlore.dev>
+References: <315825@nixpkgs.nixlore.dev> <315825.patch.cf949dce2c86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315909#discussion_r1621152442
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315825#discussion_r1621158153
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
-> @@ -0,0 +1,253 @@
+> diff --git a/pkgs/by-name/si/simp/package.nix b/pkgs/by-name/si/simp/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +}
-> +```
-> +
-> +Much of the passthru's power comes from two features:
-> +- You can access passthru attributes as if they were set inside a derivation (e.g. `hello.baz.value1`).
-> +- These values are not passed to the builder, so you can change them without triggering a rebuild.
-> +
-> +One example of the passthru's power is how it enables us to associate the package for an interpreter Python or Ruby with a set of modules built for that specific interpreter (e.g., `python.pkgs` and `ruby.gems`) and to build runtime environments with a collection of those modules (e.g., (`python.withPackages`)[#python.withpackages-function] and `ruby.withPackages`).
+> +      darwin.apple_sdk.frameworks.AppKit
+> +      darwin.apple_sdk.frameworks.CoreGraphics
+> +      darwin.apple_sdk.frameworks.CoreServices
+> +      darwin.apple_sdk.frameworks.Foundation
+> +      darwin.apple_sdk.frameworks.Metal
+> +      darwin.apple_sdk.frameworks.QuartzCore
+> +    ]
+> +    ++ lib.optionals stdenv.isLinux [ wayland ];
 
-Not sure what this means. Is it being able to say `foopackage.python`?
+```suggestion
+  buildInputs =
+    [ stdenv.cc.cc.lib ]
+    ++ lib.optionals stdenv.isDarwin [
+      darwin.apple_sdk.frameworks.AppKit
+      darwin.apple_sdk.frameworks.CoreGraphics
+      darwin.apple_sdk.frameworks.CoreServices
+      darwin.apple_sdk.frameworks.Foundation
+      darwin.apple_sdk.frameworks.Metal
+      darwin.apple_sdk.frameworks.QuartzCore
+    ];
+  
+  appendRunpaths = [
+    (lib.makeLibraryPath (
+      [
+        dav1d
+        libheif
+        libxkbcommon
+        vulkan-loader
+      ]
+      ++ lib.optionals stdenv.isLinux [ wayland ]
+    ))
+  ];
+```

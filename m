@@ -1,19 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
-Date: Sat, 25 May 2024 15:24:20 +0000
-Message-ID: <284085.c2131308302@nixpkgs.nixlore.dev>
-In-Reply-To: <284085@nixpkgs.nixlore.dev>
-References: <284085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-startupitem: add `prependExtraArgs` and `appendExtraArgs`
+Date: Thu, 30 May 2024 20:01:26 +0000
+Message-ID: <284161.rc1621366101@nixpkgs.nixlore.dev>
+In-Reply-To: <284161.patch.c9de424f8727@nixpkgs.nixlore.dev>
+References: <284161@nixpkgs.nixlore.dev> <284161.patch.c9de424f8727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#issuecomment-2131308302
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284161#discussion_r1621366101
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My best guess is that the Mesa driver mismatch might be the reason why GPU acceleration doesn't work
+> diff --git a/pkgs/build-support/make-startupitem/default.nix b/pkgs/build-support/make-startupitem/default.nix
+> @@ -18,10 +20,16 @@ stdenv.mkDerivation {
+>    name = "autostart-${name}";
+>    priority = 5;
+>  
+> -  buildCommand = ''
+> +  buildCommand = let
+> +    argsStart = if extraArgsStart != [] then "${lib.escapeRegex (lib.escapeShellArgs extraArgsStart)} " else "";
 
-Yes that's expected. You'll get errors like this too if you are using Chromium browsers from unstable on stable NixOS system. 
-
-It will be fixed once this is merged and used like a normal package from nixpkgs.
+Can you use `lib.optionalString` instead of if/then/else?

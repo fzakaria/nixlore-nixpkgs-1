@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/prometheus: add query_log_file option
-Date: Thu, 30 May 2024 21:36:24 +0000
-Message-ID: <314828.r2089413614@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 21:37:26 +0000
+Message-ID: <314828.merged.1717105046@nixpkgs.nixlore.dev>
 In-Reply-To: <314828@nixpkgs.nixlore.dev>
 References: <314828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314828#pullrequestreview-2089413614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314828
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as a8377e1b0fa68240152a67891d29c231250ad5e5.

@@ -1,60 +1,47 @@
-From: "Colin" <colin@uninsane.org>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireplumber: add `enableSystemd` option
-Date: Thu, 30 May 2024 09:40:43 +0000
-Message-ID: <315847.patch.93517038743f@nixpkgs.nixlore.dev>
-In-Reply-To: <315847@nixpkgs.nixlore.dev>
-References: <315847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dict: fix build on darwin
+Date: Thu, 30 May 2024 09:43:37 +0000
+Message-ID: <315848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315847/commits/93517038743f963a50427705c05a12b3e5d03465
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315848
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setting this `false` causes the `libwireplumber-module-logind.so` module
-to not be built or shipped. audio devices which are ordinarily provided
-by logind (e.g. those under /dev/snd/) are no longer visible unless the
-user adds themselves to the `audio` group.
+## Description of changes
 
-best combined with `pipewire.override { inherit enableSystemd; }`
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/pipewire/wireplumber.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-index 2e2ef053a119..4424204a87ac 100644
---- a/pkgs/development/libraries/pipewire/wireplumber.nix
-+++ b/pkgs/development/libraries/pipewire/wireplumber.nix
-@@ -20,6 +20,7 @@
- # options
- , enableDocs ? true
- , enableGI ? true
-+, enableSystemd ? true
- }:
- 
- stdenv.mkDerivation rec {
-@@ -54,9 +55,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     glib
--    systemd
-     lua5_4
-     pipewire
-+  ] ++ lib.optionals enableSystemd [
-+    systemd
-   ];
- 
-   mesonFlags = [
-@@ -64,8 +66,10 @@ stdenv.mkDerivation rec {
-     (lib.mesonEnable "elogind" false)
-     (lib.mesonEnable "doc" enableDocs)
-     (lib.mesonEnable "introspection" enableGI)
--    (lib.mesonBool "systemd-system-service" true)
-+    (lib.mesonEnable "systemd" enableSystemd)
-+    (lib.mesonBool "systemd-system-service" enableSystemd)
-     (lib.mesonOption "systemd-system-unit-dir" "${placeholder "out"}/lib/systemd/system")
-+    (lib.mesonBool "systemd-user-service" enableSystemd)
-     (lib.mesonOption "sysconfdir" "/etc")
-   ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315848
+base-commit: 340d46ceac0640399b3618b52874ce6f5dbf30cf

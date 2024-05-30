@@ -1,15 +1,15 @@
-From: "libewa" <libewa@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running `nixos-rebuild` throws an error about an empty default.nix for the `nixos-23.11` derivation.
-Date: Sun, 26 May 2024 09:10:04 +0000
-Message-ID: <286271.closed.1716714604@nixpkgs.nixlore.dev>
-In-Reply-To: <286271@nixpkgs.nixlore.dev>
-References: <286271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: enable cross compilation
+Date: Thu, 30 May 2024 16:42:55 +0000
+Message-ID: <286473.c2140214069@nixpkgs.nixlore.dev>
+In-Reply-To: <286473@nixpkgs.nixlore.dev>
+References: <286473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286271
-X-GitHub-Login: libewa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286473#issuecomment-2140214069
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@ofborg build pkgsStatic.cmake

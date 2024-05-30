@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glab: 1.40.0 -> 1.41.0
-Date: Thu, 30 May 2024 04:02:42 +0000
-Message-ID: <315785.patch.e4661e18b2c0@nixpkgs.nixlore.dev>
-In-Reply-To: <315785@nixpkgs.nixlore.dev>
-References: <315785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] buildLinux: allow changing the pname
+Date: Thu, 30 May 2024 04:08:26 +0000
+Message-ID: <315701.r2087184798@nixpkgs.nixlore.dev>
+In-Reply-To: <315701@nixpkgs.nixlore.dev>
+References: <315701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315785/commits/e4661e18b2c0594804f7ff8346b92bd6c97e3c27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315701#pullrequestreview-2087184798
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/glab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/glab/default.nix b/pkgs/applications/version-management/glab/default.nix
-index 2d704143bfda..9f3e08464dd3 100644
---- a/pkgs/applications/version-management/glab/default.nix
-+++ b/pkgs/applications/version-management/glab/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "glab";
--  version = "1.40.0";
-+  version = "1.41.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-setvszKdG2EQUlVJNbo7gPKE4b7lfdGT30MC82Kk2/s=";
-+    hash = "sha256-DvIp7eMBWKWQ5VW9MW391xnUz8o1KNz1mkJtu7YVILo=";
-   };
- 
--  vendorHash = "sha256-vx4dNFM0PfapRQxz9ef1vNs4RiZlZDNhcKlo87gjGTs=";
-+  vendorHash = "sha256-WM19Kx2b31e4/iA92U9FUuF8R1DMvbKotE2D9HpLQpQ=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>

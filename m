@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-vanity-keygen: 0.0.9 -> 0.1.0
-Date: Thu, 30 May 2024 15:48:31 +0000
-Message-ID: <315260.merged.1717084111@nixpkgs.nixlore.dev>
-In-Reply-To: <315260@nixpkgs.nixlore.dev>
-References: <315260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lego: 4.16.1 -> 4.17.3
+Date: Thu, 30 May 2024 15:49:59 +0000
+Message-ID: <315491.r2088710504@nixpkgs.nixlore.dev>
+In-Reply-To: <315491@nixpkgs.nixlore.dev>
+References: <315491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315260
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315491#pullrequestreview-2088710504
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbc5888209534cac621a4aaebbc38f9b0d83413a.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

@@ -1,45 +1,50 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "huetremy" <huetremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fretboard: 6.1 -> 7.0
-Date: Thu, 30 May 2024 06:39:15 +0000
-Message-ID: <315812.patch.6b39e88b9bf7@nixpkgs.nixlore.dev>
-In-Reply-To: <315812@nixpkgs.nixlore.dev>
-References: <315812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] homer: init at 24.04.1
+Date: Thu, 30 May 2024 06:43:26 +0000
+Message-ID: <315813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315812/commits/6b39e88b9bf702a4c735d444d1849beed816dcd9
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315813
+X-GitHub-Login: huetremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fretboard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/fr/fretboard/package.nix b/pkgs/by-name/fr/fretboard/package.nix
-index a4582832ae2d..3dc1ea0f2a96 100644
---- a/pkgs/by-name/fr/fretboard/package.nix
-+++ b/pkgs/by-name/fr/fretboard/package.nix
-@@ -18,19 +18,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fretboard";
--  version = "6.1";
-+  version = "7.0";
- 
-   src = fetchFromGitHub {
-     owner = "bragefuglseth";
-     repo = "fretboard";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Jr7DxoOmggcAxU1y+2jXZvMgAf9SDSA7t5Jr2AYZV7s=";
-+    hash = "sha256-8AfIvmL6ttmsH95KRMSv+1RaYYU2h+nVaZozLfxLWXc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     src = finalAttrs.src;
-     name = "${finalAttrs.pname}-${finalAttrs.version}";
--    hash = "sha256-P7dafWBaHVrxh30YxKiraKPMjtmGTTNd8qvoJ1M2vKI=";
-+    hash = "sha256-kFV3zd7xp2hBMAdIXZAJhH/BSTKy6DgnFqz7h0yNWgs=";
-   };
- 
-   nativeBuildInputs = [
+Add homer, a simple dashboard application. This package contains the built static site to be served (eg by nginx).
+I added a `package-lock.json` as homer uses `pnpm` and it seems that it is not possible to use this yet #231513
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315813
+base-commit: 8a9a6c764e378813aba0ecab703aeda72bcc2d74

@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.requests: 2.31.0 -> 2.32.3
-Date: Thu, 30 May 2024 00:26:49 +0000
-Message-ID: <315293.merged.1717028809@nixpkgs.nixlore.dev>
-In-Reply-To: <315293@nixpkgs.nixlore.dev>
-References: <315293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_28: 1.28.9+k3s1 -> 1.28.10+k3s1
+Date: Thu, 30 May 2024 00:47:21 +0000
+Message-ID: <315541.r2086897902@nixpkgs.nixlore.dev>
+In-Reply-To: <315541@nixpkgs.nixlore.dev>
+References: <315541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315293
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315541#pullrequestreview-2086897902
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 02aebb71783d9627d4c6f95e212dcd6b4b6283c2.
+Approved.
+
+Tests are good.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

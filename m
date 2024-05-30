@@ -1,21 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-sharp-2_0: fix build on darwin
-Date: Thu, 30 May 2024 08:12:39 +0000
-Message-ID: <315717.c2138953379@nixpkgs.nixlore.dev>
-In-Reply-To: <315717@nixpkgs.nixlore.dev>
-References: <315717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] ssh-audit: install man page
+Date: Thu, 30 May 2024 08:14:23 +0000
+Message-ID: <315577.merged.1717056863@nixpkgs.nixlore.dev>
+In-Reply-To: <315577@nixpkgs.nixlore.dev>
+References: <315577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315717#issuecomment-2138953379
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315577
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315717` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- gtk-sharp-2_0
-- hyena
-- smuxi
+Merged into release-24.05 as fb29a558c89516afccd79a5b89d1a9adc0278cb0.

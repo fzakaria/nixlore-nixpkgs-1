@@ -1,27 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "heisfer" <heisfer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marknote: init at 1.2.1
-Date: Thu, 30 May 2024 13:31:50 +0000
-Message-ID: <315888.rc1620726521@nixpkgs.nixlore.dev>
-In-Reply-To: <315888.rc1620692221@nixpkgs.nixlore.dev>
-References: <315888@nixpkgs.nixlore.dev> <315888.rc1620692221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwalarmd: init at 0.1.0
+Date: Thu, 30 May 2024 13:32:28 +0000
+Message-ID: <315703.rc1620727703@nixpkgs.nixlore.dev>
+In-Reply-To: <315703.patch.b191f505bba3@nixpkgs.nixlore.dev>
+References: <315703@nixpkgs.nixlore.dev> <315703.patch.b191f505bba3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315888#discussion_r1620726521
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315703#discussion_r1620727703
+X-GitHub-Login: heisfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/misc/marknote/default.nix b/pkgs/kde/misc/marknote/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/pw/pwalarmd/package.nix b/pkgs/by-name/pw/pwalarmd/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +
-> +  src = fetchurl {
-> +    url = "mirror://kde/stable/marknote/marknote-${version}.tar.xz";
-> +    hash = "sha256-HzImkm8l8Rqiuyq2QezfdqJ1hxIdLZhiIGVM9xzpyaA=";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-xoC1PtDQjkvoWb9x8A43ITo6xyYOv9hxH2pxiZBBvKI=";
 > +  };
 > +
-> +  extraNativeBuildInputs = [
-> +    extra-cmake-modules
+> +  cargoHash = "sha256-cRAFnmgvzWLFAjB7H1rU4FdxMwm0J6d76kdFPoXpPMw=";
+> +
+> +  meta = with lib; {
 
-true. fixed. thx.
+`with lib;` is antipattern. Use lib.licenses lib.maintainers

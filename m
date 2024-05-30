@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] netbird: 0.27.7 -> 0.27.10
-Date: Thu, 30 May 2024 15:47:06 +0000
-Message-ID: <315931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbird: 0.27.7 -> 0.27.10
+Date: Thu, 30 May 2024 15:47:07 +0000
+Message-ID: <315931.patch.8bfc345c2d72@nixpkgs.nixlore.dev>
+In-Reply-To: <315931@nixpkgs.nixlore.dev>
+References: <315931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315931/commits/8bfc345c2d7270337e28f2f536b1bb0036f2c35d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #315550.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b769f587e137f3abcd60dc23d8d6a6fda2f1e60c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315931
-base-commit: a724abcfdab7999a7812f62cc8a126baf41959a4
+ pkgs/tools/networking/netbird/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index 54eab181ac20..b10663216e03 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -31,16 +31,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "netbird";
+-  version = "0.27.7";
++  version = "0.27.10";
+ 
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-byUmgttd0v47G1Powww/YtXOw7TT6Fe2uoOuBOp2l78=";
++    hash = "sha256-eliLEyw++NE+OTu4TNJWLptPDVCYUySRciBRoebmXYc=";
+   };
+ 
+-  vendorHash = "sha256-LPq6ovulE+xdoRaQpwA0mNqw3kFxMs/am1ucO8UmDtU=";
++  vendorHash = "sha256-gV/Jx5QEVw2PjMP3BRkZCZ0lo5i8DUddSs+yntfBcTM=";
+ 
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
+ 

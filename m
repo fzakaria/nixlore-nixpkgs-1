@@ -1,15 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_18.{clang,libcxx}: Revert redundant openbsd patches
-Date: Thu, 30 May 2024 07:11:52 +0000
-Message-ID: <315790.c2138834299@nixpkgs.nixlore.dev>
-In-Reply-To: <315790@nixpkgs.nixlore.dev>
-References: <315790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textpieces: 3.4.1 -> 4.0.6, refactor
+Date: Thu, 30 May 2024 07:13:47 +0000
+Message-ID: <315651.merged.1717053227@nixpkgs.nixlore.dev>
+In-Reply-To: <315651@nixpkgs.nixlore.dev>
+References: <315651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315790#issuecomment-2138834299
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315651
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build llvmPackages_18.clang llvmPackages_18.libcxx tests.cc-wrapper.llvmTests.llvmPackages_18
+Merged into master as 9376e88451fdbfe0a68fd05bcd0ff80a92d36a7e.

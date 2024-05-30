@@ -1,27 +1,27 @@
 From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] simpleBluez: init at 0.7.3, simpleDBus: init at 0.7.3, zmkBATx: init at 1.0.1
-Date: Thu, 30 May 2024 14:39:56 +0000
-Message-ID: <315844.rc1620853170@nixpkgs.nixlore.dev>
-In-Reply-To: <315844.rc1620559510@nixpkgs.nixlore.dev>
-References: <315844@nixpkgs.nixlore.dev> <315844.rc1620559510@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 14:40:35 +0000
+Message-ID: <315844.rc1620854172@nixpkgs.nixlore.dev>
+In-Reply-To: <315844.rc1620549863@nixpkgs.nixlore.dev>
+References: <315844@nixpkgs.nixlore.dev> <315844.rc1620549863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844#discussion_r1620853170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844#discussion_r1620854172
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/simpleBluez/package.nix b/pkgs/by-name/si/simpleBluez/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/by-name/zm/zmkBATx/package.nix b/pkgs/by-name/zm/zmkBATx/package.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +, lib
-> +}:
-> +let
-> +  pname = "simpleBluez";
-> +  version = "0.7.3";
-> +  src = fetchFromGitHub {
-> +    owner = "OpenBluetoothToolbox";
-> +    repo = pname;
+> +    qt6.qtconnectivity
+> +    dbus.lib
+> +    simpleBluez
+> +  ];
+> +
+> +  patchPhase = ''
+> +    runHook prePatch
+> +    substituteInPlace zmkBATx.pro --replace "/usr/include/dbus-1.0" "${dbus.dev}/include/dbus-1.0"
 
-Ooops, I corrected it but (the hash was the correct one), probably I probably inadvertently reverted the change.
+Done

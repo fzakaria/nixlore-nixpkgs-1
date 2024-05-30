@@ -1,69 +1,60 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python311Packages.keras: 3.2.1 -> 3.3.3
-Date: Thu, 30 May 2024 13:41:46 +0000
-Message-ID: <312985.c2139585964@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 14:31:37 +0000
+Message-ID: <312985.c2139710076@nixpkgs.nixlore.dev>
 In-Reply-To: <312985@nixpkgs.nixlore.dev>
 References: <312985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985#issuecomment-2139585964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312985#issuecomment-2139710076
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 312985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 312985` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  20 packages marked as broken and skipped:
+  22 packages marked as broken and skipped:
 
+- private-gpt
+- private-gpt.dist
 - python311Packages.bambi
 - python311Packages.bambi.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
 - python311Packages.mhcflurry
 - python311Packages.mhcflurry.dist
 - python311Packages.n3fit
 - python311Packages.n3fit.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
 - python311Packages.tf2onnx
 - python311Packages.tf2onnx.dist
-- python311Packages.treex
-- python311Packages.treex.dist
 - python311Packages.trfl
 - python311Packages.trfl.dist
 - tts
 - tts.dist
 
-  118 packages built:
+  100 packages built:
 
-- private-gpt
-- private-gpt.dist
 - python311Packages.clarifai
 - python311Packages.clarifai.dist
 - python311Packages.cleanlab
 - python311Packages.cleanlab.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
 - python311Packages.edward
 - python311Packages.edward.dist
 - python311Packages.fastai
 - python311Packages.fastai.dist
-- python311Packages.flax
-- python311Packages.flax.dist
 - python311Packages.k-diffusion
 - python311Packages.k-diffusion.dist
 - python311Packages.keras
 - python311Packages.keras.dist
-- python311Packages.llama-index
 - python311Packages.llama-index-agent-openai
 - python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
 - python311Packages.llama-index-core
 - python311Packages.llama-index-core.dist
 - python311Packages.llama-index-embeddings-gemini
@@ -114,23 +105,18 @@ Result of `nixpkgs-review pr 312985` run on x86_64-linux [1](https://github.com/
 - python311Packages.llama-index-readers-txtai.dist
 - python311Packages.llama-index-readers-weather
 - python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
 - python311Packages.llama-index-vector-stores-google
 - python311Packages.llama-index-vector-stores-google.dist
 - python311Packages.llama-index-vector-stores-postgres
 - python311Packages.llama-index-vector-stores-postgres.dist
 - python311Packages.llama-index-vector-stores-qdrant
 - python311Packages.llama-index-vector-stores-qdrant.dist
-- python311Packages.llama-index.dist
 - python311Packages.llama-parse
 - python311Packages.llama-parse.dist
 - python311Packages.namex
 - python311Packages.namex.dist
 - python311Packages.objax
 - python311Packages.objax.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
 - python311Packages.pymc
 - python311Packages.pymc.dist
 - python311Packages.pytensor
@@ -151,8 +137,6 @@ Result of `nixpkgs-review pr 312985` run on x86_64-linux [1](https://github.com/
 - python311Packages.textacy.dist
 - python311Packages.textnets
 - python311Packages.textnets.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist
 - python312Packages.namex

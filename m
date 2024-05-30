@@ -1,19 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.Rbwa: fix build
-Date: Thu, 30 May 2024 13:39:03 +0000
-Message-ID: <315444.r2088319673@nixpkgs.nixlore.dev>
-In-Reply-To: <315444@nixpkgs.nixlore.dev>
-References: <315444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: 2.18 -> 2.22
+Date: Thu, 30 May 2024 13:44:29 +0000
+Message-ID: <315262.c2139591240@nixpkgs.nixlore.dev>
+In-Reply-To: <315262@nixpkgs.nixlore.dev>
+References: <315262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315444#pullrequestreview-2088319673
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315262#issuecomment-2139591240
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm!
-
-Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>
+@Ma27 are you still maintaining nix in nixpkgs or not?

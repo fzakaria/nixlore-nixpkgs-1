@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfmvoice: 0.0.0-unstable-2023-12-05 -> 0-unstable-2024-05-30
-Date: Thu, 30 May 2024 21:45:37 +0000
-Message-ID: <316002.patch.e6ca472ac6e6@nixpkgs.nixlore.dev>
-In-Reply-To: <316002@nixpkgs.nixlore.dev>
-References: <316002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: init at 0-unstable-2024-05-29
+Date: Thu, 30 May 2024 21:46:03 +0000
+Message-ID: <315575.rc1621459934@nixpkgs.nixlore.dev>
+In-Reply-To: <315575.rc1621447818@nixpkgs.nixlore.dev>
+References: <315575@nixpkgs.nixlore.dev> <315575.rc1621447818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316002/commits/e6ca472ac6e6f599ddbee2485f099254736fcc78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315575#discussion_r1621459934
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libfmvoice/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  version = "0-unstable-2024-05-29";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "itsjunetime";
+> +    repo = "tdf";
+> +    fetchSubmodules = true;
+> +    rev = "51b49b01115d9e25c597c3c29768bf1069a6c6b2";
+> +    hash = "sha256-CWnB1e/EWHqSqiOpK2SjlbAry5GHwPlZNP9RQkLA4zQ=";
 
-diff --git a/pkgs/by-name/li/libfmvoice/package.nix b/pkgs/by-name/li/libfmvoice/package.nix
-index 06284bfd5eaf..294b9c34c6b4 100644
---- a/pkgs/by-name/li/libfmvoice/package.nix
-+++ b/pkgs/by-name/li/libfmvoice/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libfmvoice";
--  version = "0.0.0-unstable-2023-12-05";
-+  version = "0-unstable-2024-05-30";
- 
-   src = fetchFromGitHub {
-     owner = "vampirefrog";
-     repo = "libfmvoice";
--    rev = "38b1a0c627ef66fcd9c672c215d2b9849163df12";
--    hash = "sha256-kXthY9TynIXNX9wmgn13vs4Mrrv/dmEr7zlWiKstjGk=";
-+    rev = "0e58cfb323dc6461c705a5fadac4362a17fbec4e";
-+    hash = "sha256-HyGB180roo28vJ+11/ocoKu1kHpn6GxtEg9NluQsECg=";
-   };
- 
-   strictDeps = true;
+Done!

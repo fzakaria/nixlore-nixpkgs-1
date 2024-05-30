@@ -1,48 +1,66 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbcl: 2.4.4 -> 2.4.5
-Date: Thu, 30 May 2024 13:44:39 +0000
-Message-ID: <315896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbcl: 2.4.4 -> 2.4.5
+Date: Thu, 30 May 2024 13:44:40 +0000
+Message-ID: <315896.patch.1acef6e636e4@nixpkgs.nixlore.dev>
+In-Reply-To: <315896@nixpkgs.nixlore.dev>
+References: <315896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315896/commits/1acef6e636e4111933dfd0213ee20ffaafe997c7
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Regular version update
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/sbcl/default.nix |  6 +++---
+ pkgs/top-level/all-packages.nix             | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315896
-base-commit: c095274ad8088c4d01154f75332ac81c3f0392cf
+diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+index 75ead6184aa8..c18648da2eba 100644
+--- a/pkgs/development/compilers/sbcl/default.nix
++++ b/pkgs/development/compilers/sbcl/default.nix
+@@ -19,12 +19,12 @@
+ 
+ let
+   versionMap = {
+-    "2.4.3" = {
+-      sha256 = "sha256-icmq35K4KtPHSj1PFYoDiJPeoOTzlNyvyWNYPDC3w/I=";
+-    };
+     "2.4.4" = {
+       sha256 = "sha256-ipMmJ7Px2OlhjxzcIl7csAJFaARpfiyH0UBoN2ShBtU=";
+     };
++    "2.4.5" = {
++      sha256 = "sha256-TfaOkMkDGAdkK0t2GYjetb9qG9FSxHI0goNO+nNae9E=";
++    };
+   };
+   # Collection of pre-built SBCL binaries for platforms that need them for
+   # bootstrapping. Ideally these are to be avoided.  If ECL (or any other
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b644950f1661..c6a786c57c1b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25299,17 +25299,17 @@ with pkgs;
+   };
+ 
+   # Steel Bank Common Lisp
+-  sbcl_2_4_3 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl { version = "2.4.3"; };
++  sbcl_2_4_4 = wrapLisp {
++    pkg = callPackage ../development/compilers/sbcl { version = "2.4.4"; };
+     faslExt = "fasl";
+     flags = [ "--dynamic-space-size" "3000" ];
+   };
+-  sbcl_2_4_4 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl { version = "2.4.4"; };
++  sbcl_2_4_5 = wrapLisp {
++    pkg = callPackage ../development/compilers/sbcl { version = "2.4.5"; };
+     faslExt = "fasl";
+     flags = [ "--dynamic-space-size" "3000" ];
+   };
+-  sbcl = sbcl_2_4_4;
++  sbcl = sbcl_2_4_5;
+ 
+   sbclPackages = recurseIntoAttrs sbcl.pkgs;
+ 

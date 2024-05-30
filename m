@@ -1,56 +1,30 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/hyprland: disable wlr-portal for Hyprland
-Date: Thu, 30 May 2024 08:01:02 +0000
-Message-ID: <315827.patch.0b0b7cefcce7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/hyprland: add fufexan as maintainer
+Date: Thu, 30 May 2024 08:01:03 +0000
+Message-ID: <315827.patch.98f9f9951aa9@nixpkgs.nixlore.dev>
 In-Reply-To: <315827@nixpkgs.nixlore.dev>
 References: <315827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827/commits/0b0b7cefcce7f67bd56e2903be34db579b22528a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827/commits/98f9f9951aa9a2457fbaad18039bae477df0c32d
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit:
-- Adds wlr-portal override of wayland-session module (enabled by default)
-- Disable it for hyprland module
+Per https://github.com/NixOS/nixpkgs/pull/315827#issuecomment-2139073465
 ---
- nixos/modules/programs/wayland/hyprland.nix        | 1 +
- nixos/modules/programs/wayland/wayland-session.nix | 9 +++++++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ nixos/modules/programs/wayland/hyprland.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-index f5ca741f9432..1d6fe4f102cd 100644
+index 1d6fe4f102cd..7e979f017c98 100644
 --- a/nixos/modules/programs/wayland/hyprland.nix
 +++ b/nixos/modules/programs/wayland/hyprland.nix
-@@ -70,6 +70,7 @@ in
-     (import ./wayland-session.nix {
-       inherit lib pkgs;
-       xwayland = cfg.xwayland.enable;
-+      wlr-portal = false; # Hyprland has its own portal, wlr is not needed
-     })
-   ]);
- 
-diff --git a/nixos/modules/programs/wayland/wayland-session.nix b/nixos/modules/programs/wayland/wayland-session.nix
-index e9c12da156ab..094af8388c72 100644
---- a/nixos/modules/programs/wayland/wayland-session.nix
-+++ b/nixos/modules/programs/wayland/wayland-session.nix
-@@ -1,4 +1,9 @@
--{ lib, pkgs, xwayland ? true }:
-+{
-+  lib,
-+  pkgs,
-+  xwayland ? true,
-+  wlr-portal ? true,
-+}:
- 
- {
-   security = {
-@@ -14,5 +19,5 @@
-     xwayland.enable = lib.mkDefault xwayland;
-   };
- 
--  xdg.portal.wlr.enable = lib.mkDefault true;
-+  xdg.portal.wlr.enable = wlr-portal;
+@@ -88,4 +88,6 @@ in
+       "Nvidia patches are no longer needed"
+     )
+   ];
++
++  meta.maintainers = with lib.maintainers; [ fufexan ];
  }

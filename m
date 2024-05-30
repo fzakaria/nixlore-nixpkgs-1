@@ -1,49 +1,42 @@
-From: "Hentioe" <Hentioe@users.noreply.github.com>
+From: "Hentioe" <meow.i5.br@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termius: 8.1.2 -> 8.12.5
-Date: Thu, 30 May 2024 16:34:32 +0000
-Message-ID: <315946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] termius: 8.1.2 -> 8.12.5
+Date: Thu, 30 May 2024 16:34:33 +0000
+Message-ID: <315946.patch.d7864cb6ef7d@nixpkgs.nixlore.dev>
+In-Reply-To: <315946@nixpkgs.nixlore.dev>
+References: <315946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315946/commits/d7864cb6ef7d98c86ead60b206ea6395b1319323
 X-GitHub-Login: Hentioe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Chnagelog: https://support.termius.com/hc/en-us/articles/4404036107673-Windows-Linux-Mac
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/termius/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315946
-base-commit: 3e815e636151b8e43f885f73e6264a68ff38aa03
+diff --git a/pkgs/applications/networking/termius/default.nix b/pkgs/applications/networking/termius/default.nix
+index 0f16865ac8e3..a6056ec1212f 100644
+--- a/pkgs/applications/networking/termius/default.nix
++++ b/pkgs/applications/networking/termius/default.nix
+@@ -14,7 +14,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "termius";
+-  version = "8.1.2";
++  version = "8.12.5";
+ 
+   src = fetchurl {
+     # find the latest version with
+@@ -23,8 +23,8 @@ stdenv.mkDerivation rec {
+     # curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-app | jq '.download_url' -r
+     # and the sha512 with
+     # curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-app | jq '.download_sha512' -r
+-    url = "https://api.snapcraft.io/api/v1/snaps/download/WkTBXwoX81rBe3s3OTt3EiiLKBx2QhuS_167.snap";
+-    hash = "sha512-M/cyLfSnoCFJcdGXlA5/kH/MuyRpYcfBoyp6y6KSsTyh8Goq6niGZAQcCdIjNX8KVUvmcTWISsx8so4W5BrkCw==";
++    url = "https://api.snapcraft.io/api/v1/snaps/download/WkTBXwoX81rBe3s3OTt3EiiLKBx2QhuS_191.snap";
++    hash = "sha512-k4OuMOvDT0cpcP+Ax4rObutvT6A0AnKmRC3QosSOKeLt8AUt37jO83WnMs/KJMa/dZiVBgrYr0kdw+svA9yYdw==";
+   };
+ 
+   desktopItem = makeDesktopItem {

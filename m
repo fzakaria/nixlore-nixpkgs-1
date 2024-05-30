@@ -1,145 +1,27 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 4.2.8 -> 4.2.9
-Date: Thu, 30 May 2024 17:19:24 +0000
-Message-ID: <315952.patch.e419c6caf1f0@nixpkgs.nixlore.dev>
-In-Reply-To: <315952@nixpkgs.nixlore.dev>
-References: <315952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: add stdenv passthru chapter
+Date: Thu, 30 May 2024 17:20:01 +0000
+Message-ID: <315909.rc1621152442@nixpkgs.nixlore.dev>
+In-Reply-To: <315909.patch.03aaabda293a@nixpkgs.nixlore.dev>
+References: <315909@nixpkgs.nixlore.dev> <315909.patch.03aaabda293a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315952/commits/e419c6caf1f0f328f20cde1a5628b621658c6406
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315909#discussion_r1621152442
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5fe3210557b634a521e81357ae2af9637b09c46)
----
- pkgs/servers/mastodon/gemset.nix | 35 +++++++++++++++++++++-----------
- pkgs/servers/mastodon/source.nix |  4 ++--
- 2 files changed, 25 insertions(+), 14 deletions(-)
+> diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
+> @@ -0,0 +1,253 @@
+> [...]
+> +}
+> +```
+> +
+> +Much of the passthru's power comes from two features:
+> +- You can access passthru attributes as if they were set inside a derivation (e.g. `hello.baz.value1`).
+> +- These values are not passed to the builder, so you can change them without triggering a rebuild.
+> +
+> +One example of the passthru's power is how it enables us to associate the package for an interpreter Python or Ruby with a set of modules built for that specific interpreter (e.g., `python.pkgs` and `ruby.gems`) and to build runtime environments with a collection of those modules (e.g., (`python.withPackages`)[#python.withpackages-function] and `ruby.withPackages`).
 
-diff --git a/pkgs/servers/mastodon/gemset.nix b/pkgs/servers/mastodon/gemset.nix
-index bc556d4f3673..749ed890e6ef 100644
---- a/pkgs/servers/mastodon/gemset.nix
-+++ b/pkgs/servers/mastodon/gemset.nix
-@@ -1069,10 +1069,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1pd7pamzhdz2w0fbcvsfn2nyslznvphnwj16zw35g2b28zd2xyzx";
-+      sha256 = "1sfc7svf7h1ja6zmsq9f3ps6pg0q4hymphh6rk7ipmp7ygqjkii3";
-       type = "gem";
-     };
--    version = "2.2.7";
-+    version = "2.3.1";
-   };
-   ffi = {
-     groups = ["default"];
-@@ -1416,10 +1416,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "04315mf4p9qa97grdfqv922paghzdfrbb982ap0p99rqwla4znv6";
-+      sha256 = "13xhvkh2fxydcf466az172nwfykzppm3g9ckp8mafsib45w77clj";
-       type = "gem";
-     };
--    version = "1.15.3";
-+    version = "1.15.3.1";
-   };
-   json-ld = {
-     dependencies = ["htmlentities" "json-canonicalization" "link_header" "multi_json" "rack" "rdf"];
-@@ -1881,10 +1881,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "173zavvxlwyi48lfskk48wcrdbkvjlhjhvy4jpcrfx72rpjjx4k8";
-+      sha256 = "1lla2macphrlbzkirk0nwwwhcijrfymyfjjw1als0kwqd0n1cdpc";
-       type = "gem";
-     };
--    version = "1.16.2";
-+    version = "1.16.5";
-   };
-   nsa = {
-     dependencies = ["activesupport" "concurrent-ruby" "sidekiq" "statsd-ruby"];
-@@ -2200,10 +2200,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "02lvkg1nb4z3zc2nry545dap7a64bb9h2k8waxfz0jkabkgnpimw";
-+      sha256 = "06ysmn14pdf2wyr7agm0qvvr9pzcgyf39w4yvk2n05w9k4alwpa1";
-       type = "gem";
-     };
--    version = "2.0.1";
-+    version = "2.0.2";
-   };
-   rack-oauth2 = {
-     dependencies = ["activesupport" "attr_required" "httpclient" "json-jwt" "rack"];
-@@ -2445,24 +2445,25 @@
-     version = "3.1.0";
-   };
-   rexml = {
-+    dependencies = ["strscan"];
-     groups = ["default" "development" "test"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "05i8518ay14kjbma550mv0jm8a6di8yp5phzrd8rj44z9qnrlrp0";
-+      sha256 = "0d8ivcirrrxpkpjc1c835wknc9s2fl54xpw08s177yfrh5ish209";
-       type = "gem";
-     };
--    version = "3.2.6";
-+    version = "3.2.8";
-   };
-   rotp = {
-     groups = ["default"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "10mmzc85y7andsich586ndykw678qn1ns2wpjxrg0sc0gr4w3pig";
-+      sha256 = "0m48hv6wpmmm6cjr6q92q78h1i610riml19k5h1dil2yws3h1m3m";
-       type = "gem";
-     };
--    version = "6.2.2";
-+    version = "6.3.0";
-   };
-   rouge = {
-     groups = ["default" "development"];
-@@ -2955,6 +2956,16 @@
-     };
-     version = "0.8.0";
-   };
-+  strscan = {
-+    groups = ["default" "development" "test"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1isbzxvykrm2h8msyq1c8ajypg7950w2mh0hrlgndhw52d1fic3c";
-+      type = "gem";
-+    };
-+    version = "3.0.9";
-+  };
-   swd = {
-     dependencies = ["activesupport" "attr_required" "httpclient"];
-     groups = ["default"];
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 13165c3405fb..2c4eaafbbbf6 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -1,7 +1,7 @@
- # This file was generated by pkgs.mastodon.updateScript.
- { fetchFromGitHub, applyPatches, patches ? [] }:
- let
--  version = "4.2.8";
-+  version = "4.2.9";
- in
- (
-   applyPatches {
-@@ -9,7 +9,7 @@ in
-       owner = "mastodon";
-       repo = "mastodon";
-       rev = "v${version}";
--      hash = "sha256-7/E7iHqJxmYSorXYti7h8EbP7wcOAaD04ToLeU2I/nY=";
-+      hash = "sha256-VjR4lXlb1p8mmpOGxPqbmCCEaB7SP90ccPSMfGFx6IQ=";
-     };
-     patches = patches ++ [];
-   }) // {
+Not sure what this means. Is it being able to say `foopackage.python`?

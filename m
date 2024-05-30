@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 2.1.0 -> 2.3.3
-Date: Thu, 30 May 2024 16:23:35 +0000
-Message-ID: <315944.patch.3ec4800cbd04@nixpkgs.nixlore.dev>
-In-Reply-To: <315944@nixpkgs.nixlore.dev>
-References: <315944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simpleBluez: init at 0.7.3, simpleDBus: init at 0.7.3, zmkBATx: init at 1.0.1
+Date: Thu, 30 May 2024 16:31:54 +0000
+Message-ID: <315844.rc1621058761@nixpkgs.nixlore.dev>
+In-Reply-To: <315844.rc1620953094@nixpkgs.nixlore.dev>
+References: <315844@nixpkgs.nixlore.dev> <315844.rc1620953094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315944/commits/3ec4800cbd047e84a6e5f292a6f0048f407377b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844#discussion_r1621058761
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/werf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/zm/zmkBATx/package.nix b/pkgs/by-name/zm/zmkBATx/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    simpleDBus
+> +  ];
+> +
+> +  patchPhase = ''
+> +    runHook prePatch
+> +    substituteInPlace zmkBATx.pro --replace-fail "/usr/include/dbus-1.0" "${dbus.dev}/include/dbus-1.0"
+> +    substituteInPlace zmkBATx.pro --replace-fail "/usr/lib/x86_64-linux-gnu/dbus-1.0/include" "${dbus.lib}/lib/dbus-1.0/include"
+> +    substituteInPlace zmkBATx.pro --replace-fail "PREFIX = /usr/local" "PREFIX = $out"
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index cc1347d0f4d0..10b952569b1b 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "werf";
--  version = "2.1.0";
-+  version = "2.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    hash = "sha256-Qur3TzFkHbPICHiJLUSp1i1uGCBIft5sp92voLR8Ics=";
-+    hash = "sha256-nodWxHLVg5bSuixQirAsVfQZ1g38IgZJEl/3O/b3NIE=";
-   };
- 
--  vendorHash = "sha256-kpW72OnK5YybW5YuW2eTleso0fgyDfgbJRK4QSP8ocQ=";
-+  vendorHash = "sha256-mAA5S9t+mHMxSV8l7H9XxJ80k4pJRWDDZ0BSJrmQO1I=";
- 
-   proxyVendor = true;
- 
+Right, done, thanks :)

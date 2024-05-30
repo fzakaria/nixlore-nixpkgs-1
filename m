@@ -1,47 +1,26 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.fastcore: 1.5.40 -> 1.5.42
-Date: Thu, 30 May 2024 11:57:47 +0000
-Message-ID: <315803.c2139397481@nixpkgs.nixlore.dev>
-In-Reply-To: <315803@nixpkgs.nixlore.dev>
-References: <315803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mscerts: 2024.3.27 -> 2024.5.29
+Date: Thu, 30 May 2024 11:58:28 +0000
+Message-ID: <315802.c2139398544@nixpkgs.nixlore.dev>
+In-Reply-To: <315802@nixpkgs.nixlore.dev>
+References: <315802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315803#issuecomment-2139397481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315802#issuecomment-2139398544
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315803` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 315802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  8 packages built:
 
-- python311Packages.openllm
-- python311Packages.openllm.dist
-
-  24 packages built:
-
-- ghdorker
-- ghdorker.dist
-- python311Packages.execnb
-- python311Packages.execnb.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.fastcore
-- python311Packages.fastcore.dist
-- python311Packages.fastdownload
-- python311Packages.fastdownload.dist
-- python311Packages.ghapi
-- python311Packages.ghapi.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- python312Packages.execnb
-- python312Packages.execnb.dist
-- python312Packages.fastcore
-- python312Packages.fastcore.dist
-- python312Packages.fastdownload
-- python312Packages.fastdownload.dist
-- python312Packages.ghapi
-- python312Packages.ghapi.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
+- python311Packages.mscerts
+- python311Packages.mscerts.dist
+- python311Packages.signify
+- python311Packages.signify.dist
+- python312Packages.mscerts
+- python312Packages.mscerts.dist
+- python312Packages.signify
+- python312Packages.signify.dist

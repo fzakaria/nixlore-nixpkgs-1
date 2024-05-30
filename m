@@ -1,21 +1,17 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vesktop: add darwin support
-Date: Thu, 30 May 2024 10:40:52 +0000
-Message-ID: <313797.c2139272522@nixpkgs.nixlore.dev>
-In-Reply-To: <313797@nixpkgs.nixlore.dev>
-References: <313797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iw: 5.19 -> 6.7
+Date: Thu, 30 May 2024 14:15:21 +0000
+Message-ID: <313835.c2139655191@nixpkgs.nixlore.dev>
+In-Reply-To: <313835@nixpkgs.nixlore.dev>
+References: <313835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313797#issuecomment-2139272522
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313835#issuecomment-2139655191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313797` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package failed to build:
-
-- vesktop
-
-Good 'ol `error: cannot link '/nix/store/...-vesktop-1.5.2/Applications/Vesktop.App/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/de.lproj/locale.pak': Operation not permitted`
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1703

@@ -1,71 +1,49 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-mail: 7.2.0 -> 8.0.0
-Date: Thu, 30 May 2024 14:50:43 +0000
-Message-ID: <315914.patch.203b9ffef0f5@nixpkgs.nixlore.dev>
-In-Reply-To: <315914@nixpkgs.nixlore.dev>
-References: <315914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mastodon: 4.2.8 -> 4.2.9
+Date: Thu, 30 May 2024 14:51:03 +0000
+Message-ID: <315915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315914/commits/203b9ffef0f573805912b4cb84382e6d63ea11c8
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315915
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/mail/compare/7.2.0...8.0.0
+## Description of changes
 
-I am looking at https://bugs.launchpad.net/ubuntu/+source/apparmor/+bug/2046844
-and I believe when it comes to NixOS the issue will either affect many apps
-or more likely, nothing at all...
+[Changelog](https://github.com/mastodon/mastodon/releases/tag/v4.2.9)
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../pantheon/apps/elementary-mail/default.nix         | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-index 8f7a89ea23fe..ee4d259d18e1 100644
---- a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-@@ -5,7 +5,6 @@
- , pkg-config
- , meson
- , ninja
--, python3
- , vala
- , gtk3
- , libxml2
-@@ -24,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-mail";
--  version = "7.2.0";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "mail";
-     rev = version;
--    sha256 = "sha256-hBOogZ9ZNS9KnuNn+jNhTtlupBxZL2DG/CiuBR1kFu0=";
-+    sha256 = "sha256-6T/OTiuDVAPBqp8BPawf/MVEuWTPrLa3/N1Blvt/7Q8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -38,7 +37,6 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
--    python3
-     vala
-     wrapGAppsHook3
-   ];
-@@ -56,11 +54,6 @@ stdenv.mkDerivation rec {
-     webkitgtk_4_1
-   ];
- 
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
-   preFixup = ''
-     gappsWrapperArgs+=(
-       # The GTK theme is hardcoded.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315915
+base-commit: cf099def273a5c201a1b40de19c841769a73de7b

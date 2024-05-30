@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixosTests.nix-misc: split from nixosTests.misc
-Date: Thu, 30 May 2024 15:42:42 +0000
-Message-ID: <315927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixosTests.nix-misc: Split from `nixosTests.misc`
+Date: Thu, 30 May 2024 15:42:43 +0000
+Message-ID: <315927.patch.e124b02edd3f@nixpkgs.nixlore.dev>
+In-Reply-To: <315927@nixpkgs.nixlore.dev>
+References: <315927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315927/commits/e124b02edd3f2a7ce8149e5b9cbdc577234eafaf
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,106 @@ Content-Transfer-Encoding: 8bit
 
 Bit weird to have nix tests in misc
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add `artturin` to maintainers
 ---
+ nixos/tests/all-tests.nix                    |  1 +
+ nixos/tests/nix/misc.nix                     | 64 ++++++++++++++++++++
+ pkgs/tools/package-management/lix/common.nix |  2 +-
+ 3 files changed, 66 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/nix/misc.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315927
-base-commit: 3e815e636151b8e43f885f73e6264a68ff38aa03
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a2408a43ecc9..5c0aea1bb939 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -643,6 +643,7 @@ in {
+   nitter = handleTest ./nitter.nix {};
+   nix-config = handleTest ./nix-config.nix {};
+   nix-ld = handleTest ./nix-ld.nix {};
++  nix-misc = handleTest ./nix/misc.nix {};
+   nix-serve = handleTest ./nix-serve.nix {};
+   nix-serve-ssh = handleTest ./nix-serve-ssh.nix {};
+   nixops = handleTest ./nixops/default.nix {};
+diff --git a/nixos/tests/nix/misc.nix b/nixos/tests/nix/misc.nix
+new file mode 100644
+index 000000000000..6a22ffe0d901
+--- /dev/null
++++ b/nixos/tests/nix/misc.nix
+@@ -0,0 +1,64 @@
++# Miscellaneous small tests that don't warrant their own VM run.
++{ pkgs, ... }:
++
++let
++  inherit (pkgs) lib;
++  tests = {
++    default = testsForPackage { nixPackage = pkgs.nix; };
++    lix = testsForPackage { nixPackage = pkgs.lix; };
++  };
++
++  testsForPackage = args: lib.recurseIntoAttrs {
++    # If the attribute is not named 'test'
++    # You will break all the universe on the release-*.nix side of things.
++    # `discoverTests` relies on `test` existence to perform a `callTest`.
++    test = testMiscFeatures args;
++    passthru.override = args': testsForPackage (args // args');
++  };
++
++  testMiscFeatures = { nixPackage, ... }: pkgs.testers.nixosTest (
++  let
++    foo = pkgs.writeText "foo" "Hello World";
++  in {
++    name = "${nixPackage.pname}-misc";
++    meta.maintainers = with lib.maintainers; [ raitobezarius artturin ];
++
++    nodes.machine =
++      { lib, ... }:
++      {
++        system.extraDependencies = [ foo ];
++
++        nix.package = nixPackage;
++      };
++
++    testScript =
++      ''
++        import json
++
++        def get_path_info(path):
++            result = machine.succeed(f"nix --option experimental-features nix-command path-info --json {path}")
++            parsed = json.loads(result)
++            return parsed
++
++        with subtest("nix-db"):
++            out = "${foo}"
++            info = get_path_info(out)
++            print(info)
++
++            pathinfo = info[0] if isinstance(info, list) else info[out]
++
++            if (
++                pathinfo["narHash"]
++                != "sha256-BdMdnb/0eWy3EddjE83rdgzWWpQjfWPAj3zDIFMD3Ck="
++            ):
++                raise Exception("narHash not set")
++
++            if pathinfo["narSize"] != 128:
++                raise Exception("narSize not set")
++
++        with subtest("nix-db"):
++            machine.succeed("nix-store -qR /run/current-system | grep nixos-")
++      '';
++  });
++  in
++  tests
+diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
+index fe77830d56f1..7154dd49c5f6 100644
+--- a/pkgs/tools/package-management/lix/common.nix
++++ b/pkgs/tools/package-management/lix/common.nix
+@@ -260,7 +260,7 @@ let
+     passthru = {
+       inherit aws-sdk-cpp boehmgc;
+       tests = {
+-        misc = nixosTests.misc.lix.passthru.override { nixPackage = self; };
++        misc = nixosTests.nix-misc.lix.passthru.override { nixPackage = self; };
+       };
+     };
+ 

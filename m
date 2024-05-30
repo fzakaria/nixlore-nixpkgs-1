@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numbat: 1.11.0 -> 1.12.0
-Date: Thu, 30 May 2024 13:40:11 +0000
-Message-ID: <314906.c2139582888@nixpkgs.nixlore.dev>
-In-Reply-To: <314906@nixpkgs.nixlore.dev>
-References: <314906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zig: refactor
+Date: Thu, 30 May 2024 14:11:50 +0000
+Message-ID: <314987.c2139648361@nixpkgs.nixlore.dev>
+In-Reply-To: <314987@nixpkgs.nixlore.dev>
+References: <314987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314906#issuecomment-2139582888
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314987#issuecomment-2139648361
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After changing it, all you should have to do is amend while taking ownership and then force-push the result.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1702

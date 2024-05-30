@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gatus: init module
-Date: Wed, 29 May 2024 21:27:24 +0000
-Message-ID: <294469.c2138291936@nixpkgs.nixlore.dev>
-In-Reply-To: <294469@nixpkgs.nixlore.dev>
-References: <294469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nextcloud app oidc_login
+Date: Thu, 30 May 2024 21:35:21 +0000
+Message-ID: <294371.c2140900187@nixpkgs.nixlore.dev>
+In-Reply-To: <294371@nixpkgs.nixlore.dev>
+References: <294371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294469#issuecomment-2138291936
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294371#issuecomment-2140900187
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4005
+What needs to happen for this to be merged? I could probably take it over.

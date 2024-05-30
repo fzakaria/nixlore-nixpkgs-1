@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mogeko" <mogeko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helio-workstation: 3.12 -> 3.13
-Date: Thu, 30 May 2024 03:04:48 +0000
-Message-ID: <315779.patch.d2ebb454b6b7@nixpkgs.nixlore.dev>
-In-Reply-To: <315779@nixpkgs.nixlore.dev>
-References: <315779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: update and release packages by official release channels
+Date: Thu, 30 May 2024 03:10:48 +0000
+Message-ID: <315599.rc1619783491@nixpkgs.nixlore.dev>
+In-Reply-To: <315599.rc1619378648@nixpkgs.nixlore.dev>
+References: <315599@nixpkgs.nixlore.dev> <315599.rc1619378648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315779/commits/d2ebb454b6b7ad68b81ac47b6e892590901c3c88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315599#discussion_r1619783491
+X-GitHub-Login: mogeko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/helio-workstation/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
+> @@ -1,79 +1,35 @@
+> [...]
+> +
+> +  rke2_latest = common ((import ./latest/versions.nix) // {
+> +    updateScript = [ ./update-script.sh "latest" ];
+> +  }) extraArgs;
+> +
+> +  rke2_testing = common ((import ./testing/versions.nix) // {
+> +    updateScript = [ ./update-script.sh "testing" ];
+> +  }) extraArgs;
 
-diff --git a/pkgs/applications/audio/helio-workstation/default.nix b/pkgs/applications/audio/helio-workstation/default.nix
-index eaaa197a9c6a..dc4bf6333d38 100644
---- a/pkgs/applications/audio/helio-workstation/default.nix
-+++ b/pkgs/applications/audio/helio-workstation/default.nix
-@@ -5,14 +5,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "helio-workstation";
--  version = "3.12";
-+  version = "3.13";
- 
-   src = fetchFromGitHub {
-     owner = "helio-fm";
-     repo = pname;
-     rev = version;
-     fetchSubmodules = true;
--    sha256 = "sha256-U5F78RlM6+R+Ms00Z3aTh3npkbgL+FhhFtc9OpGvbdY=";
-+    sha256 = "sha256-esCulHphPD0gr0dsVBnRTvsGp56vHZmzdbz99mWq9R4=";
-   };
- 
-   buildInputs = [
+I don't think it's a good idea :raised_eyebrow:.
+
+`rke2_testing` will point to the latest and most unstable version, which means it will usually be updated weekly. The update script will handle this without much intervention from people, but if we make an alias for it we will have to face a huge task.
+
+On the other hand, in [the API of Release Channels](https://update.rke2.io/v1-release/channels), there is no **another** channel pointing to the version supported by `rke2_testing`.
+
+```json
+{
+  "id": "testing",
+  "type": "channel",
+  "links": { "self": "https://update.rke2.io/v1-release/channels/testing" },
+  "name": "testing",
+  "latest": "v1.30.1-rc3+rke2r1",
+  "latestRegexp": "-(alpha|beta|rc)"
+}
+```

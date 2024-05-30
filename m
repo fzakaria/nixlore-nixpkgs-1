@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "weitzj" <weitzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/kernel-generic: add linux_rt_6_6
-Date: Thu, 30 May 2024 17:30:03 +0000
-Message-ID: <315307.merged.1717090203@nixpkgs.nixlore.dev>
-In-Reply-To: <315307@nixpkgs.nixlore.dev>
-References: <315307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerpipe: 0.3.0 -> 0.3.1
+Date: Thu, 30 May 2024 19:08:16 +0000
+Message-ID: <315405.c2140706476@nixpkgs.nixlore.dev>
+In-Reply-To: <315405@nixpkgs.nixlore.dev>
+References: <315405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315307
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315405#issuecomment-2140706476
+X-GitHub-Login: weitzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83db4d816227f219597d3c72ce99211b64c2c85f.
+@wegank LGTM

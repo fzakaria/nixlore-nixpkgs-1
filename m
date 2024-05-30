@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ivan770" <ivan770@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simpleBluez: init at 0.7.3, simpleDBus: init at 0.7.3, zmkBATx: init at 1.0.1
-Date: Thu, 30 May 2024 17:50:22 +0000
-Message-ID: <315844.rc1621206856@nixpkgs.nixlore.dev>
-In-Reply-To: <315844.patch.09f960efb710@nixpkgs.nixlore.dev>
-References: <315844@nixpkgs.nixlore.dev> <315844.patch.09f960efb710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Kernel updates for 2024-05-30
+Date: Thu, 30 May 2024 17:53:17 +0000
+Message-ID: <315930.c2140465476@nixpkgs.nixlore.dev>
+In-Reply-To: <315930@nixpkgs.nixlore.dev>
+References: <315930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844#discussion_r1621206856
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315930#issuecomment-2140465476
+X-GitHub-Login: ivan770
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zm/zmkBATx/package.nix b/pkgs/by-name/zm/zmkBATx/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    dbus.lib
-> +    simpleBluez
-> +    simpleDBus
-> +  ];
-> +
-> +  configureFlags = [ "PREFIX=$out" ];
-> +
-> +  patchPhase = ''
-
-How about using `postPatch` ?
+This PR should close #314713

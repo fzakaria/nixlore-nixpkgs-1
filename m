@@ -1,90 +1,32 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agate: cleanup
-Date: Thu, 30 May 2024 09:00:58 +0000
-Message-ID: <315838.patch.efd4ac119479@nixpkgs.nixlore.dev>
-In-Reply-To: <315838@nixpkgs.nixlore.dev>
-References: <315838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simp: init at 3.5.3
+Date: Thu, 30 May 2024 09:01:02 +0000
+Message-ID: <315825.rc1620295458@nixpkgs.nixlore.dev>
+In-Reply-To: <315825.patch.cf949dce2c86@nixpkgs.nixlore.dev>
+References: <315825@nixpkgs.nixlore.dev> <315825.patch.cf949dce2c86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315838/commits/efd4ac1194793442224301a2fe7bdb1bf315ef3b
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315825#discussion_r1620295458
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-format with nixfmt-rfc-style
-use `lib.` explicitly
+> diff --git a/pkgs/by-name/si/simp/package.nix b/pkgs/by-name/si/simp/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    ++ lib.optionals stdenv.isLinux [ wayland ];
+> +
+> +  preBuild = ''
+> +    # replace variable from git cmd output
+> +    sed -i '35,39c let git_hash=String::from("${version}");' build.rs
+> +  '';
+> +
+> +  meta = with lib; {
 
-update changelog url
----
- pkgs/servers/gemini/agate/default.nix | 36 +++++++++++++++++++++------
- 1 file changed, 28 insertions(+), 8 deletions(-)
+```suggestion
+  meta = {
+```
 
-diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
-index 8dcf05c19a83..18667580a5fe 100644
---- a/pkgs/servers/gemini/agate/default.nix
-+++ b/pkgs/servers/gemini/agate/default.nix
-@@ -1,4 +1,15 @@
--{ lib, stdenv, nixosTests, fetchFromGitHub, rustPlatform, libiconv, Security, openssl, pkg-config, nix-update-script }:
-+{
-+  lib,
-+  stdenv,
-+  nixosTests,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  libiconv,
-+  Security,
-+  openssl,
-+  pkg-config,
-+  nix-update-script,
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "agate";
-@@ -15,8 +26,12 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ openssl ]
--    ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      libiconv
-+      Security
-+    ];
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
-@@ -29,13 +44,15 @@ rustPlatform.buildRustPackage rec {
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
--    tests = { inherit (nixosTests) agate; };
-+    tests = {
-+      inherit (nixosTests) agate;
-+    };
-     updateScript = nix-update-script { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/mbrubeck/agate";
--    changelog = "https://github.com/mbrubeck/agate/blob/master/CHANGELOG.md";
-+    changelog = "https://github.com/mbrubeck/agate/releases/tag/v${version}";
-     description = "Very simple server for the Gemini hypertext protocol";
-     mainProgram = "agate";
-     longDescription = ''
-@@ -44,7 +61,10 @@ rustPlatform.buildRustPackage rec {
-       static files. It uses async I/O, and should be quite efficient even when
-       running on low-end hardware and serving many concurrent requests.
-     '';
--    license = with licenses; [ asl20 /* or */ mit ];
--    maintainers = with maintainers; [ jk ];
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ jk ];
-   };
- }
+tracking issue: #292468
+discouraged as it leads to ambiguous `with`s

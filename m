@@ -1,59 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.openrazer: fix gobjects, double wrapping
-Date: Thu, 30 May 2024 08:07:40 +0000
-Message-ID: <315829.patch.36449687c816@nixpkgs.nixlore.dev>
-In-Reply-To: <315829@nixpkgs.nixlore.dev>
-References: <315829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] qt5.qtwayland: restrict platforms
+Date: Thu, 30 May 2024 08:07:50 +0000
+Message-ID: <315828.merged.1717056470@nixpkgs.nixlore.dev>
+In-Reply-To: <315828@nixpkgs.nixlore.dev>
+References: <315828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315829/commits/36449687c81634e0f87aef477accb2c0151582c2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315828
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9dd5cef4984e223cf2033406942156ef5442b5bb)
----
- pkgs/development/python-modules/openrazer/daemon.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/openrazer/daemon.nix b/pkgs/development/python-modules/openrazer/daemon.nix
-index 447f2976d2e4..6fafcec4a38b 100644
---- a/pkgs/development/python-modules/openrazer/daemon.nix
-+++ b/pkgs/development/python-modules/openrazer/daemon.nix
-@@ -6,12 +6,11 @@
-   fetchFromGitHub,
-   gobject-introspection,
-   gtk3,
--  makeWrapper,
-   pygobject3,
-   pyudev,
-   setproctitle,
-   setuptools,
--  wrapGAppsHook3,
-+  wrapGAppsNoGuiHook,
-   notify2,
- }:
- 
-@@ -33,7 +32,7 @@ buildPythonPackage (common // {
-       --replace-fail "plugdev" "openrazer"
-   '';
- 
--  nativeBuildInputs = [ setuptools ];
-+  nativeBuildInputs = [ setuptools wrapGAppsNoGuiHook ];
- 
-   propagatedBuildInputs = [
-     daemonize
-@@ -53,6 +52,12 @@ buildPythonPackage (common // {
-   # no tests run
-   doCheck = false;
- 
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   meta = common.meta // {
-     description = "An entirely open source user-space daemon that allows you to manage your Razer peripherals on GNU/Linux";
-     mainProgram = "openrazer-daemon";
+Merged into release-24.05 as 7fd53be8cb849c294ad17dbe9ea83bda1ecca438.

@@ -1,16 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: 2.58.0 -> 2.58.1
-Date: Thu, 30 May 2024 08:41:27 +0000
-Message-ID: <314777.c2139050809@nixpkgs.nixlore.dev>
-In-Reply-To: <314777@nixpkgs.nixlore.dev>
-References: <314777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mihomo: add assertion for configFile
+Date: Thu, 30 May 2024 09:02:41 +0000
+Message-ID: <314767.rc1620297663@nixpkgs.nixlore.dev>
+In-Reply-To: <314767.patch.818fe57b73c1@nixpkgs.nixlore.dev>
+References: <314767@nixpkgs.nixlore.dev> <314767.patch.818fe57b73c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314777#issuecomment-2139050809
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314767#discussion_r1620297663
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.05`:
-- #315833
+> diff --git a/nixos/modules/services/networking/mihomo.nix b/nixos/modules/services/networking/mihomo.nix
+> @@ -54,6 +55,16 @@ in
+>    };
+>  
+>    config = lib.mkIf cfg.enable {
+> +    assertions = [
+
+Why not drop the null default from the config file instead?

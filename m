@@ -1,19 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] wasm-tools: 1.208.1 -> 1.209.1
-Date: Thu, 30 May 2024 13:42:49 +0000
-Message-ID: <315881.c2139587890@nixpkgs.nixlore.dev>
-In-Reply-To: <315881@nixpkgs.nixlore.dev>
-References: <315881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlinhibit: init
+Date: Thu, 30 May 2024 13:43:42 +0000
+Message-ID: <315728.c2139589665@nixpkgs.nixlore.dev>
+In-Reply-To: <315728@nixpkgs.nixlore.dev>
+References: <315728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315881#issuecomment-2139587890
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315728#issuecomment-2139589665
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Please rebase away the merge and squash commits into logical units. In your case, probably just one commit.
 
-  1 package built:
-
-- wasm-tools
+The we're good to go I think.

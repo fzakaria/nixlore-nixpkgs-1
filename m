@@ -1,51 +1,74 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/networkd: make client reliable in dhcpserver-static-leases test
-Date: Thu, 30 May 2024 10:34:02 +0000
-Message-ID: <315855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/networkd: make client reliable in dhcpserver-static-leases test
+Date: Thu, 30 May 2024 10:34:03 +0000
+Message-ID: <315855.patch.884a0835efc4@nixpkgs.nixlore.dev>
+In-Reply-To: <315855@nixpkgs.nixlore.dev>
+References: <315855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315855/commits/884a0835efc440d597c302057b7af52b88adb66f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate the client to a native networkd configuration and reduce unrelated log spam.
-
-https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.systemd-networkd-dhcpserver-static-leases.x86_64-linux
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Migrate the client to a native networkd configuration and reduce
+unrelated log spam.
 ---
+ ...temd-networkd-dhcpserver-static-leases.nix | 32 +++++++++++++------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315855
-base-commit: d8a5a620da8e1cae5348ede15cd244705e02598c
+diff --git a/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix b/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix
+index 2ff074b18cf4..fda9f35cbe10 100644
+--- a/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix
++++ b/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix
+@@ -24,6 +24,8 @@ import ./make-test-python.nix ({ lib, ... }: {
+           "01-eth1" = {
+             name = "eth1";
+             networkConfig = {
++              # IPForward prevents dynamic address configuration
++              IPForward = true;
+               DHCPServer = true;
+               Address = "10.0.0.1/24";
+             };
+@@ -39,20 +41,30 @@ import ./make-test-python.nix ({ lib, ... }: {
+     client = {
+       virtualisation.vlans = [ 1 ];
+       systemd.services.systemd-networkd.environment.SYSTEMD_LOG_LEVEL = "debug";
++      systemd.network = {
++        enable = true;
++        links."10-eth1" = {
++          matchConfig.OriginalName = "eth1";
++          linkConfig.MACAddress = "02:de:ad:be:ef:01";
++        };
++        networks."40-eth1" = {
++          matchConfig.Name = "eth1";
++          networkConfig = {
++            DHCP = "ipv4";
++            IPv6AcceptRA = false;
++          };
++          # This setting is important to have the router assign the
++          # configured lease based on the client's MAC address. Also see:
++          # https://github.com/systemd/systemd/issues/21368#issuecomment-982193546
++          dhcpV4Config.ClientIdentifier = "mac";
++          linkConfig.RequiredForOnline = "routable";
++        };
++      };
+       networking = {
+-        useNetworkd = true;
+         useDHCP = false;
+         firewall.enable = false;
+-        interfaces.eth1 = {
+-          useDHCP = true;
+-          macAddress = "02:de:ad:be:ef:01";
+-        };
++        interfaces.eth1 = lib.mkForce {};
+       };
+-
+-      # This setting is important to have the router assign the
+-      # configured lease based on the client's MAC address. Also see:
+-      # https://github.com/systemd/systemd/issues/21368#issuecomment-982193546
+-      systemd.network.networks."40-eth1".dhcpV4Config.ClientIdentifier = "mac";
+     };
+   };
+   testScript = ''

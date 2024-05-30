@@ -1,91 +1,44 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/gnome/gnome-keyring: rewrite the implementation
-Date: Thu, 30 May 2024 12:28:54 +0000
-Message-ID: <315874.patch.2c8ad1d1eb1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/gnome-keyring: unlock keyring with gdm-password, gdm-autologin
+Date: Thu, 30 May 2024 12:28:55 +0000
+Message-ID: <315874.patch.c24c7933ba2e@nixpkgs.nixlore.dev>
 In-Reply-To: <315874@nixpkgs.nixlore.dev>
 References: <315874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315874/commits/2c8ad1d1eb1ea686ec39befb36d8202085bd8051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315874/commits/c24c7933ba2e5266d91978f1eaefdd81c760af67
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+GDM uses gdm-password as the PAM service name for both logins and unlocks.
+So unlock gnome-keyring as part of `gdm-password`.
+Without this, keyrings may not be unlocked properly for GDM 45+.
+
+also unlock as part of GDM autologin
 ---
- .../services/desktops/gnome/gnome-keyring.nix | 44 ++++++++-----------
- 1 file changed, 19 insertions(+), 25 deletions(-)
+ .../modules/services/desktops/gnome/gnome-keyring.nix  | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/desktops/gnome/gnome-keyring.nix b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
-index 79bce0ade2fc..3e5b8a22fbd0 100644
+index 3e5b8a22fbd0..4a4eeff41c77 100644
 --- a/nixos/modules/services/desktops/gnome/gnome-keyring.nix
 +++ b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
-@@ -1,41 +1,37 @@
- # GNOME Keyring daemon.
- 
--{ config, pkgs, lib, ... }:
--
-+{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
-+let
-+  cfg = config.services.gnome.gnome-keyring;
-+in
- {
- 
-   meta = {
-     maintainers = lib.teams.gnome.members;
-   };
- 
--  ###### interface
--
-   options = {
--
-     services.gnome.gnome-keyring = {
--
--      enable = lib.mkOption {
--        type = lib.types.bool;
--        default = false;
--        description = ''
--          Whether to enable GNOME Keyring daemon, a service designed to
--          take care of the user's security credentials,
--          such as user names and passwords.
--        '';
--      };
--
-+      enable = lib.mkEnableOption ''
-+        GNOME Keyring daemon, a service designed to
-+        take care of the user's security credentials,
-+        such as user names and passwords
-+      '';
-     };
--
-   };
- 
--
--  ###### implementation
--
--  config = lib.mkIf config.services.gnome.gnome-keyring.enable {
--
-+  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.gnome.gnome-keyring ];
- 
--    services.dbus.packages = [ pkgs.gnome.gnome-keyring pkgs.gcr ];
-+    services.dbus.packages = [
-+      pkgs.gnome.gnome-keyring
-+      pkgs.gcr
-+    ];
+@@ -35,7 +35,15 @@ in
  
      xdg.portal.extraPortals = [ pkgs.gnome.gnome-keyring ];
  
-@@ -47,7 +43,5 @@
-       capabilities = "cap_ipc_lock=ep";
-       source = "${pkgs.gnome.gnome-keyring}/bin/gnome-keyring-daemon";
-     };
--
-   };
--
- }
+-    security.pam.services.login.enableGnomeKeyring = true;
++    security.pam.services = lib.mkMerge [
++      {
++        login.enableGnomeKeyring = true;
++      }
++      (lib.mkIf config.services.xserver.displayManager.gdm.enable {
++        gdm-password.enableGnomeKeyring = true;
++        gdm-autologin.enableGnomeKeyring = true;
++      })
++    ];
+ 
+     security.wrappers.gnome-keyring-daemon = {
+       owner = "root";

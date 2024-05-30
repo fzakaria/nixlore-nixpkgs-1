@@ -1,17 +1,15 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hunspellDicts.ro-ro: init at 3.3.10
-Date: Thu, 30 May 2024 13:43:44 +0000
-Message-ID: <313374.r2088330615@nixpkgs.nixlore.dev>
-In-Reply-To: <313374@nixpkgs.nixlore.dev>
-References: <313374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-electron: fix darwin build
+Date: Thu, 30 May 2024 14:56:17 +0000
+Message-ID: <313493.c2139808963@nixpkgs.nixlore.dev>
+In-Reply-To: <313493@nixpkgs.nixlore.dev>
+References: <313493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313374#pullrequestreview-2088330615
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313493#issuecomment-2139808963
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: heisfer <heisfer@users.noreply.github.com>
+@TomaSajt wow that's impressive commitment, thanks so much!

@@ -1,49 +1,101 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.samarium: init at 0.5.3
-Date: Thu, 30 May 2024 20:44:55 +0000
-Message-ID: <315986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.samarium: init at 0.5.3
+Date: Thu, 30 May 2024 20:44:56 +0000
+Message-ID: <315986.patch.1d974646eac4@nixpkgs.nixlore.dev>
+In-Reply-To: <315986@nixpkgs.nixlore.dev>
+References: <315986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315986/commits/1d974646eac4be2e9aa4aa1860af635dc3986bf4
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Waiting for #315962 and #315973, which are dependencies of samarium
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../samarium/crossandra-2-fix.patch           | 18 ++++++++++
+ .../python-modules/samarium/default.nix       | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/samarium/crossandra-2-fix.patch
+ create mode 100644 pkgs/development/python-modules/samarium/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315986
-base-commit: 4bc410f1b583c2bdf29cbaefa533de7c5ef93ed1
+diff --git a/pkgs/development/python-modules/samarium/crossandra-2-fix.patch b/pkgs/development/python-modules/samarium/crossandra-2-fix.patch
+new file mode 100644
+index 000000000000..7861ce0611af
+--- /dev/null
++++ b/pkgs/development/python-modules/samarium/crossandra-2-fix.patch
+@@ -0,0 +1,18 @@
++--- a/src/samarium/tokenizer.py	2024-06-07 13:07:38.731314161 +0200
+++++ b/src/samarium/tokenizer.py	2024-06-07 13:08:11.674488226 +0200
++@@ -26,12 +26,12 @@
++     Token,
++     ignore_whitespace=True,
++     rules=[
++-        Rule(r"==<.*>==", converter=False, flags=re.M | re.S),
++-        Rule(r"==[^\n]*", converter=False, flags=re.M | re.S),
+++        Rule(r"==<.*>==", flags=re.M | re.S, ignore=True),
+++        Rule(r"==[^\n]*", flags=re.M | re.S, ignore=True),
++         Rule(
++             common.DOUBLE_QUOTED_STRING.pattern,
++             lambda x: x.replace("\n", r"\n"),
++-            re.S,
+++            flags=re.S,
++         ),
++         Rule(rf"{SM_BIT}+`?{SM_BIT}*|`{SM_BIT}*", to_number),
++         Rule(r"\w+"),
+diff --git a/pkgs/development/python-modules/samarium/default.nix b/pkgs/development/python-modules/samarium/default.nix
+new file mode 100644
+index 000000000000..a2b637c620a5
+--- /dev/null
++++ b/pkgs/development/python-modules/samarium/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  crossandra,
++  dahlia,
++  pythonRelaxDepsHook
++}:
++
++buildPythonPackage rec {
++  pname = "samarium";
++  version = "0.5.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "samarium-lang";
++    repo = "samarium";
++    rev = "refs/tags/${version}";
++    hash = "sha256-4WVkTLE6OboNJE/f+6zS3xT1jEHUwV4HSLjl/PBP0FU=";
++  };
++
++  build-system = [ poetry-core pythonRelaxDepsHook ];
++  dependencies = [ crossandra dahlia ];
++
++  patches = [ ./crossandra-2-fix.patch ];
++  pythonRelaxDeps = [ "crossandra" ];
++
++  meta = with lib; {
++    changelog = "https://github.com/samarium-lang/samarium/blob/${src.rev}/CHANGELOG.md";
++    description = "The Samarium Programming Language";
++    license = licenses.mit;
++    homepage = "https://samarium-lang.github.io/Samarium";
++    maintainers = with maintainers; [ sigmanificient ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index caa6ff3d575e..ee8e71160c75 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13590,6 +13590,8 @@ self: super: with self; {
+ 
+   saneyaml = callPackage ../development/python-modules/saneyaml { };
+ 
++  samarium = callPackage ../development/python-modules/samarium { };
++
+   sampledata = callPackage ../development/python-modules/sampledata { };
+ 
+   samplerate = callPackage ../development/python-modules/samplerate {

@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2p: 2.5.1 -> 2.5.2
-Date: Thu, 30 May 2024 09:31:16 +0000
-Message-ID: <315837.c2139151555@nixpkgs.nixlore.dev>
-In-Reply-To: <315837@nixpkgs.nixlore.dev>
-References: <315837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monit: 5.33.0 -> 5.34.0
+Date: Thu, 30 May 2024 09:31:22 +0000
+Message-ID: <315771.merged.1717061482@nixpkgs.nixlore.dev>
+In-Reply-To: <315771@nixpkgs.nixlore.dev>
+References: <315771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315837#issuecomment-2139151555
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315771
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 340d46ceac0640399b3618b52874ce6f5dbf30cf.

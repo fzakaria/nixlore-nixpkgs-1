@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] punes-qt6: Fetch patch to fix Qt 6.7.1 compat
-Date: Thu, 30 May 2024 08:23:32 +0000
-Message-ID: <315831.c2138990949@nixpkgs.nixlore.dev>
-In-Reply-To: <315831@nixpkgs.nixlore.dev>
-References: <315831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: 0-unstable-2024-05-22 -> 0-unstable-2024-05-29
+Date: Thu, 30 May 2024 08:25:00 +0000
+Message-ID: <315665.r2087598389@nixpkgs.nixlore.dev>
+In-Reply-To: <315665@nixpkgs.nixlore.dev>
+References: <315665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315831#issuecomment-2138990949
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315665#pullrequestreview-2087598389
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build punes
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>

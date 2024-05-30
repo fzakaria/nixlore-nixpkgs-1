@@ -1,69 +1,126 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ixia: init at 1.3.1
-Date: Thu, 30 May 2024 20:08:32 +0000
-Message-ID: <315978.patch.d5dfba037a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <315978@nixpkgs.nixlore.dev>
-References: <315978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.41.1 -> 4.41.2
+Date: Thu, 30 May 2024 20:10:10 +0000
+Message-ID: <315975.c2140788618@nixpkgs.nixlore.dev>
+In-Reply-To: <315975@nixpkgs.nixlore.dev>
+References: <315975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315978/commits/d5dfba037a1b4c55d2773f20c96f38ec671b500a
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315975#issuecomment-2140788618
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ixia/default.nix           | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/ixia/default.nix
+Result of `nixpkgs-review pr 315975` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ixia/default.nix b/pkgs/development/python-modules/ixia/default.nix
-new file mode 100644
-index 000000000000..e0e9f13f7dde
---- /dev/null
-+++ b/pkgs/development/python-modules/ixia/default.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ixia";
-+  version = "1.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "trag1c";
-+    repo = "ixia";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-JGTwctzswItAJsKZzVVl+B2fZnCWpMmq9TnNgYY2Kng=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+  pythonImportsCheck = [ "ixia" ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/trag1c/ixia/blob/${src.rev}/CHANGELOG.md";
-+    description = "Connecting secrets' security with random's versatility";
-+    license = licenses.mit;
-+    homepage = "https://trag1c.github.io/ixia";
-+    maintainers = with maintainers; [ sigmanificient ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16b8ff5cb46d..004c3510dc52 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5983,6 +5983,8 @@ self: super: with self; {
- 
-   iwlib = callPackage ../development/python-modules/iwlib { };
- 
-+  ixia = callPackage ../development/python-modules/ixia { };
-+
-   j2cli = callPackage ../development/python-modules/j2cli { };
- 
-   jaconv = callPackage ../development/python-modules/jaconv { };
+  22 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.farm-haystack
+- python312Packages.farm-haystack.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- tts
+- tts.dist
+
+  4 packages failed to build:
+
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+  76 packages built:
+
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.manga-ocr
+- python311Packages.manga-ocr.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- rclip
+- rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

@@ -1,28 +1,27 @@
 From: "raphiz" <raphiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gradle: auto-detect native version and patch file-events
-Date: Thu, 30 May 2024 05:58:21 +0000
-Message-ID: <277721.rc1619982249@nixpkgs.nixlore.dev>
-In-Reply-To: <277721.patch.11692ab62c05@nixpkgs.nixlore.dev>
-References: <277721@nixpkgs.nixlore.dev> <277721.patch.11692ab62c05@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 06:07:20 +0000
+Message-ID: <277721.rc1619994657@nixpkgs.nixlore.dev>
+In-Reply-To: <277721.patch.bd244e7a4c39@nixpkgs.nixlore.dev>
+References: <277721@nixpkgs.nixlore.dev> <277721.patch.bd244e7a4c39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277721#discussion_r1619982249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277721#discussion_r1619994657
 X-GitHub-Login: raphiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/patching.sh b/pkgs/development/tools/build-managers/gradle/patching.sh
-> @@ -0,0 +1,29 @@
-> +extractVersion() {
-> +    local jar version
-> +    local prefix="$1"
-> +    shift
-> +    local candidates="$@"
-> +
-> +    jar="$(basename $(ls -1 "$@" | grep -Ev '.-(linux|osx|freebsd|windows)-'))"
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -87,16 +102,13 @@ rec {
+> [...]
+> -            --set-rpath "${stdenv.cc.cc.lib}/lib64:${lib.makeLibraryPath [ stdenv.cc.cc ncurses5 ncurses6 ]}" \
+> -            net/rubygrapefruit/platform/linux-${arch}$variant/libnative-platform*.so
+> -          jar cf native-platform-linux-${arch}$variant-${nativeVersion}.jar .
+> -          mv native-platform-linux-${arch}$variant-${nativeVersion}.jar $out/lib/gradle/lib/
+> -          popd
+> +          autoPatchelfInJar \
+> +            $out/lib/gradle/lib/native-platform-linux-${arch}$variant-''${nativeVersion}.jar \
+> +            "${stdenv.cc.cc.lib}/lib64:${lib.makeLibraryPath [ stdenv.cc.cc ncurses5 ncurses6 ]}"
 
-I think we can simply rely on `sort` for this, no?
-```suggestion
-    jar="$(basename -a $candidates | sort | head -n1)"
-```
+I don't know too much about elf patching - but this looks reasonable to me🤷

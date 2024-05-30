@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mopidy: add wants network-online.target to fix warning
-Date: Thu, 30 May 2024 08:17:05 +0000
-Message-ID: <314418.c2138968226@nixpkgs.nixlore.dev>
-In-Reply-To: <314418@nixpkgs.nixlore.dev>
-References: <314418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.7.3 -> 1.8.0
+Date: Thu, 30 May 2024 09:01:56 +0000
+Message-ID: <314397.merged.1717059716@nixpkgs.nixlore.dev>
+In-Reply-To: <314397@nixpkgs.nixlore.dev>
+References: <314397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314418#issuecomment-2138968226
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314397
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315830
+Merged into master as 36811450054dd4de635e184dd5aacf068ab8669f.

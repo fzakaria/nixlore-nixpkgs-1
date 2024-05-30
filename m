@@ -1,15 +1,19 @@
-From: "croissong" <croissong@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commitlint-rs: init at 0.1.11
-Date: Thu, 30 May 2024 19:00:10 +0000
-Message-ID: <314696.c2140689460@nixpkgs.nixlore.dev>
-In-Reply-To: <314696@nixpkgs.nixlore.dev>
-References: <314696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notesnook: 2.6.1 -> 3.0.6
+Date: Thu, 30 May 2024 21:32:27 +0000
+Message-ID: <314730.c2140897019@nixpkgs.nixlore.dev>
+In-Reply-To: <314730@nixpkgs.nixlore.dev>
+References: <314730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314696#issuecomment-2140689460
-X-GitHub-Login: croissong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314730#issuecomment-2140897019
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@getchoo thanks so much for your review!
+Result of `nixpkgs-review pr 314730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- notesnook

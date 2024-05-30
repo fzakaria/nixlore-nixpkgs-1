@@ -1,17 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/misc: support old and new path-info output structure
-Date: Thu, 30 May 2024 11:12:43 +0000
-Message-ID: <315857.c2139325552@nixpkgs.nixlore.dev>
-In-Reply-To: <315857@nixpkgs.nixlore.dev>
-References: <315857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] ladybird: 0-unstable-2024-03-16 -> 0-unstable-2024-05-26
+Date: Thu, 30 May 2024 11:14:34 +0000
+Message-ID: <315822.merged.1717067674@nixpkgs.nixlore.dev>
+In-Reply-To: <315822@nixpkgs.nixlore.dev>
+References: <315822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315857#issuecomment-2139325552
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315822
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nixos/nix-team Why in the world is Nixpkgs even testing against Nix experimental commands? That's exactly how you make them unchangeable or annoy everyone with breakages.
-
-Looking at [commit history](https://github.com/NixOS/nixpkgs/blame/a047bae9f3f9a0f3a00964f1b6bbfef61485880d/nixos/tests/misc.nix), this has been added before experimental features were a thing. I suggest removing that test and only adding it back when the command is stabilized.
+Merged into release-24.05 as 3d1db4d7364f977f3bb3396ddadd50d100fff3f6.

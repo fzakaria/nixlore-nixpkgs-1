@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.llama-index-core: 0.10.39 -> 0.10.40
-Date: Thu, 30 May 2024 05:48:55 +0000
-Message-ID: <315804.patch.f6aa75b049a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.llama-index-embeddings-huggingface: 0.2.0 -> 0.2.1
+Date: Thu, 30 May 2024 05:48:56 +0000
+Message-ID: <315804.patch.b199344309e1@nixpkgs.nixlore.dev>
 In-Reply-To: <315804@nixpkgs.nixlore.dev>
 References: <315804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315804/commits/f6aa75b049a66434a6b243d1b10872812c33eaa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315804/commits/b199344309e14d06a99ecb2eca7266595c017fe0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.40...v0.10.40
-
-Changelog: https://github.com/run-llama/llama_index/blob/0.10.40/CHANGELOG.md
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
+ .../llama-index-embeddings-huggingface/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index eff0165238cc..7324ad5b583d 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -46,7 +46,7 @@ in
+diff --git a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
+index b501f11c3e5b..c61fa49b9a9c 100644
+--- a/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
++++ b/pkgs/development/python-modules/llama-index-embeddings-huggingface/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.39";
-+  version = "0.10.40";
+   pname = "llama-index-embeddings-huggingface";
+-  version = "0.2.0";
++  version = "0.2.1";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mSzVUTC6O/qf9EtA9UKmGKsv50SJp0tZwg+kmqFCGLE=";
-+    hash = "sha256-UFsXTH0yU16qJ4PxkcQFjg/XRo0kk22GvFzrPqukiAM=";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_embeddings_huggingface";
+     inherit version;
+-    hash = "sha256-3PCplFXzfE4aL91c1lyd0aRRu4aMP4DDNcTQybadAHE=";
++    hash = "sha256-usaKE61RMaBV2j7xdMynDhUjBCbux9Rxs3LoHoSJ2Ig=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
+   build-system = [ poetry-core ];

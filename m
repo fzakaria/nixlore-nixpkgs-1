@@ -1,12 +1,12 @@
 From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doc: add stdenv passthru chapter
-Date: Thu, 30 May 2024 14:32:54 +0000
-Message-ID: <315909.rc1620841959@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 14:35:17 +0000
+Message-ID: <315909.rc1620846210@nixpkgs.nixlore.dev>
 In-Reply-To: <315909.patch.03aaabda293a@nixpkgs.nixlore.dev>
 References: <315909@nixpkgs.nixlore.dev> <315909.patch.03aaabda293a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315909#discussion_r1620841959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315909#discussion_r1620846210
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
 > @@ -0,0 +1,253 @@
 > [...]
-> +One example of the passthru's power is how it enables us to associate the package for an interpreter Python or Ruby with a set of modules built for that specific interpreter (e.g., `python.pkgs` and `ruby.gems`) and to build runtime environments with a collection of those modules (e.g., (`python.withPackages`)[#python.withpackages-function] and `ruby.withPackages`).
+> +Many `passthru` attributes are situational, so this section only attempts to list recurring attributes and patterns.
+> +Very broadly, passthru attributes listed here fall in one of these categories:
 > +
 > +
-> +::: {.note}
-> +Since `passthru` is meant for values that are useful outside the derivation (e.g. in other derivations), it has no strict schema.
-> +:::
-> +
-> +
+> +- Attributes that are (at least in theory) globally relevant--you could find them on any derivation in nixpkgs (generally because they don't entail any special support be built into the derivation they're added to).
+> +  Common examples of this type are `passthru.tests` and `passthru.updateScript`.
+> +- Common patterns for adding extra functionality to a derivation (which do tend to entail building support into the derivation or its passthru).
+> +  Common examples of this type are `passthru.optional-dependencies`, `passthru.withPlugins`, and `passthru.withPackages`.
 
-Still undecided on this. Roughly a TODO, but I didn't want to go off searching for a real example of this and writing it up if all of this is off-base in the first place.
+I've waffled a little about whether the razor is something the _text_ should try to qualify, or just something we can leave in a comment.
+
+I did a bit of both to force that discussion :)

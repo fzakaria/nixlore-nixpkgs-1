@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] morgen: 3.4.3 -> 3.4.4
-Date: Thu, 30 May 2024 19:41:03 +0000
-Message-ID: <315970.patch.62942da85481@nixpkgs.nixlore.dev>
-In-Reply-To: <315970@nixpkgs.nixlore.dev>
-References: <315970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] licenses: Add NCBI-PD
+Date: Thu, 30 May 2024 19:42:40 +0000
+Message-ID: <315971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315970/commits/62942da8548170c1d78e1799558a1e3ccb1f2672
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315971
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/morgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #311696.
 
-diff --git a/pkgs/applications/office/morgen/default.nix b/pkgs/applications/office/morgen/default.nix
-index 4bd45374ece2..d14fd28d9db1 100644
---- a/pkgs/applications/office/morgen/default.nix
-+++ b/pkgs/applications/office/morgen/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "morgen";
--  version = "3.4.3";
-+  version = "3.4.4";
- 
-   src = fetchurl {
-     url = "https://dl.todesktop.com/210203cqcj00tw1/versions/${version}/linux/deb";
--    hash = "sha256-QxbvD18yoIidiDoU7FsCpdgYZolp8LRx93d1GTjtnfA=";
-+    hash = "sha256-l4wHCapIvD3kZk1DqLNWDLjwg6j7g0+qMB/KuMzH+pQ=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315971
+base-commit: d24e7fdcfaecdca496ddd426cae98c9e2d12dfe8

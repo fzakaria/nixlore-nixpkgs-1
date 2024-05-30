@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.pylaunches: 1.4.0 -> 2.0.0
-Date: Thu, 30 May 2024 05:54:45 +0000
-Message-ID: <315806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.reolink-aio: 0.8.10 -> 0.8.11
+Date: Thu, 30 May 2024 05:54:52 +0000
+Message-ID: <315807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315807
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ludeeus/pylaunches/compare/refs/tags/1.4.0...2.0.0
+Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.8.10...0.8.11
 
-Changelog: https://github.com/ludeeus/pylaunches/releases/tag/2.0.0
+Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.8.11
 
 ## Description of changes
 
@@ -47,5 +47,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/315806
-base-commit: 55947b12db0e281978e5ba9a4222c1f16682d5cb
+GitHub: https://github.com/NixOS/nixpkgs/pull/315807
+base-commit: cf2531726c4aab2b7ffaa117c07512015ff4d089

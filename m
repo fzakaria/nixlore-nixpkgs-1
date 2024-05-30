@@ -1,12 +1,12 @@
 From: "weitzj" <weitzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powerpipe: 0.3.0 -> 0.3.1
-Date: Thu, 30 May 2024 10:32:12 +0000
-Message-ID: <315405.c2139258865@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 10:36:29 +0000
+Message-ID: <315405.c2139265593@nixpkgs.nixlore.dev>
 In-Reply-To: <315405@nixpkgs.nixlore.dev>
 References: <315405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315405#issuecomment-2139258865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315405#issuecomment-2139265593
 X-GitHub-Login: weitzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

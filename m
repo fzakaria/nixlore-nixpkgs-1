@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iw: 5.19 -> 6.7
-Date: Thu, 30 May 2024 14:15:21 +0000
-Message-ID: <313835.c2139655191@nixpkgs.nixlore.dev>
-In-Reply-To: <313835@nixpkgs.nixlore.dev>
-References: <313835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add aduh95
+Date: Thu, 30 May 2024 15:22:22 +0000
+Message-ID: <314017.r2088617083@nixpkgs.nixlore.dev>
+In-Reply-To: <314017@nixpkgs.nixlore.dev>
+References: <314017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313835#issuecomment-2139655191
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314017#pullrequestreview-2088617083
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1703
+:heart:
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>

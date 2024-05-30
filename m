@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome-keyring: rewrite module and fix unlocking on GDM session login
-Date: Thu, 30 May 2024 15:01:27 +0000
-Message-ID: <315874.c2139828798@nixpkgs.nixlore.dev>
-In-Reply-To: <315874@nixpkgs.nixlore.dev>
-References: <315874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simp: init at 3.5.3
+Date: Thu, 30 May 2024 15:01:43 +0000
+Message-ID: <315825.rc1620886311@nixpkgs.nixlore.dev>
+In-Reply-To: <315825.rc1620295458@nixpkgs.nixlore.dev>
+References: <315825@nixpkgs.nixlore.dev> <315825.rc1620295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315874#issuecomment-2139828798
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315825#discussion_r1620886311
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building NixOS manual check [fails](https://github.com/NixOS/nixpkgs/actions/runs/9302524845/job/25602901205?pr=315874), any idea why?
+> diff --git a/pkgs/by-name/si/simp/package.nix b/pkgs/by-name/si/simp/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    ++ lib.optionals stdenv.isLinux [ wayland ];
+> +
+> +  preBuild = ''
+> +    # replace variable from git cmd output
+> +    sed -i '35,39c let git_hash=String::from("${version}");' build.rs
+> +  '';
+> +
+> +  meta = with lib; {
+
+https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242

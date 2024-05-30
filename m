@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.karton-dashboard: 1.5.0 -> 1.6.0
-Date: Thu, 30 May 2024 12:49:54 +0000
-Message-ID: <315799.merged.1717073394@nixpkgs.nixlore.dev>
-In-Reply-To: <315799@nixpkgs.nixlore.dev>
-References: <315799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.113 -> 1.34.115
+Date: Thu, 30 May 2024 12:50:11 +0000
+Message-ID: <315796.r2088192630@nixpkgs.nixlore.dev>
+In-Reply-To: <315796@nixpkgs.nixlore.dev>
+References: <315796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315796#pullrequestreview-2088192630
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5da98c0a99fd6ba222831f0df0bce993822a803.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

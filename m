@@ -1,16 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce duplication in OpenJDK derivations
-Date: Thu, 30 May 2024 09:07:44 +0000
-Message-ID: <313212.c2139102909@nixpkgs.nixlore.dev>
-In-Reply-To: <313212@nixpkgs.nixlore.dev>
-References: <313212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc13: 13.2.0 -> 13.3.0
+Date: Thu, 30 May 2024 09:14:02 +0000
+Message-ID: <313489.merged.1717060442@nixpkgs.nixlore.dev>
+In-Reply-To: <313489@nixpkgs.nixlore.dev>
+References: <313489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313212#issuecomment-2139102909
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313489
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666 no one to blame here, thanks a lot for your work! Thanks to you we were able to have up-to-date jdk versions on nixpkgs :)
-I'm planning on working on this once https://github.com/NixOS/nixpkgs/pull/306616 gets merged.
+Merged into staging as 5d44b1a8000dcb3f99155b5ca822f8872ddc8b22.

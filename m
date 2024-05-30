@@ -1,49 +1,102 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.consult-gh: convert to a new rec-less format
-Date: Thu, 30 May 2024 15:55:16 +0000
-Message-ID: <315934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.consult-gh: convert to a new rec-less format
+Date: Thu, 30 May 2024 15:55:17 +0000
+Message-ID: <315934.patch.5f0330e33b5a@nixpkgs.nixlore.dev>
+In-Reply-To: <315934@nixpkgs.nixlore.dev>
+References: <315934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315934/commits/5f0330e33b5a4195bd9b220fd0242fd5255ec3e9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Part of  https://github.com/NixOS/nixpkgs/issues/278925
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual-packages/consult-gh/default.nix    | 65 +++++++++----------
+ 1 file changed, 30 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315934
-base-commit: 0449b029e099413902dfdef4622b0caa26250b46
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
+index 64addcf38893..91fddc9a4237 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
+@@ -4,49 +4,44 @@
+ , consult
+ , embark
+ , forge
+-, gh
+ , markdown-mode
+ , writeText
+-, unstableGitUpdater
+ }:
+ 
+ let
+-  commit = "1fe876d9552b6ec6af257a4299a34eca99b40539";
+-in
+-melpaBuild {
+-  pname = "consult-gh";
+-  version = "20230706.438";
+-
+-  inherit commit;
++  argset = {
++    pname = "consult-gh";
++    ename = "consult-gh";
++    version = "20231206.1823";
+ 
+-  src = fetchFromGitHub {
+-    owner = "armindarvish";
+-    repo = "consult-gh";
+-    rev = commit;
+-    hash = "sha256-bi+qlNvNMXbS4cXbXt01txwD2NAyAqJGNKeOtdtj7tg=";
+-  };
++    src = fetchFromGitHub {
++      owner = "armindarvish";
++      repo = "consult-gh";
++      rev = "a035eac54a3be270168e86f32075e5f6f426c103";
++      hash = "sha256-qZ7ra8Q8kcBDfR832rquKn8fy0UrNhonHZcX1oCz3dI=";
++    };
+ 
+-  packageRequires = [
+-    consult
+-    embark
+-    forge
+-    gh
+-    markdown-mode
+-  ];
++    commit = argset.src.rev;
+ 
+-  recipe = writeText "recipe" ''
+-    (consult-gh
+-      :repo "armindarvish/consult-gh"
+-      :fetcher github
+-      :files ("consult-gh-embark.el" "consult-gh-forge.el" "consult-gh.el"))
+-  '';
++    packageRequires = [
++      consult
++      embark
++      forge
++      markdown-mode
++    ];
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++    recipe = writeText "recipe" ''
++      (consult-gh
++       :repo "armindarvish/consult-gh"
++       :fetcher github)
++    '';
+ 
+-  meta = {
+-    homepage = "https://github.com/armindarvish/consult-gh";
+-    description = "A GitHub CLI client inside GNU Emacs using Consult";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
++    meta = {
++      homepage = "https://github.com/armindarvish/consult-gh";
++      description = "A GitHub CLI client inside GNU Emacs using Consult";
++      license = lib.licenses.gpl3Only;
++      maintainers = with lib.maintainers; [ AndersonTorres ];
++    };
+   };
+-}
++in
++melpaBuild argset

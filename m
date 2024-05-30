@@ -1,53 +1,64 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Isa" <hi@f2k1.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iodine: unstable-2019-09-27 -> 0.8.0
-Date: Thu, 30 May 2024 21:42:18 +0000
-Message-ID: <315997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iodine: unstable-2019-09-27 -> 0.8.0
+Date: Thu, 30 May 2024 21:42:19 +0000
+Message-ID: <315997.patch.a5fb12f29612@nixpkgs.nixlore.dev>
+In-Reply-To: <315997@nixpkgs.nixlore.dev>
+References: <315997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315997/commits/a5fb12f29612eee52921b5cf6a558d5ff569f16f
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated iodine to v0.8.0
-Changelog-Diff: https://github.com/yarrick/iodine/compare/8e14f18...v0.8.0
-
-Continuation of #227781 which was not updated by the original author. I applied the suggestions and `finalAttrs`.
-Closes #227781.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Nicolas Benes <nbenes.gh@xandea.de>
 ---
+ pkgs/tools/networking/iodine/default.nix | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315997
-base-commit: a8377e1b0fa68240152a67891d29c231250ad5e5
+diff --git a/pkgs/tools/networking/iodine/default.nix b/pkgs/tools/networking/iodine/default.nix
+index a684f3a580f5..328d1354ede3 100644
+--- a/pkgs/tools/networking/iodine/default.nix
++++ b/pkgs/tools/networking/iodine/default.nix
+@@ -1,21 +1,27 @@
+-{ lib, stdenv, fetchFromGitHub, zlib, nettools, nixosTests }:
+-
+-stdenv.mkDerivation rec {
++{ lib
++, stdenv
++, fetchFromGitHub
++, zlib
++, nettools
++, nixosTests
++}:
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "iodine";
+-  version = "unstable-2019-09-27";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "yarrick";
+     repo = "iodine";
+-    rev = "8e14f18";
+-    sha256 = "0k8m99qfjd5n6n56jnq85y7q8h2i2b8yw6ba0kxsz4jyx97lavg3";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-0vDl/F/57puugrEdOtdlpNPMF9ugO7TP3KLWo/7bP2k=";
+   };
+ 
+   buildInputs = [ zlib ];
+ 
+   patchPhase = ''sed -i "s,/sbin/route,${nettools}/bin/route," src/tun.c'';
+ 
+-  env.NIX_CFLAGS_COMPILE = "-DIFCONFIGPATH=\"${nettools}/bin/\"";
++  env.NIX_CFLAGS_COMPILE = ''-DIFCONFIGPATH="${nettools}/bin/" -DROUTEPATH="${nettools}/bin/"'';
+ 
+   installFlags = [ "prefix=\${out}" ];
+ 
+@@ -29,4 +35,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.isc;
+     platforms = lib.platforms.unix;
+   };
+-}
++})

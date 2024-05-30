@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.clickhouse-connect: 0.7.10 -> 0.7.11
-Date: Thu, 30 May 2024 12:43:24 +0000
-Message-ID: <315682.merged.1717073004@nixpkgs.nixlore.dev>
-In-Reply-To: <315682@nixpkgs.nixlore.dev>
-References: <315682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/misc: support old and new path-info output structure
+Date: Thu, 30 May 2024 12:43:58 +0000
+Message-ID: <315857.c2139475425@nixpkgs.nixlore.dev>
+In-Reply-To: <315857@nixpkgs.nixlore.dev>
+References: <315857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315682
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315857#issuecomment-2139475425
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a95b0105c5103e0cc4d0ede9c9908a039426a2da.
+@mweinelt thoughts about: https://github.com/NixOS/nixpkgs/pull/315878 ?

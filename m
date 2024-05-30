@@ -1,40 +1,49 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] povray: build with gcc12
-Date: Thu, 30 May 2024 09:09:16 +0000
-Message-ID: <315841.patch.195617153120@nixpkgs.nixlore.dev>
-In-Reply-To: <315841@nixpkgs.nixlore.dev>
-References: <315841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-24.05] xz: 5.4.6 -> 5.4.7
+Date: Thu, 30 May 2024 09:11:01 +0000
+Message-ID: <315842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315841/commits/195617153120422f5631c83a35ca56b28c49d705
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315842
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building with gcc13 makes it fail to parse some scenes:
-https://github.com/POV-Ray/povray/issues/460
-Fixes #311017
+## Description of changes
 
-(cherry picked from commit dac428114e5ae25ed613713a2baca827f1e8ca8f)
+https://github.com/tukaani-project/xz/releases/tag/v5.4.7
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e77daaf7115d..fd468f5be92f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11958,7 +11958,11 @@ with pkgs;
- 
-   postscript-lexmark = callPackage ../misc/drivers/postscript-lexmark { };
- 
--  povray = callPackage ../tools/graphics/povray { };
-+  povray = callPackage ../tools/graphics/povray {
-+    # https://github.com/POV-Ray/povray/issues/460
-+    # https://github.com/NixOS/nixpkgs/issues/311017
-+    stdenv = gcc12Stdenv;
-+  };
- 
-   power-profiles-daemon = callPackage ../os-specific/linux/power-profiles-daemon { };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315842
+base-commit: 45343c299d478d84de877ddf7043dcf233837cc4

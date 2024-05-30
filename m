@@ -1,29 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goread: init at 1.6.5
-Date: Thu, 30 May 2024 16:56:09 +0000
-Message-ID: <315903.rc1621090055@nixpkgs.nixlore.dev>
-In-Reply-To: <315903.patch.ad1b97b76a29@nixpkgs.nixlore.dev>
-References: <315903@nixpkgs.nixlore.dev> <315903.patch.ad1b97b76a29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixosTests.nix-misc: split from nixosTests.misc
+Date: Thu, 30 May 2024 16:56:29 +0000
+Message-ID: <315927.r2088858738@nixpkgs.nixlore.dev>
+In-Reply-To: <315927@nixpkgs.nixlore.dev>
+References: <315927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315903#discussion_r1621090055
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315927#pullrequestreview-2088858738
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goread/package.nix b/pkgs/by-name/go/goread/package.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "goread";
-> +  version = "1.6.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "TypicalAM";
-> +    repo = pname;
+Approved.
 
-```suggestion
-    repo = "goread";
-```
+I like this more than my attempt. Haven't tested anything beyond an eye-ball test.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>

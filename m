@@ -1,15 +1,36 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "IGJoshua" <IGJoshua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] buildLinux: allow changing the pname
-Date: Thu, 30 May 2024 02:24:09 +0000
-Message-ID: <315701.c2138555883@nixpkgs.nixlore.dev>
-In-Reply-To: <315701@nixpkgs.nixlore.dev>
-References: <315701@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_cbqn_0.5.0_=E2=86=92_0.7.0?=
+Date: Thu, 30 May 2024 02:27:06 +0000
+Message-ID: <315768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315701#issuecomment-2138555883
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315768
+X-GitHub-Login: IGJoshua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did actually consider putting pname before version but the reason I didn't is that pname isn't really important while the version has important implications within the Linux kernel drv.
+- Package name: cbqn
+- Latest released version: 0.7.0
+
+- Current version on the unstable channel: 0.5.0
+- Current version on the stable/release channel: 0.4.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@AndersonTorres @sternenseemann @Synthetica9 @shnarazk @Detegr
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315768

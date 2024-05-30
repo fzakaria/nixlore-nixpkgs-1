@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint: 0.45.1 -> 0.46.1
-Date: Thu, 30 May 2024 03:55:47 +0000
-Message-ID: <315783.patch.2837822c4a15@nixpkgs.nixlore.dev>
-In-Reply-To: <315783@nixpkgs.nixlore.dev>
-References: <315783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlinhibit: init
+Date: Thu, 30 May 2024 04:01:41 +0000
+Message-ID: <315728.rc1619828425@nixpkgs.nixlore.dev>
+In-Reply-To: <315728.patch.8b9bc5beff4a@nixpkgs.nixlore.dev>
+References: <315728@nixpkgs.nixlore.dev> <315728.patch.8b9bc5beff4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315783/commits/2837822c4a1530bd41b7449635de49ea0af78eed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315728#discussion_r1619828425
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dprint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/wl/wlinhibit/package.nix b/pkgs/by-name/wl/wlinhibit/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    hash = "sha256-YQHJ9sLHSV8GJP7IpRzmtDbeB86y/a48mLcYy4iDciw=";
+> +  };
+> +
+> +
+> +  buildInputs = [
+> +    meson
+> +    ninja
+> +    pkg-config
 
-diff --git a/pkgs/development/tools/dprint/default.nix b/pkgs/development/tools/dprint/default.nix
-index f762a1e9afe4..54a6f172271d 100644
---- a/pkgs/development/tools/dprint/default.nix
-+++ b/pkgs/development/tools/dprint/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dprint";
--  version = "0.45.1";
-+  version = "0.46.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-dVtUUQ9AUQ85vsFwDb3xnR3UWxvSDMosC8QPW8AGHf4=";
-+    sha256 = "sha256-3YD6X/I1x+7hDENS/pBMbaepL9SGkmJfWCmtHBKO+wg=";
-   };
- 
--  cargoHash = "sha256-NXofEGJ1Sn7xnn8xxD9ZXBjoG/ZJgWvP0vCAJiwxK38=";
-+  cargoHash = "sha256-vFhDoQYv+OGOgSWALYbY4hl4QQGjvikAkCsDh0utpts=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreFoundation Security ];
- 
+These belong in nativeBuildInputs. Please set `strictDeps = true;` to catch this kind of mistake.

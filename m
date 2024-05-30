@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rasm: 2.2.3 -> 2.2.4
-Date: Thu, 30 May 2024 13:23:41 +0000
-Message-ID: <315891.patch.4e0d21dd8e8d@nixpkgs.nixlore.dev>
-In-Reply-To: <315891@nixpkgs.nixlore.dev>
-References: <315891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc/meta: Mention --version as a good usecase for installCheckPhase
+Date: Thu, 30 May 2024 13:23:59 +0000
+Message-ID: <315616.rc1620711813@nixpkgs.nixlore.dev>
+In-Reply-To: <315616.rc1620624960@nixpkgs.nixlore.dev>
+References: <315616@nixpkgs.nixlore.dev> <315616.rc1620624960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315891/commits/4e0d21dd8e8d58808c19e5686006c017aafeb4f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315616#discussion_r1620711813
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rasm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -125,17 +125,38 @@ $ cd path/to/nixpkgs
+> [...]
+>  #### Package tests {#var-meta-tests-packages}
+>  
+> -Tests that are part of the source package are often executed in the `installCheckPhase`.
+> +Tests that are part of the source package are often executed in the `installCheckPhase`. This phase is also suitable for performing a `--version` test for packages that support such flag. Here's an example:
+> +
+> +```nix
+> +# Say the package is git
+> +stdenv.mkDerivation(finalAttrs: {
 
-diff --git a/pkgs/by-name/ra/rasm/package.nix b/pkgs/by-name/ra/rasm/package.nix
-index d770d13578f8..801a88e13be8 100644
---- a/pkgs/by-name/ra/rasm/package.nix
-+++ b/pkgs/by-name/ra/rasm/package.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rasm";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "EdouardBERGE";
-     repo = "rasm";
-     rev = "v${version}";
--    hash = "sha256-cG/RZqZRS5uuXlQo7hylCEfbXXLBa68NXsr1iQCjhNc=";
-+    hash = "sha256-PCjL/MIAIbiS4CKpegcoWIA8Ek2cE6pgbIMu7TzTjPQ=";
-   };
- 
-   # by default the EXEC variable contains `rasm.exe`
+> using `finalAttrs` is the modern way to `mkDerivation` nowadays
+
+Do you have a reference for that? https://nixos.org/manual/nixpkgs/unstable/#sec-using-stdenv is still showing `rec`
+
+> it makes overriding the package much easier when the package references it self, and especially if you want to make it easy for the user reading this to maybe add a `passthru.tests.comprehensive` that will use `finalAttrs.finalPackage` which is not possible with the old `mkDerivation rec {` pattern
+
+TIL, very cool

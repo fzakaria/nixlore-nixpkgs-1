@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlinhibit: init
-Date: Thu, 30 May 2024 13:43:42 +0000
-Message-ID: <315728.c2139589665@nixpkgs.nixlore.dev>
-In-Reply-To: <315728@nixpkgs.nixlore.dev>
-References: <315728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] wasm-tools: 1.208.1 -> 1.209.1
+Date: Thu, 30 May 2024 13:43:56 +0000
+Message-ID: <315881.r2088331106@nixpkgs.nixlore.dev>
+In-Reply-To: <315881@nixpkgs.nixlore.dev>
+References: <315881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315728#issuecomment-2139589665
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315881#pullrequestreview-2088331106
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase away the merge and squash commits into logical units. In your case, probably just one commit.
+Approved.
 
-The we're good to go I think.
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>

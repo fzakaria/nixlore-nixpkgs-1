@@ -1,17 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.requests: 2.31.0 -> 2.32.2
-Date: Thu, 30 May 2024 09:02:56 +0000
-Message-ID: <313599.c2139093786@nixpkgs.nixlore.dev>
-In-Reply-To: <313599@nixpkgs.nixlore.dev>
-References: <313599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vesktop: add darwin support
+Date: Thu, 30 May 2024 10:40:52 +0000
+Message-ID: <313797.c2139272522@nixpkgs.nixlore.dev>
+In-Reply-To: <313797@nixpkgs.nixlore.dev>
+References: <313797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313599#issuecomment-2139093786
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313797#issuecomment-2139272522
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  (though I see pyproject = true missing from there)
+Result of `nixpkgs-review pr 313797` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Requests 2.33.0 will start using hatchling, until then setuptools will keep working.
+  1 package failed to build:
+
+- vesktop
+
+Good 'ol `error: cannot link '/nix/store/...-vesktop-1.5.2/Applications/Vesktop.App/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/de.lproj/locale.pak': Operation not permitted`

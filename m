@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pylaunches: 1.4.0 -> 2.0.0
+Subject: Re: [PATCH 0/3] simpleBluez: init at 0.7.3, simpleDBus: init at 0.7.3, zmkBATx: init at 1.0.1
 Date: Thu, 30 May 2024 11:55:47 +0000
-Message-ID: <315806.c2139394300@nixpkgs.nixlore.dev>
-In-Reply-To: <315806@nixpkgs.nixlore.dev>
-References: <315806@nixpkgs.nixlore.dev>
+Message-ID: <315844.r2088051594@nixpkgs.nixlore.dev>
+In-Reply-To: <315844@nixpkgs.nixlore.dev>
+References: <315844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315806#issuecomment-2139394300
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844#pullrequestreview-2088051594
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'll echo @drupol's review comments and I've added some of my own :)
 
-  1 package failed to build:
-
-- home-assistant-component-tests.launch_library
-
-  4 packages built:
-
-- python311Packages.pylaunches
-- python311Packages.pylaunches.dist
-- python312Packages.pylaunches
-- python312Packages.pylaunches.dist
+Thank you for working on this!

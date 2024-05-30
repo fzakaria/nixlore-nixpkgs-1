@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zlepper" <zlepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.certomancer 0.11.0 -> 0.12.0
-Date: Wed, 29 May 2024 07:00:00 +0000
-Message-ID: <304985.c2136677982@nixpkgs.nixlore.dev>
-In-Reply-To: <304985@nixpkgs.nixlore.dev>
-References: <304985@nixpkgs.nixlore.dev>
+Subject: Re: Jetbrains Rider profiler fails to start
+Date: Thu, 30 May 2024 07:27:15 +0000
+Message-ID: <304769.c2138857796@nixpkgs.nixlore.dev>
+In-Reply-To: <304769@nixpkgs.nixlore.dev>
+References: <304769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304985#issuecomment-2136677982
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304769#issuecomment-2138857796
+X-GitHub-Login: zlepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened #315532 and then discovered this PR.
-It looks like it addresses most of the concerns raised above.
-Feel free to either pick changes from it (and close it) or merge it directly.
+@anpin Did you ever get around the issue with `Size should be >= (1,1)` when you try to activate the profiler on a project?
+
+It is reported as this issue on Youtrack: https://youtrack.jetbrains.com/issue/DMRY-10986/Size-should-be-11-Parameter-name-size-EXCEPTION-1-2-ArgumentException-Message-Size-should-be-11-ExceptionPath however I'm not sure if it's caused by Nix or by Rider doing something strange

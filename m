@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] licenses: Add NCBI-PD
-Date: Thu, 30 May 2024 19:42:40 +0000
-Message-ID: <311696.c2140752398@nixpkgs.nixlore.dev>
-In-Reply-To: <311696@nixpkgs.nixlore.dev>
-References: <311696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wideriver: init at 1.1.0
+Date: Thu, 30 May 2024 21:31:13 +0000
+Message-ID: <311935.c2140895577@nixpkgs.nixlore.dev>
+In-Reply-To: <311935@nixpkgs.nixlore.dev>
+References: <311935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311696#issuecomment-2140752398
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311935#issuecomment-2140895577
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315971
+Result of `nixpkgs-review pr 311935` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wideriver

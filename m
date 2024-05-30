@@ -1,23 +1,50 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.5 -> 1.0.3
-Date: Thu, 30 May 2024 03:01:16 +0000
-Message-ID: <315143.rc1619773481@nixpkgs.nixlore.dev>
-In-Reply-To: <315143.patch.f91c4d43eaad@nixpkgs.nixlore.dev>
-References: <315143@nixpkgs.nixlore.dev> <315143.patch.f91c4d43eaad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] treewide: replace name with pname
+Date: Thu, 30 May 2024 05:01:44 +0000
+Message-ID: <315183.c2138684977@nixpkgs.nixlore.dev>
+In-Reply-To: <315183@nixpkgs.nixlore.dev>
+References: <315183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315143#discussion_r1619773481
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315183#issuecomment-2138684977
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -421,8 +421,6 @@ with pkgs;
->  
->    catppuccin-catwalk = callPackage ../development/tools/misc/catppuccin-catwalk { };
->  
-> -  catppuccin-gtk = callPackage ../data/themes/catppuccin-gtk { };
-> -
+Result of `nixpkgs-review pr 315183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is this supposed to be removed?
+  3 packages failed to build:
+
+- bombsquad
+- pacup
+- pacup.dist
+
+  26 packages built:
+
+- c64-debugger
+- cano
+- disko
+- dorion
+- holochain-launcher
+- jailer
+- jtdx
+- kamilalisp
+- kdiskmark
+- lcrq
+- lcsync
+- libgourou
+- liblapin
+- liblapin.dev
+- librecast
+- lssecret
+- menulibre
+- menulibre.dist
+- patcher9x
+- physac
+- pixel-code
+- polychromatic
+- python311Packages.raylib-python-cffi
+- python311Packages.raylib-python-cffi.dist
+- python312Packages.raylib-python-cffi
+- python312Packages.raylib-python-cffi.dist

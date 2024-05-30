@@ -1,39 +1,49 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] zammad: use nodejs.libv8
-Date: Thu, 30 May 2024 10:03:53 +0000
-Message-ID: <315851.patch.ca5654ba7dc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] rubyPackages.libv8: use nodejs.libv8
+Date: Thu, 30 May 2024 10:03:54 +0000
+Message-ID: <315851.patch.826cc7fa1c45@nixpkgs.nixlore.dev>
 In-Reply-To: <315851@nixpkgs.nixlore.dev>
 References: <315851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315851/commits/ca5654ba7dc0c6226b91d3b24a986da316aef761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315851/commits/826cc7fa1c45a8a5d54c9aa7e262f8a72d056472
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/misc/zammad/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/ruby-modules/gem-config/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
-index 369b16282c41..63d2569b5777 100644
---- a/pkgs/applications/networking/misc/zammad/default.nix
-+++ b/pkgs/applications/networking/misc/zammad/default.nix
-@@ -17,7 +17,6 @@
- , nodejs
- , yarn
- , yarn2nix-moretea
--, v8
- , cacert
- , redis
- }:
-@@ -83,7 +82,7 @@ let
-       };
-       mini_racer = attrs: {
-         buildFlags = [
--          "--with-v8-dir=\"${v8}\""
-+          "--with-v8-dir=\"${nodejs.libv8}\""
-         ];
-         dontBuild = false;
-         postPatch = ''
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 3a64f7d2fd9d..2e59b8a99cc1 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -18,7 +18,7 @@
+ # (to make gems behave if necessary).
+ 
+ { lib, fetchurl, writeScript, ruby, libkrb5, libxml2, libxslt, python2, stdenv, which
+-, libiconv, postgresql, v8, clang, sqlite, zlib, imagemagick, lasem
++, libiconv, postgresql, nodejs, clang, sqlite, zlib, imagemagick, lasem
+ , pkg-config , ncurses, xapian, gpgme, util-linux, tzdata, icu, libffi
+ , cmake, libssh2, openssl, openssl_1_1, libmysqlclient, git, perl, pcre, pcre2, gecode_3, curl
+ , libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, gtk3, buildRubyGem
+@@ -476,7 +476,7 @@ in
+   # otherwise the gem will fail to link to the libv8 binary.
+   # see: https://github.com/cowboyd/libv8/pull/161
+   libv8 = attrs: {
+-    buildInputs = [ which v8 python2 ];
++    buildInputs = [ which nodejs.libv8 python2 ];
+     buildFlags = [ "--with-system-v8=true" ];
+     dontBuild = false;
+     # The gem includes broken symlinks which are ignored during unpacking, but
+@@ -496,7 +496,7 @@ in
+   };
+ 
+   execjs = attrs: {
+-    propagatedBuildInputs = [ v8 ];
++    propagatedBuildInputs = [ nodejs.libv8 ];
+   };
+ 
+   libxml-ruby = attrs: {

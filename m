@@ -1,16 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2024-03-16 -> 0-unstable-2024-05-26
-Date: Thu, 30 May 2024 07:31:01 +0000
-Message-ID: <315151.c2138863563@nixpkgs.nixlore.dev>
-In-Reply-To: <315151@nixpkgs.nixlore.dev>
-References: <315151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.5 -> 1.0.3
+Date: Thu, 30 May 2024 07:35:42 +0000
+Message-ID: <315143.r2087468151@nixpkgs.nixlore.dev>
+In-Reply-To: <315143@nixpkgs.nixlore.dev>
+References: <315143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315151#issuecomment-2138863563
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315143#pullrequestreview-2087468151
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315822
+Approved.
+
+Tested with my configuration. LGTM.
+
+Result of `nixpkgs-review pr 315143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- catppuccin-gtk
+
+Reviewed-by: dixslyf <dixslyf@users.noreply.github.com>

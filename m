@@ -1,52 +1,76 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wesnoth-server: init at 1.18.0
-Date: Thu, 30 May 2024 15:10:12 +0000
-Message-ID: <315920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wesnoth-server: init at 1.8.2
+Date: Thu, 30 May 2024 15:10:13 +0000
+Message-ID: <315920.patch.96cab41ed209@nixpkgs.nixlore.dev>
+In-Reply-To: <315920@nixpkgs.nixlore.dev>
+References: <315920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315920/commits/96cab41ed209b317f0de88e9e5a341aab353e67b
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds a wesnoth server package in the form of a headless wesnoth package built.
-The new package contains only the `wesnothd` and has a much smaller closure (especially including dependencies) than the regular build.
-
-##  Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @abbradar
-
 ---
+ pkgs/games/wesnoth/default.nix  | 17 ++++++++++++++---
+ pkgs/top-level/all-packages.nix |  1 +
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315920
-base-commit: e321b878c90d706ba866d91dd2e0b243a6884185
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+index 5017216aecc4..b8bd33013892 100644
+--- a/pkgs/games/wesnoth/default.nix
++++ b/pkgs/games/wesnoth/default.nix
+@@ -3,6 +3,10 @@
+ , pango, gettext, boost, libvorbis, fribidi, dbus, libpng, pcre, openssl, icu
+ , lua, curl
+ , Cocoa, Foundation
++, testers
++, headless ? false
++, wesnoth
++, wesnoth-server
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,13 +22,19 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+-  buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_net SDL2_ttf pango gettext boost
+-                  libvorbis fribidi dbus libpng pcre openssl icu lua curl ]
++  buildInputs = [boost openssl icu lua]
++                ++ lib.optionals (!headless) [dbus curl gettext libpng pcre SDL2 SDL2_image SDL2_mixer SDL2_net SDL2_ttf pango libvorbis fribidi ]
+                 ++ lib.optionals stdenv.hostPlatform.isDarwin [ Cocoa Foundation];
+ 
+   cmakeFlags = [
+     "-DENABLE_SYSTEM_LUA=ON"
+-  ];
++  ] ++ (lib.optionals (headless) ["-DENABLE_GAME=OFF"]);
++
++  passthru.tests.version = testers.testVersion {
++    package = if headless then wesnoth-server else wesnoth;
++    command = "${meta.mainProgram} --version";
++    version = version;
++  };
+ 
+   NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-framework AppKit";
+ 
+@@ -42,5 +52,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ abbradar ];
+     platforms = platforms.unix;
++    mainProgram = if headless then "wesnothd" else "wesnoth";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eab95fa0321c..ab85c232e800 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17162,6 +17162,7 @@ with pkgs;
+     };
+   };
+ 
++  wesnoth-server = wesnoth.override { headless = true; };
+   wesnoth-dev = wesnoth;
+ 
+   inherit (callPackage ../games/xonotic { })

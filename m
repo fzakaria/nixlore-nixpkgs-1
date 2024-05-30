@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: 8.12.37 -> 8.13.37
-Date: Thu, 30 May 2024 18:51:47 +0000
-Message-ID: <314121.merged.1717095107@nixpkgs.nixlore.dev>
-In-Reply-To: <314121@nixpkgs.nixlore.dev>
-References: <314121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixpkgs-lint: patch nix-shell shebang
+Date: Thu, 30 May 2024 20:11:20 +0000
+Message-ID: <314421.merged.1717099880@nixpkgs.nixlore.dev>
+In-Reply-To: <314421@nixpkgs.nixlore.dev>
+References: <314421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314121
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314421
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 142a047c703c10797ae3bd740d4b78641679e2ba.
+Merged into master as 0f8c6bed7ed892b92ca3ef6ad5344c8dd25ae262.

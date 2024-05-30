@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oras: 1.1.0 -> 1.2.0
-Date: Thu, 30 May 2024 14:41:00 +0000
-Message-ID: <315911.patch.5c418b66e8fe@nixpkgs.nixlore.dev>
-In-Reply-To: <315911@nixpkgs.nixlore.dev>
-References: <315911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simpleBluez: init at 0.7.3, simpleDBus: init at 0.7.3, zmkBATx: init at 1.0.1
+Date: Thu, 30 May 2024 14:41:29 +0000
+Message-ID: <315844.rc1620855683@nixpkgs.nixlore.dev>
+In-Reply-To: <315844.rc1620549483@nixpkgs.nixlore.dev>
+References: <315844@nixpkgs.nixlore.dev> <315844.rc1620549483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315911/commits/5c418b66e8fe24ab9e2dbf37eba4385d951e8ffd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844#discussion_r1620855683
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/oras/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/zm/zmkBATx/package.nix b/pkgs/by-name/zm/zmkBATx/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +, simpleBluez
+> +}:
+> +let
+> +  version = "1.0.1";
+> +  pname = "zmkBATx";
+> +  src = fetchFromGitHub {
+> +    owner = "mh4x0f";
+> +    repo = pname;
 
-diff --git a/pkgs/development/tools/oras/default.nix b/pkgs/development/tools/oras/default.nix
-index fe1c0d5db36b..09450c652a1c 100644
---- a/pkgs/development/tools/oras/default.nix
-+++ b/pkgs/development/tools/oras/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "oras";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "oras-project";
-     repo = "oras";
-     rev = "v${version}";
--    hash = "sha256-oWDxrxCrBU0quSpRLXZ0w1COuImVj4FzAmv8574x76o=";
-+    hash = "sha256-uqbHyp7eB7uttBlWpWxkCDGHtLkViYPEsIXuMGZ6LuM=";
-   };
- 
--  vendorHash = "sha256-51keQmj1eGT3rJysnfTWIl8xoHfz3NPL/qXegc3wwNc=";
-+  vendorHash = "sha256-QGh3utM+9yPRGN/6IrPbXzyXA6yUNKQuOdVWglFeySw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Never thought about this. Notice that now instead `src` depends on  `finalAttrs.version` but this shouldn't be a problem if I correctly understood what that link.

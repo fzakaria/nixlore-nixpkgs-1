@@ -1,64 +1,90 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] agate: 3.3.4 -> 3.3.7
-Date: Thu, 30 May 2024 09:00:57 +0000
-Message-ID: <315838.patch.01eec1f84997@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] agate: cleanup
+Date: Thu, 30 May 2024 09:00:58 +0000
+Message-ID: <315838.patch.efd4ac119479@nixpkgs.nixlore.dev>
 In-Reply-To: <315838@nixpkgs.nixlore.dev>
 References: <315838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315838/commits/01eec1f8499728b5cf73838469366b4a5af967e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315838/commits/efd4ac1194793442224301a2fe7bdb1bf315ef3b
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add new dependency openssl
-add nix update script
+format with nixfmt-rfc-style
+use `lib.` explicitly
+
+update changelog url
 ---
- pkgs/servers/gemini/agate/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/servers/gemini/agate/default.nix | 36 +++++++++++++++++++++------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
-index 4dd4c7f7303e..8dcf05c19a83 100644
+index 8dcf05c19a83..18667580a5fe 100644
 --- a/pkgs/servers/gemini/agate/default.nix
 +++ b/pkgs/servers/gemini/agate/default.nix
-@@ -1,19 +1,22 @@
--{ lib, stdenv, nixosTests, fetchFromGitHub, rustPlatform, libiconv, Security }:
-+{ lib, stdenv, nixosTests, fetchFromGitHub, rustPlatform, libiconv, Security, openssl, pkg-config, nix-update-script }:
+@@ -1,4 +1,15 @@
+-{ lib, stdenv, nixosTests, fetchFromGitHub, rustPlatform, libiconv, Security, openssl, pkg-config, nix-update-script }:
++{
++  lib,
++  stdenv,
++  nixosTests,
++  fetchFromGitHub,
++  rustPlatform,
++  libiconv,
++  Security,
++  openssl,
++  pkg-config,
++  nix-update-script,
++}:
  
  rustPlatform.buildRustPackage rec {
    pname = "agate";
--  version = "3.3.4";
-+  version = "3.3.7";
+@@ -15,8 +26,12 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "mbrubeck";
-     repo = "agate";
-     rev = "v${version}";
--    hash = "sha256-7z3iAA+Q3k5jEO9ZhA06h7/17gE0FWPqDOGK/XENRWg=";
-+    hash = "sha256-pNfTgkl59NTRDH+w23P49MUWzIXh5ElnJitMEYfsBnc=";
-   };
+   nativeBuildInputs = [ pkg-config ];
  
--  cargoHash = "sha256-iTopJnuH2extGnaJXL+RPUwcvj2e+k5A4BT33v+sFiA=";
-+  cargoHash = "sha256-RuSvweZhPWS2C2lwncxWAW2XLQN6+bAslv3p4IwQ2BA=";
- 
--  buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
+-  buildInputs = [ openssl ]
+-    ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
++  buildInputs =
++    [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [
++      libiconv
++      Security
++    ];
  
    doInstallCheck = true;
    installCheckPhase = ''
-@@ -25,7 +28,10 @@ rustPlatform.buildRustPackage rec {
- 
+@@ -29,13 +44,15 @@ rustPlatform.buildRustPackage rec {
    __darwinAllowLocalNetworking = true;
  
--  passthru.tests = { inherit (nixosTests) agate; };
-+  passthru = {
-+    tests = { inherit (nixosTests) agate; };
-+    updateScript = nix-update-script { };
-+  };
+   passthru = {
+-    tests = { inherit (nixosTests) agate; };
++    tests = {
++      inherit (nixosTests) agate;
++    };
+     updateScript = nix-update-script { };
+   };
  
-   meta = with lib; {
+-  meta = with lib; {
++  meta = {
      homepage = "https://github.com/mbrubeck/agate";
+-    changelog = "https://github.com/mbrubeck/agate/blob/master/CHANGELOG.md";
++    changelog = "https://github.com/mbrubeck/agate/releases/tag/v${version}";
+     description = "Very simple server for the Gemini hypertext protocol";
+     mainProgram = "agate";
+     longDescription = ''
+@@ -44,7 +61,10 @@ rustPlatform.buildRustPackage rec {
+       static files. It uses async I/O, and should be quite efficient even when
+       running on low-end hardware and serving many concurrent requests.
+     '';
+-    license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ jk ];
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    maintainers = with lib.maintainers; [ jk ];
+   };
+ }

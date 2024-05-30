@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2024-05-21 -> 0-unstable-2024-05-29
-Date: Thu, 30 May 2024 12:41:09 +0000
-Message-ID: <315716.c2139470476@nixpkgs.nixlore.dev>
-In-Reply-To: <315716@nixpkgs.nixlore.dev>
-References: <315716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/misc: support old and new path-info output structure
+Date: Thu, 30 May 2024 12:41:17 +0000
+Message-ID: <315857.c2139470709@nixpkgs.nixlore.dev>
+In-Reply-To: <315857@nixpkgs.nixlore.dev>
+References: <315857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315716#issuecomment-2139470476
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315857#issuecomment-2139470709
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> @NixOS/nix-team Why in the world is Nixpkgs even testing against Nix experimental commands? That's exactly how you make them unchangeable or annoy everyone with breakages.
+> 
+> Looking at [commit history](https://github.com/NixOS/nixpkgs/blame/a047bae9f3f9a0f3a00964f1b6bbfef61485880d/nixos/tests/misc.nix), this has been added before experimental features were a thing. I suggest removing that test and only adding it back when the command is stabilized.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-315716-to-release-24.05 origin/release-24.05
-cd .worktree/backport-315716-to-release-24.05
-git switch --create backport-315716-to-release-24.05
-git cherry-pick -x 4a026b51954fa6a0aa5dabad0cc00c89bf89d0df
-```
+I think we are beyond a point where we can no longer reasonable treat these commands as experimental. Even if it doesn't break in nixpkgs, it will still break other users, since these commands have been cooking for too long in an "experimental" state.

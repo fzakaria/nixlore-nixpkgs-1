@@ -1,17 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd.libcxxrt: init
-Date: Thu, 30 May 2024 17:15:02 +0000
-Message-ID: <315947.r2088916178@nixpkgs.nixlore.dev>
-In-Reply-To: <315947@nixpkgs.nixlore.dev>
-References: <315947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvy: init at 0.15.7
+Date: Thu, 30 May 2024 17:16:17 +0000
+Message-ID: <315685.c2140333052@nixpkgs.nixlore.dev>
+In-Reply-To: <315685@nixpkgs.nixlore.dev>
+References: <315685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315947#pullrequestreview-2088916178
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315685#issuecomment-2140333052
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4008

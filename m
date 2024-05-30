@@ -1,18 +1,38 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build OpenJDK with Clang (and for darwin)
-Date: Thu, 30 May 2024 08:42:54 +0000
-Message-ID: <313213.c2139055180@nixpkgs.nixlore.dev>
-In-Reply-To: <313213@nixpkgs.nixlore.dev>
-References: <313213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.31.0 -> 1.32.2
+Date: Thu, 30 May 2024 08:47:16 +0000
+Message-ID: <313092.r2087664918@nixpkgs.nixlore.dev>
+In-Reply-To: <313092@nixpkgs.nixlore.dev>
+References: <313092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313213#issuecomment-2139055180
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313092#pullrequestreview-2087664918
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure! Commit 0073da380dbade9bb87cd2edff323db2ef04b1f7 makes OpenJDK 22 compilable with Clang on both x86 and AArch64.
-I'm currently trying to enable tier 1 tests for the package. If those pass, then I'll try extending this work to older JDKs.
+Approved.
 
-Let me know how it works for you! If you have a Darwin machine, that would be super good, as we can now add that system to the list of supported platforms, as well.
+Result of `nixpkgs-review pr 313092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built:
+
+- buf
+- dart-sass
+- dart-sass.pubcache
+- discourse
+- discourseAllPlugins
+- ignite-cli
+- jekyll
+- jsonnet
+- jsonnet.doc
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- shopware-cli
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

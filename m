@@ -1,72 +1,49 @@
-From: "Amy Parker" <amy@amyip.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itools: init at 1.1
-Date: Thu, 30 May 2024 05:42:29 +0000
-Message-ID: <315797.patch.57814866676a@nixpkgs.nixlore.dev>
-In-Reply-To: <315797@nixpkgs.nixlore.dev>
-References: <315797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] umockdev: 0.18.2 -> 0.18.3
+Date: Thu, 30 May 2024 05:44:44 +0000
+Message-ID: <315798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315797/commits/57814866676a49111385ac5380be4983cc0b465f
-X-GitHub-Login: amyipdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315798
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds itools, a set of four programs (ipraytime,
-idate, ical, ireminder) which provide command-line tools for
-common Islamic calculations. It uses libitl (#314794), which
-was merged to support this tool suite.
+Changes: https://github.com/martinpitt/umockdev/releases/tag/0.18.3
 
-Signed-off-by: Amy Parker <amy@amyip.net>
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/it/itools/package.nix | 41 ++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/it/itools/package.nix
 
-diff --git a/pkgs/by-name/it/itools/package.nix b/pkgs/by-name/it/itools/package.nix
-new file mode 100644
-index 000000000000..85cede0eb900
---- /dev/null
-+++ b/pkgs/by-name/it/itools/package.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, pkgs
-+, pkg-config
-+, perl
-+, libitl
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "itools";
-+  version = "1.1";
-+
-+  nativeBuildInputs = [ pkg-config autoreconfHook ];
-+  buildInputs = [ libitl perl ];
-+
-+  outputs = [ "out" "man" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "arabeyes-org";
-+    repo = "itools";
-+    rev = finalAttrs.version;
-+    hash = "sha256-DxTZaq2SlEmy9k7iAdjctpPkk+2rIaF+xEcfXj/ERWw=";
-+  };
-+
-+  meta = {
-+    description = "Islamic command-line tools for prayer times and hijri dates";
-+    longDescription = ''
-+      The itools package is a set of user friendly applications utilizing Arabeyes' ITL library.
-+
-+      The package addresses two main areas - hijri date and prayertime calculation. The package
-+      is envisioned to mimick the development of the underlying ITL library and is meant to
-+      always give the end-user a simple means to access its functions.
-+    '';
-+    homepage = "https://www.arabeyes.org/ITL";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ amyipdev ];
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315798
+base-commit: 8244f2c24d8a89b79f21d1b8b366e031c3fe8111

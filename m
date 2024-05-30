@@ -1,78 +1,52 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.crossandra: init at 2.2.1
-Date: Thu, 30 May 2024 19:57:31 +0000
-Message-ID: <315973.patch.c4b46f7c5445@nixpkgs.nixlore.dev>
-In-Reply-To: <315973@nixpkgs.nixlore.dev>
-References: <315973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nat: Add hairpin functionality for dmz host
+Date: Thu, 30 May 2024 19:58:54 +0000
+Message-ID: <315974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315973/commits/c4b46f7c5445bbfd6a6a1f99fa73fd9d6a0da373
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315974
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/crossandra/default.nix     | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/crossandra/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/crossandra/default.nix b/pkgs/development/python-modules/crossandra/default.nix
-new file mode 100644
-index 000000000000..f9e2967ff40c
---- /dev/null
-+++ b/pkgs/development/python-modules/crossandra/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  result,
-+  mypy
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "crossandra";
-+  version = "2.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "trag1c";
-+    repo = "crossandra";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-/JhrjXRH7Rs2bUil9HRneBC9wlVYEyfwivjzb+eyRv8=";
-+  };
-+
-+  build-system = [ setuptools mypy ];
-+  dependencies = [ result ];
-+
-+  pythonImportsCheck = [ "crossandra" ];
-+  prePatch = ''
-+    # pythonRelaxDepsHook did not work
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "result ~= 0.9.0" "result >= 0.9.0"
-+  '';
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/trag1c/crossandra/blob/${src.rev}/CHANGELOG.md";
-+    description = "A fast and simple enum/regex-based tokenizer with decent configurability";
-+    license = licenses.mit;
-+    homepage = "https://trag1c.github.io/crossandra";
-+    maintainers = with maintainers; [ sigmanificient ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16b8ff5cb46d..d23e62a3ff24 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2567,6 +2567,8 @@ self: super: with self; {
- 
-   crontab = callPackage ../development/python-modules/crontab { };
- 
-+  crossandra = callPackage ../development/python-modules/crossandra { };
-+
-   crossplane = callPackage ../development/python-modules/crossplane { };
- 
-   crownstone-cloud = callPackage ../development/python-modules/crownstone-cloud { };
+Also implement dnat from internal interfaces to the DMZ host if set. This aligns more with user expectations.
+
+The nftables trick with `fib` is copied from https://serverfault.com/a/1144851.
+The iptables trick with `--dst-type LOCAL` is copied from https://superuser.com/a/1075713.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315974
+base-commit: c30f453905ff1812517361f4a4c793e7a5b04eb1

@@ -1,24 +1,73 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "coillteoir" <coillteoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc/meta: Mention --version as a good usecase for installCheckPhase
-Date: Thu, 30 May 2024 12:14:23 +0000
-Message-ID: <315616.rc1620596359@nixpkgs.nixlore.dev>
-In-Reply-To: <315616.patch.0aa9043370cc@nixpkgs.nixlore.dev>
-References: <315616@nixpkgs.nixlore.dev> <315616.patch.0aa9043370cc@nixpkgs.nixlore.dev>
+Subject: Help: Specifying VM architecture using Qemu-Vm
+Date: Thu, 30 May 2024 12:14:38 +0000
+Message-ID: <315868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315616#discussion_r1620596359
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315868
+X-GitHub-Login: coillteoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -125,17 +125,38 @@ $ cd path/to/nixpkgs
->  $ nix-build -A your-package.tests
->  ```
->  
-> +Note that Hydra and [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) don't build these derivations by default, but they are useful pointers for Nixpkgs' CI ([`@ofborg`](https://github.com/NixOS/ofborg)) that may help identify issues when changes such as version bumps are directly made to the package.
+## Issue description
 
-```suggestion
-Note that Hydra and [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) don't build these derivations by default, and that ([`@ofborg`](https://github.com/NixOS/ofborg)) only builds them when evaluating PRs for that particular package (or when manually instructed).
+I'm currently working on creating nix virtual machines using the QEMU module. After reading through the source, I can't find a straightforward way to specify the architecture of the machine. My plan is to build aarch64 VMs and emulate them using QEMU.
+
+Is this possible? If so, what is missing from the following config.
+
+## Technical details
+```nix
+{
+  pkgs,
+  lib,
+  ...
+}:
+with lib; {
+  imports = [
+    <nixpkgs/nixos/modules/virtualisation/qemu-vm.nix>
+  ];
+
+  config = {
+    fileSystems."/" = {
+      device = "/dev/disk/by-label/nixos";
+      fsType = "ext4";
+      autoResize = true;
+    };
+
+    boot.growPartition = true;
+    boot.kernelParams = ["console=ttyS0"];
+    boot.loader.grub.device = "/dev/vda";
+    boot.loader.timeout = 0;
+    boot.kernelPackages = pkgs.linuxPackages_latest-libre;
+
+    virtualisation.memorySize = 4096;
+    virtualisation.cores = 2;
+    virtualisation.graphics = false;
+
+    users.extraUsers.root.password = "a";
+
+    environment.systemPackages = with pkgs; [
+      cowsay
+      zsh
+      git
+      vim
+    ];
+  };
+}
 ```
+```sh
+nix-build '<nixpkgs/nixos>' -A vm -I nixos-config=./machine-config.nix
+```
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.9.1, NixOS, 23.11 (Tapir), 23.11.7313.9d29cd266ceb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11, unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/315868

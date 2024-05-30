@@ -1,19 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standardize on specific JDK Versions
-Date: Thu, 30 May 2024 16:13:45 +0000
-Message-ID: <313211.c2140114127@nixpkgs.nixlore.dev>
-In-Reply-To: <313211@nixpkgs.nixlore.dev>
-References: <313211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koodo-reader: fix darwin build
+Date: Thu, 30 May 2024 16:47:58 +0000
+Message-ID: <313471.c2140230982@nixpkgs.nixlore.dev>
+In-Reply-To: <313471@nixpkgs.nixlore.dev>
+References: <313471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313211#issuecomment-2140114127
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313471#issuecomment-2140230982
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If we decide that the policy is to update the JDK, accepting that some breakage might occur, and fixing that falls on the responsibility of the dependent packages' maintainers (not the JDK maintainers), that's also acceptable.
-
-> document a preference for tracking the latest JDK, making it clear to maintainers that this does mean it's up to them to keep testing the package on upgrades, but still allow them to stick to specific versions if they're not up to that.
-
-I support both of these policy ideas.
+![image](https://github.com/NixOS/nixpkgs/assets/62384384/3cec26a6-e0ae-4b75-ac7a-00c1a064e857)

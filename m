@@ -1,27 +1,15 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdt: init at 0.8.1
-Date: Thu, 30 May 2024 18:58:43 +0000
-Message-ID: <315942.rc1621297896@nixpkgs.nixlore.dev>
-In-Reply-To: <315942.rc1621225602@nixpkgs.nixlore.dev>
-References: <315942@nixpkgs.nixlore.dev> <315942.rc1621225602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd.libcxxrt: init
+Date: Thu, 30 May 2024 19:09:58 +0000
+Message-ID: <315947.merged.1717096198@nixpkgs.nixlore.dev>
+In-Reply-To: <315947@nixpkgs.nixlore.dev>
+References: <315947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315942#discussion_r1621297896
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315947
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/mdt/package.nix b/pkgs/by-name/md/mdt/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    owner = "henriklovhaug";
-> +    repo = "md-tui";
-> +    rev = "v${version}";
-> +    hash = "sha256-R6HTdNoPMlfC644AhGFfCLPojm3O2DXpmtSy1S9MCz4=";
-> +  };
-> +
-> +  cargoHash = "sha256-GgwC25mrEePAT5PlNypyPo5qy9mC+lxVwOG1YozAicw=";
-> +
-
-Added, thank you for testing.
+Merged into master as faf2ccb79fa52f0afd03b4b2f8900b3ded28af54.

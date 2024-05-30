@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.27.7 -> 0.27.10
-Date: Thu, 30 May 2024 15:46:47 +0000
-Message-ID: <315550.c2140012115@nixpkgs.nixlore.dev>
-In-Reply-To: <315550@nixpkgs.nixlore.dev>
-References: <315550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsraft: 0.24 -> 0.25
+Date: Thu, 30 May 2024 15:46:52 +0000
+Message-ID: <315422.merged.1717084012@nixpkgs.nixlore.dev>
+In-Reply-To: <315422@nixpkgs.nixlore.dev>
+References: <315422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315550#issuecomment-2140012115
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315422
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #315929
+Merged into master as cfbef7cc4c41e8a1e00654fd24a804d082eb3b7f.

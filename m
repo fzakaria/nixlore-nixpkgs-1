@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hunspellDicts.ro-ro: init at 3.3.10
-Date: Thu, 30 May 2024 20:23:49 +0000
-Message-ID: <313374.rc1621388768@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 20:24:24 +0000
+Message-ID: <313374.rc1621389251@nixpkgs.nixlore.dev>
 In-Reply-To: <313374.patch.923ea8730c50@nixpkgs.nixlore.dev>
 References: <313374@nixpkgs.nixlore.dev> <313374.patch.923ea8730c50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313374#discussion_r1621388768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313374#discussion_r1621389251
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
 > @@ -967,4 +967,33 @@ rec {
 > [...]
-> +    unpackCmd = ''
-> +      unzip $src ${dictFileName}.aff ${dictFileName}.dic ${readmeFile} -d ${dictFileName}
-> +    '';
+> +    dictFileName = "ro_RO";
+> +    fileName = "${dictFileName}.${version}.zip";
+> +    shortDescription = "Romanian (Romania)";
+> +    readmeFile = "README";
 > +
-> +    meta = {
-> +      description = "Hunspell dictionary for ${shortDescription} from rospell";
-> +      homepage = "https://sourceforge.net/projects/rospell/";
-> +      license = with lib.licenses; [ gpl2 lgpl21 mpl11 ];
+> +    src = fetchurl {
+> +      url = "https://downloads.sourceforge.net/rospell/${fileName}";
+> +      sha256 = "7f128d64ea06c9e6711c30b118c0afeefb014d8f33c92daccdf455aba2d04519";
 
-gpl2 identifier is deprecated, should be gpl2Only or gpl2Plus in accordance with upstream
+```suggestion
+      hash = "sha256-fxKNZOoGyeZxHDCxGMCv7vsBTY8zyS2szfRVq6LQRRk=";
+```
+
+SRI hash is preferred

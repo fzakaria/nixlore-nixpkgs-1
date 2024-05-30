@@ -1,50 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simp: init at 3.5.3
-Date: Thu, 30 May 2024 17:21:44 +0000
-Message-ID: <315825.rc1621158153@nixpkgs.nixlore.dev>
-In-Reply-To: <315825.patch.cf949dce2c86@nixpkgs.nixlore.dev>
-References: <315825@nixpkgs.nixlore.dev> <315825.patch.cf949dce2c86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: update version flag to match upstream
+Date: Thu, 30 May 2024 17:24:58 +0000
+Message-ID: <315725.c2140371510@nixpkgs.nixlore.dev>
+In-Reply-To: <315725@nixpkgs.nixlore.dev>
+References: <315725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315825#discussion_r1621158153
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315725#issuecomment-2140371510
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/simp/package.nix b/pkgs/by-name/si/simp/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      darwin.apple_sdk.frameworks.AppKit
-> +      darwin.apple_sdk.frameworks.CoreGraphics
-> +      darwin.apple_sdk.frameworks.CoreServices
-> +      darwin.apple_sdk.frameworks.Foundation
-> +      darwin.apple_sdk.frameworks.Metal
-> +      darwin.apple_sdk.frameworks.QuartzCore
-> +    ]
-> +    ++ lib.optionals stdenv.isLinux [ wayland ];
-
-```suggestion
-  buildInputs =
-    [ stdenv.cc.cc.lib ]
-    ++ lib.optionals stdenv.isDarwin [
-      darwin.apple_sdk.frameworks.AppKit
-      darwin.apple_sdk.frameworks.CoreGraphics
-      darwin.apple_sdk.frameworks.CoreServices
-      darwin.apple_sdk.frameworks.Foundation
-      darwin.apple_sdk.frameworks.Metal
-      darwin.apple_sdk.frameworks.QuartzCore
-    ];
-  
-  appendRunpaths = [
-    (lib.makeLibraryPath (
-      [
-        dav1d
-        libheif
-        libxkbcommon
-        vulkan-loader
-      ]
-      ++ lib.optionals stdenv.isLinux [ wayland ]
-    ))
-  ];
+hey! the problem happens when I'm on a system with no `kubeconfig` (like OfBorg) -- this is what it returns for both of those:
 ```
+❯ kubectl-gadget version   
+FATA[0000] Searching for running Inspektor Gadget instances: Get "http://localhost:8080/apis/apps/v1/daemonsets?fieldSelector=metadata.name%3Dgadget&labelSelector=k8s-app%3Dgadget": dial tcp [::1]:8080: connect: connection refused 
+❯ kubectl-gadget --version
+FATA[0000] Searching for running Inspektor Gadget instances: Get "http://localhost:8080/apis/apps/v1/daemonsets?fieldSelector=metadata.name%3Dgadget&labelSelector=k8s-app%3Dgadget": dial tcp [::1]:8080: connect: connection refused 
+```
+
+it doesn't need an Inspektor Gadget server installed in the cluster to work, but as far as I can tell, it does not work if there is no cluster API to connect to.

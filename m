@@ -1,49 +1,57 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: make memory_limit of nextcloud-cron configurable
-Date: Thu, 30 May 2024 22:00:29 +0000
-Message-ID: <316004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: make memory_limit of nextcloud-cron configurable
+Date: Thu, 30 May 2024 22:00:30 +0000
+Message-ID: <316004.patch.dddd08d188e2@nixpkgs.nixlore.dev>
+In-Reply-To: <316004@nixpkgs.nixlore.dev>
+References: <316004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316004/commits/dddd08d188e219f6cae33a509a2c3f5911a66a99
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-The memory limit is equal to what's configured in php-fpm. Given that we run in a different environment, it seems reasonable to allow different memory contraints here.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The memory limit is equal to what's configured in php-fpm. Given that we
+run in a different environment, it seems reasonable to allow different
+memory contraints here.
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316004
-base-commit: 4c9c9a8004d7d6d82a2f5555766d772b84df7a7b
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 91d03dc16077..d7eb2c6cb734 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -793,6 +793,16 @@ in {
+         '';
+       };
+     };
++
++    cron.memoryLimit = mkOption {
++      type = types.nullOr types.str;
++      default = null;
++      example = "1G";
++      description = ''
++        The `memory_limit` of PHP is equal to [](#opt-services.nextcloud.maxUploadSize).
++        The value can be customized for `nextcloud-cron.service` using this option.
++      '';
++    };
+   };
+ 
+   config = mkIf cfg.enable (mkMerge [
+@@ -1001,7 +1011,13 @@ in {
+             Type = "exec";
+             User = "nextcloud";
+             ExecCondition = "${lib.getExe phpPackage} -f ${webroot}/occ status -e";
+-            ExecStart = "${lib.getExe phpPackage} -f ${webroot}/cron.php";
++            ExecStart = lib.concatStringsSep " " ([
++              (lib.getExe phpPackage)
++            ] ++ optional (cfg.cron.memoryLimit != null) "-dmemory_limit=${cfg.cron.memoryLimit}"
++              ++ [
++              "-f"
++              "${webroot}/cron.php"
++            ]);
+             KillMode = "process";
+           };
+         };

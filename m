@@ -1,27 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "bobrippling" <bobrippling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-dcpt310: init at 1.0.1
-Date: Wed, 29 May 2024 21:07:16 +0000
-Message-ID: <309096.rc1619477937@nixpkgs.nixlore.dev>
-In-Reply-To: <309096.rc1607335994@nixpkgs.nixlore.dev>
-References: <309096@nixpkgs.nixlore.dev> <309096.rc1607335994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix ebusd service argument passing
+Date: Thu, 30 May 2024 07:18:06 +0000
+Message-ID: <309517.rc1620112572@nixpkgs.nixlore.dev>
+In-Reply-To: <309517.rc1614038183@nixpkgs.nixlore.dev>
+References: <309517@nixpkgs.nixlore.dev> <309517.rc1614038183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309096#discussion_r1619477937
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309517#discussion_r1620112572
+X-GitHub-Login: bobrippling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cups-brother-dcpt310/package.nix b/pkgs/by-name/cu/cups-brother-dcpt310/package.nix
-> @@ -0,0 +1,117 @@
+> diff --git a/lib/cli.nix b/lib/cli.nix
+> @@ -90,7 +90,16 @@ rec {
 > [...]
-> +    rm "$out/opt/brother/Printers/dcpt310/cupswrapper/cupswrapperdcpt310"
+> +              [ (mkOptionName k) (lib.generators.mkValueStringDefault {} v) ]
+> +            else
+> +              [ "${mkOptionName k}${optionValueSeparator}${lib.generators.mkValueStringDefault {} v}" ],
 > +
-> +    mkdir -p "$out/lib/cups/filter" "$out/share/cups/model"
-> +
-> +    ln -s "$out/opt/brother/Printers/dcpt310/cupswrapper/brother_lpdwrapper_dcpt310" \
-> +      "$out/lib/cups/filter/brother_lpdwrapper_dcpt310"
-> +    ln -s "$out/opt/brother/Printers/dcpt310/cupswrapper/brother_dcpt310_printer_en.ppd" \
-> +      "$out/share/cups/model/brother_dcpt310_printer_en.ppd"
+> +    # how to separate an option from its flag;
+> +    # by default, there is no separator, so option `-c` and value `5`
+> +    # would become ["-c" "5"].
+> +    # This is useful if the command requires equals, for example, `-c=5`.
 
-Yup, that's what I mean.
+Thanks for the tip - would you mind taking a look at #315820? Also, do you have a link to the reference doc? I can't find where `cli.nix` appears when I've been searching

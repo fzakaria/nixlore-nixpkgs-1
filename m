@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hdbscan: 0.8.33 -> 0.8.36
-Date: Thu, 30 May 2024 12:42:04 +0000
-Message-ID: <315712.merged.1717072924@nixpkgs.nixlore.dev>
-In-Reply-To: <315712@nixpkgs.nixlore.dev>
-References: <315712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] wasm-tools: 1.208.1 -> 1.209.1
+Date: Thu, 30 May 2024 12:42:19 +0000
+Message-ID: <315881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315712
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315881
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bf41d99e3a18ce40b7cdd22433edea1790f0769.
+Bot-based backport to `release-24.05`, triggered by a label in #315713.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315881
+base-commit: 0378dbfa307566e727aa287a9351874b38c90d97

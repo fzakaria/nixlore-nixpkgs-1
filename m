@@ -1,28 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hterm: init at 0.8.9
-Date: Thu, 30 May 2024 20:47:43 +0000
-Message-ID: <315966.rc1621412427@nixpkgs.nixlore.dev>
-In-Reply-To: <315966.patch.fb9ca468ea9b@nixpkgs.nixlore.dev>
-References: <315966@nixpkgs.nixlore.dev> <315966.patch.fb9ca468ea9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] schleuder: fix tests
+Date: Thu, 30 May 2024 20:47:53 +0000
+Message-ID: <315943.r2089346062@nixpkgs.nixlore.dev>
+In-Reply-To: <315943@nixpkgs.nixlore.dev>
+References: <315943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315966#discussion_r1621412427
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315943#pullrequestreview-2089346062
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/hterm/package.nix b/pkgs/by-name/ht/hterm/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +
-> +    installPhase = ''
-> +      runHook preInstall
-> +      install -m755 -D hterm $out/bin/hterm
-> +      runHook postInstall
-> +    '';
-> +
-> +    desktopItems = [ "desktop/hterm.desktop" "desktop/hterm.png" ];
+Approved.
 
-PNG is not a desktop item.
-Install these files manually
+`nixpkgs-review` happy, nixos x86_64, reveals no new failures, macos 12 x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

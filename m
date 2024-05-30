@@ -1,30 +1,40 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] v8: mark vulnerable
+Subject: [PATCH 1/1] netbeans: 21 -> 22
 Date: Thu, 30 May 2024 10:03:56 +0000
-Message-ID: <315851.patch.bea2f0a2eaed@nixpkgs.nixlore.dev>
-In-Reply-To: <315851@nixpkgs.nixlore.dev>
-References: <315851@nixpkgs.nixlore.dev>
+Message-ID: <315852.patch.154bffdff938@nixpkgs.nixlore.dev>
+In-Reply-To: <315852@nixpkgs.nixlore.dev>
+References: <315852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315851/commits/bea2f0a2eaed6e0d7e139c5d5e55095843cc875f
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315852/commits/154bffdff938c34dff8d76a8aff8ceb3760ab297
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The v8 package has not been updated for 3 years.
 ---
- pkgs/development/libraries/v8/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/editors/netbeans/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
-index e633be6ac2ea..9320fe34bb64 100644
---- a/pkgs/development/libraries/v8/default.nix
-+++ b/pkgs/development/libraries/v8/default.nix
-@@ -190,5 +190,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ proglodyte matthewbauer ];
-     platforms = platforms.unix;
-     license = licenses.bsd3;
-+    knownVulnerabilities = [ "Severely outdated with multiple publicly known vulnerabilities" ];
+diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
+index b61d88450148..54169113aba2 100644
+--- a/pkgs/applications/editors/netbeans/default.nix
++++ b/pkgs/applications/editors/netbeans/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  version = "21";
++  version = "22";
+   desktopItem = makeDesktopItem {
+     name = "netbeans";
+     exec = "netbeans";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   inherit version;
+   src = fetchurl {
+     url = "mirror://apache/netbeans/netbeans/${version}/netbeans-${version}-bin.zip";
+-    hash = "sha256-enGpaDxSaoR8H/Q7yUA9XAHFC3OePFFw/v+yqn+69/0=";
++    hash = "sha256-uuzC2iiTSn3czWod3aBbNh8mVM5bCvmjKUl0ptNdm3M=";
    };
- }
+ 
+   buildCommand = ''

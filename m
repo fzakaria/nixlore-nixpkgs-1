@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] domination: 1.2.9 -> 1.3.1
-Date: Thu, 30 May 2024 08:22:38 +0000
-Message-ID: <315821.merged.1717057358@nixpkgs.nixlore.dev>
-In-Reply-To: <315821@nixpkgs.nixlore.dev>
-References: <315821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] punes-qt6: Fetch patch to fix Qt 6.7.1 compat
+Date: Thu, 30 May 2024 08:23:32 +0000
+Message-ID: <315831.c2138990949@nixpkgs.nixlore.dev>
+In-Reply-To: <315831@nixpkgs.nixlore.dev>
+References: <315831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315821
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315831#issuecomment-2138990949
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 76b997c6a6db04a633cd32cd69bd2cb3952769e2.
+@ofborg build punes

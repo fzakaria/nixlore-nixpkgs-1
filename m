@@ -1,26 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: remove myself from "code ownership" and 2.3 maintenance
-Date: Thu, 30 May 2024 14:10:13 +0000
-Message-ID: <314065.rc1620802557@nixpkgs.nixlore.dev>
-In-Reply-To: <314065.rc1620708537@nixpkgs.nixlore.dev>
-References: <314065@nixpkgs.nixlore.dev> <314065.rc1620708537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] temurin-bin: init at 22, update sources
+Date: Thu, 30 May 2024 14:40:27 +0000
+Message-ID: <314377.rc1620853973@nixpkgs.nixlore.dev>
+In-Reply-To: <314377.rc1615263048@nixpkgs.nixlore.dev>
+References: <314377@nixpkgs.nixlore.dev> <314377.rc1615263048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314065#discussion_r1620802557
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314377#discussion_r1620853973
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -67,6 +67,9 @@
->  /nixos/lib/make-disk-image.nix                 @raitobezarius
->  
->  # Nix, the package manager
-> +# @raitobezarius is not "code owner", but is listed here to be notified of changes
-> +# pertaining to the Nix package manager.
-> +# i.e. no authority over those files.
->  pkgs/tools/package-management/nix/                    @raitobezarius @ma27
->  nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius @ma27
+> diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+> @@ -227,7 +227,7 @@ in {
+>        ../development/compilers/openjdk/22.nix
+>        ../development/compilers/zulu/22.nix
+>        {
+> -        openjdk22-bootstrap = temurin-bin.jdk-21;
+> +        openjdk22-bootstrap = temurin-bin.jdk-22;
 
-Something like `subject =~ /^(nix|nixVersions.*):/`. But anyway. This is not the hill I would die on. Do you as you wish. I just find the outcome suboptimal.
+I'm not sure how it introduces a cyclic dependency, because the binary package has no dependency on Java.
+
+IMO LTS releases should definitely be built with the `N` version, because otherwise it introduces a dependency on a package that will be marked insecure. Non-LTS, either way works.
+
+I don't really see the recommendation as an extremely compelling reason, because they note in the same paragraph that `N` is also acceptable, but that's just me.

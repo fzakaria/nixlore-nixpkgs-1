@@ -1,71 +1,75 @@
 From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] simpleDBus: init at 0.7.3
-Date: Thu, 30 May 2024 09:28:33 +0000
-Message-ID: <315844.patch.ac56a9d7a28a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zmkBATx: init at 1.0.1
+Date: Thu, 30 May 2024 09:28:34 +0000
+Message-ID: <315844.patch.09f960efb710@nixpkgs.nixlore.dev>
 In-Reply-To: <315844@nixpkgs.nixlore.dev>
 References: <315844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844/commits/ac56a9d7a28a0e6fef38a854e0fd44cb53c7c486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844/commits/09f960efb7108cf011ccf9cd3a07764201211847
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/simpleDBus/package.nix | 47 ++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/si/simpleDBus/package.nix
+ pkgs/by-name/zm/zmkBATx/package.nix | 51 +++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/zm/zmkBATx/package.nix
 
-diff --git a/pkgs/by-name/si/simpleDBus/package.nix b/pkgs/by-name/si/simpleDBus/package.nix
+diff --git a/pkgs/by-name/zm/zmkBATx/package.nix b/pkgs/by-name/zm/zmkBATx/package.nix
 new file mode 100644
-index 000000000000..1e2cbaa0b2a3
+index 000000000000..82e49e99c95e
 --- /dev/null
-+++ b/pkgs/by-name/si/simpleDBus/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/zm/zmkBATx/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  stdenv,
 +  fetchFromGitHub,
-+  cmake,
++  lib,
++  qt6,
 +  pkg-config,
 +  dbus,
-+  fmt_9,
-+  lib,
++  simpleBluez,
++  simpleDBus,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "simpleDBus";
++  pname = "zmkBATx";
 +
-+  version = "0.7.3";
++  version = "1.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "OpenBluetoothToolbox";
-+    repo = "SimpleBLE";
++    owner = "mh4x0f";
++    repo = "zmkBATx";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-CPBdPnBeQ0c3VjSX0Op6nCHF3w0MdXGULbk1aavr+LM=";
++    hash = "sha256-xbiwRHVTuaZDH3RZlMK2CpKBThtS8g6q5r3C+OccDZg=";
 +  };
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  sourceRoot = "${finalAttrs.src.name}/simpledbus";
-+
-+  cmakeFlags = [ "-DLIBFMT_LOCAL_PATH=${fmt_9.src}" ];
-+
 +  nativeBuildInputs = [
-+    cmake
++    qt6.wrapQtAppsHook
 +    pkg-config
++    qt6.qmake
 +  ];
 +
 +  buildInputs = [
-+    dbus
++    qt6.qtbase
++    qt6.qtconnectivity
++    dbus.lib
++    simpleBluez
++    simpleDBus
 +  ];
 +
++  postPatch = ''
++    substituteInPlace zmkBATx.pro --replace-fail "/usr/include/dbus-1.0" "${dbus.dev}/include/dbus-1.0"
++    substituteInPlace zmkBATx.pro --replace-fail "/usr/lib/x86_64-linux-gnu/dbus-1.0/include" "${dbus.lib}/lib/dbus-1.0/include"
++  '';
++
 +  meta = with lib; {
-+    description = "C++ wrapper for libdbus-1";
-+    homepage = "https://github.com/OpenBluetoothToolbox/SimpleBLE";
-+    license = licenses.gpl3Only;
++    description = "Battery monitoring for ZMK split keyboards";
++    longDescription = "Opensource tool for peripheral battery monitoring zmk split keyboard over BLE for linux.";
++    homepage = "https://github.com/mh4x0f/zmkBATx";
++    license = licenses.mit;
++    mainProgram = "zmkbatx";
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ aciceri ];
 +  };

@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] wrapCC, wrapBintools: use absolute paths
-Date: Thu, 30 May 2024 16:26:28 +0000
-Message-ID: <314920.c2140160691@nixpkgs.nixlore.dev>
-In-Reply-To: <314920@nixpkgs.nixlore.dev>
-References: <314920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] cve-bin-tool: apply patch to avoid a patch traversal when opening a tar file
+Date: Thu, 30 May 2024 22:01:37 +0000
+Message-ID: <314936.merged.1717106497@nixpkgs.nixlore.dev>
+In-Reply-To: <314936@nixpkgs.nixlore.dev>
+References: <314936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920#issuecomment-2140160691
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314936
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think in the past both this and putting the target prefix on native binaries have both been half-attempted.
+Merged into release-23.11 as 2ac5652e83ddfca412a4b338714cb9afb27357d0.

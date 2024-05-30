@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pytensor: 2.20.0 -> 2.22.1, python311Packages.pymc: 5.15.0 -> 5.15.1
-Date: Thu, 30 May 2024 12:31:47 +0000
-Message-ID: <311646.c2139454415@nixpkgs.nixlore.dev>
-In-Reply-To: <311646@nixpkgs.nixlore.dev>
-References: <311646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: remove package
+Date: Thu, 30 May 2024 13:47:34 +0000
+Message-ID: <311888.c2139597780@nixpkgs.nixlore.dev>
+In-Reply-To: <311888@nixpkgs.nixlore.dev>
+References: <311888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311646#issuecomment-2139454415
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311888#issuecomment-2139597780
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now good to go !
+Painful but understandable. Thank you.

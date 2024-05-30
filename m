@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: 4.5.4 -> 4.5.5
-Date: Thu, 30 May 2024 13:17:14 +0000
-Message-ID: <315859.merged.1717075034@nixpkgs.nixlore.dev>
-In-Reply-To: <315859@nixpkgs.nixlore.dev>
-References: <315859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc/meta: Mention --version as a good usecase for installCheckPhase
+Date: Thu, 30 May 2024 13:20:54 +0000
+Message-ID: <315616.c2139544492@nixpkgs.nixlore.dev>
+In-Reply-To: <315616@nixpkgs.nixlore.dev>
+References: <315616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315859
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315616#issuecomment-2139544492
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f212115b8d911fe82352ad71d2d51ba30736a3a.
+> Perhaps though, we can only remove the documentation?
+
+I think this test still has value, so I don't think we should remove it or the documentation.

@@ -1,27 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simp: init at 3.5.3
-Date: Thu, 30 May 2024 15:30:46 +0000
-Message-ID: <315825.rc1620960646@nixpkgs.nixlore.dev>
-In-Reply-To: <315825.rc1620295458@nixpkgs.nixlore.dev>
-References: <315825@nixpkgs.nixlore.dev> <315825.rc1620295458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imgui: fix build on darwin
+Date: Thu, 30 May 2024 15:31:51 +0000
+Message-ID: <315917.rc1620962125@nixpkgs.nixlore.dev>
+In-Reply-To: <315917.patch.d9ebd6bc08b9@nixpkgs.nixlore.dev>
+References: <315917@nixpkgs.nixlore.dev> <315917.patch.d9ebd6bc08b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315825#discussion_r1620960646
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315917#discussion_r1620962125
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/simp/package.nix b/pkgs/by-name/si/simp/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    ++ lib.optionals stdenv.isLinux [ wayland ];
-> +
-> +  preBuild = ''
-> +    # replace variable from git cmd output
-> +    sed -i '35,39c let git_hash=String::from("${version}");' build.rs
-> +  '';
-> +
-> +  meta = with lib; {
+> diff --git a/pkgs/development/libraries/imtui/default.nix b/pkgs/development/libraries/imtui/default.nix
+> @@ -45,10 +46,6 @@ stdenv.mkDerivation rec {
+>      "-DIMTUI_INSTALL_IMGUI_HEADERS:BOOL=OFF"
+>    ];
+>  
+> -  postInstall = ''
+> -    rm -rf $out/include/imgui
 
-I'm not really interested in arguing this on an individual PR, if you have a point to raise, please raise it on the issue itself
+Deleting because redundant with `-DIMTUI_INSTALL_IMGUI_HEADERS`?

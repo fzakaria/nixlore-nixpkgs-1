@@ -1,16 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] turbovnc.tests: Fix negative test
-Date: Thu, 30 May 2024 02:46:53 +0000
-Message-ID: <315499.c2138573717@nixpkgs.nixlore.dev>
-In-Reply-To: <315499@nixpkgs.nixlore.dev>
-References: <315499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: add `trim`
+Date: Thu, 30 May 2024 02:50:59 +0000
+Message-ID: <315411.rc1619764450@nixpkgs.nixlore.dev>
+In-Reply-To: <315411.rc1617816541@nixpkgs.nixlore.dev>
+References: <315411@nixpkgs.nixlore.dev> <315411.rc1617816541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315499#issuecomment-2138573717
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411#discussion_r1619764450
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315775
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -158,6 +158,24 @@ rec {
+>    */
+>    replicate = n: s: concatStrings (lib.lists.replicate n s);
+>  
+> +  /*
+> +    Remove leading and trailing whitespace from a string.
+> +
+> +    Whitespace is defined as any characters matching the regex
+> +    `[[:space:]]`.
+
+> Perhaps `[ \t\r\n]`?
+
+This is done. @infinisil Let me know if you'd prefer a different approach.

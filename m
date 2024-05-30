@@ -1,51 +1,130 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] domino-chain: init at 1.1
-Date: Thu, 30 May 2024 11:23:44 +0000
-Message-ID: <315862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] domino-chain: init at 1.1
+Date: Thu, 30 May 2024 11:23:45 +0000
+Message-ID: <315862.patch.383adab9e0e6@nixpkgs.nixlore.dev>
+In-Reply-To: <315862@nixpkgs.nixlore.dev>
+References: <315862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315862/commits/383adab9e0e6c4563e8585b65271abcfa4cd2cb2
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://domino-chain.gitlab.io/
-
-If I try to play the game under wayland I run into [this bug](https://gitlab.com/domino-chain/domino-chain.gitlab.io/-/issues/20). Does it happen to anyone else? If so, maybe we should wait until it's fixed before merging.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../do/domino-chain/algorithm-header.patch    | 13 +++
+ pkgs/by-name/do/domino-chain/package.nix      | 84 +++++++++++++++++++
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/do/domino-chain/algorithm-header.patch
+ create mode 100644 pkgs/by-name/do/domino-chain/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315862
-base-commit: 7254537cc70da5a9639c6d639c05283f6bc5df5c
+diff --git a/pkgs/by-name/do/domino-chain/algorithm-header.patch b/pkgs/by-name/do/domino-chain/algorithm-header.patch
+new file mode 100644
+index 000000000000..f356554cf8b1
+--- /dev/null
++++ b/pkgs/by-name/do/domino-chain/algorithm-header.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/domino-chain/tools.cpp b/src/domino-chain/tools.cpp
++index 0eaa592..e91c760 100644
++--- a/src/domino-chain/tools.cpp
+++++ b/src/domino-chain/tools.cpp
++@@ -48,6 +48,8 @@
++ 
++ #include <boost/filesystem.hpp>
++ 
+++#include <algorithm>
+++
++ uint64_t getTime(void)
++ {
++ #if defined(WIN32) || defined(_WIN32)
+diff --git a/pkgs/by-name/do/domino-chain/package.nix b/pkgs/by-name/do/domino-chain/package.nix
+new file mode 100644
+index 000000000000..4d0ced53f0f1
+--- /dev/null
++++ b/pkgs/by-name/do/domino-chain/package.nix
+@@ -0,0 +1,84 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  boost,
++  freefont_ttf,
++  fribidi,
++  gettext,
++  imagemagick,
++  libpng,
++  lua,
++  pkg-config,
++  povray,
++  SDL2,
++  SDL2_image,
++  SDL2_mixer,
++  SDL2_ttf,
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "domino-chain";
++  version = "1.1";
++
++  src = fetchFromGitLab {
++    owner = "domino-chain";
++    repo = "domino-chain.gitlab.io";
++    tag = finalAttrs.version;
++    hash = "sha256-ERR5QwQpTFLeAijlGtGU0Lpd40II/L5i3muYDN2EfX4=";
++  };
++
++  patches = [
++    ./algorithm-header.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-warn /usr/share/fonts/truetype/freefont/ ${freefont_ttf}/share/fonts/truetype/
++    substituteInPlace src/domino-chain/screen.cpp \
++      --replace-fail /usr/share/fonts/truetype/freefont/ ${freefont_ttf}/share/fonts/truetype/
++  '';
++
++  nativeBuildInputs = [
++    gettext
++    imagemagick
++    pkg-config
++    povray
++  ];
++
++  buildInputs = [
++    boost
++    freefont_ttf
++    fribidi
++    libpng
++    lua
++    SDL2
++    SDL2_image
++    SDL2_mixer
++    SDL2_ttf
++    zlib
++  ];
++
++  enableParallelBuilding = true;
++
++  __structuredAttrs = true;
++  makeFlags = [
++    "PREFIX=$(out)"
++    "POVRAY=povray Work_Threads=$(NIX_BUILD_CORES)"
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-I${lib.getDev SDL2}/include/SDL2"
++    "-I${lib.getDev SDL2_mixer}/include/SDL2"
++  ];
++
++  meta = {
++    description = "Rearrange dominoes on different platforms to start a chain reaction";
++    homepage = "https://domino-chain.gitlab.io/";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ fgaz ];
++    mainProgram = "domino-chain";
++    platforms = lib.platforms.all;
++  };
++})

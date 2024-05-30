@@ -1,19 +1,51 @@
-From: "mogeko" <mogeko@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke2: update and release packages by official release channels
-Date: Thu, 30 May 2024 05:52:55 +0000
-Message-ID: <315599.c2138733560@nixpkgs.nixlore.dev>
-In-Reply-To: <315599@nixpkgs.nixlore.dev>
-References: <315599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python312Packages.pylaunches: 1.4.0 -> 2.0.0
+Date: Thu, 30 May 2024 05:54:45 +0000
+Message-ID: <315806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315599#issuecomment-2138733560
-X-GitHub-Login: mogeko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315806
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought about it again and found that it was **unnecessary and dangerous** to keep the "Version Number" channel.
+Diff: https://github.com/ludeeus/pylaunches/compare/refs/tags/1.4.0...2.0.0
 
-First of all, `rke2_stable`, `rke2_latest` and `rke2_testing` can cover almost all use cases, and are more readable than `v1.30` (version number). In addition, since we will remove the "End of Life" package from Nixpkgs according to the life cycle of k8s, this means that the user's derivations may be broken.
+Changelog: https://github.com/ludeeus/pylaunches/releases/tag/2.0.0
 
-All in all, I decided to remove the version number channel and just **keep 3 versions of everything** (I.e.: `rke2_stable`, `rke2_latest` and `rke2_testing`).
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315806
+base-commit: 55947b12db0e281978e5ba9a4222c1f16682d5cb

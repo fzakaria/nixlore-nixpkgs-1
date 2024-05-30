@@ -1,39 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.pyvex: 9.2.102 -> 9.2.103
-Date: Thu, 30 May 2024 19:33:17 +0000
-Message-ID: <315967.patch.ac956d8b7b15@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.cle: 9.2.102 -> 9.2.103
+Date: Thu, 30 May 2024 19:33:18 +0000
+Message-ID: <315967.patch.9771fb8a4840@nixpkgs.nixlore.dev>
 In-Reply-To: <315967@nixpkgs.nixlore.dev>
 References: <315967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315967/commits/ac956d8b7b156f3a4d43e6bba1355f1b99a035a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315967/commits/9771fb8a48403be0312b0d3c185dde23b48cb820
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.102...v9.2.103
 ---
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cle/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 8537a3240814..536bf986df97 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index d1d719e370f8..33a4bd514778 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -18,14 +18,14 @@
  
- buildPythonPackage rec {
-   pname = "pyvex";
+ let
+   # The binaries are following the argr projects release cycle
 -  version = "9.2.102";
 +  version = "9.2.103";
-   pyproject = true;
  
-   disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-P16jsBmFkuzMHcVTvGEK7/SzIkVpFJsUlxFeHCHivig=";
-+    hash = "sha256-pmvdAdp/2uAsRMoDnp1naPVh47a0m8NNothbIFcptGI=";
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
+     owner = "angr";
+     repo = "binaries";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-6FVxlQ1MiJP2mtu4V/mPAyaeCRdBp/sk+u4fdFqxTyA=";
++    hash = "sha256-SPBco+1UKe9ra8eauBmsyS/0F9wxb8r/xhPWP9N1Nck=";
+   };
+ in
+ buildPythonPackage rec {
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "cle";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BPKNrFBEKV8UuSdrl+HIgBqFClHTvRsGidz+X81bBLI=";
++    hash = "sha256-fUE0hfrIQrYCMH7txKvq8tsGhJIAXc+66JmcqQHg4J4=";
    };
  
    build-system = [ setuptools ];

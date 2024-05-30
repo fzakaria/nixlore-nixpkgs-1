@@ -1,45 +1,47 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.phind.phind: init 0.22.2
-Date: Thu, 30 May 2024 13:52:01 +0000
-Message-ID: <315901.patch.d57d1cf2e5a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.xdebug.php-debug: init at 1.34.0
+Date: Thu, 30 May 2024 13:52:02 +0000
+Message-ID: <315901.patch.b14424ce7681@nixpkgs.nixlore.dev>
 In-Reply-To: <315901@nixpkgs.nixlore.dev>
 References: <315901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315901/commits/d57d1cf2e5a1eb54413d86a4afd74e0458dca444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315901/commits/b14424ce7681dd1a7bdf9943b3a96a6b73cc32d1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b0394aa5718a6f087c98015f3469491240afe1ff)
+(cherry picked from commit 24e8d20aaf99ee363ea5165018473ecebfc27209)
 ---
- .../editors/vscode/extensions/default.nix         | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index d46f2a3effd4..0919036c7f8f 100644
+index 0919036c7f8f..d9de947f3dc0 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3294,6 +3294,21 @@ let
+@@ -4748,6 +4748,23 @@ let
          };
        };
  
-+      phind.phind = buildVscodeMarketplaceExtension {
++      xdebug.php-debug = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "phind";
-+          publisher = "phind";
-+          version = "0.22.2";
-+          hash = "sha256-nN/7IVa4WaA5V39CHx0nrvWBmBNtISvAINTQzk02x1w=";
++          name = "php-debug";
++          publisher = "xdebug";
++          version = "1.34.0";
++          hash = "sha256-WAcXWCMmvuw7nkfGcOgmK+s+Nw6XpvNR4POXD85E/So=";
 +        };
 +        meta = {
-+          description = "Using Phind AI service to provide answers based on the code context";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=phind.phind";
-+          license = lib.licenses.unfree;
++          description = "PHP Debug Adapter";
++          license = lib.licenses.mit;
++          homepage = "https://github.com/xdebug/vscode-php-debug";
++          changelog = "https://github.com/xdebug/vscode-php-debug/blob/main/CHANGELOG.md";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=xdebug.php-debug";
 +          maintainers = [ lib.maintainers.onny ];
 +        };
 +      };
 +
-       phoenixframework.phoenix = buildVscodeMarketplaceExtension {
+       xyz.local-history = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "phoenix";
+           name = "local-history";

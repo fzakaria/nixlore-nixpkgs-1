@@ -1,17 +1,23 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ringfairy: init at 0.1.2-unstable-2024-05-11
-Date: Wed, 29 May 2024 23:29:14 +0000
-Message-ID: <315199.r2086844119@nixpkgs.nixlore.dev>
-In-Reply-To: <315199@nixpkgs.nixlore.dev>
-References: <315199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.5 -> 1.0.3
+Date: Thu, 30 May 2024 03:01:16 +0000
+Message-ID: <315143.rc1619773481@nixpkgs.nixlore.dev>
+In-Reply-To: <315143.patch.f91c4d43eaad@nixpkgs.nixlore.dev>
+References: <315143@nixpkgs.nixlore.dev> <315143.patch.f91c4d43eaad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315199#pullrequestreview-2086844119
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315143#discussion_r1619773481
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -421,8 +421,6 @@ with pkgs;
+>  
+>    catppuccin-catwalk = callPackage ../development/tools/misc/catppuccin-catwalk { };
+>  
+> -  catppuccin-gtk = callPackage ../data/themes/catppuccin-gtk { };
+> -
 
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+Is this supposed to be removed?

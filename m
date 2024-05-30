@@ -1,92 +1,20 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/wayland-session: cleanup
-Date: Thu, 30 May 2024 08:01:05 +0000
-Message-ID: <315827.patch.de7771888702@nixpkgs.nixlore.dev>
-In-Reply-To: <315827@nixpkgs.nixlore.dev>
-References: <315827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hblock: 3.4.4 -> 3.4.5
+Date: Thu, 30 May 2024 08:01:35 +0000
+Message-ID: <315761.c2138916242@nixpkgs.nixlore.dev>
+In-Reply-To: <315761@nixpkgs.nixlore.dev>
+References: <315761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827/commits/de777188870259d3a1633a41dad963cc19bee6a1
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315761#issuecomment-2138916242
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- xwayland, wlr-portal ->
- enable-xwayland, enable-wlr-portal
----
- nixos/modules/programs/wayland/hyprland.nix        | 4 ++--
- nixos/modules/programs/wayland/river.nix           | 2 +-
- nixos/modules/programs/wayland/sway.nix            | 2 +-
- nixos/modules/programs/wayland/wayland-session.nix | 8 ++++----
- 4 files changed, 8 insertions(+), 8 deletions(-)
+👍 LGTM. Main functionality works fine on aarch64-darwin
 
-diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-index 7e979f017c98..98779ea7d03a 100644
---- a/nixos/modules/programs/wayland/hyprland.nix
-+++ b/nixos/modules/programs/wayland/hyprland.nix
-@@ -69,8 +69,8 @@ in
- 
-     (import ./wayland-session.nix {
-       inherit lib pkgs;
--      xwayland = cfg.xwayland.enable;
--      wlr-portal = false; # Hyprland has its own portal, wlr is not needed
-+      enableXWayland = cfg.xwayland.enable;
-+      enableWlrPortal = false; # Hyprland has its own portal, wlr is not needed
-     })
-   ]);
- 
-diff --git a/nixos/modules/programs/wayland/river.nix b/nixos/modules/programs/wayland/river.nix
-index 0980bd28cf82..6391f00e2f62 100644
---- a/nixos/modules/programs/wayland/river.nix
-+++ b/nixos/modules/programs/wayland/river.nix
-@@ -57,7 +57,7 @@ in
- 
-     (import ./wayland-session.nix {
-       inherit lib pkgs;
--      xwayland = cfg.xwayland.enable;
-+      enableXWayland = cfg.xwayland.enable;
-     })
-   ]);
- 
-diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
-index 31821a84a5bd..e3e32aa7a56a 100644
---- a/nixos/modules/programs/wayland/sway.nix
-+++ b/nixos/modules/programs/wayland/sway.nix
-@@ -140,7 +140,7 @@ in
- 
-     (import ./wayland-session.nix {
-       inherit lib pkgs;
--      xwayland = cfg.xwayland.enable;
-+      enableXWayland = cfg.xwayland.enable;
-     })
-   ]);
- 
-diff --git a/nixos/modules/programs/wayland/wayland-session.nix b/nixos/modules/programs/wayland/wayland-session.nix
-index 49b078d34a02..877b10668470 100644
---- a/nixos/modules/programs/wayland/wayland-session.nix
-+++ b/nixos/modules/programs/wayland/wayland-session.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
-   pkgs,
--  xwayland ? true,
--  wlr-portal ? true,
-+  enableXWayland ? true,
-+  enableWlrPortal ? true,
- }:
- 
- {
-@@ -16,10 +16,10 @@
- 
-   programs = {
-     dconf.enable = lib.mkDefault true;
--    xwayland.enable = lib.mkDefault xwayland;
-+    xwayland.enable = lib.mkDefault enableXWayland;
-   };
- 
--  xdg.portal.wlr.enable = wlr-portal;
-+  xdg.portal.wlr.enable = enableWlrPortal;
- 
-   # Window manager only sessions (unlike DEs) don't handle XDG
-   # autostart files, so force them to run the service
+```
+# Generated with hBlock 3.4.5 (https://github.com/hectorm/hblock)
+# Blocked domains: 423306
+```

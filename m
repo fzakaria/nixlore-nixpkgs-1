@@ -1,20 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pe-parse: fix build on darwin
-Date: Thu, 30 May 2024 09:06:55 +0000
-Message-ID: <315748.c2139101157@nixpkgs.nixlore.dev>
-In-Reply-To: <315748@nixpkgs.nixlore.dev>
-References: <315748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/mopidy: add wants network-online.target to fix warning
+Date: Thu, 30 May 2024 09:09:02 +0000
+Message-ID: <315830.r2087713476@nixpkgs.nixlore.dev>
+In-Reply-To: <315830@nixpkgs.nixlore.dev>
+References: <315830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315748#issuecomment-2139101157
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315830#pullrequestreview-2087713476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315748` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- pe-parse
-- uthenticode
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

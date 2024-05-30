@@ -1,15 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.13.0 -> 0.13.1
-Date: Thu, 30 May 2024 12:31:49 +0000
-Message-ID: <315136.c2139454465@nixpkgs.nixlore.dev>
-In-Reply-To: <315136@nixpkgs.nixlore.dev>
-References: <315136@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.jemalloc
+Date: Thu, 30 May 2024 13:15:36 +0000
+Message-ID: <315247.closed.1717074936@nixpkgs.nixlore.dev>
+In-Reply-To: <315247@nixpkgs.nixlore.dev>
+References: <315247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315136#issuecomment-2139454465
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315247
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed
+Closed.

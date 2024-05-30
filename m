@@ -1,49 +1,155 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mangareader: 2.1.0 -> 2.2.1, port to qt6
-Date: Thu, 30 May 2024 15:52:11 +0000
-Message-ID: <315933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mangareader: move to by-name
+Date: Thu, 30 May 2024 15:52:12 +0000
+Message-ID: <315933.patch.42029a9e641b@nixpkgs.nixlore.dev>
+In-Reply-To: <315933@nixpkgs.nixlore.dev>
+References: <315933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315933/commits/42029a9e641b3743e44da22382719e124ccf7fc8
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/g-fb/mangareader
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/mangareader/default.nix          | 54 -------------------
+ pkgs/by-name/ma/mangareader/package.nix       | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 54 insertions(+), 56 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/mangareader/default.nix
+ create mode 100644 pkgs/by-name/ma/mangareader/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315933
-base-commit: 6c5fad127c14994dbddd0e1a7b1154f1e49ca150
+diff --git a/pkgs/applications/graphics/mangareader/default.nix b/pkgs/applications/graphics/mangareader/default.nix
+deleted file mode 100644
+index 37a58ea0ba45..000000000000
+--- a/pkgs/applications/graphics/mangareader/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, wrapQtAppsHook
+-, extra-cmake-modules
+-, cmake
+-, kio
+-, ki18n
+-, kxmlgui
+-, kconfig
+-, karchive
+-, kcoreaddons
+-, kconfigwidgets
+-, nix-update-script
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "mangareader";
+-  version = "2.1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "g-fb";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-YZZcp+HS/P/GxWYyOpO35nByJSzv4HahzzrZSVRcCRs=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    kio
+-    ki18n
+-    kxmlgui
+-    kconfig
+-    karchive
+-    kcoreaddons
+-    kconfigwidgets
+-  ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = with lib; {
+-    description = "Qt manga reader for local files";
+-    homepage = "https://github.com/g-fb/mangareader";
+-    changelog = "https://github.com/g-fb/mangareader/releases/tag/${src.rev}";
+-    platforms = platforms.linux;
+-    license = with licenses; [ gpl3Plus cc-by-nc-sa-40 ];
+-    maintainers = with maintainers; [ zendo ];
+-  };
+-}
+diff --git a/pkgs/by-name/ma/mangareader/package.nix b/pkgs/by-name/ma/mangareader/package.nix
+new file mode 100644
+index 000000000000..37a58ea0ba45
+--- /dev/null
++++ b/pkgs/by-name/ma/mangareader/package.nix
+@@ -0,0 +1,54 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, wrapQtAppsHook
++, extra-cmake-modules
++, cmake
++, kio
++, ki18n
++, kxmlgui
++, kconfig
++, karchive
++, kcoreaddons
++, kconfigwidgets
++, nix-update-script
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mangareader";
++  version = "2.1.0";
++
++  src = fetchFromGitHub {
++    owner = "g-fb";
++    repo = pname;
++    rev = version;
++    hash = "sha256-YZZcp+HS/P/GxWYyOpO35nByJSzv4HahzzrZSVRcCRs=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    kio
++    ki18n
++    kxmlgui
++    kconfig
++    karchive
++    kcoreaddons
++    kconfigwidgets
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Qt manga reader for local files";
++    homepage = "https://github.com/g-fb/mangareader";
++    changelog = "https://github.com/g-fb/mangareader/releases/tag/${src.rev}";
++    platforms = platforms.linux;
++    license = with licenses; [ gpl3Plus cc-by-nc-sa-40 ];
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b644950f1661..81a8389dfbb4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10491,8 +10491,6 @@ with pkgs;
+ 
+   mandoc = callPackage ../tools/misc/mandoc { };
+ 
+-  mangareader = libsForQt5.callPackage ../applications/graphics/mangareader { };
+-
+   mangohud = callPackage ../tools/graphics/mangohud {
+     libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
+     mangohud32 = pkgsi686Linux.mangohud;

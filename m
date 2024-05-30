@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: remove package
-Date: Thu, 30 May 2024 13:47:34 +0000
-Message-ID: <311888.c2139597780@nixpkgs.nixlore.dev>
-In-Reply-To: <311888@nixpkgs.nixlore.dev>
-References: <311888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd: init at 7.5
+Date: Thu, 30 May 2024 14:04:25 +0000
+Message-ID: <311836.c2139632336@nixpkgs.nixlore.dev>
+In-Reply-To: <311836@nixpkgs.nixlore.dev>
+References: <311836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311888#issuecomment-2139597780
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#issuecomment-2139632336
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Painful but understandable. Thank you.
+Sorry about that! Though it is nice LLVM 18 is already upgraded :)

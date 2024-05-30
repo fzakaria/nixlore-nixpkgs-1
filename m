@@ -1,15 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "amyipdev" <amyipdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] mastodon: 4.2.8 -> 4.2.9
-Date: Thu, 30 May 2024 17:41:22 +0000
-Message-ID: <315951.merged.1717090882@nixpkgs.nixlore.dev>
-In-Reply-To: <315951@nixpkgs.nixlore.dev>
-References: <315951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itools: init at 1.1
+Date: Thu, 30 May 2024 17:50:05 +0000
+Message-ID: <315797.rc1621206582@nixpkgs.nixlore.dev>
+In-Reply-To: <315797.rc1620064360@nixpkgs.nixlore.dev>
+References: <315797@nixpkgs.nixlore.dev> <315797.rc1620064360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315951
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315797#discussion_r1621206582
+X-GitHub-Login: amyipdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as d24e7fdcfaecdca496ddd426cae98c9e2d12dfe8.
+> diff --git a/pkgs/by-name/it/itools/package.nix b/pkgs/by-name/it/itools/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    hash = "sha256-DxTZaq2SlEmy9k7iAdjctpPkk+2rIaF+xEcfXj/ERWw=";
+> +  };
+> +
+> +  preConfigure = ''
+> +    autoreconf -f -i
+> +  '';
+> +
+> +  meta = with lib; {
+
+forgot to fix this on the last push, pushing again to fix

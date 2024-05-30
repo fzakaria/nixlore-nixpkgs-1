@@ -1,18 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llef: unstable-2023-10-18 -> 1.1.0
-Date: Thu, 30 May 2024 10:47:17 +0000
-Message-ID: <303800.c2139283201@nixpkgs.nixlore.dev>
-In-Reply-To: <303800@nixpkgs.nixlore.dev>
-References: <303800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] imgui: ship vcpkg' (cmake) distribution info
+Date: Thu, 30 May 2024 14:54:15 +0000
+Message-ID: <303682.c2139801234@nixpkgs.nixlore.dev>
+In-Reply-To: <303682@nixpkgs.nixlore.dev>
+References: <303682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303800#issuecomment-2139283201
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#issuecomment-2139801234
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nrabulinski if you change commit message to `llvmPackages.lldbPlugins.llef: unstable-2023-10-18 -> 1.0.0-unstable-2024-05-01` ofborg will do the build automatically 
+> I can't test Darwin, it's something to follow up on
 
-also to invoke ofborg you need to use mention eg
-@ofborg build llvmPackages_18.lldbPlugins.llef
+And I guess this PR does break imgui on darwin....

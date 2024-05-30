@@ -1,51 +1,169 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nimOverrides: do not pass final attrset to override funcs
-Date: Thu, 30 May 2024 06:36:33 +0000
-Message-ID: <315810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nimOverrides: do not pass final attrset to override funcs
+Date: Thu, 30 May 2024 06:36:34 +0000
+Message-ID: <315810.patch.66cf0d3d5aec@nixpkgs.nixlore.dev>
+In-Reply-To: <315810@nixpkgs.nixlore.dev>
+References: <315810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315810/commits/66cf0d3d5aec50ff73ce81332434a6148d840106
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The final attrset is not used by any of the overrides and presents a infinite recursion hazard.
+The final attrset is not used by any of the overrides and presents
+a infinite recursion hazard.
 
 Performance of buildNimPackage is improved.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of *most* packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/nim.section.md       |  4 +---
+ .../compilers/nim/build-nim-package.nix       | 23 ++++++++++---------
+ pkgs/top-level/nim-overrides.nix              | 23 +++++++++----------
+ 3 files changed, 24 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315810
-base-commit: 9376e88451fdbfe0a68fd05bcd0ff80a92d36a7e
+diff --git a/doc/languages-frameworks/nim.section.md b/doc/languages-frameworks/nim.section.md
+index c6ebf49b83f6..c9e5c51e530e 100644
+--- a/doc/languages-frameworks/nim.section.md
++++ b/doc/languages-frameworks/nim.section.md
+@@ -80,7 +80,6 @@ For example, to propagate a dependency on SDL2 for lockfiles that select the Nim
+   /* … */
+   sdl2 =
+     lockAttrs:
+-    finalAttrs:
+     { buildInputs ? [ ], ... }:
+     {
+       buildInputs = buildInputs ++ [ SDL2 ];
+@@ -89,9 +88,8 @@ For example, to propagate a dependency on SDL2 for lockfiles that select the Nim
+ }
+ ```
+ 
+-The annotations in the `nim-overrides.nix` set are functions that take three arguments and return a new attrset to be overlayed on the package being built.
++The annotations in the `nim-overrides.nix` set are functions that take two arguments and return a new attrset to be overlayed on the package being built.
+ - lockAttrs: the attrset for this library from within a lockfile. This can be used to implement library version constraints, such as marking libraries as broken or insecure.
+-- finalAttrs: the final attrset passed by `buildNimPackage` to `stdenv.mkDerivation`.
+ - prevAttrs: the attrset produced by initial arguments to `buildNimPackage` and any preceding lockfile overlays.
+ 
+ ### Overriding an Nim library override {#nim-lock-overrides-overrides}
+diff --git a/pkgs/development/compilers/nim/build-nim-package.nix b/pkgs/development/compilers/nim/build-nim-package.nix
+index a22fb45b507b..2bff3bf8cc85 100644
+--- a/pkgs/development/compilers/nim/build-nim-package.nix
++++ b/pkgs/development/compilers/nim/build-nim-package.nix
+@@ -57,10 +57,6 @@ let
+     let fod = methods.${method} attrs;
+     in ''--path:"${fod.outPath}/${attrs.srcDir}"'';
+ 
+-  callAnnotations = { packages, ... }@lockAttrs:
+-    map (packageName: nimOverrides.${packageName} or (_: [ ]) lockAttrs)
+-      packages;
+-
+   asFunc = x: if builtins.isFunction x then x else (_: x);
+ 
+ in
+@@ -79,12 +75,17 @@ let
+ 
+       lockFileNimFlags = map fodFromLockEntry lockDepends;
+ 
+-      annotationOverlays = lib.lists.flatten (map callAnnotations lockDepends);
+-
+-      postLock = builtins.foldl'
+-        (prevAttrs: overlay: prevAttrs // (overlay finalAttrs prevAttrs))
+-        postPkg
+-        annotationOverlays;
++      postNimOverrides = builtins.foldl' (
++        prevAttrs:
++        { packages, ... }@lockAttrs:
++        builtins.foldl' (
++          prevAttrs: name:
++          if (builtins.hasAttr name nimOverrides) then
++            (prevAttrs // (nimOverrides.${name} lockAttrs prevAttrs))
++          else
++            prevAttrs
++        ) prevAttrs packages
++      ) postPkg lockDepends;
+ 
+       finalOverride =
+         { depsBuildBuild ? [ ]
+@@ -125,7 +126,7 @@ let
+           };
+         };
+ 
+-      attrs = postLock // finalOverride postLock;
++      attrs = postNimOverrides // finalOverride postNimOverrides;
+     in
+     lib.trivial.warnIf (builtins.hasAttr "nimBinOnly" attrs)
+       "the nimBinOnly attribute is deprecated for buildNimPackage"
+diff --git a/pkgs/top-level/nim-overrides.nix b/pkgs/top-level/nim-overrides.nix
+index 34db79a6a4ea..61717562e89e 100644
+--- a/pkgs/top-level/nim-overrides.nix
++++ b/pkgs/top-level/nim-overrides.nix
+@@ -11,22 +11,21 @@
+ , xorg
+ }:
+ 
+-# The following is list of overrides that take three arguments each:
++# The following is list of overrides that take two arguments each:
+ # - lockAttrs: - an attrset from a Nim lockfile, use this for making constraints on the locked library
+-# - finalAttrs: - final arguments to the depender package
+ # - prevAttrs: - preceding arguments to the depender package
+ {
+-  jester = lockAttrs: finalAttrs:
++  jester = lockAttrs:
+     { buildInputs ? [ ], ... }: {
+       buildInputs = buildInputs ++ [ openssl ];
+     };
+ 
+-  hts = lockAttrs: finalAttrs:
++  hts = lockAttrs:
+     { buildInputs ? [ ], ... }: {
+       buildInputs = buildInputs ++ [ htslib ];
+     };
+ 
+-  getdns = lockAttrs: finalAttrs:
++  getdns = lockAttrs:
+     { nativeBuildInputs ? [ ], buildInputs ? [ ], ... }: {
+       nativeBuildInputs = nativeBuildInputs ++ [ pkg-config ];
+       buildInputs = buildInputs ++ [ getdns ];
+@@ -38,35 +37,35 @@
+       "the selected version of the hashlib Nim library is hardware specific"
+       # https://github.com/khchen/hashlib/pull/4
+       # remove when fixed upstream
+-      (_: _: { });
++      (_: { });
+ 
+-  nimraylib_now = lockAttrs: finalAttrs:
++  nimraylib_now = lockAttrs:
+     { buildInputs ? [ ], ... }: {
+       buildInputs = buildInputs ++ [ raylib ];
+     };
+ 
+-  sass = lockAttrs: finalAttrs:
++  sass = lockAttrs:
+     { buildInputs ? [ ], ... }: {
+       buildInputs = buildInputs ++ [ libsass ];
+     };
+ 
+-  sdl2 = lockAttrs: finalAttrs:
++  sdl2 = lockAttrs:
+     { buildInputs ? [ ], ... }: {
+       buildInputs = buildInputs ++ [ SDL2 ];
+     };
+ 
+-  tkrzw = lockAttrs: finalAttrs:
++  tkrzw = lockAttrs:
+     { nativeBuildInputs ? [ ], buildInputs ? [ ], ... }: {
+       nativeBuildInputs = nativeBuildInputs ++ [ pkg-config ];
+       buildInputs = buildInputs ++ [ tkrzw ];
+     };
+ 
+-  x11 = lockAttrs: finalAttrs:
++  x11 = lockAttrs:
+     { buildInputs ? [ ], ... }: {
+       buildInputs = buildInputs ++ (with xorg; [ libX11 libXft libXinerama ]);
+     };
+ 
+-  zippy = lockAttrs: finalAttrs:
++  zippy = lockAttrs:
+     { nimFlags ? [ ], ... }: {
+       nimFlags = nimFlags ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+         "--passC:-msse4.1"

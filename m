@@ -1,15 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: don't try to use non-existent rust-lld
-Date: Wed, 29 May 2024 21:08:09 +0000
-Message-ID: <312641.merged.1717016889@nixpkgs.nixlore.dev>
-In-Reply-To: <312641@nixpkgs.nixlore.dev>
-References: <312641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_18: 18.1.5 -> 18.1.6
+Date: Thu, 30 May 2024 14:46:28 +0000
+Message-ID: <312703.c2139770670@nixpkgs.nixlore.dev>
+In-Reply-To: <312703@nixpkgs.nixlore.dev>
+References: <312703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312641
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312703#issuecomment-2139770670
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 07f40e68920c149c9c8ce62e283d73bd98a1413b.
+Successfully created backport PR for `release-24.05`:
+- #315912

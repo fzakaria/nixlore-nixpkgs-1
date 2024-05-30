@@ -1,74 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/networkd: make client reliable in dhcpserver-static-leases test
-Date: Thu, 30 May 2024 10:34:03 +0000
-Message-ID: <315855.patch.884a0835efc4@nixpkgs.nixlore.dev>
-In-Reply-To: <315855@nixpkgs.nixlore.dev>
-References: <315855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/qtile: Run only on linux
+Date: Thu, 30 May 2024 10:45:56 +0000
+Message-ID: <315749.r2087916256@nixpkgs.nixlore.dev>
+In-Reply-To: <315749@nixpkgs.nixlore.dev>
+References: <315749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315855/commits/884a0835efc440d597c302057b7af52b88adb66f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315749#pullrequestreview-2087916256
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate the client to a native networkd configuration and reduce
-unrelated log spam.
----
- ...temd-networkd-dhcpserver-static-leases.nix | 32 +++++++++++++------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix b/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix
-index 2ff074b18cf4..fda9f35cbe10 100644
---- a/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix
-+++ b/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix
-@@ -24,6 +24,8 @@ import ./make-test-python.nix ({ lib, ... }: {
-           "01-eth1" = {
-             name = "eth1";
-             networkConfig = {
-+              # IPForward prevents dynamic address configuration
-+              IPForward = true;
-               DHCPServer = true;
-               Address = "10.0.0.1/24";
-             };
-@@ -39,20 +41,30 @@ import ./make-test-python.nix ({ lib, ... }: {
-     client = {
-       virtualisation.vlans = [ 1 ];
-       systemd.services.systemd-networkd.environment.SYSTEMD_LOG_LEVEL = "debug";
-+      systemd.network = {
-+        enable = true;
-+        links."10-eth1" = {
-+          matchConfig.OriginalName = "eth1";
-+          linkConfig.MACAddress = "02:de:ad:be:ef:01";
-+        };
-+        networks."40-eth1" = {
-+          matchConfig.Name = "eth1";
-+          networkConfig = {
-+            DHCP = "ipv4";
-+            IPv6AcceptRA = false;
-+          };
-+          # This setting is important to have the router assign the
-+          # configured lease based on the client's MAC address. Also see:
-+          # https://github.com/systemd/systemd/issues/21368#issuecomment-982193546
-+          dhcpV4Config.ClientIdentifier = "mac";
-+          linkConfig.RequiredForOnline = "routable";
-+        };
-+      };
-       networking = {
--        useNetworkd = true;
-         useDHCP = false;
-         firewall.enable = false;
--        interfaces.eth1 = {
--          useDHCP = true;
--          macAddress = "02:de:ad:be:ef:01";
--        };
-+        interfaces.eth1 = lib.mkForce {};
-       };
--
--      # This setting is important to have the router assign the
--      # configured lease based on the client's MAC address. Also see:
--      # https://github.com/systemd/systemd/issues/21368#issuecomment-982193546
--      systemd.network.networks."40-eth1".dhcpV4Config.ClientIdentifier = "mac";
-     };
-   };
-   testScript = ''
+Reviewed-by: arjan-s <arjan-s@users.noreply.github.com>

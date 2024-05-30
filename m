@@ -1,17 +1,20 @@
-From: "alinnow" <alinnow@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hblock: 3.4.4 -> 3.4.5
-Date: Thu, 30 May 2024 08:01:54 +0000
-Message-ID: <315761.r2087531860@nixpkgs.nixlore.dev>
-In-Reply-To: <315761@nixpkgs.nixlore.dev>
-References: <315761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] qt5.qtwayland: restrict platforms
+Date: Thu, 30 May 2024 08:06:47 +0000
+Message-ID: <315828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315761#pullrequestreview-2087531860
-X-GitHub-Login: alinnow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315828
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #315715.
 
-Reviewed-by: alinnow <alinnow@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315828
+base-commit: 19f0660e75e186b6d92c22aa9589ebc04f595f80

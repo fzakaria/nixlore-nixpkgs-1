@@ -1,21 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "weitzj" <weitzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: 2.18 -> 2.22
-Date: Thu, 30 May 2024 09:42:18 +0000
-Message-ID: <315262.c2139171749@nixpkgs.nixlore.dev>
-In-Reply-To: <315262@nixpkgs.nixlore.dev>
-References: <315262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerpipe: 0.3.0 -> 0.3.1
+Date: Thu, 30 May 2024 10:32:12 +0000
+Message-ID: <315405.c2139258865@nixpkgs.nixlore.dev>
+In-Reply-To: <315405@nixpkgs.nixlore.dev>
+References: <315405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315262#issuecomment-2139171749
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315405#issuecomment-2139258865
+X-GitHub-Login: weitzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mistakes are fine but I told about the misc tests so many times about the Nix maintenance and I am quite disconcerted by this happening so obviously again.
+Result of `nixpkgs-review pr 315405` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If Nix maintenance cannot have a reasonable enough QA, it's OK, there's no shame to that. In that case, I advise to switch the default implementation of Nix in Nixpkgs to be Lix, we are old Nix maintainers in Nixpkgs and we have a bit more experience on how to run this.
+  1 package failed to build:
 
-We are back to pre-code ownership QA levels now, this is not good :/.
-
-cc @fricklerhandwerk
+- powerpipe

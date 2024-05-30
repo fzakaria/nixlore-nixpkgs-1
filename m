@@ -1,35 +1,69 @@
 From: "Aman9das" <amandas62640@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Aman9das
-Date: Thu, 30 May 2024 06:38:03 +0000
-Message-ID: <315811.patch.aeacd2cc3100@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitwarden-menu: 0.4.1 -> 0.4.3
+Date: Thu, 30 May 2024 06:38:04 +0000
+Message-ID: <315811.patch.ffac7a885210@nixpkgs.nixlore.dev>
 In-Reply-To: <315811@nixpkgs.nixlore.dev>
 References: <315811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315811/commits/aeacd2cc31001e1f819b0f606310f1e392385fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315811/commits/ffac7a885210c648f1b0041346a7ed586a7da751
 X-GitHub-Login: Aman9das
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This update adds copy to clipboard functionality.
+https://github.com/firecat53/bitwarden-menu/releases/tag/v0.4.2
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../misc/bitwarden-menu/default.nix           | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1281af8fc69f..7a0d7c1d333e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1086,6 +1086,12 @@
-       fingerprint = "1F73 8879 5E5A 3DFC E2B3 FA32 87D1 AADC D25B 8DEE";
-     }];
+diff --git a/pkgs/applications/misc/bitwarden-menu/default.nix b/pkgs/applications/misc/bitwarden-menu/default.nix
+index 5e067ac807d9..4c6eb0f1686b 100644
+--- a/pkgs/applications/misc/bitwarden-menu/default.nix
++++ b/pkgs/applications/misc/bitwarden-menu/default.nix
+@@ -1,23 +1,30 @@
+ { lib
+ , buildPythonApplication
++, python3Packages
+ , fetchPypi
+ , pynput
+-, xdg
++, xdg-base-dirs
+ }:
+ 
+ buildPythonApplication rec {
+   pname = "bitwarden-menu";
+-  version = "0.4.1";
+-  format = "setuptools";
++  version = "0.4.3";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-OC+MHEiUU6bDT2wSSDtu0KnwDwBpbLTBta0xjfuzlOI=";
++    pname = "bitwarden_menu";
++    inherit version;
++    hash = "sha256-tuIolWvQ/vKSJr6oUTL7ZLPgdkYsIZods5yQNNfWbWY=";
    };
-+  aman9das = {
-+    email = "amandas62640@gmail.com";
-+    github = "Aman9das";
-+    githubId = 39594914;
-+    name = "Aman Das";
-+  };
-   amanjeev = {
-     email = "aj@amanjeev.com";
-     github = "amanjeev";
+ 
++  nativeBuildInputs = with python3Packages; [
++    hatch-vcs
++    hatchling
++  ];
++
+   propagatedBuildInputs = [
+     pynput
+-    xdg
++    xdg-base-dirs
+   ];
+ 
+   doCheck = false;
+@@ -28,6 +35,6 @@ buildPythonApplication rec {
+     mainProgram = "bwm";
+     homepage = "https://github.com/firecat53/bitwarden-menu";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ aman9das ];
+   };
+ }

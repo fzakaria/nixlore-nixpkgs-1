@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_thanos:_0.34.1_=E2=86=92_0.35.1?=
-Date: Thu, 30 May 2024 19:03:43 +0000
-Message-ID: <308840.merged.1717095823@nixpkgs.nixlore.dev>
-In-Reply-To: <308840@nixpkgs.nixlore.dev>
-References: <308840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssh: disable `authorizedKeysInHomedir` by default
+Date: Thu, 30 May 2024 21:20:23 +0000
+Message-ID: <309025.c2140882876@nixpkgs.nixlore.dev>
+In-Reply-To: <309025@nixpkgs.nixlore.dev>
+References: <309025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308840
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309025#issuecomment-2140882876
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebe59307d435c71b2aa355dc55f29019669fe6a0.
+> _If_ we wanted to go forward with this change, we could warn on the current default value for two releases (12 months), and then make the switch in 25.11.
+
+Id prefer if the default is changed to `null` which triggers the warning. The user must explicitly set it to `true` or `false` to silence the warning.
+
+I think also many system administrators would like the option to enable it per user.

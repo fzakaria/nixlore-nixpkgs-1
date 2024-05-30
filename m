@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openbsd: init at 7.5
-Date: Thu, 30 May 2024 14:04:25 +0000
-Message-ID: <311836.c2139632336@nixpkgs.nixlore.dev>
-In-Reply-To: <311836@nixpkgs.nixlore.dev>
-References: <311836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pytensor: 2.20.0 -> 2.22.1, python311Packages.pymc: 5.15.0 -> 5.15.1
+Date: Thu, 30 May 2024 14:08:31 +0000
+Message-ID: <311646.c2139641005@nixpkgs.nixlore.dev>
+In-Reply-To: <311646@nixpkgs.nixlore.dev>
+References: <311646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311836#issuecomment-2139632336
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311646#issuecomment-2139641005
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that! Though it is nice LLVM 18 is already upgraded :)
+Result of `nixpkgs-review pr 311646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  4 packages built:
+
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist

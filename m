@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graphw00f: 1.1.15 -> 1.1.16
-Date: Thu, 30 May 2024 12:03:50 +0000
-Message-ID: <315704.r2088087024@nixpkgs.nixlore.dev>
+Date: Thu, 30 May 2024 12:03:55 +0000
+Message-ID: <315704.merged.1717070635@nixpkgs.nixlore.dev>
 In-Reply-To: <315704@nixpkgs.nixlore.dev>
 References: <315704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315704#pullrequestreview-2088087024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315704
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change looks good to me.
+Merged into master as ad30d258db193b26c09118edfeabaa0348757bd3.

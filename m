@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rasm: 2.2.3 -> 2.2.4
-Date: Thu, 30 May 2024 14:58:12 +0000
-Message-ID: <315891.c2139816534@nixpkgs.nixlore.dev>
-In-Reply-To: <315891@nixpkgs.nixlore.dev>
-References: <315891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marknote: init at 1.2.1
+Date: Thu, 30 May 2024 14:58:45 +0000
+Message-ID: <315888.r2088521229@nixpkgs.nixlore.dev>
+In-Reply-To: <315888@nixpkgs.nixlore.dev>
+References: <315888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315891#issuecomment-2139816534
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315888#pullrequestreview-2088521229
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

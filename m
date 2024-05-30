@@ -1,32 +1,15 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "Kha1r0" <Kha1r0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radeontop: remove outdated note from description
-Date: Thu, 30 May 2024 02:39:29 +0000
-Message-ID: <315773.patch.d9b67159b05b@nixpkgs.nixlore.dev>
-In-Reply-To: <315773@nixpkgs.nixlore.dev>
-References: <315773@nixpkgs.nixlore.dev>
+Subject: Re: Calamares Install Error with Swapon (MacBook Air 7,2 with 120GB SSD & 8GB Ram)
+Date: Thu, 30 May 2024 02:39:55 +0000
+Message-ID: <315741.closed.1717036795@nixpkgs.nixlore.dev>
+In-Reply-To: <315741@nixpkgs.nixlore.dev>
+References: <315741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315773/commits/d9b67159b05b9f49d681e76aee0ab01df6f058af
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315741
+X-GitHub-Login: Kha1r0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It Just Works™ without root these days.
----
- pkgs/os-specific/linux/radeontop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/radeontop/default.nix b/pkgs/os-specific/linux/radeontop/default.nix
-index 49e2fdfd90b5..221a26f62340 100644
---- a/pkgs/os-specific/linux/radeontop/default.nix
-+++ b/pkgs/os-specific/linux/radeontop/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-       blocks. Supports R600 and later cards: even Southern Islands should work.
-       Works with both the open drivers and AMD Catalyst. Total GPU utilization
-       is also valid for OpenCL loads; the other blocks are only useful for GL
--      loads. Requires root rights or other permissions to read /dev/mem.
-+      loads.
-     '';
-     homepage = "https://github.com/clbr/radeontop";
-     platforms = platforms.linux;
+Closed as not planned.

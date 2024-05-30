@@ -1,29 +1,23 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simpleBluez: init at 0.7.3, simpleDBus: init at 0.7.3, zmkBATx: init at 1.0.1
-Date: Thu, 30 May 2024 11:53:32 +0000
-Message-ID: <315844.rc1620564547@nixpkgs.nixlore.dev>
-In-Reply-To: <315844.patch.09f960efb710@nixpkgs.nixlore.dev>
-References: <315844@nixpkgs.nixlore.dev> <315844.patch.09f960efb710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.reolink-aio: 0.8.10 -> 0.8.11
+Date: Thu, 30 May 2024 11:55:18 +0000
+Message-ID: <315807.c2139393516@nixpkgs.nixlore.dev>
+In-Reply-To: <315807@nixpkgs.nixlore.dev>
+References: <315807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315844#discussion_r1620564547
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315807#issuecomment-2139393516
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zm/zmkBATx/package.nix b/pkgs/by-name/zm/zmkBATx/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    substituteInPlace zmkBATx.pro --replace "/usr/lib/x86_64-linux-gnu/dbus-1.0/include" "${dbus.lib}/lib/dbus-1.0/include"
-> +    substituteInPlace zmkBATx.pro --replace "PREFIX = /usr/local" "PREFIX = $out"
-> +    runHook postPatch
-> +  '';
-> +
-> +  configurePhase = ''
-> +    runHook preConfigure
-> +    qmake zmkBATx.pro LIBS+="-L$src/thirdparty"
+Result of `nixpkgs-review pr 315807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is there a reason to use a custom configurePhase and not attempt to devendor thirdparty libs (one of which is already included as a new package on this PR)?
+  5 packages built:
 
-I'll attempt to build this later and investigate then (I'm on mobile), but I figured I'd go ahead and ask
+- home-assistant-component-tests.reolink
+- python311Packages.reolink-aio
+- python311Packages.reolink-aio.dist
+- python312Packages.reolink-aio
+- python312Packages.reolink-aio.dist

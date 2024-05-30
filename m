@@ -1,17 +1,20 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime: rename to wakatime-cli
-Date: Thu, 30 May 2024 15:50:55 +0000
-Message-ID: <315913.r2088712347@nixpkgs.nixlore.dev>
-In-Reply-To: <315913@nixpkgs.nixlore.dev>
-References: <315913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] osc: 1.6.1 -> 1.7.0
+Date: Thu, 30 May 2024 15:51:24 +0000
+Message-ID: <315932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315913#pullrequestreview-2088712347
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315932
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #315877.
 
-Reviewed-by: ocfox <ocfox@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315932
+base-commit: a724abcfdab7999a7812f62cc8a126baf41959a4

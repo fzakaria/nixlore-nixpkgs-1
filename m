@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hblock: 3.4.4 -> 3.4.5
-Date: Thu, 30 May 2024 09:00:09 +0000
-Message-ID: <315761.merged.1717059609@nixpkgs.nixlore.dev>
-In-Reply-To: <315761@nixpkgs.nixlore.dev>
-References: <315761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo413: fix build on darwin
+Date: Thu, 30 May 2024 09:00:51 +0000
+Message-ID: <315721.c2139089928@nixpkgs.nixlore.dev>
+In-Reply-To: <315721@nixpkgs.nixlore.dev>
+References: <315721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315761
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315721#issuecomment-2139089928
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af13d4e6418b6e7084503b11df0b695a56382624.
+Result of `nixpkgs-review pr 315721` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- eukleides
+- eukleides.doc
+- eukleides.tex
+- texinfo4 (texinfo413)

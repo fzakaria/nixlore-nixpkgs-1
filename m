@@ -1,95 +1,31 @@
-From: "zendo" <linzway@qq.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mangareader: 2.1.0 -> 2.2.1
-Date: Thu, 30 May 2024 15:52:13 +0000
-Message-ID: <315933.patch.727cac162f87@nixpkgs.nixlore.dev>
-In-Reply-To: <315933@nixpkgs.nixlore.dev>
-References: <315933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gnome-keyring: rewrite module and fix unlocking on GDM session login
+Date: Thu, 30 May 2024 15:54:01 +0000
+Message-ID: <315874.rc1621001960@nixpkgs.nixlore.dev>
+In-Reply-To: <315874.rc1620946319@nixpkgs.nixlore.dev>
+References: <315874@nixpkgs.nixlore.dev> <315874.rc1620946319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315933/commits/727cac162f8753ba346bdf23a53b74b85770e218
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315874#discussion_r1621001960
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangareader/package.nix | 46 ++++++++++++-------------
- 1 file changed, 22 insertions(+), 24 deletions(-)
+> diff --git a/nixos/modules/services/desktops/gnome/gnome-keyring.nix b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
+> @@ -1,53 +1,52 @@
+> [...]
+> +      description = ''
+> +        Whether to enable GNOME Keyring daemon, a service designed to
+> +        take care of the user's security credentials,
+> +        such as user names and passwords.
+> +      '';
+>      };
+> -
+> +    package = lib.mkPackageOption pkgs "gnome-keyring" { default = pkgs.gnome.gnome-keyring; };
 
-diff --git a/pkgs/by-name/ma/mangareader/package.nix b/pkgs/by-name/ma/mangareader/package.nix
-index 37a58ea0ba45..456803218816 100644
---- a/pkgs/by-name/ma/mangareader/package.nix
-+++ b/pkgs/by-name/ma/mangareader/package.nix
-@@ -1,37 +1,31 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, wrapQtAppsHook
--, extra-cmake-modules
--, cmake
--, kio
--, ki18n
--, kxmlgui
--, kconfig
--, karchive
--, kcoreaddons
--, kconfigwidgets
--, nix-update-script
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  kdePackages,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "mangareader";
--  version = "2.1.0";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "g-fb";
--    repo = pname;
-+    repo = "mangareader";
-     rev = version;
--    hash = "sha256-YZZcp+HS/P/GxWYyOpO35nByJSzv4HahzzrZSVRcCRs=";
-+    hash = "sha256-XX0VaXVYmAs5vmgwslflKIYx1peITp4VmReLkv1nV3I=";
-   };
- 
-   nativeBuildInputs = [
-     cmake
--    extra-cmake-modules
--    wrapQtAppsHook
-+    kdePackages.extra-cmake-modules
-+    kdePackages.wrapQtAppsHook
-   ];
- 
--  buildInputs = [
-+  buildInputs = with kdePackages; [
-+    qtbase
-     kio
-     ki18n
-     kxmlgui
-@@ -43,12 +37,16 @@ stdenv.mkDerivation rec {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Qt manga reader for local files";
-     homepage = "https://github.com/g-fb/mangareader";
-     changelog = "https://github.com/g-fb/mangareader/releases/tag/${src.rev}";
--    platforms = platforms.linux;
--    license = with licenses; [ gpl3Plus cc-by-nc-sa-40 ];
--    maintainers = with maintainers; [ zendo ];
-+    mainProgram = "mangareader";
-+    platforms = lib.platforms.linux;
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      cc-by-sa-40
-+    ];
-+    maintainers = with lib.maintainers; [ zendo ];
-   };
- }
+Well, new users should not need to change packages under modules in the first place. If there is a bug, we should fix it in Nixpgks. And the mass rebuilds are not an issue with leaf packages like GNOME Keyring.
+
+`gcr` contains two D-Bus services that were removed in [GCR 4](https://gitlab.gnome.org/GNOME/gcr/-/commit/f316c8919bfcbe2534271e9729084342db3cc9c6). AFAICT, it does not even make sense to install that on GNOME Shell, since it provides its own implementation.
+
+Looks like `gcr` installation was introduced in 2d280840f844cad6c9478bc9107b02cff82b1c34 to provide fallback prompter for GNOME Keyring (well, it uses the prompter through `gcr` library). But that should probably go into its own module, as GNOME Keyring is [not the only software that expects this](https://codesearch.debian.net/search?q=org.gnome.keyring.SystemPrompter&literal=1).

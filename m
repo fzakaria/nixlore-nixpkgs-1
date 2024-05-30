@@ -1,41 +1,30 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixVersions.stable: reference nix-misc in tests
-Date: Thu, 30 May 2024 15:42:46 +0000
-Message-ID: <315927.patch.4c289e941b2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/release-combined: add `nixosTests.nix-misc` to blockers
+Date: Thu, 30 May 2024 15:42:47 +0000
+Message-ID: <315927.patch.413707f48490@nixpkgs.nixlore.dev>
 In-Reply-To: <315927@nixpkgs.nixlore.dev>
 References: <315927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315927/commits/4c289e941b2fd97ad82194e8229418b30ce1e85f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315927/commits/413707f484902c7b42329faea6c5b9037c13b902
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a regression test for nix.
 ---
- pkgs/tools/package-management/nix/common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/release-combined.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index 9005cd594dbe..94ec74a6a0c8 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -62,6 +62,7 @@ in
- , mdbook
- , mdbook-linkcheck
- , nlohmann_json
-+, nixosTests
- , openssl
- , perl
- , pkg-config
-@@ -251,6 +252,9 @@ self = stdenv.mkDerivation {
- 
-     tests = {
-       nixi686 = pkgsi686Linux.nixVersions.${self_attribute_name};
-+      # Basic smoke test that needs to pass when upgrading nix.
-+      # Note that this test does only test the nixVersions.stable attribute.
-+      misc = nixosTests.nix-misc.default;
-     };
-   };
- 
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 10834da35207..7c4d89f28af7 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -102,6 +102,7 @@ in rec {
+         (onSystems ["x86_64-linux"] "nixos.tests.installer.swraid")
+         (onSystems ["x86_64-linux"] "nixos.tests.installer.zfsroot")
+         (onSystems ["x86_64-linux"] "nixos.tests.nixos-rebuild-specialisations")
++        (onFullSupported "nixos.tests.nix-misc.default")
+         (onFullSupported "nixos.tests.ipv6")
+         (onFullSupported "nixos.tests.keymap.azerty")
+         (onFullSupported "nixos.tests.keymap.colemak")

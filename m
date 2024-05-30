@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_18.{clang,libcxx}: Revert redundant openbsd patches
-Date: Thu, 30 May 2024 07:34:22 +0000
-Message-ID: <315790.merged.1717054462@nixpkgs.nixlore.dev>
-In-Reply-To: <315790@nixpkgs.nixlore.dev>
-References: <315790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stalwart-mail: migrate logging config
+Date: Thu, 30 May 2024 07:34:25 +0000
+Message-ID: <315710.c2138868533@nixpkgs.nixlore.dev>
+In-Reply-To: <315710@nixpkgs.nixlore.dev>
+References: <315710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315790
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315710#issuecomment-2138868533
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 225169d1065dbf96e124111c46eed3d01deb0dfc.
+Result of `nixpkgs-review pr 315710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 test built:
+
+- nixosTests.stalwart-mail

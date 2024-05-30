@@ -1,49 +1,70 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.yes-no: convert to melpaBuild
-Date: Thu, 30 May 2024 15:56:09 +0000
-Message-ID: <315937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.yes-no: convert to melpaBuild
+Date: Thu, 30 May 2024 15:56:10 +0000
+Message-ID: <315937.patch.d1f4e36495e8@nixpkgs.nixlore.dev>
+In-Reply-To: <315937@nixpkgs.nixlore.dev>
+References: <315937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315937/commits/d1f4e36495e8504557ea31623cf80d9a240f93fe
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Part of  https://github.com/NixOS/nixpkgs/issues/278925
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual-packages/yes-no/default.nix        | 39 +++++++++++++------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/315937
-base-commit: 0449b029e099413902dfdef4622b0caa26250b46
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
+index 2b51332c30d4..a84f7dce71a4 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
+@@ -1,19 +1,36 @@
+-{ lib, fetchurl, trivialBuild }:
++{ lib
++, fetchFromGitHub
++, melpaBuild
++, writeText
++}:
+ 
+-trivialBuild {
++let
+   pname = "yes-no";
+-  version = "2017-10-01";
+-
+-  src = fetchurl {
+-    url = "https://raw.githubusercontent.com/emacsmirror/emacswiki.org/143bcaeb679a8fa8a548e92a5a9d5c2baff50d9c/yes-no.el";
+-    sha256 = "03w4wfx885y89ckyd5d95n2571nmmzrll6kr0yan3ip2aw28xq3i";
++  ename = "yes-no";
++  version = "20240107.122";
++  src = fetchFromGitHub {
++    owner = "emacsmirror";
++    repo = "emacswiki.org";
++    rev = "02dbe9aa48c735cfcc7e977ea8fe512328666cad";
++    hash = "sha256-J7JbAUwlf0dQlKx613bdmwRNI0qs7INJuj7FEm5uvBU=";
+   };
++in
++melpaBuild {
++  inherit pname ename version src;
++
++  commit = src.rev;
++
++  recipe = writeText "recipe" ''
++    (yes-no
++     :repo "emacsmirror/emacswiki.org"
++     :fetcher github
++     :files ("yes-no.el"))
++  '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Specify use of `y-or-n-p' or `yes-or-no-p' on a case-by-case basis";
+     homepage = "https://www.emacswiki.org/emacs/yes-no.el";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ jcs090218 ];
+-    platforms = platforms.all;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ jcs090218 ];
+   };
+ }

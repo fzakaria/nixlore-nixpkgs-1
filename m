@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kando
-Date: Thu, 30 May 2024 14:10:04 +0000
-Message-ID: <315905.closed.1717078204@nixpkgs.nixlore.dev>
-In-Reply-To: <315905@nixpkgs.nixlore.dev>
-References: <315905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] llvmPackages_18.{clang,libcxx}: Revert redundant openbsd patches
+Date: Thu, 30 May 2024 14:10:57 +0000
+Message-ID: <315904.c2139646552@nixpkgs.nixlore.dev>
+In-Reply-To: <315904@nixpkgs.nixlore.dev>
+References: <315904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315905
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315904#issuecomment-2139646552
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Oh...oops. Are you OK backporting that verison bump, or should I revert the revert?

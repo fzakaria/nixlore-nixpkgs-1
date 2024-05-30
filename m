@@ -1,27 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marknote: init at 1.2.1
-Date: Thu, 30 May 2024 13:12:46 +0000
-Message-ID: <315888.rc1620692221@nixpkgs.nixlore.dev>
-In-Reply-To: <315888.patch.2c337148f86e@nixpkgs.nixlore.dev>
-References: <315888@nixpkgs.nixlore.dev> <315888.patch.2c337148f86e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] make luaPackages.sqlite work out of the box
+Date: Thu, 30 May 2024 13:12:47 +0000
+Message-ID: <315889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315888#discussion_r1620692221
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315889
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/misc/marknote/default.nix b/pkgs/kde/misc/marknote/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "mirror://kde/stable/marknote/marknote-${version}.tar.xz";
-> +    hash = "sha256-HzImkm8l8Rqiuyq2QezfdqJ1hxIdLZhiIGVM9xzpyaA=";
-> +  };
-> +
-> +  extraNativeBuildInputs = [
-> +    extra-cmake-modules
+Bot-based backport to `release-24.05`, triggered by a label in #315732.
 
-Should be already there via mkKdeDerivation.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/315889
+base-commit: d13f21097e2b83d912b8d3ffa845e5031d418b10

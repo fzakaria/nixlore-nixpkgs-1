@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gotrue-supabase: 2.105.0 -> 2.155.1
-Date: Sat, 25 May 2024 19:43:56 +0000
-Message-ID: <274483.c2131415459@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2024 08:01:54 +0000
+Message-ID: <274483.c2141432368@nixpkgs.nixlore.dev>
 In-Reply-To: <274483@nixpkgs.nixlore.dev>
 References: <274483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274483#issuecomment-2131415459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274483#issuecomment-2141432368
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for gotrue-supabase is: A JWT based API for managing users and 
 
 meta.homepage for gotrue-supabase is: https://github.com/supabase/gotrue
 
-meta.changelog for gotrue-supabase is: https://github.com/supabase/gotrue/releases/tag/v2.152.0
+meta.changelog for gotrue-supabase is: https://github.com/supabase/gotrue/releases/tag/v2.152.1
 
 ###### Updates performed
 - Golang update
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/supabase/auth/releases/tag/v2.152.0)
+- [Release on GitHub](https://github.com/supabase/auth/releases/tag/v2.152.1)
 
-- [Compare changes on GitHub](https://github.com/supabase/gotrue/compare/v2.105.0...v2.152.0)
+- [Compare changes on GitHub](https://github.com/supabase/gotrue/compare/v2.105.0...v2.152.1)
 
 ###### Impact
 
@@ -37,7 +37,7 @@ meta.changelog for gotrue-supabase is: https://github.com/supabase/gotrue/releas
 
 - built on NixOS
 - Warning: a test defined in `passthru.tests` did not pass
-- found 2.152.0 in filename of file in /nix/store/02i9zmw0xqdpm456sj3pf7magsql8vdn-gotrue-2.152.0
+- found 2.152.1 in filename of file in /nix/store/x221d89r4pxq4qk0i17mnw8m6y429bvq-gotrue-2.152.1
 
 ---
 
@@ -56,7 +56,7 @@ gotrue-supabase
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/02i9zmw0xqdpm456sj3pf7magsql8vdn-gotrue-2.152.0 \
+nix-store -r /nix/store/x221d89r4pxq4qk0i17mnw8m6y429bvq-gotrue-2.152.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -68,16 +68,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A gotrue-supabase https://github.com/r-ryantm/nixpkgs/archive/81f47b2ccefed6756993886621709f316c0348a1.tar.gz
+nix-build -A gotrue-supabase https://github.com/r-ryantm/nixpkgs/archive/3423b161f2d4f1c433afd0c424f13e51da9d7ed3.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/81f47b2ccefed6756993886621709f316c0348a1#gotrue-supabase
+nix build github:r-ryantm/nixpkgs/3423b161f2d4f1c433afd0c424f13e51da9d7ed3#gotrue-supabase
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/02i9zmw0xqdpm456sj3pf7magsql8vdn-gotrue-2.152.0
-ls -la /nix/store/02i9zmw0xqdpm456sj3pf7magsql8vdn-gotrue-2.152.0/bin
+ls -la /nix/store/x221d89r4pxq4qk0i17mnw8m6y429bvq-gotrue-2.152.1
+ls -la /nix/store/x221d89r4pxq4qk0i17mnw8m6y429bvq-gotrue-2.152.1/bin
 ```
 ---
 

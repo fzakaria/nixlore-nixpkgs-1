@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HammyHavoc" <HammyHavoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc_cli: 1.64.0 -> 1.64.1
-Date: Fri, 31 May 2024 02:14:48 +0000
-Message-ID: <316051.patch.3fad23a5e6e8@nixpkgs.nixlore.dev>
-In-Reply-To: <316051@nixpkgs.nixlore.dev>
-References: <316051@nixpkgs.nixlore.dev>
+Subject: Package request: TouchKeys
+Date: Fri, 31 May 2024 02:16:33 +0000
+Message-ID: <316052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316051/commits/3fad23a5e6e8cb2b18c9abb4bc337b59e6fb8d49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316052
+X-GitHub-Login: HammyHavoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/grpc_cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/networking/grpc_cli/default.nix b/pkgs/tools/networking/grpc_cli/default.nix
-index 84f498b0a1fa..d06034196e2b 100644
---- a/pkgs/tools/networking/grpc_cli/default.nix
-+++ b/pkgs/tools/networking/grpc_cli/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "grpc_cli";
--  version = "1.64.0";
-+  version = "1.64.1";
-   src = fetchFromGitHub {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    hash = "sha256-5mTyXA7jxos+PclImuFDyLTEVkqxm4Kxnorm8R12i9U=";
-+    hash = "sha256-FfAH9vGlqzSGCPFKZtYhYFLQtbUbdksZvDptx94gkDE=";
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [ automake cmake autoconf ];
+Gets TouchKeys expressive keyboard systems working under Linux. Amazing for doing TV and video game scoring work.
+
+**Metadata**
+
+* homepage URL: https://touchkeys.co.uk/support/software-download/
+* source URL: https://code.soundsoftware.ac.uk/projects/touchkeys/repository
+* license: gnu
+* platforms: linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316052

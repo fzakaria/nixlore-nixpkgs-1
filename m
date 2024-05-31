@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-cpufreq: 1.9.9 -> 2.3.0
-Date: Fri, 31 May 2024 16:28:16 +0000
-Message-ID: <315383.c2142606354@nixpkgs.nixlore.dev>
-In-Reply-To: <315383@nixpkgs.nixlore.dev>
-References: <315383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers: add preRunExtraOptions
+Date: Fri, 31 May 2024 16:47:58 +0000
+Message-ID: <315356.c2142634783@nixpkgs.nixlore.dev>
+In-Reply-To: <315356@nixpkgs.nixlore.dev>
+References: <315356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315383#issuecomment-2142606354
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315356#issuecomment-2142634783
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But please seperate moving to pkgs/by-name into another commit.
+> podman and docker each have global options, that must be specified before run.
+
+What are these global options?

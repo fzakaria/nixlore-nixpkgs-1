@@ -1,27 +1,15 @@
-From: "Andy3153" <Andy3153@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hunspellDicts.ro-ro: init at 3.3.10
-Date: Fri, 31 May 2024 20:35:06 +0000
-Message-ID: <313374.rc1622928334@nixpkgs.nixlore.dev>
-In-Reply-To: <313374.rc1621389251@nixpkgs.nixlore.dev>
-References: <313374@nixpkgs.nixlore.dev> <313374.rc1621389251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flat-remix-icon-theme: 20220525 -> 20240201
+Date: Fri, 31 May 2024 21:06:59 +0000
+Message-ID: <313142.merged.1717189619@nixpkgs.nixlore.dev>
+In-Reply-To: <313142@nixpkgs.nixlore.dev>
+References: <313142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313374#discussion_r1622928334
-X-GitHub-Login: Andy3153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313142
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-> @@ -967,4 +967,33 @@ rec {
-> [...]
-> +    dictFileName = "ro_RO";
-> +    fileName = "${dictFileName}.${version}.zip";
-> +    shortDescription = "Romanian (Romania)";
-> +    readmeFile = "README";
-> +
-> +    src = fetchurl {
-> +      url = "https://downloads.sourceforge.net/rospell/${fileName}";
-> +      sha256 = "7f128d64ea06c9e6711c30b118c0afeefb014d8f33c92daccdf455aba2d04519";
-
-I'm a little busy but I'll solve these two complaints soon
+Merged into master as ee19df781051348c4b1aaf895779ab47f50b7c26.

@@ -1,28 +1,17 @@
-From: "meir" <meir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goread: init at 1.6.5
-Date: Fri, 31 May 2024 06:49:45 +0000
-Message-ID: <315903.rc1621827533@nixpkgs.nixlore.dev>
-In-Reply-To: <315903.rc1621090599@nixpkgs.nixlore.dev>
-References: <315903@nixpkgs.nixlore.dev> <315903.rc1621090599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-menu: adopt, 0.4.1 -> 0.4.3
+Date: Fri, 31 May 2024 06:53:35 +0000
+Message-ID: <315811.c2141343545@nixpkgs.nixlore.dev>
+In-Reply-To: <315811@nixpkgs.nixlore.dev>
+References: <315811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315903#discussion_r1621827533
-X-GitHub-Login: meir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315811#issuecomment-2141343545
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goread/package.nix b/pkgs/by-name/go/goread/package.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-SRVXcdgtRpWqvO28CnUcx40nFJnG+Hd94Ezgaj5xK6A=";
-> +  };
-> +
-> +  vendorHash = "sha256-/kxEnw8l9S7WNMcPh1x7xqiQ3L61DSn6DCIvJlyrip0=";
-> +
-> +  meta = with lib; {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-is there a specific reason why you'd rather have it without this? 
-looking through other packages and merge requests i don't see any specific standard for this used.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4011

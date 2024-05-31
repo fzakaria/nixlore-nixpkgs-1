@@ -1,281 +1,47 @@
-From: "pinpox" <git@pablo.tools>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spoolman: init at 0.22.1
-Date: Fri, 31 May 2024 10:07:06 +0000
-Message-ID: <316110.patch.c649478ee981@nixpkgs.nixlore.dev>
-In-Reply-To: <316110@nixpkgs.nixlore.dev>
-References: <316110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/openssh: Add settings to comply with RFC42
+Date: Fri, 31 May 2024 10:07:21 +0000
+Message-ID: <316111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110/commits/c649478ee9813b427ca93558b2ad2f0974e91009
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316111
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spoolman/common.nix           | 25 ++++++
- pkgs/by-name/sp/spoolman/frontend.nix         | 23 ++++++
- pkgs/by-name/sp/spoolman/package.nix          | 79 +++++++++++++++++++
- .../python-modules/scheduler/default.nix      | 37 +++++++++
- .../sqlalchemy-cockroachdb/default.nix        | 37 +++++++++
- pkgs/top-level/python-packages.nix            |  4 +
- 6 files changed, 205 insertions(+)
- create mode 100644 pkgs/by-name/sp/spoolman/common.nix
- create mode 100644 pkgs/by-name/sp/spoolman/frontend.nix
- create mode 100644 pkgs/by-name/sp/spoolman/package.nix
- create mode 100644 pkgs/development/python-modules/scheduler/default.nix
- create mode 100644 pkgs/development/python-modules/sqlalchemy-cockroachdb/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/sp/spoolman/common.nix b/pkgs/by-name/sp/spoolman/common.nix
-new file mode 100644
-index 000000000000..2985fb71551b
---- /dev/null
-+++ b/pkgs/by-name/sp/spoolman/common.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchFromGitHub }:
-+let
-+  version = "0.22.1";
-+in
-+{
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "Donkie";
-+    repo = "Spoolman";
-+    rev = "v${version}";
-+    hash = "sha256-EVGpwcjEh4u8Vtgu2LypqMqArYLZe7oh1qYhGZpgjh0=";
-+  };
-+
-+  meta = with lib; {
-+    description = "Keep track of your inventory of 3D-printer filament spools";
-+    homepage = "https://github.com/Donkie/Spoolman";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [
-+      MayNiklas
-+      pinpox
-+    ];
-+    mainProgram = "spoolman";
-+  };
-+}
-diff --git a/pkgs/by-name/sp/spoolman/frontend.nix b/pkgs/by-name/sp/spoolman/frontend.nix
-new file mode 100644
-index 000000000000..9386853458e0
---- /dev/null
-+++ b/pkgs/by-name/sp/spoolman/frontend.nix
-@@ -0,0 +1,23 @@
-+{ buildNpmPackage, callPackage }:
-+let
-+  common = callPackage ./common.nix { };
-+in
-+
-+buildNpmPackage {
-+  pname = "spoolman-frontend";
-+
-+  inherit (common) version;
-+
-+  src = "${common.src}/client";
-+
-+  npmDepsHash = "sha256-E4DvEOSHfwwM0C+vTRMDQbCNv2IDyFOFwfqszrI+uOA=";
-+
-+  VITE_APIURL = "/api/v1";
-+
-+  installPhase = "cp -r dist $out";
-+
-+  meta = common.meta // {
-+    description = "Spoolman frontend";
-+    mainProgram = "spoolman-frontend";
-+  };
-+}
-diff --git a/pkgs/by-name/sp/spoolman/package.nix b/pkgs/by-name/sp/spoolman/package.nix
-new file mode 100644
-index 000000000000..f31ed152bb19
---- /dev/null
-+++ b/pkgs/by-name/sp/spoolman/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  python312,
-+  lib,
-+  callPackage,
-+  writeShellScript,
-+  makeWrapper,
-+}:
-+
-+let
-+  common = callPackage ./common.nix { };
-+  frontend = callPackage ./frontend.nix { };
-+  python = python312;
-+in
-+
-+python.pkgs.buildPythonPackage rec {
-+
-+  pname = "spoolman";
-+  inherit (common) version src;
-+
-+  pyproject = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    python.pkgs.pdm-backend
-+    python.pkgs.pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [ "setuptools" ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace-fail psycopg2-binary psycopg2
-+  '';
-+
-+  propagatedBuildInputs = with python.pkgs; [
-+    uvloop
-+    alembic
-+    asyncpg
-+    fastapi
-+    hishel
-+    httptools
-+    httpx
-+    aiosqlite
-+    platformdirs
-+    prometheus-client
-+    psycopg2
-+    pydantic
-+    scheduler
-+    setuptools
-+    sqlalchemy
-+    sqlalchemy-cockroachdb
-+    uvicorn
-+    websockets
-+  ];
-+
-+  pythonImportsCheck = [ "spoolman" ];
-+
-+  postInstall =
-+    let
-+      start_script = writeShellScript "start-spoolman" ''
-+        ${lib.getExe python.pkgs.uvicorn} "$@" spoolman.main:app;
-+      '';
-+    in
-+    ''
-+      mkdir -p $out/runpath/client/dist $out/bin
-+      cp -r $src/* $out/runpath
-+      cp -r ${frontend}/* $out/runpath/client/dist
-+
-+      makeWrapper ${start_script} $out/bin/spoolman \
-+      --chdir $out/runpath \
-+      --prefix PYTHONPATH : "$out/${python.sitePackages}" \
-+      --prefix PYTHONPATH : "${python.pkgs.makePythonPath propagatedBuildInputs}" \
-+      --prefix PATH : "${python.pkgs.alembic}/bin"
-+    '';
-+
-+  meta = common.meta // {
-+    description = "Spoolman server";
-+    mainProgram = "spoolman";
-+  };
-+}
-diff --git a/pkgs/development/python-modules/scheduler/default.nix b/pkgs/development/python-modules/scheduler/default.nix
-new file mode 100644
-index 000000000000..9a4c6f6d36ae
---- /dev/null
-+++ b/pkgs/development/python-modules/scheduler/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  wheel,
-+  typeguard,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "scheduler";
-+  version = "0.8.5";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-8t1AUbD6cpETSoqoY88bSZmj7FuaF6c+7kJDJX2Lp4k=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = [
-+    typeguard
-+  ];
-+
-+  pythonImportsCheck = [ "scheduler" ];
-+
-+  meta = with lib; {
-+    description = "A simple in-process python scheduler library with asyncio, threading and timezone support. Use datetime standard library objects for planning of Jobs depending on time cycles, fixed times, weekdays, dates, weights, offsets and execution counts";
-+    homepage = "https://pypi.org/project/scheduler/";
-+    license = licenses.lgpl3;
-+    maintainers = with maintainers; [ pinpox ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/sqlalchemy-cockroachdb/default.nix b/pkgs/development/python-modules/sqlalchemy-cockroachdb/default.nix
-new file mode 100644
-index 000000000000..0cbdb6651a97
---- /dev/null
-+++ b/pkgs/development/python-modules/sqlalchemy-cockroachdb/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  wheel,
-+  sqlalchemy,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sqlalchemy-cockroachdb";
-+  version = "2.0.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-EZdW65BYVdahE0W5nP6FMDGj/lmKnEvzWo3ayfif6Mw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = [
-+    sqlalchemy
-+  ];
-+
-+  pythonImportsCheck = [ "sqlalchemy_cockroachdb" ];
-+
-+  meta = with lib; {
-+    description = "CockroachDB dialect for SQLAlchemy";
-+    homepage = "https://pypi.org/project/sqlalchemy-cockroachdb";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ pinpox ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebd25ace79f0..1b6588e9cdf0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15519,6 +15519,8 @@ self: super: with self; {
- 
-   schedule = callPackage ../development/python-modules/schedule { };
- 
-+  scheduler = callPackage ../development/python-modules/scheduler { };
-+
-   schema = callPackage ../development/python-modules/schema { };
- 
-   schema-salad = callPackage ../development/python-modules/schema-salad { };
-@@ -16548,6 +16550,8 @@ self: super: with self; {
- 
-   sqlalchemy-citext = callPackage ../development/python-modules/sqlalchemy-citext { };
- 
-+  sqlalchemy-cockroachdb = callPackage ../development/python-modules/sqlalchemy-cockroachdb { };
-+
-   sqlalchemy-continuum = callPackage ../development/python-modules/sqlalchemy-continuum { };
- 
-   sqlalchemy-file = callPackage ../development/python-modules/sqlalchemy-file { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316111
+base-commit: dce10c76c491a4bffce0247ea6c33345ab1e6c72

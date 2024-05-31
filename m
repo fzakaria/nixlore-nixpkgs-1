@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] numworks-epsilon: 15.5.0 -> 22.2.0
-Date: Fri, 31 May 2024 19:08:19 +0000
-Message-ID: <291454.rc1622852913@nixpkgs.nixlore.dev>
-In-Reply-To: <291454.patch.07509a06adfc@nixpkgs.nixlore.dev>
-References: <291454@nixpkgs.nixlore.dev> <291454.patch.07509a06adfc@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2024 19:08:42 +0000
+Message-ID: <291454.rc1622853188@nixpkgs.nixlore.dev>
+In-Reply-To: <291454.rc1622852913@nixpkgs.nixlore.dev>
+References: <291454@nixpkgs.nixlore.dev> <291454.rc1622852913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291454#discussion_r1622852913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291454#discussion_r1622853188
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,7 @@ Content-Transfer-Encoding: 8bit
 >      gcc-arm-embedded
 > +    python311Packages.lz4
 
+or
 ```suggestion
-    python3.pkgs.lz4
+    python3Packages.lz4
 ```

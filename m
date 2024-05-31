@@ -1,33 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add postgresql wal2json test
-Date: Fri, 31 May 2024 16:46:39 +0000
-Message-ID: <315095.rc1622698615@nixpkgs.nixlore.dev>
-In-Reply-To: <315095.patch.554ec1c0f044@nixpkgs.nixlore.dev>
-References: <315095@nixpkgs.nixlore.dev> <315095.patch.554ec1c0f044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] haskellPackages: GHC 9.10 fix, infrastructure improvements
+Date: Fri, 31 May 2024 19:28:23 +0000
+Message-ID: <315167.c2142863571@nixpkgs.nixlore.dev>
+In-Reply-To: <315167@nixpkgs.nixlore.dev>
+References: <315167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315095#discussion_r1622698615
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315167#issuecomment-2142863571
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql-wal2json.nix b/nixos/tests/postgresql-wal2json.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +      machine.succeed(
-> +          "diff ${./postgresql/wal2json/example3.out} /tmp/example3.out"
-> +      )
-> +    '';
-> +  };
-> +
-> +# By default, create one test per postgresql version
-> +in if postgresql == null then pkgs.lib.mapAttrs makePostgresqlWal2jsonTest (import ../../pkgs/servers/sql/postgresql pkgs)
+**Edit**: See #318013.
 
-In `postgresql-wal-receiver.nix` it's:
-
-```
-builtins.listToAttrs (map makeTestAttribute (builtins.attrNames (import ../../pkgs/servers/sql/postgresql pkgs)))
-```
-
-(related to the removal of `subTestName`).
+[Regressions](https://hydra.nixos.org/eval/1806586#tabs-now-fail) from https://github.com/NixOS/nixpkgs/pull/304352 on aarch64-darwin.

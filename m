@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.05]_ocamlPackages.yojson:_2.1.?= =?utf-8?q?2_=E2=86=92_2.2.0?=
-Date: Fri, 31 May 2024 17:17:03 +0000
-Message-ID: <316215@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.yojson:_2.1.2_=E2=86=92_2.2.0?=
+Date: Fri, 31 May 2024 17:17:04 +0000
+Message-ID: <316167.c2142676546@nixpkgs.nixlore.dev>
+In-Reply-To: <316167@nixpkgs.nixlore.dev>
+References: <316167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316167#issuecomment-2142676546
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #316167.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316215
-base-commit: 9df33e951839384ec9344c3e594404a05dceee71
+Successfully created backport PR for `release-24.05`:
+- #316215

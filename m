@@ -1,28 +1,15 @@
-From: "Johny-LPM" <Johny-LPM@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] supergfxctl-plasmoid: init at 2.0.0
-Date: Fri, 31 May 2024 08:53:30 +0000
-Message-ID: <315196.rc1621999964@nixpkgs.nixlore.dev>
-In-Reply-To: <315196.rc1621492184@nixpkgs.nixlore.dev>
-References: <315196@nixpkgs.nixlore.dev> <315196.rc1621492184@nixpkgs.nixlore.dev>
+Subject: Re: Direct firmware load for mediatek/BT_RAM_CODE_MT7961_1a_2_hdr.bin failed with error -2
+Date: Fri, 31 May 2024 09:42:56 +0000
+Message-ID: <315103.c2141625953@nixpkgs.nixlore.dev>
+In-Reply-To: <315103@nixpkgs.nixlore.dev>
+References: <315103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315196#discussion_r1621999964
-X-GitHub-Login: Johny-LPM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315103#issuecomment-2141625953
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/supergfxctl-plasmoid/package.nix b/pkgs/by-name/su/supergfxctl-plasmoid/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ];
-> +
-> +  buildInputs = [
-> +    kdePackages.wrapQtAppsHook
-
-I'm having some trouble with the whole commit squashing
-if it's not too much trouble, if and when at all possible, could you help me out?
+This should have been fixed in https://github.com/NixOS/nixpkgs/pull/314630.  Reply if it isn't and we can re-open.

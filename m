@@ -1,17 +1,27 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby-modules: improve cross-compilation support
-Date: Fri, 31 May 2024 14:49:34 +0000
-Message-ID: <270242.c2142433150@nixpkgs.nixlore.dev>
-In-Reply-To: <270242@nixpkgs.nixlore.dev>
-References: <270242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: init at 0.4.1
+Date: Fri, 31 May 2024 22:19:35 +0000
+Message-ID: <270372.rc1622992832@nixpkgs.nixlore.dev>
+In-Reply-To: <270372.rc1622200097@nixpkgs.nixlore.dev>
+References: <270372@nixpkgs.nixlore.dev> <270372.rc1622200097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270242#issuecomment-2142433150
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#discussion_r1622992832
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not really sure if `puppet-bolt` is a good test case without #316023.
+> diff --git a/pkgs/by-name/ne/nexus-mods-app/package.nix b/pkgs/by-name/ne/nexus-mods-app/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +              ++ lib.optionals (! enableUnfree) [
+> +                "FullyQualifiedName!=NexusMods.Games.FOMOD.Tests.FomodXmlInstallerTests.InstallsFilesSimple_UsingRar"
+> +              ]
+> +            )
+> +        )
+> +      ]
+> +    )
+> +  ];
 
-Edit: yes, it doesn’t build without this PR, but does with 9b73495f9465 cherry-picked (pkgsCross.gnu64 from aarch64-linux).
+Why would I not? I'm trying to make sure the app works on the platform the user is trying to install to.

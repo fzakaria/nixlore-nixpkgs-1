@@ -1,24 +1,17 @@
-From: "ManInDark" <ManInDark@users.noreply.github.com>
+From: "TeofilC" <TeofilC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trace: warning while doing nix-env -u
-Date: Fri, 31 May 2024 07:01:14 +0000
-Message-ID: <306276.c2141352388@nixpkgs.nixlore.dev>
-In-Reply-To: <306276@nixpkgs.nixlore.dev>
-References: <306276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: Replace testTarget with testTargets
+Date: Fri, 31 May 2024 14:13:28 +0000
+Message-ID: <306283.c2142305445@nixpkgs.nixlore.dev>
+In-Reply-To: <306283@nixpkgs.nixlore.dev>
+References: <306283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306276#issuecomment-2141352388
-X-GitHub-Login: ManInDark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306283#issuecomment-2142305445
+X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to add that messages are also displayed multiple times, so I've got e.g. `trace: warning: cudaPackages.autoAddDriverRunpath is deprecated, use pkgs.autoAddDriverRunpath instead` thrice (I couldn't see any correlation from number of messages to number of packages).
+> Is there a way to actually throw a warning if someone explicitly sets the old value?
 
-Setup:
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.0-21-amd64, Debian GNU/Linux, 12 (bookworm), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.22.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+This sounds good. I'll make it emit a warning (using `lib.warn`) if a user tries to use the old setting.

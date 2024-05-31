@@ -1,89 +1,50 @@
-From: "thomasjm" <tom@codedown.io>
+From: "jee-mj" <jee-mj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] julia.withPackages: be able to test different julia attrs
-Date: Fri, 31 May 2024 08:09:09 +0000
-Message-ID: <316087.patch.6946c3342ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <316087@nixpkgs.nixlore.dev>
-References: <316087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fixed typo
+Date: Fri, 31 May 2024 08:11:18 +0000
+Message-ID: <316088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316087/commits/6946c3342ec5f5bbfa0c6d11e838ced350bfcec0
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316088
+X-GitHub-Login: jee-mj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/julia-modules/tests/julia-top-n/app/Main.hs | 6 +++++-
- .../julia-modules/tests/julia-top-n/julia-top-n.cabal       | 1 +
- .../julia-modules/tests/julia-top-n/package.yaml            | 1 +
- 3 files changed, 7 insertions(+), 1 deletion(-)
+previously linked to non-existent github repo.
+`sc2 => s2`
 
-diff --git a/pkgs/development/julia-modules/tests/julia-top-n/app/Main.hs b/pkgs/development/julia-modules/tests/julia-top-n/app/Main.hs
-index ed9f8d405b12..55f5fd3cfeef 100644
---- a/pkgs/development/julia-modules/tests/julia-top-n/app/Main.hs
-+++ b/pkgs/development/julia-modules/tests/julia-top-n/app/Main.hs
-@@ -4,6 +4,7 @@
- {-# LANGUAGE FlexibleContexts #-}
- {-# LANGUAGE LambdaCase #-}
- {-# LANGUAGE OverloadedStrings #-}
-+{-# LANGUAGE QuasiQuotes #-}
- {-# LANGUAGE RecordWildCards #-}
- {-# LANGUAGE ScopedTypeVariables #-}
- {-# LANGUAGE ViewPatterns #-}
-@@ -17,6 +18,7 @@ import qualified Data.Aeson.Key             as A
- import qualified Data.Aeson.KeyMap          as HM
- import qualified Data.ByteString.Lazy.Char8 as BL8
- import qualified Data.List as L
-+import Data.String.Interpolate
- import Data.Text as T
- import qualified Data.Vector as V
- import qualified Data.Yaml as Yaml
-@@ -33,6 +35,7 @@ data Args = Args {
-   countFilePath :: FilePath
-   , topN :: Int
-   , parallelism :: Int
-+  , juliaAttr :: Text
-   }
- 
- argsParser :: Parser Args
-@@ -40,6 +43,7 @@ argsParser = Args
-   <$> strOption (long "count-file" <> short 'c' <> help "YAML file containing package names and counts")
-   <*> option auto (long "top-n" <> short 'n' <> help "How many of the top packages to build" <> showDefault <> value 100 <> metavar "INT")
-   <*> option auto (long "parallelism" <> short 'p' <> help "How many builds to run at once" <> showDefault <> value 10 <> metavar "INT")
-+  <*> strOption (long "julia-attr" <> short 'a' <> help "Which Julia attr to build with" <> showDefault <> value "julia" <> metavar "STRING")
- 
- data NameAndCount = NameAndCount {
-   name :: Text
-@@ -69,7 +73,7 @@ main = do
-           introduce' (defaultNodeOptions { nodeOptionsVisibilityThreshold = 0 }) (T.unpack name) julia (newMVar Nothing) (const $ return ()) $ do
-             it "Builds" $ do
-               let cp = proc "nix" ["build", "--impure", "--no-link", "--json", "--expr"
--                                  , "with import ../../../../. {}; julia.withPackages [\"" <> T.unpack name <> "\"]"
-+                                  , [i|with import ../../../../. {}; #{juliaAttr}.withPackages ["#{name}"]|]
-                                   ]
-               output <- readCreateProcessWithLogging cp ""
-               juliaPath <- case A.eitherDecode (BL8.pack output) of
-diff --git a/pkgs/development/julia-modules/tests/julia-top-n/julia-top-n.cabal b/pkgs/development/julia-modules/tests/julia-top-n/julia-top-n.cabal
-index 834adac33f16..e3a319702f7a 100644
---- a/pkgs/development/julia-modules/tests/julia-top-n/julia-top-n.cabal
-+++ b/pkgs/development/julia-modules/tests/julia-top-n/julia-top-n.cabal
-@@ -27,6 +27,7 @@ executable julia-top-n-exe
-     , filepath
-     , optparse-applicative
-     , sandwich
-+    , string-interpolate
-     , text
-     , unliftio
-     , vector
-diff --git a/pkgs/development/julia-modules/tests/julia-top-n/package.yaml b/pkgs/development/julia-modules/tests/julia-top-n/package.yaml
-index ffb9ab1d12ea..404ebc72dd67 100644
---- a/pkgs/development/julia-modules/tests/julia-top-n/package.yaml
-+++ b/pkgs/development/julia-modules/tests/julia-top-n/package.yaml
-@@ -11,6 +11,7 @@ dependencies:
- - filepath
- - optparse-applicative
- - sandwich
-+- string-interpolate
- - text
- - unliftio
- - vector
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316088
+base-commit: 25cf937a30bf0801447f6bf544fc7486c6309234

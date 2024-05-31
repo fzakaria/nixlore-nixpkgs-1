@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.11.4 -> 1.14.1
-Date: Fri, 31 May 2024 18:27:56 +0000
-Message-ID: <315885.merged.1717180076@nixpkgs.nixlore.dev>
-In-Reply-To: <315885@nixpkgs.nixlore.dev>
-References: <315885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torch: add libnvrtc to torch's runpath
+Date: Fri, 31 May 2024 18:32:36 +0000
+Message-ID: <315694.c2142788945@nixpkgs.nixlore.dev>
+In-Reply-To: <315694@nixpkgs.nixlore.dev>
+References: <315694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315885
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315694#issuecomment-2142788945
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 342ac0a9895ef24ab2725d829da96670abae2f09.
+I tried to run `nixpkgs-review` but my server crashed after a few hours. Let me try again.

@@ -1,15 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] premake5: fix build on darwin
-Date: Fri, 31 May 2024 20:13:46 +0000
-Message-ID: <315843.merged.1717186426@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2024 20:14:11 +0000
+Message-ID: <315843.c2142919378@nixpkgs.nixlore.dev>
 In-Reply-To: <315843@nixpkgs.nixlore.dev>
 References: <315843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315843
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315843#issuecomment-2142919378
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b1f1fb886ad621b95ccb8e1b9887d931a91e081.
+Successfully created backport PR for `release-24.05`:
+- #316243

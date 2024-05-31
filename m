@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: Fix QTile restart environment
-Date: Fri, 31 May 2024 15:04:06 +0000
-Message-ID: <299843.c2142460809@nixpkgs.nixlore.dev>
-In-Reply-To: <299843@nixpkgs.nixlore.dev>
-References: <299843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{xdis,uncompyle6}: bump to latest to support python 3.12
+Date: Fri, 31 May 2024 17:16:52 +0000
+Message-ID: <299654.c2142676329@nixpkgs.nixlore.dev>
+In-Reply-To: <299654@nixpkgs.nixlore.dev>
+References: <299654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299843#issuecomment-2142460809
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299654#issuecomment-2142676329
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw when [nixos/tests/qtile: Run only on linux (#315749)](https://github.com/NixOS/nixpkgs/pull/315749) will be merged, i think i'll pr a test with `qtile-extras`. Not restart check, but just a test to ensure it works in first place
+Python 3.11 was updated to 3.11.9 after the PR was merged (or maybe after it was created), #316214 should fix it. Not sure where it should be targeted though.

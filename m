@@ -1,73 +1,35 @@
 From: "Thomas von Dein" <tom@izb.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] metal-stack-metalctl: init at 0.16.2
-Date: Fri, 31 May 2024 06:34:01 +0000
-Message-ID: <316080.patch.daf5cd3e99e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add tlinden
+Date: Fri, 31 May 2024 06:34:02 +0000
+Message-ID: <316080.patch.967df66a24a7@nixpkgs.nixlore.dev>
 In-Reply-To: <316080@nixpkgs.nixlore.dev>
 References: <316080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316080/commits/daf5cd3e99e3c10770445dad609a511688b0f06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316080/commits/967df66a24a7edf304f3aa61141f8c0dfc9ea502
 X-GitHub-Login: TLINDEN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../me/metal-stack-metalctl/package.nix       | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/me/metal-stack-metalctl/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/me/metal-stack-metalctl/package.nix b/pkgs/by-name/me/metal-stack-metalctl/package.nix
-new file mode 100644
-index 000000000000..0cf424785d26
---- /dev/null
-+++ b/pkgs/by-name/me/metal-stack-metalctl/package.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, makeWrapper
-+, go-licenses
-+, stdenv
-+, glibc
-+}:
-+
-+buildGoModule rec {
-+  pname = "metal-stack-metalctl";
-+
-+  version = "0.16.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "metal-stack";
-+    repo = "metalctl";
-+    rev = "v${version}";
-+    hash = "sha256-0Di9k00uziLZEvM3TxXuFPYojJNUye+v0cN3WMw7meM=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8d7f909b35db..ae9edf651a9e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20539,6 +20539,12 @@
+       fingerprint = "556A 403F B0A2 D423 F656  3424 8489 B911 F9ED 617B";
+     }];
+   };
++  tlinden = {
++    email = "git@daemon.de";
++    github = "tlinden";
++    githubId = 1322812;
++    name = "Tom von Dein";
 +  };
-+
-+  vendorHash = "sha256-EmJZIMG+5/xV7Zf4qXDpOqkCWmBQjHai/MsAQfmTM4g=";
-+
-+  ldflags = let
-+    gitversion = "tags/v0.16.2-0-gf9c3071";  # git describe --long --all
-+    gitsha = "f9c3071b";                     # git rev-parse --short=8 HEAD
-+    gittime = "2024-05-17T19:05:41+02:00";   # date --iso-8601=seconds
-+  in [
-+    "-X github.com/metal-stack/v.Version=${version}"
-+    "-X github.com/metal-stack/v.Revision=${gitversion}"
-+    "-X github.com/metal-stack/v.GitSHA1=${gitsha}"
-+    "-X github.com/metal-stack/v.BuildDate=${gittime}"
-+  ];
-+
-+  # unit tests fail because the build dir is no git repo during build anymore
-+  # see: https://github.com/metal-stack/metalctl/issues/245. Also, the unit tests
-+  # are being executed on each release anyway, see for example:
-+  # https://github.com/metal-stack/metalctl/actions/runs/8999417227 for v0.16.2
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Command-line client for metal-stack.io";
-+    homepage = "https://github.com/metal-stack/metalctl";
-+    license = lib.licenses.mit;
-+    mainProgram = "metalctl";
-+    maintainers = with lib.maintainers; [ tlinden ];
-+  };
-+}
+   tljuniper = {
+     email = "tljuniper1@gmail.com";
+     github = "tljuniper";

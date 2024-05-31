@@ -1,17 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "cmspam" <cmspam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixpkgs-manual: init
-Date: Fri, 31 May 2024 08:40:47 +0000
-Message-ID: <311459.r2090188750@nixpkgs.nixlore.dev>
-In-Reply-To: <311459@nixpkgs.nixlore.dev>
-References: <311459@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.incus (Version 6.1) -- Stopped virtual machines show 'ERROR'
+Date: Fri, 31 May 2024 15:29:31 +0000
+Message-ID: <311525.c2142505347@nixpkgs.nixlore.dev>
+In-Reply-To: <311525@nixpkgs.nixlore.dev>
+References: <311525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311459#pullrequestreview-2090188750
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311525#issuecomment-2142505347
+X-GitHub-Login: cmspam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Incus 6.2 is now available as of 10 hours ago, so this should be taken care of easily now.
 
-Maybe we should not add the docs with pkgs-by-name, but via an overlay or add an exclude from checks since it will always import files from /doc ?
+With that said, one thing I can think of which could be problematic is if 6.1 is the version frozen into NixOS 24.05 as "pkgs.incus" as it is now. I think it would be much better to have it be a version without a big bug.

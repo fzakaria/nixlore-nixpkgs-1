@@ -1,27 +1,19 @@
-From: "amyipdev" <amyipdev@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itools: init at 1.1
-Date: Fri, 31 May 2024 19:58:59 +0000
-Message-ID: <315797.rc1622898526@nixpkgs.nixlore.dev>
-In-Reply-To: <315797.rc1622560709@nixpkgs.nixlore.dev>
-References: <315797@nixpkgs.nixlore.dev> <315797.rc1622560709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutip: 4.7.5 -> 5.0.2
+Date: Fri, 31 May 2024 20:08:42 +0000
+Message-ID: <316020.r2091639949@nixpkgs.nixlore.dev>
+In-Reply-To: <316020@nixpkgs.nixlore.dev>
+References: <316020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315797#discussion_r1622898526
-X-GitHub-Login: amyipdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316020#pullrequestreview-2091639949
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/it/itools/package.nix b/pkgs/by-name/it/itools/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    owner = "arabeyes-org";
-> +    repo = "itools";
-> +    rev = finalAttrs.version;
-> +    hash = "sha256-DxTZaq2SlEmy9k7iAdjctpPkk+2rIaF+xEcfXj/ERWw=";
-> +  };
-> +
-> +  preConfigure = ''
-> +    autoreconf -f -i
+Approved.
 
-Was not aware that it exists. Will try and report back.
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

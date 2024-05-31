@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jami: 20240430.0 -> 20240529.0
-Date: Fri, 31 May 2024 19:09:35 +0000
-Message-ID: <316194.merged.1717182575@nixpkgs.nixlore.dev>
-In-Reply-To: <316194@nixpkgs.nixlore.dev>
-References: <316194@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2024 19:09:36 +0000
+Message-ID: <316102.closed.1717182576@nixpkgs.nixlore.dev>
+In-Reply-To: <316102@nixpkgs.nixlore.dev>
+References: <316102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316102
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dded6ebafce5063ff1766d9d388bcd0cf8402337.
+Closed without merging.

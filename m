@@ -1,31 +1,86 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/release-notes: update info on gnome 46
-Date: Fri, 31 May 2024 22:06:37 +0000
-Message-ID: <316270.patch.6fd5c5445284@nixpkgs.nixlore.dev>
-In-Reply-To: <316270@nixpkgs.nixlore.dev>
-References: <316270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.6 -> 0.4.7
+Date: Fri, 31 May 2024 22:07:02 +0000
+Message-ID: <316263.c2143039580@nixpkgs.nixlore.dev>
+In-Reply-To: <316263@nixpkgs.nixlore.dev>
+References: <316263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316270/commits/6fd5c54452843eac5eb9ea8fe59ce903d617dd92
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316263#issuecomment-2143039580
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 316263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index c949ab7d6bce..71ecb87e1eb7 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -44,7 +44,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - Cinnamon has been updated to 6.0. Please be aware that the [Wayland session](https://blog.linuxmint.com/?p=4591) is still experimental in this release and could potentially [affect Xorg sessions](https://blog.linuxmint.com/?p=4639). We suggest a reboot when switching between sessions.
- 
--- GNOME has been updated to 46 "Kathmandu", which introduces an enhanced Files app, support for OneDrive in Online Accounts, and more changes. Refer to the [release notes](https://release.gnome.org/46/) for more details.
-+- GNOME has been updated to 46 "Kathmandu". Refer to the [release notes](https://release.gnome.org/46/) for more details. Notably this release brings experimental VRR support, default GTK renderer changes and WebDAV support in Online Accounts. This release we have also stopped including the legacy and unsupported Adwaita-Dark theme by default.
- 
- - Lomiri (formerly known as Unity8) desktop mode, using Mir 2.x to function as a Wayland compositor, is now available and can be installed with `services.desktopManager.lomiri.enable = true`. Note that some core applications, services and indicators have yet to be packaged, and some functions may remain incomplete, but the base experience should be there.
- 
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  4 packages failed to build:
+
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+
+  56 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- nbqa
+- nbqa.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- sasview
+- sasview.dist
+- shell-gpt
+- shell-gpt.dist
+- vunnel
+- vunnel.dist

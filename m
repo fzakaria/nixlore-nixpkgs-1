@@ -1,51 +1,79 @@
-From: "dbalan" <dbalan@users.noreply.github.com>
+From: "Dhananjay Balan" <mail@dbalan.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hid-t150: init at 0.8a
-Date: Fri, 31 May 2024 12:22:56 +0000
-Message-ID: <316148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hid-t150: init at 0.8a
+Date: Fri, 31 May 2024 12:22:57 +0000
+Message-ID: <316148.patch.1d5db3589963@nixpkgs.nixlore.dev>
+In-Reply-To: <316148@nixpkgs.nixlore.dev>
+References: <316148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316148/commits/1d5db3589963d8a13c33a2c7a8c90ffee7881d9c
 X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[hid-t150](https://github.com/scarburato/t150_driver) is a Linux kernel driver supporting T150 and TMX Force Feedback wheels.
-
-This package supports wheels that are not supported by `hid-tmff`, which is already in the nixpkgs tree.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/hid-t150/default.nix | 40 +++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix            |  2 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/hid-t150/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316148
-base-commit: 543627341e144d1147948f8b162eae0458e1642f
+diff --git a/pkgs/os-specific/linux/hid-t150/default.nix b/pkgs/os-specific/linux/hid-t150/default.nix
+new file mode 100644
+index 000000000000..27237bafbb01
+--- /dev/null
++++ b/pkgs/os-specific/linux/hid-t150/default.nix
+@@ -0,0 +1,40 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  kernel,
++}:
++
++stdenv.mkDerivation {
++  pname = "hid-t150";
++  #https://github.com/scarburato/t150_driver/blob/165d0601e11576186c9416c40144927549ef804d/install.sh#L3
++  version = "0.8a";
++
++  src = fetchFromGitHub {
++    owner = "scarburato";
++    repo = "t150_driver";
++    rev = "580b79b7b479076ba470fcc21fbd8484f5328546";
++    hash = "sha256-6xqm8500+yMXA/WonMv1JAOS/oIeSNDp9HFuYkEd03U=";
++  };
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  sourceRoot = "source/hid-t150";
++
++  makeFlags = kernel.makeFlags ++ [
++    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++  ];
++
++  installPhase = ''
++    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$(pwd) modules_install $makeFlags
++  '';
++
++  meta = with lib; {
++    description = "A linux kernel driver for Thrustmaster T150 and TMX Force Feedback wheel";
++    homepage = "https://github.com/scarburato/t150_driver";
++    license = licenses.gpl2;
++    maintainers = [ maintainers.dbalan ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 24eadff372f1..f56e7a25ce21 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -589,6 +589,8 @@ in {
+ 
+     hid-ite8291r3 = callPackage ../os-specific/linux/hid-ite8291r3 { };
+ 
++    hid-t150 = callPackage ../os-specific/linux/hid-t150 { };
++
+     hid-tmff2 = callPackage ../os-specific/linux/hid-tmff2 { };
+ 
+     drbd = callPackage ../os-specific/linux/drbd/driver.nix { };

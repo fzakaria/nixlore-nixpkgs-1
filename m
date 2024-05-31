@@ -1,51 +1,117 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pgsrip: init at 0.1.11
-Date: Fri, 31 May 2024 16:39:05 +0000
-Message-ID: <316209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.cleanit: init at 0.4.8
+Date: Fri, 31 May 2024 16:39:06 +0000
+Message-ID: <316209.patch.df91ddb5d377@nixpkgs.nixlore.dev>
+In-Reply-To: <316209@nixpkgs.nixlore.dev>
+References: <316209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316209/commits/df91ddb5d377af38154dbf4db6219d706c2852ab
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- pgsrip: tool to rip PGS subtitles
-- trakit: guess additional information from track titles (dependency)
-- cleanit: command-line tool to clean subtitles (dependency)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cleanit/default.nix        | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cleanit/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316209
-base-commit: a412b23486c7e595455ed4b583f48299d0f50e46
+diff --git a/pkgs/development/python-modules/cleanit/default.nix b/pkgs/development/python-modules/cleanit/default.nix
+new file mode 100644
+index 000000000000..7ce39e3392a5
+--- /dev/null
++++ b/pkgs/development/python-modules/cleanit/default.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++  nix-update-script,
++
++  # build dependencies
++  poetry-core,
++
++  # dependencies
++  appdirs,
++  babelfish,
++  chardet,
++  click,
++  jsonschema,
++  pysrt,
++  pyyaml,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "cleanit";
++  version = "0.4.8";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "ratoaq2";
++    repo = "cleanit";
++    rev = version;
++    hash = "sha256-z1QAWWm+yg/pRCQfPqGbL0EFFT9UwqIkwhmjUuRHyuk=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    appdirs
++    babelfish
++    chardet
++    click
++    jsonschema
++    pysrt
++    pyyaml
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "cleanit" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Command line tool that helps you to keep your subtitles clean";
++    homepage = "https://github.com/ratoaq2/cleanit";
++    changelog = "https://github.com/ratoaq2/cleanit/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ eljamm ];
++    mainProgram = "cleanit";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 27d706ce16a6..2c5cfa21c721 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2125,6 +2125,8 @@ with pkgs;
+ 
+   clevercsv = with python3Packages; toPythonApplication clevercsv;
+ 
++  cleanit = with python3Packages; toPythonApplication cleanit;
++
+   clickgen = with python3Packages; toPythonApplication clickgen;
+ 
+   cloud-init = python3.pkgs.callPackage ../tools/virtualization/cloud-init { inherit systemd; };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 425298993211..938bdfcb72a6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2336,6 +2336,8 @@ self: super: with self; {
+ 
+   clean-fid = callPackage ../development/python-modules/clean-fid { };
+ 
++  cleanit = callPackage ../development/python-modules/cleanit { };
++
+   cleanlab = callPackage ../development/python-modules/cleanlab { };
+ 
+   cleanvision = callPackage ../development/python-modules/cleanvision { };

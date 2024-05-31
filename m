@@ -1,32 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "t0yv0" <t0yv0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.crossandra: init at 2.2.1
-Date: Fri, 31 May 2024 21:37:42 +0000
-Message-ID: <315973.rc1622971997@nixpkgs.nixlore.dev>
-In-Reply-To: <315973.patch.c4b46f7c5445@nixpkgs.nixlore.dev>
-References: <315973@nixpkgs.nixlore.dev> <315973.patch.c4b46f7c5445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi-esc: init 0.9.0
+Date: Fri, 31 May 2024 21:42:17 +0000
+Message-ID: <316044.rc1622974636@nixpkgs.nixlore.dev>
+In-Reply-To: <316044.rc1622419524@nixpkgs.nixlore.dev>
+References: <316044@nixpkgs.nixlore.dev> <316044.rc1622419524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315973#discussion_r1622971997
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316044#discussion_r1622974636
+X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crossandra/default.nix b/pkgs/development/python-modules/crossandra/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/by-name/pu/pulumi-esc/package.nix b/pkgs/by-name/pu/pulumi-esc/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  result,
-> +  mypy
-> +}:
+> +  subPackages = "cmd/esc";
 > +
-> +buildPythonPackage rec {
-> +  pname = "crossandra";
-> +  version = "2.2.1";
-> +  format = "pyproject";
+> +  vendorHash = "sha256-Wcll/UWgCTBd1Bkbdt6kZZ6jgouWkzkFicv3CvX5hw4=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X=github.com/pulumi/esc/cmd/esc/cli/version.Version=${src.rev}"
 
-```suggestion
-  format = "pyproject";
-```
-```suggestion
-  pyproject = true;
-```
+That's great!

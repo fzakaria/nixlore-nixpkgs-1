@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: init at 0.2.4
-Date: Fri, 31 May 2024 20:45:37 +0000
-Message-ID: <316248.rc1622935616@nixpkgs.nixlore.dev>
-In-Reply-To: <316248.patch.1860d7862be0@nixpkgs.nixlore.dev>
-References: <316248@nixpkgs.nixlore.dev> <316248.patch.1860d7862be0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] stargazer: 1.1.0 -> 1.2.1
+Date: Fri, 31 May 2024 20:47:00 +0000
+Message-ID: <316127.r2091689082@nixpkgs.nixlore.dev>
+In-Reply-To: <316127@nixpkgs.nixlore.dev>
+References: <316127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248#discussion_r1622935616
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316127#pullrequestreview-2091689082
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +  '';
-> +  meta = with lib; {
-> +    description = "Full-stack of open-webui. open-webui is a user-friendly WebUI for LLMs (Formerly Ollama WebUI)";
-> +    homepage = "https://github.com/open-webui/open-webui";
-> +    changelog = "https://github.com/open-webui/open-webui/blob/${tusc.version}/CHANGELOG.md";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ shivaraj-bh ];
-> +    mainProgram = pname;
+Approved.
 
-Use explicit string literal.
+Changes are OK, tests are passing and upstream changelog looks good for a backport (project is in a maintenance only mode).
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

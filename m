@@ -1,86 +1,55 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nginxMainline: 1.25.4 -> 1.27.0, nginx: 1.26.0 -> 1.26.1
-Date: Fri, 31 May 2024 09:46:55 +0000
-Message-ID: <316104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginx: 1.26.0 -> 1.26.1
+Date: Fri, 31 May 2024 09:46:56 +0000
+Message-ID: <316104.patch.25e4a15f2ade@nixpkgs.nixlore.dev>
+In-Reply-To: <316104@nixpkgs.nixlore.dev>
+References: <316104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316104/commits/25e4a15f2ade9d8fb33a97603cd99652e6870d42
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Fixes CVE-2024-32760, CVE-2024-31079, CVE-2024-35200 and CVE-2024-34161.
+Note that the `nginxQuic` derivation rely on `nginxMainline`.
 
-https://nginx.org/en/CHANGES-1.26
-https://nginx.org/en/CHANGES
+Changes:
+```
+Changes with nginx 1.26.1                                        29 May 2024
 
-## Things done
+    *) Security: when using HTTP/3, processing of a specially crafted QUIC
+       session might cause a worker process crash, worker process memory
+       disclosure on systems with MTU larger than 4096 bytes, or might have
+       potential other impact (CVE-2024-32760, CVE-2024-31079,
+       CVE-2024-35200, CVE-2024-34161).
+       Thanks to Nils Bars of CISPA.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+    *) Bugfix: reduced memory consumption for long-lived requests if "gzip",
+       "gunzip", "ssi", "sub_filter", or "grpc_pass" directives are used.
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+    *) Bugfix: nginx could not be built by gcc 14 if the --with-atomic
+       option was used.
+       Thanks to Edgar Bonet.
 
-  12 packages built:
+    *) Bugfix: in HTTP/3.
 
-- devpi-client
-- devpi-client.dist
-- devpi-server
-- devpi-server.dist
-- nginx
-- nginx.doc
-- nginxMainline
-- nginxMainline.doc
-- nginxQuic
-- nginxQuic.doc
-- nginxShibboleth
-- nginxShibboleth.doc
-
-Result of `nixpkgs-review pr 316104` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- devpi-client
-- devpi-client.dist
-- devpi-server
-- devpi-server.dist
-- nginx
-- nginx.doc
-- nginxMainline
-- nginxMainline.doc
-- nginxQuic
-- nginxQuic.doc
-- nginxShibboleth
-- nginxShibboleth.doc
-
+```
 ---
+ pkgs/servers/http/nginx/stable.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316104
-base-commit: 49032a79e4487e5bac752f4650c462562b4d5d64
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index cc6a521af662..3a6a049c1206 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix args {
+-  version = "1.26.0";
+-  hash = "sha256-0ubIQ51sbbUBXY6qskcKtSrvhae/NjGCh5l34IQ3BJc=";
++  version = "1.26.1";
++  hash = "sha256-+Rh0aP8usVkmC/1Thnwl/44zRyYjes8ie56HDlPT42s=";
+ }

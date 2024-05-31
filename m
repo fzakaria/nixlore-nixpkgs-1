@@ -1,17 +1,32 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.05]_ocamlPackages.yojson:_?= =?utf-8?q?2.1.2_=E2=86=92_2.2.0?=
-Date: Fri, 31 May 2024 18:01:45 +0000
-Message-ID: <316215.r2091429151@nixpkgs.nixlore.dev>
-In-Reply-To: <316215@nixpkgs.nixlore.dev>
-References: <316215@nixpkgs.nixlore.dev>
+Subject: Re: Spotify failed to start
+Date: Fri, 31 May 2024 18:03:24 +0000
+Message-ID: <316216.c2142741257@nixpkgs.nixlore.dev>
+In-Reply-To: <316216@nixpkgs.nixlore.dev>
+References: <316216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316215#pullrequestreview-2091429151
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316216#issuecomment-2142741257
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I do not see anything indicating a crash. Do you see anything in the
+journal? Could you get a stack trace? What nix-shell are you running it in?
+What desktop environment do you use?
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+On Fri, 31 May 2024, 19:53 Arik Rahman, ***@***.***> wrote:
+
+> Crashes system after starting from terminal, also, spicetify-cli does not
+> work with spotify correctly.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/316216#issuecomment-2142727442>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAFMEY5YEXBL624ABWTEQG3ZFC2LBAVCNFSM6AAAAABITFQZMWVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCNBSG4ZDONBUGI>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>

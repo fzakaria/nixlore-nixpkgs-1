@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{xdis,uncompyle6}: bump to latest to support python 3.12
-Date: Fri, 31 May 2024 11:59:20 +0000
-Message-ID: <299654.c2141902894@nixpkgs.nixlore.dev>
-In-Reply-To: <299654@nixpkgs.nixlore.dev>
-References: <299654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: Fix QTile restart environment
+Date: Fri, 31 May 2024 12:13:11 +0000
+Message-ID: <299843.c2141939139@nixpkgs.nixlore.dev>
+In-Reply-To: <299843@nixpkgs.nixlore.dev>
+References: <299843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299654#issuecomment-2141902894
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299843#issuecomment-2141939139
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what happened, but this doesn't seem to fix `python3Packages.xdis`? https://hydra.nixos.org/job/nixpkgs/trunk/python311Packages.xdis.x86_64-linux
+TL;DR of the problem is that qtile `sys.executable` is set to one coming from `pkgs.qtile` instead of the `finalPackage` (final environment) that has the packages such as qtile-extras.

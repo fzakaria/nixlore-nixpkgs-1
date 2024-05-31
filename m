@@ -1,47 +1,122 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] astromenace: 1.4.1 -> 1.4.2, adopt
-Date: Fri, 31 May 2024 17:21:08 +0000
-Message-ID: <316218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] astromenace: 1.4.1 -> 1.4.2
+Date: Fri, 31 May 2024 17:21:09 +0000
+Message-ID: <316218.patch.a3b22afe4a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <316218@nixpkgs.nixlore.dev>
+References: <316218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316218/commits/a3b22afe4a7a5f56872982416f336d30ebc0ba4f
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/astromenace/default.nix | 81 ++++++++++++++++++++++--------
+ 1 file changed, 59 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316218
-base-commit: 5604a6f2dc8612a3b85b414decc69df45d09be7c
+diff --git a/pkgs/games/astromenace/default.nix b/pkgs/games/astromenace/default.nix
+index f50739d114a0..1967cf06351c 100644
+--- a/pkgs/games/astromenace/default.nix
++++ b/pkgs/games/astromenace/default.nix
+@@ -1,33 +1,70 @@
+-{ fetchurl, lib, stdenv, cmake, xorg, libGLU, libGL, SDL, openal, fontconfig, freealut, freetype, libogg, libvorbis, runtimeShell }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, ninja
++, makeWrapper
++, xorg
++, libGLU
++, libGL
++, SDL2
++, openal
++, fontconfig
++, freealut
++, freetype
++, libogg
++, libvorbis
++, runtimeShell
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "astromenace";
+-  version = "1.4.1";
++  version = "1.4.2";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/openastromenace/astromenace-src-${version}.tar.bz2";
+-    sha256 = "1rkz6lwjcd5mwv72kf07ghvx6z46kf3xs250mjbmnmjpn7r5sxwv";
++  src = fetchFromGitHub {
++    owner = "viewizard";
++    repo = "astromenace";
++    rev = "v${version}";
++    hash = "sha256-VFFFYHsBxkURHqOBeuRuIxRKsy8baw2izOZ/qXUkiW8=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ xorg.libICE xorg.libX11 xorg.libXinerama libGLU libGL SDL openal fontconfig freealut freetype libogg libvorbis ];
++  patches = [
++    (fetchpatch {
++      url = "https://src.fedoraproject.org/rpms/astromenace/raw/5e6bc02d115a53007dc47ef8223d8eaa25607588/f/astromenace-gcc13.patch";
++      hash = "sha256-pkmTVR86vS+KCICxAp+d7upNWVnSNxwdKmxnbtqIvgU=";
++    })
++  ];
+ 
+-  postBuild = ''
+-    ./AstroMenace --pack --rawdata=../RAW_VFS_DATA
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
++  nativeBuildInputs = [
++    cmake
++    ninja
++    makeWrapper
++  ];
+ 
+-    cp AstroMenace $out
+-    cp gamedata.vfs $out
++  buildInputs = [
++    xorg.libICE
++    xorg.libX11
++    xorg.libXinerama
++    libGLU
++    libGL
++    SDL2
++    openal
++    fontconfig
++    freealut
++    freetype
++    libogg
++    libvorbis
++  ];
+ 
+-    cat > $out/bin/AstroMenace << EOF
+-    #!${runtimeShell}
+-    $out/AstroMenace --dir=$out
+-    EOF
+-
+-    chmod 755 $out/bin/AstroMenace
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/astromenace
++    install -Dm644 gamedata.vfs $out/share/astromenace/gamedata.vfs
++    install -Dm755 astromenace $out/bin/astromenace
++    wrapProgram $out/bin/astromenace \
++      --add-flags "--dir=$out/share/astromenace"
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+@@ -35,6 +72,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.viewizard.com/";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    mainProgram = "AstroMenace";
++    mainProgram = "astromenace";
+   };
+ }

@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: 2.18 -> 2.22
-Date: Fri, 31 May 2024 09:08:36 +0000
-Message-ID: <315262.c2141558655@nixpkgs.nixlore.dev>
-In-Reply-To: <315262@nixpkgs.nixlore.dev>
-References: <315262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway-contrib.grimshot: 0-unstable-2024-01-20 -> 0-unstable-2024-03-19
+Date: Fri, 31 May 2024 09:21:40 +0000
+Message-ID: <315364.r2090292270@nixpkgs.nixlore.dev>
+In-Reply-To: <315364@nixpkgs.nixlore.dev>
+References: <315364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315262#issuecomment-2141558655
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315364#pullrequestreview-2090292270
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kanashimia I also fixed you `nix edit` issue: https://github.com/NixOS/nix/pull/10814
+Approved.
+
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>

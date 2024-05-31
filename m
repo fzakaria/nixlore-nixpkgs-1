@@ -1,40 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.stringly: drop checkPhase
-Date: Fri, 31 May 2024 10:56:29 +0000
-Message-ID: <316126.patch.51a31a6f4039@nixpkgs.nixlore.dev>
-In-Reply-To: <316126@nixpkgs.nixlore.dev>
-References: <316126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] stargazer: 1.1.0 -> 1.2.1
+Date: Fri, 31 May 2024 10:57:40 +0000
+Message-ID: <316127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316126/commits/51a31a6f4039e0195317d085b969d7e0e6ff3366
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316127
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stringly/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #314618.
 
-diff --git a/pkgs/development/python-modules/stringly/default.nix b/pkgs/development/python-modules/stringly/default.nix
-index 7d830ff2f839..c7637bb082c7 100644
---- a/pkgs/development/python-modules/stringly/default.nix
-+++ b/pkgs/development/python-modules/stringly/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  python,
-   buildPythonPackage,
-   fetchPypi,
-   typing-extensions,
-@@ -20,10 +19,6 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ typing-extensions ];
- 
--  checkPhase = ''
--    ${python.interpreter} -m unittest
--  '';
--
-   meta = with lib; {
-     description = "Stringly: Human Readable Object Serialization";
-     homepage = "https://github.com/evalf/stringly";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316127
+base-commit: cb34de1dcb563709d4ef51a7a4e49c25bee27906

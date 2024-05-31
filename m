@@ -1,49 +1,32 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.wasserstein: fix build on aarch64-linux
-Date: Fri, 31 May 2024 11:13:13 +0000
-Message-ID: <316131.patch.ab79492899c0@nixpkgs.nixlore.dev>
-In-Reply-To: <316131@nixpkgs.nixlore.dev>
-References: <316131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] melpaBuild: improve UX
+Date: Fri, 31 May 2024 11:13:44 +0000
+Message-ID: <316107.rc1622268600@nixpkgs.nixlore.dev>
+In-Reply-To: <316107.patch.7f5aedecb5e7@nixpkgs.nixlore.dev>
+References: <316107@nixpkgs.nixlore.dev> <316107.patch.7f5aedecb5e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316131/commits/ab79492899c0a76a9c2eed79a6a216cceeeee0d4
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316107#discussion_r1622268600
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/wasserstein/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
+> @@ -35,25 +35,31 @@ in
+> [...]
+> +    the build process.
+> +  */
+> +, commit ? (args.src.rev or "unknown")
+> +  /*
+> +    recipe: Optional MELPA recipe.  Default: a minimal but not accurate recipe
+> +    You need to provide your own recipe if you want to set :file.
+> +  */
+> +, recipe ? (writeText "${pname}-recipe" ''(${ename} :fetcher git :url "")'')
 
-diff --git a/pkgs/development/python-modules/wasserstein/default.nix b/pkgs/development/python-modules/wasserstein/default.nix
-index c4534dcdf5d0..c9a9495b42ef 100644
---- a/pkgs/development/python-modules/wasserstein/default.nix
-+++ b/pkgs/development/python-modules/wasserstein/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   numpy,
-   llvmPackages,
-   wurlitzer,
-@@ -16,10 +17,17 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pkomiske";
-     repo = "Wasserstein";
--    rev = "89c2d6279a7e0aa3b56bcc8fb7b6009420f2563e"; # https://github.com/pkomiske/Wasserstein/issues/1
-+    rev = "v${version}";
-     hash = "sha256-s9en6XwvO/WPsF7/+SEmGePHZQgl7zLgu5sEn4nD9YE=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/thaler-lab/Wasserstein/commit/8667d59dfdf89eabf01f3ae93b23a30a27c21c58.patch";
-+      hash = "sha256-jp5updB3E1MYgLhBJwmBMTwBiFXtABMwTxt0G6xhoyA=";
-+    })
-+  ];
-+
-   buildInputs = [ llvmPackages.openmp ];
-   propagatedBuildInputs = [
-     numpy
+Well, I understand this is not accurate, but there are other fetchers too. 
+The recipe description is a bit free-form:
+
+https://github.com/melpa/melpa?tab=readme-ov-file#recipe-format
+
+(I am cogitating something like a `writeMelpaRecipe` function that converts an input set to the format above.)

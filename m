@@ -1,59 +1,97 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: Add support for FreeBSD
-Date: Fri, 31 May 2024 21:19:08 +0000
-Message-ID: <316257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: Add support for FreeBSD
+Date: Fri, 31 May 2024 21:19:09 +0000
+Message-ID: <316257.patch.8135af13f11e@nixpkgs.nixlore.dev>
+In-Reply-To: <316257@nixpkgs.nixlore.dev>
+References: <316257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316257/commits/8135af13f11ecdd7d9e623ff83c7a6cf69c21df3
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add x86_64-unknown-freebsd to the list of rust platforms and adjust the requisite inputs. It works!
-
-This has some prerequisites if you actually want to test it out:
-
-- https://github.com/NixOS/nixpkgs/pull/316253
-- https://github.com/NixOS/nixpkgs/pull/316249
-- https://github.com/NixOS/nixpkgs/pull/315176
-- https://github.com/NixOS/nixpkgs/pull/311795 if you're trying to build on native FreeBSD instead of cross
-
-This targets staging because https://github.com/NixOS/nixpkgs/pull/309580 doesn't seem to have made it to master yet.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/rust/1_78.nix        |  1 +
+ pkgs/development/compilers/rust/binary.nix      |  5 +++--
+ pkgs/development/compilers/rust/print-hashes.sh |  1 +
+ pkgs/development/compilers/rust/rustc.nix       | 10 +++++++++-
+ 4 files changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316257
-base-commit: ab3905357ef35c4fb211d8d3d2903280eb6f2ccb
+diff --git a/pkgs/development/compilers/rust/1_78.nix b/pkgs/development/compilers/rust/1_78.nix
+index 3ce368e8d99f..d81e964fb745 100644
+--- a/pkgs/development/compilers/rust/1_78.nix
++++ b/pkgs/development/compilers/rust/1_78.nix
+@@ -49,6 +49,7 @@ import ./default.nix {
+     aarch64-apple-darwin = "415bb2bc198feb0f2d8329e33c57d0890bbd57977d1ae48b17f6c7e1f632eaa7";
+     powerpc64le-unknown-linux-gnu = "79582acb339bd2d79fef095b977049049ffa04616011f1af1793fb8e98194b19";
+     riscv64gc-unknown-linux-gnu = "300fe4861e2d1f6e4c4f5e36ae7997beca8a979343a7f661237ab78a37a54648";
++    x86_64-unknown-freebsd = "72f49040fc2ed4492cddfaef3b4a9cb28d008f9f5ce5cac50802a5fca910f58c";
+   };
+ 
+   selectRustPackage = pkgs: pkgs.rust_1_78;
+diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+index c546e278e7fa..80959d98fd7d 100644
+--- a/pkgs/development/compilers/rust/binary.nix
++++ b/pkgs/development/compilers/rust/binary.nix
+@@ -35,7 +35,8 @@ rec {
+ 
+     nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
+     buildInputs = [ bash ]
+-      ++ lib.optionals (!stdenv.isDarwin) [ gcc.cc.lib zlib ]
++      ++ lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) gcc.cc.lib
++      ++ lib.optional (!stdenv.isDarwin) zlib
+       ++ lib.optional stdenv.isDarwin Security;
+ 
+     postPatch = ''
+@@ -81,7 +82,7 @@ rec {
+     nativeBuildInputs = [ makeWrapper ]
+       ++ lib.optional (!stdenv.isDarwin) autoPatchelfHook;
+     buildInputs = [ bash ]
+-      ++ lib.optional (!stdenv.isDarwin) gcc.cc.lib
++      ++ lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) gcc.cc.lib
+       ++ lib.optional stdenv.isDarwin Security;
+ 
+     postPatch = ''
+diff --git a/pkgs/development/compilers/rust/print-hashes.sh b/pkgs/development/compilers/rust/print-hashes.sh
+index ebf8d900bb3b..54c15406df67 100755
+--- a/pkgs/development/compilers/rust/print-hashes.sh
++++ b/pkgs/development/compilers/rust/print-hashes.sh
+@@ -19,6 +19,7 @@ PLATFORMS=(
+   aarch64-apple-darwin
+   powerpc64le-unknown-linux-gnu
+   riscv64gc-unknown-linux-gnu
++  x86_64-unknown-freebsd
+ )
+ BASEURL=https://static.rust-lang.org/dist
+ VERSION=${1:-}
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 254732ed2603..82a8e09c84af 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -58,8 +58,11 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+   NIX_LDFLAGS = toString (
+        # when linking stage1 libstd: cc: undefined reference to `__cxa_begin_catch'
+-       optional (stdenv.isLinux && !withBundledLLVM) "--push-state --as-needed -lstdc++ --pop-state"
++       # This doesn't apply to cross-building for FreeBSD because the host
++       # uses libstdc++, but the target (used for building std) uses libc++
++       optional (stdenv.isLinux && !withBundledLLVM && !stdenv.targetPlatform.isFreeBSD) "--push-state --as-needed -lstdc++ --pop-state"
+     ++ optional (stdenv.isDarwin && !withBundledLLVM) "-lc++ -lc++abi"
++    ++ optional stdenv.isFreeBSD "-rpath ${llvmPackages.libunwind}/lib"
+     ++ optional stdenv.isDarwin "-rpath ${llvmSharedForHost}/lib");
+ 
+   # Increase codegen units to introduce parallelism within the compiler.
+@@ -214,6 +217,11 @@ in stdenv.mkDerivation (finalAttrs: {
+     [source.vendored-sources]
+     directory = "vendor"
+     EOF
++  '' + lib.optionalString (stdenv.isFreeBSD) ''
++    # lzma-sys bundles an old version of xz that doesn't build
++    # on modern FreeBSD, use the system one instead
++    substituteInPlace src/bootstrap/src/core/build_steps/tool.rs \
++        --replace 'cargo.env("LZMA_API_STATIC", "1");' ' '
+   '';
+ 
+   # rustc unfortunately needs cmake to compile llvm-rt but doesn't

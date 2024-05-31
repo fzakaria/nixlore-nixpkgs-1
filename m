@@ -1,47 +1,89 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.lens-sop: fix build
-Date: Fri, 31 May 2024 22:50:11 +0000
-Message-ID: <316278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.lens-sop: fix build
+Date: Fri, 31 May 2024 22:50:12 +0000
+Message-ID: <316278.patch.a40824f76174@nixpkgs.nixlore.dev>
+In-Reply-To: <316278@nixpkgs.nixlore.dev>
+References: <316278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316278/commits/a40824f7617404afefc22654f0b6057c944c6f38
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix         | 12 ------------
+ .../configuration-hackage2nix/broken.yaml            |  1 -
+ .../configuration-hackage2nix/transitive-broken.yaml |  1 -
+ .../development/haskell-modules/hackage-packages.nix |  3 ---
+ 4 files changed, 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316278
-base-commit: fc1e8093b56f24cf5323bdd626b9583bfaa3e2b1
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 552e5309cdb6..9abf34c0ecfd 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2633,18 +2633,6 @@ self: super: {
+   # https://github.com/ngless-toolkit/ngless/issues/152
+   NGLess = dontCheck super.NGLess;
+ 
+-  # Raise version bounds: https://github.com/well-typed/lens-sop/pull/4
+-  lens-sop = appendPatches [
+-    (fetchpatch {
+-      url = "https://github.com/well-typed/lens-sop/commit/d8657f27c12191a7c0a91701c0fcd9a590e0090e.patch";
+-      sha256 = "sha256-9ODfbOb6Bs3EVTY9b7cUvkNmqzzZPWUmgmlAneaN3Tw=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/well-typed/lens-sop/commit/b7ecffdeb836d19373871659e2f8cd24da6f7312.patch";
+-      sha256 = "sha256-hDUQ2fW9Qyom65YvtW9bsbz7XtueRmdsAbAB42D+gu4=";
+-    })
+-  ] super.lens-sop;
+-
+   # Raise version bounds: https://github.com/kosmikus/records-sop/pull/15
+   records-sop = appendPatch (fetchpatch {
+     url = "https://github.com/kosmikus/records-sop/commit/fb149f453a816ff14d0cb20b3ea56b80ff49d9f1.patch";
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index d97a98caf77f..08ce44f52944 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3437,7 +3437,6 @@ broken-packages:
+   - lens-process # failure in job https://hydra.nixos.org/build/233242948 at 2023-09-02
+   - lensref # failure in job https://hydra.nixos.org/build/233205479 at 2023-09-02
+   - lens-simple # failure in job https://hydra.nixos.org/build/233245452 at 2023-09-02
+-  - lens-sop # failure in job https://hydra.nixos.org/build/259961739 at 2024-05-19
+   - lens-tell # failure in job https://hydra.nixos.org/build/233234619 at 2023-09-02
+   - lens-text-encoding # failure in job https://hydra.nixos.org/build/233222713 at 2023-09-02
+   - lens-th-rewrite # failure in job https://hydra.nixos.org/build/233201025 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index b048efbfb545..6848451f3aca 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -2424,7 +2424,6 @@ dont-distribute-packages:
+  - json-query
+  - json-rpc-client
+  - json-schema
+- - json-sop
+  - json-spec-elm
+  - json-spec-elm-servant
+  - json-spec-openapi
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 7496c31cd560..1ee2b05d8eb9 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -179459,7 +179459,6 @@ self: {
+        ];
+        description = "Generics JSON (de)serialization using generics-sop";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "json-spec" = callPackage
+@@ -189080,8 +189079,6 @@ self: {
+        ];
+        description = "Computing lenses generically using generics-sop";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "lens-tell" = callPackage

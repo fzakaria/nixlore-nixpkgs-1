@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 7.5.2 -> 7.5.3
-Date: Fri, 31 May 2024 15:15:43 +0000
-Message-ID: <315493.merged.1717168543@nixpkgs.nixlore.dev>
-In-Reply-To: <315493@nixpkgs.nixlore.dev>
-References: <315493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] lix: build in release mode with link time optimizations
+Date: Fri, 31 May 2024 16:01:59 +0000
+Message-ID: <315542.merged.1717171319@nixpkgs.nixlore.dev>
+In-Reply-To: <315542@nixpkgs.nixlore.dev>
+References: <315542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315542
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c9a161f4a225ffe09d67ab0423c57a7c5a5928f.
+Merged into release-24.05 as 16a3c1d60daa83096256469f58b2718837ffb269.

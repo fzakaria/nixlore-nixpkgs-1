@@ -1,48 +1,38 @@
-From: "andreasmk2" <andreasmk2@users.noreply.github.com>
+From: "Andreas Bakurov" <andreasmk2@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepassxc: 2.7.7 -> 2.7.8
-Date: Fri, 31 May 2024 23:43:57 +0000
-Message-ID: <316287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepassxc: 2.7.7 -> 2.7.8
+Date: Fri, 31 May 2024 23:43:58 +0000
+Message-ID: <316287.patch.896652343b1d@nixpkgs.nixlore.dev>
+In-Reply-To: <316287@nixpkgs.nixlore.dev>
+References: <316287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316287/commits/896652343b1de3fb09f4f10147a875d3624ab9cd
 X-GitHub-Login: andreasmk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/keepassxreboot/keepassxc/blob/2.7.8/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/keepassxc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316287
-base-commit: 57610d2f8f0937f39dbd72251e9614b1561942d8
+diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
+index e8804f600946..081bb5da6bb6 100644
+--- a/pkgs/applications/misc/keepassxc/default.nix
++++ b/pkgs/applications/misc/keepassxc/default.nix
+@@ -41,13 +41,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "keepassxc";
+-  version = "2.7.7";
++  version = "2.7.8";
+ 
+   src = fetchFromGitHub {
+     owner = "keepassxreboot";
+     repo = "keepassxc";
+     rev = version;
+-    hash = "sha256-HjDzb1H3eMSraKbfHgg9S+w4TXNt40lQkDz+EChb5Ks=";
++    hash = "sha256-Gb5/CPhn/phVVvz9BFv7rb12n/P3rPNl5r2gA+E5b0o=";
+   };
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (toString [

@@ -1,27 +1,15 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.7.6 -> 2.8.4
-Date: Fri, 31 May 2024 18:55:10 +0000
-Message-ID: <316076.rc1622839816@nixpkgs.nixlore.dev>
-In-Reply-To: <316076.rc1622809766@nixpkgs.nixlore.dev>
-References: <316076@nixpkgs.nixlore.dev> <316076.rc1622809766@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-word:_3.1_=E2=86=92_3.2;_2?= =?utf-8?q?.3_=E2=86=92_2.4?=
+Date: Fri, 31 May 2024 18:55:20 +0000
+Message-ID: <316164.merged.1717181720@nixpkgs.nixlore.dev>
+In-Reply-To: <316164@nixpkgs.nixlore.dev>
+References: <316164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316076#discussion_r1622839816
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316164
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
-> @@ -24,39 +25,42 @@ buildGoModule {
-> [...]
->    subPackages = [ "cmd/caddy" ];
->  
->    ldflags = [
-> -    "-s" "-w"
-> +    "-s"
-> +    "-w"
->      "-X github.com/caddyserver/caddy/v2.CustomVersion=${version}"
->    ];
-
-Done, thank you! I undid the `nixfmt-rfc-style` conversion and added the `nobadger` tag.
+Merged into master as 81537e065694b33b0e28632cd105e0d6c576d50b.

@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Fri, 31 May 2024 16:31:56 +0000
-Message-ID: <294504.c2142611640@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2024 16:50:30 +0000
+Message-ID: <294504.c2142639011@nixpkgs.nixlore.dev>
 In-Reply-To: <294504@nixpkgs.nixlore.dev>
 References: <294504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2142611640
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2142639011
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 
+> > Regarding the Darwin build failures: have you tried building your changes with #307880 as base?
+> 
+> I have not, because I don't have access to a darwin machine. So I'd need help from someone who has.
 
-> Not aware of any policy. Given how painful the postgresql 15 fallout was right before 23.11 I want to see this a few months before a new NixOS release will be cut (as in, now may be a good time for instance).
-
-I don't know about that fallout. Was this about server-side, i.e. upgrading of clusters or so - or was this about updating all packages in nixpkgs depending on libpq?
+@wolfgangwalther Two weeks late, I know, but if you tag me I'll test builds on Darwin, and we can chat if you need more than that.

@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: 7.8.0 -> 7.9.0
-Date: Fri, 31 May 2024 15:35:30 +0000
-Message-ID: <312904.r2091145233@nixpkgs.nixlore.dev>
-In-Reply-To: <312904@nixpkgs.nixlore.dev>
-References: <312904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninja: add `--verbose` to build flags
+Date: Fri, 31 May 2024 17:02:37 +0000
+Message-ID: <312954.c2142655082@nixpkgs.nixlore.dev>
+In-Reply-To: <312954@nixpkgs.nixlore.dev>
+References: <312954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312904#pullrequestreview-2091145233
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312954#issuecomment-2142655082
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Hi @JohnRTitor, I saw you doing some changes to Ninja recently, would you be able to help with reviewing this?

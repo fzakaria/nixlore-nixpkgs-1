@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml-f: fix build on aarch64-linux
+Subject: [PATCH 0/1] [Backport release-24.05] toml-f: fix build on aarch64-linux
 Date: Fri, 31 May 2024 14:18:03 +0000
-Message-ID: <316120.c2142321798@nixpkgs.nixlore.dev>
-In-Reply-To: <316120@nixpkgs.nixlore.dev>
-References: <316120@nixpkgs.nixlore.dev>
+Message-ID: <316169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316120#issuecomment-2142321798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316169
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #316169
+Bot-based backport to `release-24.05`, triggered by a label in #316120.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316169
+base-commit: c8cd15fcb9e89f4c2ecff8cd628098e39f7162d1

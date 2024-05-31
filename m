@@ -1,40 +1,25 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.astropy-helpers: disable
-Date: Fri, 31 May 2024 12:05:40 +0000
-Message-ID: <316143.patch.054d6e247fda@nixpkgs.nixlore.dev>
-In-Reply-To: <316143@nixpkgs.nixlore.dev>
-References: <316143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia.withPackages: fix compatibility with new git security features
+Date: Fri, 31 May 2024 12:07:39 +0000
+Message-ID: <316084.rc1622329644@nixpkgs.nixlore.dev>
+In-Reply-To: <316084.patch.4ebab7e86d60@nixpkgs.nixlore.dev>
+References: <316084@nixpkgs.nixlore.dev> <316084.patch.4ebab7e86d60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316143/commits/054d6e247fda64d25da8023d078f4df51a06d10f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316084#discussion_r1622329644
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/astropy-helpers/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/julia-modules/depot.nix b/pkgs/development/julia-modules/depot.nix
+> @@ -52,7 +52,10 @@ runCommand "julia-depot" {
+>    # for finding the extra packages we need to add
+>    python ${./python}/find_package_implications.py "${closureYaml}" '${lib.generators.toJSON {} packageImplications}' extra_package_names.txt
+>  
+> -  # git config --global --add safe.directory '/nix'
+> +  # Work around new git security features added in git 2.44.1
+> +  # See https://github.com/NixOS/nixpkgs/issues/315890
+> +  git config --global --add safe.directory '*'
 
-diff --git a/pkgs/development/python-modules/astropy-helpers/default.nix b/pkgs/development/python-modules/astropy-helpers/default.nix
-index 6588d88009dc..c803ac0449c3 100644
---- a/pkgs/development/python-modules/astropy-helpers/default.nix
-+++ b/pkgs/development/python-modules/astropy-helpers/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchPypi,
-   isPy3k,
-+  pythonAtLeast,
- }:
- 
- buildPythonPackage rec {
-@@ -10,7 +11,8 @@ buildPythonPackage rec {
-   version = "4.0.1";
-   format = "setuptools";
- 
--  disabled = !isPy3k;
-+  # ModuleNotFoundError: No module named 'imp'
-+  disabled = !isPy3k || pythonAtLeast "3.12";
- 
-   doCheck = false; # tests requires sphinx-astropy
- 
+Any way we can simply restrict this to dirs in `/nix/store`?

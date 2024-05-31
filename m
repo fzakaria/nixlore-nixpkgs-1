@@ -1,118 +1,58 @@
-From: "Klaus T. Aehlig" <aehlig@linta.de>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] justbuild: 1.2.4 -> 1.3.1
-Date: Fri, 31 May 2024 18:36:17 +0000
-Message-ID: <316224.patch.258c4925a50a@nixpkgs.nixlore.dev>
-In-Reply-To: <316224@nixpkgs.nixlore.dev>
-References: <316224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove the revCount attribute from the generated flake registry
+Date: Fri, 31 May 2024 18:36:59 +0000
+Message-ID: <316225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316224/commits/258c4925a50a64a4c43cd7de661520ef6b8a42ed
-X-GitHub-Login: aehlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316225
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also
-- include just-deduplicate-repos to the installed binaries
-- during the build of just-mr reuse the local build root of
-  the build of just, in order to avoid building the code shared
-  between just and just-mr twice
----
- pkgs/by-name/ju/justbuild/package.nix | 24 +++++++++---------------
- 1 file changed, 9 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
-index 550aa3349735..192cf23f2089 100644
---- a/pkgs/by-name/ju/justbuild/package.nix
-+++ b/pkgs/by-name/ju/justbuild/package.nix
-@@ -11,7 +11,7 @@
-   openssl,
- 
-   pkg-config,
--  protobuf_24,
-+  protobuf_25,
-   grpc,
-   pandoc,
-   python3,
-@@ -19,6 +19,7 @@
-   wget,
-   lib,
-   jq,
-+  coreutils,
- 
-   curl,
-   libarchive,
-@@ -27,13 +28,13 @@ let stdenv = gccStdenv;
- in
- stdenv.mkDerivation rec {
-   pname = "justbuild";
--  version = "1.2.4";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "just-buildsystem";
-     repo = "justbuild";
-     rev = "v${version}";
--    sha256 = "sha256-+ZQuMWqZyK7x/tPSi2ldSOpAexpX6ku4ikk/V8m6Ksg=";
-+    sha256 = "sha256-kv7HpDEYZml5uk06s8Cxt5rEpxaJBz9s+or6Od1q4Io=";
-   };
- 
-   bazelapi = fetchurl {
-@@ -54,6 +55,7 @@ stdenv.mkDerivation rec {
-       python3
-       unzip
-       wget
-+      coreutils
- 
-       # Dependencies of just
-       cli11
-@@ -75,21 +77,14 @@ stdenv.mkDerivation rec {
-     grpc
-     libgit2
-     openssl
--    # Using protobuf 24 because the current version of grpc is build using
--    # protobuf 24 and therefore the older protobuf version causes errors
--    # during build.
--    # Upstream currently uses protobuf 23 for bundled builds
--    # For future updates: The currently used version can be found in the file
--    # etc/repos.json: https://github.com/just-buildsystem/justbuild/blob/master/etc/repos.json
--    # under the key .repositories.protobuf
--    protobuf_24
-+    protobuf_25
-     python3
-   ];
- 
-   postPatch = ''
-     sed -ie 's|\./bin/just-mr.py|${python3}/bin/python3 ./bin/just-mr.py|' bin/bootstrap.py
-     sed -ie 's|#!/usr/bin/env python3|#!${python3}/bin/python3|' bin/parallel-bootstrap-traverser.py
--    jq '.repositories.protobuf.pkg_bootstrap.local_path = "${protobuf_24}"' etc/repos.json > etc/repos.json.patched
-+    jq '.repositories.protobuf.pkg_bootstrap.local_path = "${protobuf_25}"' etc/repos.json > etc/repos.json.patched
-     mv etc/repos.json.patched etc/repos.json
-     jq '.repositories.com_github_grpc_grpc.pkg_bootstrap.local_path = "${grpc}"' etc/repos.json > etc/repos.json.patched
-     mv etc/repos.json.patched etc/repos.json
-@@ -133,7 +128,6 @@ stdenv.mkDerivation rec {
-     __EOF__
-     export PKG_CONFIG_PATH=`pwd`/.pkgconfig''${PKG_CONFIG_PATH:+:}$PKG_CONFIG_PATH
- 
--
-     # Bootstrap just
-     export PACKAGE=YES
-     export NON_LOCAL_DEPS='[ "google_apis", "bazel_remote_apis" ]'
-@@ -143,8 +137,7 @@ stdenv.mkDerivation rec {
-     python3 ./bin/bootstrap.py `pwd` ../build "`pwd`/.distfiles"
- 
-     # Build compiled just-mr
--    mkdir ../build-root
--    ../build/out/bin/just install 'installed just-mr' -c ../build/build-conf.json -C ../build/repo-conf.json --output-dir ../build/out --local-build-root ../build-root
-+    ../build/out/bin/just install 'installed just-mr' -c ../build/build-conf.json -C ../build/repo-conf.json --output-dir ../build/out --local-build-root ../build/.just
- 
-     # convert man pages from Markdown to man
-     find "./share/man" -name "*.md" -exec sh -c '${pandoc}/bin/pandoc --standalone --to man -o "''${0%.md}" "''${0}"' {} \;
-@@ -160,6 +153,7 @@ stdenv.mkDerivation rec {
-     install -m 755 -Dt "$out/bin" "../build/out/bin/just"
-     install -m 755 -Dt "$out/bin" "../build/out/bin/just-mr"
-     install -m 755 -DT "bin/just-import-git.py" "$out/bin/just-import-git"
-+    install -m 755 -DT "bin/just-deduplicate-repos.py" "$out/bin/just-deduplicate-repos"
- 
-     mkdir -p "$out/share/bash-completion/completions"
-     install -m 0644 ./share/just_complete.bash "$out/share/bash-completion/completions/just"
+The revCount attribute is only present when the flake is an actual git
+repo and not when using a flake reference with an input scheme for a git
+forge that downloads tarballs instead (like github: or sourcehut:).
+Because of this, the hash of the nixos config changes depending on
+whether the config was built from a local git clone or from a flake ref
+using one of those input schemes.
+This leads to confusion (I lost quite some time figuring out what
+happened here) and unnecessary rebuilds.
+To my knowledge, there is no immediate benefit to including revCount in
+the flake registry entry.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316225
+base-commit: 342ac0a9895ef24ab2725d829da96670abae2f09

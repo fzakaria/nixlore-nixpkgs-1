@@ -1,41 +1,54 @@
 From: "Dawid Dziurla" <dawidd0811@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/systemd-user: add generators option
-Date: Fri, 31 May 2024 14:17:13 +0000
-Message-ID: <316168.patch.156757eaf71e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/systemd: link user-generators
+Date: Fri, 31 May 2024 14:17:14 +0000
+Message-ID: <316168.patch.25ad0cdbfcd2@nixpkgs.nixlore.dev>
 In-Reply-To: <316168@nixpkgs.nixlore.dev>
 References: <316168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316168/commits/156757eaf71ea812ed4e0743b8dfe6f322656603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316168/commits/25ad0cdbfcd2e3d0c62a77cf78a2c2067ac7831b
 X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd/user.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ nixos/modules/system/boot/systemd.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/user.nix b/nixos/modules/system/boot/systemd/user.nix
-index 2685cf7e283a..53fca631678c 100644
---- a/nixos/modules/system/boot/systemd/user.nix
-+++ b/nixos/modules/system/boot/systemd/user.nix
-@@ -144,6 +144,18 @@ in {
-       };
-     };
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index c82924763d5e..f93f3f83594f 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -503,8 +503,8 @@ in
+     environment.systemPackages = [ cfg.package ];
  
-+    systemd.user.generators = mkOption {
-+      type = types.attrsOf types.path;
-+      default = {};
-+      example = { systemd-gpt-auto-generator = "/dev/null"; };
-+      description = ''
-+        Definition of systemd generators; see {manpage}`systemd.generator(5)`.
-+
-+        For each `NAME = VALUE` pair of the attrSet, a link is generated from
-+        `/etc/systemd/user-generators/NAME` to `VALUE`.
-+      '';
-+    };
-+
-     systemd.additionalUpstreamUserUnits = mkOption {
-       default = [];
-       type = types.listOf types.str;
+     environment.etc = let
+-      # generate contents for /etc/systemd/system-${type} from attrset of links and packages
+-      hooks = type: links: pkgs.runCommand "system-${type}" {
++      # generate contents for /etc/systemd/${scope}-${type} from attrset of links and packages
++      hooks = scope: type: links: pkgs.runCommand "${scope}-${type}" {
+           preferLocalBuild = true;
+           packages = cfg.packages;
+       } ''
+@@ -512,7 +512,7 @@ in
+         mkdir -p $out
+         for package in $packages
+         do
+-          for hook in $package/lib/systemd/system-${type}/*
++          for hook in $package/lib/systemd/${scope}-${type}/*
+           do
+             ln -s $hook $out/
+           done
+@@ -562,8 +562,9 @@ in
+         ${cfg.sleep.extraConfig}
+       '';
+ 
+-      "systemd/system-generators" = { source = hooks "generators" cfg.generators; };
+-      "systemd/system-shutdown" = { source = hooks "shutdown" cfg.shutdown; };
++      "systemd/user-generators" = { source = hooks "user" "generators" cfg.user.generators; };
++      "systemd/system-generators" = { source = hooks "system" "generators" cfg.generators; };
++      "systemd/system-shutdown" = { source = hooks "system" "shutdown" cfg.shutdown; };
+     });
+ 
+     services.dbus.enable = true;

@@ -1,53 +1,65 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "0x61nas" <anas.elgarhy.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] otree: init at 0.2.0
-Date: Fri, 31 May 2024 21:06:48 +0000
-Message-ID: <316252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] otree: init at 0.2.0
+Date: Fri, 31 May 2024 21:06:49 +0000
+Message-ID: <316252.patch.a4d30f6b0b5b@nixpkgs.nixlore.dev>
+In-Reply-To: <316252@nixpkgs.nixlore.dev>
+References: <316252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316252/commits/a4d30f6b0b5bbe304b56788065108a9ff30bb6e3
 X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-addition [otree](https://github.com/fioncat/otree) package, which is a command line tool to view objects (json/yaml/toml) in TUI tree widget
-
-### try the package
-```sh
-nix run github:anas-contribs/nixpkgs/by-name/otree#otree
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Alexis Hildebrandt <afh@surryhill.net>
 ---
+ pkgs/by-name/ot/otree/package.nix | 39 +++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/ot/otree/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316252
-base-commit: 34d5c401425a61bcdbb2e41844cd244ddc3a8214
+diff --git a/pkgs/by-name/ot/otree/package.nix b/pkgs/by-name/ot/otree/package.nix
+new file mode 100644
+index 000000000000..2a8340977c3a
+--- /dev/null
++++ b/pkgs/by-name/ot/otree/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "otree";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "fioncat";
++    repo = "otree";
++    rev = "v${version}";
++    hash = "sha256-M6xmz7aK+NNZUDN8NJCUEODwotJ9VeY3bsueFpwjjjs=";
++  };
++
++  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.IOKit;
++
++  cargoLock = {
++    lockFile = src + "/Cargo.lock";
++    outputHashes = {
++      "tui-tree-widget-0.20.0" = "sha256-/uLp63J4FoMT1rMC9cv49JAX3SuPvFWPtvdS8pspsck=";
++    };
++  };
++
++  doCheck = false; # there are no tests
++
++  meta = {
++    description = "Command line tool to view objects (json/yaml/toml) in TUI tree widget";
++    homepage = "https://github.com/fioncat/otree";
++    changelog = "https://github.com/fioncat/otree/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    mainProgram = "otree";
++    maintainers = with lib.maintainers; [ anas ];
++    platforms = with lib.platforms; unix ++ windows;
++  };
++}

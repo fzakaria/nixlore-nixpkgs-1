@@ -1,50 +1,90 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "PowerUser64" <blake@blakenorth.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-genghis: init at 2024-05-21
-Date: Fri, 31 May 2024 11:36:19 +0000
-Message-ID: <316135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-genghis: init at 2024-05-21
+Date: Fri, 31 May 2024 11:36:20 +0000
+Message-ID: <316135.patch.5a8e780abcd8@nixpkgs.nixlore.dev>
+In-Reply-To: <316135@nixpkgs.nixlore.dev>
+References: <316135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316135/commits/5a8e780abcd8280fc15e377cf2c78175905e3dad
 X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-adds https://github.com/chrisgrieser/nvim-genghis
-
-cc @GaetanLepage
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  7 +++++++
+ .../editors/vim/plugins/vim-plugin-names            |  5 +++++
+ 3 files changed, 25 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316135
-base-commit: bef4a000c257bace935c77cdb6f19f55fdef9501
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 803b5b1211f1..9a19115e98c0 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -17418,4 +17418,17 @@ final: prev:
+     meta.homepage = "https://github.com/tzachar/cmp-ai/";
+   };
+ 
++  nvim-genghis = buildVimPlugin {
++    pname = "nvim-genghis";
++    version = "2024-05-21";
++    src = fetchFromGitHub {
++      owner = "chrisgrieser";
++      repo = "nvim-genghis";
++      rev = "7ed82d0d0513946bbc678f326e5750c79a942351";
++      sha256 = "sha256-R3YHrcpRJ8bbVctKTWQbouyCYcbKpQ2Sz6NWDOkqLYI=";
++    };
++    meta.homepage = "https://github.com/chrisgrieser/nvim-genghis";
++  };
++
++
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 18b91a24bb28..f9c3cc0a0bc8 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1042,6 +1042,13 @@
+     nvimRequireCheck = "dapui";
+   };
+ 
++  nvim-genghis = super.nvim-genghis.overrideAttrs {
++    dependencies = [ self.dressing-nvim ];
++
++    doInstallCheck = true;
++    nvimRequireCheck = "genghis";
++  };
++
+   nvim-lsputils = super.nvim-lsputils.overrideAttrs {
+     dependencies = with self; [ popfix ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 2336e0441b55..76a1bc2a3604 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1,4 +1,5 @@
+ repo,branch,alias
++https://codeberg.org/FelipeLema/cmp-async-path/,,
+ https://github.com/euclidianAce/BetterLua.vim/,,
+ https://github.com/vim-scripts/BufOnly.vim/,,
+ https://github.com/jackMort/ChatGPT.nvim/,HEAD,
+@@ -131,8 +132,11 @@ https://github.com/laytan/cloak.nvim/,HEAD,
+ https://github.com/asheq/close-buffers.vim/,HEAD,
+ https://github.com/Civitasv/cmake-tools.nvim/,,
+ https://github.com/winston0410/cmd-parser.nvim/,,
++<<<<<<< HEAD
+ https://github.com/tzachar/cmp-ai/,HEAD,
+ https://codeberg.org/FelipeLema/cmp-async-path/,,
++=======
++>>>>>>> 8c49439301ad (vimPlugins.nvim-genghis: init at 2024-05-21)
+ https://github.com/crispgm/cmp-beancount/,HEAD,
+ https://github.com/hrsh7th/cmp-buffer/,,
+ https://github.com/hrsh7th/cmp-calc/,,
+@@ -657,6 +661,7 @@ https://github.com/allendang/nvim-expand-expr/,,
+ https://github.com/vijaymarupudi/nvim-fzf/,,
+ https://github.com/vijaymarupudi/nvim-fzf-commands/,,
+ https://github.com/sakhnik/nvim-gdb/,,
++https://github.com/chrisgrieser/nvim-genghis/,HEAD,
+ https://github.com/smiteshp/nvim-gps/,,
+ https://github.com/brenoprata10/nvim-highlight-colors/,HEAD,
+ https://github.com/Iron-E/nvim-highlite/,,

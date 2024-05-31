@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge master into staging-next
-Date: Fri, 31 May 2024 05:38:04 +0000
-Message-ID: <316075.patch.cbd21ac09039@nixpkgs.nixlore.dev>
-In-Reply-To: <316075@nixpkgs.nixlore.dev>
-References: <316075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.uv: 0.2.4 -> 0.2.5
+Date: Fri, 31 May 2024 05:42:39 +0000
+Message-ID: <316065.c2141270475@nixpkgs.nixlore.dev>
+In-Reply-To: <316065@nixpkgs.nixlore.dev>
+References: <316065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/cbd21ac0903936f5663adb7d2f5bec9d10d16060
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316065#issuecomment-2141270475
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cbd21ac0903936f5663adb7d2f5bec9d10d16060 is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 316065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- uv (python311Packages.uv)
+- uv.dist (python311Packages.uv.dist)
+- python312Packages.uv
+- python312Packages.uv.dist

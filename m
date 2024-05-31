@@ -1,19 +1,32 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.35.3 -> 0.35.5
-Date: Fri, 31 May 2024 10:48:03 +0000
-Message-ID: <315956.c2141755864@nixpkgs.nixlore.dev>
-In-Reply-To: <315956@nixpkgs.nixlore.dev>
-References: <315956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccache: 4.9.1 -> 4.10
+Date: Fri, 31 May 2024 10:53:08 +0000
+Message-ID: <315714.rc1622228367@nixpkgs.nixlore.dev>
+In-Reply-To: <315714.patch.d148e5a6dad2@nixpkgs.nixlore.dev>
+References: <315714@nixpkgs.nixlore.dev> <315714.patch.d148e5a6dad2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315956#issuecomment-2141755864
-X-GitHub-Login: nokazn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315714#discussion_r1622228367
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315956` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/cc/ccache/package.nix b/pkgs/by-name/cc/ccache/package.nix
+> @@ -39,32 +47,38 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    perl
+> +  ];
+> +  buildInputs = [
+> +    fmt
+> +    hiredis
+> +    xxHash
+> +    zstd
+>    ];
 
-  1 package built:
+As suggested by @kira-bruneau, this is necessary to still build if the check phase is disabled by an override.
+```suggestion
 
-- proto
+  cmakeFlags = lib.optional (!finalAttrs.finalPackage.doCheck) "-DENABLE_TESTING=OFF";
+
+```

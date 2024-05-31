@@ -1,39 +1,17 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat: 4.3.0 -> 4.3.1
-Date: Fri, 31 May 2024 13:10:46 +0000
-Message-ID: <316158.patch.0e270c5e4bea@nixpkgs.nixlore.dev>
-In-Reply-To: <316158@nixpkgs.nixlore.dev>
-References: <316158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoolman: init at 0.22.1
+Date: Fri, 31 May 2024 13:11:08 +0000
+Message-ID: <316110.c2142124747@nixpkgs.nixlore.dev>
+In-Reply-To: <316110@nixpkgs.nixlore.dev>
+References: <316110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316158/commits/0e270c5e4bea3e0e98c9593179234d0755d11122
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#issuecomment-2142124747
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated src to build from master. Latest release has outdated python dependencies, while master is already fixed to work with the versions in nixpkgs. 
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index 87f7dc4f655f..2f4ed4ba2dec 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -36,14 +36,14 @@ let
-   in
-     assert lib.all (p: p.enabled -> ! (builtins.elem null p.buildInputs)) plugins;
-     stdenv.mkDerivation rec {
--      version = "4.3.0";
-+      version = "4.3.1";
-       pname = "weechat";
- 
-       hardeningEnable = [ "pie" ];
- 
-       src = fetchurl {
-         url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
--        hash = "sha256-Nvn5C/L2n3ejTR4NWPBsoI8PIPgmOrlAtjfnq/eWhi0=";
-+        hash = "sha256-FX4ioX3MMDxmVzljGgRHDXhkdOgF/r7S7S1bYlDRhlM=";
-       };
- 
-       # Why is this needed? https://github.com/weechat/weechat/issues/2031
+Only the start script seems to be still wrong, it fails to start correctly.

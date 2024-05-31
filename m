@@ -1,30 +1,75 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] just: New test in 1.27.0 assumes JUST_CHOOSER is unset
-Date: Fri, 31 May 2024 12:58:09 +0000
-Message-ID: <316156.patch.21ea0e48c85b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] just: make new bash completion test work from build
+Date: Fri, 31 May 2024 12:58:10 +0000
+Message-ID: <316156.patch.8d548d61ec95@nixpkgs.nixlore.dev>
 In-Reply-To: <316156@nixpkgs.nixlore.dev>
 References: <316156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316156/commits/21ea0e48c85bd1b674aa77b295b6c727419e9211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316156/commits/8d548d61ec95cc01efa14206f78eb2f8b593aaf8
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/just/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../ju/just/fix-just-path-in-tests.patch      | 20 +++++++++++++++++++
+ pkgs/by-name/ju/just/package.nix              |  9 +++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/ju/just/fix-just-path-in-tests.patch
 
+diff --git a/pkgs/by-name/ju/just/fix-just-path-in-tests.patch b/pkgs/by-name/ju/just/fix-just-path-in-tests.patch
+new file mode 100644
+index 000000000000..63587ebc698a
+--- /dev/null
++++ b/pkgs/by-name/ju/just/fix-just-path-in-tests.patch
+@@ -0,0 +1,20 @@
++diff --git a/tests/completions/just.bash b/tests/completions/just.bash
++index 6d5c12c..13bff87 100755
++--- a/tests/completions/just.bash
+++++ b/tests/completions/just.bash
++@@ -17,11 +17,13 @@ reply_equals() {
++   fi
++ }
++ 
+++just() {
+++  cargo run -- "$@"
+++}
+++
++ # --- Initial Setup ---
++ source "$1"
++ cd tests/completions
++-cargo build
++-PATH="$(git rev-parse --show-toplevel)/target/debug:$PATH"
++ exit_code=0
++ 
++ # --- Tests ---
 diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index 6f5d5afa03ef..a8b66340ec22 100644
+index a8b66340ec22..1a24bd46d8fc 100644
 --- a/pkgs/by-name/ju/just/package.nix
 +++ b/pkgs/by-name/ju/just/package.nix
-@@ -57,6 +57,7 @@ rustPlatform.buildRustPackage rec {
-     "--skip=backticks::trailing_newlines_are_stripped" # Wants to use python3 as alternate shell
-     "--skip=choose::invoke_error_function" # wants JUST_CHOOSER to be fzf
-     "--skip=choose::default" # symlinks cat->fzf which fails as coreutils doesn't understand name
-+    "--skip=config::tests::show_arguments" # interferes with JUST_CHOOSER being set
-     "--skip=edit::editor_precedence" # trying to run "vim" fails as there's no /usr/bin/env or which in the sandbox to find vim and the dependency is not easily patched
-     "--skip=shebang::run_shebang" # test case very rarely fails with "Text file busy"
-   ];
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , rustPlatform
++, bashInteractive
+ , coreutils
+ , installShellFiles
+ , libiconv
+@@ -42,8 +43,16 @@ rustPlatform.buildRustPackage rec {
+ 
+     # Return unchanged string.rs
+     cp $TMPDIR/string.rs tests/string.rs
++
++    # For shell completion tests
++    export PATH=${bashInteractive}/bin:$PATH
++    patchShebangs tests
+   '';
+ 
++  patches = [
++    ./fix-just-path-in-tests.patch
++  ];
++
+   postBuild = ''
+     cargo run --package generate-book
+ 

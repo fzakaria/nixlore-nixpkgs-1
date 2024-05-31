@@ -1,29 +1,21 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: init at 0.4.1
-Date: Fri, 31 May 2024 12:03:53 +0000
-Message-ID: <270372.rc1622326061@nixpkgs.nixlore.dev>
-In-Reply-To: <270372.rc1622200097@nixpkgs.nixlore.dev>
-References: <270372@nixpkgs.nixlore.dev> <270372.rc1622200097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby-modules: improve cross-compilation support
+Date: Fri, 31 May 2024 14:04:52 +0000
+Message-ID: <270242.c2142271908@nixpkgs.nixlore.dev>
+In-Reply-To: <270242@nixpkgs.nixlore.dev>
+References: <270242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#discussion_r1622326061
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270242#issuecomment-2142271908
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexus-mods-app/package.nix b/pkgs/by-name/ne/nexus-mods-app/package.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +              ++ lib.optionals (! enableUnfree) [
-> +                "FullyQualifiedName!=NexusMods.Games.FOMOD.Tests.FomodXmlInstallerTests.InstallsFilesSimple_UsingRar"
-> +              ]
-> +            )
-> +        )
-> +      ]
-> +    )
-> +  ];
+@tie Hello!
 
-If particular tests are not useful in the nix package (or fail erroneously) they can be added to `disabledTests`. However generally speaking they'll be enough differences between the nix build and upstream that's it's useful to run tests, even if it feels redundant and wasteful.
+Sorry for the late reply, and thank you for your work on improving cross-compilation support for Ruby packages :smile: 
 
-There's also the implied responsibility shift; once a project is packaged by a distro, it becomes that distro's responsibility to ensure everything works correctly. So the distro may want to run tests on its package instead of just relying on upstream's CI.
+Your changes looks good to me, but unfortunately I don't have a computer powerful enough to test your changes (cross-compilation + ~2500 rebuilds) and check that everything's OK on my end.
+
+As your PR targets the `staging` branch, I think we can merge and check that the builds are OK on Hydra during the next staging-next cycle?

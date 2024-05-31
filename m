@@ -1,48 +1,46 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "Nano Twerpus" <nanotwerp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: 0.35.0 -> 0.35.1
-Date: Fri, 31 May 2024 10:51:33 +0000
-Message-ID: <316125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: 0.35.0 -> 0.35.1
+Date: Fri, 31 May 2024 10:51:34 +0000
+Message-ID: <316125.patch.9f83bd8ca3c5@nixpkgs.nixlore.dev>
+In-Reply-To: <316125@nixpkgs.nixlore.dev>
+References: <316125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316125/commits/9f83bd8ca3c55511c117e21df2c275aa74937f50
 X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updates `kitty` from version `0.35.0` to `0.35.1`, and formats the package's `default.nix` with `nixfmt-rfc-style`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/terminal-emulators/kitty/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316125
-base-commit: 01aec8c323c1fbd3e693f4a5c96cedf7da10bd15
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index 708ffd8ecbbe..ea09667c0648 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -31,20 +31,20 @@
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.35.0";
++  version = "0.35.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-d/pPoa+bY7FAjFcd+32aXKDevJRoCGA209uLZ/4WRpQ=";
++    hash = "sha256-Hp8phZIVvg1oH6ajSmpcQ0uDXRzMQjVBIRYqpgro/24=";
+   };
+ 
+   goModules = (buildGo122Module {
+     pname = "kitty-go-modules";
+     inherit src version;
+-    vendorHash = "sha256-rEG3mmghvEih2swm+2gp/G9EC2YdyjaOnvq+tALC3jo=";
++    vendorHash = "sha256-mpyotGzv8UU9pg/3UNZBx0Rkm5kzMzIlDSHuhtNALfw=";
+   }).goModules;
+ 
+   buildInputs = [

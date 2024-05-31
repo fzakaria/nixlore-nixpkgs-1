@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] oelint-adv: 5.3.2 -> 5.4.0
-Date: Fri, 31 May 2024 14:49:51 +0000
-Message-ID: <316177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oelint-adv: 5.3.2 -> 5.4.0
+Date: Fri, 31 May 2024 14:49:52 +0000
+Message-ID: <316177.patch.929d04f6d818@nixpkgs.nixlore.dev>
+In-Reply-To: <316177@nixpkgs.nixlore.dev>
+References: <316177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316177/commits/929d04f6d81873ee9ac9e815079e0fbf19454961
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #315609.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 08b49ba5dbda631d5dfec851e94a7743eddc3864)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/316177
-base-commit: 459c008fda1b5596274d4371be195963116fcac8
+ pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
+index cf1579902964..d92ef6823c9c 100644
+--- a/pkgs/by-name/oe/oelint-adv/package.nix
++++ b/pkgs/by-name/oe/oelint-adv/package.nix
+@@ -6,13 +6,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "oelint-adv";
+-  version = "5.3.2";
++  version = "5.4.0";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "oelint_adv";
+-    hash = "sha256-9FLoQxh9HNWmZguczfC3CkXIt7oMfCFhfen2y+Tfac4=";
++    hash = "sha256-yatzxVzZ3MxsHrwSBtHDgRcme7y7n8ZDl9gLWy7Jikg=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [

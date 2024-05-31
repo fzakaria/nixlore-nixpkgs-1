@@ -1,42 +1,35 @@
-From: "vglfr" <vglfr@users.noreply.github.com>
+From: "Oleksii Dorozhkin" <oleksii.dorozhkin@getflowbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Create jupyterlab execute time
-Date: Fri, 31 May 2024 19:50:28 +0000
-Message-ID: <316237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add vglfr
+Date: Fri, 31 May 2024 19:50:29 +0000
+Message-ID: <316237.patch.441a99263f90@nixpkgs.nixlore.dev>
+In-Reply-To: <316237@nixpkgs.nixlore.dev>
+References: <316237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316237/commits/441a99263f90e0b16e778031afc38e3ac1038bde
 X-GitHub-Login: vglfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Jupyterlab extension to display cell execution time https://github.com/deshaw/jupyterlab-execute-time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/316237
-base-commit: f4c6d452efd86a135afa3c913e947a964e927cb4
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ff48ec64b1ed..00b3bd0cd71f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21147,6 +21147,12 @@
+     githubId = 245573;
+     name = "Dmitry Kalinkin";
+   };
++  vglfr = {
++    email = "vf.velt@gmail.com";
++    github = "vglfr";
++    githubId = 20283252;
++    name = "vglfr";
++  };
+   vgskye = {
+     name = "Skye Green";
+     email = "me@skye.vg";

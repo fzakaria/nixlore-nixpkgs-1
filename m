@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.7.6 -> 2.8.0
-Date: Fri, 31 May 2024 20:49:53 +0000
-Message-ID: <315757.c2142959717@nixpkgs.nixlore.dev>
-In-Reply-To: <315757@nixpkgs.nixlore.dev>
-References: <315757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bicep: add meta.mainProgram, cmake-format: add meta.mainProgram
+Date: Fri, 31 May 2024 20:50:10 +0000
+Message-ID: <316018.merged.1717188610@nixpkgs.nixlore.dev>
+In-Reply-To: <316018@nixpkgs.nixlore.dev>
+References: <316018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315757#issuecomment-2142959717
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316018
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ongoing work in #316076
+Merged into master as 158f2a4c46db4d32df9c61ebf7fdbb14073bd70b.

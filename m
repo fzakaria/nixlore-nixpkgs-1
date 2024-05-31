@@ -1,70 +1,40 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lomiri.lomiri-app-launch: Modernise abit
-Date: Fri, 31 May 2024 21:10:02 +0000
-Message-ID: <316255.patch.20c9038e157d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lomiri.content-hub: Fetch patch to fix data transfer
+Date: Fri, 31 May 2024 21:10:03 +0000
+Message-ID: <316255.patch.0ddd3a49e916@nixpkgs.nixlore.dev>
 In-Reply-To: <316255@nixpkgs.nixlore.dev>
 References: <316255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316255/commits/20c9038e157ddb5152a0693f75d46f158c805c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316255/commits/0ddd3a49e916136451ccab8689d2dc9f718e35f5
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Patch has been merged, fetch merged one & update comment (hash is unchanged, checked)
-- We now have a CMake modern enough for pkg_get_variable DEFINE_VARIABLES, use it
-- substituteInPlace --replace is deprecated
-- with lib; in meta is frowned-upon
----
- .../development/lomiri-app-launch/default.nix    | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+We don't have a functional content-hub transfer test, so this slipped through the cracks during testing.
 
-diff --git a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-index f248ae9ca0d0..ea44e6babb64 100644
---- a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-+++ b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-@@ -48,10 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   patches = [
--    # Remove when https://gitlab.com/ubports/development/core/lomiri-app-launch/-/merge_requests/57 merged & in release
-+    # Remove when version > 0.1.9
-     (fetchpatch {
-       name = "0001-lomiri-app-launch-Fix-typelib-gir-dependency.patch";
--      url = "https://gitlab.com/ubports/development/core/lomiri-app-launch/-/commit/0419b2592284f43ee5e76060948ea3d5f1c991fd.patch";
-+      url = "https://gitlab.com/ubports/development/core/lomiri-app-launch/-/commit/8466e77914e73801499df224fcd4a53c4a0eab25.patch";
-       hash = "sha256-11pEhFi39Cvqb9Hg47kT8+5hq+bz6WmySqaIdwt1MVk=";
+(The background setting in LSS would be an easy one, but that calls an AccountsSetting function that
+doesn't exist outside of Ubuntu, so it wouldn't work anyway.)
+---
+ pkgs/desktops/lomiri/services/content-hub/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/desktops/lomiri/services/content-hub/default.nix b/pkgs/desktops/lomiri/services/content-hub/default.nix
+index 3df927d3ed2d..c57874d3ee77 100644
+--- a/pkgs/desktops/lomiri/services/content-hub/default.nix
++++ b/pkgs/desktops/lomiri/services/content-hub/default.nix
+@@ -80,6 +80,13 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://gitlab.com/ubports/development/core/content-hub/-/commit/6e30f4f10ef90e817ca01d32959b6c782de48955.patch";
+       hash = "sha256-TAbYn265RpHpulaRVaHy9XqNF+qoDE7YQIfFMPfqEhw=";
      })
++
++    # Remove when https://gitlab.com/ubports/development/core/lomiri-content-hub/-/merge_requests/40 merged & in release
++    (fetchpatch {
++      name = "0006-content-hub-Fix-AppArmor-less-transfer.patch";
++      url = "https://gitlab.com/ubports/development/core/content-hub/-/commit/b58e5c8babf00ad7c402555c96254ce0165adb9e.patch";
++      hash = "sha256-a7x/0NiUBmmFlq96jkHyLCL0f5NIFh5JR/H+FQ/2GqI=";
++    })
+   ];
  
-@@ -64,10 +64,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # used pkg_get_variable, cannot replace prefix
-     substituteInPlace data/CMakeLists.txt \
--      --replace 'pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemduserunitdir)' 'set(SYSTEMD_USER_UNIT_DIR "''${CMAKE_INSTALL_PREFIX}/lib/systemd/user")'
-+      --replace-fail 'pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})'
- 
-     substituteInPlace tests/jobs-systemd.cpp \
--      --replace '^(/usr)?' '^(/nix/store/\\w+-bash-.+)?'
-+      --replace-fail '^(/usr)?' '^(/nix/store/\\w+-bash-.+)?'
-   '';
- 
-   strictDeps = true;
-@@ -139,13 +139,13 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = gitUpdater { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "System and associated utilities to launch applications in a standard and confined way";
-     homepage = "https://gitlab.com/ubports/development/core/lomiri-app-launch";
-     changelog = "https://gitlab.com/ubports/development/core/lomiri-app-launch/-/blob/${finalAttrs.version}/ChangeLog";
--    license = licenses.gpl3Only;
--    maintainers = teams.lomiri.members;
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl3Only;
-+    maintainers = lib.teams.lomiri.members;
-+    platforms = lib.platforms.linux;
-     pkgConfigModules = [
-       "lomiri-app-launch-0"
-     ];
+   postPatch = ''

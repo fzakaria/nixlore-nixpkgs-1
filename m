@@ -1,24 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/release-notes: highlight desktop environment updates
-Date: Fri, 31 May 2024 22:01:45 +0000
-Message-ID: <316026.rc1622984655@nixpkgs.nixlore.dev>
-In-Reply-To: <316026.rc1622966424@nixpkgs.nixlore.dev>
-References: <316026@nixpkgs.nixlore.dev> <316026.rc1622966424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns: 4.9.0 -> 4.9.1
+Date: Fri, 31 May 2024 22:46:41 +0000
+Message-ID: <315780.merged.1717195601@nixpkgs.nixlore.dev>
+In-Reply-To: <315780@nixpkgs.nixlore.dev>
+References: <315780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316026#discussion_r1622984655
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315780
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -42,8 +42,14 @@ In addition to numerous new and upgraded packages, this release has the followin
->    }
->    ```
->  
-> +- Cinnamon has been updated to 6.0. Please be aware that the [Wayland session](https://blog.linuxmint.com/?p=4591) is still experimental in this release and could potentially [affect Xorg sessions](https://blog.linuxmint.com/?p=4639). We suggest a reboot when switching between sessions.
-> +
-> +- GNOME has been updated to 46 "Kathmandu", which introduces an enhanced Files app, support for OneDrive in Online Accounts, and more changes. Refer to the [release notes](https://release.gnome.org/46/) for more details.
-
-I've updated the Discourse post following this. Will open PRs against nixpkgs and nixos-homepage.
+Merged into master as 20f25e5cdaf4741d3e29c1e0c745103d2b879ddf.

@@ -1,48 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] librsvg: 2.58.0 -> 2.58.1
-Date: Fri, 31 May 2024 05:37:10 +0000
-Message-ID: <316075.patch.82cf9702163e@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] Merge pull request #313900 from doronbehar/pkg/scipy
+Date: Fri, 31 May 2024 05:37:11 +0000
+Message-ID: <316075.patch.c57b18c57643@nixpkgs.nixlore.dev>
 In-Reply-To: <316075@nixpkgs.nixlore.dev>
 References: <316075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/82cf9702163e6df4b2acf2c2cc216b7ee0aa5c4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/c57b18c576436b3f719ade6f5caf2e699c6ca985
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/librsvg/-/releases/2.58.1
----
- pkgs/development/libraries/librsvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index a682b39bbcd8..b5f2ffd76b03 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -42,7 +42,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librsvg";
--  version = "2.58.0";
-+  version = "2.58.1";
- 
-   outputs = [ "out" "dev" ] ++ lib.optionals withIntrospection [
-     "devdoc"
-@@ -50,13 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
--    hash = "sha256-18REqSZAa1l5C+DerhluGO0mBZ2lc/oaqeycp2WKVZw=";
-+    hash = "sha256-NyhZYpCoV20wXQbsiv30c1Fv7unf8i4DI16sQz1Wgk4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) src;
-     name = "librsvg-deps-${finalAttrs.version}";
--    hash = "sha256-ta+3KkDtqTLGoKknUn89c+3XHzvcZyPFPFpgLH5f5uw=";
-+    hash = "sha256-FIW92Cr83YkGTOe/xjyZGZvHYSrG70GBpHc9l0sMjLg=";
-     # TODO: move this to fetchCargoTarball
-     dontConfigure = true;
-   };
+[nixlore: commit c57b18c576436b3f719ade6f5caf2e699c6ca985 is a merge and has no patch of its own.]

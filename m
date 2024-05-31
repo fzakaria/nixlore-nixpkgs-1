@@ -1,17 +1,15 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway-contrib.grimshot: 0-unstable-2024-01-20 -> 0-unstable-2024-03-19
-Date: Fri, 31 May 2024 09:21:40 +0000
-Message-ID: <315364.r2090292270@nixpkgs.nixlore.dev>
-In-Reply-To: <315364@nixpkgs.nixlore.dev>
-References: <315364@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_losslesscut-bin_3.58.0_=E2=86=92_3.61.1?=
+Date: Fri, 31 May 2024 09:25:51 +0000
+Message-ID: <315306.c2141589388@nixpkgs.nixlore.dev>
+In-Reply-To: <315306@nixpkgs.nixlore.dev>
+References: <315306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315364#pullrequestreview-2090292270
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315306#issuecomment-2141589388
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
+I'm going to submit a PR the following week.

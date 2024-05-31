@@ -1,184 +1,83 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/openssh: Migrate the settings to freeform
-Date: Fri, 31 May 2024 10:07:23 +0000
-Message-ID: <316111.patch.58cb4b15ef92@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests: Use new OpenSSH options
+Date: Fri, 31 May 2024 10:07:24 +0000
+Message-ID: <316111.patch.e1cf8ff9f839@nixpkgs.nixlore.dev>
 In-Reply-To: <316111@nixpkgs.nixlore.dev>
 References: <316111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316111/commits/58cb4b15ef92083bb1b703ab1072d745c4a1c001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316111/commits/e1cf8ff9f839e2850172bf6d2c616bd4a807d78e
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/ssh.nix | 108 ++++++++++-----------------------
- 1 file changed, 33 insertions(+), 75 deletions(-)
+ nixos/tests/forgejo.nix  |  9 ++++-----
+ nixos/tests/gitolite.nix | 13 ++++++-------
+ nixos/tests/sanoid.nix   |  8 ++++----
+ 3 files changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-index ade0fa3c2def..72599ecb1af8 100644
---- a/nixos/modules/programs/ssh.nix
-+++ b/nixos/modules/programs/ssh.nix
-@@ -40,6 +40,21 @@ let
-         type = lib.types.int;
-         default = 1000;
+diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
+index c5bf8e32524c..bf8dde51ce5e 100644
+--- a/nixos/tests/forgejo.nix
++++ b/nixos/tests/forgejo.nix
+@@ -101,11 +101,10 @@ let
+             init.defaultBranch = "main";
+           };
+         };
+-        programs.ssh.extraConfig = ''
+-          Host *
+-            StrictHostKeyChecking no
+-            IdentityFile ~/.ssh/privk
+-        '';
++        programs.ssh.hostSettings."*" = {
++          StrictHostKeyChecking = false;
++          IdentityFile = "~/.ssh/privk";
++        };
        };
-+
-+      ForwardX11 = lib.mkOption {
-+        type = lib.types.nullOr lib.types.bool;
-+        default = false;
-+        description = ''
-+          Whether to request X11 forwarding on outgoing connections by default.
-+          If set to null, the option is not set at all.
-+          This is useful for running graphical programs on the remote machine and have them display to your local X11 server.
-+          Historically, this value has depended on the value used by the local sshd daemon, but there really isn't a relation between the two.
-+          Note: there are some security risks to forwarding an X11 connection.
-+          NixOS's X server is built with the SECURITY extension, which prevents some obvious attacks.
-+          To enable or disable forwarding on a per-connection basis, see the -X and -x options to ssh.
-+          The -Y option to ssh enables trusted forwarding, which bypasses the SECURITY extension.
-+        '';
-+      };
-     };
-   };
- 
-@@ -99,6 +114,15 @@ in
- {
-   ###### interface
- 
-+  imports = [
-+    (lib.mkRenamedOptionModule [ "programs" "ssh" "forwardX11" ] [ "programs" "ssh" "hostSettings" "*" "ForwardX11" ])
-+    (lib.mkRenamedOptionModule [ "programs" "ssh" "pubkeyAcceptedKeyTypes" ] [ "programs" "ssh" "hostSettings" "*" "PubkeyAcceptedKeyTypes" ])
-+    (lib.mkRenamedOptionModule [ "programs" "ssh" "hostKeyAlgorithms" ] [ "programs" "ssh" "hostSettings" "*" "HostKeyAlgorithms" ])
-+    (lib.mkRenamedOptionModule [ "programs" "ssh" "kexAlgorithms" ] [ "programs" "ssh" "hostSettings" "*" "KexAlgorithms" ])
-+    (lib.mkRenamedOptionModule [ "programs" "ssh" "ciphers" ] [ "programs" "ssh" "hostSettings" "*" "Ciphers" ])
-+    (lib.mkRenamedOptionModule [ "programs" "ssh" "macs" ] [ "programs" "ssh" "hostSettings" "*" "MACs" ])
-+  ];
-+
-   options = {
- 
-     programs.ssh = {
-@@ -117,21 +141,6 @@ in
-         description = "Program used by SSH to ask for passwords.";
-       };
- 
--      forwardX11 = lib.mkOption {
--        type = with lib.types; nullOr bool;
--        default = false;
--        description = ''
--          Whether to request X11 forwarding on outgoing connections by default.
--          If set to null, the option is not set at all.
--          This is useful for running graphical programs on the remote machine and have them display to your local X11 server.
--          Historically, this value has depended on the value used by the local sshd daemon, but there really isn't a relation between the two.
--          Note: there are some security risks to forwarding an X11 connection.
--          NixOS's X server is built with the SECURITY extension, which prevents some obvious attacks.
--          To enable or disable forwarding on a per-connection basis, see the -X and -x options to ssh.
--          The -Y option to ssh enables trusted forwarding, which bypasses the SECURITY extension.
--        '';
--      };
--
-       setXAuthLocation = lib.mkOption {
-         type = lib.types.bool;
-         description = ''
-@@ -140,24 +149,6 @@ in
-         '';
-       };
- 
--      pubkeyAcceptedKeyTypes = lib.mkOption {
--        type = lib.types.listOf lib.types.str;
--        default = [];
--        example = [ "ssh-ed25519" "ssh-rsa" ];
--        description = ''
--          Specifies the key lib.types that will be used for public key authentication.
--        '';
--      };
--
--      hostKeyAlgorithms = lib.mkOption {
--        type = lib.types.listOf lib.types.str;
--        default = [];
--        example = [ "ssh-ed25519" "ssh-rsa" ];
--        description = ''
--          Specifies the host key algorithms that the client wants to use in order of preference.
--        '';
--      };
--
-       hostSettings = lib.mkOption {
-         type = lib.types.attrsOf settingsNameValueType;
-         description = "Restricts declarations to be only for those hosts that match one of the patterns given.";
-@@ -329,34 +320,6 @@ in
-           ]
-         '';
-       };
--
--      kexAlgorithms = lib.mkOption {
--        type = lib.types.nullOr (lib.types.listOf lib.types.str);
--        default = null;
--        example = [ "curve25519-sha256@libssh.org" "diffie-hellman-group-exchange-sha256" ];
--        description = ''
--          Specifies the available KEX (Key Exchange) algorithms.
--        '';
--      };
--
--      ciphers = lib.mkOption {
--        type = lib.types.nullOr (lib.types.listOf lib.types.str);
--        default = null;
--        example = [ "chacha20-poly1305@openssh.com" "aes256-gcm@openssh.com" ];
--        description = ''
--          Specifies the ciphers allowed and their order of preference.
--        '';
--      };
--
--      macs = lib.mkOption {
--        type = lib.types.nullOr (lib.types.listOf lib.types.str);
--        default = null;
--        example = [ "hmac-sha2-512-etm@openssh.com" "hmac-sha1" ];
--        description = ''
--          Specifies the MAC (message authentication code) algorithms in order of preference. The MAC algorithm is used
--          for data integrity protection.
--        '';
--      };
      };
  
-   };
-@@ -364,10 +327,10 @@ in
-   config = {
+diff --git a/nixos/tests/gitolite.nix b/nixos/tests/gitolite.nix
+index 9b3af59e4fbd..02d2102e18d4 100644
+--- a/nixos/tests/gitolite.nix
++++ b/nixos/tests/gitolite.nix
+@@ -71,13 +71,12 @@ in
+       { pkgs, ... }:
+       {
+         environment.systemPackages = [ pkgs.git ];
+-        programs.ssh.extraConfig = ''
+-          Host *
+-            UserKnownHostsFile /dev/null
+-            StrictHostKeyChecking no
+-            # there's nobody around that can input password
+-            PreferredAuthentications publickey
+-        '';
++        programs.ssh.hostSettings."*" = {
++          UserKnownHostsFile = "/dev/null";
++          StrictHostKeyChecking = false;
++          # there's nobody around that can input password
++          PreferredAuthentications = "publickey";
++        };
+         users.users.alice = { isNormalUser = true; };
+         users.users.bob = { isNormalUser = true; };
+       };
+diff --git a/nixos/tests/sanoid.nix b/nixos/tests/sanoid.nix
+index 1575634e6284..559c2264a3a2 100644
+--- a/nixos/tests/sanoid.nix
++++ b/nixos/tests/sanoid.nix
+@@ -18,10 +18,10 @@ in {
+       imports = [ commonConfig ];
+       networking.hostId = "daa82e91";
  
-     programs.ssh.setXAuthLocation =
--      lib.mkDefault (config.services.xserver.enable || config.programs.ssh.forwardX11 == true || config.services.openssh.settings.X11Forwarding);
-+      lib.mkDefault (config.services.xserver.enable || cfg.hostSettings."*".ForwardX11 == true || config.services.openssh.settings.X11Forwarding);
- 
-     assertions =
--      [ { assertion = cfg.forwardX11 == true -> cfg.setXAuthLocation;
-+      [ { assertion = cfg.hostSettings."*".ForwardX11 == true -> cfg.setXAuthLocation;
-           message = "cannot enable X11 forwarding without setting XAuth location";
-         }
-       ] ++ lib.flip lib.mapAttrsToList cfg.knownHosts (name: data: {
-@@ -388,21 +351,16 @@ in
- 
-         # Generated from the match settings of the OpenSSH module
-         ${renderSettingsBlocks "Match" cfg.matchSettings}
-+      '';
- 
--        # Generated options from other settings
--        Host *
--        AddressFamily ${if config.networking.enableIPv6 then "any" else "inet"}
--        GlobalKnownHostsFile ${builtins.concatStringsSep " " knownHostsFiles}
-+    programs.ssh.hostSettings."*" = {
-+      priority = lib.mkDefault 2000; # Specific blocks should come first. This is even after `mkAfter`
- 
--        ${lib.optionalString cfg.setXAuthLocation "XAuthLocation ${pkgs.xorg.xauth}/bin/xauth"}
--        ${lib.optionalString (cfg.forwardX11 != null) "ForwardX11 ${if cfg.forwardX11 then "yes" else "no"}"}
-+      GlobalKnownHostsFile = knownHostsFiles;
-+      AddressFamily = lib.mkIf (!config.networking.enableIPv6) "inet";
- 
--        ${lib.optionalString (cfg.pubkeyAcceptedKeyTypes != []) "PubkeyAcceptedKeyTypes ${builtins.concatStringsSep "," cfg.pubkeyAcceptedKeyTypes}"}
--        ${lib.optionalString (cfg.hostKeyAlgorithms != []) "HostKeyAlgorithms ${builtins.concatStringsSep "," cfg.hostKeyAlgorithms}"}
--        ${lib.optionalString (cfg.kexAlgorithms != null) "KexAlgorithms ${builtins.concatStringsSep "," cfg.kexAlgorithms}"}
--        ${lib.optionalString (cfg.ciphers != null) "Ciphers ${builtins.concatStringsSep "," cfg.ciphers}"}
--        ${lib.optionalString (cfg.macs != null) "MACs ${builtins.concatStringsSep "," cfg.macs}"}
+-      programs.ssh.extraConfig = ''
+-        UserKnownHostsFile=/dev/null
+-        StrictHostKeyChecking=no
 -      '';
-+      XAuthLocation = lib.mkIf cfg.setXAuthLocation "${pkgs.xorg.xauth}/bin/xauth";
-+    };
++      programs.ssh.hostSettings."*" = {
++        UserKnownHostsFile = "/dev/null";
++        StrictHostKeyChecking = false;
++      };
  
-     environment.etc."ssh/ssh_known_hosts".text = knownHostsText;
- 
+       services.sanoid = {
+         enable = true;

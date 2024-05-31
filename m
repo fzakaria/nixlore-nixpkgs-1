@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greetd.greetd: 0.9.0 -> 0.10.0
-Date: Thu, 30 May 2024 15:58:28 +0000
-Message-ID: <307646.closed.1717084708@nixpkgs.nixlore.dev>
-In-Reply-To: <307646@nixpkgs.nixlore.dev>
-References: <307646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
+Date: Fri, 31 May 2024 00:32:03 +0000
+Message-ID: <307880.c2141045625@nixpkgs.nixlore.dev>
+In-Reply-To: <307880@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307646
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#issuecomment-2141045625
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Latest push is up until right before the Darwin cross work.

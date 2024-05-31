@@ -1,25 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.faster-nvim: init at 2024-04-11
-Date: Fri, 31 May 2024 13:01:07 +0000
-Message-ID: <316134.rc1622387411@nixpkgs.nixlore.dev>
-In-Reply-To: <316134.patch.39059792ab0a@nixpkgs.nixlore.dev>
-References: <316134@nixpkgs.nixlore.dev> <316134.patch.39059792ab0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] stargazer: 1.1.0 -> 1.2.1
+Date: Fri, 31 May 2024 13:01:30 +0000
+Message-ID: <316127.r2090780027@nixpkgs.nixlore.dev>
+In-Reply-To: <316127@nixpkgs.nixlore.dev>
+References: <316127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316134#discussion_r1622387411
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316127#pullrequestreview-2090780027
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -17370,5 +17370,17 @@ final: prev:
->      meta.homepage = "https://github.com/jhradilek/vim-snippets/";
->    };
->  
-> +  faster-nvim = buildVimPlugin {
-> +    pname = "faster.nvim";
+Approved.
 
-```suggestion
-    pname = "faster-nvim";
-```
+Reviewed-by: gaykitty <gaykitty@users.noreply.github.com>

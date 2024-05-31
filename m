@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-plugin-docs: 0.19.2 -> 0.19.3
-Date: Fri, 31 May 2024 21:36:11 +0000
-Message-ID: <316265.patch.a780947db72a@nixpkgs.nixlore.dev>
-In-Reply-To: <316265@nixpkgs.nixlore.dev>
-References: <316265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Just: 1.26.0 -> 1.28.0
+Date: Fri, 31 May 2024 21:37:35 +0000
+Message-ID: <316156.c2143013024@nixpkgs.nixlore.dev>
+In-Reply-To: <316156@nixpkgs.nixlore.dev>
+References: <316156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316265/commits/a780947db72a642104b60dd28e5ff5c043afec3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316156#issuecomment-2143013024
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-plugin-docs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The two failures seem related to the just cache, not sure if new or known
 
-diff --git a/pkgs/by-name/te/terraform-plugin-docs/package.nix b/pkgs/by-name/te/terraform-plugin-docs/package.nix
-index 5e893a6e6e2d..32c8e7d57302 100644
---- a/pkgs/by-name/te/terraform-plugin-docs/package.nix
-+++ b/pkgs/by-name/te/terraform-plugin-docs/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "terraform-plugin-docs";
--  version = "0.19.2";
-+  version = "0.19.3";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-plugin-docs";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-1ZJPy/kRYKcwr/k/u8ux5Eo1LIkrNpVyXrd9ff+Na6I=";
-+    sha256 = "sha256-UPTiIY2aW6XDmJnMb1ATNWe3BvZQnPL0BweC/gxtztQ=";
-   };
- 
--  vendorHash = "sha256-dBDvh3aIHu8iGwFt+29SdCl1gICwO7LnxQ7Wux+2tOk=";
-+  vendorHash = "sha256-ZSHCP0eZWCvSObbUOSl0ohiiX79MyGC2ALowzvMXMv4=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+```
+       > install flags: PREFIX=/nix/store/k5sn9r08zwhfzdglkb6h5k8dawg9lzmk-aba-0.8.0 MANIFEST_OPTS=--frozen\ --locked\ --profile=release INSTALL_OPTS=--no-track install
+       > cargo build  --frozen --locked --profile=release
+       >     Finished release [optimized] target(s) in 0.15s
+       > cargo install --no-track --frozen --locked --profile=release --root "/nix/store/k5sn9r08zwhfzdglkb6h5k8dawg9lzmk-aba-0.8.0" --path .
+       >   Installing aba v0.8.0 (/build/source)
+       >     Finished release [optimized] target(s) in 0.22s
+       >   Installing /nix/store/k5sn9r08zwhfzdglkb6h5k8dawg9lzmk-aba-0.8.0/bin/aba
+       >    Installed package `aba v0.8.0 (/build/source)` (executable `aba`)
+       > warning: be sure to add `/nix/store/k5sn9r08zwhfzdglkb6h5k8dawg9lzmk-aba-0.8.0/bin` to your PATH to be able to run the installed binaries
+       > error: I/O error in cache dir `/homeless-shelter/.cache/just`: Permission denied (os error 13)
+       For full logs, run 'nix log /nix/store/bbif83z14sdj4vhs6c4qxpa9p7gpx7yf-aba-0.8.0.drv'.
+```

@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: julia.withPackages: git "detected dubious ownership in repository"
-Date: Fri, 31 May 2024 04:44:21 +0000
-Message-ID: <315890.c2141223456@nixpkgs.nixlore.dev>
-In-Reply-To: <315890@nixpkgs.nixlore.dev>
-References: <315890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.64.1 -> 0.65.0
+Date: Fri, 31 May 2024 04:48:54 +0000
+Message-ID: <316043.merged.1717130934@nixpkgs.nixlore.dev>
+In-Reply-To: <316043@nixpkgs.nixlore.dev>
+References: <316043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315890#issuecomment-2141223456
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316043
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, it seems intentional: https://github.com/git/git/commit/f4aa8c8bb11dae6e769cd930565173808cbb69c8
-
-So we have to change the julia builder accordingly, since anything in `/nix/store` is presumably owned by `root`, which is not the user used in the build. Not sure if that'd require an upstream fix, I'm not familiar with julia.
+Merged into master as 5f6ccfaad57dd58f34581441fdea481bc508265a.

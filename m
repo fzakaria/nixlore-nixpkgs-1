@@ -1,51 +1,65 @@
-From: "nfroger" <nfroger@users.noreply.github.com>
+From: "Nicolas Froger" <nicolas@kektus.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dlib: 19.24.2 -> 19.24.4
-Date: Fri, 31 May 2024 21:52:30 +0000
-Message-ID: <316269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dlib: 19.24.2 -> 19.24.4
+Date: Fri, 31 May 2024 21:52:31 +0000
+Message-ID: <316269.patch.3a8211a3aeef@nixpkgs.nixlore.dev>
+In-Reply-To: <316269@nixpkgs.nixlore.dev>
+References: <316269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316269/commits/3a8211a3aeef52ac68b480cf1905fe851f029602
 X-GitHub-Login: nfroger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Minor updates to dlib package and its python package. Updated the setup.py patch because it wasn't valid anymore blocking the build of the python module and the following MR: #294876.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Nicolas Froger <nicolas@kektus.xyz>
 ---
+ pkgs/development/libraries/dlib/default.nix            | 4 ++--
+ pkgs/development/python-modules/dlib/build-cores.patch | 8 +++++---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@christopherpoole
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316269
-base-commit: 4d652a9cd80557c17eb63314e43e66e0c6b9e5ef
+diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
+index e433ec46a302..0d498ec8b8ba 100644
+--- a/pkgs/development/libraries/dlib/default.nix
++++ b/pkgs/development/libraries/dlib/default.nix
+@@ -18,13 +18,13 @@
+ }@inputs:
+ (if cudaSupport then cudaPackages.backendStdenv else inputs.stdenv).mkDerivation rec {
+   pname = "dlib";
+-  version = "19.24.2";
++  version = "19.24.4";
+ 
+   src = fetchFromGitHub {
+     owner = "davisking";
+     repo = "dlib";
+     rev = "v${version}";
+-    sha256 = "sha256-Z1fScuaIHjj2L1uqLIvsZ7ARKNjM+iaA8SAtWUTPFZk=";
++    sha256 = "sha256-1A/9u+ThtUtmmSwnFSn8S65Yavucl2X+o3bNYgew0Oc=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/dlib/build-cores.patch b/pkgs/development/python-modules/dlib/build-cores.patch
+index eebc69a330fa..072519975c43 100644
+--- a/pkgs/development/python-modules/dlib/build-cores.patch
++++ b/pkgs/development/python-modules/dlib/build-cores.patch
+@@ -1,15 +1,17 @@
+ diff --git a/setup.py b/setup.py
+-index 0c8d8f16..565ef8ef 100644
++index 219583b..3ca5f88 100644
+ --- a/setup.py
+ +++ b/setup.py
+-@@ -172,21 +172,7 @@ class CMakeBuild(build_ext):
++@@ -170,23 +170,7 @@ class CMakeBuild(build_ext):
+          subprocess.check_call(cmake_build, cwd=build_folder)
+  
+  def num_available_cpu_cores(ram_per_build_process_in_gb):
+ -    if 'TRAVIS' in os.environ and os.environ['TRAVIS']=='true':
+ -        # When building on travis-ci, just use 2 cores since travis-ci limits
+ -        # you to that regardless of what the hardware might suggest.
+--        return 2 
++-        return 2
++-    elif 'CMAKE_BUILD_PARALLEL_LEVEL' in os.environ and os.environ['CMAKE_BUILD_PARALLEL_LEVEL'].isnumeric():
++-        return int(os.environ['CMAKE_BUILD_PARALLEL_LEVEL'])
+ -    try:
+ -        mem_bytes = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')  
+ -        mem_gib = mem_bytes/(1024.**3)

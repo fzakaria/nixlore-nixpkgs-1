@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: 2.13.2 -> 2.14.0
-Date: Fri, 31 May 2024 07:18:22 +0000
-Message-ID: <316083.patch.d313919498cd@nixpkgs.nixlore.dev>
-In-Reply-To: <316083@nixpkgs.nixlore.dev>
-References: <316083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: 2.7.6 -> 2.8.4
+Date: Fri, 31 May 2024 07:25:17 +0000
+Message-ID: <316076.r2090067512@nixpkgs.nixlore.dev>
+In-Reply-To: <316076@nixpkgs.nixlore.dev>
+References: <316076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316083/commits/d313919498cdebe8c1c3d80509c4b6265f9b329a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316076#pullrequestreview-2090067512
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm not sure we should actively migrate code over to another code formatter. At least, I'd leave it up to the individual package maintainers for now.
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-index e9394ab92267..2441f765482e 100644
---- a/pkgs/by-name/fa/fastfetch/package.nix
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -47,13 +47,13 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.13.2";
-+  version = "2.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     rev = finalAttrs.version;
--    hash = "sha256-Wt+HFl+HJKMzC8O0JslVLpHFrmVVSBpac79TsKVpz+k=";
-+    hash = "sha256-RJDRxH9VKNxBSfoFl1rDTeKKyLC3C09F0Z3ksJoMDRk=";
-   };
- 
-   outputs = [ "out" "man" ];
+Squashing it into the same commit that does a bump makes this very hard to review. Please make it two separate commits at least, or leave the reformatting up to the maintainers, or a tree wide formatting, if that happens at some point.

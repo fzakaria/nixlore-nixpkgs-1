@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: init at 0.2.4
-Date: Fri, 31 May 2024 22:24:48 +0000
-Message-ID: <316248.r2091787469@nixpkgs.nixlore.dev>
-In-Reply-To: <316248@nixpkgs.nixlore.dev>
-References: <316248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hurl: add shell completions
+Date: Fri, 31 May 2024 22:25:29 +0000
+Message-ID: <316173.rc1622995811@nixpkgs.nixlore.dev>
+In-Reply-To: <316173.patch.e8ebedab9c0c@nixpkgs.nixlore.dev>
+References: <316173@nixpkgs.nixlore.dev> <316173.patch.e8ebedab9c0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248#pullrequestreview-2091787469
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316173#discussion_r1622995811
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/hu/hurl/package.nix b/pkgs/by-name/hu/hurl/package.nix
+> @@ -39,6 +39,13 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    postInstall = ''
+>      installManPage docs/manual/hurl.1 docs/manual/hurlfmt.1
+> +    installShellCompletion --cmd hurl \
+> +      --bash completions/hurl.bash \
+> +      --zsh completions/_hurl \
+> +      --fish completions/hurl.fish
+> +
+> +    installShellCompletion --cmd hurlfmt \
+
+Not available for  the other shells?

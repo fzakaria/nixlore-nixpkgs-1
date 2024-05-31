@@ -1,68 +1,167 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-webui: init at 0.2.4
-Date: Fri, 31 May 2024 20:39:09 +0000
-Message-ID: <316248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-webui: init at 0.2.4
+Date: Fri, 31 May 2024 20:39:10 +0000
+Message-ID: <316248.patch.1860d7862be0@nixpkgs.nixlore.dev>
+In-Reply-To: <316248@nixpkgs.nixlore.dev>
+References: <316248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316248/commits/1860d7862be0fb8a7c240234befd3250f1ce773f
 X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Resolves #309567
-
-### open-webui package
-```sh
-mkdir -p ./{data,static}
-DATA_DIR=$(pwd) STATIC_DIR=$(pwd)/static nix run github:shivaraj-bh/nixpkgs/open-webui#open-webui
-```
-### open-webui service
-```nix
-{
-  services.open-webui.enable = true;
-}
-```
-### open-webui service with ollama
-```nix
-{
-  services.ollama.enable = true;
-  services.open-webui = {
-    enable = true;
-    environment.OLLAMA_API_BASE_URL = "http://localhost:11434";
-  };
-}
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/open-webui/package.nix | 142 +++++++++++++++++++++++++
+ 1 file changed, 142 insertions(+)
+ create mode 100644 pkgs/by-name/op/open-webui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316248
-base-commit: 3e1b36a7403a800db3d7072d9acb1c953aa9d520
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+new file mode 100644
+index 000000000000..735c61184146
+--- /dev/null
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -0,0 +1,142 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  python3,
++  nixosTests,
++}:
++let
++  pname = "open-webui";
++  version = "0.2.4";
++
++  src = fetchFromGitHub {
++    owner = "open-webui";
++    repo = "open-webui";
++    rev = "v${version}";
++    hash = "sha256-jWO0mo26C+QTIX5j3ucDk/no+vQnAh7Q6JwB3lLM83k=";
++  };
++
++  frontend = buildNpmPackage {
++    inherit pname version src;
++
++    npmDepsHash = "sha256-QIgYHZusuq2QD8p8MGsNVhCbz6fR+qP9UuU/kbBkadc=";
++
++    # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
++    # Until this is solved, running python packages from the browser will not work.
++    postPatch = ''
++      substituteInPlace package.json \
++        --replace-fail "npm run pyodide:fetch && vite build" "vite build" \
++    '';
++
++    env.CYPRESS_INSTALL_BINARY = "0"; # disallow cypress from downloading binaries in sandbox
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/share
++      cp -a build $out/share/open-webui
++
++      runHook postInstall
++    '';
++  };
++in
++python3.pkgs.buildPythonApplication rec {
++  inherit pname version src;
++  pyproject = true;
++
++  # The custom hook tries to run `npm install` in `buildPhase`.
++  # We don't have to worry, as nodejs depedencies are managed by `frontend` drv.
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '[tool.hatch.build.hooks.custom]' "" \
++      --replace-fail ', build = "open_webui/frontend"' ""
++  '';
++
++  pythonRelaxDeps = true;
++
++  pythonRemoveDeps = [
++    # using `psycopg2` instead
++    "psycopg2-binary"
++    # using `opencv4`
++    "opencv-python-headless"
++    # package request: https://github.com/NixOS/nixpkgs/issues/317065
++    "rapidocr-onnxruntime"
++    # package request: https://github.com/NixOS/nixpkgs/issues/317066
++    "langfuse"
++    # package request: https://github.com/NixOS/nixpkgs/issues/317068
++    "langchain-chroma"
++  ];
++
++  dependencies = with python3.pkgs; [
++    beautifulsoup4
++    fastapi
++    uvicorn
++    python-multipart
++    flask
++    flask-cors
++    python-socketio
++    python-jose
++    passlib
++    requests
++    aiohttp
++    peewee
++    peewee-migrate
++    psycopg2
++    pymysql
++    bcrypt
++    litellm
++    boto3
++    argon2-cffi
++    apscheduler
++    google-generativeai
++    langchain
++    langchain-community
++    fake-useragent
++    chromadb
++    sentence-transformers
++    pypdf
++    docx2txt
++    python-pptx
++    unstructured
++    markdown
++    pypandoc
++    pandas
++    openpyxl
++    pyxlsb
++    xlrd
++    validators
++    opencv4
++    fpdf2
++    rank-bm25
++    faster-whisper
++    pyjwt
++    black
++    youtube-transcript-api
++    pytube
++  ];
++
++  build-system = with python3.pkgs; [
++    hatchling
++    pythonRelaxDepsHook
++  ];
++
++  pythonImportsCheck = [ "open_webui" ];
++
++  postInstall = ''
++    wrapProgram $out/bin/open-webui \
++      --set FRONTEND_BUILD_DIR "${frontend}/share/open-webui"
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) open-webui;
++  };
++
++  meta = {
++    description = "Full-stack of open-webui. open-webui is a user-friendly WebUI for LLMs (Formerly Ollama WebUI)";
++    homepage = "https://github.com/open-webui/open-webui";
++    changelog = "https://github.com/open-webui/open-webui/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ shivaraj-bh ];
++    mainProgram = "open-webui";
++  };
++}

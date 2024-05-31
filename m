@@ -1,38 +1,25 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] just: genereate man pages and shell completions dynamically
-Date: Fri, 31 May 2024 12:58:11 +0000
-Message-ID: <316156.patch.669bc7294960@nixpkgs.nixlore.dev>
-In-Reply-To: <316156@nixpkgs.nixlore.dev>
-References: <316156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.git-prompt-string-lualine-nvim: init at 2024-04-22
+Date: Fri, 31 May 2024 13:00:27 +0000
+Message-ID: <316142.rc1622386708@nixpkgs.nixlore.dev>
+In-Reply-To: <316142.patch.cd7e46a408a3@nixpkgs.nixlore.dev>
+References: <316142@nixpkgs.nixlore.dev> <316142.patch.cd7e46a408a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316156/commits/669bc7294960d973f43dfee3e200ca06186aee29
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316142#discussion_r1622386708
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These assets are no longer present in the repository
----
- pkgs/by-name/ju/just/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -17370,5 +17370,17 @@ final: prev:
+>      meta.homepage = "https://github.com/jhradilek/vim-snippets/";
+>    };
+>  
+> +  git-prompt-string-lualine-nvim = buildVimPlugin {
+> +    pname = "git-prompt-string-lualine.nvim";
 
-diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index 1a24bd46d8fc..c598c2d1ed5a 100644
---- a/pkgs/by-name/ju/just/package.nix
-+++ b/pkgs/by-name/ju/just/package.nix
-@@ -56,6 +56,14 @@ rustPlatform.buildRustPackage rec {
-   postBuild = ''
-     cargo run --package generate-book
- 
-+    mkdir -p completions man
-+
-+    cargo run -- --man > man/just.1
-+
-+    for shell in bash fish zsh; do
-+        cargo run -- --completions $shell > completions/just.$shell
-+    done
-+
-     # No linkcheck in sandbox
-     echo 'optional = true' >> book/en/book.toml
-     mdbook build book/en
+```suggestion
+    pname = "git-prompt-string-lualine-nvim";
+```

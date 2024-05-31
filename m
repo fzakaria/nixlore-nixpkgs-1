@@ -1,40 +1,92 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lomiri.content-hub: Fetch patch to fix data transfer
-Date: Fri, 31 May 2024 21:10:03 +0000
-Message-ID: <316255.patch.0ddd3a49e916@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lomiri.content-hub: Modernise abit
+Date: Fri, 31 May 2024 21:10:04 +0000
+Message-ID: <316255.patch.120fda2ef344@nixpkgs.nixlore.dev>
 In-Reply-To: <316255@nixpkgs.nixlore.dev>
 References: <316255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316255/commits/0ddd3a49e916136451ccab8689d2dc9f718e35f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316255/commits/120fda2ef344872c39b57f703a033548806687f8
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't have a functional content-hub transfer test, so this slipped through the cracks during testing.
-
-(The background setting in LSS would be an easy one, but that calls an AccountsSetting function that
-doesn't exist outside of Ubuntu, so it wouldn't work anyway.)
+- Some patches have been merged, fetch merged ones if possible & update comments
+- with lib; in meta is frowned-upon
 ---
- pkgs/desktops/lomiri/services/content-hub/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../lomiri/services/content-hub/default.nix   | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/desktops/lomiri/services/content-hub/default.nix b/pkgs/desktops/lomiri/services/content-hub/default.nix
-index 3df927d3ed2d..c57874d3ee77 100644
+index c57874d3ee77..a1fd99757844 100644
 --- a/pkgs/desktops/lomiri/services/content-hub/default.nix
 +++ b/pkgs/desktops/lomiri/services/content-hub/default.nix
-@@ -80,6 +80,13 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://gitlab.com/ubports/development/core/content-hub/-/commit/6e30f4f10ef90e817ca01d32959b6c782de48955.patch";
-       hash = "sha256-TAbYn265RpHpulaRVaHy9XqNF+qoDE7YQIfFMPfqEhw=";
-     })
-+
-+    # Remove when https://gitlab.com/ubports/development/core/lomiri-content-hub/-/merge_requests/40 merged & in release
-+    (fetchpatch {
-+      name = "0006-content-hub-Fix-AppArmor-less-transfer.patch";
-+      url = "https://gitlab.com/ubports/development/core/content-hub/-/commit/b58e5c8babf00ad7c402555c96254ce0165adb9e.patch";
-+      hash = "sha256-a7x/0NiUBmmFlq96jkHyLCL0f5NIFh5JR/H+FQ/2GqI=";
-+    })
+@@ -47,11 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-   postPatch = ''
+   patches = [
+-    # Remove when https://gitlab.com/ubports/development/core/content-hub/-/merge_requests/33 merged & in release
++    # Remove when version > 1.1.1
+     (fetchpatch {
+       name = "0001-content-hub-Migrate-to-GetConnectionCredentials.patch";
+-      url = "https://gitlab.com/ubports/development/core/content-hub/-/commit/9c0eae42d856b4b6e24fa609ade0e674c7a84cfe.patch";
+-      hash = "sha256-IWoCQKSCCk26n7133oG0Ht+iEjavn/IiOVUM+tCLX2U=";
++      url = "https://gitlab.com/ubports/development/core/content-hub/-/commit/9ec9df32f77383eec7994d8e3e6961531bc8464d.patch";
++      hash = "sha256-14dZosMTMa1FDGEMuil0r1Hz6vn+L9XC83NMAqC7Ol8=";
+     })
+ 
+     # Remove when https://gitlab.com/ubports/development/core/content-hub/-/merge_requests/34 merged & in release
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-T+6T9lXne6AhDFv9d7L8JNwdl8f0wjDmvSoNVPkHza4=";
+     })
+ 
+-    # Remove when https://gitlab.com/ubports/development/core/content-hub/-/merge_requests/35 merged & in release
++    # Remove when version > 1.1.1
+     # fetchpatch2 due to renames, https://github.com/NixOS/nixpkgs/issues/32084
+     (fetchpatch2 {
+       name = "0003-content-hub-Add-more-better-GNUInstallDirs-variables-usage.patch";
+@@ -69,16 +69,11 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-kYN0eLwMyM/9yK+zboyEsoPKZMZ4SCXodVYsvkQr2F8=";
+     })
+ 
+-    # Remove when https://gitlab.com/ubports/development/core/content-hub/-/merge_requests/37 merged & in release
++    # Remove when version > 1.1.1
+     (fetchpatch {
+-      name = "0004-content-hub-Fix-generation-of-transfer_files.patch";
+-      url = "https://gitlab.com/ubports/development/core/content-hub/-/commit/7ab3a4421356f83515f0deffb5f97a5b38601c13.patch";
+-      hash = "sha256-MJZm3ny5t0/GX0bd5hGQbPM2k7M4KUvKqce/0cYYgvM=";
+-    })
+-    (fetchpatch {
+-      name = "0005-content-hub-Fix-generation-of-moc_test_harness.patch";
+-      url = "https://gitlab.com/ubports/development/core/content-hub/-/commit/6e30f4f10ef90e817ca01d32959b6c782de48955.patch";
+-      hash = "sha256-TAbYn265RpHpulaRVaHy9XqNF+qoDE7YQIfFMPfqEhw=";
++      name = "0004-content-hub-Fix-generation-of-transfer_files-and-moc_test_harness.patch";
++      url = "https://gitlab.com/ubports/development/core/content-hub/-/commit/68899c75e77e1f34176b8a550d52794413e5070f.patch";
++      hash = "sha256-HAxePnzY/cL2c+o+Aw2N1pdr8rsbHGmRsH2EQkrBcHg=";
+     })
+ 
+     # Remove when https://gitlab.com/ubports/development/core/lomiri-content-hub/-/merge_requests/40 merged & in release
+@@ -182,7 +177,7 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = gitUpdater { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Content sharing/picking service";
+     longDescription = ''
+       content-hub is a mediation service to let applications share content between them,
+@@ -190,10 +185,10 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://gitlab.com/ubports/development/core/content-hub";
+     changelog = "https://gitlab.com/ubports/development/core/content-hub/-/blob/${finalAttrs.version}/ChangeLog";
+-    license = with licenses; [ gpl3Only lgpl3Only ];
++    license = with lib.licenses; [ gpl3Only lgpl3Only ];
+     mainProgram = "content-hub-service";
+-    maintainers = teams.lomiri.members;
+-    platforms = platforms.linux;
++    maintainers = lib.teams.lomiri.members;
++    platforms = lib.platforms.linux;
+     pkgConfigModules = [
+       "libcontent-hub"
+       "libcontent-hub-glib"

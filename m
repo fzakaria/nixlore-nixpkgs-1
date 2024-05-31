@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.5.0 -> 4.5.1
-Date: Fri, 31 May 2024 09:49:23 +0000
-Message-ID: <316103.c2141639664@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2024 09:49:37 +0000
+Message-ID: <316103.c2141640330@nixpkgs.nixlore.dev>
 In-Reply-To: <316103@nixpkgs.nixlore.dev>
 References: <316103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316103#issuecomment-2141639664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316103#issuecomment-2141640330
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316103` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 316103` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 

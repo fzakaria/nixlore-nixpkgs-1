@@ -1,15 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nokazn" <nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thanos: 0.34.1 -> 0.35.1
-Date: Fri, 31 May 2024 10:47:27 +0000
-Message-ID: <315570.closed.1717152447@nixpkgs.nixlore.dev>
-In-Reply-To: <315570@nixpkgs.nixlore.dev>
-References: <315570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.35.3 -> 0.35.5
+Date: Fri, 31 May 2024 10:48:03 +0000
+Message-ID: <315956.c2141755864@nixpkgs.nixlore.dev>
+In-Reply-To: <315956@nixpkgs.nixlore.dev>
+References: <315956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315570
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315956#issuecomment-2141755864
+X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 315956` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- proto

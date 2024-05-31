@@ -1,39 +1,111 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] linux/hardened/patches/6.9: 6.9.1-hardened1 -> 6.9.2-hardened1
-Date: Fri, 31 May 2024 19:17:27 +0000
-Message-ID: <316231.patch.70b9829ec0d3@nixpkgs.nixlore.dev>
-In-Reply-To: <316231@nixpkgs.nixlore.dev>
-References: <316231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luarocks: generate luarocks as well
+Date: Fri, 31 May 2024 19:19:44 +0000
+Message-ID: <316221.c2142853500@nixpkgs.nixlore.dev>
+In-Reply-To: <316221@nixpkgs.nixlore.dev>
+References: <316221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316231/commits/70b9829ec0d350218c51ecbcab5044a9815ff971
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316221#issuecomment-2142853500
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 316221` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 4f1bab3e5009..3a424b3b3963 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -92,11 +92,11 @@
-     "6.9": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.9.1-hardened1.patch",
--            "sha256": "1zp0qwri43v4h234x1vqbwcbd50hryshi7i717xandzkpxvq72l2",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.9.1-hardened1/linux-hardened-6.9.1-hardened1.patch"
-+            "name": "linux-hardened-6.9.2-hardened1.patch",
-+            "sha256": "0ph1m0pnlqrhvddz2mjgcwvs0ddcpzigz8kgi9zi063qinlfbm3q",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.9.2-hardened1/linux-hardened-6.9.2-hardened1.patch"
-         },
--        "sha256": "0jn0qp22vx7xf2mgaj7cwf8agqhahvrwlda4ak6rw67xk2x19d01",
--        "version": "6.9.1"
-+        "sha256": "1yg5j284y1gz7zwxjz2abvlnas259m1y1vzd9lmcqqar5kgmnv6l",
-+        "version": "6.9.2"
-     }
- }
+  1 package marked as broken and skipped:
+
+- lua54Packages.sqlite
+
+  1 package failed to build:
+
+- vimPlugins.haskell-tools-nvim
+
+  85 packages built:
+
+- lua51Packages.argparse
+- lua51Packages.cyan
+- lua51Packages.fzy
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.luacheck
+- lua51Packages.luarocks
+- lua51Packages.luarocks-nix
+- lua51Packages.luarocksCheckHook
+- lua51Packages.luarocks_bootstrap
+- lua51Packages.moonscript
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.sqlite
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua52Packages.argparse
+- lua52Packages.cyan
+- lua52Packages.fzy
+- lua52Packages.luacheck
+- lua52Packages.luarocks
+- lua52Packages.luarocks-nix
+- lua52Packages.luarocksCheckHook
+- lua52Packages.luarocks_bootstrap
+- lua52Packages.moonscript
+- lua52Packages.rocks-config-nvim
+- lua52Packages.rocks-dev-nvim
+- lua52Packages.rocks-git-nvim
+- lua52Packages.rocks-nvim
+- lua52Packages.sqlite
+- lua52Packages.teal-language-server
+- lua52Packages.tl
+- lua53Packages.argparse
+- lua53Packages.cyan
+- lua53Packages.fzy
+- lua53Packages.luacheck
+- lua53Packages.luarocks
+- lua53Packages.luarocks-nix
+- lua53Packages.luarocksCheckHook
+- lua53Packages.luarocks_bootstrap
+- lua53Packages.moonscript
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.sqlite
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua54Packages.argparse
+- lua54Packages.cyan
+- lua54Packages.fzy
+- lua54Packages.luacheck
+- lua54Packages.luarocks
+- lua54Packages.luarocks-nix
+- lua54Packages.luarocksCheckHook
+- lua54Packages.luarocks_bootstrap
+- lua54Packages.moonscript
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- luajitPackages.argparse
+- luajitPackages.cyan
+- luajitPackages.fzy
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.luacheck
+- luajitPackages.luarocks
+- luajitPackages.luarocks-nix
+- luajitPackages.luarocksCheckHook
+- luajitPackages.luarocks_bootstrap
+- luajitPackages.moonscript
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.sqlite
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luarocks-packages-updater
+- mpvScripts.mpv-webm
+- nelua
+- vimPlugins.nvim-teal-maker

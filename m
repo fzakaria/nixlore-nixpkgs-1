@@ -1,65 +1,50 @@
-From: "Camille M. (genesis)" <camillemondon@free.fr>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzupdate: 2.1.0 -> 3.1.0
-Date: Fri, 31 May 2024 11:32:09 +0000
-Message-ID: <316133.patch.934501361453@nixpkgs.nixlore.dev>
-In-Reply-To: <316133@nixpkgs.nixlore.dev>
-References: <316133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.faster-nvim: init at 2024-04-11
+Date: Fri, 31 May 2024 11:34:59 +0000
+Message-ID: <316134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316133/commits/934501361453189ef7e090d48a790a1d269c465e
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316134
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tzupdate/default.nix | 32 ++++++++++++---------
- 1 file changed, 18 insertions(+), 14 deletions(-)
+## Description of changes
+adds https://github.com/pteroctopus/faster.nvim
 
-diff --git a/pkgs/applications/misc/tzupdate/default.nix b/pkgs/applications/misc/tzupdate/default.nix
-index 1bd2eece184c..c991a71e9c0a 100644
---- a/pkgs/applications/misc/tzupdate/default.nix
-+++ b/pkgs/applications/misc/tzupdate/default.nix
-@@ -1,24 +1,28 @@
--{ lib, python3, fetchPypi }:
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
- 
--let
--  inherit (python3.pkgs) buildPythonApplication requests;
--in
--buildPythonApplication rec {
-+rustPlatform.buildRustPackage rec {
-   pname = "tzupdate";
--  version = "2.1.0";
-+  version = "3.1.0";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "5b55795c390e4ccc90e649c8cc387447daaf30a21d68f7196b49824cbcba8adc";
-+  src = fetchFromGitHub {
-+    owner = "cdown";
-+    repo = "tzupdate";
-+    rev = version;
-+    hash = "sha256-eod4yFzX7pATNQmG7jU+r9mnC9nprJ55ufMXpKjw/YI=";
-   };
- 
--  propagatedBuildInputs = [ requests ];
-+  cargoHash = "sha256-5+lp5xlwJxFDqzVxptJPX7z0iLoMkgdwHxvRVIXHF7Y=";
- 
-   meta = with lib; {
--    description = "Update timezone information based on geoip";
--    mainProgram = "tzupdate";
-+    description = "Set the system timezone based on IP geolocation";
-     homepage = "https://github.com/cdown/tzupdate";
--    maintainers = [ ];
--    license = licenses.unlicense;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ camillemndn ];
-+    platforms = platforms.linux;
-+    mainProgram = "tzupdate";
-   };
- }
+cc @GaetanLepage
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316134
+base-commit: 5ceeafa47de0b2e842354147fafc39d567e4cd9c

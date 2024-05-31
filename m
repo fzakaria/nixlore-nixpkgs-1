@@ -1,39 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ad-miner: 1.2.0 -> 1.3.0
-Date: Fri, 31 May 2024 16:39:07 +0000
-Message-ID: <316210.patch.f0e115113898@nixpkgs.nixlore.dev>
-In-Reply-To: <316210@nixpkgs.nixlore.dev>
-References: <316210@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pgsrip: init at 0.1.11
+Date: Fri, 31 May 2024 16:39:08 +0000
+Message-ID: <316209.patch.bdefb92ed932@nixpkgs.nixlore.dev>
+In-Reply-To: <316209@nixpkgs.nixlore.dev>
+References: <316209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316210/commits/f0e115113898d206526e4222b7b110b199270c1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316209/commits/bdefb92ed932ea123b4d58168e0fe65b8cee1428
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/by-name/ad/ad-miner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pg/pgsrip/package.nix | 51 ++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/pg/pgsrip/package.nix
 
-diff --git a/pkgs/by-name/ad/ad-miner/package.nix b/pkgs/by-name/ad/ad-miner/package.nix
-index 43170f87474e..3987c12582c9 100644
---- a/pkgs/by-name/ad/ad-miner/package.nix
-+++ b/pkgs/by-name/ad/ad-miner/package.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ad-miner";
--  version = "1.2.0";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mazars-Tech";
-     repo = "AD_Miner";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o1RXuyX2dV0fQwXEeTgmeMYKXiKAqrl+fV8zi1J16Ic=";
-+    hash = "sha256-MoU38UEhk9eUa+slXnYG1eOyDW79J0q5XiM+1UYIGaM=";
-   };
- 
-   # All requirements are pinned
+diff --git a/pkgs/by-name/pg/pgsrip/package.nix b/pkgs/by-name/pg/pgsrip/package.nix
+new file mode 100644
+index 000000000000..6f85b5878b2d
+--- /dev/null
++++ b/pkgs/by-name/pg/pgsrip/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "pgsrip";
++  version = "0.1.11";
++  pyproject = true;
++
++  disabled = python3Packages.pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "ratoaq2";
++    repo = "pgsrip";
++    rev = version;
++    hash = "sha256-H9gZXge+m/bCq25Fv91oFZ8Cq2SRNrKhOaDrLZkjazg=";
++  };
++
++  build-system = [ python3Packages.poetry-core ];
++
++  dependencies = with python3Packages; [
++    babelfish
++    cleanit
++    click
++    numpy
++    opencv-python
++    pysrt
++    pytesseract
++    setuptools
++    trakit
++  ];
++
++  pythonRelaxDeps = [
++    "numpy"
++    "setuptools"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Rip your PGS subtitles";
++    homepage = "https://github.com/ratoaq2/pgsrip";
++    changelog = "https://github.com/ratoaq2/pgsrip/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ eljamm ];
++    mainProgram = "pgsrip";
++  };
++}

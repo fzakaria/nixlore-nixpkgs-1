@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-workspace security updates: 5.27.11.1, 6.0.5.1
-Date: Fri, 31 May 2024 16:06:15 +0000
-Message-ID: <316200.c2142565694@nixpkgs.nixlore.dev>
-In-Reply-To: <316200@nixpkgs.nixlore.dev>
-References: <316200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] telegram-desktop: 5.0.2 -> 5.0.6
+Date: Fri, 31 May 2024 16:07:14 +0000
+Message-ID: <316195.merged.1717171634@nixpkgs.nixlore.dev>
+In-Reply-To: <316195@nixpkgs.nixlore.dev>
+References: <316195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316200#issuecomment-2142565694
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316195
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build plasma5Packages.plasma-desktop kdePackages.plasma-desktop
+Merged into release-24.05 as 98db3eb284707b116a1cf8279cb23613078a7d3c.

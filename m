@@ -1,15 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}.lldb: add patch to remove origin variable
-Date: Fri, 31 May 2024 04:00:55 +0000
-Message-ID: <316045.c2141192339@nixpkgs.nixlore.dev>
-In-Reply-To: <316045@nixpkgs.nixlore.dev>
-References: <316045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2024-05-23 -> 0-unstable-2024-05-30
+Date: Fri, 31 May 2024 04:19:44 +0000
+Message-ID: <315999.c2141206488@nixpkgs.nixlore.dev>
+In-Reply-To: <315999@nixpkgs.nixlore.dev>
+References: <315999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316045#issuecomment-2141192339
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315999#issuecomment-2141206488
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should get the `backport release-24.05` label too
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,19 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby-modules: improve cross-compilation support
-Date: Thu, 30 May 2024 23:18:16 +0000
-Message-ID: <270242.c2140991921@nixpkgs.nixlore.dev>
-In-Reply-To: <270242@nixpkgs.nixlore.dev>
-References: <270242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: init at 0.4.1
+Date: Fri, 31 May 2024 08:54:52 +0000
+Message-ID: <270372.c2141534881@nixpkgs.nixlore.dev>
+In-Reply-To: <270372@nixpkgs.nixlore.dev>
+References: <270372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270242#issuecomment-2140991921
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#issuecomment-2141534881
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m really confused here, is this PR somehow blocklisted? Is Ruby ecosystem so dead that we don’t review changes anymore (e.g. #258705 also took a long time to merge)? Am I the only one actually using it (given that nobody complained about this issue before)? Do I have to sell my soul to the devil to get this PR reviewed? It’s been *6 months* (that’s a full NixOS release cycle) with *zero* feedback from maintainers and requested reviewers. 😢
+I've added an update script based on others, but the last line fails:
+
+> cp: cannot stat '/tmp/deps-nexus-mods-app-4mor2K/home/.nuget/packages/*': No such file or directory
+
+Does anyone know how to fix it?

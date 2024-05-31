@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llmx: init at 0.0.21a0
-Date: Fri, 31 May 2024 14:43:46 +0000
-Message-ID: <312953.c2142418528@nixpkgs.nixlore.dev>
-In-Reply-To: <312953@nixpkgs.nixlore.dev>
-References: <312953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: 7.8.0 -> 7.9.0
+Date: Fri, 31 May 2024 15:35:30 +0000
+Message-ID: <312904.r2091145233@nixpkgs.nixlore.dev>
+In-Reply-To: <312904@nixpkgs.nixlore.dev>
+References: <312904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312953#issuecomment-2142418528
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312904#pullrequestreview-2091145233
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.llmx python312Packages.llmx
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-workspace security updates: 5.27.11.1, 6.0.5.1
-Date: Fri, 31 May 2024 16:42:54 +0000
-Message-ID: <316200.c2142627725@nixpkgs.nixlore.dev>
-In-Reply-To: <316200@nixpkgs.nixlore.dev>
-References: <316200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gate: 0.36.7 -> 0.37.0
+Date: Fri, 31 May 2024 16:50:56 +0000
+Message-ID: <316198.r2091305323@nixpkgs.nixlore.dev>
+In-Reply-To: <316198@nixpkgs.nixlore.dev>
+References: <316198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316200#issuecomment-2142627725
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316198#pullrequestreview-2091305323
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-316200-to-release-24.05 origin/release-24.05
-cd .worktree/backport-316200-to-release-24.05
-git switch --create backport-316200-to-release-24.05
-git cherry-pick -x a4e1477b615ac47995219561199269537f02965c fc1689148040bcaf91ffece8c899d0d1aa98044c
-```
+Reviewed-by: XBagon <XBagon@users.noreply.github.com>

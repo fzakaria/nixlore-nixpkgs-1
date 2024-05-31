@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimpPlugins.gmic: 3.3.5 -> 3.3.6
-Date: Fri, 31 May 2024 22:23:14 +0000
-Message-ID: <316223.c2143052975@nixpkgs.nixlore.dev>
-In-Reply-To: <316223@nixpkgs.nixlore.dev>
-References: <316223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: 1.0-unstable-2024-05-10 -> 1.0-unstable-2024-05-30
+Date: Fri, 31 May 2024 22:23:52 +0000
+Message-ID: <316242.c2143053510@nixpkgs.nixlore.dev>
+In-Reply-To: <316242@nixpkgs.nixlore.dev>
+References: <316242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316223#issuecomment-2143052975
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316242#issuecomment-2143053510
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+@NixOS/nixpkgs-merge-bot merge

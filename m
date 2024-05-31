@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.yojson: 2.1.2 -> 2.2.0
-Date: Fri, 31 May 2024 15:15:26 +0000
-Message-ID: <316182.patch.a6283689b628@nixpkgs.nixlore.dev>
-In-Reply-To: <316182@nixpkgs.nixlore.dev>
-References: <316182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] goss,dgoss: 0.4.6 -> 0.4.7
+Date: Fri, 31 May 2024 15:15:41 +0000
+Message-ID: <316183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316182/commits/a6283689b62894d55835492f5c7bb8b827c6e901
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316183
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/yojson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #315551.
 
-diff --git a/pkgs/development/ocaml-modules/yojson/default.nix b/pkgs/development/ocaml-modules/yojson/default.nix
-index c8600cf52b16..1b18e4564bfc 100644
---- a/pkgs/development/ocaml-modules/yojson/default.nix
-+++ b/pkgs/development/ocaml-modules/yojson/default.nix
-@@ -2,11 +2,11 @@
- 
- buildDunePackage rec {
-   pname = "yojson";
--  version = "2.1.2";
-+  version = "2.2.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-community/yojson/releases/download/${version}/yojson-${version}.tbz";
--    hash = "sha256-WfLxq7/Ip8y9v2CIlOXHXop2AG40iZJURG+D4gDftPk=";
-+    hash = "sha256-v9wzvvMUG7qaj6ZqiFtUsp9r+rRQBAiE3Yz3zex4RRk=";
-   };
- 
-   nativeBuildInputs = [ cppo ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316183
+base-commit: 459c008fda1b5596274d4371be195963116fcac8

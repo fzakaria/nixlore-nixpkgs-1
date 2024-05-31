@@ -1,32 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] melpaBuild: improve UX
-Date: Fri, 31 May 2024 11:13:44 +0000
-Message-ID: <316107.rc1622268600@nixpkgs.nixlore.dev>
-In-Reply-To: <316107.patch.7f5aedecb5e7@nixpkgs.nixlore.dev>
-References: <316107@nixpkgs.nixlore.dev> <316107.patch.7f5aedecb5e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoolman: init at 0.22.1
+Date: Fri, 31 May 2024 11:17:04 +0000
+Message-ID: <316110.rc1622272529@nixpkgs.nixlore.dev>
+In-Reply-To: <316110.patch.c649478ee981@nixpkgs.nixlore.dev>
+References: <316110@nixpkgs.nixlore.dev> <316110.patch.c649478ee981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316107#discussion_r1622268600
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#discussion_r1622272529
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
-> @@ -35,25 +35,31 @@ in
+> diff --git a/pkgs/by-name/sp/spoolman/frontend.nix b/pkgs/by-name/sp/spoolman/frontend.nix
+> @@ -0,0 +1,21 @@
 > [...]
-> +    the build process.
-> +  */
-> +, commit ? (args.src.rev or "unknown")
-> +  /*
-> +    recipe: Optional MELPA recipe.  Default: a minimal but not accurate recipe
-> +    You need to provide your own recipe if you want to set :file.
-> +  */
-> +, recipe ? (writeText "${pname}-recipe" ''(${ename} :fetcher git :url "")'')
+> +
+> +  inherit (common) version;
+> +
+> +  src = "${common.src}/client";
+> +
+> +  npmDepsHash = "sha256-+DDG0/T31xNcuBQprwmgjtGWsdxGkxFln0dekL0HT2Q=";
+> +
+> +  meta = common.meta // {
 
-Well, I understand this is not accurate, but there are other fetchers too. 
-The recipe description is a bit free-form:
-
-https://github.com/melpa/melpa?tab=readme-ov-file#recipe-format
-
-(I am cogitating something like a `writeMelpaRecipe` function that converts an input set to the format above.)
+```suggestion
+  installPhase = ''
+    mkdir -p $out
+    cp -r dist/* $out/
+  '';
+```

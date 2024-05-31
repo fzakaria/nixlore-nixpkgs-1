@@ -1,17 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hurl: add shell completions
-Date: Fri, 31 May 2024 14:47:09 +0000
-Message-ID: <316173.r2091044216@nixpkgs.nixlore.dev>
-In-Reply-To: <316173@nixpkgs.nixlore.dev>
-References: <316173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.13.2 -> 2.14.0
+Date: Fri, 31 May 2024 14:48:41 +0000
+Message-ID: <316083.c2142431571@nixpkgs.nixlore.dev>
+In-Reply-To: <316083@nixpkgs.nixlore.dev>
+References: <316083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316173#pullrequestreview-2091044216
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316083#issuecomment-2142431571
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 316083` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+  2 packages built:
+
+- fastfetch
+- fastfetch.man

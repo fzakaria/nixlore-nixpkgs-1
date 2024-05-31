@@ -1,27 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hurl: add shell completions
-Date: Fri, 31 May 2024 22:25:29 +0000
-Message-ID: <316173.rc1622995811@nixpkgs.nixlore.dev>
-In-Reply-To: <316173.patch.e8ebedab9c0c@nixpkgs.nixlore.dev>
-References: <316173@nixpkgs.nixlore.dev> <316173.patch.e8ebedab9c0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] qutip: 4.7.5 -> 5.0.2
+Date: Fri, 31 May 2024 22:26:16 +0000
+Message-ID: <316241.r2091788424@nixpkgs.nixlore.dev>
+In-Reply-To: <316241@nixpkgs.nixlore.dev>
+References: <316241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316173#discussion_r1622995811
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316241#pullrequestreview-2091788424
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hu/hurl/package.nix b/pkgs/by-name/hu/hurl/package.nix
-> @@ -39,6 +39,13 @@ rustPlatform.buildRustPackage rec {
-> [...]
->    postInstall = ''
->      installManPage docs/manual/hurl.1 docs/manual/hurlfmt.1
-> +    installShellCompletion --cmd hurl \
-> +      --bash completions/hurl.bash \
-> +      --zsh completions/_hurl \
-> +      --fish completions/hurl.fish
-> +
-> +    installShellCompletion --cmd hurlfmt \
+Approved.
 
-Not available for  the other shells?
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

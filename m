@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] ethtool: 6.7 -> 6.9
-Date: Fri, 31 May 2024 05:37:03 +0000
-Message-ID: <316075.patch.18a29caf93cc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_040/100]_gtk4:_4.14.3_=E2=86=92_4.14.4?=
+Date: Fri, 31 May 2024 05:37:04 +0000
+Message-ID: <316075.patch.72a631cb5bf2@nixpkgs.nixlore.dev>
 In-Reply-To: <316075@nixpkgs.nixlore.dev>
 References: <316075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/18a29caf93cc2cd1b754380081187a5c32ca9445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/72a631cb5bf28d0ac4706e318d4beddf25f59fa3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/gtk/-/compare/4.14.3...4.14.4
 ---
- pkgs/tools/misc/ethtool/default.nix | 4 ++--
+ pkgs/development/libraries/gtk/4.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/ethtool/default.nix b/pkgs/tools/misc/ethtool/default.nix
-index 72590420e1a1..13b1b4815884 100644
---- a/pkgs/tools/misc/ethtool/default.nix
-+++ b/pkgs/tools/misc/ethtool/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 34a5582ffa67..7d0417beb8c5 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -70,7 +70,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "ethtool";
--  version = "6.7";
-+  version = "6.9";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk4";
+-  version = "4.14.3";
++  version = "4.14.4";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optionals x11Support [ "devdoc" ];
+   outputBin = "dev";
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://kernel/software/network/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-w65SawHOTY32x5SrFw3kpBBNER6o2Ns/H9fCX8uQVhk=";
-+    sha256 = "sha256-pxsDVAEGYcXPF4vGBu1Q/LkYBc8Yl60OsoGDh6X9DNk=";
+     url = with finalAttrs; "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
+-    hash = "sha256-K+XIWL3vEQTTeEjJd5wIk3LI0xUD9u/EuU5TtUb8mkM=";
++    hash = "sha256-RDUYuX6DSPn2QwrENbEBD5psUgf03Gp81dJOOCDO5jM=";
    };
  
-   nativeBuildInputs = [
+   depsBuildBuild = [

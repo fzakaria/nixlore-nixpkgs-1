@@ -1,16 +1,17 @@
-From: "weitzj" <weitzj@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerpipe: 0.3.0 -> 0.3.1
-Date: Fri, 31 May 2024 05:31:58 +0000
-Message-ID: <315405.c2141260804@nixpkgs.nixlore.dev>
-In-Reply-To: <315405@nixpkgs.nixlore.dev>
-References: <315405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pwvucontrol: 0.3.1 -> 0.4.1
+Date: Fri, 31 May 2024 07:58:13 +0000
+Message-ID: <315461.c2141427160@nixpkgs.nixlore.dev>
+In-Reply-To: <315461@nixpkgs.nixlore.dev>
+References: <315461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315405#issuecomment-2141260804
-X-GitHub-Login: weitzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315461#issuecomment-2141427160
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank  please label backport release-24.05
-Thank you
+It looks like the PR that was made after yours was merged first :O
+
+https://github.com/NixOS/nixpkgs/pull/315809

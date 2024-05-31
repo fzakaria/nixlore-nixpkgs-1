@@ -1,26 +1,30 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libphonenumber: fix cross compilation
+Subject: [PATCH 0/1] lcov: 1.16 -> 2.1
 Date: Fri, 31 May 2024 08:42:30 +0000
-Message-ID: <316094@nixpkgs.nixlore.dev>
+Message-ID: <316095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316094
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316095
+X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
 
-fixes `nix build .#pkgsCross.aarch64-multiplatform.libphonenumber`
+Updated via:
+```
+nix-shell -p nix-update --command "nix-update lcov"
+```
+lcov changelog / releases: https://github.com/linux-test-project/lcov/releases
 
 ## Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux  (native, and `pkgsCross.aarch64-multiplatform.libphonenumber`)
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
@@ -45,5 +49,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/316094
+GitHub: https://github.com/NixOS/nixpkgs/pull/316095
 base-commit: 7ccd1516effbc5510391d3b498a7a3bef92a090b

@@ -1,106 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland: 1.22.0 -> 1.23.0
-Date: Fri, 31 May 2024 11:10:25 +0000
-Message-ID: <316130.patch.02828ac32324@nixpkgs.nixlore.dev>
-In-Reply-To: <316130@nixpkgs.nixlore.dev>
-References: <316130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.wasserstein: fix build on aarch64-linux
+Date: Fri, 31 May 2024 11:13:12 +0000
+Message-ID: <316131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316130/commits/02828ac32324446552109118f78c35dfb3e8e494
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316131
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/wayland/darwin.patch            | 22 +++++++++----------
- .../development/libraries/wayland/default.nix |  4 ++--
- 2 files changed, 13 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/wayland/darwin.patch b/pkgs/development/libraries/wayland/darwin.patch
-index 965294dfa5ff..8300307398cf 100644
---- a/pkgs/development/libraries/wayland/darwin.patch
-+++ b/pkgs/development/libraries/wayland/darwin.patch
-@@ -1,13 +1,13 @@
- diff --git a/meson.build b/meson.build
--index 35c3b95..f27e472 100644
-+index 8e28f2a..c8d1dc9 100644
- --- a/meson.build
- +++ b/meson.build
- @@ -16,7 +16,7 @@ config_h.set_quoted('PACKAGE', meson.project_name())
-  config_h.set_quoted('PACKAGE_VERSION', meson.project_version())
-  
-  cc_args = []
---if host_machine.system() != 'freebsd'
--+if host_machine.system() not in ['darwin', 'freebsd']
-+-if host_machine.system() not in ['freebsd', 'openbsd']
-++if host_machine.system() not in ['darwin', 'freebsd', 'openbsd']
-  	cc_args += ['-D_POSIX_C_SOURCE=200809L']
-  endif
-  add_project_arguments(cc_args, language: 'c')
-@@ -24,16 +24,16 @@ index 35c3b95..f27e472 100644
-  config_h.set10('HAVE_BROKEN_MSG_CMSG_CLOEXEC', have_broken_msg_cmsg_cloexec)
-  
-  if get_option('libraries')
---	if host_machine.system() == 'freebsd'
--+	if host_machine.system() in ['darwin', 'freebsd']
-+-	if host_machine.system() in ['freebsd', 'openbsd']
-++	if host_machine.system() in ['darwin', 'freebsd', 'openbsd']
-  		# When building for FreeBSD, epoll(7) is provided by a userspace
-  		# wrapper around kqueue(2).
-  		epoll_dep = dependency('epoll-shim')
- diff --git a/src/event-loop.c b/src/event-loop.c
--index 37cf95d..49a38cb 100644
-+index 45222f7..fb3b464 100644
- --- a/src/event-loop.c
- +++ b/src/event-loop.c
--@@ -48,6 +48,13 @@
-+@@ -49,6 +49,13 @@
-  
-  #define TIMER_REMOVED -2
-  
-@@ -48,22 +48,22 @@ index 37cf95d..49a38cb 100644
-  struct wl_event_source_interface;
-  struct wl_event_source_timer;
- diff --git a/src/wayland-os.c b/src/wayland-os.c
--index a9066ca..483fe64 100644
-+index f00ead4..4dc01d0 100644
- --- a/src/wayland-os.c
- +++ b/src/wayland-os.c
--@@ -69,17 +69,19 @@ wl_os_socket_cloexec(int domain, int type, int protocol)
-+@@ -75,17 +75,19 @@ wl_os_socket_cloexec(int domain, int type, int protocol)
-  {
-  	int fd;
-  
- +#ifdef SOCK_CLOEXEC
-- 	fd = socket(domain, type | SOCK_CLOEXEC, protocol);
-+ 	fd = wl_socket(domain, type | SOCK_CLOEXEC, protocol);
-  	if (fd >= 0)
-  		return fd;
-  	if (errno != EINVAL)
-  		return -1;
- +#endif
-  
-- 	fd = socket(domain, type, protocol);
-+ 	fd = wl_socket(domain, type, protocol);
-  	return set_cloexec_or_close(fd);
-  }
-  
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 8bc53de162f7..5a78a5c993ef 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -34,11 +34,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wayland";
--  version = "1.22.0";
-+  version = "1.23.0";
- 
-   src = fetchurl {
-     url = with finalAttrs; "https://gitlab.freedesktop.org/wayland/wayland/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
--    hash = "sha256-FUCvHqaYpHHC2OnSiDMsfg/TYMjx0Sk267fny8JCWEI=";
-+    hash = "sha256-BbPhV00+Z2JrWXT4YvNrW0J8fO65Zcs2pObC00LkWrI=";
-   };
- 
-   patches = [
+ZHF: #309482
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316131
+base-commit: 4e2290525db49a7389133978743dc8ca4c7744f3

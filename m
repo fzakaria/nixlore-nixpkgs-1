@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.137.5 -> 0.137.6
-Date: Fri, 31 May 2024 22:39:31 +0000
-Message-ID: <316261.c2143064262@nixpkgs.nixlore.dev>
-In-Reply-To: <316261@nixpkgs.nixlore.dev>
-References: <316261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.61 -> 550.40.63
+Date: Fri, 31 May 2024 22:45:12 +0000
+Message-ID: <316267.r2091800732@nixpkgs.nixlore.dev>
+In-Reply-To: <316267@nixpkgs.nixlore.dev>
+References: <316267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316261#issuecomment-2143064262
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316267#pullrequestreview-2091800732
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- zed-editor
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

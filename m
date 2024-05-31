@@ -1,15 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "amyipdev" <amyipdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libliftoff: 0.4.1 -> 0.5.0
-Date: Fri, 31 May 2024 19:41:24 +0000
-Message-ID: <315772.c2142879474@nixpkgs.nixlore.dev>
-In-Reply-To: <315772@nixpkgs.nixlore.dev>
-References: <315772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itools: init at 1.1
+Date: Fri, 31 May 2024 19:58:59 +0000
+Message-ID: <315797.rc1622898526@nixpkgs.nixlore.dev>
+In-Reply-To: <315797.rc1622560709@nixpkgs.nixlore.dev>
+References: <315797@nixpkgs.nixlore.dev> <315797.rc1622560709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315772#issuecomment-2142879474
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315797#discussion_r1622898526
+X-GitHub-Login: amyipdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps it's time for versioned packages here, as the different wlroots versions are going to follow libliftoff versions in the future.
+> diff --git a/pkgs/by-name/it/itools/package.nix b/pkgs/by-name/it/itools/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    owner = "arabeyes-org";
+> +    repo = "itools";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-DxTZaq2SlEmy9k7iAdjctpPkk+2rIaF+xEcfXj/ERWw=";
+> +  };
+> +
+> +  preConfigure = ''
+> +    autoreconf -f -i
+
+Was not aware that it exists. Will try and report back.

@@ -1,48 +1,78 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "Nano Twerpus" <nanotwerp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caddy: 2.7.6 -> 2.8.4
-Date: Fri, 31 May 2024 05:51:18 +0000
-Message-ID: <316076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy: 2.7.6 -> 2.8.4
+Date: Fri, 31 May 2024 05:51:19 +0000
+Message-ID: <316076.patch.ba913eda2df8@nixpkgs.nixlore.dev>
+In-Reply-To: <316076@nixpkgs.nixlore.dev>
+References: <316076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316076/commits/ba913eda2df8eb72147259189d55932012df6301
 X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updates `caddy` from version [`2.7.6`](https://github.com/caddyserver/caddy/releases/tag/v2.7.6) to version [`2.8.4`](https://github.com/caddyserver/caddy/releases/tag/v2.8.4). This commit also adds the `nobadger` build tag, which prevents the `badger-db` implementation of `NoSQL` from being compiled. This reduces the binary size of `caddy`, and is being used by `caddy`'s upstream ever since `2.8.0`.
+Starting with v2.8.0, Caddy recommends building with the `nobadger`
+build tag.
 
-## Things done
+The build tag makes go skip the compilation of the badger-db
+implementation from smallstep/nosql, as it isn't used by Caddy and thus
+slightly shrinks the resulting binary size.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+https://github.com/caddyserver/caddy/releases/tag/v2.8.4
 
+https://github.com/caddyserver/caddy/releases/tag/v2.8.3
+
+https://github.com/caddyserver/caddy/releases/tag/v2.8.2
+
+https://github.com/caddyserver/caddy/releases/tag/v2.8.1
+
+https://github.com/caddyserver/caddy/releases/tag/v2.8.0
+
+diff: https://github.com/caddyserver/caddy/compare/v2.7.6...v2.8.4
 ---
+ pkgs/by-name/ca/caddy/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316076
-base-commit: 77a51024c0f953d503eb3ed364aa4bff378649f8
+diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
+index 73ab67366483..d6832d396c77 100644
+--- a/pkgs/by-name/ca/caddy/package.nix
++++ b/pkgs/by-name/ca/caddy/package.nix
+@@ -8,12 +8,12 @@
+ , stdenv
+ }:
+ let
+-  version = "2.7.6";
++  version = "2.8.4";
+   dist = fetchFromGitHub {
+     owner = "caddyserver";
+     repo = "dist";
+     rev = "v${version}";
+-    hash = "sha256-aZ7hdAZJH1PvrX9GQLzLquzzZG3LZSKOvt7sWQhTiR8=";
++    hash = "sha256-O4s7PhSUTXoNEIi+zYASx8AgClMC5rs7se863G6w+l0=";
+   };
+ in
+ buildGoModule {
+@@ -24,10 +24,10 @@ buildGoModule {
+     owner = "caddyserver";
+     repo = "caddy";
+     rev = "v${version}";
+-    hash = "sha256-th0R3Q1nGT0q5PGOygtD1/CpJmrT5TYagrwQR4t/Fvg=";
++    hash = "sha256-CBfyqtWp3gYsYwaIxbfXO3AYaBiM7LutLC7uZgYXfkQ=";
+   };
+ 
+-  vendorHash = "sha256-ebnSehuhbCY58ctM8IRVMfNxxbJBp6ht9cbuLdGFNek=";
++  vendorHash = "sha256-1Api8bBZJ1/oYk4ZGIiwWCSraLzK9L+hsKXkFtk6iVM=";
+ 
+   subPackages = [ "cmd/caddy" ];
+ 
+@@ -36,6 +36,9 @@ buildGoModule {
+     "-X github.com/caddyserver/caddy/v2.CustomVersion=${version}"
+   ];
+ 
++  # matches upstream since v2.8.0
++  tags = [ "nobadger" ];
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''

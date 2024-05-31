@@ -1,12 +1,12 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] ed: Add runtimeShell to buildInputs
-Date: Fri, 31 May 2024 05:37:35 +0000
-Message-ID: <316075.patch.63a8461b203c@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] gzip: Add runtimeShell to buildInputs
+Date: Fri, 31 May 2024 05:37:36 +0000
+Message-ID: <316075.patch.be0a82497139@nixpkgs.nixlore.dev>
 In-Reply-To: <316075@nixpkgs.nixlore.dev>
 References: <316075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/63a8461b203c8d3b567eec1c858ece3d82dc9142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/be0a824971392d38ceba9f871f4922f04e8e332f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,25 +18,26 @@ use the stdenv's shell, which during bootstrap is build in the previous
 stdenv. By using runtimeShell from the current stdenv, we can shorten the
 FreeBSD bootstrap process significantly.
 ---
- pkgs/applications/editors/ed/generic.nix | 2 ++
+ pkgs/tools/compression/gzip/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/editors/ed/generic.nix b/pkgs/applications/editors/ed/generic.nix
-index 70ec6badf25e..70ffdb4c4af9 100644
---- a/pkgs/applications/editors/ed/generic.nix
-+++ b/pkgs/applications/editors/ed/generic.nix
-@@ -13,12 +13,14 @@
- , stdenv
+diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+index baff7f030387..56803742d605 100644
+--- a/pkgs/tools/compression/gzip/default.nix
++++ b/pkgs/tools/compression/gzip/default.nix
+@@ -2,6 +2,7 @@
  , fetchurl
- , lzip
+ , makeWrapper
+ , xz
 +, runtimeShellPackage
  }:
  
- stdenv.mkDerivation {
-   inherit pname version src patches;
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -22,6 +23,7 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ lzip ];
-+  buildInputs = [ runtimeShellPackage ];
+   enableParallelBuilding = true;
  
-   configureFlags = [
-     "CC=${stdenv.cc.targetPrefix}cc"
++  buildInputs = [ runtimeShellPackage];
+   nativeBuildInputs = [ xz.bin makeWrapper ];
+ 
+   makeFlags = [

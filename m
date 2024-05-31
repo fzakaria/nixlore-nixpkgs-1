@@ -1,46 +1,31 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxd-virtual-machine-image: install initial configuration read-write
-Date: Fri, 31 May 2024 13:40:31 +0000
-Message-ID: <316162.patch.dfd0d14efc14@nixpkgs.nixlore.dev>
-In-Reply-To: <316162@nixpkgs.nixlore.dev>
-References: <316162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia.withPackages: fix compatibility with new git security features
+Date: Fri, 31 May 2024 13:57:16 +0000
+Message-ID: <316084.rc1622463491@nixpkgs.nixlore.dev>
+In-Reply-To: <316084.rc1622329644@nixpkgs.nixlore.dev>
+References: <316084@nixpkgs.nixlore.dev> <316084.rc1622329644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316162/commits/dfd0d14efc14c5673be1ce76753ea4e8140868bc
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316084#discussion_r1622463491
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/maintainers/scripts/lxd/lxd-container-image.nix       | 2 +-
- nixos/maintainers/scripts/lxd/lxd-virtual-machine-image.nix | 3 +--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/julia-modules/depot.nix b/pkgs/development/julia-modules/depot.nix
+> @@ -52,7 +52,10 @@ runCommand "julia-depot" {
+>    # for finding the extra packages we need to add
+>    python ${./python}/find_package_implications.py "${closureYaml}" '${lib.generators.toJSON {} packageImplications}' extra_package_names.txt
+>  
+> -  # git config --global --add safe.directory '/nix'
+> +  # Work around new git security features added in git 2.44.1
+> +  # See https://github.com/NixOS/nixpkgs/issues/315890
+> +  git config --global --add safe.directory '*'
 
-diff --git a/nixos/maintainers/scripts/lxd/lxd-container-image.nix b/nixos/maintainers/scripts/lxd/lxd-container-image.nix
-index 930ab34af385..8c0e75e84f75 100644
---- a/nixos/maintainers/scripts/lxd/lxd-container-image.nix
-+++ b/nixos/maintainers/scripts/lxd/lxd-container-image.nix
-@@ -20,7 +20,7 @@
-     };
-   in ''
-     if [ ! -e /etc/nixos/configuration.nix ]; then
--      install -m 644 -D ${config} /etc/nixos/configuration.nix
-+      install -m 0644 -D ${config} /etc/nixos/configuration.nix
-     fi
-   '';
- 
-diff --git a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image.nix b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image.nix
-index bbbdd1f3fa17..8a1c9b0d634c 100644
---- a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image.nix
-+++ b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image.nix
-@@ -20,8 +20,7 @@
-     };
-   in ''
-     if [ ! -e /etc/nixos/configuration.nix ]; then
--      mkdir -p /etc/nixos
--      cp ${config} /etc/nixos/configuration.nix
-+      install -m 0644 -D ${config} /etc/nixos/configuration.nix
-     fi
-   '';
- 
+It doesn't appear that the `safe.directory` option supports parent directories or wildcards outside of the single `*`. I tried the following strings:
+
+```
+'${config.nix.storeDir or builtins.storeDir}'
+'${config.nix.storeDir or builtins.storeDir}/*'
+'${config.nix.storeDir or builtins.storeDir}/**/*'
+```

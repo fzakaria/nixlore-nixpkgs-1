@@ -1,17 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccache: 4.9.1 -> 4.10
-Date: Fri, 31 May 2024 13:01:42 +0000
-Message-ID: <315714.c2142093601@nixpkgs.nixlore.dev>
-In-Reply-To: <315714@nixpkgs.nixlore.dev>
-References: <315714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puppet-bolt: do not reset default gem config
+Date: Fri, 31 May 2024 13:17:15 +0000
+Message-ID: <316023.c2142145276@nixpkgs.nixlore.dev>
+In-Reply-To: <316023@nixpkgs.nixlore.dev>
+References: <316023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315714#issuecomment-2142093601
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316023#issuecomment-2142145276
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh oops - my bad. Looking at this again today, I was wrong about using `nativeCheckInputs` for `doctest`. We should be using `checkInputs`. Then we can enable `strictDeps = true` to enforce strict separation between each type of input.
+@ofborg eval
 
-I'll just push those changes myself to avoid another back and forth on the code review. Then this should be good to merge once all the checks are green!
+EDIT: looks like the command doesn't work :/

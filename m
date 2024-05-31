@@ -1,15 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: julia.withPackages: git "detected dubious ownership in repository"
-Date: Fri, 31 May 2024 04:30:50 +0000
-Message-ID: <315890.c2141214187@nixpkgs.nixlore.dev>
-In-Reply-To: <315890@nixpkgs.nixlore.dev>
-References: <315890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ejson2env: add tests
+Date: Fri, 31 May 2024 04:36:33 +0000
+Message-ID: <316029.rc1621698381@nixpkgs.nixlore.dev>
+In-Reply-To: <316029.rc1621687862@nixpkgs.nixlore.dev>
+References: <316029@nixpkgs.nixlore.dev> <316029.rc1621687862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315890#issuecomment-2141214187
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316029#discussion_r1621698381
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure if the error is intentional, but the changes in that version are explained in https://github.blog/2024-05-14-securing-git-addressing-5-new-vulnerabilities/
+> diff --git a/pkgs/tools/admin/ejson2env/test-decryption.nix b/pkgs/tools/admin/ejson2env/test-decryption.nix
+> @@ -0,0 +1,17 @@
+> +{ ejson2env, runCommand }:
+> +runCommand "check-ejson2env.sh" {} ''
+
+Is that a preferred alternative, or an FYI alternative? :)

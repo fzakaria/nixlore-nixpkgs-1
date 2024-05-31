@@ -1,67 +1,49 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginxQuic: apply patches for CVE-2024-32760, CVE-2024-31079, CVE-2024-35200 and CVE-2024-34161
-Date: Fri, 31 May 2024 10:26:56 +0000
-Message-ID: <316119.patch.0a4cb92cfbef@nixpkgs.nixlore.dev>
-In-Reply-To: <316119@nixpkgs.nixlore.dev>
-References: <316119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] toml-f: fix build on aarch64-linux
+Date: Fri, 31 May 2024 10:27:51 +0000
+Message-ID: <316120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316119/commits/0a4cb92cfbef90077b7ae5eb79fd832d675ec7b3
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316120
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/quic.nix | 34 ++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/servers/http/nginx/quic.nix b/pkgs/servers/http/nginx/quic.nix
-index ea5af571f110..3eeabd2e3d86 100644
---- a/pkgs/servers/http/nginx/quic.nix
-+++ b/pkgs/servers/http/nginx/quic.nix
-@@ -1,5 +1,6 @@
- { callPackage
- , nginxMainline
-+, fetchpatch
- , ...
- } @ args:
- 
-@@ -11,4 +12,37 @@ callPackage ./generic.nix args {
-   configureFlags = [
-     "--with-http_v3_module"
-   ];
-+
-+  extraPatches = [
-+    (fetchpatch {
-+      name = "CVE-2024-32760_CVE-2024-31079_CVE-2024-35200_CVE-2024-34161_1.patch";
-+      url = "https://hg.nginx.org/nginx/raw-rev/04bc350b2919";
-+      hash = "sha256-zIt5epu1vox8z9oONuHF+eYLrECxVZPMOjI2rp6yBTQ=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2024-32760_CVE-2024-31079_CVE-2024-35200_CVE-2024-34161_2.patch";
-+      url = "https://hg.nginx.org/nginx/raw-rev/08f8e9c33a08";
-+      hash = "sha256-w324E98LgRDaMF9RKQdUCmntMv2vxdBTPDLk+Y2Gb9Y=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2024-32760_CVE-2024-31079_CVE-2024-35200_CVE-2024-34161_3.patch";
-+      url = "https://hg.nginx.org/nginx/raw-rev/ed593e26c79a";
-+      hash = "sha256-yrBKfsGlI93ln1jlvBCY5PspPED40mOH80xWH7WjXOE=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2024-32760_CVE-2024-31079_CVE-2024-35200_CVE-2024-34161_4.patch";
-+      url = "https://hg.nginx.org/nginx/raw-rev/e4e9d7003b31";
-+      hash = "sha256-FVEWP4bUaWAx5aKoAvn2qFWZ6aWb9PhAJeUV25wXMrw=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2024-32760_CVE-2024-31079_CVE-2024-35200_CVE-2024-34161_5.patch";
-+      url = "https://hg.nginx.org/nginx/raw-rev/b32b516f36b1";
-+      hash = "sha256-rZj0f7YXlO2hLJ/NSANHmxoawlfyFJ9z3vfu35kt7XQ=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2024-32760_CVE-2024-31079_CVE-2024-35200_CVE-2024-34161_6.patch";
-+      url = "https://hg.nginx.org/nginx/raw-rev/5b3f409d55f0";
-+      hash = "sha256-bURuSZyajMst2k/qIvE9XUVhEhOZ7vwlmL2zpCWyc48=";
-+    })
-+  ];
- }
+ZHF: #309482
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316120
+base-commit: 14272ee95b7392f0462612f6995ca2bb286fa336

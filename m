@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cinnamon-nvim: init at 2024-04-26
-Date: Fri, 31 May 2024 13:01:36 +0000
-Message-ID: <316141.rc1622387943@nixpkgs.nixlore.dev>
-In-Reply-To: <316141.patch.d0e62a8352eb@nixpkgs.nixlore.dev>
-References: <316141@nixpkgs.nixlore.dev> <316141.patch.d0e62a8352eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.git-prompt-string-lualine-nvim: init at 2024-04-22
+Date: Fri, 31 May 2024 13:03:53 +0000
+Message-ID: <316142.rc1622390432@nixpkgs.nixlore.dev>
+In-Reply-To: <316142.rc1622386708@nixpkgs.nixlore.dev>
+References: <316142@nixpkgs.nixlore.dev> <316142.rc1622386708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316141#discussion_r1622387943
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316142#discussion_r1622390432
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,9 +17,7 @@ Content-Transfer-Encoding: 8bit
 >      meta.homepage = "https://github.com/jhradilek/vim-snippets/";
 >    };
 >  
-> +  cinnamon-nvim = buildVimPlugin {
-> +    pname = "cinnamon.nvim";
+> +  git-prompt-string-lualine-nvim = buildVimPlugin {
+> +    pname = "git-prompt-string-lualine.nvim";
 
-```suggestion
-    pname = "cinnamon-nvim";
-```
+Oh, good catch! I'll go fix that.

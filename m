@@ -1,42 +1,42 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fluffychat: pin to flutter 3.19
-Date: Fri, 31 May 2024 12:08:24 +0000
-Message-ID: <316144.patch.fa12dda70e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] flet-client-flutter: pin to flutter 3.19
+Date: Fri, 31 May 2024 12:08:25 +0000
+Message-ID: <316144.patch.44f3630b9160@nixpkgs.nixlore.dev>
 In-Reply-To: <316144@nixpkgs.nixlore.dev>
 References: <316144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316144/commits/fa12dda70e9d544b846762bf63bd2c7abfbaccb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316144/commits/44f3630b91602f20bd7121c3cf49f1dcef38954d
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream still builds with flutter 3.19.6 in release 1.20.0, and I'm
-having graphical issues (black window on some pages) using flutter 3.22.
+Unable to start with flutter 3.22. See
+https://github.com/NixOS/nixpkgs/issues/313292
 ---
- .../networking/instant-messengers/fluffychat/default.nix      | 4 ++--
+ pkgs/by-name/fl/flet-client-flutter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-index d2a43e989bb8..66d7abc0822d 100644
---- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-@@ -4,7 +4,7 @@
- , imagemagick
- , mesa
- , libdrm
+diff --git a/pkgs/by-name/fl/flet-client-flutter/package.nix b/pkgs/by-name/fl/flet-client-flutter/package.nix
+index 949e6f929575..73e714c8cfa5 100644
+--- a/pkgs/by-name/fl/flet-client-flutter/package.nix
++++ b/pkgs/by-name/fl/flet-client-flutter/package.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , fetchFromGitHub
+ , pkg-config
 -, flutter
 +, flutter319
- , pulseaudio
- , makeDesktopItem
- , gnome
-@@ -16,7 +16,7 @@ let
-   libwebrtcRpath = lib.makeLibraryPath [ mesa libdrm ];
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
- in
--flutter.buildFlutterApplication (rec {
-+flutter319.buildFlutterApplication (rec {
-   pname = "fluffychat-${targetFlutterPlatform}";
-   version = "1.20.0";
+ , gst_all_1
+ , libunwind
+ , makeWrapper
+@@ -16,7 +16,7 @@
+ , flet-client-flutter
+ }:
+ 
+-flutter.buildFlutterApplication rec {
++flutter319.buildFlutterApplication rec {
+   pname = "flet-client-flutter";
+   version = "0.22.1";
  

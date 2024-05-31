@@ -1,62 +1,47 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eta: init at 1.0.1
-Date: Fri, 31 May 2024 00:07:37 +0000
-Message-ID: <316022.rc1621535414@nixpkgs.nixlore.dev>
-In-Reply-To: <316022.rc1621527283@nixpkgs.nixlore.dev>
-References: <316022@nixpkgs.nixlore.dev> <316022.rc1621527283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/release-notes: highlight desktop environment updates
+Date: Fri, 31 May 2024 00:14:00 +0000
+Message-ID: <316026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316022#discussion_r1621535414
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316026
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/eta/package.nix b/pkgs/by-name/et/eta/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "aioobe";
-> +    repo = "eta";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-UQ8ZoxFAy5dKtXTLwPolPMd7YJeEjsK639RkGCMY6rU=";
-> +  };
-> +
+## Description of changes
 
-Treeview of result without change
-<pre>
-result
-├── bin
-│   └── eta
-└── share
-    └── man
-        └── man1
-            └── eta.1.gz
-</pre>
+## Things done
 
-Treeview of result added outputs without removing flags
-<pre>
-result
-└── bin
-    └── eta
-</pre>
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  Without Flag
-<pre>
-error: builder for '/nix/store/vcvmq35dsfb05a0sgx429rlm0gr0pcvx-eta-1.0.1.drv' failed with exit code 2;
-       last 10 log lines:
-       > gcc -Wall  -Isrc -c src/options.c  -o obj/options.o
-       > mkdir -p obj
-       > gcc -Wall  -Isrc -c src/printing.c  -o obj/printing.o
-       > gcc -Wall  obj/eta.o obj/eta_calc.o obj/measurements.o obj/options.o obj/printing.o  -o eta
-       > Running phase: installPhase
-       > install flags: SHELL=/nix/store/306znyj77fv49kwnkpxmb0j2znqpa8bj-bash-5.2p26/bin/bash pkgconfigdir=/nix/store/n9hsl2rvz8gcdgf1cnnyj809xy4iayvq-eta-1.0.1/lib/pkgconfig m4datadir=/nix/store/n9hsl2rvz8gcdgf1cnnyj809xy4iayvq-eta-1.0.1/share/aclocal aclocaldir=/nix/store/n9hsl2rvz8gcdgf1cnnyj809xy4iayvq-eta-1.0.1/share/aclocal install
-       > install -D eta \
-       >         /usr/local/bin/eta
-       > install: cannot create directory '/usr': Permission denied
-       > make: *** [Makefile:22: install] Error 1
-       For full logs, run 'nix log /nix/store/vcvmq35dsfb05a0sgx429rlm0gr0pcvx-eta-1.0.1.drv'.
-</pre>
+---
 
-Edit: looked deeply into this and second one created seperate -man to /nix/store
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316026
+base-commit: 6606ce9c0c8e1cf336cca01ba586feb43b7ff316

@@ -1,23 +1,15 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torch: add libnvrtc to torch's runpath
-Date: Fri, 31 May 2024 18:34:34 +0000
-Message-ID: <315694.c2142791633@nixpkgs.nixlore.dev>
-In-Reply-To: <315694@nixpkgs.nixlore.dev>
-References: <315694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.126.4 -> 0.126.5
+Date: Fri, 31 May 2024 18:39:28 +0000
+Message-ID: <315709.merged.1717180768@nixpkgs.nixlore.dev>
+In-Reply-To: <315709@nixpkgs.nixlore.dev>
+References: <315709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315694#issuecomment-2142791633
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315709
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I ran something like `torch.randn(10, 10).to("cuda").det().item()`
-
-Will do
-
-> Would be nice to add something of the sort to passthru (gpu) tests
-
-Sorry I do not quite follow. Is this a way to add tests that can be run manually but not triggered automatically?
-
-Thanks!
+Merged into master as 7c79d41963b857860367dd31a871002b0787a237.

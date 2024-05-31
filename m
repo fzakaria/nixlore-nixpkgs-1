@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devpod: 0.5.8 -> 0.5.12
-Date: Fri, 31 May 2024 05:13:29 +0000
-Message-ID: <316073.patch.6851e98ae8ec@nixpkgs.nixlore.dev>
-In-Reply-To: <316073@nixpkgs.nixlore.dev>
-References: <316073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil: 0.5.5 -> 0.5.6
+Date: Fri, 31 May 2024 05:27:47 +0000
+Message-ID: <316064.r2089921356@nixpkgs.nixlore.dev>
+In-Reply-To: <316064@nixpkgs.nixlore.dev>
+References: <316064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316073/commits/6851e98ae8ec49250e388c55535459ded651bda5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316064#pullrequestreview-2089921356
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/devpod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/devpod/default.nix b/pkgs/development/tools/devpod/default.nix
-index ce84ab242f44..2a1133bce774 100644
---- a/pkgs/development/tools/devpod/default.nix
-+++ b/pkgs/development/tools/devpod/default.nix
-@@ -23,13 +23,13 @@
- 
- let
-   pname = "devpod";
--  version = "0.5.8";
-+  version = "0.5.12";
- 
-   src = fetchFromGitHub {
-     owner = "loft-sh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fIksTguHaWlbwUWnANyb/ftx3Fhhiz8k5n7N/7lhspc=";
-+    sha256 = "sha256-5JdA5isU4TNqOX8b2mLHLfVBkLNkh6SdaRUXdZHjEM0=";
-   };
- 
-   meta = with lib; {
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,22 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome-keyring: rewrite module and fix unlocking on GDM session login
-Date: Fri, 31 May 2024 09:08:51 +0000
-Message-ID: <315874.rc1622024330@nixpkgs.nixlore.dev>
-In-Reply-To: <315874.rc1621926575@nixpkgs.nixlore.dev>
-References: <315874@nixpkgs.nixlore.dev> <315874.rc1621926575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_29: 1.29.4+k3s1 -> 1.29.5+k3s1
+Date: Fri, 31 May 2024 09:12:19 +0000
+Message-ID: <315957.r2090272477@nixpkgs.nixlore.dev>
+In-Reply-To: <315957@nixpkgs.nixlore.dev>
+References: <315957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315874#discussion_r1622024330
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315957#pullrequestreview-2090272477
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/gnome/gnome-keyring.nix b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
-> @@ -36,6 +36,7 @@ in
->      xdg.portal.extraPortals = with pkgs; [ gnome.gnome-keyring ];
->  
->      security.pam.services.login.enableGnomeKeyring = true;
-> +    security.pam.services.gdm-password.enableGnomeKeyring = config.services.xserver.displayManager.gdm.enable;
+Approved.
 
-I can't test fingerprint and smartcard, but autologin seems fine.
+Reviewed-by: yajo <yajo@users.noreply.github.com>

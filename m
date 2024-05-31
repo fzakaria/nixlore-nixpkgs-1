@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2024-05-23 -> 0-unstable-2024-05-30
-Date: Fri, 31 May 2024 04:19:52 +0000
-Message-ID: <315999.c2141206581@nixpkgs.nixlore.dev>
-In-Reply-To: <315999@nixpkgs.nixlore.dev>
-References: <315999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ejson2env: add tests
+Date: Fri, 31 May 2024 04:24:05 +0000
+Message-ID: <316029.rc1621687862@nixpkgs.nixlore.dev>
+In-Reply-To: <316029.patch.0c66b01048e2@nixpkgs.nixlore.dev>
+References: <316029@nixpkgs.nixlore.dev> <316029.patch.0c66b01048e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315999#issuecomment-2141206581
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316029#discussion_r1621687862
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+> diff --git a/pkgs/tools/admin/ejson2env/test-decryption.nix b/pkgs/tools/admin/ejson2env/test-decryption.nix
+> @@ -0,0 +1,17 @@
+> +{ ejson2env, runCommand }:
+> +runCommand "check-ejson2env.sh" {} ''
+
+```suggestion
+runCommand "check-ejson2env.sh" {
+  nativeBuildInputs = [ ejson2env ];
+} ''
+```

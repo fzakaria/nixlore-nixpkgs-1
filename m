@@ -1,34 +1,61 @@
 From: "yomaq" <yomaq@bsjm.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add yomaq
-Date: Fri, 31 May 2024 01:59:24 +0000
-Message-ID: <316044.patch.ba6025ce4150@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pulumi-esc: init at 0.9.0
+Date: Fri, 31 May 2024 01:59:25 +0000
+Message-ID: <316044.patch.a122af10cabe@nixpkgs.nixlore.dev>
 In-Reply-To: <316044@nixpkgs.nixlore.dev>
 References: <316044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316044/commits/ba6025ce4150d66954ce443a0564a8b72017245a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316044/commits/a122af10cabed737751d83478195a002475b99ae
 X-GitHub-Login: yomaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pu/pulumi-esc/package.nix | 36 ++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/pu/pulumi-esc/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4a5e66b4fd23..b932e8607abd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22678,6 +22678,11 @@
-     githubId = 40352765;
-     name = "Yoctocell";
-   };
-+  yomaq = {
-+    name = "yomaq";
-+    github = "yomaq";
-+    githubId = 112864332;
+diff --git a/pkgs/by-name/pu/pulumi-esc/package.nix b/pkgs/by-name/pu/pulumi-esc/package.nix
+new file mode 100644
+index 000000000000..b74282d66de0
+--- /dev/null
++++ b/pkgs/by-name/pu/pulumi-esc/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "pulumi-esc";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "pulumi";
++    repo = "esc";
++    rev = "v${version}";
++    hash = "sha256-fpS4bnS51Ch3dUvwqHdD4DBpZFZQCqwDlYWotyEfvlQ=";
 +  };
-   yorickvp = {
-     email = "yorickvanpelt@gmail.com";
-     matrix = "@yorickvp:matrix.org";
++
++  subPackages = "cmd/esc";
++
++  vendorHash = "sha256-Wcll/UWgCTBd1Bkbdt6kZZ6jgouWkzkFicv3CvX5hw4=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/pulumi/esc/cmd/esc/cli/version.Version=${src.rev}"
++  ];
++
++  meta = with lib; {
++    description = "Pulumi ESC (Environments, Secrets, and Configuration) for cloud applications and infrastructure";
++    homepage = "https://github.com/pulumi/esc/tree/main";
++    changelog = "https://github.com/pulumi/esc/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ yomaq ];
++    mainProgram = "esc";
++  };
++}

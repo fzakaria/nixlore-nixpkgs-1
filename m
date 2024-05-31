@@ -1,44 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] db-rest: 6.0.4 -> 6.0.5
-Date: Fri, 31 May 2024 20:34:10 +0000
-Message-ID: <316246.patch.f28c234b0888@nixpkgs.nixlore.dev>
-In-Reply-To: <316246@nixpkgs.nixlore.dev>
-References: <316246@nixpkgs.nixlore.dev>
+Subject: Re: Docker images built through `pkgsCross`+`pkgsMusl` contain build host artifacts
+Date: Fri, 31 May 2024 20:36:08 +0000
+Message-ID: <316114.c2142944742@nixpkgs.nixlore.dev>
+In-Reply-To: <316114@nixpkgs.nixlore.dev>
+References: <316114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316246/commits/f28c234b0888768f7c293f1ab301bfab1758fcdb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316114#issuecomment-2142944742
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/db-rest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Probably this attribute:
 
-diff --git a/pkgs/servers/db-rest/default.nix b/pkgs/servers/db-rest/default.nix
-index e8fb0ae506a2..dc216b08e3c2 100644
---- a/pkgs/servers/db-rest/default.nix
-+++ b/pkgs/servers/db-rest/default.nix
-@@ -8,7 +8,7 @@
- }:
- buildNpmPackage rec {
-   pname = "db-rest";
--  version = "6.0.4";
-+  version = "6.0.5";
- 
-   nodejs = nodejs_18;
- 
-@@ -16,10 +16,10 @@ buildNpmPackage rec {
-     owner = "derhuerst";
-     repo = pname;
-     rev = version;
--    hash = "sha256-guiAtPOvU/yqspq+G+mTSIFqBp6Kl0JZBPfjPC+ZM1g=";
-+    hash = "sha256-jMHqJ1whGPz2ti7gn8SPz6o7Fm4oMF6hYjB4wsjKAEU=";
-   };
- 
--  npmDepsHash = "sha256-lJT344HpHJFN3QO6kVAj1NhRFTwS+EVkR0ePbtIguFo=";
-+  npmDepsHash = "sha256-rXBIpar5L6fGpDlphr1PqRNxARSccV7Gi+uTNlCqh7I=";
- 
-   preConfigure = ''
-     patchShebangs ./build/index.js
+```
+$ nix path-info -r $(nix-build -A pkgs.pkgsCross.aarch64-multiplatform-musl.stdenv.cc.cc.libgcc)
+/nix/store/1q9vc0lq7qjlfjz47mfmlzdf86c543jy-xgcc-13.2.0-libgcc
+/nix/store/yfp7dr8m7zi7kxk49wd714gwvhb105hf-libunistring-1.1
+/nix/store/ic63ay0py10fyryaw7345k4ps32da33w-libidn2-2.3.7
+/nix/store/k7zgvzp2r31zkg9xqgjim7mbknryv6bs-glibc-2.39-52
+/nix/store/306znyj77fv49kwnkpxmb0j2znqpa8bj-bash-5.2p26
+/nix/store/chajrzn23i49lv3arl88kazcdm9201gy-musl-aarch64-unknown-linux-musl-1.2.3
+/nix/store/4pi3kp3hlpgzp0g44kgn4zdnz8d4ar6r-musl-aarch64-unknown-linux-musl-1.2.3-bin
+/nix/store/qmy4xjnf8zirvx1zq6ddg8fqzg87lfxy-linux-headers-6.7
+/nix/store/r5fxr6v5g7bll3x2m9hsxwg3p4acnl8g-musl-aarch64-unknown-linux-musl-1.2.3-dev
+/nix/store/gj8i2ag65dgph4pi89bc34ziaklp2bi4-aarch64-unknown-linux-musl-gcc-13.2.0-libgcc
+```
+
+For comparison `glibc` one is a standalone `libgcc` derivation:
+
+```
+$ nix path-info -r $(nix-build -A pkgs.pkgsCross.aarch64-multiplatform.stdenv.cc.cc.libgcc)
+/nix/store/kimql93z5whx29s8h27fil9bwxnckxwn-libgcc-aarch64-unknown-linux-gnu-13.2.0
+```

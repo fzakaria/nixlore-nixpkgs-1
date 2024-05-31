@@ -1,24 +1,23 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.djangorestframework: 3.14.0 -> 3.15.1
-Date: Fri, 31 May 2024 11:05:59 +0000
-Message-ID: <315187.c2141788506@nixpkgs.nixlore.dev>
-In-Reply-To: <315187@nixpkgs.nixlore.dev>
-References: <315187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] supergfxctl-plasmoid: init at 2.0.0
+Date: Fri, 31 May 2024 13:26:57 +0000
+Message-ID: <315196.c2142165404@nixpkgs.nixlore.dev>
+In-Reply-To: <315196@nixpkgs.nixlore.dev>
+References: <315196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315187#issuecomment-2141788506
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315196#issuecomment-2142165404
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-django-dynamic-preferences build fails with Python 3.12 because its tests require distutils which has been removed in Python 3.12.
+`git rebase -i` should give open an editor window:
 
-The failure is not related to this PR so I don’t think it should block the merge. If we’d like to keep the package available on Python 3.12 I suggest we just disable its tests on this specific version until it’s fixed upstream:
+* delete the lines you don't want to include (merge commits and other commits that aren't relevant should be dropped)
+* keep the lines you do want to include (the two commits you intend to keep)
+* reorder the lines to reorder the commits. the first commit is at the top.
+* replace "pick" with "s" or "squash" to squash the commit into the previous line (this is useful for if you have changes across multiple commits that you want to combine into one big commit)
+* then save and exit the editor
 
-```nix
-{
-  pythonImportsCheck = [ "dynamic_preferences" ];
-  doCheck = pythonOlder "3.12";
-}
-```
+A more detailed guide is available at https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History

@@ -1,161 +1,48 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FreeCAD: libmount error on start up (nixos-unstable)
-Date: Fri, 31 May 2024 16:12:15 +0000
-Message-ID: <316204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ki: fix beartype error and format with nixfmt
+Date: Fri, 31 May 2024 16:12:50 +0000
+Message-ID: <316205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316204
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316205
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When attempting to launch FreeCAD, an error is printed to the log, and very few options are available in the application proper.
+## Description of changes
+The `copy_note_media` function wrongly returns a `Frozenset` instead of a `Set`, which raises an error for the newest beartype version (v0.18.5)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Launch FreeCAD using the following flake.nix
-```
-{
-  inputs = {
-    flakeUtils.url = "github:numtide/flake-utils";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-  };
-  outputs = { self, ... } @ inputs:
-    inputs.flakeUtils.lib.eachSystem [ "x86_64-linux" ] (system:
-      let
-        pkgs = import inputs.nixpkgs {
-          inherit system;
-        };
+## Things done
 
-      in rec {
-        devShells = {
-          # The activation script can be used as dev-shell
-          default = with pkgs; mkShell {
-            buildInputs = [
-              freecad
-            ];
-          };
-        };
-
-        devShell = devShells.default;
-      }
-    );
-}
-```
-and the following flake.lock (for reproducibility, it is simply the most current versions as of this post):
-```
-{
-  "nodes": {
-    "flakeUtils": {
-      "inputs": {
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1710146030,
-        "narHash": "sha256-SZ5L6eA7HJ/nmkzGG7/ISclqe6oZdOZTNoesiInkXPQ=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "b1d9ab70662946ef0850d488da1c9019f3a9752a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1716948383,
-        "narHash": "sha256-SzDKxseEcHR5KzPXLwsemyTR/kaM9whxeiJohbL04rs=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "ad57eef4ef0659193044870c731987a6df5cf56b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "root": {
-      "inputs": {
-        "flakeUtils": "flakeUtils",
-        "nixpkgs": "nixpkgs"
-      }
-    },
-    "systems": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    }
-  },
-  "root": "root",
-  "version": 7
-}
-```
-2. Note the error in the log and stdout:
-```
-ddon Manager Warning: Could not import QtWebEngineWidgets -- README data will display as text-only
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/3ii8im8kp432qmr9pbzr5lzsphslzv7q-shiboken2-5.15.11/lib/python3.11/site-packages/shiboken2/files.dir/shibokensupport/feature.py", line 139, in _import
-    return original_import(name, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-<class 'ImportError'>: /nix/store/g1kaiwnzbhm50gfi1i903s4wga91ws1q-util-linux-2.39.2-lib/lib/libmount.so.1: version `MOUNT_2_40' not found (required by /nix/store/c2v6ycn0sjcpx9ww8x7j4ima6xnpssry-glib-2.80.2/lib/libgio-2.0.so.0)
-/nix/store/g1kaiwnzbhm50gfi1i903s4wga91ws1q-util-linux-2.39.2-lib/lib/libmount.so.1: version `MOUNT_2_40' not found (required by /nix/store/c2v6ycn0sjcpx9ww8x7j4ima6xnpssry-glib-2.80.2/lib/libgio-2.0.so.0)
-connect failed: No such file or directory
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/3ii8im8kp432qmr9pbzr5lzsphslzv7q-shiboken2-5.15.11/lib/python3.11/site-packages/shiboken2/files.dir/shibokensupport/feature.py", line 139, in _import
-    return original_import(name, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-<class 'ImportError'>: /nix/store/g1kaiwnzbhm50gfi1i903s4wga91ws1q-util-linux-2.39.2-lib/lib/libmount.so.1: version `MOUNT_2_40' not found (required by /nix/store/c2v6ycn0sjcpx9ww8x7j4ima6xnpssry-glib-2.80.2/lib/libgio-2.0.so.0)
-/nix/store/g1kaiwnzbhm50gfi1i903s4wga91ws1q-util-linux-2.39.2-lib/lib/libmount.so.1: version `MOUNT_2_40' not found (required by /nix/store/c2v6ycn0sjcpx9ww8x7j4ima6xnpssry-glib-2.80.2/lib/libgio-2.0.so.0)
-```
-### Expected behavior
-To launch properly without error, such as the version in nixos-23.11
-
-### Screenshots
-![Screenshot_20240531_110751-1](https://github.com/NixOS/nixpkgs/assets/1538622/33743704-f628-4afd-87f2-5a2b2192e1b2)
-
-### Additional context
-N/A
-
-### Notify maintainers
-
-@viric @gebner @AndersonTorres
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.87, NixOS, 23.11 (Tapir), 23.11.20240421.a5e4bbc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-unstable, nixpkgs-unstable"`
- - channels(omnipotententity): `"nixpkgs"`
- - nixpkgs: `/home/omnipotententity/.nix-defexpr/channels/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/316204
+GitHub: https://github.com/NixOS/nixpkgs/pull/316205
+base-commit: 54d557c0b97e1f695f9c7f9ef7295f60ae3a3d78

@@ -1,25 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] temurin-bin: init at 22, update sources
-Date: Fri, 31 May 2024 09:25:02 +0000
-Message-ID: <314377.rc1622049757@nixpkgs.nixlore.dev>
-In-Reply-To: <314377.rc1615263048@nixpkgs.nixlore.dev>
-References: <314377@nixpkgs.nixlore.dev> <314377.rc1615263048@nixpkgs.nixlore.dev>
+Subject: Re: Floorp PWA desktop files assume floorp is installed to /usr/bin
+Date: Fri, 31 May 2024 10:50:46 +0000
+Message-ID: <314115.c2141759883@nixpkgs.nixlore.dev>
+In-Reply-To: <314115@nixpkgs.nixlore.dev>
+References: <314115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314377#discussion_r1622049757
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314115#issuecomment-2141759883
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
-> @@ -227,7 +227,7 @@ in {
->        ../development/compilers/openjdk/22.nix
->        ../development/compilers/zulu/22.nix
->        {
-> -        openjdk22-bootstrap = temurin-bin.jdk-21;
-> +        openjdk22-bootstrap = temurin-bin.jdk-22;
+Thanks for reporting! As well as the upstream report!
 
-I hadn't considered the dependency on an EOL JDK. That's a good point.
+I can look into it what we can do as I get time. But as I'm the only maintainer for Floorp and currently pretty much out of time due to university and $dayjob, I cannot promise any timeline unfortunately. But happy to review patches, of course, if you'd like to fix it yourself.
 
- By cyclic dependency, I mean that Temurin depends on the same OpenJDK source code that the derivation does.
+Can you provide such a generated `.desktop` file for further investigation?

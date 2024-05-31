@@ -1,32 +1,38 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.4.6 -> 0.4.7
-Date: Fri, 31 May 2024 22:07:02 +0000
-Message-ID: <316263.c2143039580@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2024 22:07:07 +0000
+Message-ID: <316263.c2143039652@nixpkgs.nixlore.dev>
 In-Reply-To: <316263@nixpkgs.nixlore.dev>
 References: <316263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316263#issuecomment-2143039580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316263#issuecomment-2143039652
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 316263` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
 
-  4 packages failed to build:
+  10 packages failed to build:
 
+- python312Packages.langchain
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
 - python312Packages.pyhanko
 - python312Packages.pyhanko.dist
 - python312Packages.xhtml2pdf
 - python312Packages.xhtml2pdf.dist
 
-  56 packages built:
+  50 packages built:
 
 - dmarc-metrics-exporter
 - dmarc-metrics-exporter.dist
@@ -61,12 +67,6 @@ Result of `nixpkgs-review pr 316263` run on x86_64-linux [1](https://github.com/
 - python311Packages.xsdata.dist
 - python312Packages.instructor
 - python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
 - python312Packages.langsmith
 - python312Packages.langsmith.dist
 - python312Packages.pytest-examples

@@ -1,29 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Just: 1.26.0 -> 1.28.0
-Date: Fri, 31 May 2024 21:37:35 +0000
-Message-ID: <316156.c2143013024@nixpkgs.nixlore.dev>
-In-Reply-To: <316156@nixpkgs.nixlore.dev>
-References: <316156@nixpkgs.nixlore.dev>
+Subject: Re: 32-bit Source Engine games can't load their own files
+Date: Fri, 31 May 2024 21:39:48 +0000
+Message-ID: <316251.c2143015329@nixpkgs.nixlore.dev>
+In-Reply-To: <316251@nixpkgs.nixlore.dev>
+References: <316251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316156#issuecomment-2143013024
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316251#issuecomment-2143015329
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The two failures seem related to the just cache, not sure if new or known
-
-```
-       > install flags: PREFIX=/nix/store/k5sn9r08zwhfzdglkb6h5k8dawg9lzmk-aba-0.8.0 MANIFEST_OPTS=--frozen\ --locked\ --profile=release INSTALL_OPTS=--no-track install
-       > cargo build  --frozen --locked --profile=release
-       >     Finished release [optimized] target(s) in 0.15s
-       > cargo install --no-track --frozen --locked --profile=release --root "/nix/store/k5sn9r08zwhfzdglkb6h5k8dawg9lzmk-aba-0.8.0" --path .
-       >   Installing aba v0.8.0 (/build/source)
-       >     Finished release [optimized] target(s) in 0.22s
-       >   Installing /nix/store/k5sn9r08zwhfzdglkb6h5k8dawg9lzmk-aba-0.8.0/bin/aba
-       >    Installed package `aba v0.8.0 (/build/source)` (executable `aba`)
-       > warning: be sure to add `/nix/store/k5sn9r08zwhfzdglkb6h5k8dawg9lzmk-aba-0.8.0/bin` to your PATH to be able to run the installed binaries
-       > error: I/O error in cache dir `/homeless-shelter/.cache/just`: Permission denied (os error 13)
-       For full logs, run 'nix log /nix/store/bbif83z14sdj4vhs6c4qxpa9p7gpx7yf-aba-0.8.0.drv'.
-```
+Which filesystem are you using?

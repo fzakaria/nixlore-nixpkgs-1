@@ -1,101 +1,52 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_{12,13,14,15,16,17,18,git}.lldb: add patch to remove origin variable
-Date: Fri, 31 May 2024 02:05:44 +0000
-Message-ID: <316045.patch.77d03eb68cfb@nixpkgs.nixlore.dev>
-In-Reply-To: <316045@nixpkgs.nixlore.dev>
-References: <316045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openpam: update and move to by-name
+Date: Fri, 31 May 2024 02:11:49 +0000
+Message-ID: <316046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316045/commits/77d03eb68cfb2602c5b2b8b10c214ce98648fa8a
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316046
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llvm/12/lldb/gnu-install-dirs.patch       | 19 +++++++++++++++++++
- .../llvm/13/lldb/gnu-install-dirs.patch       | 19 +++++++++++++++++++
- .../llvm/common/lldb/gnu-install-dirs.patch   | 19 +++++++++++++++++++
- 3 files changed, 57 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/llvm/12/lldb/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/12/lldb/gnu-install-dirs.patch
-index afc945ce2614..9a4d2b272acb 100644
---- a/pkgs/development/compilers/llvm/12/lldb/gnu-install-dirs.patch
-+++ b/pkgs/development/compilers/llvm/12/lldb/gnu-install-dirs.patch
-@@ -89,3 +89,22 @@ index b5633e2..86e4738 100644
-    endif()
-    get_target_property(lldb_python_bindings_dir swig_wrapper_python BINARY_DIR)
-    finish_swig_python("lldb-python" "${lldb_python_bindings_dir}" "${lldb_python_target_dir}")
-+diff --git a/source/API/CMakeLists.txt b/source/API/CMakeLists.txt
-+index b5633e2..86e4738 100644
-+--- a/source/API/CMakeLists.txt	2024-05-30 19:08:14.241656491 -0700
-++++ b/source/API/CMakeLists.txt	2024-05-30 19:08:48.218219667 -0700
-+@@ -113,14 +113,6 @@
-+   ${option_install_prefix}
-+ )
-+ 
-+-# lib/pythonX.Y/dist-packages/lldb/_lldb.so is a symlink to lib/liblldb.so,
-+-# which depends on lib/libLLVM*.so (BUILD_SHARED_LIBS) or lib/libLLVM-10git.so
-+-# (LLVM_LINK_LLVM_DYLIB). Add an additional rpath $ORIGIN/../../../../lib so
-+-# that _lldb.so can be loaded from Python.
-+-if(LLDB_ENABLE_PYTHON AND (BUILD_SHARED_LIBS OR LLVM_LINK_LLVM_DYLIB) AND UNIX AND NOT APPLE)
-+-  set_property(TARGET liblldb APPEND PROPERTY INSTALL_RPATH "\$ORIGIN/../../../../lib${LLVM_LIBDIR_SUFFIX}")
-+-endif()
-+-
-+ if(Python3_RPATH)
-+   set_property(TARGET liblldb APPEND PROPERTY INSTALL_RPATH "${Python3_RPATH}")
-+   set_property(TARGET liblldb APPEND PROPERTY BUILD_RPATH   "${Python3_RPATH}")
-diff --git a/pkgs/development/compilers/llvm/13/lldb/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/13/lldb/gnu-install-dirs.patch
-index afc945ce2614..eba6fbabac62 100644
---- a/pkgs/development/compilers/llvm/13/lldb/gnu-install-dirs.patch
-+++ b/pkgs/development/compilers/llvm/13/lldb/gnu-install-dirs.patch
-@@ -89,3 +89,22 @@ index b5633e2..86e4738 100644
-    endif()
-    get_target_property(lldb_python_bindings_dir swig_wrapper_python BINARY_DIR)
-    finish_swig_python("lldb-python" "${lldb_python_bindings_dir}" "${lldb_python_target_dir}")
-+diff --git a/source/API/CMakeLists.txt b/source/API/CMakeLists.txt
-+index b5633e2..86e4738 100644
-+--- a/source/API/CMakeLists.txt	2024-05-30 21:38:39.829955586 -0700
-++++ b/source/API/CMakeLists.txt	2024-05-30 21:38:48.015673758 -0700
-+@@ -112,14 +112,6 @@
-+   ${option_install_prefix}
-+ )
-+ 
-+-# lib/pythonX.Y/dist-packages/lldb/_lldb.so is a symlink to lib/liblldb.so,
-+-# which depends on lib/libLLVM*.so (BUILD_SHARED_LIBS) or lib/libLLVM-10git.so
-+-# (LLVM_LINK_LLVM_DYLIB). Add an additional rpath $ORIGIN/../../../../lib so
-+-# that _lldb.so can be loaded from Python.
-+-if(LLDB_ENABLE_PYTHON AND (BUILD_SHARED_LIBS OR LLVM_LINK_LLVM_DYLIB) AND UNIX AND NOT APPLE)
-+-  set_property(TARGET liblldb APPEND PROPERTY INSTALL_RPATH "\$ORIGIN/../../../../lib${LLVM_LIBDIR_SUFFIX}")
-+-endif()
-+-
-+ if(Python3_RPATH)
-+   set_property(TARGET liblldb APPEND PROPERTY INSTALL_RPATH "${Python3_RPATH}")
-+   set_property(TARGET liblldb APPEND PROPERTY BUILD_RPATH   "${Python3_RPATH}")
-diff --git a/pkgs/development/compilers/llvm/common/lldb/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/common/lldb/gnu-install-dirs.patch
-index 093b9a8ba3ec..ec550764be81 100644
---- a/pkgs/development/compilers/llvm/common/lldb/gnu-install-dirs.patch
-+++ b/pkgs/development/compilers/llvm/common/lldb/gnu-install-dirs.patch
-@@ -47,3 +47,22 @@ index 7d48491ec89a..c04543585588 100644
-  install(TARGETS lldbIntelFeatures
- -  LIBRARY DESTINATION lib${LLVM_LIBDIR_SUFFIX})
- +  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX})
-+diff --git a/source/API/CMakeLists.txt b/source/API/CMakeLists.txt
-+index 7d48491ec89a..c04543585588 100644
-+--- a/source/API/CMakeLists.txt	2024-05-30 18:59:13.449269853 -0700
-++++ b/source/API/CMakeLists.txt	2024-05-30 19:00:33.721858164 -0700
-+@@ -115,14 +115,6 @@
-+   ${option_install_prefix}
-+ )
-+ 
-+-# lib/pythonX.Y/dist-packages/lldb/_lldb.so is a symlink to lib/liblldb.so,
-+-# which depends on lib/libLLVM*.so (BUILD_SHARED_LIBS) or lib/libLLVM-10git.so
-+-# (LLVM_LINK_LLVM_DYLIB). Add an additional rpath $ORIGIN/../../../../lib so
-+-# that _lldb.so can be loaded from Python.
-+-if(LLDB_ENABLE_PYTHON AND (BUILD_SHARED_LIBS OR LLVM_LINK_LLVM_DYLIB) AND UNIX AND NOT APPLE)
-+-  set_property(TARGET liblldb APPEND PROPERTY INSTALL_RPATH "\$ORIGIN/../../../../lib${LLVM_LIBDIR_SUFFIX}")
-+-endif()
-+-
-+ if(Python3_RPATH)
-+   set_property(TARGET liblldb APPEND PROPERTY INSTALL_RPATH "${Python3_RPATH}")
-+   set_property(TARGET liblldb APPEND PROPERTY BUILD_RPATH   "${Python3_RPATH}")
+https://git.des.dev/OpenPAM/OpenPAM/wiki/Releases-Ximenia
+https://git.des.dev/OpenPAM/OpenPAM/wiki/Releases-Tabebuia
+
+Fixes errata: https://git.des.dev/OpenPAM/OpenPAM/wiki/Errata
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316046
+base-commit: 1b060b2818f6c4dde6edb9556145fc34429b8b9b

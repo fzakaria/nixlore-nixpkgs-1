@@ -1,27 +1,24 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi-esc: init 0.9.0
-Date: Fri, 31 May 2024 21:42:17 +0000
-Message-ID: <316044.rc1622974636@nixpkgs.nixlore.dev>
-In-Reply-To: <316044.rc1622419524@nixpkgs.nixlore.dev>
-References: <316044@nixpkgs.nixlore.dev> <316044.rc1622419524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/release-notes: highlight desktop environment updates
+Date: Fri, 31 May 2024 22:01:45 +0000
+Message-ID: <316026.rc1622984655@nixpkgs.nixlore.dev>
+In-Reply-To: <316026.rc1622966424@nixpkgs.nixlore.dev>
+References: <316026@nixpkgs.nixlore.dev> <316026.rc1622966424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316044#discussion_r1622974636
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316026#discussion_r1622984655
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pulumi-esc/package.nix b/pkgs/by-name/pu/pulumi-esc/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  subPackages = "cmd/esc";
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -42,8 +42,14 @@ In addition to numerous new and upgraded packages, this release has the followin
+>    }
+>    ```
+>  
+> +- Cinnamon has been updated to 6.0. Please be aware that the [Wayland session](https://blog.linuxmint.com/?p=4591) is still experimental in this release and could potentially [affect Xorg sessions](https://blog.linuxmint.com/?p=4639). We suggest a reboot when switching between sessions.
 > +
-> +  vendorHash = "sha256-Wcll/UWgCTBd1Bkbdt6kZZ6jgouWkzkFicv3CvX5hw4=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X=github.com/pulumi/esc/cmd/esc/cli/version.Version=${src.rev}"
+> +- GNOME has been updated to 46 "Kathmandu", which introduces an enhanced Files app, support for OneDrive in Online Accounts, and more changes. Refer to the [release notes](https://release.gnome.org/46/) for more details.
 
-That's great!
+I've updated the Discourse post following this. Will open PRs against nixpkgs and nixos-homepage.

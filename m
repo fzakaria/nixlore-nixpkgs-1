@@ -1,49 +1,61 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove buildFHSEnv `name = pname` workarounds
-Date: Fri, 31 May 2024 22:07:56 +0000
-Message-ID: <316271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove buildFHSEnv `name = pname` workarounds
+Date: Fri, 31 May 2024 22:07:57 +0000
+Message-ID: <316271.patch.985c38aa1ae8@nixpkgs.nixlore.dev>
+In-Reply-To: <316271@nixpkgs.nixlore.dev>
+References: <316271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316271/commits/985c38aa1ae8af225d5a99cd5cf7318ddbeb94fa
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 this works since #271071
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/pdfstudio/common.nix     | 2 +-
+ pkgs/development/tools/hover/default.nix        | 2 +-
+ pkgs/tools/security/beyond-identity/default.nix | 3 +--
+ 3 files changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316271
-base-commit: a7d03e8c380e8682669600f4e91d5088b55ab1ee
+diff --git a/pkgs/applications/misc/pdfstudio/common.nix b/pkgs/applications/misc/pdfstudio/common.nix
+index e7d061123039..726cb6bedcc4 100644
+--- a/pkgs/applications/misc/pdfstudio/common.nix
++++ b/pkgs/applications/misc/pdfstudio/common.nix
+@@ -70,7 +70,7 @@ let
+ in
+ # Package with cups in FHS sandbox, because JAVA bin expects "/usr/bin/lpr" for printing.
+ buildFHSEnv {
+-  name = pname;
++  inherit pname version;
+   targetPkgs = pkgs: [
+     cups
+     thisPackage
+diff --git a/pkgs/development/tools/hover/default.nix b/pkgs/development/tools/hover/default.nix
+index dfaa976aa9e0..7e4259473801 100644
+--- a/pkgs/development/tools/hover/default.nix
++++ b/pkgs/development/tools/hover/default.nix
+@@ -85,7 +85,7 @@ let
+ 
+ in
+ buildFHSEnv rec {
+-  name = pname;
++  inherit pname version;
+   targetPkgs = pkgs: [
+     binutils
+     dejavu_fonts
+diff --git a/pkgs/tools/security/beyond-identity/default.nix b/pkgs/tools/security/beyond-identity/default.nix
+index 31b3439f0e87..878f1f14d173 100644
+--- a/pkgs/tools/security/beyond-identity/default.nix
++++ b/pkgs/tools/security/beyond-identity/default.nix
+@@ -71,8 +71,7 @@ let
+   };
+ # /usr/bin/pkcheck is hardcoded in binary - we need FHS
+ in buildFHSEnv {
+-   inherit meta;
+-   name = pname;
++   inherit pname version meta;
+ 
+    targetPkgs = pkgs: [
+      beyond-identity

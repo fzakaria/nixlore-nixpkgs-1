@@ -1,26 +1,26 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.treelog: drop checkPhase
-Date: Fri, 31 May 2024 19:00:47 +0000
-Message-ID: <316229.patch.41c85a1c2b39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.stringly: drop checkPhase
+Date: Fri, 31 May 2024 19:00:48 +0000
+Message-ID: <316229.patch.6d32c2c53ca0@nixpkgs.nixlore.dev>
 In-Reply-To: <316229@nixpkgs.nixlore.dev>
 References: <316229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316229/commits/41c85a1c2b39c83ce9e3e8f45aa4e870e0cd25f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316229/commits/6d32c2c53ca0264a1528765de336ba375fa4a9ce
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 682927f3ad70475a940d81572c2fb23704f2d88d)
+(cherry picked from commit 51a31a6f4039e0195317d085b969d7e0e6ff3366)
 ---
- pkgs/development/python-modules/treelog/default.nix | 5 -----
+ pkgs/development/python-modules/stringly/default.nix | 5 -----
  1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/treelog/default.nix b/pkgs/development/python-modules/treelog/default.nix
-index 87ef2eca9f14..7739b8253bb4 100644
---- a/pkgs/development/python-modules/treelog/default.nix
-+++ b/pkgs/development/python-modules/treelog/default.nix
+diff --git a/pkgs/development/python-modules/stringly/default.nix b/pkgs/development/python-modules/stringly/default.nix
+index 7d830ff2f839..c7637bb082c7 100644
+--- a/pkgs/development/python-modules/stringly/default.nix
++++ b/pkgs/development/python-modules/stringly/default.nix
 @@ -1,6 +1,5 @@
  {
    lib,
@@ -37,5 +37,5 @@ index 87ef2eca9f14..7739b8253bb4 100644
 -  '';
 -
    meta = with lib; {
-     description = "Logging framework that organizes messages in a tree structure";
-     homepage = "https://github.com/evalf/treelog";
+     description = "Stringly: Human Readable Object Serialization";
+     homepage = "https://github.com/evalf/stringly";

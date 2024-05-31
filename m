@@ -1,17 +1,22 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.uv: 0.2.4 -> 0.2.5
-Date: Fri, 31 May 2024 06:03:07 +0000
-Message-ID: <316065.r2089955637@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2024 06:03:44 +0000
+Message-ID: <316065.c2141290079@nixpkgs.nixlore.dev>
 In-Reply-To: <316065@nixpkgs.nixlore.dev>
 References: <316065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316065#pullrequestreview-2089955637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316065#issuecomment-2141290079
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 316065` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+  4 packages built:
+
+- uv (python311Packages.uv)
+- uv.dist (python311Packages.uv.dist)
+- python312Packages.uv
+- python312Packages.uv.dist

@@ -1,15 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ruby-modules: improve cross-compilation support
-Date: Fri, 31 May 2024 14:15:46 +0000
-Message-ID: <270242.c2142313429@nixpkgs.nixlore.dev>
+Date: Fri, 31 May 2024 14:20:34 +0000
+Message-ID: <270242.c2142331492@nixpkgs.nixlore.dev>
 In-Reply-To: <270242@nixpkgs.nixlore.dev>
 References: <270242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270242#issuecomment-2142313429
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270242#issuecomment-2142331492
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, yes, that sounds good.
+@ofborg build pkgsCross.gnu64.bundler pkgsCross.gnu64.puppet-bolt

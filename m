@@ -1,31 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2024-05-31
-Date: Fri, 31 May 2024 05:36:24 +0000
-Message-ID: <316075@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge pull request #313897 from alyssais/systemd-debug
+Date: Fri, 31 May 2024 05:36:25 +0000
+Message-ID: <316075.patch.74a8103011cf@nixpkgs.nixlore.dev>
+In-Reply-To: <316075@nixpkgs.nixlore.dev>
+References: <316075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/74a8103011cf4f812260fd73fa141ad827b03e25
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the first staging-next iteration that will **not** reach 24.05.  (But there are `staging*-24.05`, as usual.)
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/312133
-##### Mass breakages
-- [x] chromium [see below](#issuecomment-2156324180)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316075
-base-commit: db4332c1eb7214a359dbd21fc7ca4bc1040182e8
+[nixlore: commit 74a8103011cf4f812260fd73fa141ad827b03e25 is a merge and has no patch of its own.]

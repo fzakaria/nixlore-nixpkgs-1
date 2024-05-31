@@ -1,31 +1,18 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] melpaBuild: improve UX
-Date: Fri, 31 May 2024 11:01:23 +0000
-Message-ID: <316107.rc1622247733@nixpkgs.nixlore.dev>
-In-Reply-To: <316107.patch.7f5aedecb5e7@nixpkgs.nixlore.dev>
-References: <316107@nixpkgs.nixlore.dev> <316107.patch.7f5aedecb5e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/networking: use mkIfs on the inner attributes"
+Date: Fri, 31 May 2024 11:05:44 +0000
+Message-ID: <316128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316107#discussion_r1622247733
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316128
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
-> @@ -35,25 +35,31 @@ in
-> [...]
-> +    Default: pname
->    */
-> -, ename ? null
-> +, ename ? pname
->  , version
-> -, recipe
-> +  /*
-> +    commit: Optioal package history commit.  Default: src.rev or "unknown"
+Reverts NixOS/nixpkgs#315921
+Breaks the channel.
 
-Typo:
-
-```suggestion
-    commit: Optional package history commit.  Default: src.rev or "unknown"
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316128
+base-commit: 4e2290525db49a7389133978743dc8ca4c7744f3

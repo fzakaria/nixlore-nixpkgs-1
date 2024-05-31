@@ -1,34 +1,54 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openmodelica.omcompiler: fix build
-Date: Fri, 31 May 2024 14:26:29 +0000
-Message-ID: <316171.patch.87857cb46563@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openmodelica.omsimulator: fix build
+Date: Fri, 31 May 2024 14:26:30 +0000
+Message-ID: <316171.patch.e103e932c21d@nixpkgs.nixlore.dev>
 In-Reply-To: <316171@nixpkgs.nixlore.dev>
 References: <316171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316171/commits/87857cb465637f2c3a207f94c479b77be20e6fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316171/commits/e103e932c21dd1affdc6368a29e768f44ab2a76c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/misc/openmodelica/omcompiler/default.nix         | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../misc/openmodelica/omsimulator/default.nix      | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/applications/science/misc/openmodelica/omcompiler/default.nix b/pkgs/applications/science/misc/openmodelica/omcompiler/default.nix
-index 360fea56fedf..82b9f8e36fe1 100644
---- a/pkgs/applications/science/misc/openmodelica/omcompiler/default.nix
-+++ b/pkgs/applications/science/misc/openmodelica/omcompiler/default.nix
-@@ -44,6 +44,11 @@ mkOpenModelicaDerivation ({
-         $(find ./OMCompiler -name 'Makefile*')
-   '';
+diff --git a/pkgs/applications/science/misc/openmodelica/omsimulator/default.nix b/pkgs/applications/science/misc/openmodelica/omsimulator/default.nix
+index d91d427a0770..3cbe1a6a55f1 100644
+--- a/pkgs/applications/science/misc/openmodelica/omsimulator/default.nix
++++ b/pkgs/applications/science/misc/openmodelica/omsimulator/default.nix
+@@ -5,6 +5,7 @@
+ , libxml2
+ , openmodelica
+ , mkOpenModelicaDerivation
++, fetchpatch
+ }:
+ 
+ mkOpenModelicaDerivation rec {
+@@ -12,10 +13,23 @@ mkOpenModelicaDerivation rec {
+   omdir = "OMSimulator";
+   omdeps = [ openmodelica.omcompiler ];
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/OpenModelica/OMSimulator/commit/5ef06e251d639a0224adc205cdbfa1f99bf9a956.patch";
++      stripLen = 1;
++      extraPrefix = "OMSimulator/";
++      hash = "sha256-hLsS6TNEjddm2o2Optnf8n6hh14up9bWJBoztNmisH0=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ readline libxml2 boost ];
  
 +  env.CFLAGS = toString [
-+    "-Wno-error=dynamic-exception-spec"
 +    "-Wno-error=implicit-function-declaration"
 +  ];
 +
-   preFixup = ''
-     for entry in $(find $out -name libipopt.so); do
-       patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" "$entry"
+   meta = with lib; {
+     description = "The OpenModelica FMI & SSP-based co-simulation environment";
+     homepage = "https://openmodelica.org";

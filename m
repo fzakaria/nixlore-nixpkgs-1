@@ -1,39 +1,40 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] Revert "make-binary-wrapper: add cc to propagatedBuildInputs"
-Date: Fri, 31 May 2024 05:37:54 +0000
-Message-ID: <316075.patch.f82a1d12eb60@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] e2fsprogs: apply patches to fix libblockdev
+Date: Fri, 31 May 2024 05:37:55 +0000
+Message-ID: <316075.patch.9a21575b5ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <316075@nixpkgs.nixlore.dev>
 References: <316075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/f82a1d12eb60abd555c0a8a0fbd407411bb0eca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316075/commits/9a21575b5ffdeefcf505afd7059c4259aaefe524
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0c34636a5690cf8d75ecbab62d41179c56571f79.
-
-Seems to be causing some weird side effects. pkgsMusl.systemd no
-longer builds:
-
-Command line: `clang /run/user/1008/tmp.WuVNjgdfHT/source/build/meson-private/tmpdd3qc57v/testfile.c -o /run/user/1008/tmp.WuVNjgdfHT/source/build/meson-private/tmpdd3qc57v/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Werror=implicit-function-declaration -Werror=unknown-warning-option -Werror=unused-command-line-argument -Werror=ignored-optimization-argument -std=gnu11` -> 1
-stderr:
-clang: error: argument unused during compilation: '-pie' [-Werror,-Wunused-command-line-argument]
+Fixes: 767876986fa8 ("e2fsprogs: 1.47.0 -> 1.47.1")
 ---
- pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-index 28ad33027853..f364dd5de753 100644
---- a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-+++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index dfa47a824e25..1ed100a3fe6b 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -30,6 +30,16 @@ stdenv.mkDerivation rec {
+       url = "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git/plain/debian/patches/disable-metadata_csum_seed-and-orphan_file-by-default?h=debian/master&id=3fb3d18baba90e5d48d94f4c0b79b2d271b0c913";
+       hash = "sha256-YD11K4s2bqv0rvzrxtaiodzLp3ztULlOlPUf1XcpxRY=";
+     })
++    (fetchurl {
++      name = "SIZEOF_SIZE_T.patch";
++      url = "https://lore.kernel.org/linux-ext4/20240527074121.2767083-1-hi@alyssa.is/raw";
++      hash = "sha256-QdsvcvBi0mC/4YErqG0UKl94MH0OZpFVTGszNqBe/qw=";
++    })
++    (fetchurl {
++      name = "unused-parameters.patch";
++      url = "https://lore.kernel.org/linux-ext4/20240527091542.4121237-2-hi@alyssa.is/raw";
++      hash = "sha256-pMoqm2eo5zYaTdU+Ppa4+posCVFb2A9S4uo5oApaaqc=";
++    })
+   ];
  
- makeSetupHook {
-   name = "make-binary-wrapper-hook";
--  propagatedBuildInputs = [ dieHook cc ];
-+  propagatedBuildInputs = [ dieHook ];
- 
-   substitutions = {
-     cc = "${cc}/bin/${cc.targetPrefix}cc ${lib.escapeShellArgs (map (s: "-fsanitize=${s}") sanitizers)}";
+   configureFlags =

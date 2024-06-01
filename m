@@ -1,27 +1,25 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wideriver: init at 1.1.0
-Date: Sat, 01 Jun 2024 08:44:00 +0000
-Message-ID: <311935.rc1623180753@nixpkgs.nixlore.dev>
-In-Reply-To: <311935.rc1623174952@nixpkgs.nixlore.dev>
-References: <311935@nixpkgs.nixlore.dev> <311935.rc1623174952@nixpkgs.nixlore.dev>
+Subject: Re: Swift target (x86_64-pc-linux-gnu) and compiled output (x86_64-unknown-linux-gnu) does not align
+Date: Sat, 01 Jun 2024 15:35:50 +0000
+Message-ID: <311565.c2143490081@nixpkgs.nixlore.dev>
+In-Reply-To: <311565@nixpkgs.nixlore.dev>
+References: <311565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311935#discussion_r1623180753
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311565#issuecomment-2143490081
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wideriver/package.nix b/pkgs/by-name/wi/wideriver/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    wayland-scanner
-
-Moved it, thanks!
+Using `swift.stdenv` seems to be the trick, as described in https://github.com/NixOS/nixpkgs/issues/242779#issuecomment-1734561750 (although he missed the `c` in `swiftc`):
+```shell
+nix-shell -E "with import <nixpkgs> {}; pkgs.mkShell.override { inherit (pkgs.swift) stdenv; } { buildInputs = [ swift swiftPackages.Foundation ]; }" --run "swiftc -" <<< 'import Foundation; print("hello")'
+```
+The `libdispatch.so` problem can also be worked around by adding `${swiftPackages.Dispatch}/lib` to `LD_LIBRARY_PATH`, because sometimes it is not trivial to add `import Foundation` to every Swift file:
+```shellsession
+$ nix-shell -E 'with import <nixpkgs> {}; pkgs.mkShell.override { inherit (pkgs.swift) stdenv; } { buildInputs = [ swift swiftpm ]; LD_LIBRARY_PATH = "${swiftPackages.Dispatch}/lib"; }'
+$ swiftc - <<< 'print("Hello")'
+$ ./main
+Hello
+```

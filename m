@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/release-notes: update info on gnome 46
-Date: Sat, 01 Jun 2024 08:33:46 +0000
-Message-ID: <316270.merged.1717230826@nixpkgs.nixlore.dev>
-In-Reply-To: <316270@nixpkgs.nixlore.dev>
-References: <316270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] doc/release-notes: update info on gnome 46
+Date: Sat, 01 Jun 2024 08:34:11 +0000
+Message-ID: <316357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316270
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316357
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a7bf1479a4cc3ca006d5b16a72cccd427e392eb.
+Bot-based backport to `release-24.05`, triggered by a label in #316270.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316357
+base-commit: 3027b8b4cfe84f0dd6fad1c8a02a7a381af89c9c

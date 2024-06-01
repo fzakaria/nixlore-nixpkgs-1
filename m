@@ -1,15 +1,75 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
-Date: Fri, 31 May 2024 15:32:55 +0000
-Message-ID: <303849.c2142510826@nixpkgs.nixlore.dev>
-In-Reply-To: <303849@nixpkgs.nixlore.dev>
-References: <303849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inkscape: fix path patch
+Date: Sat, 01 Jun 2024 00:06:01 +0000
+Message-ID: <303748.c2143138731@nixpkgs.nixlore.dev>
+In-Reply-To: <303748@nixpkgs.nixlore.dev>
+References: <303748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2142510826
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303748#issuecomment-2143138731
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the latest push I also fixed some special cases in 1028e73e8428f659f2c462c950355cd221b82107, which were not covered before. For example on x64 linux, you could do `pkgsCross.gnu64.pkgsMusl`. Before my fix (on current master), this would change localSystem to be musl, so it would give you a cross compiler from musl to gnu. After my change it's the other way around - which is what would actually be intended.
+Result of `nixpkgs-review pr 303748` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- spring
+- springLobby
+
+  52 packages built:
+
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- ayu-theme-gtk
+- breeze-hacked-cursor-theme
+- capitaine-cursors
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- clevis
+- clevis.man
+- coreboot-configurator
+- dblatexFull
+- disorderfs
+- emojione
+- fim
+- hackneyed
+- hikounomizu
+- inkscape
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- inkscape-with-extensions
+- iso-flags
+- k40-whisperer
+- kabeljau
+- rep (kakounePlugins.rep)
+- luksmeta
+- mate.mate-panel-with-applets
+- mate.mate-utils
+- material-cursors
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- plata-theme
+- pop-gtk-theme
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- python311Packages.osc-diagram
+- python311Packages.osc-diagram.dist
+- python312Packages.diagrams
+- python312Packages.diagrams.dist
+- python312Packages.osc-diagram
+- python312Packages.osc-diagram.dist
+- tang
+- tang.man
+- vimix-cursors
+- volantes-cursors
+- wpa_supplicant_gui

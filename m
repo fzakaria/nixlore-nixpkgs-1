@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python311Packages.gssapi: disable tests on darwin
-Date: Sat, 01 Jun 2024 12:39:48 +0000
-Message-ID: <316413.merged.1717245588@nixpkgs.nixlore.dev>
-In-Reply-To: <316413@nixpkgs.nixlore.dev>
-References: <316413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-qt: move to pkgs/by-name
+Date: Sat, 01 Jun 2024 12:41:13 +0000
+Message-ID: <316408.c2143435176@nixpkgs.nixlore.dev>
+In-Reply-To: <316408@nixpkgs.nixlore.dev>
+References: <316408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316413
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316408#issuecomment-2143435176
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 04fc2c68c8f42c8982da662ae4177704b18c4c94.
+Result of `nixpkgs-review pr 316408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- neovim-qt

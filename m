@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-cpufreq: 1.9.9 -> 2.3.0
-Date: Sat, 01 Jun 2024 02:11:01 +0000
-Message-ID: <315383.merged.1717207861@nixpkgs.nixlore.dev>
-In-Reply-To: <315383@nixpkgs.nixlore.dev>
-References: <315383@nixpkgs.nixlore.dev>
+Subject: Re: lmstudio: build fails with hash-mismatch
+Date: Sat, 01 Jun 2024 03:24:43 +0000
+Message-ID: <315452.c2143263884@nixpkgs.nixlore.dev>
+In-Reply-To: <315452@nixpkgs.nixlore.dev>
+References: <315452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315383
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315452#issuecomment-2143263884
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc6d856e654f54d3d40994bb0420ec9003a9ac9b.
+Your `flake.lock` is missing, so we don't know what revision you're on atm

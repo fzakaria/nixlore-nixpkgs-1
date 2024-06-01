@@ -1,27 +1,17 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "Hornwall" <Hornwall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson_201601w: init at 1.0.1
-Date: Sat, 01 Jun 2024 20:42:28 +0000
-Message-ID: <316496.rc1623279396@nixpkgs.nixlore.dev>
-In-Reply-To: <316496@nixpkgs.nixlore.dev>
-References: <316496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] beyond-identity: 2.60.0-0 -> 2.97.0-0
+Date: Sat, 01 Jun 2024 20:42:31 +0000
+Message-ID: <316493.c2143582012@nixpkgs.nixlore.dev>
+In-Reply-To: <316493@nixpkgs.nixlore.dev>
+References: <316493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316496#discussion_r1623279396
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316493#issuecomment-2143582012
+X-GitHub-Login: Hornwall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/epson_201601w/default.nix b/pkgs/misc/drivers/epson_201601w/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +    src = fetchurl {
-> +      # NOTE: Don't forget to update the webarchive link too!
-> +      urls = [
-> +        "https://download3.ebz.epson.net/dsc/f/03/00/15/66/51/1046e0a9f8d8ec892806a8d4921335cf6f5fd1ea/epson-inkjet-printer-201601w-${version}-1.src.rpm"
-> +        "https://web.archive.org/web/20240601191136/https://download3.ebz.epson.net/dsc/f/03/00/15/66/51/1046e0a9f8d8ec892806a8d4921335cf6f5fd1ea/epson-inkjet-printer-201601w-${version}-1.src.rpm"
-> +      ];
-> +      sha256 = "048d72dd4dc4bd5aaa15f43b6274318ae21bcba189e41d13082da3407d54a2cd";
+Also sorry for the inconvenience with the manual backport I created, I was not able to add labels to my initial pull request so I followed the manual backport steps in CONTRIBUTING.md. I guess this is because I'm not in the maintainers list for the package? Anyway I would be willing to maintain this since I will be using it daily for the foreseeable future so I will go through the process of adding myself tomorrow.
 
-`hash` is preferred over `sha256`. The same value should still work.
+Thank you for taking the time looking this over.

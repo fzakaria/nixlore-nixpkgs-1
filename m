@@ -1,51 +1,64 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moreutils: minor packaging improvements
-Date: Sat, 01 Jun 2024 14:46:41 +0000
-Message-ID: <316446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moreutils: minor packaging improvements
+Date: Sat, 01 Jun 2024 14:46:42 +0000
+Message-ID: <316446.patch.5c9bd5bf824a@nixpkgs.nixlore.dev>
+In-Reply-To: <316446@nixpkgs.nixlore.dev>
+References: <316446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316446/commits/5c9bd5bf824a93d51774e6e0b7a9d796bcddb3ed
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 - use `perl.withPackages` instead of manually wrapping.
 - plumb the docbook via `DOCBOOKXSL` instead of patching.
-- specify `INSTALL_BIN=install` instead of upstream's default `install -s`. this lets the user control stripping (via stdenv's `dontStrip` option), and notably in a way which is compatible with cross compilation (`install -s` is not).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- specify `INSTALL_BIN=install` instead of upstream's default `install -s`.
+  this lets the user control stripping (via stdenv's `dontStrip` option),
+  and notably in a way which is compatible with cross compilation
+  (`install -s` is not).
 ---
+ pkgs/tools/misc/moreutils/default.nix | 27 ++++++++++++---------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316446
-base-commit: ca0b6d06190ca623c5e55d4c071bd89587947c69
+diff --git a/pkgs/tools/misc/moreutils/default.nix b/pkgs/tools/misc/moreutils/default.nix
+index 7d7dd80d7e7a..5d334cf0b855 100644
+--- a/pkgs/tools/misc/moreutils/default.nix
++++ b/pkgs/tools/misc/moreutils/default.nix
+@@ -22,23 +22,20 @@ stdenv.mkDerivation rec {
+     hash = "sha256-hVvRAIXlG8+pAD2v/Ma9Z6EUL/1xIRz7Gx1fOxoQyi0=";
+   };
+ 
+-  preBuild = ''
+-    substituteInPlace Makefile --replace /usr/share/xml/docbook/stylesheet/docbook-xsl ${docbook-xsl}/xml/xsl/docbook
+-  '';
+-
+   strictDeps = true;
+   nativeBuildInputs = [ makeWrapper perl libxml2 libxslt docbook-xsl docbook_xml_dtd_44 ];
+-  buildInputs = lib.optional stdenv.isDarwin darwin.cctools;
+-
+-  propagatedBuildInputs = with perlPackages; [ perl IPCRun TimeDate TimeDuration ];
+-
+-  buildFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+-  installFlags = [ "PREFIX=$(out)" ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/chronic --prefix PERL5LIB : $PERL5LIB
+-    wrapProgram $out/bin/ts --prefix PERL5LIB : $PERL5LIB
+-  '';
++  buildInputs = [
++    (perl.withPackages (p: [ p.IPCRun p.TimeDate p.TimeDuration ]))
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.cctools
++  ];
++
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "DOCBOOKXSL=${docbook-xsl}/xml/xsl/docbook"
++    "INSTALL_BIN=install"
++    "PREFIX=${placeholder "out"}"
++  ];
+ 
+   passthru.updateScript = gitUpdater {
+     # No nicer place to find latest release.

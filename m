@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] Merge pull request #337067 from r-ryantm/auto-update/aws-c-auth
-Date: Sat, 01 Jun 2024 14:22:18 +0000
-Message-ID: <316437.patch.50fa216cc491@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] Merge pull request #278235 from Izorkin/update-gnutls-ktls
+Date: Sat, 01 Jun 2024 14:22:19 +0000
+Message-ID: <316437.patch.30dea973cc84@nixpkgs.nixlore.dev>
 In-Reply-To: <316437@nixpkgs.nixlore.dev>
 References: <316437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316437/commits/50fa216cc4913819fa7e769db7c0f5efe61606e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316437/commits/30dea973cc84f9e90f7d48d1001bc5746ca8482f
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 50fa216cc4913819fa7e769db7c0f5efe61606e2 is a merge and has no patch of its own.]
+[nixlore: commit 30dea973cc84f9e90f7d48d1001bc5746ca8482f is a merge and has no patch of its own.]

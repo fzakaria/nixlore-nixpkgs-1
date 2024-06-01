@@ -1,32 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "boomshroom" <boomshroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus: 6.1.0 -> 6.2.0
-Date: Sat, 01 Jun 2024 20:56:43 +0000
-Message-ID: <316514.patch.5cc7e0eb9adc@nixpkgs.nixlore.dev>
-In-Reply-To: <316514@nixpkgs.nixlore.dev>
-References: <316514@nixpkgs.nixlore.dev>
+Subject: Re: Package request: 2ship2harkinian
+Date: Sat, 01 Jun 2024 20:58:31 +0000
+Message-ID: <316326.c2143587666@nixpkgs.nixlore.dev>
+In-Reply-To: <316326@nixpkgs.nixlore.dev>
+References: <316326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316514/commits/5cc7e0eb9adcf922e5fe363eb89da4a3177d5127
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316326#issuecomment-2143587666
+X-GitHub-Login: boomshroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/incus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index be289a05e077..e5249ac1d48f 100644
---- a/pkgs/by-name/in/incus/package.nix
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  hash = "sha256-BFB4bdfh3hI7D1m7a20ckPPyP9CYXW7mjqeTZ/21Gqs=";
--  version = "6.1.0";
--  vendorHash = "sha256-a8ZPhzs7sNIJLjQ9Y87Zf9SXAsmbdVn250Q0OQwy69A=";
-+  hash = "sha256-33qUmET1BYAv6e8ZaFNSa7jrn8WGf3BqY8Nud/ZywSY=";
-+  version = "6.2.0";
-+  vendorHash = "sha256-dFg3LSG/ao73ODWcPDq5s9xUjuHabCMOB2AtngNCrlA=";
-   patches = [ ];
- }
+My initial experiences were exactly what both prior comments described. Identical audio glitches and crash when building manually; flawless execution with the prebuilt appimage and appimage-run. Obviously I'd prefer to get the former working as well as the latter, but at least we know it is capable of running at all under the right conditions. We just need to figure out what exactly those conditions are.

@@ -1,25 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numworks-epsilon: 15.5.0 -> 22.2.0
-Date: Fri, 31 May 2024 19:08:42 +0000
-Message-ID: <291454.rc1622853188@nixpkgs.nixlore.dev>
-In-Reply-To: <291454.rc1622852913@nixpkgs.nixlore.dev>
-References: <291454@nixpkgs.nixlore.dev> <291454.rc1622852913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resorter: init at 0-unstable-2023-07-14
+Date: Sat, 01 Jun 2024 00:47:53 +0000
+Message-ID: <291453.c2143180631@nixpkgs.nixlore.dev>
+In-Reply-To: <291453@nixpkgs.nixlore.dev>
+References: <291453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291454#discussion_r1622853188
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291453#issuecomment-2143180631
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/numworks-epsilon/default.nix b/pkgs/applications/science/math/numworks-epsilon/default.nix
-> @@ -31,18 +32,13 @@ stdenv.mkDerivation rec {
->      python3
->      imagemagick
->      gcc-arm-embedded
-> +    python311Packages.lz4
-
-or
-```suggestion
-    python3Packages.lz4
-```
+@SuperSandro2000 anything else?

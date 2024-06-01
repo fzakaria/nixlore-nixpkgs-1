@@ -1,47 +1,81 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.hikari-cresent: init at 0.6.6, python312Packages.sigparse: init at 3.0.0
-Date: Sat, 01 Jun 2024 03:05:05 +0000
-Message-ID: <316323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.sigparse: init at 3.0.0
+Date: Sat, 01 Jun 2024 03:05:06 +0000
+Message-ID: <316323.patch.1731332165f3@nixpkgs.nixlore.dev>
+In-Reply-To: <316323@nixpkgs.nixlore.dev>
+References: <316323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316323/commits/1731332165f3612a87299ccb5dd90ba93908068b
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+sigparse fix
 ---
+ .../python-modules/sigparse/default.nix       | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sigparse/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316323
-base-commit: cf5c8901a46aa7b30a9b1cb3af3b18f30ee8b494
+diff --git a/pkgs/development/python-modules/sigparse/default.nix b/pkgs/development/python-modules/sigparse/default.nix
+new file mode 100644
+index 000000000000..1c3fd7330f80
+--- /dev/null
++++ b/pkgs/development/python-modules/sigparse/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  pytestCheckHook,
++  fetchpatch
++}:
++
++buildPythonPackage rec {
++  pname = "sigparse";
++  version = "3.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Lunarmagpie";
++    repo = "sigparse";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-VzWDqplYgwrJXXd5IUzEIp0YRuofybqmGrNKPaGqQFM=";
++  };
++
++  patches = [
++    # pyproject.toml version file is set as 1.0.0
++    (fetchpatch {
++      url = "https://github.com/Lunarmagpie/sigparse/pull/14/commits/44780382410bc6913bdd8ff7e92948078adb736c.patch";
++      hash = "sha256-3EOkdBQDBodMBp4ENdvquJlRvAAywQhdWAX4dWFmhL0=";
++    })
++  ];
++
++  build-system = [ poetry-core ];
++  pythonImportsCheck = [ "sigparse" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "Backports python 3.10 typing features into 3.7, 3.8, and 3.9";
++    license = licenses.mit;
++    homepage = "https://github.com/Lunarmagpie/sigparse";
++    maintainers = with maintainers; [ sigmanificient ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index abd5218c0c7a..c4a487233c6c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13905,6 +13905,8 @@ self: super: with self; {
+ 
+   signxml = callPackage ../development/python-modules/signxml { };
+ 
++  sigparse = callPackage ../development/python-modules/sigparse { };
++
+   sigrok = callPackage ../development/python-modules/sigrok { };
+ 
+   sigstore = callPackage ../development/python-modules/sigstore { };

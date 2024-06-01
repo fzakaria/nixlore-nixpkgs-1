@@ -1,54 +1,39 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dyalog: 19.0.48958 -> 19.0.49960, also apply patchelf to dyalog.rt
-Date: Sat, 01 Jun 2024 19:28:32 +0000
-Message-ID: <316495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dyalog: 19.0.48958 -> 19.0.49960
+Date: Sat, 01 Jun 2024 19:28:33 +0000
+Message-ID: <316495.patch.33df80f8d24f@nixpkgs.nixlore.dev>
+In-Reply-To: <316495@nixpkgs.nixlore.dev>
+References: <316495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316495/commits/33df80f8d24f355b62ecb2a83f4087a2644d3ae0
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/316439
-
-This PR bumps the version of the `dyalog` package. This is needed since Dyalog remvoed the previous version's files and since this is marked as unfree, it didn't get cached.
-
-The original PR only addressed this:
-Using the `isolate` workspace will create some internal `dyalog.rt` processes, but those weren't able to `dlopen` `libncurses.so` because I only `patchelf`-ed the main `dyalog` binary, causing it to crash.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dy/dyalog/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316495
-base-commit: 646799bd1dcf0cbc0c930369e13e42ab99c83ebf
+diff --git a/pkgs/by-name/dy/dyalog/package.nix b/pkgs/by-name/dy/dyalog/package.nix
+index 9bca553b0d94..a4acb275e221 100644
+--- a/pkgs/by-name/dy/dyalog/package.nix
++++ b/pkgs/by-name/dy/dyalog/package.nix
+@@ -51,14 +51,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dyalog";
+-  version = "19.0.48958";
++  version = "19.0.49960";
+   shortVersion = lib.versions.majorMinor finalAttrs.version;
+ 
+   src =
+     assert !acceptLicense -> throw licenseDisclaimer;
+     fetchurl {
+       url = "https://download.dyalog.com/download.php?file=${finalAttrs.shortVersion}/linux_64_${finalAttrs.version}_unicode.x86_64.deb";
+-      hash = "sha256-+L9XI7Knt91sG/0E3GFSeqjD9Zs+1n72MDfvsXnr77M=";
++      hash = "sha256-WeIrwF6msiQGS6ltYWn6TN+v+aXK1cbJ1e11B6f0+2A=";
+     };
+ 
+   outputs = [ "out" ] ++ lib.optional enableDocs "doc";

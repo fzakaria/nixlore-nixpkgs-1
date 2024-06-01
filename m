@@ -1,15 +1,15 @@
-From: "mradalbert" <mradalbert@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-k5test-0.10.4
-Date: Sat, 01 Jun 2024 13:12:45 +0000
-Message-ID: <314569.c2143445699@nixpkgs.nixlore.dev>
-In-Reply-To: <314569@nixpkgs.nixlore.dev>
-References: <314569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyvo: 1.5.1 -> 1.5.2
+Date: Sat, 01 Jun 2024 20:18:31 +0000
+Message-ID: <314677.merged.1717273111@nixpkgs.nixlore.dev>
+In-Reply-To: <314677@nixpkgs.nixlore.dev>
+References: <314677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314569#issuecomment-2143445699
-X-GitHub-Login: mradalbert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314677
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed on release-24.05
+Merged into master as cf8fa0d74a47d7d3240c008605d5aab4aa4efe4f.

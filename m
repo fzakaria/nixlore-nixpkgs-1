@@ -1,16 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: 7.9.0 -> 7.10.0
-Date: Sat, 01 Jun 2024 23:02:58 +0000
-Message-ID: <313971.c2143621034@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jun 2024 23:03:14 +0000
+Message-ID: <313971.c2143621074@nixpkgs.nixlore.dev>
 In-Reply-To: <313971@nixpkgs.nixlore.dev>
 References: <313971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313971#issuecomment-2143621034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313971#issuecomment-2143621074
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #316533
+Successfully created backport PR for `release-24.05`:
+- #316534

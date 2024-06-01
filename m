@@ -1,39 +1,15 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] libime: 1.1.7 -> 1.1.8
-Date: Sat, 01 Jun 2024 12:16:24 +0000
-Message-ID: <316403.patch.2d40a73ceb36@nixpkgs.nixlore.dev>
-In-Reply-To: <316403@nixpkgs.nixlore.dev>
-References: <316403@nixpkgs.nixlore.dev>
+Subject: Re: error NU1301 on dotnet restore on nixpkgs `ad57eef4ef0659193044870c731987a6df5cf56b`
+Date: Sat, 01 Jun 2024 12:16:25 +0000
+Message-ID: <316374.c2143428261@nixpkgs.nixlore.dev>
+In-Reply-To: <316374@nixpkgs.nixlore.dev>
+References: <316374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403/commits/2d40a73ceb36d08e2b1cd8e7dfe3280414401244
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316374#issuecomment-2143428261
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/libime/compare/1.1.7...1.1.8
----
- pkgs/development/libraries/libime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
-index 69a6a033fc09..e9f6a0f05159 100644
---- a/pkgs/development/libraries/libime/default.nix
-+++ b/pkgs/development/libraries/libime/default.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libime";
--  version = "1.1.7";
-+  version = "1.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "libime";
-     rev = version;
--    hash = "sha256-I8zznZlMz1U2DAVYkvtF1thEYz/tIEbA682y7czK5ck=";
-+    hash = "sha256-uT0V1CXPaF2FctsndxVszS7Qske6vObbOA4aOnmbdQY=";
-     fetchSubmodules = true;
-   };
- 
+duplicate of https://github.com/NixOS/nixpkgs/issues/315574

@@ -1,30 +1,23 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.soptdmaeA: fixed build
-Date: Sat, 01 Jun 2024 18:43:41 +0000
-Message-ID: <316489.patch.13a755b61838@nixpkgs.nixlore.dev>
-In-Reply-To: <316489@nixpkgs.nixlore.dev>
-References: <316489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tesla-fleet-api: 0.5.12 -> 0.6.0
+Date: Sat, 01 Jun 2024 18:45:03 +0000
+Message-ID: <316470.c2143546008@nixpkgs.nixlore.dev>
+In-Reply-To: <316470@nixpkgs.nixlore.dev>
+References: <316470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316489/commits/13a755b61838474d4f699f25f262e34274a37862
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316470#issuecomment-2143546008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 316470` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2b2d0ce17d26..bae759799d0d 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -923,6 +923,7 @@ let
-     "Simile"
-     "SimpleTable"
-     "SOLOMON"
-+    "soptdmaeA"
-     "soundecology"
-     "spatsurv"
-     "sqldf"
+  5 packages built:
+
+- home-assistant-component-tests.teslemetry
+- python311Packages.tesla-fleet-api
+- python311Packages.tesla-fleet-api.dist
+- python312Packages.tesla-fleet-api
+- python312Packages.tesla-fleet-api.dist

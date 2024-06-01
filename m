@@ -1,16 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd: 3.5.13 -> 3.5.14
-Date: Sat, 01 Jun 2024 21:32:54 +0000
-Message-ID: <316513.c2143597207@nixpkgs.nixlore.dev>
-In-Reply-To: <316513@nixpkgs.nixlore.dev>
-References: <316513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: 1.10.3 -> 1.11.0
+Date: Sat, 01 Jun 2024 21:45:31 +0000
+Message-ID: <316307.merged.1717278331@nixpkgs.nixlore.dev>
+In-Reply-To: <316307@nixpkgs.nixlore.dev>
+References: <316307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316513#issuecomment-2143597207
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316307
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test etcd etcd-cluster
-@ofborg build k3s.passthru.tests.etcd
+Merged into master as e1c84c556c9f8e1983508f26198fc358a3f4ed50.

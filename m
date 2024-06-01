@@ -1,33 +1,24 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] maintainers/team-list: add teutat3s to matrix
-Date: Sat, 01 Jun 2024 18:06:00 +0000
-Message-ID: <316480.patch.b0ef3047aad8@nixpkgs.nixlore.dev>
-In-Reply-To: <316480@nixpkgs.nixlore.dev>
-References: <316480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.findimports: 2.4.0 -> 2.5.0
+Date: Sat, 01 Jun 2024 18:07:55 +0000
+Message-ID: <316476.c2143535150@nixpkgs.nixlore.dev>
+In-Reply-To: <316476@nixpkgs.nixlore.dev>
+References: <316476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316480/commits/b0ef3047aad8a324587a1f547df49c6ee82aae2c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316476#issuecomment-2143535150
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have been running a homeserver + IRC bridge for a few years
+Result of `nixpkgs-review pr 316476` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 964739a6f03d650ab325c0c2891321e854d68c62)
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+  6 packages built:
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index b2539cf31c82..88ec152d016c 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -690,6 +690,7 @@ with lib.maintainers; {
-       dandellion
-       sumnerevans
-       nickcao
-+      teutat3s
-     ];
-     scope = "Maintain the ecosystem around Matrix, a decentralized messenger.";
-     shortName = "Matrix";
+- circup
+- circup.dist
+- python311Packages.findimports
+- python311Packages.findimports.dist
+- python312Packages.findimports
+- python312Packages.findimports.dist

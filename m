@@ -1,49 +1,111 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitea: build from source
-Date: Sat, 01 Jun 2024 04:02:44 +0000
-Message-ID: <316329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitea: build from source
+Date: Sat, 01 Jun 2024 04:02:45 +0000
+Message-ID: <316329.patch.7a44183c8698@nixpkgs.nixlore.dev>
+In-Reply-To: <316329@nixpkgs.nixlore.dev>
+References: <316329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316329/commits/7a44183c8698e8254e6921032381363fe367a71e
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-switch to building from SCM, which means that patches will be easier to apply (for backports), and move to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/gitea/default.nix      | 51 ++++++++++++++-----
+ 1 file changed, 37 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316329
-base-commit: e9e7464a3edee52bc128c4d587e8745f4f0414fc
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index d5cf49053f0f..68cd69d380b0 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , buildGoModule
+-, fetchurl
++, fetchFromGitHub
+ , makeWrapper
+ , git
+ , bash
+@@ -16,23 +16,47 @@
+ , brotli
+ , xorg
+ , nixosTests
++, buildNpmPackage
+ }:
+ 
+-buildGoModule rec {
++let
++  frontend = buildNpmPackage {
++    pname = "gitea-frontend";
++    inherit (gitea) src version;
++
++    npmDepsHash = "sha256-gXBBiDIIS0aW6qK37HcF0AuJOliblinznRVXoo6DV1s=";
++
++    # use webpack directly instead of 'make frontend' as the packages are already installed
++    buildPhase = ''
++      BROWSERSLIST_IGNORE_OLD_DATA=true npx webpack
++    '';
++
++    installPhase = ''
++      mkdir -p $out
++      cp -R public $out/
++    '';
++  };
++in buildGoModule rec {
+   pname = "gitea";
+   version = "1.22.0";
+ 
+-  # not fetching directly from the git repo, because that lacks several vendor files for the web UI
+-  src = fetchurl {
+-    url = "https://dl.gitea.com/gitea/${version}/gitea-src-${version}.tar.gz";
+-    hash = "sha256-bU4u/RsE12InXjJ2ZvIL31z9AzB7XULyV0+ytAYnyjg=";
++  src = fetchFromGitHub {
++    owner = "go-gitea";
++    repo = "gitea";
++    rev = "v${gitea.version}";
++    hash = "sha256-LdNEiPch2BZNYMOjE9yWsq78g6DolMjM5wUci3jXj30=";
+   };
+ 
+-  vendorHash = null;
++  vendorHash = "sha256-8VoJR4p2WnhG6nTFMzBlcrd/B6UwaOU3Q/rnDx9MtWc=";
+ 
+-  patches = [
+-    ./static-root-path.patch
+-  ];
++  outputs = [ "out" "data" ];
++
++  patches = [ ./static-root-path.patch ];
++
++  # go-modules derivation doesn't provide $data
++  # so we need to wait until it is built, and then
++  # at that time we can then apply the substituteInPlace
++  overrideModAttrs = _: { postPatch = null; };
+ 
+   postPatch = ''
+     substituteInPlace modules/setting/server.go --subst-var data
+@@ -54,11 +78,10 @@ buildGoModule rec {
+     "-X 'main.Tags=${lib.concatStringsSep " " tags}'"
+   ];
+ 
+-  outputs = [ "out" "data" ];
+-
+   postInstall = ''
+     mkdir $data
+-    cp -R ./{public,templates,options} $data
++    ln -s ${frontend}/public $data/public
++    cp -R ./{templates,options} $data
+     mkdir -p $out
+     cp -R ./options/locale $out/locale
+ 
+@@ -84,7 +107,7 @@ buildGoModule rec {
+ 
+   meta = with lib; {
+     description = "Git with a cup of tea";
+-    homepage = "https://gitea.io";
++    homepage = "https://about.gitea.com";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ma27 techknowlogick SuperSandro2000 ];
+     broken = stdenv.isDarwin;

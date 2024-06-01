@@ -1,44 +1,31 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sharkey wip (dont merge yet)
-Date: Tue, 28 May 2024 16:31:06 +0000
-Message-ID: <296697.rc1617595593@nixpkgs.nixlore.dev>
-In-Reply-To: <296697.patch.b6b14541c0ab@nixpkgs.nixlore.dev>
-References: <296697@nixpkgs.nixlore.dev> <296697.patch.b6b14541c0ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Single package fixpoint step 2: introduce `mkPackage`
+Date: Sat, 01 Jun 2024 01:01:39 +0000
+Message-ID: <296769.c2143186722@nixpkgs.nixlore.dev>
+In-Reply-To: <296769@nixpkgs.nixlore.dev>
+References: <296769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296697#discussion_r1617595593
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769#issuecomment-2143186722
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sharkey/package.nix b/pkgs/by-name/sh/sharkey/package.nix
-> @@ -0,0 +1,158 @@
-> [...]
-> +    pnpm config set store-dir "$STORE_PATH"
-> +    pnpm install --offline --frozen-lockfile --ignore-script
-> +    patchShebangs node_modules/{*,.*}
-> +
-> +    (
-> +      cd node_modules/.pnpm/node_modules/v-code-diff
-> +      node scripts/postinstall.js
-> +    )
-
-`re2` and `sharp` also need install scripts to run. They use `node-gyp`, so we need to set the node path or else it'll try to fetch headers from `nodejs.org`.
-
-Without them, the build succeeds but we get runtime errors as the binaries can't be loaded (so, the package won't actually work).
-
-```suggestion
-    )
-    
-    export npm_config_nodedir=${nodePackages.nodejs}
-    
-    (
-      cd node_modules/.pnpm/node_modules/re2
-      pnpm run rebuild
-    )
-    (
-      cd node_modules/.pnpm/node_modules/sharp
-      pnpm run install
-    )
+Having some time to think about this, I'm wondering if it would make sense to have some sort of "typing information" file(like header files in C++), and sort of introduce gradual typing into this.
+That's probably beyond the scope of this idea, but I'm only wondering that because it might make the whole merging speed issue faster, if we can, say, write a typing file for a package that defines an interface(as mentioned earlier), of what the outputs of it are(in terms of typing) and the inputs are.
+I'm imagining taking, for example, the already existing package.nix file and writing a typing.nix file that looks like this
 ```
+{lib, postgres}:
+inputs = {
+   postgres=postgress.type
+};
+outputs={
+out=lib.type.out;
+fetch-deps=lib.type.fetchdeps;
+};
+```
+
+Then you could prerun, and cache the typing information, and then use that information to help in any sort of merging process, only recompiling when any header files change.
+
+This feels like something that could be more useful to implement on a language level, but I thought I'd put it out there since it's an extension of what was being talked about earlier.

@@ -1,35 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s: 1.30.0+k3s1 -> 1.30.1+k3s1
-Date: Sat, 01 Jun 2024 00:13:37 +0000
-Message-ID: <316291.patch.37c6d2873be4@nixpkgs.nixlore.dev>
-In-Reply-To: <316291@nixpkgs.nixlore.dev>
-References: <316291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mainsail: refactor to build from source
+Date: Sat, 01 Jun 2024 00:24:34 +0000
+Message-ID: <316290.rc1623060919@nixpkgs.nixlore.dev>
+In-Reply-To: <316290.patch.153754ee8ec7@nixpkgs.nixlore.dev>
+References: <316290@nixpkgs.nixlore.dev> <316290.patch.153754ee8ec7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316291/commits/37c6d2873be4c33dbf21c99950f48897e9132d45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316290#discussion_r1623060919
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/cluster/k3s/1_30/versions.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/misc/mainsail/default.nix b/pkgs/applications/misc/mainsail/default.nix
+> @@ -1,26 +1,33 @@
+> [...]
+> +      hash = "sha256-N0tm36YMRRrkyuIwzcYbDo1DHesAnJ2s2g0KCms3h5I=";
+>    };
+>  
+> -  dontConfigure = true;
+> -  dontBuild = true;
+> +  npmDepsHash = "sha256-z6Fo0XAds/F0Ig+nUE3O16gmH0EVcpML3K8cdKhkJzg=";
+> +
+> +  env.CYPRESS_INSTALL_BINARY = "0";
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_30/versions.nix b/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
-index bc7c2d99c62c..23a302187575 100644
---- a/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
-+++ b/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
-@@ -1,8 +1,8 @@
- {
--  k3sVersion = "1.30.0+k3s1";
--  k3sCommit = "14549535f13c63fc239ba055d36d590e68b01503";
--  k3sRepoSha256 = "1dph6clzzanlx7dbdzpamnw7gpw98j850my28lcb3zdzhvhsc74b";
--  k3sVendorHash = "sha256-YBWiIf8F71ibR7sCiYtmsAcY1MsvkhTD/K45tOHQC5w=";
-+  k3sVersion = "1.30.1+k3s1";
-+  k3sCommit = "80978b5b9a97908c5520c5ee51984e544e168859";
-+  k3sRepoSha256 = "085dmq49iwvlxpj9c528nfrvd67snkgpm5drj8ahfjv1nkjp0yy1";
-+  k3sVendorHash = "sha256-XtTahFaWnuHzKDI/U4d/j4C4gRxH163MCGEEM4hu/WM=";
-   chartVersions = import ./chart-versions.nix;
-   k3sRootVersion = "0.13.0";
-   k3sRootSha256 = "1jq5f0lm08abx5ikarf92z56fvx4kjpy2nmzaazblb34lajw87vj";
+Can you document what this does and why it's needed in a comment?

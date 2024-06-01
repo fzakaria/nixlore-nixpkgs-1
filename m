@@ -1,52 +1,50 @@
-From: "patrickaldis" <patrickaldis@users.noreply.github.com>
+From: "Patrick Aldis" <patricktaldis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swaycons: 0.2.0 -> 0.3.1
-Date: Sat, 01 Jun 2024 15:22:34 +0000
-Message-ID: <316451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swaycons: 0.2.0 -> 0.3.1
+Date: Sat, 01 Jun 2024 15:22:35 +0000
+Message-ID: <316451.patch.c697af74473f@nixpkgs.nixlore.dev>
+In-Reply-To: <316451@nixpkgs.nixlore.dev>
+References: <316451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316451/commits/c697af74473f080f5de0991f5e259dcce175510b
 X-GitHub-Login: patrickaldis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updated swaycons from 0.2.0 -> 0.3.1
-
-This adds nerdfonts 3.0 support
-
-Maintainer is @aacebedo
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/swaycons/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316451
-base-commit: 23eb799048bbcef423f5a93a2864c0987cd2368e
+diff --git a/pkgs/by-name/sw/swaycons/package.nix b/pkgs/by-name/sw/swaycons/package.nix
+index 9716f8708795..b60b5a6115a2 100644
+--- a/pkgs/by-name/sw/swaycons/package.nix
++++ b/pkgs/by-name/sw/swaycons/package.nix
+@@ -5,21 +5,21 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "swaycons";
+-  version = "unstable-2023-01-05";
++  version = "unstable-2023-11-29";
+ 
+   src = fetchFromGitHub {
+-    owner = "ActuallyAllie";
++    owner = "allie-wake-up";
+     repo = "swaycons";
+-    rev = "e863599fb56177fc9747d60db661be2d7c2d290b";
+-    hash = "sha256-zkCpZ3TehFKNePtSyFaEk+MA4mi1+la9yFjRPFy+eq8=";
++    rev = "aa1102393be34e8bd7ed4e74c574e851fbd8cff9";
++    hash = "sha256-vyZcfBH2mry8Yd41QPX4+yLv0nS9J1yrgg7lpslJs7M=";
+   };
+ 
+-  cargoSha256 = "sha256-GcoRx52dwL/ehJ1Xg6xQHVzPIKXWqBrG7IjzxRjfgqA=";
++  cargoSha256 = "sha256-cdZ7DpH//c9TulvPYd6aaXpQHYC1b+T7BrxAyr56Pf0=";
+ 
+   meta = with lib; {
+     description = "Window Icons in Sway with Nerd Fonts!";
+     mainProgram = "swaycons";
+-    homepage = "https://github.com/ActuallyAllie/swaycons";
++    homepage = "https://github.com/allie-wake-up/swaycons";
+     license = licenses.asl20;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ aacebedo ];

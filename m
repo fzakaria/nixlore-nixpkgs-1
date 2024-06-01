@@ -1,49 +1,45 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacs: clean some manualPackages
-Date: Sat, 01 Jun 2024 04:48:07 +0000
-Message-ID: <316332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] manualPackages: remove unneeded emacs from trivialBuild buildInputs
+Date: Sat, 01 Jun 2024 04:48:08 +0000
+Message-ID: <316332.patch.a0d85d0929af@nixpkgs.nixlore.dev>
+In-Reply-To: <316332@nixpkgs.nixlore.dev>
+References: <316332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316332/commits/a0d85d0929afcecce9ff2ee8511090594e49e372
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When people add their first manual package, they may [use existing ones as examples](https://github.com/NixOS/nixpkgs/pull/313309#issuecomment-2123850292).  So I did some trivial cleaning for manual packages.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emacs/elisp-packages/manual-packages/rect-mark/default.nix  | 2 --
+ .../emacs/elisp-packages/manual-packages/youtube-dl/default.nix | 2 --
+ 2 files changed, 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316332
-base-commit: 21959d8d44197094aebc74ead6ca4a53bcce0adb
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/default.nix
+index aef7fbf8c9a0..8d4fcf5090c3 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/rect-mark/default.nix
+@@ -15,8 +15,6 @@ trivialBuild rec {
+     hash = "sha256-/8T1VTYkKUxlNWXuuS54S5jpl4UxJBbgSuWc17a/VyM=";
+   };
+ 
+-  buildInputs = [ emacs ];
+-
+   meta = with lib; {
+     homepage = "http://emacswiki.org/emacs/RectangleMark";
+     description = "Mark a rectangle of text with highlighting";
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/youtube-dl/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/youtube-dl/default.nix
+index e6e645a3b3a1..dc9aa6f6626d 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/youtube-dl/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/youtube-dl/default.nix
+@@ -15,8 +15,6 @@ trivialBuild {
+     sha256 = "sha256-Etl95rcoRACDPjcTPQqYK2L+w8OZbOrTrRT0JadMdH4=";
+   };
+ 
+-  buildInputs = [ emacs ];
+-
+   meta = with lib; {
+     description = "Emacs youtube-dl download manager";
+     homepage = "https://github.com/skeeto/youtube-dl-emacs";

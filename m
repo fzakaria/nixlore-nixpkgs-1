@@ -1,36 +1,24 @@
-From: "Hannes Hornwall" <hannes@hornwall.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove modification of polkit policy.
-Date: Sat, 01 Jun 2024 19:12:40 +0000
-Message-ID: <316493.patch.7fd3a310a892@nixpkgs.nixlore.dev>
-In-Reply-To: <316493@nixpkgs.nixlore.dev>
-References: <316493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.115 -> 1.34.117
+Date: Sat, 01 Jun 2024 19:12:45 +0000
+Message-ID: <316468.c2143553689@nixpkgs.nixlore.dev>
+In-Reply-To: <316468@nixpkgs.nixlore.dev>
+References: <316468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316493/commits/7fd3a310a8926c1cee2d789365960370a4f9f8bd
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316468#issuecomment-2143553689
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package does not work with this modification but without it the
-authentication works as expected.
+Result of `nixpkgs-review pr 316468` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 0196fafd974a5086bb90b4250ee807c1379e58bf)
----
- pkgs/tools/security/beyond-identity/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+  6 packages built:
 
-diff --git a/pkgs/tools/security/beyond-identity/default.nix b/pkgs/tools/security/beyond-identity/default.nix
-index d8d7f2c967f4..cb3dcec44557 100644
---- a/pkgs/tools/security/beyond-identity/default.nix
-+++ b/pkgs/tools/security/beyond-identity/default.nix
-@@ -38,9 +38,6 @@ let
- 
-       rm -rf usr/share/doc
- 
--      # https://github.com/NixOS/nixpkgs/issues/42117
--      sed -i -e 's/auth_self/yes/g' usr/share/polkit-1/actions/com.beyondidentity.endpoint.stepup.policy
--
-       cp -ar usr/{bin,share} $out
-       cp -ar opt/beyond-identity/bin $out/opt/beyond-identity
- 
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

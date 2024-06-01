@@ -1,37 +1,48 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] mpg123: 1.32.6 -> 1.32.7
-Date: Sat, 01 Jun 2024 14:20:58 +0000
-Message-ID: <316437.patch.dc6555f0d87b@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] graphene: tighten withDocumentation default
+Date: Sat, 01 Jun 2024 14:20:59 +0000
+Message-ID: <316437.patch.117e468da464@nixpkgs.nixlore.dev>
 In-Reply-To: <316437@nixpkgs.nixlore.dev>
 References: <316437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316437/commits/dc6555f0d87bd28dd7c155e8b6cfb44617063a0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316437/commits/117e468da4642bf43cffe0336bb9f8a22921645b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.mpg123.de/#2024-08-07
+The underlying reason documentation can't be built for pkgsStatic is
+that gobject-introspection is unavailable, so branching based on that
+fixes the same problem for all situations where that's true, not just
+pkgsStatic.
 ---
- pkgs/applications/audio/mpg123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/graphene/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index f7480557eb5e..9fe4e925c13a 100644
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -22,11 +22,11 @@ assert withConplay -> !libOnly;
+diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
+index 7b64aa2bc586..11b0f43fec24 100644
+--- a/pkgs/development/libraries/graphene/default.nix
++++ b/pkgs/development/libraries/graphene/default.nix
+@@ -11,7 +11,7 @@
+ , mutest
+ , nixosTests
+ , glib
+-, withDocumentation ? !stdenv.hostPlatform.isStatic
++, withDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform || stdenv.hostPlatform.emulatorAvailable buildPackages
+ , gtk-doc
+ , docbook_xsl
+ , docbook_xml_dtd_43
+@@ -65,10 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+     docbook_xml_dtd_43
+     docbook_xsl
+     gtk-doc
++  ] ++ lib.optionals (withDocumentation && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
+   ] ++ lib.optionals withIntrospection [
+     gobject-introspection
+-  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+-    mesonEmulatorHook
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "${lib.optionalString libOnly "lib"}mpg123";
--  version = "1.32.6";
-+  version = "1.32.7";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mpg123/mpg123-${version}.tar.bz2";
--    hash = "sha256-zN0dCrwx1z2LQ1/GWMeQSdCpBbMGabakKgOtFp3GCeY=";
-+    hash = "sha256-PIkZJDcHlRysDjw5u/KGU7yv/EPJj/FoAaJzUNuPDyE=";
-   };
- 
-   outputs = [ "out" "dev" "man" ] ++ lib.optional withConplay "conplay";
+   buildInputs = [

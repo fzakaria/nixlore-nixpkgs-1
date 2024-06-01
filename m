@@ -1,15 +1,18 @@
-From: "useranon350" <useranon350@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update Arcan and associated packages. Temporarily disable libunwind support added in new Arcan/Tracy versions.
-Date: Sat, 01 Jun 2024 21:25:50 +0000
-Message-ID: <316517.c2143595008@nixpkgs.nixlore.dev>
-In-Reply-To: <316517@nixpkgs.nixlore.dev>
-References: <316517@nixpkgs.nixlore.dev>
+Subject: Re: etcd_3_5: update script is broken
+Date: Sat, 01 Jun 2024 21:27:02 +0000
+Message-ID: <316509.c2143595287@nixpkgs.nixlore.dev>
+In-Reply-To: <316509@nixpkgs.nixlore.dev>
+References: <316509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316517#issuecomment-2143595008
-X-GitHub-Login: useranon350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316509#issuecomment-2143595287
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see there is already https://github.com/NixOS/nixpkgs/pull/310831. Feel free to close this in favor of the existing PR.
+Oddly enough the bot just opened a PR:
+https://github.com/NixOS/nixpkgs/pull/316513
+
+Log at: https://r.ryantm.com/log/etcd/2024-06-01.log

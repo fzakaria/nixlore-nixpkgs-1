@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacs: clean some manualPackages
-Date: Sat, 01 Jun 2024 13:01:15 +0000
-Message-ID: <316332.rc1623218597@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jun 2024 13:03:18 +0000
+Message-ID: <316332.rc1623219291@nixpkgs.nixlore.dev>
 In-Reply-To: <316332.rc1623216648@nixpkgs.nixlore.dev>
 References: <316332@nixpkgs.nixlore.dev> <316332.rc1623216648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316332#discussion_r1623218597
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316332#discussion_r1623219291
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -
 >    meta = with lib; {
 
-Removing `with lib` needs more work and can be done later.
-
-Let's focus on `version` and `buildInputs` first.
+ok.

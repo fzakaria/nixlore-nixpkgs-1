@@ -1,32 +1,32 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] docker: add teutat3s to maintainers
-Date: Sat, 01 Jun 2024 18:05:57 +0000
-Message-ID: <316480.patch.abca524ee249@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] slack: add teutat3s to maintainers
+Date: Sat, 01 Jun 2024 18:05:58 +0000
+Message-ID: <316480.patch.39531da33580@nixpkgs.nixlore.dev>
 In-Reply-To: <316480@nixpkgs.nixlore.dev>
 References: <316480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316480/commits/abca524ee24907de319e238158e0f36d0877e3d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316480/commits/39531da33580c0ecefc2f1110f7a9625a0b8acb2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1dc3b9bcfd792bd540f146db53d76c3b01c5d9dd)
+(cherry picked from commit c6dd7a5c36863bc240330c4d9ddab63cbb87a25f)
 ---
- pkgs/applications/virtualization/docker/default.nix | 2 +-
+ .../networking/instant-messengers/slack/default.nix             | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 7556ba47b722..24b0dcd1d825 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -272,7 +272,7 @@ rec {
-         To enable the docker daemon on NixOS, set the `virtualisation.docker.enable` option to `true`.
-       '';
-       license = licenses.asl20;
--      maintainers = with maintainers; [ offline vdemeester periklis ];
-+      maintainers = with maintainers; [ offline vdemeester periklis teutat3s ];
-       mainProgram = "docker";
-     };
-   });
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 25669b975815..e27bbcdb1bca 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -84,7 +84,7 @@ let
+     changelog = "https://slack.com/release-notes";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ mmahut ];
++    maintainers = with maintainers; [ mmahut teutat3s ];
+     platforms = [ "x86_64-darwin" "x86_64-linux" "aarch64-darwin" ];
+     mainProgram = "slack";
+   };

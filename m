@@ -1,17 +1,24 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-nova: init at 1.2.0
-Date: Sat, 01 Jun 2024 19:35:47 +0000
-Message-ID: <316457.rc1623271919@nixpkgs.nixlore.dev>
-In-Reply-To: <316457.rc1623260832@nixpkgs.nixlore.dev>
-References: <316457@nixpkgs.nixlore.dev> <316457.rc1623260832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitnuro: add aarch64-linux support
+Date: Sat, 01 Jun 2024 19:38:44 +0000
+Message-ID: <316345.c2143561495@nixpkgs.nixlore.dev>
+In-Reply-To: <316345@nixpkgs.nixlore.dev>
+References: <316345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316457#discussion_r1623271919
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316345#issuecomment-2143561495
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Huh I just made an interesting discovery, it looks like it's speciifcally the v1.2.0 version of the plugin that's bugged out. I went back to the 1.1.0 version ([which is what my flake includes](https://github.com/NovaViper/NixConfig/blob/main/pkgs/tmux-plugins/nova/default.nix)), and it executes the settings correctly and displays.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-316345-to-release-24.05 origin/release-24.05
+cd .worktree/backport-316345-to-release-24.05
+git switch --create backport-316345-to-release-24.05
+git cherry-pick -x fb63b3bb393b513508ddd81207d9844181e77106
+```

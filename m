@@ -1,26 +1,27 @@
-From: "consistency123" <consistency123@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-24.05] xz: 5.4.6 -> 5.4.7
-Date: Sat, 01 Jun 2024 03:59:36 +0000
-Message-ID: <315842.r2092003525@nixpkgs.nixlore.dev>
-In-Reply-To: <315842@nixpkgs.nixlore.dev>
-References: <315842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] catppuccin-plymouth: unstable-2022-12-10 -> 0-unstable-2024-05-28
+Date: Sat, 01 Jun 2024 05:03:10 +0000
+Message-ID: <315826.rc1623148132@nixpkgs.nixlore.dev>
+In-Reply-To: <315826.rc1622961914@nixpkgs.nixlore.dev>
+References: <315826@nixpkgs.nixlore.dev> <315826.rc1622961914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315842#pullrequestreview-2092003525
-X-GitHub-Login: consistency123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315826#discussion_r1623148132
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ca/catppuccin-plymouth/package.nix b/pkgs/by-name/ca/catppuccin-plymouth/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +      sed -i 's:\(^ImageDir=\)/usr:\1'"$out"':' catppuccin-${variant}.plymouth
+> +      mkdir -p $out/share/plymouth/themes/catppuccin-${variant}
+> +      cp * $out/share/plymouth/themes/catppuccin-${variant}
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +    passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
 
-Why are we still not using [fetchFromGitHub](https://ryantm.github.io/nixpkgs/builders/fetchers/#fetchfromgithub)?
-
-```
-src = fetchFromGitHub {
-  owner = "tukaani-project";
-  repo = "xz";
-  rev = "v${version}"; / rev = "061a1e4d2d0b1c3f5c9a637fd94bac035a826340";
-  hash = ""
-};
-```
+Done. Thanks.

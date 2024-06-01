@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neovim-qt: move to pkgs/by-name
-Date: Sat, 01 Jun 2024 13:00:14 +0000
-Message-ID: <316408.rc1623218483@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jun 2024 13:00:49 +0000
+Message-ID: <316408.rc1623218538@nixpkgs.nixlore.dev>
 In-Reply-To: <316408.rc1623217169@nixpkgs.nixlore.dev>
 References: <316408@nixpkgs.nixlore.dev> <316408.rc1623217169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316408#discussion_r1623218483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316408#discussion_r1623218538
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -mkDerivation rec {
 > +libsForQt5.mkDerivation rec {
 
-doing so leads to 
-```
-Running phase: qtPreHook
-Error: wrapQtAppsHook is not used, and dontWrapQtApps is not set.
-```
+I mimicked what was done at pkgs/by-name/qd/qdirstat/package.nix

@@ -1,15 +1,15 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker images built through `pkgsCross`+`pkgsMusl` contain build host artifacts
-Date: Sat, 01 Jun 2024 10:17:37 +0000
-Message-ID: <316114.c2143394152@nixpkgs.nixlore.dev>
-In-Reply-To: <316114@nixpkgs.nixlore.dev>
-References: <316114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.11.34 -> 3.11.35
+Date: Sat, 01 Jun 2024 10:19:55 +0000
+Message-ID: <316233.merged.1717237195@nixpkgs.nixlore.dev>
+In-Reply-To: <316233@nixpkgs.nixlore.dev>
+References: <316233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316114#issuecomment-2143394152
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316233
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, that does indeed remove the x86 binaries and linux headers from the docker images I tried building (for armv7l, aarch64, and riscv64).
+Merged into master as f4203c3593a87782acbd6ca0c067c6f7baf828e5.

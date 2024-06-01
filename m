@@ -1,23 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-qt: move to pkgs/by-name
-Date: Sat, 01 Jun 2024 13:46:35 +0000
-Message-ID: <316408.rc1623225624@nixpkgs.nixlore.dev>
-In-Reply-To: <316408.rc1623217169@nixpkgs.nixlore.dev>
-References: <316408@nixpkgs.nixlore.dev> <316408.rc1623217169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.imbalanced-learn: 0.12.2 -> 0.12.3
+Date: Sat, 01 Jun 2024 13:47:32 +0000
+Message-ID: <316254.r2092115835@nixpkgs.nixlore.dev>
+In-Reply-To: <316254@nixpkgs.nixlore.dev>
+References: <316254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316408#discussion_r1623225624
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316254#pullrequestreview-2092115835
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix b/pkgs/by-name/ne/neovim-qt-unwrapped/package.nix
-> @@ -1,6 +1,6 @@
-> -{ lib, mkDerivation, fetchFromGitHub, cmake, doxygen, msgpack, neovim, python3Packages, qtbase, qtsvg }:
-> +{ lib, libsForQt5, fetchFromGitHub, cmake, doxygen, msgpack, neovim, python3Packages }:
->  
-> -mkDerivation rec {
-> +libsForQt5.mkDerivation rec {
+Approved.
 
-is this better ?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,27 +1,19 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 2.1.2 -> 2.2.0; {nixf,nixt}: init
-Date: Sat, 01 Jun 2024 19:16:18 +0000
-Message-ID: <316394.rc1623268042@nixpkgs.nixlore.dev>
-In-Reply-To: <316394.patch.361faf65e9a6@nixpkgs.nixlore.dev>
-References: <316394@nixpkgs.nixlore.dev> <316394.patch.361faf65e9a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-05-20 -> 2024-06-01
+Date: Sat, 01 Jun 2024 19:16:31 +0000
+Message-ID: <316469.c2143554735@nixpkgs.nixlore.dev>
+In-Reply-To: <316469@nixpkgs.nixlore.dev>
+References: <316469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316394#discussion_r1623268042
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316469#issuecomment-2143554735
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-> @@ -1,103 +1,154 @@
-> [...]
-> +        gtest
-> +        boost182
-> +      ];
-> +
-> +      nativeCheckInputs = [
-> +        lit
-> +        # https://github.com/nix-community/nixd/blob/2.2.0/nixd/tools/nixd/test/format.md
-> +        # FIXME: doing regression tests on nixpkgs-fmt which is obviously unneeded
+Result of `nixpkgs-review pr 316469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It does some regression tests to cover it can invoke commands correctly, why this is unneeded?
+  1 package built:
+
+- exploitdb

@@ -1,27 +1,28 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth-proxzima-theme: init at 0-unstable-2023-01-30
-Date: Sat, 01 Jun 2024 14:53:34 +0000
-Message-ID: <315961.rc1623234619@nixpkgs.nixlore.dev>
-In-Reply-To: <315961.rc1623234362@nixpkgs.nixlore.dev>
-References: <315961@nixpkgs.nixlore.dev> <315961.rc1623234362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dleyna-core: fix build on darwin
+Date: Sat, 01 Jun 2024 15:07:54 +0000
+Message-ID: <315870.c2143480576@nixpkgs.nixlore.dev>
+In-Reply-To: <315870@nixpkgs.nixlore.dev>
+References: <315870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315961#discussion_r1623234619
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315870#issuecomment-2143480576
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plymouth-proxzima-theme/package.nix b/pkgs/by-name/pl/plymouth-proxzima-theme/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +      --replace-fail "/usr/" "$out/"
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = unstableGitUpdater { };
-> +
-> +  meta = {
-> +    description = "A techno Plymouth theme with crazy animation.";
+Result of `nixpkgs-review pr 315870` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Nice, thanks!
+  2 packages marked as broken and skipped:
+
+- gnome.gnome-music
+- grilo-plugins
+
+  5 packages built:
+
+- dleyna-connector-dbus
+- dleyna-core
+- dleyna-core.dev
+- dleyna-renderer
+- dleyna-server

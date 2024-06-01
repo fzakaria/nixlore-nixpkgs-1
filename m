@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _64gram: 1.1.23 -> 1.1.24
-Date: Sat, 01 Jun 2024 06:45:08 +0000
-Message-ID: <316341.patch.3ece6d64fec0@nixpkgs.nixlore.dev>
-In-Reply-To: <316341@nixpkgs.nixlore.dev>
-References: <316341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/emacs: add alternateEditor option
+Date: Sat, 01 Jun 2024 06:45:58 +0000
+Message-ID: <316230.rc1623163315@nixpkgs.nixlore.dev>
+In-Reply-To: <316230.rc1623133712@nixpkgs.nixlore.dev>
+References: <316230@nixpkgs.nixlore.dev> <316230.rc1623133712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316341/commits/3ece6d64fec0345f78894874fe3f21e4d7e57ac8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316230#discussion_r1623163315
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_6/_64gram/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
+> @@ -83,9 +84,9 @@ in
+>        wantedBy = if cfg.startWithGraphical then [ "graphical-session.target" ] else [ "default.target" ];
+>      };
+>  
+> -    environment.systemPackages = [ cfg.package editorScript ];
+> +    environment.systemPackages = [ cfg.package ];
+>  
+> -    environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "emacseditor");
+> +    environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "emacsclient -ca '${cfg.alternativeEditor}'");
 
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 67774f29c1e7..a6c5564c1e57 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -7,7 +7,7 @@
- 
- telegram-desktop.overrideAttrs (old: rec {
-   pname = "64gram";
--  version = "1.1.23";
-+  version = "1.1.24";
- 
-   src = fetchFromGitHub {
-     owner = "TDesktop-x64";
-@@ -15,7 +15,7 @@ telegram-desktop.overrideAttrs (old: rec {
-     rev = "v${version}";
- 
-     fetchSubmodules = true;
--    hash = "sha256-0/1qxz8MCDve8eazb9WT8t/UqWs/I1Mo9orhVXkxmqc=";
-+    hash = "sha256-pAtV/uKWCh9sODCYXf6gM8B0i2o5OiVH7z2iLjIZKP0=";
-   };
- 
-   passthru.updateScript = nix-update-script {};
+> why reusing existing frames?
+
+For example, it is easier to move between buffers, windows and tabs in one frame.
+
+> It only starts the daemon if it's not running
+
+In that case, the old behaviour, i.e., launching a non-daemon Emacs, makes more sense.  If you want a daemon, you should run `systemctl start emacs`.  Just my two cents.
+
+> Will it?
+
+My experiment says yes.

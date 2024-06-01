@@ -1,51 +1,30 @@
 From: "cmoog" <cmoog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.github-nvim-theme: init at 2024-05-08
-Date: Sat, 01 Jun 2024 22:39:56 +0000
-Message-ID: <316528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.github-nvim-theme: init at 2024-05-08
+Date: Sat, 01 Jun 2024 22:39:57 +0000
+Message-ID: <316528.patch.ea4737a5af52@nixpkgs.nixlore.dev>
+In-Reply-To: <316528@nixpkgs.nixlore.dev>
+References: <316528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316528/commits/ea4737a5af52b8194a42c90db4713fc8cf2ded08
 X-GitHub-Login: cmoog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add vimPlugin for https://github.com/projekt0n/github-nvim-theme
-
-I've tested that the generated package will build and work successfully– it'll get added to `generated.nix` next time `update.py` is run. I ran into rate limiting issues running that myself.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316528
-base-commit: ff3476cc5f6249a708920820b2cbc5d40f24a2bc
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index a9b5e4e9c69c..317c49cbf04d 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -338,6 +338,7 @@ https://github.com/f-person/git-blame.nvim/,,
+ https://github.com/akinsho/git-conflict.nvim/,HEAD,
+ https://github.com/rhysd/git-messenger.vim/,,
+ https://github.com/ThePrimeagen/git-worktree.nvim/,,
++https://github.com/projekt0n/github-nvim-theme/,HEAD,
+ https://github.com/wintermute-cell/gitignore.nvim/,HEAD,
+ https://github.com/vim-scripts/gitignore.vim/,,
+ https://github.com/ruifm/gitlinker.nvim/,,

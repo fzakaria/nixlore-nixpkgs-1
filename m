@@ -1,30 +1,30 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] fcitx5-chinese-addons: 5.1.5 -> 5.1.6
-Date: Sat, 01 Jun 2024 12:16:28 +0000
-Message-ID: <316403.patch.692b4eb7fa67@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] fcitx5-configtool: 5.1.5 -> 5.1.6
+Date: Sat, 01 Jun 2024 12:16:29 +0000
+Message-ID: <316403.patch.b0b2868a9a73@nixpkgs.nixlore.dev>
 In-Reply-To: <316403@nixpkgs.nixlore.dev>
 References: <316403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403/commits/692b4eb7fa6757a6d81fd4cf5bd6f840a8b04497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403/commits/b0b2868a9a7329b87e5ee7ee317784413be9df2b
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-chinese-addons/compare/5.1.5...5.1.6
+Diff: https://github.com/fcitx/fcitx5-configtool/compare/5.1.5...5.1.6
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
-index 7875e14ec399..2ad2ef25b9d8 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
-@@ -32,13 +32,13 @@ in
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+index 7239a70ed94b..432ee0a6e73e 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+@@ -29,13 +29,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcitx5-chinese-addons";
+   pname = "fcitx5-configtool";
 -  version = "5.1.5";
 +  version = "5.1.6";
  
@@ -32,8 +32,8 @@ index 7875e14ec399..2ad2ef25b9d8 100644
      owner = "fcitx";
      repo = pname;
      rev = version;
--    hash = "sha256-7BgwMKssP9H8hryH+6p3g66ocZQcMvAysQrxZrLI+9I=";
-+    hash = "sha256-Vq7/5UBoejylXLiUIbpxZ7P3HI8+YNVDweP+uOMnCWc=";
+-    hash = "sha256-MMrhJwG3FApYopXys2CpavHBOm8h+wBoDN4T5e2bzH4=";
++    hash = "sha256-ZB0YH5IYYjYunsVQtFaVVBW+zkTn/bgtMEWE376IoiU=";
    };
  
-   nativeBuildInputs = [
+   cmakeFlags = [

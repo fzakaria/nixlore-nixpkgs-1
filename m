@@ -1,124 +1,51 @@
-From: "rcmlz" <rcmlz@github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tigerjython: init at 2.39
-Date: Sat, 01 Jun 2024 13:55:55 +0000
-Message-ID: <316431.patch.79fea538ea51@nixpkgs.nixlore.dev>
-In-Reply-To: <316431@nixpkgs.nixlore.dev>
-References: <316431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] maintainers: add teutat3s to matrix team + several packages
+Date: Sat, 01 Jun 2024 13:56:15 +0000
+Message-ID: <316432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316431/commits/79fea538ea5112e72210a6eea686b7c7e6429235
-X-GitHub-Login: rcmlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316432
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tigerjython/package.nix | 99 +++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/ti/tigerjython/package.nix
+## Description of changes
+Add myself as maintainer to a bunch of packages I personally use and have contributed to in the past.
 
-diff --git a/pkgs/by-name/ti/tigerjython/package.nix b/pkgs/by-name/ti/tigerjython/package.nix
-new file mode 100644
-index 000000000000..6d85a7c04f47
---- /dev/null
-+++ b/pkgs/by-name/ti/tigerjython/package.nix
-@@ -0,0 +1,99 @@
-+{
-+  stdenvNoCC,
-+  lib,
-+  fetchurl,
-+  makeWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  jre,
-+}:
-+let
-+  icon = fetchurl {
-+    # In case tigerjython/tjinstall becomes unavailable, use this url - see comment for src in MkDerivation
-+    #url = "https://web.archive.org/web/20240623120114/https://raw.githubusercontent.com/tigerjython/tjinstall/master/tjlogo64.png";
-+    url = "https://raw.githubusercontent.com/tigerjython/tjinstall/611c56d4e765731883656a5c4b71209d72b5ab74/tjlogo64.png";
-+    hash = "sha256-tw3uDWLtcMHYmN6JGsEvVKLgI09v5DF27V2+OF9Z5tA=";
-+  };
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "tigerjython";
-+
-+  # UPDATE instructions
-+  #
-+  # We cache potentially unstable upstream input (.tar.gz file) via https://web.archive.org - this is a common procedure in Nixpkgs.
-+  #
-+  # - Open https://tigerjython.ch/en/products/download and identify the new version string for "TigerJython IDE for Linux"
-+  version = "2.39";
-+
-+  # - and copy download link (most likely https://tigerjython.ch/user/pages/download/TigerJython.tar.gz) to clipboard.
-+  # - Open http://web.archive.org and paste download link from clipboard into "Save Page Now" field and hit the "Save Page" button.
-+  # - Unselect "Save Error Pages" and hit "Save Page" again.
-+  # - Wait for the archive link to be generated and copy it to the url field - adjust hash accordingly.
-+  src = fetchurl {
-+    url = "http://web.archive.org/web/20240119124245/https://tigerjython.ch/user/pages/download/TigerJython.tar.gz";
-+    hash = "sha256-PdoAOjr19aLmXYrLtMCq/tZ2Fqq7pINTuhFyMMiC0yM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "TigerJython";
-+      desktopName = "TigerJython";
-+      comment = "The Python IDE for beginners";
-+      type = "Application";
-+      categories = [ "Education" ];
-+      terminal = false;
-+      startupNotify = false;
-+      exec = "tigerjython";
-+      icon = "tigerjython";
-+      mimeTypes = [ "text/x-python" ];
-+    })
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    export CUSTOM_LIBS=$out/share/java
-+    export JAR=$CUSTOM_LIBS/tigerjython2.jar
-+    export EXAMPLES_DIR=$CUSTOM_LIBS/Examples
-+
-+    install -Dm444 bin/tigerjython2.jar $JAR
-+    install -Dm444 bin/Lib/* --target-directory=$CUSTOM_LIBS
-+    install -Dm444 bin/TestSamples/* --target-directory=$EXAMPLES_DIR
-+
-+    makeWrapper ${jre}/bin/java $out/bin/tigerjython \
-+      --add-flags "-Duser.dir=$CUSTOM_LIBS/" \
-+      --add-flags "-Xmx512M" \
-+      --add-flags "-jar $JAR" \
-+      --set _JAVA_OPTIONS '-Dawt.useSystemAAFontSettings=lcd'
-+
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-+    install -Dm444 ${icon} $out/share/icons/hicolor/64x64/apps/tigerjython.png
-+  '';
-+
-+  meta = {
-+    homepage = "https://www.tigerjython.ch";
-+    downloadPage = "https://tigerjython.ch/en/products/download";
-+    description = "Simple development environment for programming in Python";
-+    longDescription = ''
-+      Designing, coding, and amazing. TigerJython offers everything you need
-+      to go from Python programming beginner to professional.
-+      You will find a wide variety of tutorials and can get started right away
-+      in programming environments specially developed for you.
-+    '';
-+    license = lib.licenses.unfreeRedistributable;
-+    maintainers = with lib.maintainers; [ rcmlz ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "tigerjython";
-+  };
-+})
+## Things done
+Ran the following to confirm clean eval / builds:
+```
+nix-build maintainers/scripts/build.nix --argstr maintainer teutat3s
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316432
+base-commit: 49bf2661820232e3aabd255c7eae64a150aa1f2b

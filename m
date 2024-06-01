@@ -1,36 +1,39 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] fcitx5-rime: 5.1.6 -> 5.1.8
-Date: Sat, 01 Jun 2024 12:16:31 +0000
-Message-ID: <316403.patch.30cb252e9225@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] fcitx5-skk: 5.1.3 -> 5.1.4
+Date: Sat, 01 Jun 2024 12:16:32 +0000
+Message-ID: <316403.patch.9b0d0a176107@nixpkgs.nixlore.dev>
 In-Reply-To: <316403@nixpkgs.nixlore.dev>
 References: <316403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403/commits/30cb252e92255360543320b70b032c2fbac0a3f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403/commits/9b0d0a17610766172ffc9d081ec68e1c0051fec3
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/fcitx/fcitx5-skk/compare/5.1.3...5.1.4
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-index 26e4011034fa..e9a042852b08 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+index 664c86f04881..6254073c8f35 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcitx5-rime";
--  version = "5.1.6";
-+  version = "5.1.8";
+   pname = "fcitx5-skk";
+-  version = "5.1.3";
++  version = "5.1.4";
  
-   src = fetchurl {
-     url = "https://download.fcitx-im.org/fcitx5/${pname}/${pname}-${version}.tar.zst";
--    hash = "sha256-Ll0T+bgGXYbg/POJmCeDVjkTvaNuR/bxw9hQJJV+CQo=";
-+    hash = "sha256-nnYk/nGbNGbl7Y39AueIltYA2fd43Gb1SmQu5VZRycM=";
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-dbgnhPkpwytPV3EiT4vvpkSucJVDPIED96snF0Eu6qQ=";
++    hash = "sha256-K+AblsG/LwE1httvRCukMEa1KEDaAUWNLUl7MWyy2ow=";
    };
  
-   cmakeFlags = [
+   nativeBuildInputs = [

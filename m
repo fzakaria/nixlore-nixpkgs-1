@@ -1,23 +1,23 @@
-From: "gmacon" <gmacon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarsnapper: use nose to run tests
-Date: Sat, 01 Jun 2024 18:19:17 +0000
-Message-ID: <316465.rc1623261407@nixpkgs.nixlore.dev>
-In-Reply-To: <316465.rc1623260643@nixpkgs.nixlore.dev>
-References: <316465@nixpkgs.nixlore.dev> <316465.rc1623260643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sunweg: 2.1.1 -> 3.0.1
+Date: Sat, 01 Jun 2024 18:20:18 +0000
+Message-ID: <316473.c2143538984@nixpkgs.nixlore.dev>
+In-Reply-To: <316473@nixpkgs.nixlore.dev>
+References: <316473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316465#discussion_r1623261407
-X-GitHub-Login: gmacon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316473#issuecomment-2143538984
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/tarsnapper/default.nix b/pkgs/tools/backup/tarsnapper/default.nix
-> @@ -37,7 +37,6 @@ python3Packages.buildPythonApplication rec {
->    ];
->  
->    nativeCheckInputs = with python3Packages; [
-> -    pytestCheckHook
->      nose
+Result of `nixpkgs-review pr 316473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed, thanks!
+  5 packages built:
+
+- home-assistant-component-tests.sunweg
+- python311Packages.sunweg
+- python311Packages.sunweg.dist
+- python312Packages.sunweg
+- python312Packages.sunweg.dist

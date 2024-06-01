@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.9.0 -> 7.10.0
-Date: Sat, 01 Jun 2024 23:03:13 +0000
-Message-ID: <316534.patch.8035f2aa179a@nixpkgs.nixlore.dev>
-In-Reply-To: <316534@nixpkgs.nixlore.dev>
-References: <316534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: make systemd service wait for BIND to be ready
+Date: Sat, 01 Jun 2024 23:06:44 +0000
+Message-ID: <316139.c2143621988@nixpkgs.nixlore.dev>
+In-Reply-To: <316139@nixpkgs.nixlore.dev>
+References: <316139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316534/commits/8035f2aa179af146cd78c32491ad4ef7257e94a8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316139#issuecomment-2143621988
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e836d5a4be6155dc8fe45abca7c5617361cc522b)
----
- .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-index 48fe8491bdd9..c27ee939ee4f 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop";
-   dir = "Signal";
--  version = "7.9.0";
-+  version = "7.10.0";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-Iv2WG1kvB3tEiFu4Oy0po0KlpWCwfalDNOXstO/C+e0=";
-+  hash = "sha256-CAofRnG9BWaNtP8zL5YfE9+ofc5+sgniTbPGsnEtlVY=";
- }
+Sure there is a way to keep `named` running in the foreground (the `-f` option that I'm removing in this PR) but then there is no way to know when it finished starting. As far as I know waiting for it to fork is the only way to know when it's ready.

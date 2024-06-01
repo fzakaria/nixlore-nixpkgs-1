@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{hyprland, wayland-common}: disable wlr portal for hyprland, enable xdg autostart for all wayland compositors
-Date: Sat, 01 Jun 2024 17:04:27 +0000
-Message-ID: <315827.c2143515567@nixpkgs.nixlore.dev>
-In-Reply-To: <315827@nixpkgs.nixlore.dev>
-References: <315827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plymouth-proxzima-theme: init at 0-unstable-2023-01-30
+Date: Sat, 01 Jun 2024 17:21:42 +0000
+Message-ID: <315961.r2092144756@nixpkgs.nixlore.dev>
+In-Reply-To: <315961@nixpkgs.nixlore.dev>
+References: <315961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#issuecomment-2143515567
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315961#pullrequestreview-2092144756
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added it to the common `wayland-session` module, so that other WMs can utilise this as well.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

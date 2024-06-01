@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] python311Packages.cirq-rigetti: mark as broken
-Date: Sat, 01 Jun 2024 20:07:56 +0000
-Message-ID: <316504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cirq-rigetti: mark as broken
+Date: Sat, 01 Jun 2024 20:07:57 +0000
+Message-ID: <316115.c2143569542@nixpkgs.nixlore.dev>
+In-Reply-To: <316115@nixpkgs.nixlore.dev>
+References: <316115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316115#issuecomment-2143569542
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #316115.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316504
-base-commit: d1bad2c1fbaf0ad8cae17bb2649185c20bc597f8
+Successfully created backport PR for `release-24.05`:
+- #316504

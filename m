@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-include: add update.sh
-Date: Fri, 31 May 2024 20:24:59 +0000
-Message-ID: <300581.merged.1717187099@nixpkgs.nixlore.dev>
-In-Reply-To: <300581@nixpkgs.nixlore.dev>
-References: <300581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: make packages configurable
+Date: Sat, 01 Jun 2024 19:32:06 +0000
+Message-ID: <300751.rc1623271582@nixpkgs.nixlore.dev>
+In-Reply-To: <300751.patch.b0a25560e7fc@nixpkgs.nixlore.dev>
+References: <300751@nixpkgs.nixlore.dev> <300751.patch.b0a25560e7fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300581
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300751#discussion_r1623271582
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6a6e3386c03267e79147d67587457bea54f38e4.
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+
+Could you please split the cleanups, formatting and the actual change into separate commits, this is hard to review.

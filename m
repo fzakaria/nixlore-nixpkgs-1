@@ -1,17 +1,19 @@
-From: "bolives-hax" <bolives-hax@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dyalog: isolates (parallel forEach and co) appear to be broken
-Date: Sat, 01 Jun 2024 16:59:49 +0000
-Message-ID: <316439.c2143514210@nixpkgs.nixlore.dev>
-In-Reply-To: <316439@nixpkgs.nixlore.dev>
-References: <316439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaycons: 0.2.0 -> 0.3.1
+Date: Sat, 01 Jun 2024 17:13:46 +0000
+Message-ID: <316451.c2143518424@nixpkgs.nixlore.dev>
+In-Reply-To: <316451@nixpkgs.nixlore.dev>
+References: <316451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316439#issuecomment-2143514210
-X-GitHub-Login: bolives-hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316451#issuecomment-2143518424
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll see what I can do about this. In the meantime, could you change the issue title to start with `dyalog: `?
+Result of `nixpkgs-review pr 316451` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-sure
+  1 package built:
+
+- swaycons

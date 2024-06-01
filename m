@@ -1,15 +1,17 @@
-From: "Luis-Licea" <Luis-Licea@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/localsend: init
-Date: Sat, 01 Jun 2024 03:36:44 +0000
-Message-ID: <311189.c2143267791@nixpkgs.nixlore.dev>
-In-Reply-To: <311189@nixpkgs.nixlore.dev>
-References: <311189@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs=5Funstable:_2.2.4_=E2=86=92_2.2.4-unstable-?= =?utf-8?q?2024-05-13?=
+Date: Sat, 01 Jun 2024 10:39:14 +0000
+Message-ID: <311415.c2143400414@nixpkgs.nixlore.dev>
+In-Reply-To: <311415@nixpkgs.nixlore.dev>
+References: <311415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189#issuecomment-2143267791
-X-GitHub-Login: Luis-Licea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311415#issuecomment-2143400414
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a question. I carefully wrote the test `nixos/tests/localsend.nix` but I have no idea how to execute it or if it works. Will CI take care of executing it for me?
+Another commit was added later that day.
+
+Rebased the Nixpkgs main branch

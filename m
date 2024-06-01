@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tencentcloud-sdk-python: 3.0.1158 -> 3.0.1159
-Date: Sat, 01 Jun 2024 19:14:34 +0000
-Message-ID: <316467.c2143554193@nixpkgs.nixlore.dev>
-In-Reply-To: <316467@nixpkgs.nixlore.dev>
-References: <316467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 2.1.2 -> 2.2.0; {nixf,nixt}: init
+Date: Sat, 01 Jun 2024 19:16:18 +0000
+Message-ID: <316394.rc1623268042@nixpkgs.nixlore.dev>
+In-Reply-To: <316394.patch.361faf65e9a6@nixpkgs.nixlore.dev>
+References: <316394@nixpkgs.nixlore.dev> <316394.patch.361faf65e9a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316467#issuecomment-2143554193
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316394#discussion_r1623268042
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+> @@ -1,103 +1,154 @@
+> [...]
+> +        gtest
+> +        boost182
+> +      ];
+> +
+> +      nativeCheckInputs = [
+> +        lit
+> +        # https://github.com/nix-community/nixd/blob/2.2.0/nixd/tools/nixd/test/format.md
+> +        # FIXME: doing regression tests on nixpkgs-fmt which is obviously unneeded
 
-  4 packages built:
-
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+It does some regression tests to cover it can invoke commands correctly, why this is unneeded?

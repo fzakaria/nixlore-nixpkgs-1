@@ -1,49 +1,76 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mainsail: refactor to build from source
-Date: Sat, 01 Jun 2024 00:04:41 +0000
-Message-ID: <316290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mainsail: refactor to build from source
+Date: Sat, 01 Jun 2024 00:04:42 +0000
+Message-ID: <316290.patch.153754ee8ec7@nixpkgs.nixlore.dev>
+In-Reply-To: <316290@nixpkgs.nixlore.dev>
+References: <316290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316290/commits/153754ee8ec76cd589a84f0c6d9524d6f356e3c6
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Use `buildNpmPackage` to build from source. I wanted to add a patch locally and realized that this package was just fetching a prebuilt tarball.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/mainsail/default.nix | 32 +++++++++++++--------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316290
-base-commit: f7e10dc9f1e41773a2ba10969735633a876eb28f
+diff --git a/pkgs/applications/misc/mainsail/default.nix b/pkgs/applications/misc/mainsail/default.nix
+index 1f85cd9e7231..9ffdc79f04cb 100644
+--- a/pkgs/applications/misc/mainsail/default.nix
++++ b/pkgs/applications/misc/mainsail/default.nix
+@@ -1,26 +1,34 @@
+ { lib
+-, stdenvNoCC
+-, fetchzip
++, buildNpmPackage
++, fetchFromGitHub
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++ buildNpmPackage rec {
+   pname = "mainsail";
+   version = "2.11.2";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/mainsail-crew/mainsail/releases/download/v${version}/mainsail.zip";
+-    hash = "sha256-RdBgGE/EUzb1/6PjQ34UjXjxt686s9May7npFtRocXE=";
+-    stripRoot = false;
++  src = fetchFromGitHub {
++      owner = "mainsail-crew";
++      repo = "mainsail";
++      rev = "v${version}";
++      hash = "sha256-N0tm36YMRRrkyuIwzcYbDo1DHesAnJ2s2g0KCms3h5I=";
+   };
+ 
+-  dontConfigure = true;
+-  dontBuild = true;
++  npmDepsHash = "sha256-z6Fo0XAds/F0Ig+nUE3O16gmH0EVcpML3K8cdKhkJzg=";
++
++  # Prevent Cypress binary download.
++  CYPRESS_INSTALL_BINARY = 0;
++
++  preConfigure = ''
++    # Make the build.zip target do nothing, since we will just copy these files later.
++    sed -e 's/"build.zip":.*,$/"build.zip": "",/g' -i package.json
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/mainsail
+-    cp -r ./* $out/share/mainsail
++    mkdir -p $out/share
++    cp -r ./dist $out/share/mainsail
+ 
+     runHook postInstall
+   '';
+@@ -31,6 +39,6 @@ stdenvNoCC.mkDerivation rec {
+     changelog = "https://github.com/mainsail-crew/mainsail/releases/tag/v${version}";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ shhht lovesegfault ];
++    maintainers = with maintainers; [ shhht lovesegfault wulfsta ];
+   };
+ }

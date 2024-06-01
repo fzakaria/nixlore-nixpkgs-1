@@ -1,22 +1,118 @@
-From: "TeofilC" <TeofilC@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: Allow running Haskell tests as passthru.tests
-Date: Fri, 31 May 2024 14:10:06 +0000
-Message-ID: <305958.c2142293029@nixpkgs.nixlore.dev>
-In-Reply-To: <305958@nixpkgs.nixlore.dev>
-References: <305958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] joypixels: 6.6.0 -> 8.0.0
+Date: Sat, 01 Jun 2024 09:16:52 +0000
+Message-ID: <305975.c2143375374@nixpkgs.nixlore.dev>
+In-Reply-To: <305975@nixpkgs.nixlore.dev>
+References: <305975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305958#issuecomment-2142293029
-X-GitHub-Login: TeofilC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305975#issuecomment-2143375374
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not certain whether this design as is will make anything easier. Concretely can you name a kind of iteration on the tests which will not invalidate building the original package?
+This appears to have caused the following during `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD" `:
 
-@maralorn Thanks for taking a look! That's a good point. By default they will have the same source and whenever the main build rebuilds, this will also rebuild. 
-If the tests are fully defined in Haskell code then there's no way around this. But for golden test style tests, you can exclude the golden files from the build for the test exe, and then include it in the build for the test runner derivation. This would mean that the runner derivation can be updated with the new golden files without the exe derivation having to rebuild.
+```
+error: value is a set while a list was expected
 
-I also find that tests need more maintenance than regular libraries. They tend to require more of an environment such as extra exes, resources (eg, the time zone database), or other services. This means they tend to need a lot of small tweaks and it's nice to only have to rebuild the test derivation when that happens. Also when you have other serivces it's quite nice to be able to have this as a separate derivation cause then you can turn it into a VM based build and have things set up in a more principled way. And means your main derivation won't rebuild when these potentially loosely coupled things change.
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:135:30:
 
-The main advantage of this approach though isn't in the relationship between an individual main derivation and the test deriviation, but in its effects on the overall build graph of a larger project. As it stands downstream libraries will not be built if the test suite fails. This is quite annoying if your builds are slow and leads to slow feedback loops when using the nixpkgs infrastructure to build things in CI. You end up fixing a test suite, only to find that something else downstream in the build graph was also broken but hadn't been tried. Making it so that as much of the build graph is attempted to be built even if they fail means you can cut out a lot of waiting.
+          134|
+          135|   isNonSource = sourceTypes: any (t: !t.isSource) sourceTypes;
+             |                              ^
+          136|
+
+       … while evaluating 'isNonSource'
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:135:17:
+
+          134|
+          135|   isNonSource = sourceTypes: any (t: !t.isSource) sourceTypes;
+             |                 ^
+          136|
+
+       … from call site
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:139:5:
+
+          138|     (attrs ? meta.sourceProvenance) &&
+          139|     isNonSource attrs.meta.sourceProvenance;
+             |     ^
+          140|
+
+       … while evaluating 'hasNonSourceProvenance'
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:137:28:
+
+          136|
+          137|   hasNonSourceProvenance = attrs:
+             |                            ^
+          138|     (attrs ? meta.sourceProvenance) &&
+
+       … from call site
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:154:5:
+
+          153|   hasDeniedNonSourceProvenance = attrs:
+          154|     hasNonSourceProvenance attrs &&
+             |     ^
+          155|     !allowNonSource &&
+
+       … while evaluating 'hasDeniedNonSourceProvenance'
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:153:34:
+
+          152|   # `allowNonSourcePredicate` function.
+          153|   hasDeniedNonSourceProvenance = attrs:
+             |                                  ^
+          154|     hasNonSourceProvenance attrs &&
+
+       … from call site
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:418:13:
+
+          417|       { valid = "no"; reason = "blocklisted"; errormsg = "has a blocklisted license (‘${showLicense attrs.meta.license}’)"; }
+          418|     else if hasDeniedNonSourceProvenance attrs then
+             |             ^
+          419|       { valid = "no"; reason = "non-source"; errormsg = "contains elements not built from source (‘${showSourceType attrs.meta.sourceProvenance}’)"; }
+
+       … while evaluating anonymous lambda
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:400:5:
+
+          399|     in
+          400|     attrs:
+             |     ^
+          401|     # Check meta attribute types first, to make sure it is always called even when there are other issues
+
+       … from call site
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:502:18:
+
+          501|   assertValidity = { meta, attrs }: let
+          502|       validity = checkValidity attrs;
+             |                  ^
+          503|       inherit (validity) valid;
+
+       … while evaluating 'assertValidity'
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/check-meta.nix:501:20:
+
+          500|
+          501|   assertValidity = { meta, attrs }: let
+             |                    ^
+          502|       validity = checkValidity attrs;
+
+       … from call site
+
+       at /Users/patrick/.cache/nixpkgs-review/rev-f16922fb3d4cb807e8a9dc6423ab51c13ace4592-1/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:565:14:
+
+          564|   };
+          565|   validity = checkMeta.assertValidity { inherit meta attrs; };
+             |              ^
+          566|
+
+       … while querying the derivation named 'joypixels-8.0.0'
+```

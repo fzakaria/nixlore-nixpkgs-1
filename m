@@ -1,15 +1,17 @@
-From: "andreasmk2" <andreasmk2@users.noreply.github.com>
+From: "nydragon" <nydragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.7.7 -> 2.7.8
-Date: Sat, 01 Jun 2024 16:22:34 +0000
-Message-ID: <316287.closed.1717258954@nixpkgs.nixlore.dev>
-In-Reply-To: <316287@nixpkgs.nixlore.dev>
-References: <316287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-nova: init at 1.2.0
+Date: Sat, 01 Jun 2024 16:27:01 +0000
+Message-ID: <316457.c2143505188@nixpkgs.nixlore.dev>
+In-Reply-To: <316457@nixpkgs.nixlore.dev>
+References: <316457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316287
-X-GitHub-Login: andreasmk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316457#issuecomment-2143505188
+X-GitHub-Login: nydragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey, thanks for contributing!
+
+Could you squash both of your commits and rename it and the merge request to `tmuxPlugins.tmux-nova: init at 1.2.0" ([Convention](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md))

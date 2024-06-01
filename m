@@ -1,18 +1,25 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: provide a $libgcc/$target/lib -> $libgcc/lib symlink
-Date: Sat, 01 Jun 2024 05:03:48 +0000
-Message-ID: <316334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: provide a $libgcc/$target/lib -> $libgcc/lib symlink
+Date: Sat, 01 Jun 2024 05:03:49 +0000
+Message-ID: <316334.patch.c682f2b49174@nixpkgs.nixlore.dev>
+In-Reply-To: <316334@nixpkgs.nixlore.dev>
+References: <316334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316334/commits/c682f2b49174b49107bab2868973a363437730b9
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The primary reason for the layout change is for `gcc.libgcc` to match closer `gcc.lib` layout. That way we allow `$STRIP_FOR_TARGET` to strip `libgcc_s.so.1` file moved to $libgcc output. Otherwise `$STRIP` (for host) fails to do it and leaves debug strings like references to headers in it and bloats HOST closure with BUILD inputs.
+The primary reason for the layout change is for `gcc.libgcc` to match
+closer `gcc.lib` layout. That way we allow `$STRIP_FOR_TARGET` to strip
+`libgcc_s.so.1` file moved to $libgcc output. Otherwise `$STRIP` (for
+host) fails to do it and leaves debug strings like references to headers
+in it and bloats HOST closure with BUILD inputs.
 
-The change shrinks `aarch64-multiplatform-musl.coreutils` closure from 50MB down to 10MB:
+The change shrinks `aarch64-multiplatform-musl.coreutils` closure from
+50MB down to 10MB:
 
 Before:
 
@@ -43,39 +50,44 @@ After:
     /<<NIX>>/attr-aarch64-unknown-linux-musl-2.5.2            73.8K    3.8M
     /<<NIX>>/acl-aarch64-unknown-linux-musl-2.3.2            156.4K    4.0M
     /<<NIX>>/coreutils-aarch64-unknown-linux-musl-9.5          1.6M   10.1M
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/gcc/common/libgcc.nix           | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316334
-base-commit: 21959d8d44197094aebc74ead6ca4a53bcce0adb
+diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
+index a7de840adc8d..adb2974cc2d5 100644
+--- a/pkgs/development/compilers/gcc/common/libgcc.nix
++++ b/pkgs/development/compilers/gcc/common/libgcc.nix
+@@ -84,21 +84,20 @@ in
+       rm -f $out/lib/libgcc_s.so*
+     ''
+ 
+-    # TODO(amjoseph): remove the `libgcc_s.so` symlinks below and replace them
+-    # with a `-L${gccForLibs.libgcc}/lib` in cc-wrapper's
+-    # `$out/nix-support/cc-flags`.  See also:
+-    # - https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1130614895
+-    # - https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1130635982
+-    # - https://github.com/NixOS/nixpkgs/commit/404155c6acfa59456aebe6156b22fe385e7dec6f
+-    #
+     # move `libgcc_s.so` into its own output, `$libgcc`
++    # We maintain $libgcc/lib/$target/ structure to make sure target
++    # strip runs over libgcc_s.so and remove debug references to headers:
++    #   https://github.com/NixOS/nixpkgs/issues/316114
+     + lib.optionalString enableLibGccOutput (''
+       # move libgcc from lib to its own output (libgcc)
+-      mkdir -p $libgcc/lib
+-      mv    $lib/${targetPlatformSlash}lib/libgcc_s.so      $libgcc/lib/
+-      mv    $lib/${targetPlatformSlash}lib/libgcc_s.so.${libgcc_s-version-major}    $libgcc/lib/
+-      ln -s $libgcc/lib/libgcc_s.so   $lib/${targetPlatformSlash}lib/
+-      ln -s $libgcc/lib/libgcc_s.so.${libgcc_s-version-major} $lib/${targetPlatformSlash}lib/
++      mkdir -p $libgcc/${targetPlatformSlash}lib
++      mv    $lib/${targetPlatformSlash}lib/libgcc_s.so      $libgcc/${targetPlatformSlash}lib/
++      mv    $lib/${targetPlatformSlash}lib/libgcc_s.so.${libgcc_s-version-major}    $libgcc/${targetPlatformSlash}lib/
++      ln -s $libgcc/${targetPlatformSlash}lib/libgcc_s.so   $lib/${targetPlatformSlash}lib/
++      ln -s $libgcc/${targetPlatformSlash}lib/libgcc_s.so.${libgcc_s-version-major} $lib/${targetPlatformSlash}lib/
++    ''
++    + lib.optionalString (targetPlatformSlash != "") ''
++      ln -s ${targetPlatformSlash}lib $libgcc/lib
+     ''
+     #
+     # Nixpkgs ordinarily turns dynamic linking into pseudo-static linking:

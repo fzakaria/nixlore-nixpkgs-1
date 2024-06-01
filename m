@@ -1,12 +1,12 @@
 From: "consistency123" <consistency123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: 5.4.6 -> 5.6.2
-Date: Sat, 01 Jun 2024 03:58:04 +0000
-Message-ID: <315740.r2092003157@nixpkgs.nixlore.dev>
-In-Reply-To: <315740@nixpkgs.nixlore.dev>
-References: <315740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-24.05] xz: 5.4.6 -> 5.4.7
+Date: Sat, 01 Jun 2024 03:59:36 +0000
+Message-ID: <315842.r2092003525@nixpkgs.nixlore.dev>
+In-Reply-To: <315842@nixpkgs.nixlore.dev>
+References: <315842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315740#pullrequestreview-2092003157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315842#pullrequestreview-2092003525
 X-GitHub-Login: consistency123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Why are we still not using [fetchFromGitHub](https://ryantm.github.io/nixpkgs/bu
 src = fetchFromGitHub {
   owner = "tukaani-project";
   repo = "xz";
-  rev = "v${version}"; / rev = "3ec664d3f652133136587a51d4505b1abe1acdd7";
+  rev = "v${version}"; / rev = "061a1e4d2d0b1c3f5c9a637fd94bac035a826340";
   hash = ""
 };
 ```

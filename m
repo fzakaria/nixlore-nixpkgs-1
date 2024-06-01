@@ -1,55 +1,41 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] sbclPackages.quri_20240328 init at 20240328-git
-Date: Sat, 01 Jun 2024 13:38:54 +0000
-Message-ID: <316427.patch.3c84abefa9ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] sbclPackages.njson: 1.2.2 -> 1.2.2-unstable-2024-03-25
+Date: Sat, 01 Jun 2024 13:38:55 +0000
+Message-ID: <316427.patch.b112e90d7b05@nixpkgs.nixlore.dev>
 In-Reply-To: <316427@nixpkgs.nixlore.dev>
 References: <316427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316427/commits/3c84abefa9cec52e9334eb8c349b30a89395a9a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316427/commits/b112e90d7b0580624020c2329587e6a6ad011a6d
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules/packages.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/lisp-modules/packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index c93a99e07a79..311aadc61da8 100644
+index 311aadc61da8..c901b8801277 100644
 --- a/pkgs/development/lisp-modules/packages.nix
 +++ b/pkgs/development/lisp-modules/packages.nix
-@@ -368,6 +368,16 @@ let
-     ];
+@@ -264,14 +264,14 @@ let
+ 
    };
  
-+  quri_20240328 = (super.quri.overrideAttrs (final: prev: {
-+    version = "20240328-git";
-+    src = pkgs.fetchFromGitHub {
-+      owner = "fukamachi";
-+      repo = "quri";
-+      rev = "03ecaf3771561d713e58a9c5c22b4d95a7592527";
-+      sha256 = "sha256-YqZFZvGVD2QRkD7wFyLEBHn+5mFVHfhxSkcv/nY1qbU=";
-+    };
-+  }));
-+
-   nyxt-gtk = build-asdf-system {
-     pname = "nyxt";
-     version = "3.11.6";
-@@ -416,7 +426,6 @@ let
-       unix-opts
-       cluffer
-       cl-cffi-gtk
--      quri
-       sqlite
-       # TODO: Remove these overrides after quicklisp updates past the June 2023 release
-       (trivial-clipboard.overrideAttrs (final: prev: {
-@@ -456,6 +465,7 @@ let
-       iterate
-       symbol-munger
-     ]) ++ (with self; [
-+      quri_20240328
-       history-tree
-       nhooks
-       nkeymaps
+-  njson = build-asdf-system rec {
++  njson = build-asdf-system {
+     pname = "njson";
+-    version = "1.2.2";
++    version = "1.2.2-unstable-2024-03-25";
+     src = pkgs.fetchFromGitHub {
+       owner = "atlas-engineer";
+       repo = "njson";
+-      rev = version;
+-      sha256 = "sha256-kw5DD0GJp/TeCiYATBY8GL8UKqYS6Q4j0a0eQsdcZRc=";
++      rev = "3847bc749a6f6eb1103bc21f8ef3b4f6b301e822";
++      sha256 = "sha256-TgEo2xQCIlm5pHRnh2qAW5NZBfqAcxvvQ1w901pkbck=";
+     };
+     lispLibs = [ super.cl-json super.com_dot_inuoe_dot_jzon];
+     systems = [ "njson" "njson/cl-json" "njson/jzon"];

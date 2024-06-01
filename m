@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] planify: 4.7.4 -> 4.8
-Date: Sat, 01 Jun 2024 14:43:19 +0000
-Message-ID: <316445.patch.ef3e5cc718b9@nixpkgs.nixlore.dev>
-In-Reply-To: <316445@nixpkgs.nixlore.dev>
-References: <316445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.enlight: init at 20240526.1150
+Date: Sat, 01 Jun 2024 14:45:20 +0000
+Message-ID: <316440.rc1623233497@nixpkgs.nixlore.dev>
+In-Reply-To: <316440.patch.1e0a7cb43da7@nixpkgs.nixlore.dev>
+References: <316440@nixpkgs.nixlore.dev> <316440.patch.1e0a7cb43da7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316445/commits/ef3e5cc718b977b678070eddf75b8647828c25b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316440#discussion_r1623233497
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/planify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/grid/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/grid/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    owner = "ichernyshovvv";
+> +    repo = "grid.el";
+> +    rev = "564eccf4e009955f1a6c268382d00e157d4eb302";
+> +    hash = "sha256-3QDw4W3FbFvb2zpkDHAo9BJKxs3LaehyvUVJPKqS9RE=";
+> +  };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/ichernyshovvv/grid";
 
-diff --git a/pkgs/applications/office/planify/default.nix b/pkgs/applications/office/planify/default.nix
-index 8702cfb5379a..ac516e28a693 100644
---- a/pkgs/applications/office/planify/default.nix
-+++ b/pkgs/applications/office/planify/default.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "planify";
--  version = "4.7.4";
-+  version = "4.8";
- 
-   src = fetchFromGitHub {
-     owner = "alainm23";
-     repo = "planify";
-     rev = version;
--    hash = "sha256-x76HasjETqXqE5yXE69/69NAYEWAksHSt0nYRq8/P0k=";
-+    hash = "sha256-uzZYrn1nbDoLSYyO1Y2YJk35+1WfVckSgGproaHKTOQ=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    homepage = "https://github.com/ichernyshovvv/grid.el";
+```

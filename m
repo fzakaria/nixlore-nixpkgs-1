@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 2.1.2 -> 2.2.0
-Date: Sat, 01 Jun 2024 11:41:21 +0000
-Message-ID: <315289.closed.1717242081@nixpkgs.nixlore.dev>
-In-Reply-To: <315289@nixpkgs.nixlore.dev>
-References: <315289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-cpufreq: 1.9.9 -> 2.3.0
+Date: Sat, 01 Jun 2024 14:57:16 +0000
+Message-ID: <315383.c2143476923@nixpkgs.nixlore.dev>
+In-Reply-To: <315383@nixpkgs.nixlore.dev>
+References: <315383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315289
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315383#issuecomment-2143476923
+X-GitHub-Login: deviantsemicolon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+🥳🎉🎊

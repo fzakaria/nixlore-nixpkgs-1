@@ -1,46 +1,55 @@
-From: "odygrd" <odygrd@users.noreply.github.com>
+From: "Odysseas Georgoudis" <odygrd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quill-log init at 6.0.0
-Date: Sat, 01 Jun 2024 12:18:47 +0000
-Message-ID: <316404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quill-log: init at 6.0.0
+Date: Sat, 01 Jun 2024 12:18:48 +0000
+Message-ID: <316404.patch.ea7a455700ab@nixpkgs.nixlore.dev>
+In-Reply-To: <316404@nixpkgs.nixlore.dev>
+References: <316404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316404/commits/ea7a455700ab28840e41bbaeb36954dc2f879150
 X-GitHub-Login: odygrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qu/quill-log/package.nix | 30 +++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/qu/quill-log/package.nix
 
-Quill is an cross platform low latency logging library for C++17 and onwards. The library is header only.
-
-The project can be found [here](https://github.com/odygrd/quill)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316404
-base-commit: c3df41f44dc94e7ca4b159a603b55b492961ae93
+diff --git a/pkgs/by-name/qu/quill-log/package.nix b/pkgs/by-name/qu/quill-log/package.nix
+new file mode 100644
+index 000000000000..e34be8be3eef
+--- /dev/null
++++ b/pkgs/by-name/qu/quill-log/package.nix
+@@ -0,0 +1,30 @@
++{
++  cmake,
++  fetchFromGitHub,
++  lib,
++  stdenv,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "quill-log";
++  version = "6.0.0";
++
++  src = fetchFromGitHub {
++    owner = "odygrd";
++    repo = "quill";
++    rev = "v${version}";
++    hash = "sha256-hYnpMgxhL8TIkOzhxf4I/Eeix+BRecNYynuGPm/QwbA=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    homepage = "https://github.com/odygrd/quill";
++    changelog = "https://github.com/odygrd/quill/blob/master/CHANGELOG.md";
++    downloadPage = "https://github.com/odygrd/quill";
++    description = "Asynchronous Low Latency C++17 Logging Library";
++    platforms = platforms.all;
++    license = licenses.mit;
++    maintainers = [ maintainers.odygrd ];
++  };
++}

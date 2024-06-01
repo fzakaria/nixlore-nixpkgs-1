@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python312Packages.astropy-helpers: disable
-Date: Sat, 01 Jun 2024 15:15:31 +0000
-Message-ID: <316426.merged.1717254931@nixpkgs.nixlore.dev>
-In-Reply-To: <316426@nixpkgs.nixlore.dev>
-References: <316426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gate: 0.36.7 -> 0.37.0
+Date: Sat, 01 Jun 2024 15:17:57 +0000
+Message-ID: <316198.merged.1717255077@nixpkgs.nixlore.dev>
+In-Reply-To: <316198@nixpkgs.nixlore.dev>
+References: <316198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316426
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316198
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 78b89cfafb8e046445527159fa8d062188c70791.
+Merged into master as 4d3672f135d6c208e4ad77421db2920c290ec889.

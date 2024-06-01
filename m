@@ -1,132 +1,217 @@
-From: =?utf-8?q?Dawid_Ci=C4=99=C5=BCarkiewicz?= <dpc@dpc.pw>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fedimint: init at 0.3.2-rc.0
-Date: Sat, 01 Jun 2024 01:42:41 +0000
-Message-ID: <316309.patch.bd36b3a05a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <316309@nixpkgs.nixlore.dev>
-References: <316309@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: .NET packaging instructions
+Date: Sat, 01 Jun 2024 01:44:54 +0000
+Message-ID: <316293.c2143206642@nixpkgs.nixlore.dev>
+In-Reply-To: <316293@nixpkgs.nixlore.dev>
+References: <316293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316309/commits/bd36b3a05a1a85f9df525f5ed3190160c6d75d2f
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316293#issuecomment-2143206642
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/fedimint/package.nix | 91 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  4 ++
- 2 files changed, 95 insertions(+)
- create mode 100644 pkgs/by-name/fe/fedimint/package.nix
+> Looks like the exact same problem.
 
-diff --git a/pkgs/by-name/fe/fedimint/package.nix b/pkgs/by-name/fe/fedimint/package.nix
-new file mode 100644
-index 000000000000..133a3645632a
---- /dev/null
-+++ b/pkgs/by-name/fe/fedimint/package.nix
-@@ -0,0 +1,91 @@
-+{ lib
-+, fetchFromGitHub
-+, openssl
-+, pkg-config
-+, protobuf
-+, rustPlatform
-+, buildPackages
-+, git
-+, stdenv
-+, libiconv
-+, clang
-+, libclang
-+, Security
-+, SystemConfiguration
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "fedimint";
-+  version = "0.3.2-rc.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "fedimint";
-+    repo = "fedimint";
-+    rev = "v${version}";
-+    hash = "sha256-eOGmx/freDQLxZ48nP9Y2kA84F6sdig6qfZwnJfOB3g=";
-+  };
-+
-+  cargoHash = "sha256-2ctrZLvovgMpxZPFtmblZ/NGyxievE6FmzC4BBGuw6g=";
-+
-+  nativeBuildInputs = [
-+    protobuf
-+    pkg-config
-+    clang
-+    libclang.lib
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Security
-+    libiconv
-+    Security
-+    SystemConfiguration
-+  ];
-+
-+  outputs = [ "out" "fedimintCli" "fedimint" "gateway" "gatewayCli" "devimint" ];
-+
-+  postInstall = ''
-+    mkdir -p $fedimint/bin $fedimintCli/bin $gateway/bin $gatewayCli/bin $devimint/bin
-+
-+    # delete fuzzing targets and other binaries no one cares about
-+    binsToKeep=(fedimint-cli fedimint-dbtool recoverytool fedimintd gatewayd gateway-cli gateway-cln-extension devimint)
-+    keepPattern=$(printf "|%s" "''${binsToKeep[@]}")
-+    keepPattern=''${keepPattern:1}
-+    find "$out/bin" -maxdepth 1 -type f | grep -Ev "(''${keepPattern})" | xargs rm -f
-+
-+    # fix the upstream name
-+    mv $out/bin/recoverytool $out/bin/fedimint-recoverytool
-+
-+
-+    cp -a $releaseDir/fedimint-cli  $fedimintCli/bin/
-+    cp -a $releaseDir/fedimint-dbtool  $fedimintCli/bin/
-+    cp -a $releaseDir/recoverytool  $fedimintCli/bin/fedimint-recoverytool
-+
-+    cp -a $releaseDir/fedimintd  $fedimint/bin/
-+
-+    cp -a $releaseDir/gateway-cli $gatewayCli/bin/
-+
-+    cp -a $releaseDir/gatewayd $gateway/bin/
-+    cp -a $releaseDir/gateway-cln-extension $gateway/bin/
-+
-+    cp -a $releaseDir/devimint $devimint/bin/
-+  '';
-+
-+  PROTOC = "${buildPackages.protobuf}/bin/protoc";
-+  PROTOC_INCLUDE = "${protobuf}/include";
-+  OPENSSL_DIR = openssl.dev;
-+  LIBCLANG_PATH = "${libclang.lib}/lib";
-+
-+  FEDIMINT_BUILD_FORCE_GIT_HASH = "0000000000000000000000000000000000000000";
-+
-+  # currently broken, will require some upstream fixes
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Federated E-Cash Mint";
-+    homepage = "https://github.com/fedimint/fedimint";
-+    license = [ lib.licenses.mit ];
-+    maintainers = with lib.maintainers; [ dpc ];
-+    mainProgram = "fedimint-cli";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2e023ef95976..771c611d3711 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5169,6 +5169,10 @@ with pkgs;
- 
-   fdroidserver = python3Packages.callPackage ../development/tools/fdroidserver { };
- 
-+  fedimint = callPackage ../by-name/fe/fedimint/package.nix {
-+    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-+  };
-+
-   fetch-scm = callPackage ../tools/misc/fetch-scm { };
- 
-   fiano = callPackage ../tools/misc/fiano { };
+Which is?
+```sh
+$ cd $(mktemp -d)
+$ git clone https://github.com/Nexus-Mods/NexusMods.App
+$ cd NexusMods.app
+$ git checkout v0.5
+$ nix-shell -p dotnet-sdk_8 --run "dotnet restore --packages out"
+```
+```
+  Determining projects to restore...
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Games/NexusMods.Abstractions.Games.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Extensions/NexusMods.Extensions.DependencyInjection/NexusMods.Extensions.DependencyInjection.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Extensions/NexusMods.Extensions.BCL/NexusMods.Extensions.BCL.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Installers/NexusMods.Abstractions.Installers.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.GuidedInstallers/NexusMods.Abstractions.GuidedInstallers.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Cli/NexusMods.Abstractions.Cli.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Activities/NexusMods.Abstractions.Activities.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Extensions/NexusMods.Extensions.Hashing/NexusMods.Extensions.Hashing.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Loadouts.Synchronizers/NexusMods.Abstractions.Loadouts.Synchronizers.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Settings/NexusMods.Abstractions.Settings.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.DataModel/NexusMods.DataModel.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.DiskState/NexusMods.Abstractions.DiskState.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.ProxyConsole.Abstractions/NexusMods.ProxyConsole.Abstractions.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Serialization/NexusMods.Abstractions.Serialization.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.NexusWebApi/NexusMods.Abstractions.NexusWebApi.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Loadouts/NexusMods.Abstractions.Loadouts.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Extensions/NexusMods.Extensions.DynamicData/NexusMods.Extensions.DynamicData.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.BuildInfo/NexusMods.App.BuildInfo.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.Activities/NexusMods.Activities.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.UI/NexusMods.App.UI.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.TestHarness/NexusMods.Games.TestHarness.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.StandardGameLocators/NexusMods.StandardGameLocators.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.IO/NexusMods.Abstractions.IO.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.StandardGameLocators.TestHelpers/NexusMods.StandardGameLocators.TestHelpers.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.GameLocators/NexusMods.Abstractions.GameLocators.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Messaging/NexusMods.Abstractions.Messaging.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.CLI.Tests/NexusMods.CLI.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.HttpDownloader/NexusMods.Abstractions.HttpDownloader.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.SingleProcess/NexusMods.SingleProcess.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.Settings/NexusMods.Settings.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.FOMOD.UI/NexusMods.Games.FOMOD.UI.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.CrossPlatform/NexusMods.CrossPlatform.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.MnemonicDB.Attributes/NexusMods.Abstractions.MnemonicDB.Attributes.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.AdvancedInstaller/NexusMods.Games.AdvancedInstaller.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.FileExtractor/NexusMods.Abstractions.FileExtractor.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.BethesdaGameStudios.Tests/NexusMods.Games.BethesdaGameStudios.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Networking/NexusMods.Networking.Downloaders/NexusMods.Networking.Downloaders.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.AdvancedInstaller.UI/NexusMods.Games.AdvancedInstaller.UI.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.TestFramework/NexusMods.Games.TestFramework.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.ProxyConsole/NexusMods.ProxyConsole.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Triggers/NexusMods.Abstractions.Triggers.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.FileStore/NexusMods.Abstractions.FileStore.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Networking/NexusMods.Networking.Downloaders.Tests/NexusMods.Networking.Downloaders.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App/NexusMods.App.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/ArchiveManagement/NexusMods.FileExtractor/NexusMods.FileExtractor.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.Sifu/NexusMods.Games.Sifu.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.Telemetry/NexusMods.Telemetry.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Themes/NexusMods.Themes.NexusFluentDark/NexusMods.Themes.NexusFluentDark.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Games.Diagnostics/NexusMods.Abstractions.Games.Diagnostics.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.Cli/NexusMods.App.Cli.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.StardewValley.SMAPI/NexusMods.Games.StardewValley.SMAPI.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.BethesdaGameStudios/NexusMods.Games.BethesdaGameStudios.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.Generic/NexusMods.Games.Generic.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.FOMOD/NexusMods.Games.FOMOD.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.Generators.Diagnostics/NexusMods.App.Generators.Diagnostics/NexusMods.App.Generators.Diagnostics.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Networking/NexusMods.Networking.HttpDownloader/NexusMods.Networking.HttpDownloader.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.StandardGameLocators.Tests/NexusMods.StandardGameLocators.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.FileExtractor.Tests/NexusMods.FileExtractor.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.DataModel.Tests/NexusMods.DataModel.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Networking/NexusMods.Networking.NexusWebApi/NexusMods.Networking.NexusWebApi.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.Icons/NexusMods.Icons.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.StardewValley/NexusMods.Games.StardewValley.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.BladeAndSorcery/NexusMods.Games.BladeAndSorcery.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.FOMOD.Tests/NexusMods.Games.FOMOD.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Telemetry/NexusMods.Abstractions.Telemetry.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Abstractions/NexusMods.Abstractions.Games.Tests/NexusMods.Abstractions.Games.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/benchmarks/NexusMods.Benchmarks/NexusMods.Benchmarks.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.RedEngine/NexusMods.Games.RedEngine.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.Reshade/NexusMods.Games.Reshade.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Networking/NexusMods.Networking.HttpDownloader.Tests/NexusMods.Networking.HttpDownloader.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.MountAndBlade2Bannerlord/NexusMods.Games.MountAndBlade2Bannerlord.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.RedEngine.Tests/NexusMods.Games.RedEngine.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.BladeAndSorcery.Tests/NexusMods.Games.BladeAndSorcery.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Networking/NexusMods.Networking.NexusWebApi.Tests/NexusMods.Networking.NexusWebApi.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.Generic.Tests/NexusMods.Games.Generic.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.CrossPlatform.Tests/NexusMods.CrossPlatform.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.Sifu.Tests/NexusMods.Games.Sifu.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Abstractions/NexusMods.Abstractions.GuidedInstallers.Tests/NexusMods.Abstractions.GuidedInstallers.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.StardewValley.Tests/NexusMods.Games.StardewValley.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Examples/Examples.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.AdvancedInstaller.Tests/NexusMods.Games.AdvancedInstaller.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.DarkestDungeon.Tests/NexusMods.Games.DarkestDungeon.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.UI.Tests/NexusMods.UI.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.DarkestDungeon/NexusMods.Games.DarkestDungeon.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.MountAndBlade2Bannerlord.Tests/NexusMods.Games.MountAndBlade2Bannerlord.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.AdvancedInstaller.UI.Tests/NexusMods.Games.AdvancedInstaller.UI.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.Generators.Diagnostics/NexusMods.App.Generators.Diagnostics.Sample/NexusMods.App.Generators.Diagnostics.Sample.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.App.Generators.Diagnostics.Tests/NexusMods.App.Generators.Diagnostics.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Abstractions/NexusMods.Abstractions.Installers.Tests/NexusMods.Abstractions.Installers.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Abstractions/NexusMods.Abstractions.Serialization.Tests/NexusMods.Abstractions.Serialization.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.ProxyConsole.Tests/NexusMods.ProxyConsole.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Extensions/NexusMods.BCL.Extensions.Tests/NexusMods.BCL.Extensions.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+/tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.Settings.Tests/NexusMods.Settings.Tests.csproj : warning NU1506: Duplicate 'PackageVersion' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageVersion' items are: Spectre.Console 0.49.1, Spectre.Console 0.48.0.
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.HttpDownloader/NexusMods.Abstractions.HttpDownloader.csproj (in 439 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.Generators.Diagnostics/NexusMods.App.Generators.Diagnostics/NexusMods.App.Generators.Diagnostics.csproj (in 442 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.GuidedInstallers/NexusMods.Abstractions.GuidedInstallers.csproj (in 441 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Extensions/NexusMods.Extensions.DependencyInjection/NexusMods.Extensions.DependencyInjection.csproj (in 437 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.FileExtractor/NexusMods.Abstractions.FileExtractor.csproj (in 3 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Cli/NexusMods.Abstractions.Cli.csproj (in 3 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Activities/NexusMods.Abstractions.Activities.csproj (in 5 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.Icons/NexusMods.Icons.csproj (in 517 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.StardewValley.SMAPI/NexusMods.Games.StardewValley.SMAPI.csproj (in 594 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Networking/NexusMods.Networking.HttpDownloader.Tests/NexusMods.Networking.HttpDownloader.Tests.csproj (in 78 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.GameLocators/NexusMods.Abstractions.GameLocators.csproj (in 358 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.FileStore/NexusMods.Abstractions.FileStore.csproj (in 853 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.DiskState/NexusMods.Abstractions.DiskState.csproj (in 354 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Games.Diagnostics/NexusMods.Abstractions.Games.Diagnostics.csproj (in 871 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.Generic/NexusMods.Games.Generic.csproj (in 872 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Games/NexusMods.Abstractions.Games.csproj (in 872 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.StandardGameLocators/NexusMods.StandardGameLocators.csproj (in 888 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Abstractions/NexusMods.Abstractions.Installers.Tests/NexusMods.Abstractions.Installers.Tests.csproj (in 872 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Networking/NexusMods.Networking.NexusWebApi.Tests/NexusMods.Networking.NexusWebApi.Tests.csproj (in 350 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.BethesdaGameStudios/NexusMods.Games.BethesdaGameStudios.csproj (in 888 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.MountAndBlade2Bannerlord.Tests/NexusMods.Games.MountAndBlade2Bannerlord.Tests.csproj (in 893 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.Settings/NexusMods.Settings.csproj (in 13 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Networking/NexusMods.Networking.Downloaders.Tests/NexusMods.Networking.Downloaders.Tests.csproj (in 214 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.SingleProcess/NexusMods.SingleProcess.csproj (in 28 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.ProxyConsole.Abstractions/NexusMods.ProxyConsole.Abstractions.csproj (in 4 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.App.Generators.Diagnostics.Tests/NexusMods.App.Generators.Diagnostics.Tests.csproj (in 412 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.ProxyConsole/NexusMods.ProxyConsole.csproj (in 9 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.Telemetry/NexusMods.Telemetry.csproj (in 42 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/benchmarks/NexusMods.Benchmarks/NexusMods.Benchmarks.csproj (in 932 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Networking/NexusMods.Networking.NexusWebApi/NexusMods.Networking.NexusWebApi.csproj (in 44 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Networking/NexusMods.Networking.HttpDownloader/NexusMods.Networking.HttpDownloader.csproj (in 7 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Abstractions/NexusMods.Abstractions.GuidedInstallers.Tests/NexusMods.Abstractions.GuidedInstallers.Tests.csproj (in 80 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Extensions/NexusMods.Extensions.BCL/NexusMods.Extensions.BCL.csproj (in 19 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.Generic.Tests/NexusMods.Games.Generic.Tests.csproj (in 125 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.FOMOD/NexusMods.Games.FOMOD.csproj (in 57 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Triggers/NexusMods.Abstractions.Triggers.csproj (in 2 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.CLI.Tests/NexusMods.CLI.Tests.csproj (in 463 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.DarkestDungeon/NexusMods.Games.DarkestDungeon.csproj (in 51 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/ArchiveManagement/NexusMods.FileExtractor/NexusMods.FileExtractor.csproj (in 7 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Themes/NexusMods.Themes.NexusFluentDark/NexusMods.Themes.NexusFluentDark.csproj (in 110 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Networking/NexusMods.Networking.Downloaders/NexusMods.Networking.Downloaders.csproj (in 69 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.BethesdaGameStudios.Tests/NexusMods.Games.BethesdaGameStudios.Tests.csproj (in 979 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.BladeAndSorcery/NexusMods.Games.BladeAndSorcery.csproj (in 54 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Telemetry/NexusMods.Abstractions.Telemetry.csproj (in 17 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.TestHarness/NexusMods.Games.TestHarness.csproj (in 70 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.IO/NexusMods.Abstractions.IO.csproj (in 3 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Loadouts/NexusMods.Abstractions.Loadouts.csproj (in 18 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Abstractions/NexusMods.Abstractions.Games.Tests/NexusMods.Abstractions.Games.Tests.csproj (in 137 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.StardewValley/NexusMods.Games.StardewValley.csproj (in 89 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Installers/NexusMods.Abstractions.Installers.csproj (in 30 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Loadouts.Synchronizers/NexusMods.Abstractions.Loadouts.Synchronizers.csproj (in 49 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.FOMOD.UI/NexusMods.Games.FOMOD.UI.csproj (in 112 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.BladeAndSorcery.Tests/NexusMods.Games.BladeAndSorcery.Tests.csproj (in 193 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.DarkestDungeon.Tests/NexusMods.Games.DarkestDungeon.Tests.csproj (in 194 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.FOMOD.Tests/NexusMods.Games.FOMOD.Tests.csproj (in 198 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.Settings.Tests/NexusMods.Settings.Tests.csproj (in 96 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.CrossPlatform.Tests/NexusMods.CrossPlatform.Tests.csproj (in 85 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.ProxyConsole.Tests/NexusMods.ProxyConsole.Tests.csproj (in 109 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.FileExtractor.Tests/NexusMods.FileExtractor.Tests.csproj (in 109 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.CrossPlatform/NexusMods.CrossPlatform.csproj (in 3 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.StandardGameLocators.Tests/NexusMods.StandardGameLocators.Tests.csproj (in 144 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Extensions/NexusMods.BCL.Extensions.Tests/NexusMods.BCL.Extensions.Tests.csproj (in 84 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.StandardGameLocators.TestHelpers/NexusMods.StandardGameLocators.TestHelpers.csproj (in 150 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.DataModel/NexusMods.DataModel.csproj (in 51 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.BuildInfo/NexusMods.App.BuildInfo.csproj (in 2 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.Activities/NexusMods.Activities.csproj (in 3 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.DataModel.Tests/NexusMods.DataModel.Tests.csproj (in 152 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.TestFramework/NexusMods.Games.TestFramework.csproj (in 147 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.Generators.Diagnostics/NexusMods.App.Generators.Diagnostics.Sample/NexusMods.App.Generators.Diagnostics.Sample.csproj (in 39 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.StardewValley.Tests/NexusMods.Games.StardewValley.Tests.csproj (in 161 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.Reshade/NexusMods.Games.Reshade.csproj (in 49 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.Sifu/NexusMods.Games.Sifu.csproj (in 51 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Examples/Examples.csproj (in 222 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Abstractions/NexusMods.Abstractions.Serialization.Tests/NexusMods.Abstractions.Serialization.Tests.csproj (in 123 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.Cli/NexusMods.App.Cli.csproj (in 58 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.Sifu.Tests/NexusMods.Games.Sifu.Tests.csproj (in 170 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Extensions/NexusMods.Extensions.Hashing/NexusMods.Extensions.Hashing.csproj (in 3 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Settings/NexusMods.Abstractions.Settings.csproj (in 17 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Messaging/NexusMods.Abstractions.Messaging.csproj (in 1 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Extensions/NexusMods.Extensions.DynamicData/NexusMods.Extensions.DynamicData.csproj (in 17 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.MnemonicDB.Attributes/NexusMods.Abstractions.MnemonicDB.Attributes.csproj (in 3 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.MountAndBlade2Bannerlord/NexusMods.Games.MountAndBlade2Bannerlord.csproj (in 52 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.RedEngine/NexusMods.Games.RedEngine.csproj (in 55 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.RedEngine.Tests/NexusMods.Games.RedEngine.Tests.csproj (in 172 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.AdvancedInstaller/NexusMods.Games.AdvancedInstaller.csproj (in 34 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.Serialization/NexusMods.Abstractions.Serialization.csproj (in 21 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.AdvancedInstaller.Tests/NexusMods.Games.AdvancedInstaller.Tests.csproj (in 174 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Abstractions/NexusMods.Abstractions.NexusWebApi/NexusMods.Abstractions.NexusWebApi.csproj (in 22 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App.UI/NexusMods.App.UI.csproj (in 122 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/Games/NexusMods.Games.AdvancedInstaller.UI/NexusMods.Games.AdvancedInstaller.UI.csproj (in 45 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/Games/NexusMods.Games.AdvancedInstaller.UI.Tests/NexusMods.Games.AdvancedInstaller.UI.Tests.csproj (in 226 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/src/NexusMods.App/NexusMods.App.csproj (in 167 ms).
+  Restored /tmp/tmp.HBQpWzwzGC/NexusMods.App/tests/NexusMods.UI.Tests/NexusMods.UI.Tests.csproj (in 318 ms).
+```
+```
+$ nix-shell -p nuget-to-nix --run "nuget-to-nix out > deps.nix"  
+```
+Then you have your `deps.nix`.

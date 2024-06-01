@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DONTMERGE] Release NixOS 24.05
-Date: Sat, 01 Jun 2024 15:08:45 +0000
-Message-ID: <316025.closed.1717254525@nixpkgs.nixlore.dev>
-In-Reply-To: <316025@nixpkgs.nixlore.dev>
-References: <316025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 11.5.0 -> 11.6.0
+Date: Sat, 01 Jun 2024 15:19:34 +0000
+Message-ID: <315601.merged.1717255174@nixpkgs.nixlore.dev>
+In-Reply-To: <315601@nixpkgs.nixlore.dev>
+References: <315601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316025
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315601
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 66d443d8d4a557bb2f6207b66589342d1d701999.

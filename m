@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.15.43 -> 2.15.62
-Date: Sat, 01 Jun 2024 20:37:05 +0000
-Message-ID: <310247.merged.1717274225@nixpkgs.nixlore.dev>
-In-Reply-To: <310247@nixpkgs.nixlore.dev>
-References: <310247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] root: 6.30.06 -> 6.32.00
+Date: Sat, 01 Jun 2024 23:56:31 +0000
+Message-ID: <310309.merged.1717286191@nixpkgs.nixlore.dev>
+In-Reply-To: <310309@nixpkgs.nixlore.dev>
+References: <310309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310247
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310309
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c04189d8cf298d2dec5dffd88e4ec4a2bd8399d3.
+Merged into master as a37a6e107f4bf62cfec9202818468b4b4a918c26.

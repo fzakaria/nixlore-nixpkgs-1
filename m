@@ -1,22 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] geo-activity-playground: init and init several deps for it
-Date: Thu, 30 May 2024 20:19:41 +0000
-Message-ID: <277386.rc1621385195@nixpkgs.nixlore.dev>
-In-Reply-To: <277386@nixpkgs.nixlore.dev>
-References: <277386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
+Date: Sat, 01 Jun 2024 15:28:41 +0000
+Message-ID: <277531.rc1623239372@nixpkgs.nixlore.dev>
+In-Reply-To: <277531.rc1477351615@nixpkgs.nixlore.dev>
+References: <277531@nixpkgs.nixlore.dev> <277531.rc1477351615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277386#discussion_r1621385195
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1623239372
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stravalib/default.nix b/pkgs/development/python-modules/stravalib/default.nix
-> @@ -21,15 +22,16 @@ buildPythonPackage rec {
->    disabled = pythonOlder "3.9";
->  
->    src = fetchFromGitHub {
-> +    rev = "c2561b6771fa88c5f9add1cf1b9807c4b4da3171";
+> diff --git a/nixos/modules/config/xdg/portals/termfilechooser.nix b/nixos/modules/config/xdg/portals/termfilechooser.nix
 
-This commit was reverted, see https://github.com/stravalib/stravalib/pull/462.
+@eclairevoyant, @AndersonTorres, as you have both reviewed this pr, what is your opinion on the usefulness of the module?

@@ -1,39 +1,46 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "odygrd" <odygrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] fcitx5-table-other: 5.1.2 -> 5.1.3
-Date: Sat, 01 Jun 2024 12:16:34 +0000
-Message-ID: <316403.patch.709aaa52ba33@nixpkgs.nixlore.dev>
-In-Reply-To: <316403@nixpkgs.nixlore.dev>
-References: <316403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] quill-log init at 6.0.0
+Date: Sat, 01 Jun 2024 12:18:47 +0000
+Message-ID: <316404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403/commits/709aaa52ba335d0d20826821c8552f52752ef764
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316404
+X-GitHub-Login: odygrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-table-other/compare/5.1.2...5.1.3
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix
-index 449be2318bdd..d06fa2823eff 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-table-other";
--  version = "5.1.2";
-+  version = "5.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = pname;
-     rev = version;
--    hash = "sha256-S9no+OxCwZUfRUKdpbBBqUSeVVs8uI9otV4ndqsgaXM=";
-+    hash = "sha256-hIUzVc3Bs1zGvM/+R72NigU997Wmm++ZDxnzP+YpX1w=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Quill is an cross platform low latency logging library for C++17 and onwards. The library is header only.
+
+The project can be found [here](https://github.com/odygrd/quill)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316404
+base-commit: c3df41f44dc94e7ca4b159a603b55b492961ae93

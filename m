@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expect: Fix compilation on FreeBSD
-Date: Fri, 31 May 2024 19:44:02 +0000
-Message-ID: <311770.merged.1717184642@nixpkgs.nixlore.dev>
-In-Reply-To: <311770@nixpkgs.nixlore.dev>
-References: <311770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wideriver: init at 1.1.0
+Date: Sat, 01 Jun 2024 08:10:43 +0000
+Message-ID: <311935.rc1623174952@nixpkgs.nixlore.dev>
+In-Reply-To: <311935.patch.4697088fc0c3@nixpkgs.nixlore.dev>
+References: <311935@nixpkgs.nixlore.dev> <311935.patch.4697088fc0c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311770
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311935#discussion_r1623174952
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ab3905357ef35c4fb211d8d3d2903280eb6f2ccb.
+> diff --git a/pkgs/by-name/wi/wideriver/package.nix b/pkgs/by-name/wi/wideriver/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    wayland-scanner
+
+Should be in `nativeBuildInputs`?

@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "andreasmk2" <andreasmk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsdPackages.libcxx: switch back to libcxxrt on FreeBSD
+Subject: Re: [PATCH 0/1] keepassxc: 2.7.7 -> 2.7.8
 Date: Sat, 01 Jun 2024 16:22:34 +0000
-Message-ID: <316249.merged.1717258954@nixpkgs.nixlore.dev>
-In-Reply-To: <316249@nixpkgs.nixlore.dev>
-References: <316249@nixpkgs.nixlore.dev>
+Message-ID: <316287.closed.1717258954@nixpkgs.nixlore.dev>
+In-Reply-To: <316287@nixpkgs.nixlore.dev>
+References: <316287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316249
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316287
+X-GitHub-Login: andreasmk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 15ad778e35659c4fdcb6955500a0e94c686821d1.
+Closed without merging.

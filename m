@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.findimports: 2.4.0 -> 2.5.0
-Date: Sat, 01 Jun 2024 17:55:03 +0000
-Message-ID: <316476.patch.b14ecb96b67c@nixpkgs.nixlore.dev>
-In-Reply-To: <316476@nixpkgs.nixlore.dev>
-References: <316476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] plymouth-vortex-ubuntu-theme: init at 0-unstable-2024-05-05
+Date: Sat, 01 Jun 2024 17:59:21 +0000
+Message-ID: <316477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316476/commits/b14ecb96b67c6f44404e327222da8af9911d5ea8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316477
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mgedmin/findimports/compare/refs/tags/2.4.0...2.5.0
+Bot-based backport to `release-24.05`, triggered by a label in #315960.
 
-Changelog: https://github.com/mgedmin/findimports/blob/2.5.0/CHANGES.rst
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/findimports/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/findimports/default.nix b/pkgs/development/python-modules/findimports/default.nix
-index 35f2fd4aa81d..7eb31b29b69b 100644
---- a/pkgs/development/python-modules/findimports/default.nix
-+++ b/pkgs/development/python-modules/findimports/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "findimports";
--  version = "2.4.0";
-+  version = "2.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "mgedmin";
-     repo = "findimports";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ar05DYSc/raYC1RJyLCxDYnd7Zjx20aczywlb6wc67Y=";
-+    hash = "sha256-kHm0TiLe7zvUnU6+MR1M0xOt0gpMDJ5FJ5+HgY0LPeo=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/316477
+base-commit: ffb7e6087a3c4c5a5123b5e4802d997bc4653996

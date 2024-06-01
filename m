@@ -1,62 +1,72 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nydragon" <nydragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.githubkit: 0.11.4 -> 0.11.5
-Date: Sat, 01 Jun 2024 18:14:03 +0000
-Message-ID: <316481.patch.be7d2eba4eb5@nixpkgs.nixlore.dev>
-In-Reply-To: <316481@nixpkgs.nixlore.dev>
-References: <316481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-nova: init at 1.2.0
+Date: Sat, 01 Jun 2024 18:14:30 +0000
+Message-ID: <316457.rc1623260832@nixpkgs.nixlore.dev>
+In-Reply-To: <316457.patch.0a32172a2255@nixpkgs.nixlore.dev>
+References: <316457@nixpkgs.nixlore.dev> <316457.patch.0a32172a2255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316481/commits/be7d2eba4eb5695bc44c8346f26f660675e7dc63
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316457#discussion_r1623260832
+X-GitHub-Login: nydragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yanyongyu/githubkit/compare/refs/tags/v0.11.4...v0.11.5
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
 
-Changelog: https://github.com/yanyongyu/githubkit/releases/tag/v0.11.5
----
- pkgs/development/python-modules/githubkit/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+I did not manage to get the theme working. [onedark-theme](https://github.com/odedlaz/tmux-onedark-theme) works properly, so maybe you could check what they are doing. ([nixpkgs plugin](https://github.com/o0th/nixpkgs/blob/bac7a262f535aba8e4f79bea193ec1230422da9b/pkgs/misc/tmux-plugins/default.nix#L459))
 
-diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
-index 3a8f62f6a02d..fe14c80356ae 100644
---- a/pkgs/development/python-modules/githubkit/default.nix
-+++ b/pkgs/development/python-modules/githubkit/default.nix
-@@ -11,12 +11,13 @@
-   pytest-xdist,
-   pytestCheckHook,
-   pythonOlder,
-+  pythonRelaxDepsHook,
-   typing-extensions,
- }:
- 
- buildPythonPackage rec {
-   pname = "githubkit";
--  version = "0.11.4";
-+  version = "0.11.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +26,7 @@ buildPythonPackage rec {
-     owner = "yanyongyu";
-     repo = "githubkit";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uxXRDavp5c3e1MOZR2B4wUxEHh6K81avTeaIVsOdup8=";
-+    hash = "sha256-YlI5NEfZD+9I2Ikd/LyEq+MnsdYixi+UVNUP8mfFKc8=";
-   };
- 
-   postPatch = ''
-@@ -33,8 +34,12 @@ buildPythonPackage rec {
-       --replace-fail "--cov=githubkit --cov-append --cov-report=term-missing" ""
-   '';
- 
-+  pythonRelaxDeps = [ "hishel" ];
-+
-   build-system = [ poetry-core ];
- 
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+
-   dependencies = [
-     hishel
-     httpx
+The configuration I used for testing:
+Details
+```nix
+{ pkgs, ... }:
+{
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  services.xserver.enable = true;
+  programs.nix-ld.enable = true;
+  services.xserver.desktopManager.xfce.enable = true;
+  users.users.alice = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    initialPassword = "test";
+  };
+
+  environment.systemPackages = with pkgs; [ git ];
+
+  programs.tmux = {
+    enable = true;
+    plugins = with pkgs.tmuxPlugins; [ tmux-nova ];
+    extraConfig = ''
+      set -g @plugin 'o0th/tmux-nova'
+
+      set -g @nova-nerdfonts true
+      set -g @nova-nerdfonts-left 
+      set -g @nova-nerdfonts-right 
+
+      set -g @nova-segment-mode "#{?client_prefix,Ω,ω}"
+      set -g @nova-segment-mode-colors "#50fa7b #282a36"
+
+      set -g @nova-segment-whoami "#(whoami)@#h"
+      set -g @nova-segment-whoami-colors "#50fa7b #282a36"
+
+      set -g @nova-pane "#I#{?pane_in_mode,  #{pane_mode},}  #W"
+
+      set -g @nova-rows 0
+      set -g @nova-segments-0-left "mode"
+      set -g @nova-segments-0-right "whoami"
+    '';
+  };
+
+  services.xserver.xkb = {
+    layout = "fr";
+    variant = "";
+  };
+  fonts = with pkgs; {
+    packages = [ (nerdfonts.override { fonts = [ "Noto" ]; }) ];
+  };
+  system.stateVersion = "23.11";
+}
+```
+@NovaViper could you please check this out and tell me if I missed something?

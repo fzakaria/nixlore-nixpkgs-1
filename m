@@ -1,37 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_gnome.gnome-control-center:_46.1_=E2=86=92_46.2?=
-Date: Sat, 01 Jun 2024 12:12:44 +0000
-Message-ID: <316402.patch.4655367aee14@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_gtksourceview5:_5.12.0_=E2=86=92_5.12.1?=
+Date: Sat, 01 Jun 2024 12:12:45 +0000
+Message-ID: <316402.patch.89aa8a7078ca@nixpkgs.nixlore.dev>
 In-Reply-To: <316402@nixpkgs.nixlore.dev>
 References: <316402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316402/commits/4655367aee141847887ce018cc1710e93a207b22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316402/commits/89aa8a7078caaf2398bfdce63923309b1b001aa7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/46.1...46.2
+https://gitlab.gnome.org/GNOME/gtksourceview/-/compare/5.12.0...5.12.1
 ---
- pkgs/desktops/gnome/core/gnome-control-center/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gtksourceview/5.x.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-index 338fa59a2a80..6602a3795834 100644
---- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-@@ -73,11 +73,11 @@
+diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
+index 4b5f52c22b77..d4ac1e9bb09f 100644
+--- a/pkgs/development/libraries/gtksourceview/5.x.nix
++++ b/pkgs/development/libraries/gtksourceview/5.x.nix
+@@ -24,15 +24,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "46.1";
-+  version = "46.2";
+   pname = "gtksourceview";
+-  version = "5.12.0";
++  version = "5.12.1";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-gXkkIwGd7aHSoHTB7Pan5u8xcsCcvm9NeZWktd6igxI=";
-+    hash = "sha256-YzXGy4Fk5XTbUh//Yc+j36pV8dtmrjvKAnUKGT4cTz0=";
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+-  src = let
+-    inherit (finalAttrs) pname version;
+-  in fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-2vMv9dMVDWOFkX01A6hbngR7oViysDB5MUycAIE/oB8=";
++  src = fetchurl {
++    url = "mirror://gnome/sources/gtksourceview/${lib.versions.majorMinor finalAttrs.version}/gtksourceview-${finalAttrs.version}.tar.xz";
++    hash = "sha256-hMgqrZhcWq2ufOp4BJBKdjQeyCsmjUZZTBpHjzm0LB8=";
    };
  
    patches = [

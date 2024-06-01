@@ -1,49 +1,175 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] briar-desktop: 0.6.0 -> 0.6.1
-Date: Sat, 01 Jun 2024 09:03:03 +0000
-Message-ID: <316361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] briar-desktop: 0.6.0 -> 0.6.1
+Date: Sat, 01 Jun 2024 09:03:04 +0000
+Message-ID: <316361.patch.82362f686f19@nixpkgs.nixlore.dev>
+In-Reply-To: <316361@nixpkgs.nixlore.dev>
+References: <316361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316361/commits/82362f686f19b0b97666c7fea36f4a6f3fcffeec
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/316116
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../briar-desktop/default.nix                 | 64 -------------------
+ pkgs/by-name/br/briar-desktop/package.nix     | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 64 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
+ create mode 100644 pkgs/by-name/br/briar-desktop/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316361
-base-commit: f8ea35d722dc9dab2a9093065676f83bf2d37766
+diff --git a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix b/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
+deleted file mode 100644
+index 9ce9801ae2ed..000000000000
+--- a/pkgs/applications/networking/instant-messengers/briar-desktop/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, openjdk
+-, libnotify
+-, makeWrapper
+-, tor
+-, p7zip
+-, bash
+-, writeScript
+-}:
+-let
+-
+-  briar-tor = writeScript "briar-tor" ''
+-    #! ${bash}/bin/bash
+-    exec ${tor}/bin/tor "$@"
+-  '';
+-
+-in
+-stdenv.mkDerivation rec {
+-  pname = "briar-desktop";
+-  version = "0.6.0-beta";
+-
+-  src = fetchurl {
+-    url = "https://desktop.briarproject.org/jars/linux/${version}/briar-desktop-linux-${version}.jar";
+-    hash = "sha256-ITlg2THQwP91nVxHhLfXPBtC4e3EU9V7D/15XqWC7FE=";
+-  };
+-
+-  dontUnpack = true;
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    p7zip
+-  ];
+-
+-  installPhase = ''
+-    mkdir -p $out/{bin,lib}
+-    cp ${src} $out/lib/briar-desktop.jar
+-    makeWrapper ${openjdk}/bin/java $out/bin/briar-desktop \
+-      --add-flags "-jar $out/lib/briar-desktop.jar" \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
+-        libnotify
+-      ]}"
+-  '';
+-
+-  fixupPhase = ''
+-    # Replace the embedded Tor binary (which is in a Tar archive)
+-    # with one from Nixpkgs.
+-    cp ${briar-tor} ./tor
+-    for arch in {aarch64,armhf,x86_64}; do
+-      7z a tor_linux-$arch.zip tor
+-      7z a $out/lib/briar-desktop.jar tor_linux-$arch.zip
+-    done
+-  '';
+-
+-  meta = with lib; {
+-    description = "Decentalized and secure messnger";
+-    mainProgram = "briar-desktop";
+-    homepage = "https://code.briarproject.org/briar/briar-desktop";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ onny ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/by-name/br/briar-desktop/package.nix b/pkgs/by-name/br/briar-desktop/package.nix
+new file mode 100644
+index 000000000000..5bb220d32246
+--- /dev/null
++++ b/pkgs/by-name/br/briar-desktop/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, stdenv
++, fetchurl
++, openjdk
++, libnotify
++, makeWrapper
++, tor
++, p7zip
++, bash
++, writeScript
++}:
++let
++
++  briar-tor = writeScript "briar-tor" ''
++    #! ${bash}/bin/bash
++    exec ${tor}/bin/tor "$@"
++  '';
++
++in
++stdenv.mkDerivation rec {
++  pname = "briar-desktop";
++  version = "0.6.1-beta";
++
++  src = fetchurl {
++    url = "https://desktop.briarproject.org/jars/linux/${version}/briar-desktop-linux-${version}.jar";
++    hash = "sha256-Np5yf9z+jtmQ8x0OgB7y6mpR/Rdb6ogd17fFRY7h/bM=";
++  };
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [
++    makeWrapper
++    p7zip
++  ];
++
++  installPhase = ''
++    mkdir -p $out/{bin,lib}
++    cp ${src} $out/lib/briar-desktop.jar
++    makeWrapper ${openjdk}/bin/java $out/bin/briar-desktop \
++      --add-flags "-jar $out/lib/briar-desktop.jar" \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
++        libnotify
++      ]}"
++  '';
++
++  fixupPhase = ''
++    # Replace the embedded Tor binary (which is in a Tar archive)
++    # with one from Nixpkgs.
++    cp ${briar-tor} ./tor
++    for arch in {aarch64,armhf,x86_64}; do
++      7z a tor_linux-$arch.zip tor
++      7z a $out/lib/briar-desktop.jar tor_linux-$arch.zip
++    done
++  '';
++
++  meta = with lib; {
++    description = "Decentalized and secure messnger";
++    mainProgram = "briar-desktop";
++    homepage = "https://code.briarproject.org/briar/briar-desktop";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ onny ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d22bedd72eeb..f5c8a3dcdb13 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6463,8 +6463,6 @@ with pkgs;
+ 
+   boofuzz= callPackage ../tools/security/boofuzz { };
+ 
+-  briar-desktop = callPackage ../applications/networking/instant-messengers/briar-desktop { };
+-
+   bsdbuild = callPackage ../development/tools/misc/bsdbuild { };
+ 
+   bsdiff = callPackage ../tools/compression/bsdiff { };

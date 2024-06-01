@@ -1,25 +1,21 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: add `--verbose` to build flags
-Date: Sat, 01 Jun 2024 15:11:39 +0000
-Message-ID: <312954.c2143481832@nixpkgs.nixlore.dev>
-In-Reply-To: <312954@nixpkgs.nixlore.dev>
-References: <312954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luv: 1.44.2-1 -> 1.48.0-2
+Date: Sat, 01 Jun 2024 15:15:46 +0000
+Message-ID: <312959.c2143483237@nixpkgs.nixlore.dev>
+In-Reply-To: <312959@nixpkgs.nixlore.dev>
+References: <312959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312954#issuecomment-2143481832
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312959#issuecomment-2143483237
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the size depends on how much local builds you do compared to how much you get from the binary cache. I do use devshells and some local builds and this is on my system currently.
+> Anyone knows why luv is pinned to 1.44.2 here?
 
-```console
-$ du -sh /nix/store /nix/var/log
-117G	/nix/store
-12M	/nix/var/log
-```
+probably to avoid dealing with more issues when updating the lua package set. 
 
-Yes, at least Meson just uses the phases from Ninja, both libinput and systemd use Meson, e.g.
+> I targeted master because updating neovim was targeted master. It causes pretty much the same vim plugins rebuilds which are considered cheap. 
 
-But I can live with off by default as well, I can always just do a build with `overrideAttrs` to see the flags and cancel the build if it's a larger project.
+This is not the case anymore and anyway there is no hurry to get this merged so please target staging. I suggest to temporarily change the PR to "draft" when doing so to avoid pinging dozens of people. You can change the target branch via the previously mentioned Edit buttion

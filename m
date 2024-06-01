@@ -1,42 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gegl: disable lua on platforms where luajit is unavailable
-Date: Sat, 01 Jun 2024 00:22:19 +0000
-Message-ID: <299668.c2143166899@nixpkgs.nixlore.dev>
-In-Reply-To: <299668@nixpkgs.nixlore.dev>
-References: <299668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRubyGem: Include platform in suffix for non-Ruby platforms
+Date: Sat, 01 Jun 2024 07:31:10 +0000
+Message-ID: <299909.merged.1717227070@nixpkgs.nixlore.dev>
+In-Reply-To: <299909@nixpkgs.nixlore.dev>
+References: <299909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299668#issuecomment-2143166899
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299909
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- gimpPlugins.exposureBlend
-- gimpPlugins.resynthesizer
-
-  19 packages built:
-
-- gegl
-- gegl.dev
-- gegl.devdoc
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimp.dev (gimpPlugins.gimp.dev)
-- gimpPlugins.bimp
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gap
-- gimpPlugins.gimplensfun
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.texturize
-- gimpPlugins.waveletSharpen
-- gnome-photos
-- gnome-photos.installedTests
-- toppler
+Merged into master as 90f635947fec7c02b100f5aa898994a9c7464d92.

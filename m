@@ -1,32 +1,19 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: 2ship2harkinian
-Date: Sat, 01 Jun 2024 03:30:01 +0000
-Message-ID: <316326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_18.compiler-rt: adjust FreeBSD assert patch for LLVM 18
+Date: Sat, 01 Jun 2024 03:32:01 +0000
+Message-ID: <316253.r2091998516@nixpkgs.nixlore.dev>
+In-Reply-To: <316253@nixpkgs.nixlore.dev>
+References: <316253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316326
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316253#pullrequestreview-2091998516
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-It's Shipwright but for Majora's Mask
+@rhelmot informs me the x86 assumptions me be more pervasive than this, this is just the first time I noticed them
 
-**Metadata**
-
-* homepage URL: https://github.com/HarbourMasters/2ship2harkinian
-* source URL: https://github.com/HarbourMasters/2ship2harkinian
-* license: cc0, unfree
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/316326
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

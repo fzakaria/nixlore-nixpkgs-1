@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.django-modeltranslation: 0.19.0 -> 0.19.2
-Date: Sat, 01 Jun 2024 01:51:28 +0000
-Message-ID: <316310.patch.4041a7586149@nixpkgs.nixlore.dev>
-In-Reply-To: <316310@nixpkgs.nixlore.dev>
-References: <316310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] python311Packages.gssapi: disable tests on darwin
+Date: Sat, 01 Jun 2024 01:54:00 +0000
+Message-ID: <316311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316310/commits/4041a7586149de7ecf8a6a673273bf87c019e37f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316311
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-modeltranslation/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-24.05`, triggered by a label in #313666.
 
-diff --git a/pkgs/development/python-modules/django-modeltranslation/default.nix b/pkgs/development/python-modules/django-modeltranslation/default.nix
-index be8cf7def52f..32e5d59b4de0 100644
---- a/pkgs/development/python-modules/django-modeltranslation/default.nix
-+++ b/pkgs/development/python-modules/django-modeltranslation/default.nix
-@@ -11,7 +11,7 @@
- let
-   # 0.18.12 was yanked from PyPI, it refers to this issue:
-   # https://github.com/deschler/django-modeltranslation/issues/701
--  version = "0.19.0";
-+  version = "0.19.2";
- in
- buildPythonPackage {
-   pname = "django-modeltranslation";
-@@ -21,7 +21,7 @@ buildPythonPackage {
-     owner = "deschler";
-     repo = "django-modeltranslation";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Ypz1C+Dx1v61A7LvIsW644qfFjNHQ7KXeKewQ5MAgi0=";
-+    hash = "sha256-l0NyHIDAv7qmwtbMcxdnHFExlLchdfkP4iX/1ABzcRA=";
-   };
- 
-   # Remove all references to pytest-cov
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316311
+base-commit: 45343c299d478d84de877ddf7043dcf233837cc4

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.7.6 -> 2.8.4
-Date: Sat, 01 Jun 2024 01:08:22 +0000
-Message-ID: <316076.c2143189995@nixpkgs.nixlore.dev>
-In-Reply-To: <316076@nixpkgs.nixlore.dev>
-References: <316076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: Document all supported builder flags in manpage
+Date: Sat, 01 Jun 2024 01:09:53 +0000
+Message-ID: <316301.c2143190869@nixpkgs.nixlore.dev>
+In-Reply-To: <316301@nixpkgs.nixlore.dev>
+References: <316301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316076#issuecomment-2143189995
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316301#issuecomment-2143190869
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1707
+Maintainer mention: @Profpatsch

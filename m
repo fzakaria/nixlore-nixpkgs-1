@@ -1,36 +1,30 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "asandikci" <asandikci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/emacs: add alternateEditor option
-Date: Sat, 01 Jun 2024 06:45:58 +0000
-Message-ID: <316230.rc1623163315@nixpkgs.nixlore.dev>
-In-Reply-To: <316230.rc1623133712@nixpkgs.nixlore.dev>
-References: <316230@nixpkgs.nixlore.dev> <316230.rc1623133712@nixpkgs.nixlore.dev>
+Subject: Package request: epson-inkjet-printer-201601w
+Date: Sat, 01 Jun 2024 06:48:17 +0000
+Message-ID: <316342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316230#discussion_r1623163315
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316342
+X-GitHub-Login: asandikci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
-> @@ -83,9 +84,9 @@ in
->        wantedBy = if cfg.startWithGraphical then [ "graphical-session.target" ] else [ "default.target" ];
->      };
->  
-> -    environment.systemPackages = [ cfg.package editorScript ];
-> +    environment.systemPackages = [ cfg.package ];
->  
-> -    environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "emacseditor");
-> +    environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "emacsclient -ca '${cfg.alternativeEditor}'");
+Epson printer driver (L380/L382)
 
-> why reusing existing frames?
+**Metadata**
 
-For example, it is easier to move between buffers, windows and tabs in one frame.
+* homepage URL: http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
+* source URL: https://download3.ebz.epson.net/dsc/f/03/00/05/62/39/9f21bf22f723fc15a9c584687cc852b3a611f455/epson-inkjet-printer-201601w-1.0.0-1lsb3.2.src.rpm
+* license: LGPL, custom:Epson Licence Agreement
+* platforms: linux, ?
 
-> It only starts the daemon if it's not running
+---
 
-In that case, the old behaviour, i.e., launching a non-daemon Emacs, makes more sense.  If you want a daemon, you should run `systemctl start emacs`.  Just my two cents.
+Add a :+1: [reaction] to [issues you find important].
 
-> Will it?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-My experiment says yes.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316342

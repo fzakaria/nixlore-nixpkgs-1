@@ -1,39 +1,36 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] fcitx5-hangul: 5.1.3 -> 5.1.4
-Date: Sat, 01 Jun 2024 12:16:30 +0000
-Message-ID: <316403.patch.54851639dd4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] fcitx5-rime: 5.1.6 -> 5.1.8
+Date: Sat, 01 Jun 2024 12:16:31 +0000
+Message-ID: <316403.patch.30cb252e9225@nixpkgs.nixlore.dev>
 In-Reply-To: <316403@nixpkgs.nixlore.dev>
 References: <316403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403/commits/54851639dd4c463a56cf6670b07823ea3bedbc0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403/commits/30cb252e92255360543320b70b032c2fbac0a3f1
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-hangul/compare/5.1.3...5.1.4
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix
-index 844f9c477459..96741f898cda 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-hangul.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
+index 26e4011034fa..e9a042852b08 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
+@@ -15,11 +15,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcitx5-hangul";
--  version = "5.1.3";
-+  version = "5.1.4";
+   pname = "fcitx5-rime";
+-  version = "5.1.6";
++  version = "5.1.8";
  
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = pname;
-     rev = version;
--    hash = "sha256-eaL+5wEQdEkXchKBxUhIys1qwjKLOL3awRhFgai4l1U=";
-+    hash = "sha256-v5XZqsQqA74NSXTPBU77C6GFlnyC/wFFPOOYn8lqidc=";
+   src = fetchurl {
+     url = "https://download.fcitx-im.org/fcitx5/${pname}/${pname}-${version}.tar.zst";
+-    hash = "sha256-Ll0T+bgGXYbg/POJmCeDVjkTvaNuR/bxw9hQJJV+CQo=";
++    hash = "sha256-nnYk/nGbNGbl7Y39AueIltYA2fd43Gb1SmQu5VZRycM=";
    };
  
-   nativeBuildInputs = [
+   cmakeFlags = [

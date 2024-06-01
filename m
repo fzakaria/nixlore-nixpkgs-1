@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockutil: 3.0.2 -> 3.1.3 and refactor to build from source
-Date: Sat, 01 Jun 2024 18:20:36 +0000
-Message-ID: <293032.c2143539071@nixpkgs.nixlore.dev>
-In-Reply-To: <293032@nixpkgs.nixlore.dev>
-References: <293032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sane: fix disabling backends which are subwords of other backends
+Date: Sat, 01 Jun 2024 20:39:00 +0000
+Message-ID: <293022.merged.1717274340@nixpkgs.nixlore.dev>
+In-Reply-To: <293022@nixpkgs.nixlore.dev>
+References: <293022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293032#issuecomment-2143539071
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293022
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres you've been very helpful on so many other PRs; do you have time, energy, and interest to lend your expertise on this one too?
+Merged into master as 439832d6bffcb1ebcbd0ba3ef59a720995272777.

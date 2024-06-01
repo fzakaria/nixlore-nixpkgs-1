@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libnbd: init at 1.18.2
-Date: Sat, 01 Jun 2024 13:08:37 +0000
-Message-ID: <313358.c2143444101@nixpkgs.nixlore.dev>
-In-Reply-To: <313358@nixpkgs.nixlore.dev>
-References: <313358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: Add rpc and remove mpi support
+Date: Sat, 01 Jun 2024 19:05:36 +0000
+Message-ID: <313525.merged.1717268736@nixpkgs.nixlore.dev>
+In-Reply-To: <313525@nixpkgs.nixlore.dev>
+References: <313525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313358#issuecomment-2143444101
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313525
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this PR rebased over Master? Here my libnbd is 1.20.1.
+Merged into master as aaa74081c2af54f76f8623c382b04cfe62feaca9.

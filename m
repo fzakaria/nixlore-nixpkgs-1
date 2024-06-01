@@ -1,25 +1,22 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: auto-detect native version and patch file-events
-Date: Thu, 30 May 2024 17:24:28 +0000
-Message-ID: <277721.rc1621167243@nixpkgs.nixlore.dev>
-In-Reply-To: <277721.rc1619982249@nixpkgs.nixlore.dev>
-References: <277721@nixpkgs.nixlore.dev> <277721.rc1619982249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.undetected-chromedriver: init at 3.5.4
+Date: Sat, 01 Jun 2024 23:41:20 +0000
+Message-ID: <277808.c2143630497@nixpkgs.nixlore.dev>
+In-Reply-To: <277808@nixpkgs.nixlore.dev>
+References: <277808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277721#discussion_r1621167243
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277808#issuecomment-2143630497
+X-GitHub-Login: liam-murphy14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/patching.sh b/pkgs/development/tools/build-managers/gradle/patching.sh
-> @@ -0,0 +1,29 @@
-> +extractVersion() {
-> +    local jar version
-> +    local prefix="$1"
-> +    shift
-> +    local candidates="$@"
-> +
-> +    jar="$(basename $(ls -1 "$@" | grep -Ev '.-(linux|osx|freebsd|windows)-'))"
+Hey folks @Titaniumtown, @ToasterUwU,
 
-Applied.
+I (finally) opened a [new PR for undetected chromedriver](https://github.com/NixOS/nixpkgs/pull/316536). This time I am building against the existing chromedriver nixpkgs derivation, so only linux x64, darwin x64, and darwin ARM are supported right now. Will switch over to my [electron chromedriver](https://github.com/NixOS/nixpkgs/pull/309387) package once that PR is merged, that will add support for more platforms.
+
+For now, this will at least get the library supported on nixpkgs, even in a limited capacity. If you are still interested, feel free to check it out. Thanks !!
+
+Cheers,
+-Liam

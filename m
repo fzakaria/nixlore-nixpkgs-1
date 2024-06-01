@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intiface-central: 2.5.6 -> 2.6.0
-Date: Sat, 01 Jun 2024 19:10:12 +0000
-Message-ID: <316406.merged.1717269012@nixpkgs.nixlore.dev>
-In-Reply-To: <316406@nixpkgs.nixlore.dev>
-References: <316406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.adafruit-platformdetect: 3.63.0 -> 3.66.0
+Date: Sat, 01 Jun 2024 19:12:33 +0000
+Message-ID: <316485.c2143553637@nixpkgs.nixlore.dev>
+In-Reply-To: <316485@nixpkgs.nixlore.dev>
+References: <316485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316406
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316485#issuecomment-2143553637
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24fca4d29f78223108f0f4fa486fb001afff785b.
+Result of `nixpkgs-review pr 316485` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.adafruit-platformdetect
+- python311Packages.adafruit-platformdetect.dist
+- python312Packages.adafruit-platformdetect
+- python312Packages.adafruit-platformdetect.dist

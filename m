@@ -1,15 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Protonup-qt does not start
-Date: Sat, 01 Jun 2024 17:37:20 +0000
-Message-ID: <316005.c2143525866@nixpkgs.nixlore.dev>
-In-Reply-To: <316005@nixpkgs.nixlore.dev>
-References: <316005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/{hyprland, wayland-common}: disable wlr portal for hyprland, enable xdg autostart for all wayland compositors
+Date: Sat, 01 Jun 2024 17:45:53 +0000
+Message-ID: <315827.r2092149111@nixpkgs.nixlore.dev>
+In-Reply-To: <315827@nixpkgs.nixlore.dev>
+References: <315827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316005#issuecomment-2143525866
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#pullrequestreview-2092149111
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not having this problem, is this happening for you with any other QT apps?
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

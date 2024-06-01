@@ -1,73 +1,52 @@
-From: "Soupstraw" <Soupstraw@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Calibre not launching
-Date: Sat, 01 Jun 2024 07:15:16 +0000
-Message-ID: <316346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] aporia: init at 0-unstable-2024-06-01
+Date: Sat, 01 Jun 2024 07:26:31 +0000
+Message-ID: <316347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316346
-X-GitHub-Login: Soupstraw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316347
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-`calibre` does not run and gives the following error:
-```
-Traceback (most recent call last):
-  File "/nix/store/sl6sxknc03rhsdd7ywzhzf3g52kigcj0-calibre-7.10.0/bin/.calibre-wrapped", line 22, in <module>
-    sys.exit(calibre())
-             ^^^^^^^^^
-  File "/nix/store/sl6sxknc03rhsdd7ywzhzf3g52kigcj0-calibre-7.10.0/lib/calibre/calibre/gui_launch.py", line 74, in calibre
-    main(args)
-  File "/nix/store/sl6sxknc03rhsdd7ywzhzf3g52kigcj0-calibre-7.10.0/lib/calibre/calibre/gui2/main.py", line 547, in main
-    run_main(app, opts, args, gui_debug, si, retry_communicate=True)
-  File "/nix/store/sl6sxknc03rhsdd7ywzhzf3g52kigcj0-calibre-7.10.0/lib/calibre/calibre/gui2/main.py", line 559, in run_main
-    return run_gui(opts, args, app, gui_debug=gui_debug)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/sl6sxknc03rhsdd7ywzhzf3g52kigcj0-calibre-7.10.0/lib/calibre/calibre/gui2/main.py", line 397, in run_gui
-    run_gui_(opts, args, app, gui_debug)
-  File "/nix/store/sl6sxknc03rhsdd7ywzhzf3g52kigcj0-calibre-7.10.0/lib/calibre/calibre/gui2/main.py", line 407, in run_gui_
-    from calibre.gui2.ui import Main
-  File "/nix/store/sl6sxknc03rhsdd7ywzhzf3g52kigcj0-calibre-7.10.0/lib/calibre/calibre/gui2/ui.py", line 50, in <module>
-    from calibre.gui2.init import LayoutMixin, LibraryViewMixin
-  File "/nix/store/sl6sxknc03rhsdd7ywzhzf3g52kigcj0-calibre-7.10.0/lib/calibre/calibre/gui2/init.py", line 37, in <module>
-    from calibre.gui2.library.alternate_views import GridView
-  File "/nix/store/sl6sxknc03rhsdd7ywzhzf3g52kigcj0-calibre-7.10.0/lib/calibre/calibre/gui2/library/alternate_views.py", line 18, in <module>
-    from PIL import Image
-  File "/nix/store/bnkg9gk85zn8q37phhiiacrr407lqp7k-python3.11-pillow-10.3.0/lib/python3.11/site-packages/PIL/Image.py", line 88, in <module>
-    from . import _imaging as core
-ImportError: /nix/store/ic5bx78h039m3lfxxb6bl64qlbdxzzj9-libtiff-4.6.0/lib/libtiff.so.6: undefined symbol: jpeg12_read_raw_data, version LIBJPEG_6.2
-```
-### Steps To Reproduce
-Run `nix run nixpkgs#calibre`
+Add the package for [aporia](https://github.com/Lunarmagpie/aporia), along with nix options to enable it.
+I am quite new to nix options, and this work has been based on the [ly module update pr](https://github.com/NixOS/nixpkgs/pull/297434).
 
-### Expected behavior
-I expect `calibre` to launch
+**Currently, I cant make Icewm to successfully start, looking for help**
 
-### Notify maintainers
+## Things done
 
-@kilianar @pSub
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.69, NixOS, 23.05 (Stoat), 23.05.20240103.70bdade`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - channels(sherk): `"nixos-23.05, unstable"`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/316346
+GitHub: https://github.com/NixOS/nixpkgs/pull/316347
+base-commit: 6f5ee20c718d4a7a4faeee8ea4bb95bb73d17ece

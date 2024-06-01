@@ -1,39 +1,15 @@
-From: "giggio" <giggio@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nodejs: missing bash shell completion
-Date: Sat, 01 Jun 2024 20:19:29 +0000
-Message-ID: <316507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] k3s_1_27: 1.27.13+k3s1 -> 1.27.14+k3s1
+Date: Sat, 01 Jun 2024 20:22:18 +0000
+Message-ID: <316506.merged.1717273338@nixpkgs.nixlore.dev>
+In-Reply-To: <316506@nixpkgs.nixlore.dev>
+References: <316506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316507
-X-GitHub-Login: giggio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316506
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The `nodePackages_latest.nodejs` package (and the related ones) don't offer Node.js completions, only Npm's. At least for bash Node offers it through `node --completion-bash`.
-I'd like this bash completion to be added.
-
-### Steps to reproduce
-Install Node, see that there is no completion in the completions dir (I'm using home-manager, so that'd be `~/.nix-profile/share/bash-completion/completions/`).
-
-## Technical details
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.0-31-generic, Ubuntu, 24.04 LTS (Noble Numbat), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.22.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/home/giggio/.nix-defexpr/channels/nixpkgs`
-```
-
-## Notify maintainers
-
-@goibhniu @cko
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/316507
+Merged into release-24.05 as 5978ce8a47388d707fa7deae6b1986128dd7c33d.

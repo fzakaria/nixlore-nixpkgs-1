@@ -1,45 +1,63 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "Vinny Meller" <vinnymeller@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twm: 0.9.1 -> 0.10.2
-Date: Sat, 01 Jun 2024 06:21:19 +0000
-Message-ID: <316338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twm: 0.9.1 -> 0.10.2
+Date: Sat, 01 Jun 2024 06:21:20 +0000
+Message-ID: <316338.patch.6031652ebf6c@nixpkgs.nixlore.dev>
+In-Reply-To: <316338@nixpkgs.nixlore.dev>
+References: <316338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316338/commits/6031652ebf6c0eb0602d0edaf069bcec5f9b9ea1
 X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/twm/default.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316338
-base-commit: 77a51024c0f953d503eb3ed364aa4bff378649f8
+diff --git a/pkgs/tools/misc/twm/default.nix b/pkgs/tools/misc/twm/default.nix
+index 02f1f011a99c..213378e41f05 100644
+--- a/pkgs/tools/misc/twm/default.nix
++++ b/pkgs/tools/misc/twm/default.nix
+@@ -6,24 +6,35 @@
+ , pkg-config
+ , Security
+ , nix-update-script
++, installShellFiles
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "twm";
+-  version = "0.9.1";
++  version = "0.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "vinnymeller";
+     repo = "twm";
+-    rev = "v${version}";
+-    hash = "sha256-1hRGcvUGHO5ENgI3tdT46736ODN8QZ6vg+Y1y2XeuAA=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-qOOEeaxae7nYbvNzl3BEZkdjO69lgtGrrLS5Q7akN9U=";
+   };
+ 
+-  cargoHash = "sha256-iJB+7+1tFT/tKvXlxaaW3QJHjWNZmCVIEXwtrSei/Do=";
++  cargoHash = "sha256-gJ5go9V8c97pQZICUD1ksLJhOyJXyVXAWssH3fhrRVQ=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config installShellFiles ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+ 
++  postInstall = ''
++    installShellCompletion --cmd twm \
++      --bash <($out/bin/twm --print-bash-completion) \
++      --zsh <($out/bin/twm --print-zsh-completion) \
++      --fish <($out/bin/twm --print-fish-completion)
++
++    $out/bin/twm --print-man > twm.1
++    installManPage twm.1
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {

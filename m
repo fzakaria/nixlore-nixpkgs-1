@@ -1,19 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Luis-Licea" <Luis-Licea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixpkgs-manual: init
-Date: Fri, 31 May 2024 17:38:15 +0000
-Message-ID: <311459.c2142706740@nixpkgs.nixlore.dev>
-In-Reply-To: <311459@nixpkgs.nixlore.dev>
-References: <311459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/localsend: init
+Date: Sat, 01 Jun 2024 03:28:46 +0000
+Message-ID: <311189.rc1623135419@nixpkgs.nixlore.dev>
+In-Reply-To: <311189.rc1605953497@nixpkgs.nixlore.dev>
+References: <311189@nixpkgs.nixlore.dev> <311189.rc1605953497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311459#issuecomment-2142706740
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189#discussion_r1623135419
+X-GitHub-Login: Luis-Licea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe we should not add the docs with pkgs-by-name, but via an overlay or add an exclude from checks since it will always import files from /doc ?
+> diff --git a/nixos/modules/programs/localsend.nix b/nixos/modules/programs/localsend.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  options.programs.localsend = {
+> +    enable = mkEnableOption (mdDoc "localsend");
+> +
+> +    openFirewall = mkOption {
+> +      description = mdDoc ''
+> +        Whether to open the firewall port ${firewallPort} for receiving files.
+> +      '';
+> +      default = false;
 
-I've put this PR in draft mode while figuring out the way forward with `nixpkgs-check-by-name` rules. No such exclusion mechanism exists today, and there's a real use case for it here, I think.
-
-I'm going to have better availability to contribute to open source during the summer. That's when I plan on re-engaging with this.
+Good point. Changed to `true`.

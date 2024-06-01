@@ -1,19 +1,31 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{hyprland, wayland-common}: disable wlr portal for hyprland, enable xdg autostart for all wayland compositors
-Date: Sat, 01 Jun 2024 14:49:40 +0000
-Message-ID: <315827.c2143474918@nixpkgs.nixlore.dev>
-In-Reply-To: <315827@nixpkgs.nixlore.dev>
-References: <315827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plymouth-proxzima-theme: init at 0-unstable-2023-01-30
+Date: Sat, 01 Jun 2024 14:51:02 +0000
+Message-ID: <315961.rc1623234362@nixpkgs.nixlore.dev>
+In-Reply-To: <315961.patch.4b3d62dcc9c4@nixpkgs.nixlore.dev>
+References: <315961@nixpkgs.nixlore.dev> <315961.patch.4b3d62dcc9c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#issuecomment-2143474918
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315961#discussion_r1623234362
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fufexan perhaps also add `services.xserver.desktopManager.runXdgAutostartIfNone = true` to this?
+> diff --git a/pkgs/by-name/pl/plymouth-proxzima-theme/package.nix b/pkgs/by-name/pl/plymouth-proxzima-theme/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +      --replace-fail "/usr/" "$out/"
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = {
+> +    description = "A techno Plymouth theme with crazy animation.";
 
-From the [description](https://search.nixos.org/options?channel=unstable&show=services.xserver.desktopManager.runXdgAutostartIfNone&from=0&size=50&sort=relevance&type=packages&query=xdg): 
+```suggestion
+    description = "A techno Plymouth theme with crazy animation";
+```
 
-> Whether to run XDG autostart files for sessions without a desktop manager (with only a window manager), these sessions usually don’t handle XDG autostart files by default.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes

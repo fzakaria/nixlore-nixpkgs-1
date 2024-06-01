@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] python311Packages.gssapi: disable tests on darwin
-Date: Sat, 01 Jun 2024 12:32:34 +0000
-Message-ID: <316413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.gssapi: disable tests on darwin
+Date: Sat, 01 Jun 2024 12:32:35 +0000
+Message-ID: <316413.patch.c75d10d93d29@nixpkgs.nixlore.dev>
+In-Reply-To: <316413@nixpkgs.nixlore.dev>
+References: <316413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316413/commits/c75d10d93d2994ba2710d947366f11e639722f0e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #313666.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 09c7cd1ba66dcea35344e752100eb00d3211141c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/316413
-base-commit: ba63d83380be774a1aeedb4727967fa7c34845e9
+ pkgs/development/python-modules/gssapi/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
+index ab8ea417d800..44a7b87ec7c3 100644
+--- a/pkgs/development/python-modules/gssapi/default.nix
++++ b/pkgs/development/python-modules/gssapi/default.nix
+@@ -55,6 +55,9 @@ buildPythonPackage rec {
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ GSS ];
+ 
++  # k5test is marked as broken on darwin
++  doCheck = !stdenv.isDarwin;
++
+   nativeCheckInputs = [
+     k5test
+     parameterized

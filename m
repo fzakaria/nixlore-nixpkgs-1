@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mockoon: 6.1.0 -> 8.1.1
-Date: Fri, 31 May 2024 21:55:40 +0000
-Message-ID: <306091.rc1622981660@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jun 2024 07:20:18 +0000
+Message-ID: <306091.rc1623168072@nixpkgs.nixlore.dev>
 In-Reply-To: <306091.patch.eb3b9c07313c@nixpkgs.nixlore.dev>
 References: <306091@nixpkgs.nixlore.dev> <306091.patch.eb3b9c07313c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306091#discussion_r1622981660
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306091#discussion_r1623168072
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-harZU3TTIzfJoY/jAQI0dm7YSOr24Y9xk9L5ZaBLdD8=";
 > +    url = "https://github.com/mockoon/mockoon/releases/download/v${version}/mockoon-${version}.x86_64.AppImage";
 
-please update `meta.platforms` to reflect the reduced platform support
+I see that there is also an `arm64` version on the releases, can you add that too using something like the following?
+
+https://github.com/NixOS/nixpkgs/blob/72ca766b709f5b5143c2212bb38b08f87d981d56/pkgs/applications/networking/cluster/lens/default.nix#L26-L28

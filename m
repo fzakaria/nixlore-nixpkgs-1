@@ -1,18 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: 0.93.0 -> 0.94.0
-Date: Sat, 01 Jun 2024 01:39:50 +0000
-Message-ID: <315618.c2143204528@nixpkgs.nixlore.dev>
-In-Reply-To: <315618@nixpkgs.nixlore.dev>
-References: <315618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add Andy3153
+Date: Sat, 01 Jun 2024 01:43:11 +0000
+Message-ID: <315849.c2143205890@nixpkgs.nixlore.dev>
+In-Reply-To: <315849@nixpkgs.nixlore.dev>
+References: <315849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315618#issuecomment-2143204528
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315849#issuecomment-2143205890
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can that be changed back to true with this release?
-
-i tried this when first updating the package but it looks like we still have some failures with xdg dirs :/
-i'll try again with 0.94.1
+closing because I see it in https://github.com/NixOS/nixpkgs/pull/313374

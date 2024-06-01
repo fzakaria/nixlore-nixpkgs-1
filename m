@@ -1,39 +1,149 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tempo: 2.4.2 -> 2.5.0
-Date: Sat, 01 Jun 2024 03:02:01 +0000
-Message-ID: <316322.patch.db188dcc7c08@nixpkgs.nixlore.dev>
-In-Reply-To: <316322@nixpkgs.nixlore.dev>
-References: <316322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dotnet: May 2024 upgrade
+Date: Sat, 01 Jun 2024 03:04:01 +0000
+Message-ID: <316299.c2143256568@nixpkgs.nixlore.dev>
+In-Reply-To: <316299@nixpkgs.nixlore.dev>
+References: <316299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316322/commits/db188dcc7c08b473bd8efaaafa5f75696838a38e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316299#issuecomment-2143256568
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tracing/tempo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 316299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
-index d18eb7df58e7..caba56a78978 100644
---- a/pkgs/servers/tracing/tempo/default.nix
-+++ b/pkgs/servers/tracing/tempo/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "tempo";
--  version = "2.4.2";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "tempo";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-n7jv9Ki3cLlPDzm9IT0XLTT8t1nlifI0+SRAV6XDJlA=";
-+    hash = "sha256-SSAeJOOd282Mnmaj/W5sM8J64qvD9/0SvlbHUtXYYF8=";
-   };
- 
-   vendorHash = null;
+  8 packages failed to build:
+
+- pre-commit
+- pre-commit.dist
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python312Packages.asteroid-filterbanks
+- python312Packages.asteroid-filterbanks.dist
+
+  120 packages built:
+
+- ArchiSteamFarm
+- BeatSaberModManager
+- alttpr-opentracker
+- am2rlauncher
+- audiobookshelf
+- avalonia-ilspy
+- azure-functions-core-tools
+- bicep
+- bililiverecorder
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore
+- dotnet-aspnetcore_7
+- dotnet-aspnetcore_8
+- dotnet-outdated
+- dotnet-runtime
+- dotnet-runtime_7
+- dotnet-runtime_8
+- dotnet-sdk
+- dotnet-sdk_7
+- dotnet-sdk_8
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.artifacts
+- dotnetCorePackages.dotnet_8.sdk.packages
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.sdk_6_0_1xx
+- dotnetCorePackages.sdk_7_0_1xx
+- dotnetCorePackages.sdk_7_0_3xx
+- dotnetCorePackages.sdk_8_0_1xx
+- dotnetCorePackages.sdk_8_0_2xx
+- eventstore
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- git-credential-manager
+- github-runner
+- gitversion
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- ilspycmd
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.clion
+- jetbrains.rider
+- kavita
+- knossosnet
+- libation
+- lidarr
+- lubelogger
+- lumafly
+- marksman
+- mqttmultimeter
+- msbuild
+- naps2
+- nbxplorer
+- netcoredbg
+- networkminer
+- nuget-to-nix
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- openutau
+- osu-lazer
+- pablodraw
+- parabolic
+- pbm
+- pinta
+- prowlarr
+- ps3-disc-dumper
+- pupdate
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python311Packages.pythonnet
+- python311Packages.pythonnet.dist
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python312Packages.pythonnet
+- python312Packages.pythonnet.dist
+- radarr
+- readarr
+- retrospy
+- roslyn
+- roslyn-ls
+- ryujinx
+- scarab
+- slskd
+- sonarr
+- space-station-14-launcher
+- technitium-dns-server
+- tone
+- torrentstream
+- vintagestory
+- wasabibackend
+- xivlauncher

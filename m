@@ -1,52 +1,93 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] aporia: init at 0-unstable-2024-06-01
-Date: Sat, 01 Jun 2024 07:26:31 +0000
-Message-ID: <316347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aporia: init at 0.1
+Date: Sat, 01 Jun 2024 07:26:32 +0000
+Message-ID: <316347.patch.3388665f02d2@nixpkgs.nixlore.dev>
+In-Reply-To: <316347@nixpkgs.nixlore.dev>
+References: <316347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316347/commits/3388665f02d213c370f681e0ca8582c17f20535c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the package for [aporia](https://github.com/Lunarmagpie/aporia), along with nix options to enable it.
-I am quite new to nix options, and this work has been based on the [ly module update pr](https://github.com/NixOS/nixpkgs/pull/297434).
-
-**Currently, I cant make Icewm to successfully start, looking for help**
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ap/aporia/package.nix | 68 ++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/ap/aporia/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316347
-base-commit: 6f5ee20c718d4a7a4faeee8ea4bb95bb73d17ece
+diff --git a/pkgs/by-name/ap/aporia/package.nix b/pkgs/by-name/ap/aporia/package.nix
+new file mode 100644
+index 000000000000..ad0264c66c70
+--- /dev/null
++++ b/pkgs/by-name/ap/aporia/package.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  fetchpatch2,
++  linux-pam,
++  bash,
++  util-linux,
++  makeWrapper,
++  xorg,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "aporia";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "Lunarmagpie";
++    repo = "aporia";
++    tag = finalAttrs.version;
++    hash = "sha256-n6xqcn1ZZNlV5hthZQSg5yJCOFaeVuuLFo/U+E0TihA=";
++  };
++
++  vendorHash = "sha256-OG14/f707RRNZqDtGPPnphP9kXP4abGaBfNvlPsC0pk=";
++
++  prePatch = ''
++    patchShebangs .;
++
++    substituteInPlace constants/constants.go \
++      --replace-fail "/etc/aporia/.scripts" "${placeholder "out"}/scripts" \
++      --replace-fail "/etc/pam.d" "${placeholder "out"}/etc/pam.d" \
++      --replace-fail "/bin/bash" "${lib.getExe bash}"
++
++    substituteInPlace extra/startx.sh \
++      --replace-fail "/usr/bin/mcookie" "${util-linux}/bin/mcookie" \
++      --replace-fail "/usr/bin/X" "${xorg.xorgserver}/bin/X"
++  '';
++
++  patches = [
++    # fix build error
++    (fetchpatch2 {
++      url = "https://github.com/zunda-arrow/aporia/commit/76444c7ec6db0ed774e9b70bf30580d06b4c179b.patch?full_index=1";
++      hash = "sha256-J827TDodF26PBpNog7/ztfsCY/nUJMbHWU7tPrD+IdY=";
++    })
++  ];
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ linux-pam ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++
++    install -Dm 755 $GOPATH/bin/aporia $out/bin/aporia
++    install -Dm 755 extra/xsetup.sh $out/scripts/xsetup.sh
++    install -Dm 755 extra/startx.sh $out/scripts/startx.sh
++    wrapProgram $out/scripts/startx.sh \
++      --prefix PATH : ${lib.makeBinPath [ xorg.xinit ]}
++  '';
++
++  doCheck = false;
++
++  meta = {
++    description = "Login manager that displays ascii art";
++    license = lib.licenses.wtfpl;
++    homepage = "https://github.com/Lunarmagpie/aporia";
++    maintainers = with lib.maintainers; [ sigmanificient ];
++  };
++})

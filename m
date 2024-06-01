@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luv: 1.44.2-1 -> 1.48.0-2
-Date: Sat, 01 Jun 2024 17:59:57 +0000
-Message-ID: <312959.merged.1717264797@nixpkgs.nixlore.dev>
-In-Reply-To: <312959@nixpkgs.nixlore.dev>
-References: <312959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: 7.8.0 -> 7.9.0
+Date: Sat, 01 Jun 2024 18:06:09 +0000
+Message-ID: <312904.merged.1717265169@nixpkgs.nixlore.dev>
+In-Reply-To: <312904@nixpkgs.nixlore.dev>
+References: <312904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312959
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312904
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a394cdd7d2c2dd75d41614c1fa1b2226ae87749a.
+Merged into release-23.11 as 3b1b4895b2c5f9f5544d02132896aeb9ceea77bc.

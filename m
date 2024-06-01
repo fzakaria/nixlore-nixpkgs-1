@@ -1,17 +1,28 @@
-From: "julius-boettger" <julius-boettger@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitnuro: add aarch64-linux support
-Date: Sat, 01 Jun 2024 19:39:16 +0000
-Message-ID: <316345.c2143561613@nixpkgs.nixlore.dev>
-In-Reply-To: <316345@nixpkgs.nixlore.dev>
-References: <316345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.playwrightcapture: 1.24.10 -> 1.24.11
+Date: Sat, 01 Jun 2024 19:40:37 +0000
+Message-ID: <316472.c2143561976@nixpkgs.nixlore.dev>
+In-Reply-To: <316472@nixpkgs.nixlore.dev>
+References: <316472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316345#issuecomment-2143561613
-X-GitHub-Login: julius-boettger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316472#issuecomment-2143561976
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This and earlier commits should be eligible for stable, could you backport this @julius-boettger?
+Result of `nixpkgs-review pr 316472` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have never done that before, can you link me to a guide on how to do that? I also don't have much time right now, so if someone else could do it instead of me, I would also appreciate it.
+  10 packages built:
+
+- lacus
+- lacus.dist
+- python311Packages.lacuscore
+- python311Packages.lacuscore.dist
+- python311Packages.playwrightcapture
+- python311Packages.playwrightcapture.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist

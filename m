@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 5.0.3 -> 5.1.0
-Date: Sat, 01 Jun 2024 09:33:32 +0000
-Message-ID: <315818.merged.1717234412@nixpkgs.nixlore.dev>
-In-Reply-To: <315818@nixpkgs.nixlore.dev>
-References: <315818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: Use valkey package by default
+Date: Sat, 01 Jun 2024 09:49:00 +0000
+Message-ID: <315557.c2143384591@nixpkgs.nixlore.dev>
+In-Reply-To: <315557@nixpkgs.nixlore.dev>
+References: <315557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315818
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315557#issuecomment-2143384591
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f302173b7fbca47e4d2793569f6f41604f54634a.
+I also raised my concerns about the command and naming change in discourse, which may be surprising to some degree by users, Sandro's view is right.

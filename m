@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixelfed: 0.11.13 -> 0.12.1
-Date: Sat, 01 Jun 2024 22:04:05 +0000
-Message-ID: <307910.c2143606553@nixpkgs.nixlore.dev>
-In-Reply-To: <307910@nixpkgs.nixlore.dev>
-References: <307910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.troposphere: 4.7.0 -> 4.8.0
+Date: Sat, 01 Jun 2024 22:05:56 +0000
+Message-ID: <307924.merged.1717279556@nixpkgs.nixlore.dev>
+In-Reply-To: <307924@nixpkgs.nixlore.dev>
+References: <307924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307910#issuecomment-2143606553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307924
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pixelfed
+Merged into master as 1eac0b85e084a002c88388b68161c22c3af3c66d.

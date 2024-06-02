@@ -1,88 +1,51 @@
-From: "jawadcode" <jawadcode@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: haskellPackages.ghcup
-Date: Sun, 02 Jun 2024 03:25:48 +0000
-Message-ID: <316585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] clickhouse-backup: support on all platforms
+Date: Sun, 02 Jun 2024 03:31:49 +0000
+Message-ID: <316586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316585
-X-GitHub-Login: jawadcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316586
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build *haskellPackages.ghcup*
+- support `clickhouse-backup` on both Darwin and Linux
+- add devusb to maintainers
+- update repo owner (repo was relocated, new path points to the same repo as before)
 
-### Build log
+## Things done
 
-```
-error:
-       … while calling the 'derivationStrict' builtin
-
-         at /builtin/derivation.nix:9:12: (source not available)
-
-       … while evaluating derivation 'ghcup-0.1.22.0'
-         whose name attribute is located at /nix/store/qgbn0imyridkb9527v6gnv6z3jzzprb9-source/pkgs/stdenv/generic/make-derivation.nix:331:7
-
-       … while evaluating attribute 'propagatedBuildInputs' of derivation 'ghcup-0.1.22.0'
-
-         at /nix/store/qgbn0imyridkb9527v6gnv6z3jzzprb9-source/pkgs/stdenv/generic/make-derivation.nix:385:7:
-
-          384|       depsHostHostPropagated      = elemAt (elemAt propagatedDependencies 1) 0;
-          385|       propagatedBuildInputs       = elemAt (elemAt propagatedDependencies 1) 1;
-             |       ^
-          386|       depsTargetTargetPropagated  = elemAt (elemAt propagatedDependencies 2) 0;
-
-       error: Package ‘haskus-utils-variant-3.4’ in /nix/store/qgbn0imyridkb9527v6gnv6z3jzzprb9-source/pkgs/development/haskell-modules/hackage-packages.nix:142677 is marked as broken, refusing to evaluate.
-
-       a) To temporarily allow broken packages, you can use an environment variable
-          for a single invocation of the nix tools.
-
-            $ export NIXPKGS_ALLOW_BROKEN=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowBroken = true; }
-       in configuration.nix to override this.
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowBroken = true; }
-       to ~/.config/nixpkgs/config.nix.
-```
-
-### Additional context
-
-I noticed this package was also broken on the 23.05 channel, which I was using before i switched my nixpkgs over to unstable.
-
-### Notify maintainers
-
-Not sure what the instructions mean (my git-fu isn't very good) and it is unclear from the ghcup section of https://raw.githubusercontent.com/NixOS/nixpkgs/nixos-unstable/pkgs/development/haskell-modules/hackage-packages.nix who the maintainers are.
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.32, NixOS, 24.11 (Vicuña), 24.11.20240529.ad57eef`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/qgbn0imyridkb9527v6gnv6z3jzzprb9-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/316585
+GitHub: https://github.com/NixOS/nixpkgs/pull/316586
+base-commit: 6634a0509e9e81e980b129435fbbec518ab246d0

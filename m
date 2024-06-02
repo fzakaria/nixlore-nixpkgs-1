@@ -1,56 +1,52 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwuzla: 0.4.0 -> 0.5.0
-Date: Sun, 02 Jun 2024 12:22:27 +0000
-Message-ID: <316654.patch.f014663fe4d8@nixpkgs.nixlore.dev>
-In-Reply-To: <316654@nixpkgs.nixlore.dev>
-References: <316654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub2: make localization resources deterministic
+Date: Sun, 02 Jun 2024 12:25:38 +0000
+Message-ID: <316655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316654/commits/f014663fe4d84e06d34cbe555aee77ecc19032cf
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316655
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/bitwuzla/default.nix             | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/logic/bitwuzla/default.nix b/pkgs/applications/science/logic/bitwuzla/default.nix
-index 1fa78849db6e..8ac21c2e2bc4 100644
---- a/pkgs/applications/science/logic/bitwuzla/default.nix
-+++ b/pkgs/applications/science/logic/bitwuzla/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , fetchFromGitHub
--, fetchpatch
- , lib
- , python3
- , meson
-@@ -18,24 +17,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bitwuzla";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitwuzla";
-     repo = "bitwuzla";
-     rev = finalAttrs.version;
--    hash = "sha256-ZEdV4ml1LwrYwscgOcL2gLx/ijPYqRktXMQH/Njh8OI=";
-+    hash = "sha256-/izxmN+zlrXsY6g6TRC1QqsLqltvrmZquXRd6h8RLRc=";
-   };
- 
--  patches = [
--    # fix parser on aarch64
--    # remove on next release
--    (fetchpatch {
--      url = "https://github.com/bitwuzla/bitwuzla/commit/4d914aa5ec34076c37749f0cf6dce976ea510386.patch";
--      hash = "sha256-gp+HEamOySjPXCC39tt5DIMdQqEew26a+M15sNdCmTM=";
--    })
--  ];
--
-   strictDeps = true;
- 
-   nativeBuildInputs = [ meson pkg-config git ninja ];
+by taking them from the release tarball instead of from the (nondeterministic) translation portal.
+
+See also https://github.com/NixOS/nixpkgs/issues/245356
+Fixes https://github.com/NixOS/nixpkgs/issues/263095
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316655
+base-commit: ba88dff1a6197df007b2eb5e6692e7ce9b943a92

@@ -1,44 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "python312Packages.typing-extensions: 4.11.0 -> 4.12.0"
-Date: Sun, 02 Jun 2024 11:14:02 +0000
-Message-ID: <316645.patch.ad9d026335c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.typing-extensions: test reverse deps in passthru
+Date: Sun, 02 Jun 2024 11:14:03 +0000
+Message-ID: <316645.patch.22a81dedb0c8@nixpkgs.nixlore.dev>
 In-Reply-To: <316645@nixpkgs.nixlore.dev>
 References: <316645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316645/commits/ad9d026335c3ac19fe662b41533016a370b6c69b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316645/commits/22a81dedb0c878bd50299521d8df7aac8a6d34f2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 29d1407d06c7f40a96b515702a761e0ff7f63774.
-
-Would require an update to pydantic, but also breaks mashumaro and other
-packages.
 ---
- pkgs/development/python-modules/typing-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/typing-extensions/default.nix          | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
-index 793b26917617..fbe96efda419 100644
+index fbe96efda419..5ee8e67e3794 100644
 --- a/pkgs/development/python-modules/typing-extensions/default.nix
 +++ b/pkgs/development/python-modules/typing-extensions/default.nix
-@@ -8,7 +8,7 @@
+@@ -4,6 +4,10 @@
+   fetchPypi,
+   flit-core,
+   pythonOlder,
++
++  # reverse dependencies
++  mashumaro,
++  pydantic,
+ }:
  
  buildPythonPackage rec {
-   pname = "typing-extensions";
--  version = "4.12.0";
-+  version = "4.11.0";
-   pyproject = true;
+@@ -27,6 +31,10 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "typing_extensions";
-     inherit version;
--    hash = "sha256-jLzchgbryw2VRTrX3FBl5iN7aqIwox6B0PRAww/tX9g=";
-+    hash = "sha256-g/CFvVylnIApX8KoKrXaxnnL4CufM/fYOvaOJBvqUbA=";
-   };
+   pythonImportsCheck = [ "typing_extensions" ];
  
-   nativeBuildInputs = [ flit-core ];
++  passthru.tests = {
++    inherit mashumaro pydantic;
++  };
++
+   meta = with lib; {
+     description = "Backported and Experimental Type Hints for Python";
+     changelog = "https://github.com/python/typing_extensions/blob/${version}/CHANGELOG.md";

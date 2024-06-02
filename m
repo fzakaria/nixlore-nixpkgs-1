@@ -1,37 +1,71 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] kodi.packages.invidious: add missing infotagger dependency
-Date: Sun, 02 Jun 2024 01:28:14 +0000
-Message-ID: <316551.patch.512a3fd04ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] nixos/hyprlock: init module
+Date: Sun, 02 Jun 2024 01:28:15 +0000
+Message-ID: <316551.patch.0b15e543c6f9@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/512a3fd04ac01d7a64866bfe56931dc16ea4a569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/0b15e543c6f96070bfb5f954b282caf92ff12543
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee947a38e298139386ad6bb86f66d8ba38c93a54)
+(cherry picked from commit 07a0b79ed1c8422d92f87ab7291ea409b92c4355)
 ---
- pkgs/applications/video/kodi/addons/invidious/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/programs/wayland/hyprlock.nix | 32 +++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/hyprlock.nix
 
-diff --git a/pkgs/applications/video/kodi/addons/invidious/default.nix b/pkgs/applications/video/kodi/addons/invidious/default.nix
-index 36ae8608837d..b975bf48f9d4 100644
---- a/pkgs/applications/video/kodi/addons/invidious/default.nix
-+++ b/pkgs/applications/video/kodi/addons/invidious/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rel, buildKodiAddon, fetchzip, addonUpdateScript, requests, inputstream-adaptive, inputstreamhelper }:
-+{ lib, rel, buildKodiAddon, fetchzip, addonUpdateScript, infotagger, requests, inputstream-adaptive, inputstreamhelper }:
- 
- buildKodiAddon rec {
-   pname = "invidious";
-@@ -11,6 +11,7 @@ buildKodiAddon rec {
-   };
- 
-   propagatedBuildInputs = [
-+    infotagger
-     requests
-     inputstream-adaptive
-     inputstreamhelper
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 70482bffed56..a8edc16bcb69 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -293,6 +293,7 @@
+   ./programs/virt-manager.nix
+   ./programs/wavemon.nix
+   ./programs/wayland/cardboard.nix
++  ./programs/wayland/hyprlock.nix
+   ./programs/wayland/hyprland.nix
+   ./programs/wayland/labwc.nix
+   ./programs/wayland/river.nix
+diff --git a/nixos/modules/programs/wayland/hyprlock.nix b/nixos/modules/programs/wayland/hyprlock.nix
+new file mode 100644
+index 000000000000..9eecb6b9bb8e
+--- /dev/null
++++ b/nixos/modules/programs/wayland/hyprlock.nix
+@@ -0,0 +1,32 @@
++{ lib, pkgs, config, ... }:
++
++let
++  cfg = config.programs.hyprlock;
++in
++{
++  options.programs.hyprlock = {
++    enable = lib.mkEnableOption "hyprlock, Hyprland's GPU-accelerated screen locking utility";
++    package = lib.mkPackageOption pkgs "hyprlock" { };
++    hypridlePackage = lib.mkPackageOption pkgs "hypridle" { };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [
++      cfg.package
++      cfg.hypridlePackage
++    ];
++
++    # Hyprlock needs Hypridle systemd service to be running to detect idle time
++    systemd.user.services.hypridle = {
++      description = "Hypridle idle daemon";
++      wantedBy = [ "graphical-session.target" ];
++      partOf = [ "graphical-session.target" ];
++      script = lib.getExe cfg.hypridlePackage;
++    };
++
++    # Hyprlock needs PAM access to authenticate, else it fallbacks to su
++    security.pam.services.hyprlock = {};
++  };
++
++  meta.maintainers = with lib.maintainers; [ johnrtitor ];
++}

@@ -1,30 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ociTools.buildContainer erroring with "path [foo] is not in the Nix store"
-Date: Sun, 02 Jun 2024 14:35:46 +0000
-Message-ID: <316652.c2143880891@nixpkgs.nixlore.dev>
-In-Reply-To: <316652@nixpkgs.nixlore.dev>
-References: <316652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.qterminal: add qtwayland to the dependence list
+Date: Sun, 02 Jun 2024 14:36:51 +0000
+Message-ID: <316634.r2092363721@nixpkgs.nixlore.dev>
+In-Reply-To: <316634@nixpkgs.nixlore.dev>
+References: <316634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316652#issuecomment-2143880891
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316634#pullrequestreview-2092363721
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce this issue on my laptop.
+Approved.
 
-Reproducer:
-```
-nix-repl> lib = import ./lib                                                                                  
-nix-repl> pkgs = import ./. { config = { allowAliases = false; checkMeta = true; }; }                         
-
-nix-repl> oci-example = pkgs.ociTools.buildContainer { args = [ (lib.getExe pkgs.bash) ]; readonly = false; } 
-
-nix-repl> oci-example
-«derivation /nix/store/hcw309zyix75sym0mhz8hn2kfi8kx4sw-join.drv»
-```
-
-```console
-$ nix-build --no-out-link /nix/store/hcw309zyix75sym0mhz8hn2kfi8kx4sw-join.drv
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

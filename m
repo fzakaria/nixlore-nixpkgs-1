@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: 0.93.0 -> 0.94.0
-Date: Sun, 02 Jun 2024 16:59:32 +0000
-Message-ID: <315618.closed.1717347572@nixpkgs.nixlore.dev>
-In-Reply-To: <315618@nixpkgs.nixlore.dev>
-References: <315618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime: rename to wakatime-cli
+Date: Sun, 02 Jun 2024 16:59:57 +0000
+Message-ID: <315913.r2092507936@nixpkgs.nixlore.dev>
+In-Reply-To: <315913@nixpkgs.nixlore.dev>
+References: <315913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315913#pullrequestreview-2092507936
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

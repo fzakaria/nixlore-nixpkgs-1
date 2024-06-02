@@ -1,49 +1,109 @@
-From: "useranon350" <useranon350@users.noreply.github.com>
+From: "useranon350" <useranon350@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-sensors-plugin: Enable xnvctrl by default
-Date: Sun, 02 Jun 2024 21:41:41 +0000
-Message-ID: <316744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-sensors-plugin: Enable xnvctrl by default
+Date: Sun, 02 Jun 2024 21:41:42 +0000
+Message-ID: <316744.patch.c5b09348a6eb@nixpkgs.nixlore.dev>
+In-Reply-To: <316744@nixpkgs.nixlore.dev>
+References: <316744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316744/commits/c5b09348a6ebb1560646bea695bcbd57c32310f3
 X-GitHub-Login: useranon350
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Have to be explicitly enabled since this tries to figure out the default
+based on the existence of a hardcoded `/usr/include/NVCtrl` path, though
+it looks like `NIX_CFLAGS_COMPILE` is properly (?) set so we don't need to
+further patch it.
 
-Add optional nvidia support to the xfce sensors package. Ideally it would automatically enable nvidia if the nvidia drivers are installed, but my nix knowledge isn't high enough to do that so I just made a derivation to allow manually opting-in to the nvidia support.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Format with nixfmt-rfc-style at the same time.
 ---
+ pkgs/desktops/xfce/default.nix                |  5 ++-
+ .../xfce4-sensors-plugin/default.nix          | 37 +++++++++++++++----
+ 2 files changed, 33 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316744
-base-commit: 8688137b77c507c41a5070a5ecf94702e199f08e
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index 77d783cd9039..c739ac6ea04a 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -1,5 +1,6 @@
+ { config
+ , lib
++, linuxPackages
+ , pkgs
+ , generateSplicesForMkScope
+ , makeScopeWithSplicing'
+@@ -140,7 +141,9 @@ makeScopeWithSplicing' {
+ 
+       xfce4-mpc-plugin = callPackage ./panel-plugins/xfce4-mpc-plugin { };
+ 
+-      xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin { };
++      xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin {
++        libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
++      };
+ 
+       xfce4-systemload-plugin = callPackage ./panel-plugins/xfce4-systemload-plugin { };
+ 
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
+index 4a3148962efd..07445ffb1c99 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
+@@ -1,5 +1,20 @@
+-{ lib, stdenv, fetchurl, pkg-config, intltool, gtk3, libxfce4ui,
+-  libxfce4util, xfce4-panel, libnotify, lm_sensors, hddtemp, netcat-gnu, gitUpdater
++{
++  stdenv,
++  lib,
++  fetchurl,
++  pkg-config,
++  intltool,
++  gtk3,
++  libxfce4ui,
++  libxfce4util,
++  xfce4-panel,
++  libnotify,
++  lm_sensors,
++  hddtemp,
++  netcat-gnu,
++  nvidiaSupport ? true,
++  libXNVCtrl,
++  gitUpdater,
+ }:
+ 
+ let
+@@ -7,7 +22,7 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  pname  = "xfce4-sensors-plugin";
++  pname = "xfce4-sensors-plugin";
+   version = "1.4.4";
+ 
+   src = fetchurl {
+@@ -29,14 +44,20 @@ stdenv.mkDerivation rec {
+     lm_sensors
+     hddtemp
+     netcat-gnu
+-   ];
++  ] ++ lib.optionals nvidiaSupport [ libXNVCtrl ];
+ 
+   enableParallelBuilding = true;
+ 
+-  configureFlags = [
+-    "--with-pathhddtemp=${hddtemp}/bin/hddtemp"
+-    "--with-pathnetcat=${netcat-gnu}/bin/netcat"
+-  ];
++  configureFlags =
++    [
++      "--with-pathhddtemp=${hddtemp}/bin/hddtemp"
++      "--with-pathnetcat=${netcat-gnu}/bin/netcat"
++    ]
++    ++ lib.optionals nvidiaSupport [
++      # Have to be explicitly enabled since this tries to figure out the default
++      # based on the existence of a hardcoded `/usr/include/NVCtrl` path.
++      "--enable-xnvctrl"
++    ];
+ 
+   passthru.updateScript = gitUpdater {
+     url = "https://gitlab.xfce.org/panel-plugins/${pname}";

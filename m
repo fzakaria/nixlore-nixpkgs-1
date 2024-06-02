@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memcached: 1.6.26 -> 1.6.27
-Date: Sun, 02 Jun 2024 14:57:08 +0000
-Message-ID: <310014.merged.1717340228@nixpkgs.nixlore.dev>
-In-Reply-To: <310014@nixpkgs.nixlore.dev>
-References: <310014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubico-piv-tool: 2.5.1 -> 2.5.2
+Date: Sun, 02 Jun 2024 15:07:35 +0000
+Message-ID: <309843.merged.1717340855@nixpkgs.nixlore.dev>
+In-Reply-To: <309843@nixpkgs.nixlore.dev>
+References: <309843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310014
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309843
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 601d3e1ac3558c22e334870e263cd15e4360ece5.
+Merged into master as 4e400bafd1a5cfeb87d61e8769cca8ef270de92f.

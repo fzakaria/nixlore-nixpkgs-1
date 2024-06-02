@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleft : 1.67.4 -> 1.80.1
-Date: Fri, 31 May 2024 21:59:38 +0000
-Message-ID: <300076.merged.1717192778@nixpkgs.nixlore.dev>
-In-Reply-To: <300076@nixpkgs.nixlore.dev>
-References: <300076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysqlBackup: use rsyncable compression
+Date: Sun, 02 Jun 2024 12:25:23 +0000
+Message-ID: <300201.c2143827780@nixpkgs.nixlore.dev>
+In-Reply-To: <300201@nixpkgs.nixlore.dev>
+References: <300201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300076
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300201#issuecomment-2143827780
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0de0253ffbd88526af1b15ab281bd4cc17ef0d4f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/132

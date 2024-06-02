@@ -1,15 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 2.1.2 -> 2.2.0; {nixf,nixt}: init
-Date: Sun, 02 Jun 2024 08:20:10 +0000
-Message-ID: <316394.c2143746942@nixpkgs.nixlore.dev>
-In-Reply-To: <316394@nixpkgs.nixlore.dev>
-References: <316394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hishel: 0.0.26 -> 0.0.27, python312Packages.githubkit: 0.11.4 -> 0.11.5
+Date: Sun, 02 Jun 2024 08:40:19 +0000
+Message-ID: <316481.c2143755862@nixpkgs.nixlore.dev>
+In-Reply-To: <316481@nixpkgs.nixlore.dev>
+References: <316481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316394#issuecomment-2143746942
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316481#issuecomment-2143755862
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However, I am indeed more interested in the problem of the lack of a unified structure for several derivations that share the same attribute. The solution in this PR is just a temporary one that I came up with. Maybe we will eventually use a predefined by-name entrance (such as packages.nix, builder.nix, or some other structure?) to achieve this.
+Result of `nixpkgs-review pr 316481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- pdm
+- pdm.dist
+- python311Packages.githubkit
+- python311Packages.githubkit.dist
+- python311Packages.hishel
+- python311Packages.hishel.dist
+- python312Packages.githubkit
+- python312Packages.githubkit.dist
+- python312Packages.hishel
+- python312Packages.hishel.dist

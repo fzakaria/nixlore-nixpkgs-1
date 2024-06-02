@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 12.8.3 -> 12.8.4
-Date: Sun, 02 Jun 2024 21:13:14 +0000
-Message-ID: <316612.merged.1717362794@nixpkgs.nixlore.dev>
-In-Reply-To: <316612@nixpkgs.nixlore.dev>
-References: <316612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] goaccess: 1.9.2 -> 1.9.3
+Date: Sun, 02 Jun 2024 21:13:22 +0000
+Message-ID: <316614.merged.1717362802@nixpkgs.nixlore.dev>
+In-Reply-To: <316614@nixpkgs.nixlore.dev>
+References: <316614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316614
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d881fbe5a7a4ef8bfba9a029795e81977374ca8.
+Merged into release-24.05 as 4e08cafd686c7b2a191a82e593762c3a095f88eb.

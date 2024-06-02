@@ -1,17 +1,15 @@
-From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add python undetected chromedriver
-Date: Sun, 02 Jun 2024 17:49:40 +0000
-Message-ID: <316536.c2143966071@nixpkgs.nixlore.dev>
-In-Reply-To: <316536@nixpkgs.nixlore.dev>
-References: <316536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 2.1.2 -> 2.2.0; {nixf,nixt}: init
+Date: Sun, 02 Jun 2024 17:50:31 +0000
+Message-ID: <316394.merged.1717350631@nixpkgs.nixlore.dev>
+In-Reply-To: <316394@nixpkgs.nixlore.dev>
+References: <316394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316536#issuecomment-2143966071
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316394
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: the `setuptools` fix did not work, so for now removing support for Python 3.12. Once upstream is fixed, I will update to add support.
-
-Thanks again to @ToasterUwU for finding the issue !
+Merged into master as 2e47eaf7566c9ee9b8f3463a20ac9c1f662ec779.

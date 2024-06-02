@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: use `Type=notify`
-Date: Sun, 02 Jun 2024 21:24:07 +0000
-Message-ID: <315533.r2092608433@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 21:24:13 +0000
+Message-ID: <315533.merged.1717363453@nixpkgs.nixlore.dev>
 In-Reply-To: <315533@nixpkgs.nixlore.dev>
 References: <315533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315533#pullrequestreview-2092608433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315533
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as cfe7b424a34114f7140537c2f4c6deb45863d27a.

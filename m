@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvpx: 1.14.0 -> 1.14.1
-Date: Sun, 02 Jun 2024 18:15:23 +0000
-Message-ID: <316151.c2143975770@nixpkgs.nixlore.dev>
-In-Reply-To: <316151@nixpkgs.nixlore.dev>
-References: <316151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luarocks: generate luarocks as well
+Date: Sun, 02 Jun 2024 18:24:40 +0000
+Message-ID: <316221.r2092587659@nixpkgs.nixlore.dev>
+In-Reply-To: <316221@nixpkgs.nixlore.dev>
+References: <316221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316151#issuecomment-2143975770
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316221#pullrequestreview-2092587659
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked to staging-next for testing. Built `passthru.tests` on macos 12 x86_64 & nixos x86_64. Built `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants successfully.
+Approved.
+
+Looks reasonable
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>

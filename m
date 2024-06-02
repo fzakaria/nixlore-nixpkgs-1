@@ -1,80 +1,79 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python312Packages.stdio-mgr: init at 1.0.1
-Date: Sun, 02 Jun 2024 14:24:47 +0000
-Message-ID: <316678.patch.6f50387db396@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python312Packages.sphinx-removed-in: init at 0.2.2
+Date: Sun, 02 Jun 2024 14:24:48 +0000
+Message-ID: <316678.patch.954d2603cdab@nixpkgs.nixlore.dev>
 In-Reply-To: <316678@nixpkgs.nixlore.dev>
 References: <316678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316678/commits/6f50387db396fa7a83860cdbb174ea9ebfea6070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316678/commits/954d2603cdab588cedcddea9ef303f9271b5a4d0
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/stdio-mgr/default.nix      | 41 +++++++++++++++++++
+ .../sphinx-removed-in/default.nix             | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/stdio-mgr/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-removed-in/default.nix
 
-diff --git a/pkgs/development/python-modules/stdio-mgr/default.nix b/pkgs/development/python-modules/stdio-mgr/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-removed-in/default.nix b/pkgs/development/python-modules/sphinx-removed-in/default.nix
 new file mode 100644
-index 000000000000..e0fccf64d03d
+index 000000000000..58d6e952ffd4
 --- /dev/null
-+++ b/pkgs/development/python-modules/stdio-mgr/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/sphinx-removed-in/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  attrs,
 +  pytestCheckHook,
 +  setuptools,
++  sphinx,
++  defusedxml,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "stdio-mgr";
-+  version = "1.0.1";
++  pname = "sphinx-removed-in";
++  version = "0.2.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "bskinn";
-+    repo = "stdio-mgr";
++    owner = "MrSenko";
++    repo = "sphinx-removed-in";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-LLp4AmUfuYUX/gHK7Qwge1ib3DBsmxdhFybIo9M5ZnU=";
++    hash = "sha256-ygcKDWf7DDoOjTEio633/9O8RdKZo9CkU3yJPKWsVu8=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ attrs ];
++  dependencies = [
++    sphinx
++    defusedxml
++  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  disabledTestPaths = [
-+    # README test failed
-+    "README.rst"
-+  ];
-+
-+  pythonImportsCheck = [ "stdio_mgr" ];
++  pythonImportsCheck = [ "sphinx_removed_in" ];
 +
 +  meta = {
-+    description = "Context manager for mocking/wrapping stdin/stdout/stderr";
-+    homepage = "https://www.github.com/bskinn/stdio-mgr";
-+    license = lib.licenses.mit;
++    description = "versionremoved and removed-in directives for Sphinx";
++    homepage = "https://github.com/MrSenko/sphinx-removed-in";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ moraxyc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b5175c1417e..1da0f3d9e2a6 100644
+index 1da0f3d9e2a6..0142781af454 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14608,6 +14608,8 @@ self: super: with self; {
+@@ -14450,6 +14450,8 @@ self: super: with self; {
  
-   stdiomask = callPackage ../development/python-modules/stdiomask { };
+   sphinx-mdinclude = callPackage ../development/python-modules/sphinx-mdinclude { };
  
-+  stdio-mgr = callPackage ../development/python-modules/stdio-mgr { };
++  sphinx-removed-in = callPackage ../development/python-modules/sphinx-removed-in { };
 +
-   stdlib-list = callPackage ../development/python-modules/stdlib-list { };
+   sphinx-rtd-dark-mode = callPackage ../development/python-modules/sphinx-rtd-dark-mode { };
  
-   stdlibs = callPackage ../development/python-modules/stdlibs { };
+   sphinx-rtd-theme = callPackage ../development/python-modules/sphinx-rtd-theme { };

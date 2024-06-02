@@ -1,33 +1,49 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: make src reproducible
-Date: Sun, 02 Jun 2024 13:59:40 +0000
-Message-ID: <316558.rc1623426988@nixpkgs.nixlore.dev>
-In-Reply-To: <316558.patch.898be2ef0f52@nixpkgs.nixlore.dev>
-References: <316558@nixpkgs.nixlore.dev> <316558.patch.898be2ef0f52@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waylock: fix pam file to use login service
+Date: Sun, 02 Jun 2024 14:06:34 +0000
+Message-ID: <316673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316558#discussion_r1623426988
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316673
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/ccache/package.nix b/pkgs/by-name/cc/ccache/package.nix
-> @@ -26,7 +26,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      rev = "refs/tags/v${finalAttrs.version}";
-> -    sha256 = "sha256-0T9iJXnDX8LffhB/5hsfBNyZQ211f0lL/7dvTrjmiE0=";
-> +    # `git archive` replaces `$Format:%H %D$` in cmake/CcacheVersion.cmake
-> +    # we need to replace it with something reproducible
-> +    # see https://github.com/NixOS/nixpkgs/pull/316524
-> +    postFetch = ''
-> +      sed -i -E \
-> +        's/version_info "([0-9a-f]{40}) .*(tag: v[^,]+)"/version_info "\1 \2"/g w match' \
+## Description of changes
 
-Thanks for looking into this in more depth @dotlambda!! I didn't realize git archives can be made non-reproducible like this. I found [one other case of this in nixpkgs](https://github.com/dotlambda/nixpkgs/blob/a37a6e107f4bf62cfec9202818468b4b4a918c26/pkgs/applications/science/misc/snakemake/default.nix#L17-L20) which lead me to https://github.com/python-versioneer/python-versioneer/issues/217.
+nixos does not have `system-auth`, so update the default pam service to `login`.
 
-It looks like we should also extend the match to handle when there's trailing refs listed after the tag:
+## Things done
 
-```suggestion
-        's/version_info "([0-9a-f]{40}) .*(tag: v[^,]+).*"/version_info "\1 \2"/g w match' \
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316673
+base-commit: 5f545862a373772dca9d2bc9275325fbb72b63a3

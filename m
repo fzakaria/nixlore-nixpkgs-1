@@ -1,15 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igir: 2.6.3 -> 2.7.0
-Date: Sun, 02 Jun 2024 14:13:40 +0000
-Message-ID: <310253.merged.1717337620@nixpkgs.nixlore.dev>
-In-Reply-To: <310253@nixpkgs.nixlore.dev>
-References: <310253@nixpkgs.nixlore.dev>
+Subject: Re: Superfluous use of `finalAttrs.{pname,version}` introducing overriding traps
+Date: Sun, 02 Jun 2024 14:53:22 +0000
+Message-ID: <310373.c2143888163@nixpkgs.nixlore.dev>
+In-Reply-To: <310373@nixpkgs.nixlore.dev>
+References: <310373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310253
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310373#issuecomment-2143888163
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f78ec529b6ee9487d23c7501dc4b451c0d5c294c.
+@getchoo
+
+> ````
+>   version ? "0.1.0",
+>   src ? fetchFromGitHub {
+>     owner = "foobar";
+>     repo = "foo";
+>     # here we can reuse `version` like before - or not! `src` and `version` are no longer tied
+>     # but both are still reusable, overridable, and accessible
+>     rev = "v${version}";
+>     hash = "...";
+> ````
+
+But then, when you override the `version`, the hash will break it.
+
+I agree with @Scrumplex's examples above, putting `src` into the inputs this way is superior. I would totally support an RFC wanting to allow doing that.
+
+Also my https://github.com/NixOS/nixpkgs/pull/316668 seems very relevant here, given it introduces a bunch of `lib.sources` functions that can be useful here.

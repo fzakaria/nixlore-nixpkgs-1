@@ -1,58 +1,108 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] alertmanager-webhook-logger: init at 1.0
-Date: Sun, 02 Jun 2024 20:03:55 +0000
-Message-ID: <316727.patch.03161fa57114@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] nixos/alertmanager-webhook-logger: init module
+Date: Sun, 02 Jun 2024 20:03:56 +0000
+Message-ID: <316727.patch.571db452695e@nixpkgs.nixlore.dev>
 In-Reply-To: <316727@nixpkgs.nixlore.dev>
 References: <316727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316727/commits/03161fa57114f32ec36a8e1e6256b9aa91e59d7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316727/commits/571db452695e0d7996501c9904fbb47ebd1e08f3
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../alertmanager-webhook-logger/package.nix   | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/al/alertmanager-webhook-logger/package.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../alertmanager-webhook-logger.nix           | 70 +++++++++++++++++++
+ 2 files changed, 71 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/alertmanager-webhook-logger.nix
 
-diff --git a/pkgs/by-name/al/alertmanager-webhook-logger/package.nix b/pkgs/by-name/al/alertmanager-webhook-logger/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b7725051597a..78fd1fa8a59b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -873,6 +873,7 @@
+   ./services/monitoring/osquery.nix
+   ./services/monitoring/parsedmarc.nix
+   ./services/monitoring/prometheus/alertmanager-irc-relay.nix
++  ./services/monitoring/prometheus/alertmanager-webhook-logger.nix
+   ./services/monitoring/prometheus/alertmanager.nix
+   ./services/monitoring/prometheus/default.nix
+   ./services/monitoring/prometheus/exporters.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager-webhook-logger.nix b/nixos/modules/services/monitoring/prometheus/alertmanager-webhook-logger.nix
 new file mode 100644
-index 000000000000..e04759dda7d3
+index 000000000000..b4307a76e1b0
 --- /dev/null
-+++ b/pkgs/by-name/al/alertmanager-webhook-logger/package.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, stdenv
-+, buildGoModule
-+, fetchFromGitHub
-+, nixosTests
-+}:
++++ b/nixos/modules/services/monitoring/prometheus/alertmanager-webhook-logger.nix
+@@ -0,0 +1,70 @@
++{ config, lib, pkgs, ... }:
 +
-+buildGoModule rec {
-+  pname = "alertmanager-webhook-logger";
-+  version = "1.0";
-+  rev = "${version}";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "tomtom-international";
-+    repo = "alertmanager-webhook-logger";
-+    hash = "sha256-mJbpDiTwUsFm0lDKz8UE/YF6sBvcSSR6WWLrfKvtri4=";
++let
++  cfg = config.services.prometheus.alertmanagerWebhookLogger;
++in
++{
++  options.services.prometheus.alertmanagerWebhookLogger = {
++    enable = mkEnableOption "Alertmanager Webhook Logger";
++
++    package = mkPackageOption pkgs "alertmanager-webhook-logger" { };
++
++    extraFlags = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      description = "Extra command line options to pass to alertmanager-webhook-logger.";
++    };
 +  };
 +
-+  vendorHash = "sha256-gKtOoM9TuEIHgvSjZhqWmdexG2zDjlPuM0HjjP52DOI=";
++  config = mkIf cfg.enable {
++    systemd.services.alertmanager-webhook-logger = {
++      description = "Alertmanager Webhook Logger";
 +
-+  doCheck = true;
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network-online.target" ];
++      wants = [ "network-online.target" ];
 +
-+  passthru.tests = { inherit (nixosTests.prometheus) alertmanager; };
++      serviceConfig = {
++        ExecStart = ''
++          ${cfg.package}/bin/alertmanager-webhook-logger \
++          ${escapeShellArgs cfg.extraFlags}
++        '';
 +
-+  meta = with lib; {
-+    description = "Generates (structured) log messages from Prometheus AlertManager webhook notifier";
-+    mainProgram = "alertmanager-webhook-logger";
-+    homepage = "https://github.com/tomtom-international/alertmanager-webhook-logger";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ jpds ];
++        DynamicUser = true;
++        NoNewPrivileges = true;
++
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        ProtectHome = "tmpfs";
++
++        PrivateTmp = true;
++        PrivateDevices = true;
++        PrivateIPC = true;
++
++        ProtectHostname = true;
++        ProtectClock = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++
++        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++
++        SystemCallFilter = [
++          "@system-service"
++          "~@cpu-emulation"
++          "~@privileged"
++          "~@reboot"
++          "~@setuid"
++          "~@swap"
++        ];
++      };
++    };
 +  };
++
++  meta.maintainers = [ maintainers.jpds ];
 +}

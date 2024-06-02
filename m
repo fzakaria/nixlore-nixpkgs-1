@@ -1,30 +1,20 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.gasanalyzer: fixed build
-Date: Sun, 02 Jun 2024 10:53:51 +0000
-Message-ID: <316643.patch.28458c6ef230@nixpkgs.nixlore.dev>
-In-Reply-To: <316643@nixpkgs.nixlore.dev>
-References: <316643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] akkoma: 3.13.1 -> 3.13.2
+Date: Sun, 02 Jun 2024 10:58:10 +0000
+Message-ID: <316644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316643/commits/28458c6ef2304a35d34ed4f48b0156876acea5c2
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316644
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.05`, triggered by a label in #313794.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2b2d0ce17d26..ab9db2ccc76f 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -969,6 +969,7 @@ let
-     "csodata"
-     "DiceView"
-     "facmodTS"
-+    "gasanalyzer"
-     "margaret"
-     "MSnID"
-     "OmnipathR"
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316644
+base-commit: 5a25dc6b7ebfa0747dce67c85480eeda87f6df7a

@@ -1,92 +1,42 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agate: cleanup
-Date: Sun, 02 Jun 2024 16:50:13 +0000
-Message-ID: <316703.patch.6b98d222fe87@nixpkgs.nixlore.dev>
-In-Reply-To: <316703@nixpkgs.nixlore.dev>
-References: <316703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove 'babariviere' as a maintainer
+Date: Sun, 02 Jun 2024 16:50:57 +0000
+Message-ID: <316704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316703/commits/6b98d222fe87d2179416ac0a491c183938119808
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316704
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-format with nixfmt-rfc-style
-use `lib.` explicitly
+## Description of changes
 
-update changelog url
+Remove myself as a maintainer since I no longer do any maintenance for a long time. 
 
-(cherry picked from commit efd4ac1194793442224301a2fe7bdb1bf315ef3b)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/gemini/agate/default.nix | 36 +++++++++++++++++++++------
- 1 file changed, 28 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
-index 8dcf05c19a83..18667580a5fe 100644
---- a/pkgs/servers/gemini/agate/default.nix
-+++ b/pkgs/servers/gemini/agate/default.nix
-@@ -1,4 +1,15 @@
--{ lib, stdenv, nixosTests, fetchFromGitHub, rustPlatform, libiconv, Security, openssl, pkg-config, nix-update-script }:
-+{
-+  lib,
-+  stdenv,
-+  nixosTests,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  libiconv,
-+  Security,
-+  openssl,
-+  pkg-config,
-+  nix-update-script,
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "agate";
-@@ -15,8 +26,12 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ openssl ]
--    ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      libiconv
-+      Security
-+    ];
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
-@@ -29,13 +44,15 @@ rustPlatform.buildRustPackage rec {
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
--    tests = { inherit (nixosTests) agate; };
-+    tests = {
-+      inherit (nixosTests) agate;
-+    };
-     updateScript = nix-update-script { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/mbrubeck/agate";
--    changelog = "https://github.com/mbrubeck/agate/blob/master/CHANGELOG.md";
-+    changelog = "https://github.com/mbrubeck/agate/releases/tag/v${version}";
-     description = "Very simple server for the Gemini hypertext protocol";
-     mainProgram = "agate";
-     longDescription = ''
-@@ -44,7 +61,10 @@ rustPlatform.buildRustPackage rec {
-       static files. It uses async I/O, and should be quite efficient even when
-       running on low-end hardware and serving many concurrent requests.
-     '';
--    license = with licenses; [ asl20 /* or */ mit ];
--    maintainers = with maintainers; [ jk ];
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ jk ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/316704
+base-commit: 4c0ab033057796690a5267bfc734eb02ebb629a3

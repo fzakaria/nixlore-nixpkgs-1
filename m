@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix option that enables Plasma 6 in changelog for 24.05
+Subject: Re: [PATCH 0/2] python312Packages.import-expression: 1.1.5 -> 2.0.0; python312Packages.jishaku: 2.5.2 -> 2.5.1-unstable-2024-05-29
 Date: Sun, 02 Jun 2024 20:41:46 +0000
-Message-ID: <316636.c2144014637@nixpkgs.nixlore.dev>
-In-Reply-To: <316636@nixpkgs.nixlore.dev>
-References: <316636@nixpkgs.nixlore.dev>
+Message-ID: <316734.c2144014641@nixpkgs.nixlore.dev>
+In-Reply-To: <316734@nixpkgs.nixlore.dev>
+References: <316734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316636#issuecomment-2144014637
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316734#issuecomment-2144014641
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #316735
+@ofborg build python311Packages.import-expression python311Packages.jishaku

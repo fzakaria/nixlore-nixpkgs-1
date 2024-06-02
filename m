@@ -1,35 +1,19 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "aib" <aib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.systems.riscv-multiplatform: drop linux-kernel.extraConfig
-Date: Sun, 02 Jun 2024 19:34:55 +0000
-Message-ID: <316724.patch.50a6be5f8b0d@nixpkgs.nixlore.dev>
-In-Reply-To: <316724@nixpkgs.nixlore.dev>
-References: <316724@nixpkgs.nixlore.dev>
+Subject: Re: ociTools.buildContainer erroring with "path [foo] is not in the Nix store"
+Date: Sun, 02 Jun 2024 19:40:47 +0000
+Message-ID: <316652.c2143998694@nixpkgs.nixlore.dev>
+In-Reply-To: <316652@nixpkgs.nixlore.dev>
+References: <316652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316724/commits/50a6be5f8b0d316f44d9a10282cc10be1d6fa977
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316652#issuecomment-2143998694
+X-GitHub-Login: aib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SERIAL_OF_PLATFORM has been y in riscv defconfig since 2018
+I... am not sure what's going on.
 
-Reference: https://github.com/torvalds/linux/commit/33c57c0d3c67f51f491a9d27108f7e97adc03d96
----
- lib/systems/platforms.nix | 3 ---
- 1 file changed, 3 deletions(-)
+I stopped my nix adventure when I was still deeply confused by numerous similar-but-different concepts despite  completing multiple tutorials and spending several days practicing. As such, I don't know what nix-build is doing, or how it's related to default.nix or the repl output in the examples above.
 
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index c8951534ae90..403ffc028f0b 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -538,9 +538,6 @@ rec {
-       preferBuiltin = true;
-       baseConfig = "defconfig";
-       DTB = true;
--      extraConfig = ''
--        SERIAL_OF_PLATFORM y
--      '';
-     };
-   };
- 
+I would love to help if I could do so in any way, though. (I'm even willing to go through another tutorial, if anyone has a good one handy.)

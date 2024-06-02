@@ -1,20 +1,23 @@
-From: "bolives-hax" <bolives-hax@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dyalog: isolates (parallel forEach and co) appear to be broken
-Date: Sun, 02 Jun 2024 11:40:43 +0000
-Message-ID: <316439.c2143814357@nixpkgs.nixlore.dev>
-In-Reply-To: <316439@nixpkgs.nixlore.dev>
-References: <316439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hishel: 0.0.26 -> 0.0.27, python312Packages.githubkit: 0.11.4 -> 0.11.5
+Date: Sun, 02 Jun 2024 11:41:58 +0000
+Message-ID: <316481.c2143814681@nixpkgs.nixlore.dev>
+In-Reply-To: <316481@nixpkgs.nixlore.dev>
+References: <316481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316439#issuecomment-2143814357
-X-GitHub-Login: bolives-hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316481#issuecomment-2143814681
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Phew, finally found it! The issue was with the `APLProcess` class, which auto-crashed when created. I redirected its output to a file, and it turns out that because I didn't patch `dyalog.rt` to require `ncurses` it wasn't able to load it, thus erroring out.
+Result of `nixpkgs-review pr 316481` at be7d2eba run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This is awesome, thanks for the incredibly fast response/fix time. I suspected it was something like this I initially thought that maybe some of the libraries weren't copied over since the nix expression is a little pickier than just cp *.so $out/lib but upon fixing that nothing change really. Usually knowing when to apply patchelf is quite clear as software will let you know if a library is missing so throwing ldd against it generally gives some pretty good insight.
+  5 packages built successfully:
 
-
-Though if you'd like sharing this information, would you mind telling me how  you found out? Was it just intuition or did you use some sort of tool to debug it to come to the conclusion that this may be the issue. As i couldn't really get hold of logs making any sense when I tried it. This would be quite interesting to me as I most likely will get to fix more dyalog stuff in the future.
+- pdm
+- python311Packages.githubkit
+- python311Packages.hishel
+- python312Packages.githubkit
+- python312Packages.hishel

@@ -1,27 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protege: init at 5.6.4
-Date: Sun, 02 Jun 2024 13:11:07 +0000
-Message-ID: <316647.rc1623412306@nixpkgs.nixlore.dev>
-In-Reply-To: <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
-References: <316647@nixpkgs.nixlore.dev> <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] centrifugo: 5.3.2 -> 5.4.0
+Date: Sun, 02 Jun 2024 13:11:26 +0000
+Message-ID: <316659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1623412306
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316659
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +      runHook postInstall
-> +    '';
-> +  };
-> +in
-> +stdenvNoCC.mkDerivation rec {
-> +  inherit pname version;
-> +
-> +  buildInputs = [ protege-build ];
+Bot-based backport to `release-24.05`, triggered by a label in #316458.
 
-This is a bit weird, perhaps it'd be possible to combine the `installPhase` of this derivation to the `installPhase` of this one?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316659
+base-commit: 71f2ba7e9abbba058efe1a264186308ac16a7223

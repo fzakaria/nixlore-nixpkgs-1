@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pulumi-aws: 6.37.0 -> 6.38.0
-Date: Sun, 02 Jun 2024 12:26:22 +0000
-Message-ID: <315074.merged.1717331182@nixpkgs.nixlore.dev>
-In-Reply-To: <315074@nixpkgs.nixlore.dev>
-References: <315074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitDaemon: add package option
+Date: Sun, 02 Jun 2024 15:08:08 +0000
+Message-ID: <315112.r2092384784@nixpkgs.nixlore.dev>
+In-Reply-To: <315112@nixpkgs.nixlore.dev>
+References: <315112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315074
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315112#pullrequestreview-2092384784
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa9d2463c331010d9f431dc11465ebc997a09db5.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

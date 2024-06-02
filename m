@@ -1,27 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "x3lfyn" <x3lfyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.soundcard init at 0.4.3
-Date: Sun, 02 Jun 2024 21:44:27 +0000
-Message-ID: <313995.rc1623657590@nixpkgs.nixlore.dev>
-In-Reply-To: <313995.rc1623657220@nixpkgs.nixlore.dev>
-References: <313995@nixpkgs.nixlore.dev> <313995.rc1623657220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: add baseline release
+Date: Sun, 02 Jun 2024 22:44:30 +0000
+Message-ID: <313760.c2144045225@nixpkgs.nixlore.dev>
+In-Reply-To: <313760@nixpkgs.nixlore.dev>
+References: <313760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313995#discussion_r1623657590
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313760#issuecomment-2144045225
+X-GitHub-Login: x3lfyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/soundcard/default.nix b/pkgs/development/python-modules/soundcard/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  pname = "SoundCard";
-> +  version = "0.4.3";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-QQg1UUuhCAmAPLmIfUJw85K1nq82WRW7lFFq8/ix0Dc=";
-> +  };
-
-Though it might also be better to use `fetchFromGitHub` instead of `fetchPypi` since `fetchFromGitHub` is a more easily inspectable source.
+so i moved `bun` package to `pkgs/by-name/bu/bun/package.nix`. baseline is now passtru of `bun` with `bunBaseline = pkgs.bun.passthru.baseline` in `all-packages.nix`. all that satifsfies check-by-name. if just move `bunBaseline` to `pkgs/by-name/bu/bunBaseline/package.nix`, check-by-name fails with message: 
+```
+pkgs/by-name/bu/bunBaseline: File package.nix at line 4 contains the path expression "../../../development/web/bun/bun.nix" which may point outside the directory of that package.
+This PR introduces the problems listed above. Please fix them before merging, otherwise the base branch would break.
+```

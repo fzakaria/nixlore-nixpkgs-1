@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pydal: 20240428.2 -> 20240601.3
-Date: Sun, 02 Jun 2024 23:13:48 +0000
-Message-ID: <316762.patch.ea3e192be605@nixpkgs.nixlore.dev>
-In-Reply-To: <316762@nixpkgs.nixlore.dev>
-References: <316762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.py-slvs: init at 1.0.6
+Date: Sun, 02 Jun 2024 23:18:01 +0000
+Message-ID: <316751.rc1623669687@nixpkgs.nixlore.dev>
+In-Reply-To: <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
+References: <316751@nixpkgs.nixlore.dev> <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316762/commits/ea3e192be60561c1d0b064828823021032e6bca1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316751#discussion_r1623669687
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/py-slvs/default.nix b/pkgs/development/python-modules/py-slvs/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  pyproject = true;
+> +
+> +  nativeBuildInputs = with pkgs; [
+> +    swig
+> +  ];
+> +
+> +  propagatedBuildInputs = with python3Packages; [
 
-diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
-index 58c47c79f5b2..e425d21f52e0 100644
---- a/pkgs/development/python-modules/pydal/default.nix
-+++ b/pkgs/development/python-modules/pydal/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pydal";
--  version = "20240428.2";
-+  version = "20240601.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Iz4PXbNKqwud9TYBFGlZYMYtq/QG9rzKn80gVWi8we8=";
-+    hash = "sha256-t7Sl81YpdQZk4Q2ERz6jiJsD3ERmC8QVlr0d/RrNmhU=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+I'd recommend changing over from `propagatedBuildInputs` to the new naming for build-time python dependencies: `build-system`.
+
+If you're wondering: this naming is taken directly from `pyproject.toml`, which also uses `build-system`
+
+```suggestion
+  build-system = [
+```

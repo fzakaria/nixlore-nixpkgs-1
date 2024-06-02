@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.weasyprint: 61.2 -> 62.1, tinycss2: 1.2.1 -> 1.3.0, pydyf: 0.9.0 -> 0.10.0
-Date: Sun, 02 Jun 2024 16:50:51 +0000
-Message-ID: <313362.merged.1717347051@nixpkgs.nixlore.dev>
-In-Reply-To: <313362@nixpkgs.nixlore.dev>
-References: <313362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2024-04-17 -> 1.21.1-unstable-2024-05-31
+Date: Sun, 02 Jun 2024 17:45:22 +0000
+Message-ID: <313346.merged.1717350322@nixpkgs.nixlore.dev>
+In-Reply-To: <313346@nixpkgs.nixlore.dev>
+References: <313346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313362
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313346
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 814ce46d94d7bb171ec171539521767971dbb0ea.
+Merged into master as 8fd753c25165f780b5dc94ead9a741e90980e387.

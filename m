@@ -1,98 +1,49 @@
-From: "Alex Davies" <traverse.da@gmail.com>
+From: "mimvoid" <mimvoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.py-slvs: init at 1.0.6
-Date: Sun, 02 Jun 2024 22:38:10 +0000
-Message-ID: <316751.patch.c73d78095895@nixpkgs.nixlore.dev>
-In-Reply-To: <316751@nixpkgs.nixlore.dev>
-References: <316751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] catppuccin-grub: init at 1.0.0
+Date: Sun, 02 Jun 2024 22:38:15 +0000
+Message-ID: <316752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316751/commits/c73d7809589538ee3dcb1124d47782e62408efb0
-X-GitHub-Login: traverseda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316752
+X-GitHub-Login: mimvoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot a typo
+## Description of changes
 
-Apply suggestions from code review
+Adds `catppuccin-grub` themes from https://github.com/catppuccin/grub into nixpkgs, since there are already packages for a few other GRUB themes and many other Catppuccin theme ports.
 
-Co-authored-by: Toma <62384384+TomaSajt@users.noreply.github.com>
+## Things done
 
-Explicit imports
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Process feedback from eclairevoyant
 ---
- .../python-modules/py-slvs/default.nix        | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-slvs/default.nix
 
-diff --git a/pkgs/development/python-modules/py-slvs/default.nix b/pkgs/development/python-modules/py-slvs/default.nix
-new file mode 100644
-index 000000000000..775de5a238bd
---- /dev/null
-+++ b/pkgs/development/python-modules/py-slvs/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  swig,
-+  cmake,
-+  ninja,
-+  setuptools,
-+  scikit-build,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "py-slvs";
-+  version = "1.0.6";
-+
-+  src = fetchPypi {
-+    pname = "py_slvs";
-+    inherit version;
-+    sha256 = "sha256-U6T/aXy0JTC1ptL5oBmch0ytSPmIkRA8XOi31NpArnI=";
-+  };
-+
-+  pyproject = true;
-+
-+  nativeBuildInputs = [
-+    swig
-+  ];
-+
-+  build-system = [
-+    cmake
-+    ninja
-+    setuptools
-+    scikit-build
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  pythonImportsCheck = [
-+    "py_slvs"
-+  ];
-+
-+  meta = {
-+    description = "Python binding of SOLVESPACE geometry constraint solver";
-+    homepage = "https://github.com/realthunder/slvs_py";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      traverseda
-+    ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3f728c1f7515..4a709b080550 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14076,6 +14076,8 @@ self: super: with self; {
- 
-   slugid = callPackage ../development/python-modules/slugid { };
- 
-+  py-slvs = callPackage ../development/python-modules/py-slvs { };
-+
-   sly = callPackage ../development/python-modules/sly { };
- 
-   smart-meter-texas = callPackage ../development/python-modules/smart-meter-texas { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316752
+base-commit: fdbd20d8f69af6d995d29d2cbcac9e2c9bda34bd

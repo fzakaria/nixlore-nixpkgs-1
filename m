@@ -1,18 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: add new implementation
-Date: Sun, 02 Jun 2024 02:52:02 +0000
-Message-ID: <308801.c2143675876@nixpkgs.nixlore.dev>
-In-Reply-To: <308801@nixpkgs.nixlore.dev>
-References: <308801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.evaluate: 0.4.1 -> 0.4.2
+Date: Sun, 02 Jun 2024 10:11:14 +0000
+Message-ID: <309020.merged.1717323074@nixpkgs.nixlore.dev>
+In-Reply-To: <309020@nixpkgs.nixlore.dev>
+References: <309020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308801#issuecomment-2143675876
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309020
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now just [`install-grub.pl`](https://github.com/NixOS/nixpkgs/blob/b1eff03c35aa7c90ab3a4d9f6ef297dae5fba37b/nixos/modules/system/boot/loader/grub/install-grub.pl) has to go!
-
-Well, I just made a WIP port of `install-grub.pl` (also in Rust) in one (very productive) Saturday: https://github.com/pluiedev/install-grub
-I'll try to figure out if I can get some inputs to test this script with tomorrow, which could be a bit challenging since I don't use GRUB myself ;)
+Merged into master as 21008834ed1708bc7b2b112afbe56644f6432619.

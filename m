@@ -1,29 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.customtkinter: init at 5.2.2
-Date: Sun, 02 Jun 2024 21:34:45 +0000
-Message-ID: <306344.rc1623656404@nixpkgs.nixlore.dev>
-In-Reply-To: <306344.rc1592442957@nixpkgs.nixlore.dev>
-References: <306344@nixpkgs.nixlore.dev> <306344.rc1592442957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.27 -> 1.8.28
+Date: Sun, 02 Jun 2024 21:38:48 +0000
+Message-ID: <306255.rc1623656809@nixpkgs.nixlore.dev>
+In-Reply-To: <306255.rc1590213425@nixpkgs.nixlore.dev>
+References: <306255@nixpkgs.nixlore.dev> <306255.rc1590213425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306344#discussion_r1623656404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306255#discussion_r1623656809
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/customtkinter/default.nix b/pkgs/development/python-modules/customtkinter/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    hash = "sha256-/Y2zuvqWHJgu5gMNuoC0wuJYWGMHVrUTmG2xkRPY0gc=";
-> +  };
-> +
-> +  nativeBuildInputs = [ setuptools wheel ];
-> +  buildInputs = [ tkinter ];
-> +  propagatedBuildInputs = [ darkdetect ];
-> +
-> +  doCheck = false;
+> diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
+> @@ -11,8 +11,8 @@ stdenv.mkDerivation {
+>      # The tdlib authors do not set tags for minor versions, but
 
-that's just not true https://github.com/TomSchimansky/CustomTkinter/tree/master/test
-
-They are likely just not uploaded to pypi and we need to fetch from github to get them
+You basically need to find the commit with the version bump and that is the version.

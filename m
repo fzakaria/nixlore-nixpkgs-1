@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] goaccess: 1.9.2 -> 1.9.3
-Date: Sun, 02 Jun 2024 21:13:22 +0000
-Message-ID: <316614.merged.1717362802@nixpkgs.nixlore.dev>
-In-Reply-To: <316614@nixpkgs.nixlore.dev>
-References: <316614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor-suite: 24.5.2 -> 24.5.3
+Date: Sun, 02 Jun 2024 21:13:45 +0000
+Message-ID: <316605.merged.1717362825@nixpkgs.nixlore.dev>
+In-Reply-To: <316605@nixpkgs.nixlore.dev>
+References: <316605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316605
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 4e08cafd686c7b2a191a82e593762c3a095f88eb.
+Merged into master as 932e82150e95cec5419b1e7180f4f381f09c2f67.

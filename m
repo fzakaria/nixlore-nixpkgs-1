@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] microcodeIntel: 20240514 -> 20240531
-Date: Sun, 02 Jun 2024 15:50:17 +0000
-Message-ID: <316682.merged.1717343417@nixpkgs.nixlore.dev>
-In-Reply-To: <316682@nixpkgs.nixlore.dev>
-References: <316682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: update the download url
+Date: Sun, 02 Jun 2024 15:50:50 +0000
+Message-ID: <316693.c2143909309@nixpkgs.nixlore.dev>
+In-Reply-To: <316693@nixpkgs.nixlore.dev>
+References: <316693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316682
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316693#issuecomment-2143909309
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 2fd9defcd3512cf6b6cb814a2520d507e8d791cd.
+I initially considered that URL, but I don't know if there is a guarantee that each version of the extension won't change.
+
+edit: never mind the above. You're right, I should have just used that url.

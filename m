@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Session hangs when logging in too fast after boot
-Date: Sun, 02 Jun 2024 02:54:04 +0000
-Message-ID: <312772.c2143676215@nixpkgs.nixlore.dev>
-In-Reply-To: <312772@nixpkgs.nixlore.dev>
-References: <312772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crossplane-cli: 1.15.2 -> 1.16.0
+Date: Sun, 02 Jun 2024 13:30:17 +0000
+Message-ID: <312831.merged.1717335017@nixpkgs.nixlore.dev>
+In-Reply-To: <312831@nixpkgs.nixlore.dev>
+References: <312831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312772#issuecomment-2143676215
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312831
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this also happens to me, after updating to 24.05 autoLogin doesn't work anymore and gdm behaves very weird, glitching all over the place
+Merged into master as aac04715dcffbef680e85f3ce30b607676af8717.

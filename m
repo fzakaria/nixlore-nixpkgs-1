@@ -1,27 +1,15 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc/interoperability: new chapter and section on CycloneDX
-Date: Sun, 02 Jun 2024 09:06:27 +0000
-Message-ID: <316626.rc1623361971@nixpkgs.nixlore.dev>
-In-Reply-To: <316626.r2092247262@nixpkgs.nixlore.dev>
-References: <316626@nixpkgs.nixlore.dev> <316626.r2092247262@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 09:07:45 +0000
+Message-ID: <316626.r2092247262@nixpkgs.nixlore.dev>
+In-Reply-To: <316626@nixpkgs.nixlore.dev>
+References: <316626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316626#discussion_r1623361971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316626#pullrequestreview-2092247262
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/interoperability/cycloneds.md b/doc/interoperability/cycloneds.md
-> @@ -0,0 +1,77 @@
-> [...]
-> +| `nix:fod:name`   | Derivation name, present when method is `"fetchzip"` |
-> +| `nix:fod:ref`    | Git ref, present when method is `"fetchgit"` |
-> +| `nix:fod:rev`    | Git rev, present when method is `"fetchgit"` |
-> +| `nix:fod:sha256` | FOD hash |
-> +| `nix:fod:url`    | URL to fetch |
-> +
-> +
-> +`nix:fod` properties may be extracted and evaluated to a derivation using code similar to the following:
-
-Does such a function exist already?
+Approved documentation-wise. The writing is very clear, great work. Since this is likely to be read by complete Nix beginners but touches a rather advanced topic, please generously add links to definitions of terms

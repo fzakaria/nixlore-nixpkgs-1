@@ -1,54 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_081/100]_gnome.gnome-shell:_46.1_=E2=86=92_46.2?=
-Date: Sun, 02 Jun 2024 01:28:55 +0000
-Message-ID: <316551.patch.19c420aae89d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_082/100]_vte:_0.76.1_=E2=86=92_0.76.2?=
+Date: Sun, 02 Jun 2024 01:28:56 +0000
+Message-ID: <316551.patch.14f4653027ca@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/19c420aae89d4cc834df663eb65f57ff31b4cd08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/14f4653027cab8cc034306c4d79348a5dc363c59
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/46.1...46.2
-(cherry picked from commit 1cf80c71d4c6c2a2a0d59e200ffca9baec9ddba5)
+https://gitlab.gnome.org/GNOME/vte/-/compare/0.76.1...0.76.2
+(cherry picked from commit c989059161765aa4b9fe298a9b12696d08e93047)
 ---
- pkgs/desktops/gnome/core/gnome-shell/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/vte/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-index 7b94533f7b60..3f91cddc2052 100644
---- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-@@ -66,13 +66,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell";
--  version = "46.1";
-+  version = "46.2";
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+index 89af6e847a88..1d93b6e6adec 100644
+--- a/pkgs/development/libraries/vte/default.nix
++++ b/pkgs/development/libraries/vte/default.nix
+@@ -32,14 +32,14 @@
  
-   outputs = [ "out" "devdoc" ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vte";
+-  version = "0.76.1";
++  version = "0.76.2";
+ 
+   outputs = [ "out" "dev" ]
+     ++ lib.optional (gtkVersion != null) "devdoc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ZPmZhEwQHmO/KU1FsTjeVjGa0vMmKCchqtD6hgZTs2k=";
-+    hash = "sha256-a1hxAcBL+zZKsJzTi12T6+60JUdUyAfPcS+8juP94jg=";
+     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-CE6D73ZXdCaaSynfl8oi7cNDuaHYFDPTALjLLQh6HsI=";
++    hash = "sha256-49xggtW9cPiq+qrSzfyvflHaa6AKkZsR3axu+gnHKEc=";
    };
  
    patches = [
-@@ -102,13 +102,6 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://src.fedoraproject.org/rpms/gnome-shell/raw/dcd112d9708954187e7490564c2229d82ba5326f/f/0001-gdm-Work-around-failing-fingerprint-auth.patch";
-       hash = "sha256-mgXty5HhiwUO1UV3/eDgWtauQKM0cRFQ0U7uocST25s=";
-     })
--
--    # screencast: Correct expected bus name for streams
--    # https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/3303
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/50a011a19dcc6997ea6173c07bb80b2d9888d363.patch";
--      hash = "sha256-ccEpdWgDxwnj7ouzFekpoln5Y2PtgRikWetwK+0U9Fg=";
--    })
-   ];
- 
-   nativeBuildInputs = [

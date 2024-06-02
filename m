@@ -1,27 +1,15 @@
 From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/stargazer: module bug fix and hardening
-Date: Sat, 01 Jun 2024 20:48:24 +0000
-Message-ID: <294795.rc1623279976@nixpkgs.nixlore.dev>
-In-Reply-To: <294795.rc1623266935@nixpkgs.nixlore.dev>
-References: <294795@nixpkgs.nixlore.dev> <294795.rc1623266935@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 00:25:44 +0000
+Message-ID: <294795.c2143644116@nixpkgs.nixlore.dev>
+In-Reply-To: <294795@nixpkgs.nixlore.dev>
+References: <294795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294795#discussion_r1623279976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294795#issuecomment-2143644116
 X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-servers/stargazer.nix b/nixos/tests/web-servers/stargazer.nix
-> @@ -112,16 +112,43 @@ in
-> [...]
->    testScript = { nodes, ... }: ''
->      geminiserver.wait_for_unit("scgi_server")
->      geminiserver.wait_for_open_port(1099)
->      geminiserver.wait_for_unit("stargazer")
-> -    geminiserver.wait_for_open_port(1965)
-> +    geminiserver.wait_for_unit("stargazer")
-> +    cgiTestServer.wait_for_open_port(1965)
-> +    cgiTestServer.wait_for_open_port(1965)
-
-That's an error. Will fix.
+Anyone know why that CI job is failing?

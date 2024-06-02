@@ -1,22 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Sun, 02 Jun 2024 20:05:42 +0000
-Message-ID: <294504.c2144005272@nixpkgs.nixlore.dev>
-In-Reply-To: <294504@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: takes `passthru` and enhance overriding
+Date: Sun, 02 Jun 2024 21:08:33 +0000
+Message-ID: <294329.rc1623653068@nixpkgs.nixlore.dev>
+In-Reply-To: <294329.rc1623603514@nixpkgs.nixlore.dev>
+References: <294329@nixpkgs.nixlore.dev> <294329.rc1623603514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2144005272
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294329#discussion_r1623653068
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, meanwhile I was able to confirm that:
-- This branch as-is, does not build successfully - LTO on darwin is still broken.
-- Rebased on #307880 (`wolfgangwalther/nixpkgs/ld64-postgresql-outputs`) does work fine for `postgresql`. I also tested all versions from 12 to 16.
-- I was not able to confirm for `postgresql_jit`, yet. This rebuilds the world and takes forever. `llvm` as @dbaynard mentioned above. I suspect it will work, though.
+> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+> @@ -17,6 +18,9 @@ let
+>      else builtins.unsafeGetAttrPos "rev" args
+>    );
+>    baseUrl = "https://${githubBase}/${owner}/${repo}";
+> +  newPassthru = passthru // {
+> +    inherit rev owner repo;
+> +  };
 
-I had to add another patch in 87a9ade652be367c58fecacd366be396202104c7. However that patch applies cleanly on all versions from 12 to 17 and, while changing a few lines, is not really invasive. It just allows LTO on darwin to strip the unused paths to avoid cyclic dependencies.
-
-We will have to wait for #307880 before we can continue here.
+I didn't mean the inherit, that doesn't matter, I mean if we should overwrite a potential passed in rev/owner/repo or not.

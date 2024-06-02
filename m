@@ -1,23 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: add bash shell completion
-Date: Sun, 02 Jun 2024 15:55:30 +0000
-Message-ID: <316691.rc1623498324@nixpkgs.nixlore.dev>
-In-Reply-To: <316691.patch.f8d01a8da313@nixpkgs.nixlore.dev>
-References: <316691@nixpkgs.nixlore.dev> <316691.patch.f8d01a8da313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/hardware/printers: fix `ppdOptions` of ensured printers
+Date: Sun, 02 Jun 2024 15:59:50 +0000
+Message-ID: <316696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316691#discussion_r1623498324
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316696
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -145,6 +146,11 @@ let
->      postInstall = ''
->        HOST_PATH=$out/bin patchShebangs --host $out
->  
-> +      ${lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
-> +        $out/bin/node --completion-bash > node.bash
+Bot-based backport to `release-24.05`, triggered by a label in #312261.
 
-How about reusing `meta.mainProgram` in here ?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316696
+base-commit: 2fd9defcd3512cf6b6cb814a2520d507e8d791cd

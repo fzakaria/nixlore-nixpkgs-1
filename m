@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planify: 4.7.4 -> 4.8
-Date: Sun, 02 Jun 2024 09:40:59 +0000
-Message-ID: <316445.merged.1717321259@nixpkgs.nixlore.dev>
-In-Reply-To: <316445@nixpkgs.nixlore.dev>
-References: <316445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-x: 1.0 -> 1.1
+Date: Sun, 02 Jun 2024 09:48:10 +0000
+Message-ID: <316548.merged.1717321690@nixpkgs.nixlore.dev>
+In-Reply-To: <316548@nixpkgs.nixlore.dev>
+References: <316548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316445
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316548
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddff6e2c2028b57fd6d0912360ce6c338589f5c4.
+Merged into master as ac314c2c5c82685447deec12be65daac77503466.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.eccodes: 2.34.1 -> 2.35.0
-Date: Sat, 01 Jun 2024 23:18:38 +0000
-Message-ID: <308165.merged.1717283918@nixpkgs.nixlore.dev>
-In-Reply-To: <308165@nixpkgs.nixlore.dev>
-References: <308165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud-notify_push: 0.6.11 -> 0.6.12
+Date: Sun, 02 Jun 2024 02:42:39 +0000
+Message-ID: <308147.r2092202561@nixpkgs.nixlore.dev>
+In-Reply-To: <308147@nixpkgs.nixlore.dev>
+References: <308147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308165
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308147#pullrequestreview-2092202561
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2197b6b06aa3fe99af97f9cde1b6a3d7f254a75a.
+`nextcloudPackages.apps.notify_push` needs to be updated and the two existing commits should be squashed

@@ -1,17 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: init at 0.4.1
-Date: Sat, 01 Jun 2024 13:52:52 +0000
-Message-ID: <270372.r2092116641@nixpkgs.nixlore.dev>
-In-Reply-To: <270372@nixpkgs.nixlore.dev>
-References: <270372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby-modules: improve cross-compilation support
+Date: Sun, 02 Jun 2024 20:58:56 +0000
+Message-ID: <270242.r2092605791@nixpkgs.nixlore.dev>
+In-Reply-To: <270242@nixpkgs.nixlore.dev>
+References: <270242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#pullrequestreview-2092116641
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270242#pullrequestreview-2092605791
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

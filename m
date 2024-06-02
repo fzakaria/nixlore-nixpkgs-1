@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-js-debug: init at 1.90.0
-Date: Sun, 02 Jun 2024 17:43:59 +0000
-Message-ID: <305824.rc1623616713@nixpkgs.nixlore.dev>
-In-Reply-To: <305824.patch.2bd7c2787428@nixpkgs.nixlore.dev>
-References: <305824@nixpkgs.nixlore.dev> <305824.patch.2bd7c2787428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20231221 -> 20240425
+Date: Sun, 02 Jun 2024 21:47:09 +0000
+Message-ID: <305817.rc1623657958@nixpkgs.nixlore.dev>
+In-Reply-To: <305817.patch.bc72d82bbdc4@nixpkgs.nixlore.dev>
+References: <305817@nixpkgs.nixlore.dev> <305817.patch.bc72d82bbdc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305824#discussion_r1623616713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305817#discussion_r1623657958
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vs/vscode-js-debug/package.nix b/pkgs/by-name/vs/vscode-js-debug/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +        echo "The output was:" >&2
-> +        echo "$output" >&2
-> +        exit 1
-> +      fi
-> +    else
-> +      echo "js-debug returned a non-zero exit code." >&2
-> +      echo "$output" >&2
-> +      exit 1
+> diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+> @@ -5,15 +5,15 @@
+>  , withContrib ? true
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> -  version = "20231221";
+> +stdenv.mkDerivation (finalAttrs: {
+> +  version = "20240425";
+>    pname = "neomutt";
 
-I am like 50% sure that this already gets printed in the build log
+```suggestion
+  pname = "neomutt";
+  version = "20240425";
+```

@@ -1,31 +1,31 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/adguardhome: fix typo
-Date: Sun, 02 Jun 2024 19:02:25 +0000
-Message-ID: <316722.patch.ea63e59edc22@nixpkgs.nixlore.dev>
-In-Reply-To: <316722@nixpkgs.nixlore.dev>
-References: <316722@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run does not work on recent app images
+Date: Sun, 02 Jun 2024 19:07:46 +0000
+Message-ID: <316579.c2143989555@nixpkgs.nixlore.dev>
+In-Reply-To: <316579@nixpkgs.nixlore.dev>
+References: <316579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316722/commits/ea63e59edc22b42f965fec9d42e77a27e7a52782
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316579#issuecomment-2143989555
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/adguardhome.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Something is off with that appimage file and the magic header is missing:
 
-diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-index df9927351edc..32a0abaaf8b8 100644
---- a/nixos/modules/services/networking/adguardhome.nix
-+++ b/nixos/modules/services/networking/adguardhome.nix
-@@ -140,7 +140,7 @@ in {
-       {
-         assertion = cfg.settings != null
-           -> !(hasAttrByPath [ "bind_port" ] cfg.settings);
--        message = "AdGuard option `settings.bind_host' has been superseded by `services.adguardhome.port'";
-+        message = "AdGuard option `settings.bind_port' has been superseded by `services.adguardhome.port'";
-       }
-       {
-         assertion = settings != null -> cfg.mutableSettings
+```
+ ▶ LC_ALL=C readelf -h ~/icestudio-0.11-linux64.AppImage
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+```
+
+compared to a working app image file
+
+```
+ ▶ LC_ALL=C readelf -h Bitwarden-Connector-2024.3.2-x86_64.AppImage
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 41 49 02 00 00 00 00 00
+```
+
+Closing as this is an upstream issue #750

@@ -1,15 +1,16 @@
-From: "useranon350" <useranon350@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Arcan updates
-Date: Sat, 01 Jun 2024 21:29:54 +0000
-Message-ID: <310831.c2143596131@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 02:18:14 +0000
+Message-ID: <310831.c2143669936@nixpkgs.nixlore.dev>
 In-Reply-To: <310831@nixpkgs.nixlore.dev>
 References: <310831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2143596131
-X-GitHub-Login: useranon350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310831#issuecomment-2143669936
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am curious why this is still using the upstream Tracy and not the forked one currently referenced in the arcan clone.sh. Is the clone.sh out of date?
+TBH i did not notice it is now using an in-house copy.
+Tomorrow I will fix this.

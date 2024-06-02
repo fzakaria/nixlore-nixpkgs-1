@@ -1,31 +1,35 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.systems.riscv-multiplatform: set linux-kernel.preferBuiltin
-Date: Sun, 02 Jun 2024 19:34:54 +0000
-Message-ID: <316724.patch.a9116cef2b10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.systems.riscv-multiplatform: drop linux-kernel.extraConfig
+Date: Sun, 02 Jun 2024 19:34:55 +0000
+Message-ID: <316724.patch.50a6be5f8b0d@nixpkgs.nixlore.dev>
 In-Reply-To: <316724@nixpkgs.nixlore.dev>
 References: <316724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316724/commits/a9116cef2b1027d25389951333e847ef6d842ea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316724/commits/50a6be5f8b0d316f44d9a10282cc10be1d6fa977
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like aarch64, riscv platforms require many drivers to be builtin to boot.
+SERIAL_OF_PLATFORM has been y in riscv defconfig since 2018
+
+Reference: https://github.com/torvalds/linux/commit/33c57c0d3c67f51f491a9d27108f7e97adc03d96
 ---
- lib/systems/platforms.nix | 1 +
- 1 file changed, 1 insertion(+)
+ lib/systems/platforms.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index d2e8f77bec03..c8951534ae90 100644
+index c8951534ae90..403ffc028f0b 100644
 --- a/lib/systems/platforms.nix
 +++ b/lib/systems/platforms.nix
-@@ -535,6 +535,7 @@ rec {
-       name = "riscv-multiplatform";
-       target = "Image";
-       autoModules = true;
-+      preferBuiltin = true;
+@@ -538,9 +538,6 @@ rec {
+       preferBuiltin = true;
        baseConfig = "defconfig";
        DTB = true;
-       extraConfig = ''
+-      extraConfig = ''
+-        SERIAL_OF_PLATFORM y
+-      '';
+     };
+   };
+ 

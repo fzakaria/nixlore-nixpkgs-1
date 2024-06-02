@@ -1,44 +1,36 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "Maxwell Henderson" <mxwhenderson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] hardware/nvidia-container-toolkit: mount `nvidia-driver/share`
-Date: Sun, 02 Jun 2024 01:29:04 +0000
-Message-ID: <316551.patch.5a4bc7ddebf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] maintainers: add maxstrid
+Date: Sun, 02 Jun 2024 01:29:05 +0000
+Message-ID: <316551.patch.f3271228e11a@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/5a4bc7ddebf7a8561556f914bd9273a2a3eace19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/f3271228e11af894949ee062af11dcd731886ce6
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 79c79671a7f16915cdf1585839e2abf16ff5e143)
+(cherry picked from commit 79a678c2f581169b1367766419fdbefd47ed0e47)
 ---
- .../hardware/nvidia-container-toolkit/default.nix         | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-index 6c6bc667e649..bd12667a5647 100644
---- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-+++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-@@ -69,14 +69,18 @@
-     virtualisation.docker.daemon.settings = lib.mkIf
-       (config.hardware.nvidia-container-toolkit.enable &&
-        (lib.versionAtLeast config.virtualisation.docker.package.version "25")) {
--      features.cdi = true;
--    };
-+         features.cdi = true;
-+       };
- 
-     hardware.nvidia-container-toolkit.mounts = let
-       nvidia-driver = config.hardware.nvidia.package;
-     in (lib.mkMerge [
-       [{ hostPath = pkgs.addDriverRunpath.driverLink;
-          containerPath = pkgs.addDriverRunpath.driverLink; }
-+       { hostPath = "${lib.getLib nvidia-driver}/etc";
-+         containerPath = "${lib.getLib nvidia-driver}/etc"; }
-+       { hostPath = "${lib.getLib nvidia-driver}/share";
-+         containerPath = "${lib.getLib nvidia-driver}/share"; }
-        { hostPath = "${lib.getLib pkgs.glibc}/lib";
-          containerPath = "${lib.getLib pkgs.glibc}/lib"; }
-        { hostPath = "${lib.getLib pkgs.glibc}/lib64";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e940757f28ff..7c4480cbaccf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12872,6 +12872,12 @@
+       fingerprint = "1DE4 424D BF77 1192 5DC4  CF5E 9AED 8814 81D8 444E";
+     }];
+   };
++  maxstrid = {
++    email = "mxwhenderson@gmail.com";
++    github = "maxstrid";
++    githubId = 115441224;
++    name = "Maxwell Henderson";
++  };
+   maxux = {
+     email = "root@maxux.net";
+     github = "maxux";

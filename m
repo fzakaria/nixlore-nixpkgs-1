@@ -1,17 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: 7.10.0-beta.1 -> 7.12.0-beta.2
-Date: Sun, 02 Jun 2024 17:24:28 +0000
-Message-ID: <316627.r2092526449@nixpkgs.nixlore.dev>
-In-Reply-To: <316627@nixpkgs.nixlore.dev>
-References: <316627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] agate: 3.3.4 -> 3.3.7
+Date: Sun, 02 Jun 2024 17:25:31 +0000
+Message-ID: <316703.r2092526686@nixpkgs.nixlore.dev>
+In-Reply-To: <316703@nixpkgs.nixlore.dev>
+References: <316703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316627#pullrequestreview-2092526449
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316703#pullrequestreview-2092526686
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Minor update, LGTM for stable
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

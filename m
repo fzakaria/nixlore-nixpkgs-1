@@ -1,59 +1,36 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "skissue" <skissue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] EmptyEpsilon: define GLM_ENABLE_EXPERIMENTAL
-Date: Sun, 02 Jun 2024 02:40:33 +0000
-Message-ID: <316573.patch.0849efa1312d@nixpkgs.nixlore.dev>
-In-Reply-To: <316573@nixpkgs.nixlore.dev>
-References: <316573@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_emacsPackages.el-easydraw_1.1.0_=E2=86=92_1.2.0?=
+Date: Sun, 02 Jun 2024 02:40:59 +0000
+Message-ID: <316574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316573/commits/0849efa1312dcae9317a22dff714674a5d44d473
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316574
+X-GitHub-Login: skissue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/games/empty-epsilon/default.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+- Package name: emacsPackages.el-easydraw
+- Latest released version: [1.2.0](https://github.com/misohena/el-easydraw/releases/tag/v1.2.0)
 
-diff --git a/pkgs/games/empty-epsilon/default.nix b/pkgs/games/empty-epsilon/default.nix
-index 657607031295..542e920b78fc 100644
---- a/pkgs/games/empty-epsilon/default.nix
-+++ b/pkgs/games/empty-epsilon/default.nix
-@@ -33,7 +33,8 @@ let
-     buildInputs = [ sfml libX11 glm SDL2 ];
- 
-     cmakeFlags = [
--      "-DFETCHCONTENT_SOURCE_DIR_BASIS=${basis-universal}"
-+      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_BASIS" "${basis-universal}")
-+      (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DGLM_ENABLE_EXPERIMENTAL")
-     ];
- 
-     meta = with lib; {
-@@ -63,15 +64,16 @@ stdenv.mkDerivation {
-   buildInputs = [ serious-proton sfml glew libX11 python3 glm SDL2 ninja ];
- 
-   cmakeFlags = [
--    "-DSERIOUS_PROTON_DIR=${serious-proton.src}"
--    "-DCPACK_PACKAGE_VERSION=${version.emptyepsilon}"
--    "-DCPACK_PACKAGE_VERSION_MAJOR=${major}"
--    "-DCPACK_PACKAGE_VERSION_MINOR=${minor}"
--    "-DCPACK_PACKAGE_VERSION_PATCH=${patch.emptyepsilon}"
--    "-DFETCHCONTENT_SOURCE_DIR_BASIS=${basis-universal}"
--    "-DFETCHCONTENT_SOURCE_DIR_MESHOPTIMIZER=${meshoptimizer.src}"
--    "-DCMAKE_AR=${stdenv.cc.cc}/bin/gcc-ar"
--    "-DCMAKE_RANLIB=${stdenv.cc.cc}/bin/gcc-ranlib"
-+    (lib.cmakeFeature "SERIOUS_PROTON_DIR" "${serious-proton.src}")
-+    (lib.cmakeFeature "CPACK_PACKAGE_VERSION" "${version.emptyepsilon}")
-+    (lib.cmakeFeature "CPACK_PACKAGE_VERSION_MAJOR" "${major}")
-+    (lib.cmakeFeature "CPACK_PACKAGE_VERSION_MINOR" "${minor}")
-+    (lib.cmakeFeature "CPACK_PACKAGE_VERSION_PATCH" "${patch.emptyepsilon}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_BASIS" "${basis-universal}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MESHOPTIMIZER" "${meshoptimizer.src}")
-+    (lib.cmakeFeature "CMAKE_AR" "${stdenv.cc.cc}/bin/gcc-ar")
-+    (lib.cmakeFeature "CMAKE_RANLIB" "${stdenv.cc.cc}/bin/gcc-ranlib")
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DGLM_ENABLE_EXPERIMENTAL")
-     "-G Ninja"
-   ];
- 
+- Current version on the unstable channel: 1.1.0
+- Current version on the stable/release channel: 1.1.0
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@brahyerr
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316574

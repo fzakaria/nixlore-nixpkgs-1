@@ -1,61 +1,119 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "afermg" <afermg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] sageWithDoc: add sphinx 7.3 update patch
-Date: Sun, 02 Jun 2024 01:28:26 +0000
-Message-ID: <316551.patch.79feebc8e0d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] vinegar: 1.7.3 -> 1.7.4; Add childwindow patch; pinned Wine to 9.2-staging (#315297)
+Date: Sun, 02 Jun 2024 01:28:27 +0000
+Message-ID: <316551.patch.d74975e8e246@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/79feebc8e0d827135f586eee488d16d5e26706db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/d74975e8e2467bcaa8b55c47097255530fbd53f3
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 544465ef9820c0a0569a675265a0bd05f899a158)
----
- pkgs/applications/science/math/sage/sage-src.nix | 11 +++++++++--
- pkgs/applications/science/math/sage/sagedoc.nix  |  4 ----
- 2 files changed, 9 insertions(+), 6 deletions(-)
+This PR adds the following:
 
-diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index b1c9c62a5748..de0c2e3b1e20 100644
---- a/pkgs/applications/science/math/sage/sage-src.nix
-+++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -61,12 +61,19 @@ stdenv.mkDerivation rec {
-       hash = "sha256-uCXchYx26DdxTjR1k2748KCEHPnekKS2fAM7SpyhNvM=";
-     })
- 
--    # https://github.com/sagemath/sage/pull/37763
-+    # https://github.com/sagemath/sage/pull/37763, landed in 10.4.beta2
-     (fetchpatch {
-       name = "scipy-fault-tolerance.patch";
--      url = "https://github.com/sagemath/sage/commit/547d502ed56f9fd44eb5d9b4ee0824746c60fef7.diff";
-+      url = "https://github.com/sagemath/sage/commit/551139c09f26a5da96b1187c3f0dd17b8d80ef84.diff";
-       hash = "sha256-PR4przrZ3ieHaW2nSY7l7VhNfrUupu9yCIrXpeyoAgg=";
-     })
+- Updates the hash and version for vinegar
+- Adds the childwindow patch (from the vinegar flatpak)
+- Ping the WINE version to 9.2-staging (this is the version of WINE vinegar ships with in their flatpak)
+
+and with this, the nix package will be the same functionally as the official Flatpak.
+
+(cherry picked from commit 03eddf9906401be18a9d37a0ff8215629a8c7ea0)
+
+Co-authored-by: Liquidovski <109692107+liquidovski@users.noreply.github.com>
+---
+ pkgs/by-name/vi/vinegar/package.nix | 64 ++++++++++++++++++++---------
+ 1 file changed, 45 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+index 19dd30209443..f77d8127367b 100644
+--- a/pkgs/by-name/vi/vinegar/package.nix
++++ b/pkgs/by-name/vi/vinegar/package.nix
+@@ -10,40 +10,66 @@
+ , vulkan-headers
+ , wine64Packages
+ , fetchpatch
++, fetchFromGitLab
++, fetchurl
++,
+ }:
+ let
+-  # wine-staging doesn't support overrideAttrs for now
++  stagingPatch = fetchFromGitLab {
++    sha256 = "sha256-VQ4j4PuXRoXbCUZ16snVO+jRvuKD4Rjn14R7bhwdAco=";
++    domain = "gitlab.winehq.org";
++    owner = "wine";
++    repo = "wine-staging";
++    rev = "v9.2";
++  };
 +
-+    # first two commits from https://github.com/sagemath/sage/pull/38100
-+    (fetchpatch {
-+      name = "sphinx-7.3-update.patch";
-+      url = "https://github.com/sagemath/sage/compare/10.4.beta7...d2932e142991b442a3eee5dc4f8949e3f7e6fe5c.patch";
-+      hash = "sha256-g6w0ImE0d2ocKnbGMQikcz9eI9r3/gESlA1NrQfGimk=";
-+    })
-   ];
+   wine = wine64Packages.staging.overrideDerivation (oldAttrs: {
+-    patches =
+-      (oldAttrs.patches or [])
++    prePatch = ''
++      patchShebangs tools
++      cp -r ${stagingPatch}/patches ${stagingPatch}/staging .
++      chmod +w patches
++      patchShebangs ./patches/gitapply.sh
++      python3 ./staging/patchinstall.py --destdir="$PWD" --all
++    '';
++    patches = (oldAttrs.patches or [ ])
+       ++ [
+-        # upstream issue: https://bugs.winehq.org/show_bug.cgi?id=55604
+-        # Here are the currently applied patches for Roblox to run under WINE:
+-        (fetchpatch {
+-          name = "vinegar-wine-segregrevert.patch";
+-          url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/e24cb9dfa996bcfeaa46504c0375660fe271148d/patches/wine/segregrevert.patch";
+-          hash = "sha256-+3Nld81nG3GufI4jAF6yrWfkJmsSCOku39rx0Hov29c=";
+-        })
+-        (fetchpatch {
+-          name = "vinegar-wine-mouselock.patch";
+-          url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/e24cb9dfa996bcfeaa46504c0375660fe271148d/patches/wine/mouselock.patch";
+-          hash = "sha256-0AGA4AQbxTL5BGVbm072moav7xVA3zpotYqM8pcEDa4=";
+-        })
+-      ];
++      (fetchurl {
++        name = "childwindow.patch";
++        hash = "sha256-u3mDvlbhQnfh2tUKb8jNJA0tTcLIaKVLfY8ktJmeRns=";
++        url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/9f43ce33a691afb50562d95adfc6719a3b58ddb7/patches/wine/childwindow.patch";
++      })
++      (fetchpatch {
++        name = "mouselock.patch";
++        hash = "sha256-0AGA4AQbxTL5BGVbm072moav7xVA3zpotYqM8pcEDa4=";
++        url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/9f43ce33a691afb50562d95adfc6719a3b58ddb7/patches/wine/mouselock.patch";
++      })
++      (fetchpatch {
++        name = "segregrevert.patch";
++        hash = "sha256-+3Nld81nG3GufI4jAF6yrWfkJmsSCOku39rx0Hov29c=";
++        url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/9f43ce33a691afb50562d95adfc6719a3b58ddb7/patches/wine/segregrevert.patch";
++      })
++    ];
++    src = fetchFromGitLab rec {
++      sha256 = "sha256-GlPH34dr9aHx7xvlcbtDMn/wrY//DP58ilXjhQXgihQ=";
++      domain = "gitlab.winehq.org";
++      owner = "wine";
++      repo = "wine";
++      rev = "wine-9.2";
++    };
+   });
+ in
+ buildGoModule rec {
+   pname = "vinegar";
+-  version = "1.7.3";
++  version = "1.7.4";
  
-   # Patches needed because of package updates. We could just pin the versions of
-diff --git a/pkgs/applications/science/math/sage/sagedoc.nix b/pkgs/applications/science/math/sage/sagedoc.nix
-index 5e2191486bf0..cbf593398ac4 100644
---- a/pkgs/applications/science/math/sage/sagedoc.nix
-+++ b/pkgs/applications/science/math/sage/sagedoc.nix
-@@ -24,10 +24,6 @@ stdenv.mkDerivation rec {
-     export HOME="$TMPDIR/sage_home"
-     mkdir -p "$HOME"
+   src = fetchFromGitHub {
+     owner = "vinegarhq";
+     repo = "vinegar";
+     rev = "v${version}";
+-    hash = "sha256-aKL+4jw/uMbbvLRCBHstCTrcQ1PTYSCwMNgXTvSvMeY=";
++    hash = "sha256-4tkcrUzW8la5WiDtGUvvsRzFqZM1gqnWWAzXc82hirM=";
+   };
  
--    # adapted from src/doc/Makefile (doc-src target), which tries to call Sage from PATH
--    mkdir -p $SAGE_DOC_SRC_OVERRIDE/en/reference/repl
--    ${sage-with-env}/bin/sage -advanced > $SAGE_DOC_SRC_OVERRIDE/en/reference/repl/options.txt
--
-     # needed to link them in the sage docs using intersphinx
-     export PPLPY_DOCS=${python3.pkgs.pplpy.doc}/share/doc/pplpy
+-  vendorHash = "sha256-OaMfWecOPQh6quXjYkZLyBDHZ9TINSA7Ue/Y0sz5ZYY=";
++  vendorHash = "sha256-pi9FjKYXH8cqTx2rTRCyT4+pOM5HnIKosEcmcpbuywQ=";
  
+   nativeBuildInputs = [ pkg-config makeBinaryWrapper ];
+   buildInputs = [ libGL libxkbcommon xorg.libX11 xorg.libXcursor xorg.libXfixes wayland vulkan-headers wine ];

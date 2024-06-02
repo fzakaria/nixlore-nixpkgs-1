@@ -1,23 +1,27 @@
-From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
-Date: Sun, 02 Jun 2024 06:04:30 +0000
-Message-ID: <302759.c2143712979@nixpkgs.nixlore.dev>
-In-Reply-To: <302759@nixpkgs.nixlore.dev>
-References: <302759@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 13:58:10 +0000
+Message-ID: <302759.rc1623426489@nixpkgs.nixlore.dev>
+In-Reply-To: <302759.rc1584703688@nixpkgs.nixlore.dev>
+References: <302759@nixpkgs.nixlore.dev> <302759.rc1584703688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#issuecomment-2143712979
-X-GitHub-Login: the-sun-will-rise-tomorrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#discussion_r1623426489
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you try `import { test } from "playwright/test";` instead?
+> diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+> @@ -1,76 +1,149 @@
+> [...]
+> +      chmod +w packages/playwright/bundles/expect
+> +      ln -s ${expect-bundle}/node_modules packages/playwright/bundles/expect/node_modules
+> +      chmod +w packages/playwright/bundles/utils
+> +      ln -s ${utils-bundle}/node_modules packages/playwright/bundles/utils/node_modules
+> +      chmod +w packages/playwright-core/bundles/utils
+> +      ln -s ${utils-bundle-core}/node_modules packages/playwright-core/bundles/utils/node_modules
+> +      chmod +w packages/playwright-core/bundles/zip
+> +      ln -s ${zip-bundle}/node_modules packages/playwright-core/bundles/zip/node_modules
 
-Thanks! I think that did something, however, I see that official examples still use `@playwright/test`, so I think it would be good if that continued working.
-
-However, now I get `Error: test file "test1.test.ts" should not import test file "test2.test.ts"` and I don't know why, they definitely do not import each other, and this did not happen before.
-
-> but i'm not sure how useful is it in the nix context:
-
-What do you mean?
+Build scripts builds multiple packages in the repository, we need to build each of them using `buildNpmPackage`.

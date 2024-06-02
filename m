@@ -1,127 +1,96 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python312Packages.shiny: init at 0.10.2
-Date: Sun, 02 Jun 2024 14:24:50 +0000
-Message-ID: <316678.patch.ea4f844ae6cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python312Packages.plum-dispatch: init at 2.4.1
+Date: Sun, 02 Jun 2024 14:24:51 +0000
+Message-ID: <316678.patch.9b13b30afa93@nixpkgs.nixlore.dev>
 In-Reply-To: <316678@nixpkgs.nixlore.dev>
 References: <316678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316678/commits/ea4f844ae6cd24f8fab6822fd24100e3a7b923d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316678/commits/9b13b30afa93f77e4d2994879901b188efbe8430
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shiny/default.nix          | 88 +++++++++++++++++++
+ .../python-modules/plum-dispatch/default.nix  | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 90 insertions(+)
- create mode 100644 pkgs/development/python-modules/shiny/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plum-dispatch/default.nix
 
-diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
+diff --git a/pkgs/development/python-modules/plum-dispatch/default.nix b/pkgs/development/python-modules/plum-dispatch/default.nix
 new file mode 100644
-index 000000000000..d99011969ecf
+index 000000000000..f221549f08a7
 --- /dev/null
-+++ b/pkgs/development/python-modules/shiny/default.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/development/python-modules/plum-dispatch/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  appdirs,
-+  asgiref,
-+  click,
-+  coverage,
 +  fetchFromGitHub,
-+  htmltools,
-+  linkify-it-py,
-+  markdown-it-py,
-+  mdit-py-plugins,
-+  packaging,
-+  pandas,
-+  playwright,
-+  pytest-asyncio,
-+  pytest-cov,
-+  pytest-playwright,
-+  pytest-rerunfailures,
-+  pytest-timeout,
-+  pytest-xdist,
-+  pytestCheckHook,
-+  python-multipart,
-+  questionary,
-+  setuptools,
-+  starlette,
++  hatch-vcs,
++  sybil,
++  numpy,
++  ipython,
++  hatchling,
++  beartype,
++  rich,
 +  typing-extensions,
-+  uvicorn,
-+  watchfiles,
-+  websockets,
++  pytestCheckHook,
++  pytest-cov,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "shiny";
-+  version = "0.10.2";
++  pname = "plum-dispatch";
++  version = "2.4.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "posit-dev";
-+    repo = "py-shiny";
++    owner = "beartype";
++    repo = "plum";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-s1j9bMAapO0iRXsuNxiwlNaVv2EoWcl9U7WnHwQe9n8=";
++    hash = "sha256-q235pinc9B1YgA2/HUIldEwEO7uIgMg7lcd9Ogfd3LQ=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools ];
++  build-system = [
++    hatch-vcs
++    hatchling
++  ];
 +
 +  dependencies = [
-+    appdirs
-+    asgiref
-+    click
-+    htmltools
-+    linkify-it-py
-+    markdown-it-py
-+    mdit-py-plugins
-+    packaging
-+    python-multipart
-+    questionary
-+    starlette
++    beartype
++    rich
 +    typing-extensions
-+    uvicorn
-+    watchfiles
-+    websockets
 +  ];
 +
 +  nativeCheckInputs = [
-+    coverage
-+    pandas
-+    playwright
-+    pytest-asyncio
-+    pytest-cov
-+    pytest-playwright
-+    pytest-rerunfailures
-+    pytest-timeout
-+    pytest-xdist
++    sybil
++    numpy
++    ipython
 +    pytestCheckHook
++    pytest-cov
 +  ];
 +
-+  pythonImportsCheck = [ "shiny" ];
++  pythonImportsCheck = [ "plum" ];
 +
 +  meta = {
-+    description = "Shiny for Python";
-+    homepage = "https://github.com/posit-dev/py-shiny";
-+    changelog = "https://github.com/posit-dev/py-shiny/blob/${src.rev}/CHANGELOG.md";
++    description = "Multiple dispatch in Python";
++    homepage = "https://github.com/beartype/plum";
++    changelog = "https://github.com/beartype/plum/releases/tag/v${version}";
 +    license = lib.licenses.mit;
-+    mainProgram = "shiny";
 +    maintainers = with lib.maintainers; [ moraxyc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4d3cf17bddb5..78b555c30e98 100644
+index 78b555c30e98..934469dd136f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13914,6 +13914,8 @@ self: super: with self; {
+@@ -10245,6 +10245,8 @@ self: super: with self; {
  
-   shimmy = callPackage ../development/python-modules/shimmy { };
+   plugwise = callPackage ../development/python-modules/plugwise { };
  
-+  shiny = callPackage ../development/python-modules/shiny { };
++  plum-dispatch = callPackage ../development/python-modules/plum-dispatch { };
 +
-   shippai = callPackage ../development/python-modules/shippai { };
+   plum-py = callPackage ../development/python-modules/plum-py { };
  
-   shiv = callPackage ../development/python-modules/shiv { };
+   plumbum = callPackage ../development/python-modules/plumbum { };

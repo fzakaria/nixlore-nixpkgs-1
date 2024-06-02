@@ -1,24 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib, treewide: introduce `repoRevToName` and use it to cleanup most `fetch*` functions
-Date: Sun, 02 Jun 2024 20:40:45 +0000
-Message-ID: <316668.rc1623649448@nixpkgs.nixlore.dev>
-In-Reply-To: <316668.patch.7c8a4efb688b@nixpkgs.nixlore.dev>
-References: <316668@nixpkgs.nixlore.dev> <316668.patch.7c8a4efb688b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix option that enables Plasma 6 in changelog for 24.05
+Date: Sun, 02 Jun 2024 20:41:11 +0000
+Message-ID: <316636.r2092604001@nixpkgs.nixlore.dev>
+In-Reply-To: <316636@nixpkgs.nixlore.dev>
+References: <316636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316668#discussion_r1623649448
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316636#pullrequestreview-2092604001
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/sources.nix b/lib/sources.nix
-> @@ -254,6 +254,64 @@ let
->        outPath = builtins.path { inherit filter name; path = origSrc; };
->      };
->  
-> +  # urlToName : (URL | Path | String) -> String
-> +  #
-> +  # Transform a URL (or path, or string) into a clean package name.
+Approved.
 
-Maybe I can be wrong, but the general term is URI.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

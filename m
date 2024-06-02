@@ -1,100 +1,44 @@
-From: "Artturin" <Artturin@artturin.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] Update discord packages
-Date: Sun, 02 Jun 2024 01:29:03 +0000
-Message-ID: <316551.patch.45cbc299bb62@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] hardware/nvidia-container-toolkit: mount `nvidia-driver/share`
+Date: Sun, 02 Jun 2024 01:29:04 +0000
+Message-ID: <316551.patch.5a4bc7ddebf7@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/45cbc299bb62da00dd60524ef97eff2cce6311a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/5a4bc7ddebf7a8561556f914bd9273a2a3eace19
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-discord-ptb: 0.0.84 -> 0.0.85
-
-discord-canary: 0.0.382 -> 0.0.402
-
-discord-development: 0.0.18 -> 0.0.19
-
-pkgsCross.aarch64-darwin.discord: 0.0.303 -> 0.0.305
-
-pkgsCross.aarch64-darwin.discord-ptb: 0.0.113 -> 0.0.114
-
-pkgsCross.aarch64-darwin.discord-canary: 0.0.492 -> 0.0.510
-
-pkgsCross.aarch64-darwin.discord-development: 0.0.40 -> 0.0.41
-
-(cherry picked from commit 8d3e378f97a52faf3b18d6380818104f5b08bed7)
+(cherry picked from commit 79c79671a7f16915cdf1585839e2abf16ff5e143)
 ---
- .../instant-messengers/discord/default.nix    | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ .../hardware/nvidia-container-toolkit/default.nix         | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 863e27823bf5..09840fbe6139 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -3,14 +3,14 @@ let
-   versions =
-     if stdenv.isLinux then {
-       stable = "0.0.54";
--      ptb = "0.0.84";
--      canary = "0.0.382";
--      development = "0.0.18";
-+      ptb = "0.0.85";
-+      canary = "0.0.402";
-+      development = "0.0.19";
-     } else {
--      stable = "0.0.303";
--      ptb = "0.0.113";
--      canary = "0.0.492";
--      development = "0.0.40";
-+      stable = "0.0.305";
-+      ptb = "0.0.114";
-+      canary = "0.0.510";
-+      development = "0.0.41";
-     };
-   version = versions.${branch};
-   srcs = rec {
-@@ -21,33 +21,33 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-0bOsmy2ldZT7S4tVOkihE5eLiujXC/ugF8CKXfBXHNU=";
-+        hash = "sha256-2RyilxldJX2wqKlEcrp6srj0O7UNHMxySRJD1xBfqMk=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-MXMq4V+21KPHoCUs5x1rNRbkfw6+3cF7xSSNguiqOfc=";
-+        hash = "sha256-YE+sHmEkUCHLflSUgf4aotWWdzhbFyzozc3vLcJ96yA=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-SoJ4/jXl0axQyeqv8CPSzM+lBsYq/QelHctRAeoscdA=";
-+        hash = "sha256-RP6SUM4DW3JhddSbJX6Xg8EE4iqCkSOgBL1oa7Zwp/E=";
-       };
-     };
-     x86_64-darwin = {
-       stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
--        hash = "sha256-B4r0W//d3761ufQr4PAt4ZuPMrOC7Zfo8Q3lHqKxkJ0=";
-+        hash = "sha256-UEKsweUvtVKXZDrdIYuo3FPSPrnY3ECIilntBs9ZrGU=";
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
--        hash = "sha256-hdT33jK0nHvY3rIh9i1eDq5j46xS9xInRxzGCUP/hi8=";
-+        hash = "sha256-ahCgJ1aSLL7Mhx5Jjkeuqqlis8gqxHbIhQvlbUK2wIU=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-74XQu4PGW3eW4wPICGsAVlR4SQkDXJWZ1p/G7Bwq950=";
-+        hash = "sha256-viWOmu1+6tpzNDN/q0kXRMo+rohOP6/L7ke2EeBEADg=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
--        hash = "sha256-uPz3uWPAqp3JeL9E+coMrb2Hc+Zn0YGF9Jw3BTKYRlw=";
-+        hash = "sha256-RiGyca/zjPpENgcq9KnRh5G4YArrUOQeueUdUBgZgjo=";
-       };
-     };
-     aarch64-darwin = x86_64-darwin;
+diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+index 6c6bc667e649..bd12667a5647 100644
+--- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
++++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+@@ -69,14 +69,18 @@
+     virtualisation.docker.daemon.settings = lib.mkIf
+       (config.hardware.nvidia-container-toolkit.enable &&
+        (lib.versionAtLeast config.virtualisation.docker.package.version "25")) {
+-      features.cdi = true;
+-    };
++         features.cdi = true;
++       };
+ 
+     hardware.nvidia-container-toolkit.mounts = let
+       nvidia-driver = config.hardware.nvidia.package;
+     in (lib.mkMerge [
+       [{ hostPath = pkgs.addDriverRunpath.driverLink;
+          containerPath = pkgs.addDriverRunpath.driverLink; }
++       { hostPath = "${lib.getLib nvidia-driver}/etc";
++         containerPath = "${lib.getLib nvidia-driver}/etc"; }
++       { hostPath = "${lib.getLib nvidia-driver}/share";
++         containerPath = "${lib.getLib nvidia-driver}/share"; }
+        { hostPath = "${lib.getLib pkgs.glibc}/lib";
+          containerPath = "${lib.getLib pkgs.glibc}/lib"; }
+        { hostPath = "${lib.getLib pkgs.glibc}/lib64";

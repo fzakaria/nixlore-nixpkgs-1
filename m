@@ -1,32 +1,46 @@
-From: "Vassilis Palassopoulos" <palasso@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/release-notes: fix option that enables Plasma 6
-Date: Sun, 02 Jun 2024 20:41:46 +0000
-Message-ID: <316735.patch.f4cd06d53ec4@nixpkgs.nixlore.dev>
-In-Reply-To: <316735@nixpkgs.nixlore.dev>
-References: <316735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protege: init at 5.6.4
+Date: Sun, 02 Jun 2024 20:42:29 +0000
+Message-ID: <316647.rc1623649704@nixpkgs.nixlore.dev>
+In-Reply-To: <316647.rc1623412306@nixpkgs.nixlore.dev>
+References: <316647@nixpkgs.nixlore.dev> <316647.rc1623412306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316735/commits/f4cd06d53ec4c1a8ea8890f7d39ef99ba04eea6c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1623649704
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f41fc204d68dcd0cc2ab255d71a2ce3f6935432b)
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +      runHook postInstall
+> +    '';
+> +  };
+> +in
+> +stdenvNoCC.mkDerivation rec {
+> +  inherit pname version;
+> +
+> +  buildInputs = [ protege-build ];
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 34e2073cfbe8..0e590fbd65d0 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -55,7 +55,7 @@ In addition to numerous new and upgraded packages, this release has the followin
-   - Similarly, please use the `services.xserver.desktopManager.mate.extraCajaExtensions` option for installing Caja extensions.
-   - To use the Wayland session, enable `services.xserver.desktopManager.mate.enableWaylandSession`. This is opt-in for now as it is in early an stage and introduces a new set of Wayfire closures. Due to [known issues with LightDM](https://github.com/canonical/lightdm/issues/63), we suggest using SDDM as the display manager.
- 
--- Plasma 6 is now available and can be installed with `services.xserver.desktopManager.plasma6.enable = true;`. Plasma 5 will likely be deprecated in the next release (24.11). Note that Plasma 6 runs as Wayland by default, and the X11 session needs to be explicitly selected if necessary.
-+- Plasma 6 is now available and can be installed with `services.desktopManager.plasma6.enable = true;`. Plasma 5 will likely be deprecated in the next release (24.11). Note that Plasma 6 runs as Wayland by default, and the X11 session needs to be explicitly selected if necessary.
- 
- ## New Services {#sec-release-24.05-new-services}
- 
+> It is, but I wanted to keep them separate according to the following reasoning:
+> 
+>     * the result of the Maven build contains a target-agnostic directory containing all the necessary jars plus a launcher script for every platform
+
+How are you so sure that this `protege-build` is the same for all platforms?
+
+> 
+>     * what distinguishes an installation for a certain platform from one for another platform is just how the produced files are placed in the filesystem (e.g. where the icon files are copied)
+
+I'm not sure you gain anything with this. Do you want to save a few kilobytes on Hydra? What's important, is that both platforms have the same `mvnHash`.
+
+> So why not produce a perfectly agnostic build that is the same for all platforms, and then produce a platform-specific symlink structure that refers to its relevant components as part of a platform-specific derivation? This way, when Darwin systems will be supported by this package, both Linux and Darwin builds would share the same core derivation and access it via symlinks, organized according to their platform-specific filesystem conventions. This can save space and, potentially, computation,
+
+Yes I agree with the computation argument, but I'm not sure it is worth the readabilty penalty, and the harder overriding capabilities.
+
+> as a single multi-target derivation would need to be evaluated for every end platform and would duplicate perfectly agnostic Java bytecode for no reason.
+> 
+> I don't know if my explanation is clear...
+
+You were clear, it's just that since the `java` compiler is different between the platforms, I suspect that the derivations won't get the same hash (which is based on their inputs).

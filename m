@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vavakado" <vavakado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agate: 3.3.4 -> 3.3.7
-Date: Sun, 02 Jun 2024 15:26:06 +0000
-Message-ID: <315838.c2143899474@nixpkgs.nixlore.dev>
-In-Reply-To: <315838@nixpkgs.nixlore.dev>
-References: <315838@nixpkgs.nixlore.dev>
+Subject: Re: Protonup-qt does not start
+Date: Sun, 02 Jun 2024 15:28:09 +0000
+Message-ID: <316005.c2143900100@nixpkgs.nixlore.dev>
+In-Reply-To: <316005@nixpkgs.nixlore.dev>
+References: <316005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315838#issuecomment-2143899474
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316005#issuecomment-2143900100
+X-GitHub-Login: vavakado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4016
+No, ie `lxqt.qterminal` launches with no problem.

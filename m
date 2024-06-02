@@ -1,19 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: 2ship2harkinian
-Date: Sun, 02 Jun 2024 14:14:57 +0000
-Message-ID: <316326.c2143871223@nixpkgs.nixlore.dev>
-In-Reply-To: <316326@nixpkgs.nixlore.dev>
-References: <316326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: 1.44.2-50412 -> 1.44.3-50502
+Date: Sun, 02 Jun 2024 14:17:56 +0000
+Message-ID: <316525.r2092340832@nixpkgs.nixlore.dev>
+In-Reply-To: <316525@nixpkgs.nixlore.dev>
+References: <316525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316326#issuecomment-2143871223
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316525#pullrequestreview-2092340832
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using steam-run instead of appimage-run and it's working great with no obvious issues, but I'm by no means a Zelda expert.
+Approved.
 
-`nix-shell -p steam-run.out --run 'cd /path/to/appimage && steam-run ./2ship.appimage'`
-
-![image](https://github.com/NixOS/nixpkgs/assets/37268985/a9d27d07-fa14-42c9-b2ef-0b9bc3eb16b6)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

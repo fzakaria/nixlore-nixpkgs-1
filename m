@@ -1,68 +1,47 @@
-From: "jhakonen" <jhakonen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Freshrss does not do initial configuration automatically
-Date: Sun, 02 Jun 2024 08:26:50 +0000
-Message-ID: <316624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.5.42 -> 1.5.43
+Date: Sun, 02 Jun 2024 08:40:14 +0000
+Message-ID: <316620.c2143755831@nixpkgs.nixlore.dev>
+In-Reply-To: <316620@nixpkgs.nixlore.dev>
+References: <316620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316624
-X-GitHub-Login: jhakonen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316620#issuecomment-2143755831
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When Freshrss is first taken into use the service presents configuration wizard where it asks for language and complains of invalid file permissions. The service should configure these automatically, but it does not.
+Result of `nixpkgs-review pr 316620` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable freshrss with
-```
-services.freshrss = {
-    enable = true;
-    baseUrl = "http://<MY_DOMAIN_HERE>";
-    authType = "none";
-    virtualHost = "<MY_DOMAIN_HERE>";
-};
-```
-2. Do nixos rebuild
-3. Open "http://<MY_DOMAIN_HERE>" to web browser
-4. Freshrss's web page opens to configuration wizard
+  2 packages marked as broken and skipped:
 
-### Expected behavior
-Freshrss's web page should open to the "Main stream" page.
+- python311Packages.openllm
+- python311Packages.openllm.dist
 
-### Additional context
-This can be fixed by manually starting `freshrss-config.service` which does the configuration. It does not get started automatically when you first enable freshrss though, with no indication that you should start it yourself. Which led in my case to much wasted hours and frustration.
+  24 packages built:
 
-Example output from rebuild:
-```
-[nas-toolbox:rebuild] restarting sysinit-reactivation.target
-[nas-toolbox:rebuild] reloading the following units: dbus.service
-[nas-toolbox:rebuild] restarting the following units: nginx.service
-[nas-toolbox:rebuild] the following new units were started: freshrss-updater.timer, phpfpm-freshrss.service, rsync-backup-freshrss.timer, sysinit-reactivation.target, systemd-tmpfiles-resetup.service
-```
-^-- No `freshrss-config.service` at the list of new started units
-
-### Notify maintainers
-@etu @Stunkymonkey @mattchrist
-
-### Metadata
-```console
-░▒▓ jhakonen@nas-toolbox │ ~  nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.20240531.805a384`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05"`
- - nixpkgs: `/nix/store/i1aw9jjgxcvyd642s12kw3iasmarwd42-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/316624
+- ghdorker
+- ghdorker.dist
+- python311Packages.execnb
+- python311Packages.execnb.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.fastcore
+- python311Packages.fastcore.dist
+- python311Packages.fastdownload
+- python311Packages.fastdownload.dist
+- python311Packages.ghapi
+- python311Packages.ghapi.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python312Packages.execnb
+- python312Packages.execnb.dist
+- python312Packages.fastcore
+- python312Packages.fastcore.dist
+- python312Packages.fastdownload
+- python312Packages.fastdownload.dist
+- python312Packages.ghapi
+- python312Packages.ghapi.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist

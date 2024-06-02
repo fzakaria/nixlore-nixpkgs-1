@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdf: init at 0-unstable-2024-05-29
-Date: Sun, 02 Jun 2024 15:12:13 +0000
-Message-ID: <315575.merged.1717341133@nixpkgs.nixlore.dev>
-In-Reply-To: <315575@nixpkgs.nixlore.dev>
-References: <315575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime: rename to wakatime-cli
+Date: Sun, 02 Jun 2024 15:20:16 +0000
+Message-ID: <315913.r2092400359@nixpkgs.nixlore.dev>
+In-Reply-To: <315913@nixpkgs.nixlore.dev>
+References: <315913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315575
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315913#pullrequestreview-2092400359
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31799c9fbe21f015f41cb125433c82000432ad38.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

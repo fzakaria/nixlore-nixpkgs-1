@@ -1,17 +1,15 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Service network-addresses-<iface>.service fails if an address is already assigned to an interface.
-Date: Sun, 02 Jun 2024 20:00:53 +0000
-Message-ID: <306841.c2144004043@nixpkgs.nixlore.dev>
-In-Reply-To: <306841@nixpkgs.nixlore.dev>
-References: <306841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5-{catppuccin,tokyonight}: init
+Date: Sun, 02 Jun 2024 22:02:07 +0000
+Message-ID: <306787.merged.1717365727@nixpkgs.nixlore.dev>
+In-Reply-To: <306787@nixpkgs.nixlore.dev>
+References: <306787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306841#issuecomment-2144004043
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306787
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also experiencing this after updating to 24.05.
-
-On some of my systems I'm setting kernel `ip=` options to setup an interface initially (for remote unlocking of zfs datasets) and since updating to 24.05 the interface service fails to start because this address is already there.
+Merged into master as 778a1f2c47fe5a43e43264d23efc7118553aec5f.

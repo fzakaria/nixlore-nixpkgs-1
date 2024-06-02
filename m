@@ -1,48 +1,48 @@
-From: "Cottand" <nico.dc@outlook.com>
+From: "palasso" <palasso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad, nomad_1_7, nomad_1_8: build with buildGo122Module
-Date: Sun, 02 Jun 2024 10:20:30 +0000
-Message-ID: <316635.patch.9891239de078@nixpkgs.nixlore.dev>
-In-Reply-To: <316635@nixpkgs.nixlore.dev>
-References: <316635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix option that enables Plasma 6 in changelog for 24.05
+Date: Sun, 02 Jun 2024 10:25:32 +0000
+Message-ID: <316636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316635/commits/9891239de07819f1c1399f83090a9cd4aaf0cec3
-X-GitHub-Login: cottand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316636
+X-GitHub-Login: palasso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nomad/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Description of changes
+Fix option that enables Plasma 6 in changelog for 24.05
 
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index d90124cbc4dd..1ce87c0df521 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildGoModule
- , buildGo121Module
-+, buildGo122Module
- , fetchFromGitHub
- , nixosTests
- , installShellFiles
-@@ -81,7 +82,7 @@ rec {
-   };
- 
-   nomad_1_7 = generic {
--    buildGoModule = buildGo121Module;
-+    buildGoModule = buildGo122Module;
-     version = "1.7.7";
-     sha256 = "sha256-4nuRheidR6rIoytrnDQdIP69f+sBLJ3Ias5DvqVaLFc=";
-     vendorHash = "sha256-ZuaD8iDsT+/eW0QUavf485R804Jtjl76NcQWYHA8QII=";
-@@ -93,7 +94,7 @@ rec {
-   };
- 
-   nomad_1_8 = generic {
--    buildGoModule = buildGo121Module;
-+    buildGoModule = buildGo122Module;
-     version = "1.8.0";
-     sha256 = "sha256-j/9wvnxYhv6h344904cO2Fi6pNeSV5IfcqS4mSjDqpo=";
-     vendorHash = "sha256-jNdLLs/mfARl5Uk9RalwSDFLAKqIISEkek3l1wV8EYE=";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316636
+base-commit: db52a9a666d0033b59d8c8f62a8f13d46745677c

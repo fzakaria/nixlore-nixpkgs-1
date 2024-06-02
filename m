@@ -1,19 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: correct update script
-Date: Sun, 02 Jun 2024 18:20:59 +0000
-Message-ID: <314234.r2092587129@nixpkgs.nixlore.dev>
-In-Reply-To: <314234@nixpkgs.nixlore.dev>
-References: <314234@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 19:20:12 +0000
+Message-ID: <314234.rc1623638059@nixpkgs.nixlore.dev>
+In-Reply-To: <314234.patch.559bffb2cb8b@nixpkgs.nixlore.dev>
+References: <314234@nixpkgs.nixlore.dev> <314234.patch.559bffb2cb8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314234#pullrequestreview-2092587129
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314234#discussion_r1623638059
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/git/update.sh b/pkgs/applications/version-management/git/update.sh
+> @@ -10,7 +10,7 @@ targetVersion="${1:-$latestTag}"
+>  if [ ! "${oldVersion}" = "${targetVersion}" ]; then
+>    update-source-version git "${targetVersion}"
+>    nixpkgs="$(git rev-parse --show-toplevel)"
+> -  default_nix="$nixpkgs/pkgs/applications/version-management/git-and-tools/git/default.nix"
+> +  default_nix="$nixpkgs/pkgs/applications/version-management/git/default.nix"
 
-LGTM
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Shouldn't that rather be relative to $0?

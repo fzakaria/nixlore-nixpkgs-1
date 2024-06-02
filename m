@@ -1,17 +1,15 @@
-From: "crschnick" <crschnick@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpipe: 9.3 -> 9.4
-Date: Sun, 02 Jun 2024 17:04:46 +0000
-Message-ID: <316698.r2092508524@nixpkgs.nixlore.dev>
-In-Reply-To: <316698@nixpkgs.nixlore.dev>
-References: <316698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svg2pdf: 0.10.0 -> 0.11.0
+Date: Sun, 02 Jun 2024 17:10:27 +0000
+Message-ID: <316609.merged.1717348227@nixpkgs.nixlore.dev>
+In-Reply-To: <316609@nixpkgs.nixlore.dev>
+References: <316609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316698#pullrequestreview-2092508524
-X-GitHub-Login: crschnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316609
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: crschnick <crschnick@users.noreply.github.com>
+Merged into master as 4a26e00d07ffa3399eafb124aa40697aec374dbe.

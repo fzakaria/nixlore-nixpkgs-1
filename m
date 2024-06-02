@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leanify: Add simple check
-Date: Sun, 02 Jun 2024 13:13:32 +0000
-Message-ID: <315981.merged.1717334012@nixpkgs.nixlore.dev>
-In-Reply-To: <315981@nixpkgs.nixlore.dev>
-References: <315981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: init at 0-unstable-2024-05-29
+Date: Sun, 02 Jun 2024 13:48:49 +0000
+Message-ID: <315575.rc1623419139@nixpkgs.nixlore.dev>
+In-Reply-To: <315575.rc1623400390@nixpkgs.nixlore.dev>
+References: <315575@nixpkgs.nixlore.dev> <315575.rc1623400390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315981
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315575#discussion_r1623419139
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f6c575fad07525fc3415dd2b5f1894fcc06051c.
+> diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [
+> +    cairo
+> +    glib
+> +    poppler
+> +  ];
+> +
+
+Applied suggestion!

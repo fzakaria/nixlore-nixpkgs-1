@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expected-lite: 0.6.3 -> 0.7.0
-Date: Sun, 02 Jun 2024 13:03:53 +0000
-Message-ID: <316657.patch.ee075d8ad43f@nixpkgs.nixlore.dev>
-In-Reply-To: <316657@nixpkgs.nixlore.dev>
-References: <316657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ibus: improve error message for non-engine packages
+Date: Sun, 02 Jun 2024 13:06:47 +0000
+Message-ID: <316658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316657/commits/ee075d8ad43f8f026ae15a77159a30c2fd62aaf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316658
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/expected-lite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+when setting the option i18n.inputMethod.ibus.engines to a non-engine, like this:
+```
+    i18n.inputMethod.ibus.engines = [ pkgs.sl ];
+```
+the error message would be quite misleading:
+```
+error: A definition for option `nodes.machine.i18n.inputMethod.ibus.engines."[definition 1-entry 1]"' is not of type `package'. Definition values:
+- In `makeTest parameters': <derivation sl-5.05>
+```
+sl is rejected and yet it *is* a package.
 
-diff --git a/pkgs/development/libraries/expected-lite/default.nix b/pkgs/development/libraries/expected-lite/default.nix
-index 5b5fc620795c..1be8ab2f40ba 100644
---- a/pkgs/development/libraries/expected-lite/default.nix
-+++ b/pkgs/development/libraries/expected-lite/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "expected-lite";
--  version = "0.6.3";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "martinmoene";
-     repo = "expected-lite";
-     rev = "v${version}";
--    hash = "sha256-Qvu/YmkivfXVGM4ZPLVt3XmOEnKWcmHpbb9xJyC2qDQ=";
-+    hash = "sha256-8ILoBK36NT7+4k3SqwgIghFSVmNHHkhxgTFvrxxXTPk=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja ];
+This change improves the error message to this:
+```
+error: A definition for option `nodes.machine.i18n.inputMethod.ibus.engines."[definition 1-entry 1]"' is not of type `ibus-engine'. Definition values:
+- In `makeTest parameters': <derivation sl-5.05>
+```
+cc @ttuegel @yanateras ibus maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316658
+base-commit: dadadb4c41be1dbd67dbe8a032feec714d67308c

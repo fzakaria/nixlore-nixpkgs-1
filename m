@@ -1,15 +1,3255 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polychromatic: 0.8.0 -> 0.9.1
-Date: Sun, 02 Jun 2024 10:06:58 +0000
-Message-ID: <306509.merged.1717322818@nixpkgs.nixlore.dev>
-In-Reply-To: <306509@nixpkgs.nixlore.dev>
-References: <306509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] cuda-modules: fixed output derivations and new modules
+Date: Sun, 02 Jun 2024 20:08:37 +0000
+Message-ID: <306172.c2144006057@nixpkgs.nixlore.dev>
+In-Reply-To: <306172@nixpkgs.nixlore.dev>
+References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306509
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172#issuecomment-2144006057
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a516e55500f59676aedfe264b2eb1ab8203695b4.
+Result of
+```
+nixpkgs-review pr 306172 --extra-nixpkgs-config '{
+  allowAliases =
+    let
+      allowAliases = builtins.getEnv "NIXPKGS_ALLOW_ALIASES";
+      isTrue = allowAliases == "true";
+    in
+    if isTrue || allowAliases == "false" then
+      isTrue
+    else
+      builtins.throw "NIXPKGS_ALLOW_ALIASES must be set to 'true' or 'false'";
+  allowBroken =
+    let
+      allowBroken = builtins.getEnv "NIXPKGS_ALLOW_BROKEN";
+      isTrue = allowBroken == "true";
+    in
+    if isTrue || allowBroken == "false" then
+      isTrue
+    else
+      builtins.throw "NIXPKGS_ALLOW_BROKEN must be set to 'true' or 'false'";
+  allowUnfree =
+    let
+      allowUnfree = builtins.getEnv "NIXPKGS_ALLOW_UNFREE";
+      isTrue = allowUnfree == "true";
+    in
+    if isTrue || allowUnfree == "false" then
+      isTrue
+    else
+      builtins.throw "NIXPKGS_ALLOW_UNFREE must be set to 'true' or 'false'";
+  checkMeta =
+    let
+      checkMeta = builtins.getEnv "NIXPKGS_CHECK_META";
+      isTrue = checkMeta == "true";
+    in
+    if isTrue || checkMeta == "false" then
+      isTrue
+    else
+      builtins.throw "NIXPKGS_CHECK_META must be set to 'true' or 'false'";
+  cudaSupport =
+    let
+      cudaSupport = builtins.getEnv "NIXPKGS_CUDA_SUPPORT";
+      isTrue = cudaSupport == "true";
+    in
+    if isTrue || cudaSupport == "false" then
+      isTrue
+    else
+      builtins.throw "NIXPKGS_CUDA_SUPPORT must be set to 'true' or 'false'";
+  cudaCapabilities =
+    let
+      # NIXPKGS_CUDA_CAPABILITIES must be a semi-colon separated list of capabilities (e.g., '7.5;8.0;9.0;9.0a')
+      rawCudaCapabilities = builtins.getEnv "NIXPKGS_CUDA_CAPABILITIES";
+      # Filter out the matches for the semi-colon, which are empty lists, keeping only the strings
+      cudaCapabilities = builtins.filter builtins.isString (builtins.split ";" rawCudaCapabilities);
+    in
+    if rawCudaCapabilities == "" then [ ] else cudaCapabilities;
+  packageOverrides =
+    pkgs:
+    let
+      inherit (pkgs.lib.attrsets) recursiveUpdate updateManyAttrsByPath;
+      inherit (pkgs.lib.lists) map;
+      inherit (pkgs.lib.trivial) pipe;
+
+      mkOverrides =
+        {
+          attrPaths,
+          overrideMsgFn ? (pkg: "${pkg.name}: setting meta.broken = true"),
+          overrideAttrsFnName ? "overrideAttrs",
+          overrideAttrsFnArgAttrSet ? ({ meta.broken = true; }),
+        }:
+        # Allows currying
+        packageSet:
+        let
+          updates = map (attrPath: {
+            path = attrPath;
+            update =
+              pkg:
+              pkg.${overrideAttrsFnName} (
+                prevAttrs: builtins.trace (overrideMsgFn pkg) recursiveUpdate prevAttrs overrideAttrsFnArgAttrSet
+              );
+          }) attrPaths;
+        in
+        updateManyAttrsByPath updates packageSet;
+
+      usesRequireFile = [
+        [ "airwave" ]
+        [ "alephone-apotheosis-x" ]
+        [ "andyetitmoves" ]
+        [ "ciscoPacketTracer7" ]
+        [ "ciscoPacketTracer8" ]
+        [ "citrix_workspace" ]
+        [ "citrix_workspace_23_11_0" ]
+        [ "citrix_workspace_23_09_0" ]
+        [ "citrix_workspace_24_02_0" ]
+        [ "d1x-rebirth-full" ]
+        [ "d2x-rebirth-full" ]
+        [ "displaylink" ]
+        [ "dxx-rebirth" ]
+        [ "everspace" ]
+        [ "houdini" ]
+        [ "iaca_2_1" ]
+        [ "iaca" ]
+        [ "ib-tws" ]
+        [ "ios-cross-compile" ]
+        [ "javacard-devkit" ]
+        [ "keeperrl" ]
+        [ "kinect-audio-setup" ]
+        [ "koboredux" ]
+        [ "lattice-diamond" ]
+        [ "liquidfun" ]
+        [ "mathematica-cuda" ]
+        [ "mathematica-webdoc-cuda" ]
+        [ "mathematica-webdoc" ]
+        [ "mathematica" ]
+        [ "mathematica10" ]
+        [ "mathematica11" ]
+        [ "mathematica9" ]
+        [ "oraclejdk" ]
+        [ "oraclejdk11" ]
+        [ "oraclejdk8" ]
+        [ "oraclejre" ]
+        [ "oraclejre8" ]
+        [ "pixinsight" ]
+        [ "planetary_annihilation" ]
+        [ "rcu" ]
+        [ "realvnc-vnc-viewer" ]
+        [ "sm64ex-coop" ]
+        [ "sm64ex" ]
+        [ "snapdragon-profiler" ]
+        [ "sqldeveloper" ]
+        [ "upwork" ]
+        [ "uqm" ]
+        [ "ut1999" ]
+        [ "vessel" ]
+        [ "wechat-uos" ]
+        [ "wolfram-engine" ]
+        [ "wonderdraft" ]
+        [ "worldofgoo" ]
+        [ "wtk" ]
+      ];
+
+      brokenOnMaster = [ [ "actiona" ] ];
+
+      longCheckPhasePythonExtension =
+        _:
+        mkOverrides {
+          attrPaths = [
+            [ "apricot-select" ]
+            [ "botorch" ]
+            [ "gpytorch" ]
+            [ "linear-operator" ]
+            [ "pgmpy" ]
+          ];
+          overrideMsgFn = (pkg: "${pkg.name}: setting doCheck = false");
+          overrideAttrsFnName = "overridePythonAttrs";
+          overrideAttrsFnArgAttrSet.doCheck = false;
+        };
+    in
+    pipe pkgs [
+      (mkOverrides { attrPaths = usesRequireFile ++ brokenOnMaster; })
+      (updateManyAttrsByPath [
+        {
+          path = [ "pythonPackagesExtensions" ];
+          update = pythonPackagesExtensions: pythonPackagesExtensions ++ [ longCheckPhasePythonExtension ];
+        }
+      ])
+    ];
+}'
+```
+run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  272 packages marked as broken and skipped:
+
+- actiona
+- citrix_workspace
+- citrix_workspace_23_09_0
+- citrix_workspace_23_11_0
+- citrix_workspace_24_02_0
+- cudaPackages.cudnn_samples
+- cudaPackages.cudnn_samples_8
+- cudaPackages.cudnn_samples_8_8
+- cudaPackages.cudnn_samples_9_0
+- cudaPackages.nvidia_driver
+- cudaPackages.nvidia_driver.bin
+- cudaPackages.nvidia_driver.lib
+- cudaPackages_10.nccl
+- cudaPackages_10.nccl-tests
+- cudaPackages_10.nccl.dev
+- cudaPackages_10.nccl.static
+- cudaPackages_10_0.nccl
+- cudaPackages_10_0.nccl-tests
+- cudaPackages_10_0.nccl.dev
+- cudaPackages_10_0.nccl.static
+- cudaPackages_10_1.nccl
+- cudaPackages_10_1.nccl-tests
+- cudaPackages_10_1.nccl.dev
+- cudaPackages_10_1.nccl.static
+- cudaPackages_11.cudnn_samples
+- cudaPackages_11.cudnn_samples_8
+- cudaPackages_11.cudnn_samples_8_5
+- cudaPackages_11.cudnn_samples_8_6
+- cudaPackages_11.cudnn_samples_8_7
+- cudaPackages_11.cudnn_samples_8_8
+- cudaPackages_11.cudnn_samples_9_0
+- cudaPackages_11.nvidia_driver
+- cudaPackages_11.nvidia_driver.bin
+- cudaPackages_11.nvidia_driver.lib
+- cudaPackages_11_0.nccl
+- cudaPackages_11_0.nccl-tests
+- cudaPackages_11_0.nccl.dev
+- cudaPackages_11_0.nccl.static
+- cudaPackages_11_1.nccl
+- cudaPackages_11_1.nccl-tests
+- cudaPackages_11_1.nccl.dev
+- cudaPackages_11_1.nccl.static
+- cudaPackages_11_2.nccl
+- cudaPackages_11_2.nccl-tests
+- cudaPackages_11_2.nccl.dev
+- cudaPackages_11_2.nccl.static
+- cudaPackages_11_3.nccl
+- cudaPackages_11_3.nccl-tests
+- cudaPackages_11_3.nccl.dev
+- cudaPackages_11_3.nccl.static
+- cudaPackages_11_4.cudnn_samples
+- cudaPackages_11_4.cudnn_samples_8
+- cudaPackages_11_4.cudnn_samples_8_5
+- cudaPackages_11_4.cudnn_samples_8_6
+- cudaPackages_11_4.cudnn_samples_8_7
+- cudaPackages_11_4.cudnn_samples_8_8
+- cudaPackages_11_4.cudnn_samples_9_0
+- cudaPackages_11_4.nsight_systems
+- cudaPackages_11_4.nsight_systems.bin
+- cudaPackages_11_4.nvidia_driver
+- cudaPackages_11_4.nvidia_driver.bin
+- cudaPackages_11_4.nvidia_driver.lib
+- cudaPackages_11_5.cudnn_samples
+- cudaPackages_11_5.cudnn_samples_8
+- cudaPackages_11_5.cudnn_samples_8_5
+- cudaPackages_11_5.cudnn_samples_8_6
+- cudaPackages_11_5.cudnn_samples_8_7
+- cudaPackages_11_5.cudnn_samples_8_8
+- cudaPackages_11_5.cudnn_samples_9_0
+- cudaPackages_11_5.nsight_systems
+- cudaPackages_11_5.nsight_systems.bin
+- cudaPackages_11_5.nvidia_driver
+- cudaPackages_11_5.nvidia_driver.bin
+- cudaPackages_11_5.nvidia_driver.lib
+- cudaPackages_11_6.cudnn_samples
+- cudaPackages_11_6.cudnn_samples_8
+- cudaPackages_11_6.cudnn_samples_8_5
+- cudaPackages_11_6.cudnn_samples_8_6
+- cudaPackages_11_6.cudnn_samples_8_7
+- cudaPackages_11_6.cudnn_samples_8_8
+- cudaPackages_11_6.cudnn_samples_9_0
+- cudaPackages_11_6.nsight_systems
+- cudaPackages_11_6.nsight_systems.bin
+- cudaPackages_11_6.nvidia_driver
+- cudaPackages_11_6.nvidia_driver.bin
+- cudaPackages_11_6.nvidia_driver.lib
+- cudaPackages_11_7.cudnn_samples
+- cudaPackages_11_7.cudnn_samples_8
+- cudaPackages_11_7.cudnn_samples_8_5
+- cudaPackages_11_7.cudnn_samples_8_6
+- cudaPackages_11_7.cudnn_samples_8_7
+- cudaPackages_11_7.cudnn_samples_8_8
+- cudaPackages_11_7.cudnn_samples_9_0
+- cudaPackages_11_7.nsight_systems
+- cudaPackages_11_7.nsight_systems.bin
+- cudaPackages_11_7.nvidia_driver
+- cudaPackages_11_7.nvidia_driver.bin
+- cudaPackages_11_7.nvidia_driver.lib
+- cudaPackages_12_0.cudnn_samples
+- cudaPackages_12_0.cudnn_samples_8
+- cudaPackages_12_0.cudnn_samples_8_8
+- cudaPackages_12_0.cudnn_samples_9_0
+- cudaPackages_12_0.nvidia_driver
+- cudaPackages_12_0.nvidia_driver.bin
+- cudaPackages_12_0.nvidia_driver.lib
+- cudaPackages_12_1.cudnn_samples
+- cudaPackages_12_1.cudnn_samples_8
+- cudaPackages_12_1.cudnn_samples_8_8
+- cudaPackages_12_1.cudnn_samples_9_0
+- cudaPackages_12_1.nvidia_driver
+- cudaPackages_12_1.nvidia_driver.bin
+- cudaPackages_12_1.nvidia_driver.lib
+- cudaPackages_12_2.cudnn_samples
+- cudaPackages_12_2.cudnn_samples_8
+- cudaPackages_12_2.cudnn_samples_8_8
+- cudaPackages_12_2.cudnn_samples_9_0
+- cudaPackages_12_2.nvidia_driver
+- cudaPackages_12_2.nvidia_driver.bin
+- cudaPackages_12_2.nvidia_driver.lib
+- cudaPackages_12_3.cudnn_samples
+- cudaPackages_12_3.cudnn_samples_8
+- cudaPackages_12_3.cudnn_samples_8_8
+- cudaPackages_12_3.cudnn_samples_9_0
+- cudaPackages_12_3.nvidia_driver
+- cudaPackages_12_3.nvidia_driver.bin
+- cudaPackages_12_3.nvidia_driver.lib
+- ezminc
+- gimpPlugins.exposureBlend
+- gimpPlugins.resynthesizer
+- ib-controller
+- khoj
+- khoj.dist
+- mathematica
+- mathematica-cuda
+- mathematica-webdoc
+- mathematica-webdoc-cuda
+- mxnet
+- octavePackages.fem-fenics
+- octavePackages.image-acquisition
+- octavePackages.level-set
+- octavePackages.parallel
+- octavePackages.sparsersb
+- octavePackages.tisean
+- octavePackages.vibes
+- octavePackages.vrml
+- piper-train
+- piper-train.dist
+- pixinsight
+- python311Packages.Theano
+- python311Packages.Theano.dist
+- python311Packages.TheanoWithCuda
+- python311Packages.TheanoWithCuda.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.clifford
+- python311Packages.clifford.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python311Packages.graspologic
+- python311Packages.graspologic.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.mxnet
+- python311Packages.mxnet.dist
+- python311Packages.n3fit
+- python311Packages.n3fit.dist
+- python311Packages.openllm
+- python311Packages.openllm.dist
+- python311Packages.pymanopt
+- python311Packages.pymanopt.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.scikit-tda
+- python311Packages.scikit-tda.dist
+- python311Packages.shazamio
+- python311Packages.shazamio.dist
+- python311Packages.stytra
+- python311Packages.stytra.dist
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python311Packages.theano
+- python311Packages.theano.dist
+- python311Packages.theanoWithCuda
+- python311Packages.theanoWithCuda.dist
+- python311Packages.tiny-cuda-nn
+- python311Packages.treeo
+- python311Packages.treeo.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+- python311Packages.worldengine
+- python311Packages.worldengine.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.clifford
+- python312Packages.clifford.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.farm-haystack
+- python312Packages.farm-haystack.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.graspologic
+- python312Packages.graspologic.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.mxnet
+- python312Packages.mxnet.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymanopt
+- python312Packages.pymanopt.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.rising
+- python312Packages.rising.dist
+- python312Packages.rlcard
+- python312Packages.rlcard.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
+- python312Packages.shazamio
+- python312Packages.shazamio.dist
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.tensorflow-bin
+- python312Packages.tensorflow-bin.dist
+- python312Packages.tensorflow-bin_2
+- python312Packages.tensorflow-bin_2.dist
+- python312Packages.tiny-cuda-nn
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.torchsnapshot
+- python312Packages.torchsnapshot.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.treeo
+- python312Packages.treeo.dist
+- python312Packages.worldengine
+- python312Packages.worldengine.dist
+- redpanda-server
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- shaq
+- shaq.dist
+- tiny-cuda-nn
+- truecrack
+- truecrack-cuda
+- tts
+- tts.dist
+- wolfram-engine
+- wolfram-notebook
+- xmr-stak
+
+  818 packages failed to build:
+
+- EBTKS (ebtks)
+- ants
+- apacheHttpdPackages.mod_tile
+- apbs
+- bicgl
+- bicpl
+- c3d
+- cantor
+- cdo
+- ceres-solver
+- ceres-solver.dev
+- cholmod-extra
+- cloudcompare
+- conglomerate
+- costa
+- cp2k
+- dbcsr
+- dcgm
+- deface
+- deface.dist
+- digikam
+- dl-poly-classic-mpi
+- dtcmp
+- dtcmp.dev
+- eccodes
+- elastix
+- elmerfem
+- elpa
+- elpa.dev
+- elpa.doc
+- elpa.man
+- entwine
+- febio
+- fftwMpi
+- fftwMpi.dev
+- fftwMpi.info
+- fftwMpi.man
+- flowblade
+- freecad
+- frigate
+- g2o
+- g2o.debug
+- g2o.dev
+- gama
+- gdal (python311Packages.gdal)
+- gegl
+- gegl.dev
+- gegl.devdoc
+- getdp
+- gimp
+- gimp-with-plugins
+- gimp.dev
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- globalarrays
+- gmt
+- gnome-photos
+- gnome-photos.installedTests
+- gnudatalanguage
+- gplates
+- gpt2tc
+- grass
+- gromacsMpi (gromacsCudaMpi)
+- gromacsMpi.dev (gromacsCudaMpi.dev)
+- gromacsMpi.man (gromacsCudaMpi.man)
+- hal-hardware-analyzer
+- hdf5-mpi
+- hdf5-mpi.bin
+- hdf5-mpi.dev
+- highfive-mpi
+- hikounomizu
+- hp2p
+- hpcg
+- hpl
+- inormalize
+- intensity-normalization (python311Packages.intensity-normalization)
+- intensity-normalization.dist (python311Packages.intensity-normalization.dist)
+- ior
+- itk
+- itk_5_2
+- jupyter-all
+- kdePackages.kdenlive
+- kdePackages.kdenlive.debug
+- kdePackages.kdenlive.dev
+- kdePackages.kdenlive.devtools
+- kdePackages.mlt
+- kdePackages.mlt.dev
+- kdePackages.spectacle
+- kdePackages.spectacle.debug
+- kdePackages.spectacle.dev
+- kdePackages.spectacle.devtools
+- kdenlive (libsForQt5.kdenlive)
+- koboldcpp
+- krita (krita-beta)
+- krita-plugin-gmic
+- labplot
+- lammps-mpi
+- libcircle
+- libcircle.dev
+- libmbd
+- libminc
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
+- librsb
+- libsForQt5.mauikit-imagetools
+- libsForQt5.mlt
+- libsForQt5.mlt.dev
+- libsForQt5.pix
+- libtensorflow (libtensorflow-bin ,libtensorflow-bin.python ,libtensorflow.python)
+- libvdwxc
+- lightgbm
+- llama-cpp
+- local-ai
+- lwgrp
+- lwgrp.dev
+- maa-assistant-arknights
+- maa-cli
+- magika (python311Packages.magika)
+- magika.dist (python311Packages.magika.dist)
+- mapcache
+- mapnik
+- mapproxy
+- mapproxy.dist
+- mapserver
+- merkaartor
+- migrate
+- minari (python311Packages.minari)
+- minari.dist (python311Packages.minari.dist)
+- minc_tools
+- minc_widgets
+- mirtk
+- mlt
+- mlt.dev
+- mni_autoreg
+- monado
+- mpi
+- mpi.dev
+- mpi.man
+- mpifileutils
+- mpifileutils.dev
+- mpifileutils.man
+- mrtrix
+- mysql-workbench
+- n3
+- naev
+- natron
+- nco
+- ncview
+- nest-mpi
+- netcdf
+- netcdf-mpi
+- netcdfcxx4
+- netcdffortran
+- neuron-full (python311Packages.neuronpy)
+- neuron-mpi
+- nwchem
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.obs-backgroundremoval
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- octopus
+- oobicpl
+- openai-whisper-cpp
+- opencomposite-helper
+- openems
+- openmvg
+- openmvs
+- openorienteering-mapper
+- opensplat (opensplatWithCuda)
+- opentrack
+- openturns
+- osm2pgsql
+- ovito
+- p4est
+- p4est-dbg
+- p4est-sc
+- p4est-sc-dbg
+- paraview
+- parmetis
+- pdal
+- perl536Packages.Tirex
+- perl536Packages.Tirex.devdoc
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+- petsc
+- pfft
+- pfft.dev
+- photonvision
+- pnfft
+- pnfft.dev
+- precice
+- private-gpt
+- private-gpt.dist
+- prometheus-dcgm-exporter
+- pymol
+- pymol.dist
+- python311Packages.aeppl
+- python311Packages.aeppl.dist
+- python311Packages.aesara
+- python311Packages.aesara.dist
+- python311Packages.ale-py
+- python311Packages.ale-py.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.augmax
+- python311Packages.augmax.dist
+- python311Packages.awkward
+- python311Packages.awkward.dist
+- python311Packages.baselines
+- python311Packages.baselines.dist
+- python311Packages.bitsandbytes
+- python311Packages.bitsandbytes.dist
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.boltztrap2
+- python311Packages.boltztrap2.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python311Packages.chainer
+- python311Packages.chainer.dist
+- python311Packages.chex
+- python311Packages.chex.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.cvxopt
+- python311Packages.cvxopt.dist
+- python311Packages.cvxpy
+- python311Packages.cvxpy.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.dask-mpi
+- python311Packages.dask-mpi.dist
+- python311Packages.datashader
+- python311Packages.datashader.dist
+- python311Packages.django-bootstrap4
+- python311Packages.django-bootstrap4.dist
+- python311Packages.django-bootstrap5
+- python311Packages.django-bootstrap5.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.eccodes
+- python311Packages.edward
+- python311Packages.edward.dist
+- python311Packages.encodec
+- python311Packages.encodec.dist
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.fairseq
+- python311Packages.fairseq.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.fenics
+- python311Packages.fenics.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.fipy
+- python311Packages.fipy.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geodatasets
+- python311Packages.geodatasets.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.gpaw
+- python311Packages.gpaw.dist
+- python311Packages.gpt-2-simple
+- python311Packages.gpt-2-simple.dist
+- python311Packages.grad-cam
+- python311Packages.grad-cam.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.h5netcdf
+- python311Packages.h5netcdf.dist
+- python311Packages.h5py-mpi
+- python311Packages.h5py-mpi.dist
+- python311Packages.hoomd-blue
+- python311Packages.imgcat
+- python311Packages.imgcat.dist
+- python311Packages.islpy
+- python311Packages.islpy.dist
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib (python311Packages.jaxlib-build ,python311Packages.jaxlibWithCuda)
+- python311Packages.jaxlib.dist (python311Packages.jaxlib-build.dist ,python311Packages.jaxlibWithCuda.dist)
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.jmp
+- python311Packages.jmp.dist
+- python311Packages.libpysal
+- python311Packages.libpysal.dist
+- python311Packages.lightgbm
+- python311Packages.lightgbm.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.loopy (python311Packages.loo-py)
+- python311Packages.loopy.dist (python311Packages.loo-py.dist)
+- python311Packages.mapclassify
+- python311Packages.mapclassify.dist
+- python311Packages.medpy
+- python311Packages.medpy.dist
+- python311Packages.meep
+- python311Packages.meshio
+- python311Packages.meshio.dist
+- python311Packages.mhcflurry
+- python311Packages.mhcflurry.dist
+- python311Packages.mlt
+- python311Packages.mlt.dev
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.morecantile
+- python311Packages.morecantile.dist
+- python311Packages.mpi4py
+- python311Packages.mpi4py.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.nanobind
+- python311Packages.nanobind.dist
+- python311Packages.nest
+- python311Packages.netcdf4
+- python311Packages.netcdf4.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.objax
+- python311Packages.objax.dist
+- python311Packages.onnxruntime
+- python311Packages.onnxruntime.dist
+- python311Packages.opensfm
+- python311Packages.opensfm.dist
+- python311Packages.openturns
+- python311Packages.optax
+- python311Packages.optax.dist
+- python311Packages.optax.testsout
+- python311Packages.orbax-checkpoint
+- python311Packages.orbax-checkpoint.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.osqp
+- python311Packages.osqp.dist
+- python311Packages.pdf2docx
+- python311Packages.pdf2docx.dist
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.picos
+- python311Packages.picos.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.pot
+- python311Packages.pot.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pydicom-seg
+- python311Packages.pydicom-seg.dist
+- python311Packages.pygmt
+- python311Packages.pygmt.dist
+- python311Packages.pymc (python311Packages.pymc3)
+- python311Packages.pymc.dist (python311Packages.pymc3.dist)
+- python311Packages.pymedio
+- python311Packages.pymedio.dist
+- python311Packages.pyogrio
+- python311Packages.pyogrio.dist
+- python311Packages.pyprecice
+- python311Packages.pyprecice.dist
+- python311Packages.pyradiomics
+- python311Packages.pyradiomics.dist
+- python311Packages.pysilero-vad
+- python311Packages.pysilero-vad.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.python-csxcad
+- python311Packages.python-csxcad.dist
+- python311Packages.python-mapnik
+- python311Packages.python-mapnik.dist
+- python311Packages.python-openems
+- python311Packages.python-openems.dist
+- python311Packages.torch-bin (python311Packages.pytorch-bin)
+- python311Packages.torch-bin.dist (python311Packages.pytorch-bin.dist)
+- python311Packages.pytorch-metric-learning
+- python311Packages.pytorch-metric-learning.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python311Packages.qpsolvers
+- python311Packages.qpsolvers.dist
+- python311Packages.qutip
+- python311Packages.qutip.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python311Packages.rioxarray
+- python311Packages.rioxarray.dist
+- python311Packages.scikit-survival
+- python311Packages.scikit-survival.dist
+- python311Packages.scikits-odes
+- python311Packages.scikits-odes.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.simpleitk
+- python311Packages.simpleitk.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.speechbrain
+- python311Packages.speechbrain.dist
+- python311Packages.tensorflow (python311Packages.tensorflow-build ,python311Packages.tensorflow-build_2 ,python311Packages.tensorflowWithCuda)
+- python311Packages.tensorflow-bin (python311Packages.tensorflow-bin_2)
+- python311Packages.tensorflow-bin.dist (python311Packages.tensorflow-bin_2.dist)
+- python311Packages.tensorflow.dist (python311Packages.tensorflow-build.dist ,python311Packages.tensorflowWithCuda.dist)
+- python311Packages.tensorflow-probability
+- python311Packages.tensorflow-probability.dist
+- python311Packages.tensorflowWithoutCuda
+- python311Packages.tensorflowWithoutCuda.dist
+- python311Packages.tensorrt
+- python311Packages.tensorrt.dist
+- python311Packages.tflearn
+- python311Packages.tflearn.dist
+- python311Packages.torch-audiomentations
+- python311Packages.torch-audiomentations.dist
+- python311Packages.torch-pitch-shift
+- python311Packages.torch-pitch-shift.dist
+- python311Packages.torchWithRocm
+- python311Packages.torchWithRocm.cxxdev
+- python311Packages.torchWithRocm.dev
+- python311Packages.torchWithRocm.dist
+- python311Packages.torchWithRocm.lib
+- python311Packages.torchaudio
+- python311Packages.torchaudio-bin
+- python311Packages.torchaudio-bin.dist
+- python311Packages.torchaudio.dist
+- python311Packages.torchio
+- python311Packages.torchio.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python311Packages.torchvision-bin
+- python311Packages.torchvision-bin.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.trfl
+- python311Packages.trfl.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- python311Packages.wrf-python
+- python311Packages.wrf-python.dist
+- python311Packages.xformers
+- python311Packages.xformers.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python312Packages.awkward
+- python312Packages.awkward.dist
+- python312Packages.bitsandbytes
+- python312Packages.bitsandbytes.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.boltztrap2
+- python312Packages.boltztrap2.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.cartopy
+- python312Packages.cartopy.dist
+- python312Packages.chainer
+- python312Packages.chainer.dist
+- python312Packages.chex
+- python312Packages.chex.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.cvxopt
+- python312Packages.cvxopt.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.django-bootstrap4
+- python312Packages.django-bootstrap4.dist
+- python312Packages.django-bootstrap5
+- python312Packages.django-bootstrap5.dist
+- python312Packages.eccodes
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.fairseq
+- python312Packages.fairseq.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python312Packages.ffcv
+- python312Packages.ffcv.dist
+- python312Packages.fiona
+- python312Packages.fiona.dist
+- python312Packages.fipy
+- python312Packages.fipy.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.gdal
+- python312Packages.geodatasets
+- python312Packages.geodatasets.dist
+- python312Packages.geopandas
+- python312Packages.geopandas.dist
+- python312Packages.gpaw
+- python312Packages.gpaw.dist
+- python312Packages.grad-cam
+- python312Packages.grad-cam.dist
+- python312Packages.gumath
+- python312Packages.gumath.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.h5netcdf
+- python312Packages.h5netcdf.dist
+- python312Packages.h5py-mpi
+- python312Packages.h5py-mpi.dist
+- python312Packages.hoomd-blue
+- python312Packages.jax
+- python312Packages.jax.dist
+- python312Packages.jaxlib (python312Packages.jaxlib-build ,python312Packages.jaxlibWithCuda)
+- python312Packages.jaxlib.dist (python312Packages.jaxlib-build.dist ,python312Packages.jaxlibWithCuda.dist)
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.jmp
+- python312Packages.jmp.dist
+- python312Packages.libpysal
+- python312Packages.libpysal.dist
+- python312Packages.lightgbm
+- python312Packages.lightgbm.dist
+- python312Packages.magika
+- python312Packages.magika.dist
+- python312Packages.mapclassify
+- python312Packages.mapclassify.dist
+- python312Packages.medpy
+- python312Packages.medpy.dist
+- python312Packages.meep
+- python312Packages.meshio
+- python312Packages.meshio.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mlt
+- python312Packages.mlt.dev
+- python312Packages.morecantile
+- python312Packages.morecantile.dist
+- python312Packages.mpi4py
+- python312Packages.mpi4py.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.nest
+- python312Packages.netcdf4
+- python312Packages.netcdf4.dist
+- python312Packages.neuronpy
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.onnxruntime
+- python312Packages.onnxruntime.dist
+- python312Packages.opensfm
+- python312Packages.opensfm.dist
+- python312Packages.openturns
+- python312Packages.optax
+- python312Packages.optax.dist
+- python312Packages.optax.testsout
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.osmnx
+- python312Packages.osmnx.dist
+- python312Packages.osqp
+- python312Packages.osqp.dist
+- python312Packages.pdf2docx
+- python312Packages.pdf2docx.dist
+- python312Packages.picos
+- python312Packages.picos.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.pydicom-seg
+- python312Packages.pydicom-seg.dist
+- python312Packages.pygmt
+- python312Packages.pygmt.dist
+- python312Packages.pymedio
+- python312Packages.pymedio.dist
+- python312Packages.pyogrio
+- python312Packages.pyogrio.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.pyradiomics
+- python312Packages.pyradiomics.dist
+- python312Packages.pysilero-vad
+- python312Packages.pysilero-vad.dist
+- python312Packages.python-csxcad
+- python312Packages.python-csxcad.dist
+- python312Packages.python-openems
+- python312Packages.python-openems.dist
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-metric-learning.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist
+- python312Packages.qpsolvers
+- python312Packages.qpsolvers.dist
+- python312Packages.qutip
+- python312Packages.qutip.dist
+- python312Packages.rasterio
+- python312Packages.rasterio.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist
+- python312Packages.rioxarray
+- python312Packages.rioxarray.dist
+- python312Packages.scikit-survival
+- python312Packages.scikit-survival.dist
+- python312Packages.scikits-odes
+- python312Packages.scikits-odes.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.simpleitk
+- python312Packages.simpleitk.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+- python312Packages.speechbrain
+- python312Packages.speechbrain.dist
+- python312Packages.tensorrt
+- python312Packages.tensorrt.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torch-pitch-shift
+- python312Packages.torch-pitch-shift.dist
+- python312Packages.torchWithRocm
+- python312Packages.torchWithRocm.cxxdev
+- python312Packages.torchWithRocm.dev
+- python312Packages.torchWithRocm.dist
+- python312Packages.torchWithRocm.lib
+- python312Packages.torchaudio
+- python312Packages.torchaudio.dist
+- python312Packages.torchio
+- python312Packages.torchio.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python312Packages.wktutils
+- python312Packages.wktutils.dist
+- python312Packages.wrf-python
+- python312Packages.wrf-python.dist
+- python312Packages.xformers
+- python312Packages.xformers.dist
+- pytrainer
+- pytrainer.dist
+- qgis
+- qgis-ltr
+- qmapshack
+- quantum-espresso (quantum-espresso-mpi)
+- raxml-mpi
+- rocmPackages.rocalution
+- rocmPackages.rocprofiler
+- rocmPackages_5.mivisionx (rocmPackages_5.mivisionx-hip)
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-opencl
+- rocmPackages_5.rocalution
+- rocmPackages_5.rocprofiler
+- rtabmap
+- saga
+- sage
+- sageWithDoc
+- scalapack
+- scalapack.dev
+- scotch
+- sdrangel
+- shotcut
+- siesta-mpi
+- simpleitk
+- sirius
+- sirius.dev
+- spfft
+- spla
+- spla.dev
+- sqlite-vss
+- suitesparse
+- suitesparse.dev
+- suitesparse.doc
+- suitesparse_4_4
+- sumo
+- sundials
+- sundials.examples
+- synfigstudio
+- t-rex
+- tabby
+- toppler
+- trilinos
+- trilinos-mpi
+- udig
+- ueberzugpp
+- vpv
+- waifu2x-converter-cpp
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- witnessme
+- witnessme.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
+- xfitter
+- xpano
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+- ytfzf
+
+  1972 packages built:
+
+- MIDIVisualizer
+- aitrack
+- ansel
+- audiobookshelf
+- auto-multiple-choice
+- backgroundremover
+- backgroundremover.dist
+- blender
+- blender-hip
+- catboost
+- catboost.dev
+- cctag
+- cctag.dev
+- cctag.lib
+- ctranslate2
+- cudaPackages.autoAddDriverRunpath (cudaPackages_10.autoAddDriverRunpath ,cudaPackages_10_0.autoAddDriverRunpath ,cudaPackages_10_1.autoAddDriverRunpath ,cudaPackages_11.autoAddDriverRunpath ,cudaPackages_11_0.autoAddDriverRunpath ,cudaPackages_11_1.autoAddDriverRunpath ,cudaPackages_11_2.autoAddDriverRunpath ,cudaPackages_11_3.autoAddDriverRunpath ,cudaPackages_11_4.autoAddDriverRunpath ,cudaPackages_11_5.autoAddDriverRunpath ,cudaPackages_11_6.autoAddDriverRunpath ,cudaPackages_11_7.autoAddDriverRunpath ,cudaPackages_12_0.autoAddDriverRunpath ,cudaPackages_12_1.autoAddDriverRunpath ,cudaPackages_12_2.autoAddDriverRunpath ,cudaPackages_12_3.autoAddDriverRunpath)
+- cudaPackages.autoFixElfFiles (cudaPackages_10.autoFixElfFiles ,cudaPackages_10_0.autoFixElfFiles ,cudaPackages_10_1.autoFixElfFiles ,cudaPackages_11.autoFixElfFiles ,cudaPackages_11_0.autoFixElfFiles ,cudaPackages_11_1.autoFixElfFiles ,cudaPackages_11_2.autoFixElfFiles ,cudaPackages_11_3.autoFixElfFiles ,cudaPackages_11_4.autoFixElfFiles ,cudaPackages_11_5.autoFixElfFiles ,cudaPackages_11_6.autoFixElfFiles ,cudaPackages_11_7.autoFixElfFiles ,cudaPackages_12_0.autoFixElfFiles ,cudaPackages_12_1.autoFixElfFiles ,cudaPackages_12_2.autoFixElfFiles ,cudaPackages_12_3.autoFixElfFiles)
+- cudaPackages.backendStdenv
+- cudaPackages.cuda_cccl (cudaPackages.cuda_cccl.dev)
+- cudaPackages.cuda_cudart (cudaPackages.cuda_cudart.dev ,cudaPackages.cuda_cudart.lib ,cudaPackages.cuda_cudart.static ,cudaPackages.cuda_cudart.stubs)
+- cudaPackages.cuda_cuobjdump (cudaPackages.cuda_cuobjdump.bin)
+- cudaPackages.cuda_cupti (cudaPackages.cuda_cupti.dev ,cudaPackages.cuda_cupti.lib ,cudaPackages.cuda_cupti.sample ,cudaPackages.cuda_cupti.static)
+- cudaPackages.cuda_cuxxfilt (cudaPackages.cuda_cuxxfilt.bin ,cudaPackages.cuda_cuxxfilt.dev ,cudaPackages.cuda_cuxxfilt.static)
+- cudaPackages.cuda_demo_suite
+- cudaPackages.cuda_documentation
+- cudaPackages.cuda_gdb (cudaPackages.cuda_gdb.bin)
+- cudaPackages.cuda_nsight (cudaPackages.cuda_nsight.bin)
+- cudaPackages.cuda_nvcc (cudaPackages.cuda_nvcc.bin ,cudaPackages.cuda_nvcc.dev ,cudaPackages.cuda_nvcc.static)
+- cudaPackages.cuda_nvdisasm (cudaPackages.cuda_nvdisasm.bin)
+- cudaPackages.cuda_nvml_dev (cudaPackages.cuda_nvml_dev.dev ,cudaPackages.cuda_nvml_dev.lib ,cudaPackages.cuda_nvml_dev.static ,cudaPackages.cuda_nvml_dev.stubs)
+- cudaPackages.cuda_nvprof (cudaPackages.cuda_nvprof.bin ,cudaPackages.cuda_nvprof.lib)
+- cudaPackages.cuda_nvprune (cudaPackages.cuda_nvprune.bin)
+- cudaPackages.cuda_nvrtc (cudaPackages.cuda_nvrtc.dev ,cudaPackages.cuda_nvrtc.lib ,cudaPackages.cuda_nvrtc.static ,cudaPackages.cuda_nvrtc.stubs)
+- cudaPackages.cuda_nvtx (cudaPackages.cuda_nvtx.dev ,cudaPackages.cuda_nvtx.lib)
+- cudaPackages.cuda_nvvp (cudaPackages.cuda_nvvp.bin)
+- cudaPackages.cuda_opencl (cudaPackages.cuda_opencl.dev ,cudaPackages.cuda_opencl.lib)
+- cudaPackages.cuda_profiler_api (cudaPackages.cuda_profiler_api.dev)
+- cudaPackages.cuda_sanitizer_api (cudaPackages.cuda_sanitizer_api.bin)
+- cudaPackages.cudatoolkit
+- cudaPackages.cudatoolkit-legacy-runfile
+- cudaPackages.cudatoolkit-legacy-runfile.doc
+- cudaPackages.cudatoolkit-legacy-runfile.lib
+- cudaPackages.cudnn (cudaPackages.cudnn.dev ,cudaPackages.cudnn.lib ,cudaPackages.cudnn.static)
+- cudaPackages.cudnn_8 (cudaPackages.cudnn_8.dev ,cudaPackages.cudnn_8.lib ,cudaPackages.cudnn_8.static)
+- cudaPackages.cudnn_8_8 (cudaPackages.cudnn_8_8.dev ,cudaPackages.cudnn_8_8.lib ,cudaPackages.cudnn_8_8.static)
+- cudaPackages.cudnn_9_0 (cudaPackages.cudnn_9_0.dev ,cudaPackages.cudnn_9_0.lib ,cudaPackages.cudnn_9_0.static)
+- cudaPackages.cuquantum (cudaPackages.cuquantum.dev ,cudaPackages.cuquantum.lib ,cudaPackages.cuquantum.static)
+- cudaPackages.cuquantum_23 (cudaPackages.cuquantum_23.dev ,cudaPackages.cuquantum_23.lib ,cudaPackages.cuquantum_23.static)
+- cudaPackages.cuquantum_23_03 (cudaPackages.cuquantum_23_03.dev ,cudaPackages.cuquantum_23_03.lib ,cudaPackages.cuquantum_23_03.static)
+- cudaPackages.cuquantum_23_06 (cudaPackages.cuquantum_23_06.dev ,cudaPackages.cuquantum_23_06.lib ,cudaPackages.cuquantum_23_06.static)
+- cudaPackages.fabricmanager (cudaPackages.fabricmanager.bin ,cudaPackages.fabricmanager.dev ,cudaPackages.fabricmanager.lib)
+- cudaPackages.imex
+- cudaPackages.libcal (cudaPackages.libcal.dev ,cudaPackages.libcal.lib)
+- cudaPackages.libcublas (cudaPackages.libcublas.dev ,cudaPackages.libcublas.lib ,cudaPackages.libcublas.static ,cudaPackages.libcublas.stubs)
+- cudaPackages.libcublasmp (cudaPackages.libcublasmp.dev ,cudaPackages.libcublasmp.lib)
+- cudaPackages.libcublasmp_0_1 (cudaPackages.libcublasmp_0_1.dev ,cudaPackages.libcublasmp_0_1.lib)
+- cudaPackages.libcudss (cudaPackages.libcudss.dev ,cudaPackages.libcudss.lib ,cudaPackages.libcudss.static)
+- cudaPackages.libcudss_0_1 (cudaPackages.libcudss_0_1.dev ,cudaPackages.libcudss_0_1.lib ,cudaPackages.libcudss_0_1.static)
+- cudaPackages.libcufft (cudaPackages.libcufft.dev ,cudaPackages.libcufft.lib ,cudaPackages.libcufft.static ,cudaPackages.libcufft.stubs)
+- cudaPackages.libcufile (cudaPackages.libcufile.dev ,cudaPackages.libcufile.lib ,cudaPackages.libcufile.static)
+- cudaPackages.libcurand (cudaPackages.libcurand.dev ,cudaPackages.libcurand.lib ,cudaPackages.libcurand.static ,cudaPackages.libcurand.stubs)
+- cudaPackages.libcusolver (cudaPackages.libcusolver.dev ,cudaPackages.libcusolver.lib ,cudaPackages.libcusolver.static ,cudaPackages.libcusolver.stubs)
+- cudaPackages.libcusolvermp (cudaPackages.libcusolvermp.dev ,cudaPackages.libcusolvermp.lib)
+- cudaPackages.libcusolvermp_0_4 (cudaPackages.libcusolvermp_0_4.dev ,cudaPackages.libcusolvermp_0_4.lib)
+- cudaPackages.libcusparse (cudaPackages.libcusparse.dev ,cudaPackages.libcusparse.lib ,cudaPackages.libcusparse.static ,cudaPackages.libcusparse.stubs)
+- cudaPackages.libcusparse_lt (cudaPackages.libcusparse_lt.dev ,cudaPackages.libcusparse_lt.lib ,cudaPackages.libcusparse_lt.static)
+- cudaPackages.libcusparse_lt_0_5 (cudaPackages.libcusparse_lt_0_5.dev ,cudaPackages.libcusparse_lt_0_5.lib ,cudaPackages.libcusparse_lt_0_5.static)
+- cudaPackages.libcutensor (cudaPackages.libcutensor.dev ,cudaPackages.libcutensor.lib ,cudaPackages.libcutensor.static)
+- cudaPackages.libcutensor_1 (cudaPackages.libcutensor_1.dev ,cudaPackages.libcutensor_1.lib ,cudaPackages.libcutensor_1.static)
+- cudaPackages.libcutensor_1_6 (cudaPackages.libcutensor_1_6.dev ,cudaPackages.libcutensor_1_6.lib ,cudaPackages.libcutensor_1_6.static)
+- cudaPackages.libnpp (cudaPackages.libnpp.dev ,cudaPackages.libnpp.lib ,cudaPackages.libnpp.static ,cudaPackages.libnpp.stubs)
+- cudaPackages.libnvfatbin (cudaPackages.libnvfatbin.dev ,cudaPackages.libnvfatbin.lib ,cudaPackages.libnvfatbin.static ,cudaPackages.libnvfatbin.stubs)
+- cudaPackages.libnvidia_nscq (cudaPackages.libnvidia_nscq.lib)
+- cudaPackages.libnvjitlink (cudaPackages.libnvjitlink.dev ,cudaPackages.libnvjitlink.lib ,cudaPackages.libnvjitlink.static ,cudaPackages.libnvjitlink.stubs)
+- cudaPackages.libnvjpeg (cudaPackages.libnvjpeg.dev ,cudaPackages.libnvjpeg.lib ,cudaPackages.libnvjpeg.static ,cudaPackages.libnvjpeg.stubs)
+- cudaPackages.libnvjpeg_2k (cudaPackages.libnvjpeg_2k.dev ,cudaPackages.libnvjpeg_2k.lib ,cudaPackages.libnvjpeg_2k.static)
+- cudaPackages.libnvjpeg_2k_0_7 (cudaPackages.libnvjpeg_2k_0_7.dev ,cudaPackages.libnvjpeg_2k_0_7.lib ,cudaPackages.libnvjpeg_2k_0_7.static)
+- cudaPackages.libnvtiff (cudaPackages.libnvtiff.dev ,cudaPackages.libnvtiff.lib ,cudaPackages.libnvtiff.static)
+- cudaPackages.markForCudatoolkitRootHook
+- cudaPackages.nccl
+- cudaPackages.nccl-tests
+- cudaPackages.nccl.dev
+- cudaPackages.nccl.static
+- cudaPackages.nsight_compute (cudaPackages.nsight_compute.bin)
+- cudaPackages.nsight_systems (cudaPackages.nsight_systems.bin)
+- cudaPackages.nvidia_fs
+- cudaPackages.saxpy
+- cudaPackages.setupCudaHook
+- cudaPackages.tensorrt (cudaPackages.tensorrt.bin ,cudaPackages.tensorrt.dev ,cudaPackages.tensorrt.lib ,cudaPackages.tensorrt.python ,cudaPackages.tensorrt.sample ,cudaPackages.tensorrt.static ,cudaPackages.tensorrt.stubs)
+- cudaPackages_10.cudatoolkit (cudaPackages_10.cudatoolkit-legacy-runfile)
+- cudaPackages_10.cudatoolkit.doc (cudaPackages_10.cudatoolkit-legacy-runfile.doc)
+- cudaPackages_10.cudatoolkit.lib (cudaPackages_10.cudatoolkit-legacy-runfile.lib)
+- cudaPackages_10.cudnn (cudaPackages_10.cudnn.dev ,cudaPackages_10.cudnn.lib ,cudaPackages_10.cudnn.static)
+- cudaPackages_10.cudnn_8_5 (cudaPackages_10.cudnn_8_5.dev ,cudaPackages_10.cudnn_8_5.lib ,cudaPackages_10.cudnn_8_5.static)
+- cudaPackages_10.cudnn_8_6 (cudaPackages_10.cudnn_8_6.dev ,cudaPackages_10.cudnn_8_6.lib ,cudaPackages_10.cudnn_8_6.static)
+- cudaPackages_10.libcutensor (cudaPackages_10.libcutensor.dev ,cudaPackages_10.libcutensor.lib ,cudaPackages_10.libcutensor.static)
+- cudaPackages_10.libcutensor_1_3 (cudaPackages_10.libcutensor_1_3.dev ,cudaPackages_10.libcutensor_1_3.lib ,cudaPackages_10.libcutensor_1_3.static)
+- cudaPackages_10.libcutensor_1_4 (cudaPackages_10.libcutensor_1_4.dev ,cudaPackages_10.libcutensor_1_4.lib ,cudaPackages_10.libcutensor_1_4.static)
+- cudaPackages_10.libcutensor_1_5 (cudaPackages_10.libcutensor_1_5.dev ,cudaPackages_10.libcutensor_1_5.lib ,cudaPackages_10.libcutensor_1_5.static)
+- cudaPackages_10.libcutensor_1_6 (cudaPackages_10.libcutensor_1_6.dev ,cudaPackages_10.libcutensor_1_6.lib ,cudaPackages_10.libcutensor_1_6.static)
+- cudaPackages_10.markForCudatoolkitRootHook
+- cudaPackages_10.saxpy
+- cudaPackages_10.setupCudaHook
+- cudaPackages_10_0.backendStdenv
+- cudaPackages_10_0.cudatoolkit (cudaPackages_10_0.cudatoolkit-legacy-runfile)
+- cudaPackages_10_0.cudatoolkit.doc (cudaPackages_10_0.cudatoolkit-legacy-runfile.doc)
+- cudaPackages_10_0.cudatoolkit.lib (cudaPackages_10_0.cudatoolkit-legacy-runfile.lib)
+- cudaPackages_10_0.markForCudatoolkitRootHook
+- cudaPackages_10_0.saxpy
+- cudaPackages_10_0.setupCudaHook
+- cudaPackages_10_1.backendStdenv
+- cudaPackages_10_1.cudatoolkit (cudaPackages_10_1.cudatoolkit-legacy-runfile)
+- cudaPackages_10_1.cudatoolkit.doc (cudaPackages_10_1.cudatoolkit-legacy-runfile.doc)
+- cudaPackages_10_1.cudatoolkit.lib (cudaPackages_10_1.cudatoolkit-legacy-runfile.lib)
+- cudaPackages_10_1.cudnn (cudaPackages_10_1.cudnn.dev ,cudaPackages_10_1.cudnn.lib ,cudaPackages_10_1.cudnn.static)
+- cudaPackages_10_1.cudnn_8_5 (cudaPackages_10_1.cudnn_8_5.dev ,cudaPackages_10_1.cudnn_8_5.lib ,cudaPackages_10_1.cudnn_8_5.static)
+- cudaPackages_10_1.cudnn_8_6 (cudaPackages_10_1.cudnn_8_6.dev ,cudaPackages_10_1.cudnn_8_6.lib ,cudaPackages_10_1.cudnn_8_6.static)
+- cudaPackages_10_1.markForCudatoolkitRootHook
+- cudaPackages_10_1.saxpy
+- cudaPackages_10_1.setupCudaHook
+- cudaPackages_11.cuda_cccl (cudaPackages_11.cuda_cccl.dev)
+- cudaPackages_11.cuda_cudart (cudaPackages_11.cuda_cudart.dev ,cudaPackages_11.cuda_cudart.lib ,cudaPackages_11.cuda_cudart.static ,cudaPackages_11.cuda_cudart.stubs)
+- cudaPackages_11.cuda_cuobjdump (cudaPackages_11.cuda_cuobjdump.bin)
+- cudaPackages_11.cuda_cupti (cudaPackages_11.cuda_cupti.dev ,cudaPackages_11.cuda_cupti.lib ,cudaPackages_11.cuda_cupti.sample ,cudaPackages_11.cuda_cupti.static)
+- cudaPackages_11.cuda_cuxxfilt (cudaPackages_11.cuda_cuxxfilt.bin ,cudaPackages_11.cuda_cuxxfilt.dev ,cudaPackages_11.cuda_cuxxfilt.static)
+- cudaPackages_11.cuda_demo_suite
+- cudaPackages_11.cuda_documentation
+- cudaPackages_11.cuda_gdb (cudaPackages_11.cuda_gdb.bin)
+- cudaPackages_11.cuda_memcheck (cudaPackages_11.cuda_memcheck.bin)
+- cudaPackages_11.cuda_nsight (cudaPackages_11.cuda_nsight.bin)
+- cudaPackages_11.cuda_nvcc (cudaPackages_11.cuda_nvcc.bin ,cudaPackages_11.cuda_nvcc.dev ,cudaPackages_11.cuda_nvcc.static)
+- cudaPackages_11.cuda_nvdisasm (cudaPackages_11.cuda_nvdisasm.bin)
+- cudaPackages_11.cuda_nvml_dev (cudaPackages_11.cuda_nvml_dev.dev ,cudaPackages_11.cuda_nvml_dev.lib ,cudaPackages_11.cuda_nvml_dev.stubs)
+- cudaPackages_11.cuda_nvprof (cudaPackages_11.cuda_nvprof.bin ,cudaPackages_11.cuda_nvprof.lib)
+- cudaPackages_11.cuda_nvprune (cudaPackages_11.cuda_nvprune.bin)
+- cudaPackages_11.cuda_nvrtc (cudaPackages_11.cuda_nvrtc.dev ,cudaPackages_11.cuda_nvrtc.lib ,cudaPackages_11.cuda_nvrtc.static ,cudaPackages_11.cuda_nvrtc.stubs)
+- cudaPackages_11.cuda_nvtx (cudaPackages_11.cuda_nvtx.dev ,cudaPackages_11.cuda_nvtx.lib)
+- cudaPackages_11.cuda_nvvp (cudaPackages_11.cuda_nvvp.bin)
+- cudaPackages_11.cuda_profiler_api (cudaPackages_11.cuda_profiler_api.dev)
+- cudaPackages_11.cuda_sanitizer_api (cudaPackages_11.cuda_sanitizer_api.bin)
+- cudaPackages_11.cudatoolkit
+- cudaPackages_11.cudatoolkit-legacy-runfile
+- cudaPackages_11.cudatoolkit-legacy-runfile.doc
+- cudaPackages_11.cudatoolkit-legacy-runfile.lib
+- cudaPackages_11.cudnn (cudaPackages_11.cudnn.dev ,cudaPackages_11.cudnn.lib ,cudaPackages_11.cudnn.static)
+- cudaPackages_11.cudnn_8 (cudaPackages_11.cudnn_8.dev ,cudaPackages_11.cudnn_8.lib ,cudaPackages_11.cudnn_8.static)
+- cudaPackages_11.cudnn_8_5 (cudaPackages_11.cudnn_8_5.dev ,cudaPackages_11.cudnn_8_5.lib ,cudaPackages_11.cudnn_8_5.static)
+- cudaPackages_11.cudnn_8_6 (cudaPackages_11.cudnn_8_6.dev ,cudaPackages_11.cudnn_8_6.lib ,cudaPackages_11.cudnn_8_6.static)
+- cudaPackages_11.cudnn_8_7 (cudaPackages_11.cudnn_8_7.dev ,cudaPackages_11.cudnn_8_7.lib ,cudaPackages_11.cudnn_8_7.static)
+- cudaPackages_11.cudnn_8_8 (cudaPackages_11.cudnn_8_8.dev ,cudaPackages_11.cudnn_8_8.lib ,cudaPackages_11.cudnn_8_8.static)
+- cudaPackages_11.cudnn_9_0 (cudaPackages_11.cudnn_9_0.dev ,cudaPackages_11.cudnn_9_0.lib ,cudaPackages_11.cudnn_9_0.static)
+- cudaPackages_11.cuquantum (cudaPackages_11.cuquantum.dev ,cudaPackages_11.cuquantum.lib ,cudaPackages_11.cuquantum.static)
+- cudaPackages_11.cuquantum_0 (cudaPackages_11.cuquantum_0.dev ,cudaPackages_11.cuquantum_0.lib ,cudaPackages_11.cuquantum_0.static)
+- cudaPackages_11.cuquantum_22 (cudaPackages_11.cuquantum_22.dev ,cudaPackages_11.cuquantum_22.lib ,cudaPackages_11.cuquantum_22.static)
+- cudaPackages_11.cuquantum_22_03 (cudaPackages_11.cuquantum_22_03.dev ,cudaPackages_11.cuquantum_22_03.lib ,cudaPackages_11.cuquantum_22_03.static)
+- cudaPackages_11.cuquantum_22_05 (cudaPackages_11.cuquantum_22_05.dev ,cudaPackages_11.cuquantum_22_05.lib ,cudaPackages_11.cuquantum_22_05.static)
+- cudaPackages_11.cuquantum_22_07 (cudaPackages_11.cuquantum_22_07.dev ,cudaPackages_11.cuquantum_22_07.lib ,cudaPackages_11.cuquantum_22_07.static)
+- cudaPackages_11.cuquantum_23 (cudaPackages_11.cuquantum_23.dev ,cudaPackages_11.cuquantum_23.lib ,cudaPackages_11.cuquantum_23.static)
+- cudaPackages_11.cuquantum_23_03 (cudaPackages_11.cuquantum_23_03.dev ,cudaPackages_11.cuquantum_23_03.lib ,cudaPackages_11.cuquantum_23_03.static)
+- cudaPackages_11.cuquantum_23_06 (cudaPackages_11.cuquantum_23_06.dev ,cudaPackages_11.cuquantum_23_06.lib ,cudaPackages_11.cuquantum_23_06.static)
+- cudaPackages_11.fabricmanager (cudaPackages_11.fabricmanager.bin ,cudaPackages_11.fabricmanager.dev ,cudaPackages_11.fabricmanager.lib)
+- cudaPackages_11.libcal (cudaPackages_11.libcal.dev ,cudaPackages_11.libcal.lib)
+- cudaPackages_11.libcublas (cudaPackages_11.libcublas.dev ,cudaPackages_11.libcublas.lib ,cudaPackages_11.libcublas.static ,cudaPackages_11.libcublas.stubs)
+- cudaPackages_11.libcublasmp (cudaPackages_11.libcublasmp.dev ,cudaPackages_11.libcublasmp.lib)
+- cudaPackages_11.libcublasmp_0_1 (cudaPackages_11.libcublasmp_0_1.dev ,cudaPackages_11.libcublasmp_0_1.lib)
+- cudaPackages_11.libcufft (cudaPackages_11.libcufft.dev ,cudaPackages_11.libcufft.lib ,cudaPackages_11.libcufft.static ,cudaPackages_11.libcufft.stubs)
+- cudaPackages_11.libcufile (cudaPackages_11.libcufile.dev ,cudaPackages_11.libcufile.lib ,cudaPackages_11.libcufile.sample ,cudaPackages_11.libcufile.static)
+- cudaPackages_11.libcurand (cudaPackages_11.libcurand.dev ,cudaPackages_11.libcurand.lib ,cudaPackages_11.libcurand.static ,cudaPackages_11.libcurand.stubs)
+- cudaPackages_11.libcusolver (cudaPackages_11.libcusolver.dev ,cudaPackages_11.libcusolver.lib ,cudaPackages_11.libcusolver.static ,cudaPackages_11.libcusolver.stubs)
+- cudaPackages_11.libcusolvermp (cudaPackages_11.libcusolvermp.dev ,cudaPackages_11.libcusolvermp.lib)
+- cudaPackages_11.libcusolvermp_0_4 (cudaPackages_11.libcusolvermp_0_4.dev ,cudaPackages_11.libcusolvermp_0_4.lib)
+- cudaPackages_11.libcusparse (cudaPackages_11.libcusparse.dev ,cudaPackages_11.libcusparse.lib ,cudaPackages_11.libcusparse.static ,cudaPackages_11.libcusparse.stubs)
+- cudaPackages_11.libcusparse_lt (cudaPackages_11.libcusparse_lt.dev ,cudaPackages_11.libcusparse_lt.lib ,cudaPackages_11.libcusparse_lt.static)
+- cudaPackages_11.libcusparse_lt_0_3 (cudaPackages_11.libcusparse_lt_0_3.dev ,cudaPackages_11.libcusparse_lt_0_3.lib ,cudaPackages_11.libcusparse_lt_0_3.static)
+- cudaPackages_11.libcutensor (cudaPackages_11.libcutensor.dev ,cudaPackages_11.libcutensor.lib ,cudaPackages_11.libcutensor.static)
+- cudaPackages_11.libcutensor_1 (cudaPackages_11.libcutensor_1.dev ,cudaPackages_11.libcutensor_1.lib ,cudaPackages_11.libcutensor_1.static)
+- cudaPackages_11.libcutensor_1_3 (cudaPackages_11.libcutensor_1_3.dev ,cudaPackages_11.libcutensor_1_3.lib ,cudaPackages_11.libcutensor_1_3.static)
+- cudaPackages_11.libcutensor_1_4 (cudaPackages_11.libcutensor_1_4.dev ,cudaPackages_11.libcutensor_1_4.lib ,cudaPackages_11.libcutensor_1_4.static)
+- cudaPackages_11.libcutensor_1_5 (cudaPackages_11.libcutensor_1_5.dev ,cudaPackages_11.libcutensor_1_5.lib ,cudaPackages_11.libcutensor_1_5.static)
+- cudaPackages_11.libcutensor_1_6 (cudaPackages_11.libcutensor_1_6.dev ,cudaPackages_11.libcutensor_1_6.lib ,cudaPackages_11.libcutensor_1_6.static)
+- cudaPackages_11.libnpp (cudaPackages_11.libnpp.dev ,cudaPackages_11.libnpp.lib ,cudaPackages_11.libnpp.static ,cudaPackages_11.libnpp.stubs)
+- cudaPackages_11.libnvidia_nscq (cudaPackages_11.libnvidia_nscq.lib)
+- cudaPackages_11.libnvjpeg (cudaPackages_11.libnvjpeg.dev ,cudaPackages_11.libnvjpeg.lib ,cudaPackages_11.libnvjpeg.static ,cudaPackages_11.libnvjpeg.stubs)
+- cudaPackages_11.libnvjpeg_2k (cudaPackages_11.libnvjpeg_2k.dev ,cudaPackages_11.libnvjpeg_2k.lib ,cudaPackages_11.libnvjpeg_2k.static)
+- cudaPackages_11.libnvjpeg_2k_0_7 (cudaPackages_11.libnvjpeg_2k_0_7.dev ,cudaPackages_11.libnvjpeg_2k_0_7.lib ,cudaPackages_11.libnvjpeg_2k_0_7.static)
+- cudaPackages_11.libnvtiff (cudaPackages_11.libnvtiff.dev ,cudaPackages_11.libnvtiff.lib ,cudaPackages_11.libnvtiff.static)
+- cudaPackages_11.markForCudatoolkitRootHook
+- cudaPackages_11.nccl
+- cudaPackages_11.nccl-tests
+- cudaPackages_11.nccl.dev
+- cudaPackages_11.nccl.static
+- cudaPackages_11.nsight_compute (cudaPackages_11.nsight_compute.bin)
+- cudaPackages_11.nsight_systems (cudaPackages_11.nsight_systems.bin)
+- cudaPackages_11.nvidia_fs
+- cudaPackages_11.saxpy
+- cudaPackages_11.setupCudaHook
+- cudaPackages_11.tensorrt (cudaPackages_11.tensorrt.bin ,cudaPackages_11.tensorrt.dev ,cudaPackages_11.tensorrt.lib ,cudaPackages_11.tensorrt.python ,cudaPackages_11.tensorrt.sample ,cudaPackages_11.tensorrt.static ,cudaPackages_11.tensorrt.stubs)
+- cudaPackages_11_0.backendStdenv
+- cudaPackages_11_0.cudatoolkit (cudaPackages_11_0.cudatoolkit-legacy-runfile)
+- cudaPackages_11_0.cudatoolkit.doc (cudaPackages_11_0.cudatoolkit-legacy-runfile.doc)
+- cudaPackages_11_0.cudatoolkit.lib (cudaPackages_11_0.cudatoolkit-legacy-runfile.lib)
+- cudaPackages_11_0.cudnn (cudaPackages_11_0.cudnn.dev ,cudaPackages_11_0.cudnn.lib ,cudaPackages_11_0.cudnn.static)
+- cudaPackages_11_0.cudnn_8 (cudaPackages_11_0.cudnn_8.dev ,cudaPackages_11_0.cudnn_8.lib ,cudaPackages_11_0.cudnn_8.static)
+- cudaPackages_11_0.cudnn_8_5 (cudaPackages_11_0.cudnn_8_5.dev ,cudaPackages_11_0.cudnn_8_5.lib ,cudaPackages_11_0.cudnn_8_5.static)
+- cudaPackages_11_0.cudnn_8_6 (cudaPackages_11_0.cudnn_8_6.dev ,cudaPackages_11_0.cudnn_8_6.lib ,cudaPackages_11_0.cudnn_8_6.static)
+- cudaPackages_11_0.cudnn_8_7 (cudaPackages_11_0.cudnn_8_7.dev ,cudaPackages_11_0.cudnn_8_7.lib ,cudaPackages_11_0.cudnn_8_7.static)
+- cudaPackages_11_0.cudnn_8_8 (cudaPackages_11_0.cudnn_8_8.dev ,cudaPackages_11_0.cudnn_8_8.lib ,cudaPackages_11_0.cudnn_8_8.static)
+- cudaPackages_11_0.cudnn_9_0 (cudaPackages_11_0.cudnn_9_0.dev ,cudaPackages_11_0.cudnn_9_0.lib ,cudaPackages_11_0.cudnn_9_0.static)
+- cudaPackages_11_0.libcutensor (cudaPackages_11_0.libcutensor.dev ,cudaPackages_11_0.libcutensor.lib ,cudaPackages_11_0.libcutensor.static)
+- cudaPackages_11_0.libcutensor_1 (cudaPackages_11_0.libcutensor_1.dev ,cudaPackages_11_0.libcutensor_1.lib ,cudaPackages_11_0.libcutensor_1.static)
+- cudaPackages_11_0.libcutensor_1_3 (cudaPackages_11_0.libcutensor_1_3.dev ,cudaPackages_11_0.libcutensor_1_3.lib ,cudaPackages_11_0.libcutensor_1_3.static)
+- cudaPackages_11_0.libcutensor_1_4 (cudaPackages_11_0.libcutensor_1_4.dev ,cudaPackages_11_0.libcutensor_1_4.lib ,cudaPackages_11_0.libcutensor_1_4.static)
+- cudaPackages_11_0.libcutensor_1_5 (cudaPackages_11_0.libcutensor_1_5.dev ,cudaPackages_11_0.libcutensor_1_5.lib ,cudaPackages_11_0.libcutensor_1_5.static)
+- cudaPackages_11_0.libcutensor_1_6 (cudaPackages_11_0.libcutensor_1_6.dev ,cudaPackages_11_0.libcutensor_1_6.lib ,cudaPackages_11_0.libcutensor_1_6.static)
+- cudaPackages_11_0.libnvjpeg_2k (cudaPackages_11_0.libnvjpeg_2k.dev ,cudaPackages_11_0.libnvjpeg_2k.lib ,cudaPackages_11_0.libnvjpeg_2k.static)
+- cudaPackages_11_0.libnvjpeg_2k_0_7 (cudaPackages_11_0.libnvjpeg_2k_0_7.dev ,cudaPackages_11_0.libnvjpeg_2k_0_7.lib ,cudaPackages_11_0.libnvjpeg_2k_0_7.static)
+- cudaPackages_11_0.libnvtiff (cudaPackages_11_0.libnvtiff.dev ,cudaPackages_11_0.libnvtiff.lib ,cudaPackages_11_0.libnvtiff.static)
+- cudaPackages_11_0.markForCudatoolkitRootHook
+- cudaPackages_11_0.saxpy
+- cudaPackages_11_0.setupCudaHook
+- cudaPackages_11_0.tensorrt (cudaPackages_11_0.tensorrt.bin ,cudaPackages_11_0.tensorrt.dev ,cudaPackages_11_0.tensorrt.lib ,cudaPackages_11_0.tensorrt.python ,cudaPackages_11_0.tensorrt.sample ,cudaPackages_11_0.tensorrt.static ,cudaPackages_11_0.tensorrt.stubs)
+- cudaPackages_11_1.backendStdenv (cudaPackages_11_2.backendStdenv ,cudaPackages_11_3.backendStdenv ,cudaPackages_11_4.backendStdenv ,cudaPackages_11_5.backendStdenv)
+- cudaPackages_11_1.cudatoolkit (cudaPackages_11_1.cudatoolkit-legacy-runfile)
+- cudaPackages_11_1.cudatoolkit.doc (cudaPackages_11_1.cudatoolkit-legacy-runfile.doc)
+- cudaPackages_11_1.cudatoolkit.lib (cudaPackages_11_1.cudatoolkit-legacy-runfile.lib)
+- cudaPackages_11_1.cudnn (cudaPackages_11_1.cudnn.dev ,cudaPackages_11_1.cudnn.lib ,cudaPackages_11_1.cudnn.static)
+- cudaPackages_11_1.cudnn_8 (cudaPackages_11_1.cudnn_8.dev ,cudaPackages_11_1.cudnn_8.lib ,cudaPackages_11_1.cudnn_8.static)
+- cudaPackages_11_1.cudnn_8_5 (cudaPackages_11_1.cudnn_8_5.dev ,cudaPackages_11_1.cudnn_8_5.lib ,cudaPackages_11_1.cudnn_8_5.static)
+- cudaPackages_11_1.cudnn_8_6 (cudaPackages_11_1.cudnn_8_6.dev ,cudaPackages_11_1.cudnn_8_6.lib ,cudaPackages_11_1.cudnn_8_6.static)
+- cudaPackages_11_1.cudnn_8_7 (cudaPackages_11_1.cudnn_8_7.dev ,cudaPackages_11_1.cudnn_8_7.lib ,cudaPackages_11_1.cudnn_8_7.static)
+- cudaPackages_11_1.cudnn_8_8 (cudaPackages_11_1.cudnn_8_8.dev ,cudaPackages_11_1.cudnn_8_8.lib ,cudaPackages_11_1.cudnn_8_8.static)
+- cudaPackages_11_1.cudnn_9_0 (cudaPackages_11_1.cudnn_9_0.dev ,cudaPackages_11_1.cudnn_9_0.lib ,cudaPackages_11_1.cudnn_9_0.static)
+- cudaPackages_11_1.libcutensor (cudaPackages_11_1.libcutensor.dev ,cudaPackages_11_1.libcutensor.lib ,cudaPackages_11_1.libcutensor.static)
+- cudaPackages_11_1.libcutensor_1 (cudaPackages_11_1.libcutensor_1.dev ,cudaPackages_11_1.libcutensor_1.lib ,cudaPackages_11_1.libcutensor_1.static)
+- cudaPackages_11_1.libcutensor_1_3 (cudaPackages_11_1.libcutensor_1_3.dev ,cudaPackages_11_1.libcutensor_1_3.lib ,cudaPackages_11_1.libcutensor_1_3.static)
+- cudaPackages_11_1.libcutensor_1_4 (cudaPackages_11_1.libcutensor_1_4.dev ,cudaPackages_11_1.libcutensor_1_4.lib ,cudaPackages_11_1.libcutensor_1_4.static)
+- cudaPackages_11_1.libcutensor_1_5 (cudaPackages_11_1.libcutensor_1_5.dev ,cudaPackages_11_1.libcutensor_1_5.lib ,cudaPackages_11_1.libcutensor_1_5.static)
+- cudaPackages_11_1.libcutensor_1_6 (cudaPackages_11_1.libcutensor_1_6.dev ,cudaPackages_11_1.libcutensor_1_6.lib ,cudaPackages_11_1.libcutensor_1_6.static)
+- cudaPackages_11_1.libnvjpeg_2k (cudaPackages_11_1.libnvjpeg_2k.dev ,cudaPackages_11_1.libnvjpeg_2k.lib ,cudaPackages_11_1.libnvjpeg_2k.static)
+- cudaPackages_11_1.libnvjpeg_2k_0_7 (cudaPackages_11_1.libnvjpeg_2k_0_7.dev ,cudaPackages_11_1.libnvjpeg_2k_0_7.lib ,cudaPackages_11_1.libnvjpeg_2k_0_7.static)
+- cudaPackages_11_1.libnvtiff (cudaPackages_11_1.libnvtiff.dev ,cudaPackages_11_1.libnvtiff.lib ,cudaPackages_11_1.libnvtiff.static)
+- cudaPackages_11_1.markForCudatoolkitRootHook
+- cudaPackages_11_1.saxpy
+- cudaPackages_11_1.setupCudaHook
+- cudaPackages_11_1.tensorrt (cudaPackages_11_1.tensorrt.bin ,cudaPackages_11_1.tensorrt.dev ,cudaPackages_11_1.tensorrt.lib ,cudaPackages_11_1.tensorrt.python ,cudaPackages_11_1.tensorrt.sample ,cudaPackages_11_1.tensorrt.static ,cudaPackages_11_1.tensorrt.stubs)
+- cudaPackages_11_2.cudatoolkit (cudaPackages_11_2.cudatoolkit-legacy-runfile)
+- cudaPackages_11_2.cudatoolkit.doc (cudaPackages_11_2.cudatoolkit-legacy-runfile.doc)
+- cudaPackages_11_2.cudatoolkit.lib (cudaPackages_11_2.cudatoolkit-legacy-runfile.lib)
+- cudaPackages_11_2.cudnn (cudaPackages_11_2.cudnn.dev ,cudaPackages_11_2.cudnn.lib ,cudaPackages_11_2.cudnn.static)
+- cudaPackages_11_2.cudnn_8 (cudaPackages_11_2.cudnn_8.dev ,cudaPackages_11_2.cudnn_8.lib ,cudaPackages_11_2.cudnn_8.static)
+- cudaPackages_11_2.cudnn_8_5 (cudaPackages_11_2.cudnn_8_5.dev ,cudaPackages_11_2.cudnn_8_5.lib ,cudaPackages_11_2.cudnn_8_5.static)
+- cudaPackages_11_2.cudnn_8_6 (cudaPackages_11_2.cudnn_8_6.dev ,cudaPackages_11_2.cudnn_8_6.lib ,cudaPackages_11_2.cudnn_8_6.static)
+- cudaPackages_11_2.cudnn_8_7 (cudaPackages_11_2.cudnn_8_7.dev ,cudaPackages_11_2.cudnn_8_7.lib ,cudaPackages_11_2.cudnn_8_7.static)
+- cudaPackages_11_2.cudnn_8_8 (cudaPackages_11_2.cudnn_8_8.dev ,cudaPackages_11_2.cudnn_8_8.lib ,cudaPackages_11_2.cudnn_8_8.static)
+- cudaPackages_11_2.cudnn_9_0 (cudaPackages_11_2.cudnn_9_0.dev ,cudaPackages_11_2.cudnn_9_0.lib ,cudaPackages_11_2.cudnn_9_0.static)
+- cudaPackages_11_2.libcutensor (cudaPackages_11_2.libcutensor.dev ,cudaPackages_11_2.libcutensor.lib ,cudaPackages_11_2.libcutensor.static)
+- cudaPackages_11_2.libcutensor_1 (cudaPackages_11_2.libcutensor_1.dev ,cudaPackages_11_2.libcutensor_1.lib ,cudaPackages_11_2.libcutensor_1.static)
+- cudaPackages_11_2.libcutensor_1_3 (cudaPackages_11_2.libcutensor_1_3.dev ,cudaPackages_11_2.libcutensor_1_3.lib ,cudaPackages_11_2.libcutensor_1_3.static)
+- cudaPackages_11_2.libcutensor_1_4 (cudaPackages_11_2.libcutensor_1_4.dev ,cudaPackages_11_2.libcutensor_1_4.lib ,cudaPackages_11_2.libcutensor_1_4.static)
+- cudaPackages_11_2.libcutensor_1_5 (cudaPackages_11_2.libcutensor_1_5.dev ,cudaPackages_11_2.libcutensor_1_5.lib ,cudaPackages_11_2.libcutensor_1_5.static)
+- cudaPackages_11_2.libcutensor_1_6 (cudaPackages_11_2.libcutensor_1_6.dev ,cudaPackages_11_2.libcutensor_1_6.lib ,cudaPackages_11_2.libcutensor_1_6.static)
+- cudaPackages_11_2.libnvjpeg_2k (cudaPackages_11_2.libnvjpeg_2k.dev ,cudaPackages_11_2.libnvjpeg_2k.lib ,cudaPackages_11_2.libnvjpeg_2k.static)
+- cudaPackages_11_2.libnvjpeg_2k_0_7 (cudaPackages_11_2.libnvjpeg_2k_0_7.dev ,cudaPackages_11_2.libnvjpeg_2k_0_7.lib ,cudaPackages_11_2.libnvjpeg_2k_0_7.static)
+- cudaPackages_11_2.libnvtiff (cudaPackages_11_2.libnvtiff.dev ,cudaPackages_11_2.libnvtiff.lib ,cudaPackages_11_2.libnvtiff.static)
+- cudaPackages_11_2.markForCudatoolkitRootHook
+- cudaPackages_11_2.saxpy
+- cudaPackages_11_2.setupCudaHook
+- cudaPackages_11_2.tensorrt (cudaPackages_11_2.tensorrt.bin ,cudaPackages_11_2.tensorrt.dev ,cudaPackages_11_2.tensorrt.lib ,cudaPackages_11_2.tensorrt.python ,cudaPackages_11_2.tensorrt.sample ,cudaPackages_11_2.tensorrt.static ,cudaPackages_11_2.tensorrt.stubs)
+- cudaPackages_11_3.cudatoolkit (cudaPackages_11_3.cudatoolkit-legacy-runfile)
+- cudaPackages_11_3.cudatoolkit.doc (cudaPackages_11_3.cudatoolkit-legacy-runfile.doc)
+- cudaPackages_11_3.cudatoolkit.lib (cudaPackages_11_3.cudatoolkit-legacy-runfile.lib)
+- cudaPackages_11_3.cudnn (cudaPackages_11_3.cudnn.dev ,cudaPackages_11_3.cudnn.lib ,cudaPackages_11_3.cudnn.static)
+- cudaPackages_11_3.cudnn_8 (cudaPackages_11_3.cudnn_8.dev ,cudaPackages_11_3.cudnn_8.lib ,cudaPackages_11_3.cudnn_8.static)
+- cudaPackages_11_3.cudnn_8_5 (cudaPackages_11_3.cudnn_8_5.dev ,cudaPackages_11_3.cudnn_8_5.lib ,cudaPackages_11_3.cudnn_8_5.static)
+- cudaPackages_11_3.cudnn_8_6 (cudaPackages_11_3.cudnn_8_6.dev ,cudaPackages_11_3.cudnn_8_6.lib ,cudaPackages_11_3.cudnn_8_6.static)
+- cudaPackages_11_3.cudnn_8_7 (cudaPackages_11_3.cudnn_8_7.dev ,cudaPackages_11_3.cudnn_8_7.lib ,cudaPackages_11_3.cudnn_8_7.static)
+- cudaPackages_11_3.cudnn_8_8 (cudaPackages_11_3.cudnn_8_8.dev ,cudaPackages_11_3.cudnn_8_8.lib ,cudaPackages_11_3.cudnn_8_8.static)
+- cudaPackages_11_3.cudnn_9_0 (cudaPackages_11_3.cudnn_9_0.dev ,cudaPackages_11_3.cudnn_9_0.lib ,cudaPackages_11_3.cudnn_9_0.static)
+- cudaPackages_11_3.libcutensor (cudaPackages_11_3.libcutensor.dev ,cudaPackages_11_3.libcutensor.lib ,cudaPackages_11_3.libcutensor.static)
+- cudaPackages_11_3.libcutensor_1 (cudaPackages_11_3.libcutensor_1.dev ,cudaPackages_11_3.libcutensor_1.lib ,cudaPackages_11_3.libcutensor_1.static)
+- cudaPackages_11_3.libcutensor_1_3 (cudaPackages_11_3.libcutensor_1_3.dev ,cudaPackages_11_3.libcutensor_1_3.lib ,cudaPackages_11_3.libcutensor_1_3.static)
+- cudaPackages_11_3.libcutensor_1_4 (cudaPackages_11_3.libcutensor_1_4.dev ,cudaPackages_11_3.libcutensor_1_4.lib ,cudaPackages_11_3.libcutensor_1_4.static)
+- cudaPackages_11_3.libcutensor_1_5 (cudaPackages_11_3.libcutensor_1_5.dev ,cudaPackages_11_3.libcutensor_1_5.lib ,cudaPackages_11_3.libcutensor_1_5.static)
+- cudaPackages_11_3.libcutensor_1_6 (cudaPackages_11_3.libcutensor_1_6.dev ,cudaPackages_11_3.libcutensor_1_6.lib ,cudaPackages_11_3.libcutensor_1_6.static)
+- cudaPackages_11_3.libnvjpeg_2k (cudaPackages_11_3.libnvjpeg_2k.dev ,cudaPackages_11_3.libnvjpeg_2k.lib ,cudaPackages_11_3.libnvjpeg_2k.static)
+- cudaPackages_11_3.libnvjpeg_2k_0_7 (cudaPackages_11_3.libnvjpeg_2k_0_7.dev ,cudaPackages_11_3.libnvjpeg_2k_0_7.lib ,cudaPackages_11_3.libnvjpeg_2k_0_7.static)
+- cudaPackages_11_3.libnvtiff (cudaPackages_11_3.libnvtiff.dev ,cudaPackages_11_3.libnvtiff.lib ,cudaPackages_11_3.libnvtiff.static)
+- cudaPackages_11_3.markForCudatoolkitRootHook
+- cudaPackages_11_3.saxpy
+- cudaPackages_11_3.setupCudaHook
+- cudaPackages_11_3.tensorrt (cudaPackages_11_3.tensorrt.bin ,cudaPackages_11_3.tensorrt.dev ,cudaPackages_11_3.tensorrt.lib ,cudaPackages_11_3.tensorrt.python ,cudaPackages_11_3.tensorrt.sample ,cudaPackages_11_3.tensorrt.static ,cudaPackages_11_3.tensorrt.stubs)
+- cudaPackages_11_4.cuda_cccl (cudaPackages_11_4.cuda_cccl.dev)
+- cudaPackages_11_4.cuda_cudart (cudaPackages_11_4.cuda_cudart.dev ,cudaPackages_11_4.cuda_cudart.lib ,cudaPackages_11_4.cuda_cudart.static ,cudaPackages_11_4.cuda_cudart.stubs)
+- cudaPackages_11_4.cuda_cuobjdump (cudaPackages_11_4.cuda_cuobjdump.bin)
+- cudaPackages_11_4.cuda_cupti (cudaPackages_11_4.cuda_cupti.dev ,cudaPackages_11_4.cuda_cupti.lib ,cudaPackages_11_4.cuda_cupti.sample ,cudaPackages_11_4.cuda_cupti.static)
+- cudaPackages_11_4.cuda_cuxxfilt (cudaPackages_11_4.cuda_cuxxfilt.bin ,cudaPackages_11_4.cuda_cuxxfilt.dev ,cudaPackages_11_4.cuda_cuxxfilt.static)
+- cudaPackages_11_4.cuda_demo_suite
+- cudaPackages_11_4.cuda_documentation
+- cudaPackages_11_4.cuda_gdb (cudaPackages_11_4.cuda_gdb.bin)
+- cudaPackages_11_4.cuda_memcheck (cudaPackages_11_4.cuda_memcheck.bin)
+- cudaPackages_11_4.cuda_nsight (cudaPackages_11_4.cuda_nsight.bin)
+- cudaPackages_11_4.cuda_nvcc (cudaPackages_11_4.cuda_nvcc.bin ,cudaPackages_11_4.cuda_nvcc.dev ,cudaPackages_11_4.cuda_nvcc.static)
+- cudaPackages_11_4.cuda_nvdisasm (cudaPackages_11_4.cuda_nvdisasm.bin)
+- cudaPackages_11_4.cuda_nvml_dev (cudaPackages_11_4.cuda_nvml_dev.dev ,cudaPackages_11_4.cuda_nvml_dev.lib ,cudaPackages_11_4.cuda_nvml_dev.stubs)
+- cudaPackages_11_4.cuda_nvprof (cudaPackages_11_4.cuda_nvprof.bin ,cudaPackages_11_4.cuda_nvprof.dev ,cudaPackages_11_4.cuda_nvprof.lib)
+- cudaPackages_11_4.cuda_nvprune (cudaPackages_11_4.cuda_nvprune.bin)
+- cudaPackages_11_4.cuda_nvrtc (cudaPackages_11_4.cuda_nvrtc.dev ,cudaPackages_11_4.cuda_nvrtc.lib ,cudaPackages_11_4.cuda_nvrtc.stubs)
+- cudaPackages_11_4.cuda_nvtx (cudaPackages_11_4.cuda_nvtx.dev ,cudaPackages_11_4.cuda_nvtx.lib)
+- cudaPackages_11_4.cuda_nvvp (cudaPackages_11_4.cuda_nvvp.bin)
+- cudaPackages_11_4.cuda_sanitizer_api (cudaPackages_11_4.cuda_sanitizer_api.bin)
+- cudaPackages_11_4.cudatoolkit
+- cudaPackages_11_4.cudatoolkit-legacy-runfile
+- cudaPackages_11_4.cudatoolkit-legacy-runfile.doc
+- cudaPackages_11_4.cudatoolkit-legacy-runfile.lib
+- cudaPackages_11_4.cudnn (cudaPackages_11_4.cudnn.dev ,cudaPackages_11_4.cudnn.lib ,cudaPackages_11_4.cudnn.static)
+- cudaPackages_11_4.cudnn_8 (cudaPackages_11_4.cudnn_8.dev ,cudaPackages_11_4.cudnn_8.lib ,cudaPackages_11_4.cudnn_8.static)
+- cudaPackages_11_4.cudnn_8_5 (cudaPackages_11_4.cudnn_8_5.dev ,cudaPackages_11_4.cudnn_8_5.lib ,cudaPackages_11_4.cudnn_8_5.static)
+- cudaPackages_11_4.cudnn_8_6 (cudaPackages_11_4.cudnn_8_6.dev ,cudaPackages_11_4.cudnn_8_6.lib ,cudaPackages_11_4.cudnn_8_6.static)
+- cudaPackages_11_4.cudnn_8_7 (cudaPackages_11_4.cudnn_8_7.dev ,cudaPackages_11_4.cudnn_8_7.lib ,cudaPackages_11_4.cudnn_8_7.static)
+- cudaPackages_11_4.cudnn_8_8 (cudaPackages_11_4.cudnn_8_8.dev ,cudaPackages_11_4.cudnn_8_8.lib ,cudaPackages_11_4.cudnn_8_8.static)
+- cudaPackages_11_4.cudnn_9_0 (cudaPackages_11_4.cudnn_9_0.dev ,cudaPackages_11_4.cudnn_9_0.lib ,cudaPackages_11_4.cudnn_9_0.static)
+- cudaPackages_11_4.cuquantum (cudaPackages_11_4.cuquantum.dev ,cudaPackages_11_4.cuquantum.lib ,cudaPackages_11_4.cuquantum.static)
+- cudaPackages_11_4.cuquantum_0 (cudaPackages_11_4.cuquantum_0.dev ,cudaPackages_11_4.cuquantum_0.lib ,cudaPackages_11_4.cuquantum_0.static)
+- cudaPackages_11_4.cuquantum_22 (cudaPackages_11_4.cuquantum_22.dev ,cudaPackages_11_4.cuquantum_22.lib ,cudaPackages_11_4.cuquantum_22.static)
+- cudaPackages_11_4.cuquantum_22_03 (cudaPackages_11_4.cuquantum_22_03.dev ,cudaPackages_11_4.cuquantum_22_03.lib ,cudaPackages_11_4.cuquantum_22_03.static)
+- cudaPackages_11_4.cuquantum_22_05 (cudaPackages_11_4.cuquantum_22_05.dev ,cudaPackages_11_4.cuquantum_22_05.lib ,cudaPackages_11_4.cuquantum_22_05.static)
+- cudaPackages_11_4.cuquantum_22_07 (cudaPackages_11_4.cuquantum_22_07.dev ,cudaPackages_11_4.cuquantum_22_07.lib ,cudaPackages_11_4.cuquantum_22_07.static)
+- cudaPackages_11_4.cuquantum_23 (cudaPackages_11_4.cuquantum_23.dev ,cudaPackages_11_4.cuquantum_23.lib ,cudaPackages_11_4.cuquantum_23.static)
+- cudaPackages_11_4.cuquantum_23_03 (cudaPackages_11_4.cuquantum_23_03.dev ,cudaPackages_11_4.cuquantum_23_03.lib ,cudaPackages_11_4.cuquantum_23_03.static)
+- cudaPackages_11_4.cuquantum_23_06 (cudaPackages_11_4.cuquantum_23_06.dev ,cudaPackages_11_4.cuquantum_23_06.lib ,cudaPackages_11_4.cuquantum_23_06.static)
+- cudaPackages_11_4.fabricmanager (cudaPackages_11_4.fabricmanager.bin ,cudaPackages_11_4.fabricmanager.dev ,cudaPackages_11_4.fabricmanager.lib)
+- cudaPackages_11_4.libcal (cudaPackages_11_4.libcal.dev ,cudaPackages_11_4.libcal.lib)
+- cudaPackages_11_4.libcublas (cudaPackages_11_4.libcublas.dev ,cudaPackages_11_4.libcublas.lib ,cudaPackages_11_4.libcublas.static ,cudaPackages_11_4.libcublas.stubs)
+- cudaPackages_11_4.libcublasmp (cudaPackages_11_4.libcublasmp.dev ,cudaPackages_11_4.libcublasmp.lib)
+- cudaPackages_11_4.libcublasmp_0_1 (cudaPackages_11_4.libcublasmp_0_1.dev ,cudaPackages_11_4.libcublasmp_0_1.lib)
+- cudaPackages_11_4.libcufft (cudaPackages_11_4.libcufft.dev ,cudaPackages_11_4.libcufft.lib ,cudaPackages_11_4.libcufft.static ,cudaPackages_11_4.libcufft.stubs)
+- cudaPackages_11_4.libcufile (cudaPackages_11_4.libcufile.dev ,cudaPackages_11_4.libcufile.lib ,cudaPackages_11_4.libcufile.sample ,cudaPackages_11_4.libcufile.static)
+- cudaPackages_11_4.libcurand (cudaPackages_11_4.libcurand.dev ,cudaPackages_11_4.libcurand.lib ,cudaPackages_11_4.libcurand.static ,cudaPackages_11_4.libcurand.stubs)
+- cudaPackages_11_4.libcusolver (cudaPackages_11_4.libcusolver.dev ,cudaPackages_11_4.libcusolver.lib ,cudaPackages_11_4.libcusolver.static ,cudaPackages_11_4.libcusolver.stubs)
+- cudaPackages_11_4.libcusolvermp (cudaPackages_11_4.libcusolvermp.dev ,cudaPackages_11_4.libcusolvermp.lib)
+- cudaPackages_11_4.libcusolvermp_0_4 (cudaPackages_11_4.libcusolvermp_0_4.dev ,cudaPackages_11_4.libcusolvermp_0_4.lib)
+- cudaPackages_11_4.libcusparse (cudaPackages_11_4.libcusparse.dev ,cudaPackages_11_4.libcusparse.lib ,cudaPackages_11_4.libcusparse.static ,cudaPackages_11_4.libcusparse.stubs)
+- cudaPackages_11_4.libcusparse_lt (cudaPackages_11_4.libcusparse_lt.dev ,cudaPackages_11_4.libcusparse_lt.lib ,cudaPackages_11_4.libcusparse_lt.static)
+- cudaPackages_11_4.libcusparse_lt_0_3 (cudaPackages_11_4.libcusparse_lt_0_3.dev ,cudaPackages_11_4.libcusparse_lt_0_3.lib ,cudaPackages_11_4.libcusparse_lt_0_3.static)
+- cudaPackages_11_4.libcutensor (cudaPackages_11_4.libcutensor.dev ,cudaPackages_11_4.libcutensor.lib ,cudaPackages_11_4.libcutensor.static)
+- cudaPackages_11_4.libcutensor_1 (cudaPackages_11_4.libcutensor_1.dev ,cudaPackages_11_4.libcutensor_1.lib ,cudaPackages_11_4.libcutensor_1.static)
+- cudaPackages_11_4.libcutensor_1_3 (cudaPackages_11_4.libcutensor_1_3.dev ,cudaPackages_11_4.libcutensor_1_3.lib ,cudaPackages_11_4.libcutensor_1_3.static)
+- cudaPackages_11_4.libcutensor_1_4 (cudaPackages_11_4.libcutensor_1_4.dev ,cudaPackages_11_4.libcutensor_1_4.lib ,cudaPackages_11_4.libcutensor_1_4.static)
+- cudaPackages_11_4.libcutensor_1_5 (cudaPackages_11_4.libcutensor_1_5.dev ,cudaPackages_11_4.libcutensor_1_5.lib ,cudaPackages_11_4.libcutensor_1_5.static)
+- cudaPackages_11_4.libcutensor_1_6 (cudaPackages_11_4.libcutensor_1_6.dev ,cudaPackages_11_4.libcutensor_1_6.lib ,cudaPackages_11_4.libcutensor_1_6.static)
+- cudaPackages_11_4.libnpp (cudaPackages_11_4.libnpp.dev ,cudaPackages_11_4.libnpp.lib ,cudaPackages_11_4.libnpp.static ,cudaPackages_11_4.libnpp.stubs)
+- cudaPackages_11_4.libnvjpeg (cudaPackages_11_4.libnvjpeg.dev ,cudaPackages_11_4.libnvjpeg.lib ,cudaPackages_11_4.libnvjpeg.static ,cudaPackages_11_4.libnvjpeg.stubs)
+- cudaPackages_11_4.libnvjpeg_2k (cudaPackages_11_4.libnvjpeg_2k.dev ,cudaPackages_11_4.libnvjpeg_2k.lib ,cudaPackages_11_4.libnvjpeg_2k.static)
+- cudaPackages_11_4.libnvjpeg_2k_0_7 (cudaPackages_11_4.libnvjpeg_2k_0_7.dev ,cudaPackages_11_4.libnvjpeg_2k_0_7.lib ,cudaPackages_11_4.libnvjpeg_2k_0_7.static)
+- cudaPackages_11_4.libnvtiff (cudaPackages_11_4.libnvtiff.dev ,cudaPackages_11_4.libnvtiff.lib ,cudaPackages_11_4.libnvtiff.static)
+- cudaPackages_11_4.markForCudatoolkitRootHook
+- cudaPackages_11_4.nccl
+- cudaPackages_11_4.nccl-tests
+- cudaPackages_11_4.nccl.dev
+- cudaPackages_11_4.nccl.static
+- cudaPackages_11_4.nsight_compute (cudaPackages_11_4.nsight_compute.bin)
+- cudaPackages_11_4.nvidia_fs
+- cudaPackages_11_4.saxpy
+- cudaPackages_11_4.setupCudaHook
+- cudaPackages_11_4.tensorrt (cudaPackages_11_4.tensorrt.bin ,cudaPackages_11_4.tensorrt.dev ,cudaPackages_11_4.tensorrt.lib ,cudaPackages_11_4.tensorrt.python ,cudaPackages_11_4.tensorrt.sample ,cudaPackages_11_4.tensorrt.static ,cudaPackages_11_4.tensorrt.stubs)
+- cudaPackages_11_5.cuda_cccl (cudaPackages_11_5.cuda_cccl.dev)
+- cudaPackages_11_5.cuda_cudart (cudaPackages_11_5.cuda_cudart.dev ,cudaPackages_11_5.cuda_cudart.lib ,cudaPackages_11_5.cuda_cudart.static ,cudaPackages_11_5.cuda_cudart.stubs)
+- cudaPackages_11_5.cuda_cuobjdump (cudaPackages_11_5.cuda_cuobjdump.bin)
+- cudaPackages_11_5.cuda_cupti (cudaPackages_11_5.cuda_cupti.dev ,cudaPackages_11_5.cuda_cupti.lib ,cudaPackages_11_5.cuda_cupti.sample ,cudaPackages_11_5.cuda_cupti.static)
+- cudaPackages_11_5.cuda_cuxxfilt (cudaPackages_11_5.cuda_cuxxfilt.bin ,cudaPackages_11_5.cuda_cuxxfilt.dev ,cudaPackages_11_5.cuda_cuxxfilt.static)
+- cudaPackages_11_5.cuda_demo_suite
+- cudaPackages_11_5.cuda_documentation
+- cudaPackages_11_5.cuda_gdb (cudaPackages_11_5.cuda_gdb.bin)
+- cudaPackages_11_5.cuda_memcheck (cudaPackages_11_5.cuda_memcheck.bin)
+- cudaPackages_11_5.cuda_nsight (cudaPackages_11_5.cuda_nsight.bin)
+- cudaPackages_11_5.cuda_nvcc (cudaPackages_11_5.cuda_nvcc.bin ,cudaPackages_11_5.cuda_nvcc.dev ,cudaPackages_11_5.cuda_nvcc.static)
+- cudaPackages_11_5.cuda_nvdisasm (cudaPackages_11_5.cuda_nvdisasm.bin)
+- cudaPackages_11_5.cuda_nvml_dev (cudaPackages_11_5.cuda_nvml_dev.dev ,cudaPackages_11_5.cuda_nvml_dev.lib ,cudaPackages_11_5.cuda_nvml_dev.stubs)
+- cudaPackages_11_5.cuda_nvprof (cudaPackages_11_5.cuda_nvprof.bin ,cudaPackages_11_5.cuda_nvprof.dev ,cudaPackages_11_5.cuda_nvprof.lib)
+- cudaPackages_11_5.cuda_nvprune (cudaPackages_11_5.cuda_nvprune.bin)
+- cudaPackages_11_5.cuda_nvrtc (cudaPackages_11_5.cuda_nvrtc.dev ,cudaPackages_11_5.cuda_nvrtc.lib ,cudaPackages_11_5.cuda_nvrtc.static ,cudaPackages_11_5.cuda_nvrtc.stubs)
+- cudaPackages_11_5.cuda_nvtx (cudaPackages_11_5.cuda_nvtx.dev ,cudaPackages_11_5.cuda_nvtx.lib)
+- cudaPackages_11_5.cuda_nvvp (cudaPackages_11_5.cuda_nvvp.bin)
+- cudaPackages_11_5.cuda_sanitizer_api (cudaPackages_11_5.cuda_sanitizer_api.bin)
+- cudaPackages_11_5.cudatoolkit
+- cudaPackages_11_5.cudatoolkit-legacy-runfile
+- cudaPackages_11_5.cudatoolkit-legacy-runfile.doc
+- cudaPackages_11_5.cudatoolkit-legacy-runfile.lib
+- cudaPackages_11_5.cudnn (cudaPackages_11_5.cudnn.dev ,cudaPackages_11_5.cudnn.lib ,cudaPackages_11_5.cudnn.static)
+- cudaPackages_11_5.cudnn_8 (cudaPackages_11_5.cudnn_8.dev ,cudaPackages_11_5.cudnn_8.lib ,cudaPackages_11_5.cudnn_8.static)
+- cudaPackages_11_5.cudnn_8_5 (cudaPackages_11_5.cudnn_8_5.dev ,cudaPackages_11_5.cudnn_8_5.lib ,cudaPackages_11_5.cudnn_8_5.static)
+- cudaPackages_11_5.cudnn_8_6 (cudaPackages_11_5.cudnn_8_6.dev ,cudaPackages_11_5.cudnn_8_6.lib ,cudaPackages_11_5.cudnn_8_6.static)
+- cudaPackages_11_5.cudnn_8_7 (cudaPackages_11_5.cudnn_8_7.dev ,cudaPackages_11_5.cudnn_8_7.lib ,cudaPackages_11_5.cudnn_8_7.static)
+- cudaPackages_11_5.cudnn_8_8 (cudaPackages_11_5.cudnn_8_8.dev ,cudaPackages_11_5.cudnn_8_8.lib ,cudaPackages_11_5.cudnn_8_8.static)
+- cudaPackages_11_5.cudnn_9_0 (cudaPackages_11_5.cudnn_9_0.dev ,cudaPackages_11_5.cudnn_9_0.lib ,cudaPackages_11_5.cudnn_9_0.static)
+- cudaPackages_11_5.cuquantum (cudaPackages_11_5.cuquantum.dev ,cudaPackages_11_5.cuquantum.lib ,cudaPackages_11_5.cuquantum.static)
+- cudaPackages_11_5.cuquantum_0 (cudaPackages_11_5.cuquantum_0.dev ,cudaPackages_11_5.cuquantum_0.lib ,cudaPackages_11_5.cuquantum_0.static)
+- cudaPackages_11_5.cuquantum_22 (cudaPackages_11_5.cuquantum_22.dev ,cudaPackages_11_5.cuquantum_22.lib ,cudaPackages_11_5.cuquantum_22.static)
+- cudaPackages_11_5.cuquantum_22_03 (cudaPackages_11_5.cuquantum_22_03.dev ,cudaPackages_11_5.cuquantum_22_03.lib ,cudaPackages_11_5.cuquantum_22_03.static)
+- cudaPackages_11_5.cuquantum_22_05 (cudaPackages_11_5.cuquantum_22_05.dev ,cudaPackages_11_5.cuquantum_22_05.lib ,cudaPackages_11_5.cuquantum_22_05.static)
+- cudaPackages_11_5.cuquantum_22_07 (cudaPackages_11_5.cuquantum_22_07.dev ,cudaPackages_11_5.cuquantum_22_07.lib ,cudaPackages_11_5.cuquantum_22_07.static)
+- cudaPackages_11_5.cuquantum_23 (cudaPackages_11_5.cuquantum_23.dev ,cudaPackages_11_5.cuquantum_23.lib ,cudaPackages_11_5.cuquantum_23.static)
+- cudaPackages_11_5.cuquantum_23_03 (cudaPackages_11_5.cuquantum_23_03.dev ,cudaPackages_11_5.cuquantum_23_03.lib ,cudaPackages_11_5.cuquantum_23_03.static)
+- cudaPackages_11_5.cuquantum_23_06 (cudaPackages_11_5.cuquantum_23_06.dev ,cudaPackages_11_5.cuquantum_23_06.lib ,cudaPackages_11_5.cuquantum_23_06.static)
+- cudaPackages_11_5.fabricmanager (cudaPackages_11_5.fabricmanager.bin ,cudaPackages_11_5.fabricmanager.dev ,cudaPackages_11_5.fabricmanager.lib)
+- cudaPackages_11_5.libcal (cudaPackages_11_5.libcal.dev ,cudaPackages_11_5.libcal.lib)
+- cudaPackages_11_5.libcublas (cudaPackages_11_5.libcublas.dev ,cudaPackages_11_5.libcublas.lib ,cudaPackages_11_5.libcublas.static ,cudaPackages_11_5.libcublas.stubs)
+- cudaPackages_11_5.libcublasmp (cudaPackages_11_5.libcublasmp.dev ,cudaPackages_11_5.libcublasmp.lib)
+- cudaPackages_11_5.libcublasmp_0_1 (cudaPackages_11_5.libcublasmp_0_1.dev ,cudaPackages_11_5.libcublasmp_0_1.lib)
+- cudaPackages_11_5.libcufft (cudaPackages_11_5.libcufft.dev ,cudaPackages_11_5.libcufft.lib ,cudaPackages_11_5.libcufft.static ,cudaPackages_11_5.libcufft.stubs)
+- cudaPackages_11_5.libcufile (cudaPackages_11_5.libcufile.dev ,cudaPackages_11_5.libcufile.lib ,cudaPackages_11_5.libcufile.sample ,cudaPackages_11_5.libcufile.static)
+- cudaPackages_11_5.libcurand (cudaPackages_11_5.libcurand.dev ,cudaPackages_11_5.libcurand.lib ,cudaPackages_11_5.libcurand.static ,cudaPackages_11_5.libcurand.stubs)
+- cudaPackages_11_5.libcusolver (cudaPackages_11_5.libcusolver.dev ,cudaPackages_11_5.libcusolver.lib ,cudaPackages_11_5.libcusolver.static ,cudaPackages_11_5.libcusolver.stubs)
+- cudaPackages_11_5.libcusolvermp (cudaPackages_11_5.libcusolvermp.dev ,cudaPackages_11_5.libcusolvermp.lib)
+- cudaPackages_11_5.libcusolvermp_0_4 (cudaPackages_11_5.libcusolvermp_0_4.dev ,cudaPackages_11_5.libcusolvermp_0_4.lib)
+- cudaPackages_11_5.libcusparse (cudaPackages_11_5.libcusparse.dev ,cudaPackages_11_5.libcusparse.lib ,cudaPackages_11_5.libcusparse.static ,cudaPackages_11_5.libcusparse.stubs)
+- cudaPackages_11_5.libcusparse_lt (cudaPackages_11_5.libcusparse_lt.dev ,cudaPackages_11_5.libcusparse_lt.lib ,cudaPackages_11_5.libcusparse_lt.static)
+- cudaPackages_11_5.libcusparse_lt_0_3 (cudaPackages_11_5.libcusparse_lt_0_3.dev ,cudaPackages_11_5.libcusparse_lt_0_3.lib ,cudaPackages_11_5.libcusparse_lt_0_3.static)
+- cudaPackages_11_5.libcutensor (cudaPackages_11_5.libcutensor.dev ,cudaPackages_11_5.libcutensor.lib ,cudaPackages_11_5.libcutensor.static)
+- cudaPackages_11_5.libcutensor_1 (cudaPackages_11_5.libcutensor_1.dev ,cudaPackages_11_5.libcutensor_1.lib ,cudaPackages_11_5.libcutensor_1.static)
+- cudaPackages_11_5.libcutensor_1_3 (cudaPackages_11_5.libcutensor_1_3.dev ,cudaPackages_11_5.libcutensor_1_3.lib ,cudaPackages_11_5.libcutensor_1_3.static)
+- cudaPackages_11_5.libcutensor_1_4 (cudaPackages_11_5.libcutensor_1_4.dev ,cudaPackages_11_5.libcutensor_1_4.lib ,cudaPackages_11_5.libcutensor_1_4.static)
+- cudaPackages_11_5.libcutensor_1_5 (cudaPackages_11_5.libcutensor_1_5.dev ,cudaPackages_11_5.libcutensor_1_5.lib ,cudaPackages_11_5.libcutensor_1_5.static)
+- cudaPackages_11_5.libcutensor_1_6 (cudaPackages_11_5.libcutensor_1_6.dev ,cudaPackages_11_5.libcutensor_1_6.lib ,cudaPackages_11_5.libcutensor_1_6.static)
+- cudaPackages_11_5.libnpp (cudaPackages_11_5.libnpp.dev ,cudaPackages_11_5.libnpp.lib ,cudaPackages_11_5.libnpp.static ,cudaPackages_11_5.libnpp.stubs)
+- cudaPackages_11_5.libnvidia_nscq (cudaPackages_11_5.libnvidia_nscq.lib)
+- cudaPackages_11_5.libnvjpeg (cudaPackages_11_5.libnvjpeg.dev ,cudaPackages_11_5.libnvjpeg.lib ,cudaPackages_11_5.libnvjpeg.static ,cudaPackages_11_5.libnvjpeg.stubs)
+- cudaPackages_11_5.libnvjpeg_2k (cudaPackages_11_5.libnvjpeg_2k.dev ,cudaPackages_11_5.libnvjpeg_2k.lib ,cudaPackages_11_5.libnvjpeg_2k.static)
+- cudaPackages_11_5.libnvjpeg_2k_0_7 (cudaPackages_11_5.libnvjpeg_2k_0_7.dev ,cudaPackages_11_5.libnvjpeg_2k_0_7.lib ,cudaPackages_11_5.libnvjpeg_2k_0_7.static)
+- cudaPackages_11_5.libnvtiff (cudaPackages_11_5.libnvtiff.dev ,cudaPackages_11_5.libnvtiff.lib ,cudaPackages_11_5.libnvtiff.static)
+- cudaPackages_11_5.markForCudatoolkitRootHook
+- cudaPackages_11_5.nccl
+- cudaPackages_11_5.nccl-tests
+- cudaPackages_11_5.nccl.dev
+- cudaPackages_11_5.nccl.static
+- cudaPackages_11_5.nsight_compute (cudaPackages_11_5.nsight_compute.bin)
+- cudaPackages_11_5.nvidia_fs
+- cudaPackages_11_5.saxpy
+- cudaPackages_11_5.setupCudaHook
+- cudaPackages_11_5.tensorrt (cudaPackages_11_5.tensorrt.bin ,cudaPackages_11_5.tensorrt.dev ,cudaPackages_11_5.tensorrt.lib ,cudaPackages_11_5.tensorrt.python ,cudaPackages_11_5.tensorrt.sample ,cudaPackages_11_5.tensorrt.static ,cudaPackages_11_5.tensorrt.stubs)
+- cudaPackages_11_6.backendStdenv (cudaPackages_11_7.backendStdenv)
+- cudaPackages_11_6.cuda_cccl (cudaPackages_11_6.cuda_cccl.dev)
+- cudaPackages_11_6.cuda_cudart (cudaPackages_11_6.cuda_cudart.dev ,cudaPackages_11_6.cuda_cudart.lib ,cudaPackages_11_6.cuda_cudart.static ,cudaPackages_11_6.cuda_cudart.stubs)
+- cudaPackages_11_6.cuda_cuobjdump (cudaPackages_11_6.cuda_cuobjdump.bin)
+- cudaPackages_11_6.cuda_cupti (cudaPackages_11_6.cuda_cupti.dev ,cudaPackages_11_6.cuda_cupti.lib ,cudaPackages_11_6.cuda_cupti.sample ,cudaPackages_11_6.cuda_cupti.static)
+- cudaPackages_11_6.cuda_cuxxfilt (cudaPackages_11_6.cuda_cuxxfilt.bin ,cudaPackages_11_6.cuda_cuxxfilt.dev ,cudaPackages_11_6.cuda_cuxxfilt.static)
+- cudaPackages_11_6.cuda_demo_suite
+- cudaPackages_11_6.cuda_documentation
+- cudaPackages_11_6.cuda_gdb (cudaPackages_11_6.cuda_gdb.bin)
+- cudaPackages_11_6.cuda_memcheck (cudaPackages_11_6.cuda_memcheck.bin)
+- cudaPackages_11_6.cuda_nsight (cudaPackages_11_6.cuda_nsight.bin)
+- cudaPackages_11_6.cuda_nvcc (cudaPackages_11_6.cuda_nvcc.bin ,cudaPackages_11_6.cuda_nvcc.dev ,cudaPackages_11_6.cuda_nvcc.static)
+- cudaPackages_11_6.cuda_nvdisasm (cudaPackages_11_6.cuda_nvdisasm.bin)
+- cudaPackages_11_6.cuda_nvml_dev (cudaPackages_11_6.cuda_nvml_dev.dev ,cudaPackages_11_6.cuda_nvml_dev.lib ,cudaPackages_11_6.cuda_nvml_dev.stubs)
+- cudaPackages_11_6.cuda_nvprof (cudaPackages_11_6.cuda_nvprof.bin ,cudaPackages_11_6.cuda_nvprof.dev ,cudaPackages_11_6.cuda_nvprof.lib)
+- cudaPackages_11_6.cuda_nvprune (cudaPackages_11_6.cuda_nvprune.bin)
+- cudaPackages_11_6.cuda_nvrtc (cudaPackages_11_6.cuda_nvrtc.dev ,cudaPackages_11_6.cuda_nvrtc.lib ,cudaPackages_11_6.cuda_nvrtc.static ,cudaPackages_11_6.cuda_nvrtc.stubs)
+- cudaPackages_11_6.cuda_nvtx (cudaPackages_11_6.cuda_nvtx.dev ,cudaPackages_11_6.cuda_nvtx.lib)
+- cudaPackages_11_6.cuda_nvvp (cudaPackages_11_6.cuda_nvvp.bin)
+- cudaPackages_11_6.cuda_sanitizer_api (cudaPackages_11_6.cuda_sanitizer_api.bin)
+- cudaPackages_11_6.cudatoolkit
+- cudaPackages_11_6.cudatoolkit-legacy-runfile
+- cudaPackages_11_6.cudatoolkit-legacy-runfile.doc
+- cudaPackages_11_6.cudatoolkit-legacy-runfile.lib
+- cudaPackages_11_6.cudnn (cudaPackages_11_6.cudnn.dev ,cudaPackages_11_6.cudnn.lib ,cudaPackages_11_6.cudnn.static)
+- cudaPackages_11_6.cudnn_8 (cudaPackages_11_6.cudnn_8.dev ,cudaPackages_11_6.cudnn_8.lib ,cudaPackages_11_6.cudnn_8.static)
+- cudaPackages_11_6.cudnn_8_5 (cudaPackages_11_6.cudnn_8_5.dev ,cudaPackages_11_6.cudnn_8_5.lib ,cudaPackages_11_6.cudnn_8_5.static)
+- cudaPackages_11_6.cudnn_8_6 (cudaPackages_11_6.cudnn_8_6.dev ,cudaPackages_11_6.cudnn_8_6.lib ,cudaPackages_11_6.cudnn_8_6.static)
+- cudaPackages_11_6.cudnn_8_7 (cudaPackages_11_6.cudnn_8_7.dev ,cudaPackages_11_6.cudnn_8_7.lib ,cudaPackages_11_6.cudnn_8_7.static)
+- cudaPackages_11_6.cudnn_8_8 (cudaPackages_11_6.cudnn_8_8.dev ,cudaPackages_11_6.cudnn_8_8.lib ,cudaPackages_11_6.cudnn_8_8.static)
+- cudaPackages_11_6.cudnn_9_0 (cudaPackages_11_6.cudnn_9_0.dev ,cudaPackages_11_6.cudnn_9_0.lib ,cudaPackages_11_6.cudnn_9_0.static)
+- cudaPackages_11_6.cuquantum (cudaPackages_11_6.cuquantum.dev ,cudaPackages_11_6.cuquantum.lib ,cudaPackages_11_6.cuquantum.static)
+- cudaPackages_11_6.cuquantum_0 (cudaPackages_11_6.cuquantum_0.dev ,cudaPackages_11_6.cuquantum_0.lib ,cudaPackages_11_6.cuquantum_0.static)
+- cudaPackages_11_6.cuquantum_22 (cudaPackages_11_6.cuquantum_22.dev ,cudaPackages_11_6.cuquantum_22.lib ,cudaPackages_11_6.cuquantum_22.static)
+- cudaPackages_11_6.cuquantum_22_03 (cudaPackages_11_6.cuquantum_22_03.dev ,cudaPackages_11_6.cuquantum_22_03.lib ,cudaPackages_11_6.cuquantum_22_03.static)
+- cudaPackages_11_6.cuquantum_22_05 (cudaPackages_11_6.cuquantum_22_05.dev ,cudaPackages_11_6.cuquantum_22_05.lib ,cudaPackages_11_6.cuquantum_22_05.static)
+- cudaPackages_11_6.cuquantum_22_07 (cudaPackages_11_6.cuquantum_22_07.dev ,cudaPackages_11_6.cuquantum_22_07.lib ,cudaPackages_11_6.cuquantum_22_07.static)
+- cudaPackages_11_6.cuquantum_23 (cudaPackages_11_6.cuquantum_23.dev ,cudaPackages_11_6.cuquantum_23.lib ,cudaPackages_11_6.cuquantum_23.static)
+- cudaPackages_11_6.cuquantum_23_03 (cudaPackages_11_6.cuquantum_23_03.dev ,cudaPackages_11_6.cuquantum_23_03.lib ,cudaPackages_11_6.cuquantum_23_03.static)
+- cudaPackages_11_6.cuquantum_23_06 (cudaPackages_11_6.cuquantum_23_06.dev ,cudaPackages_11_6.cuquantum_23_06.lib ,cudaPackages_11_6.cuquantum_23_06.static)
+- cudaPackages_11_6.fabricmanager (cudaPackages_11_6.fabricmanager.bin ,cudaPackages_11_6.fabricmanager.dev ,cudaPackages_11_6.fabricmanager.lib)
+- cudaPackages_11_6.libcal (cudaPackages_11_6.libcal.dev ,cudaPackages_11_6.libcal.lib)
+- cudaPackages_11_6.libcublas (cudaPackages_11_6.libcublas.dev ,cudaPackages_11_6.libcublas.lib ,cudaPackages_11_6.libcublas.static ,cudaPackages_11_6.libcublas.stubs)
+- cudaPackages_11_6.libcublasmp (cudaPackages_11_6.libcublasmp.dev ,cudaPackages_11_6.libcublasmp.lib)
+- cudaPackages_11_6.libcublasmp_0_1 (cudaPackages_11_6.libcublasmp_0_1.dev ,cudaPackages_11_6.libcublasmp_0_1.lib)
+- cudaPackages_11_6.libcufft (cudaPackages_11_6.libcufft.dev ,cudaPackages_11_6.libcufft.lib ,cudaPackages_11_6.libcufft.static ,cudaPackages_11_6.libcufft.stubs)
+- cudaPackages_11_6.libcufile (cudaPackages_11_6.libcufile.dev ,cudaPackages_11_6.libcufile.lib ,cudaPackages_11_6.libcufile.sample ,cudaPackages_11_6.libcufile.static)
+- cudaPackages_11_6.libcurand (cudaPackages_11_6.libcurand.dev ,cudaPackages_11_6.libcurand.lib ,cudaPackages_11_6.libcurand.static ,cudaPackages_11_6.libcurand.stubs)
+- cudaPackages_11_6.libcusolver (cudaPackages_11_6.libcusolver.dev ,cudaPackages_11_6.libcusolver.lib ,cudaPackages_11_6.libcusolver.static ,cudaPackages_11_6.libcusolver.stubs)
+- cudaPackages_11_6.libcusolvermp (cudaPackages_11_6.libcusolvermp.dev ,cudaPackages_11_6.libcusolvermp.lib)
+- cudaPackages_11_6.libcusolvermp_0_4 (cudaPackages_11_6.libcusolvermp_0_4.dev ,cudaPackages_11_6.libcusolvermp_0_4.lib)
+- cudaPackages_11_6.libcusparse (cudaPackages_11_6.libcusparse.dev ,cudaPackages_11_6.libcusparse.lib ,cudaPackages_11_6.libcusparse.static ,cudaPackages_11_6.libcusparse.stubs)
+- cudaPackages_11_6.libcusparse_lt (cudaPackages_11_6.libcusparse_lt.dev ,cudaPackages_11_6.libcusparse_lt.lib ,cudaPackages_11_6.libcusparse_lt.static)
+- cudaPackages_11_6.libcusparse_lt_0_3 (cudaPackages_11_6.libcusparse_lt_0_3.dev ,cudaPackages_11_6.libcusparse_lt_0_3.lib ,cudaPackages_11_6.libcusparse_lt_0_3.static)
+- cudaPackages_11_6.libcutensor (cudaPackages_11_6.libcutensor.dev ,cudaPackages_11_6.libcutensor.lib ,cudaPackages_11_6.libcutensor.static)
+- cudaPackages_11_6.libcutensor_1 (cudaPackages_11_6.libcutensor_1.dev ,cudaPackages_11_6.libcutensor_1.lib ,cudaPackages_11_6.libcutensor_1.static)
+- cudaPackages_11_6.libcutensor_1_3 (cudaPackages_11_6.libcutensor_1_3.dev ,cudaPackages_11_6.libcutensor_1_3.lib ,cudaPackages_11_6.libcutensor_1_3.static)
+- cudaPackages_11_6.libcutensor_1_4 (cudaPackages_11_6.libcutensor_1_4.dev ,cudaPackages_11_6.libcutensor_1_4.lib ,cudaPackages_11_6.libcutensor_1_4.static)
+- cudaPackages_11_6.libcutensor_1_5 (cudaPackages_11_6.libcutensor_1_5.dev ,cudaPackages_11_6.libcutensor_1_5.lib ,cudaPackages_11_6.libcutensor_1_5.static)
+- cudaPackages_11_6.libcutensor_1_6 (cudaPackages_11_6.libcutensor_1_6.dev ,cudaPackages_11_6.libcutensor_1_6.lib ,cudaPackages_11_6.libcutensor_1_6.static)
+- cudaPackages_11_6.libnpp (cudaPackages_11_6.libnpp.dev ,cudaPackages_11_6.libnpp.lib ,cudaPackages_11_6.libnpp.static ,cudaPackages_11_6.libnpp.stubs)
+- cudaPackages_11_6.libnvidia_nscq (cudaPackages_11_6.libnvidia_nscq.lib)
+- cudaPackages_11_6.libnvjpeg (cudaPackages_11_6.libnvjpeg.dev ,cudaPackages_11_6.libnvjpeg.lib ,cudaPackages_11_6.libnvjpeg.static ,cudaPackages_11_6.libnvjpeg.stubs)
+- cudaPackages_11_6.libnvjpeg_2k (cudaPackages_11_6.libnvjpeg_2k.dev ,cudaPackages_11_6.libnvjpeg_2k.lib ,cudaPackages_11_6.libnvjpeg_2k.static)
+- cudaPackages_11_6.libnvjpeg_2k_0_7 (cudaPackages_11_6.libnvjpeg_2k_0_7.dev ,cudaPackages_11_6.libnvjpeg_2k_0_7.lib ,cudaPackages_11_6.libnvjpeg_2k_0_7.static)
+- cudaPackages_11_6.libnvtiff (cudaPackages_11_6.libnvtiff.dev ,cudaPackages_11_6.libnvtiff.lib ,cudaPackages_11_6.libnvtiff.static)
+- cudaPackages_11_6.markForCudatoolkitRootHook
+- cudaPackages_11_6.nccl
+- cudaPackages_11_6.nccl-tests
+- cudaPackages_11_6.nccl.dev
+- cudaPackages_11_6.nccl.static
+- cudaPackages_11_6.nsight_compute (cudaPackages_11_6.nsight_compute.bin)
+- cudaPackages_11_6.nvidia_fs
+- cudaPackages_11_6.saxpy
+- cudaPackages_11_6.setupCudaHook
+- cudaPackages_11_6.tensorrt (cudaPackages_11_6.tensorrt.bin ,cudaPackages_11_6.tensorrt.dev ,cudaPackages_11_6.tensorrt.lib ,cudaPackages_11_6.tensorrt.python ,cudaPackages_11_6.tensorrt.sample ,cudaPackages_11_6.tensorrt.static ,cudaPackages_11_6.tensorrt.stubs)
+- cudaPackages_11_7.cuda_cccl (cudaPackages_11_7.cuda_cccl.dev)
+- cudaPackages_11_7.cuda_cudart (cudaPackages_11_7.cuda_cudart.dev ,cudaPackages_11_7.cuda_cudart.lib ,cudaPackages_11_7.cuda_cudart.static ,cudaPackages_11_7.cuda_cudart.stubs)
+- cudaPackages_11_7.cuda_cuobjdump (cudaPackages_11_7.cuda_cuobjdump.bin)
+- cudaPackages_11_7.cuda_cupti (cudaPackages_11_7.cuda_cupti.dev ,cudaPackages_11_7.cuda_cupti.lib ,cudaPackages_11_7.cuda_cupti.sample ,cudaPackages_11_7.cuda_cupti.static)
+- cudaPackages_11_7.cuda_cuxxfilt (cudaPackages_11_7.cuda_cuxxfilt.bin ,cudaPackages_11_7.cuda_cuxxfilt.dev ,cudaPackages_11_7.cuda_cuxxfilt.static)
+- cudaPackages_11_7.cuda_demo_suite
+- cudaPackages_11_7.cuda_documentation
+- cudaPackages_11_7.cuda_gdb (cudaPackages_11_7.cuda_gdb.bin)
+- cudaPackages_11_7.cuda_memcheck (cudaPackages_11_7.cuda_memcheck.bin)
+- cudaPackages_11_7.cuda_nsight (cudaPackages_11_7.cuda_nsight.bin)
+- cudaPackages_11_7.cuda_nvcc (cudaPackages_11_7.cuda_nvcc.bin ,cudaPackages_11_7.cuda_nvcc.dev ,cudaPackages_11_7.cuda_nvcc.static)
+- cudaPackages_11_7.cuda_nvdisasm (cudaPackages_11_7.cuda_nvdisasm.bin)
+- cudaPackages_11_7.cuda_nvml_dev (cudaPackages_11_7.cuda_nvml_dev.dev ,cudaPackages_11_7.cuda_nvml_dev.lib ,cudaPackages_11_7.cuda_nvml_dev.stubs)
+- cudaPackages_11_7.cuda_nvprof (cudaPackages_11_7.cuda_nvprof.bin ,cudaPackages_11_7.cuda_nvprof.dev ,cudaPackages_11_7.cuda_nvprof.lib)
+- cudaPackages_11_7.cuda_nvprune (cudaPackages_11_7.cuda_nvprune.bin)
+- cudaPackages_11_7.cuda_nvrtc (cudaPackages_11_7.cuda_nvrtc.dev ,cudaPackages_11_7.cuda_nvrtc.lib ,cudaPackages_11_7.cuda_nvrtc.static ,cudaPackages_11_7.cuda_nvrtc.stubs)
+- cudaPackages_11_7.cuda_nvtx (cudaPackages_11_7.cuda_nvtx.dev ,cudaPackages_11_7.cuda_nvtx.lib)
+- cudaPackages_11_7.cuda_nvvp (cudaPackages_11_7.cuda_nvvp.bin)
+- cudaPackages_11_7.cuda_sanitizer_api (cudaPackages_11_7.cuda_sanitizer_api.bin)
+- cudaPackages_11_7.cudatoolkit
+- cudaPackages_11_7.cudatoolkit-legacy-runfile
+- cudaPackages_11_7.cudatoolkit-legacy-runfile.doc
+- cudaPackages_11_7.cudatoolkit-legacy-runfile.lib
+- cudaPackages_11_7.cudnn (cudaPackages_11_7.cudnn.dev ,cudaPackages_11_7.cudnn.lib ,cudaPackages_11_7.cudnn.static)
+- cudaPackages_11_7.cudnn_8 (cudaPackages_11_7.cudnn_8.dev ,cudaPackages_11_7.cudnn_8.lib ,cudaPackages_11_7.cudnn_8.static)
+- cudaPackages_11_7.cudnn_8_5 (cudaPackages_11_7.cudnn_8_5.dev ,cudaPackages_11_7.cudnn_8_5.lib ,cudaPackages_11_7.cudnn_8_5.static)
+- cudaPackages_11_7.cudnn_8_6 (cudaPackages_11_7.cudnn_8_6.dev ,cudaPackages_11_7.cudnn_8_6.lib ,cudaPackages_11_7.cudnn_8_6.static)
+- cudaPackages_11_7.cudnn_8_7 (cudaPackages_11_7.cudnn_8_7.dev ,cudaPackages_11_7.cudnn_8_7.lib ,cudaPackages_11_7.cudnn_8_7.static)
+- cudaPackages_11_7.cudnn_8_8 (cudaPackages_11_7.cudnn_8_8.dev ,cudaPackages_11_7.cudnn_8_8.lib ,cudaPackages_11_7.cudnn_8_8.static)
+- cudaPackages_11_7.cudnn_9_0 (cudaPackages_11_7.cudnn_9_0.dev ,cudaPackages_11_7.cudnn_9_0.lib ,cudaPackages_11_7.cudnn_9_0.static)
+- cudaPackages_11_7.cuquantum (cudaPackages_11_7.cuquantum.dev ,cudaPackages_11_7.cuquantum.lib ,cudaPackages_11_7.cuquantum.static)
+- cudaPackages_11_7.cuquantum_0 (cudaPackages_11_7.cuquantum_0.dev ,cudaPackages_11_7.cuquantum_0.lib ,cudaPackages_11_7.cuquantum_0.static)
+- cudaPackages_11_7.cuquantum_22 (cudaPackages_11_7.cuquantum_22.dev ,cudaPackages_11_7.cuquantum_22.lib ,cudaPackages_11_7.cuquantum_22.static)
+- cudaPackages_11_7.cuquantum_22_03 (cudaPackages_11_7.cuquantum_22_03.dev ,cudaPackages_11_7.cuquantum_22_03.lib ,cudaPackages_11_7.cuquantum_22_03.static)
+- cudaPackages_11_7.cuquantum_22_05 (cudaPackages_11_7.cuquantum_22_05.dev ,cudaPackages_11_7.cuquantum_22_05.lib ,cudaPackages_11_7.cuquantum_22_05.static)
+- cudaPackages_11_7.cuquantum_22_07 (cudaPackages_11_7.cuquantum_22_07.dev ,cudaPackages_11_7.cuquantum_22_07.lib ,cudaPackages_11_7.cuquantum_22_07.static)
+- cudaPackages_11_7.cuquantum_23 (cudaPackages_11_7.cuquantum_23.dev ,cudaPackages_11_7.cuquantum_23.lib ,cudaPackages_11_7.cuquantum_23.static)
+- cudaPackages_11_7.cuquantum_23_03 (cudaPackages_11_7.cuquantum_23_03.dev ,cudaPackages_11_7.cuquantum_23_03.lib ,cudaPackages_11_7.cuquantum_23_03.static)
+- cudaPackages_11_7.cuquantum_23_06 (cudaPackages_11_7.cuquantum_23_06.dev ,cudaPackages_11_7.cuquantum_23_06.lib ,cudaPackages_11_7.cuquantum_23_06.static)
+- cudaPackages_11_7.fabricmanager (cudaPackages_11_7.fabricmanager.bin ,cudaPackages_11_7.fabricmanager.dev ,cudaPackages_11_7.fabricmanager.lib)
+- cudaPackages_11_7.libcal (cudaPackages_11_7.libcal.dev ,cudaPackages_11_7.libcal.lib)
+- cudaPackages_11_7.libcublas (cudaPackages_11_7.libcublas.dev ,cudaPackages_11_7.libcublas.lib ,cudaPackages_11_7.libcublas.static ,cudaPackages_11_7.libcublas.stubs)
+- cudaPackages_11_7.libcublasmp (cudaPackages_11_7.libcublasmp.dev ,cudaPackages_11_7.libcublasmp.lib)
+- cudaPackages_11_7.libcublasmp_0_1 (cudaPackages_11_7.libcublasmp_0_1.dev ,cudaPackages_11_7.libcublasmp_0_1.lib)
+- cudaPackages_11_7.libcufft (cudaPackages_11_7.libcufft.dev ,cudaPackages_11_7.libcufft.lib ,cudaPackages_11_7.libcufft.static ,cudaPackages_11_7.libcufft.stubs)
+- cudaPackages_11_7.libcufile (cudaPackages_11_7.libcufile.dev ,cudaPackages_11_7.libcufile.lib ,cudaPackages_11_7.libcufile.sample ,cudaPackages_11_7.libcufile.static)
+- cudaPackages_11_7.libcurand (cudaPackages_11_7.libcurand.dev ,cudaPackages_11_7.libcurand.lib ,cudaPackages_11_7.libcurand.static ,cudaPackages_11_7.libcurand.stubs)
+- cudaPackages_11_7.libcusolver (cudaPackages_11_7.libcusolver.dev ,cudaPackages_11_7.libcusolver.lib ,cudaPackages_11_7.libcusolver.static ,cudaPackages_11_7.libcusolver.stubs)
+- cudaPackages_11_7.libcusolvermp (cudaPackages_11_7.libcusolvermp.dev ,cudaPackages_11_7.libcusolvermp.lib)
+- cudaPackages_11_7.libcusolvermp_0_4 (cudaPackages_11_7.libcusolvermp_0_4.dev ,cudaPackages_11_7.libcusolvermp_0_4.lib)
+- cudaPackages_11_7.libcusparse (cudaPackages_11_7.libcusparse.dev ,cudaPackages_11_7.libcusparse.lib ,cudaPackages_11_7.libcusparse.static ,cudaPackages_11_7.libcusparse.stubs)
+- cudaPackages_11_7.libcusparse_lt (cudaPackages_11_7.libcusparse_lt.dev ,cudaPackages_11_7.libcusparse_lt.lib ,cudaPackages_11_7.libcusparse_lt.static)
+- cudaPackages_11_7.libcusparse_lt_0_3 (cudaPackages_11_7.libcusparse_lt_0_3.dev ,cudaPackages_11_7.libcusparse_lt_0_3.lib ,cudaPackages_11_7.libcusparse_lt_0_3.static)
+- cudaPackages_11_7.libcutensor (cudaPackages_11_7.libcutensor.dev ,cudaPackages_11_7.libcutensor.lib ,cudaPackages_11_7.libcutensor.static)
+- cudaPackages_11_7.libcutensor_1 (cudaPackages_11_7.libcutensor_1.dev ,cudaPackages_11_7.libcutensor_1.lib ,cudaPackages_11_7.libcutensor_1.static)
+- cudaPackages_11_7.libcutensor_1_3 (cudaPackages_11_7.libcutensor_1_3.dev ,cudaPackages_11_7.libcutensor_1_3.lib ,cudaPackages_11_7.libcutensor_1_3.static)
+- cudaPackages_11_7.libcutensor_1_4 (cudaPackages_11_7.libcutensor_1_4.dev ,cudaPackages_11_7.libcutensor_1_4.lib ,cudaPackages_11_7.libcutensor_1_4.static)
+- cudaPackages_11_7.libcutensor_1_5 (cudaPackages_11_7.libcutensor_1_5.dev ,cudaPackages_11_7.libcutensor_1_5.lib ,cudaPackages_11_7.libcutensor_1_5.static)
+- cudaPackages_11_7.libcutensor_1_6 (cudaPackages_11_7.libcutensor_1_6.dev ,cudaPackages_11_7.libcutensor_1_6.lib ,cudaPackages_11_7.libcutensor_1_6.static)
+- cudaPackages_11_7.libnpp (cudaPackages_11_7.libnpp.dev ,cudaPackages_11_7.libnpp.lib ,cudaPackages_11_7.libnpp.static ,cudaPackages_11_7.libnpp.stubs)
+- cudaPackages_11_7.libnvidia_nscq (cudaPackages_11_7.libnvidia_nscq.lib)
+- cudaPackages_11_7.libnvjpeg (cudaPackages_11_7.libnvjpeg.dev ,cudaPackages_11_7.libnvjpeg.lib ,cudaPackages_11_7.libnvjpeg.static ,cudaPackages_11_7.libnvjpeg.stubs)
+- cudaPackages_11_7.libnvjpeg_2k (cudaPackages_11_7.libnvjpeg_2k.dev ,cudaPackages_11_7.libnvjpeg_2k.lib ,cudaPackages_11_7.libnvjpeg_2k.static)
+- cudaPackages_11_7.libnvjpeg_2k_0_7 (cudaPackages_11_7.libnvjpeg_2k_0_7.dev ,cudaPackages_11_7.libnvjpeg_2k_0_7.lib ,cudaPackages_11_7.libnvjpeg_2k_0_7.static)
+- cudaPackages_11_7.libnvtiff (cudaPackages_11_7.libnvtiff.dev ,cudaPackages_11_7.libnvtiff.lib ,cudaPackages_11_7.libnvtiff.static)
+- cudaPackages_11_7.markForCudatoolkitRootHook
+- cudaPackages_11_7.nccl
+- cudaPackages_11_7.nccl-tests
+- cudaPackages_11_7.nccl.dev
+- cudaPackages_11_7.nccl.static
+- cudaPackages_11_7.nsight_compute (cudaPackages_11_7.nsight_compute.bin)
+- cudaPackages_11_7.nvidia_fs
+- cudaPackages_11_7.saxpy
+- cudaPackages_11_7.setupCudaHook
+- cudaPackages_11_7.tensorrt (cudaPackages_11_7.tensorrt.bin ,cudaPackages_11_7.tensorrt.dev ,cudaPackages_11_7.tensorrt.lib ,cudaPackages_11_7.tensorrt.python ,cudaPackages_11_7.tensorrt.sample ,cudaPackages_11_7.tensorrt.static ,cudaPackages_11_7.tensorrt.stubs)
+- cudaPackages_12_0.backendStdenv (cudaPackages_12_1.backendStdenv ,cudaPackages_12_2.backendStdenv ,cudaPackages_12_3.backendStdenv)
+- cudaPackages_12_0.cuda_cccl (cudaPackages_12_0.cuda_cccl.dev)
+- cudaPackages_12_0.cuda_cudart (cudaPackages_12_0.cuda_cudart.dev ,cudaPackages_12_0.cuda_cudart.lib ,cudaPackages_12_0.cuda_cudart.static ,cudaPackages_12_0.cuda_cudart.stubs)
+- cudaPackages_12_0.cuda_cuobjdump (cudaPackages_12_0.cuda_cuobjdump.bin)
+- cudaPackages_12_0.cuda_cupti (cudaPackages_12_0.cuda_cupti.dev ,cudaPackages_12_0.cuda_cupti.lib ,cudaPackages_12_0.cuda_cupti.sample ,cudaPackages_12_0.cuda_cupti.static)
+- cudaPackages_12_0.cuda_cuxxfilt (cudaPackages_12_0.cuda_cuxxfilt.bin ,cudaPackages_12_0.cuda_cuxxfilt.dev ,cudaPackages_12_0.cuda_cuxxfilt.static)
+- cudaPackages_12_0.cuda_demo_suite
+- cudaPackages_12_0.cuda_documentation
+- cudaPackages_12_0.cuda_gdb (cudaPackages_12_0.cuda_gdb.bin)
+- cudaPackages_12_0.cuda_nsight (cudaPackages_12_0.cuda_nsight.bin)
+- cudaPackages_12_0.cuda_nvcc (cudaPackages_12_0.cuda_nvcc.bin ,cudaPackages_12_0.cuda_nvcc.dev ,cudaPackages_12_0.cuda_nvcc.static)
+- cudaPackages_12_0.cuda_nvdisasm (cudaPackages_12_0.cuda_nvdisasm.bin)
+- cudaPackages_12_0.cuda_nvml_dev (cudaPackages_12_0.cuda_nvml_dev.dev ,cudaPackages_12_0.cuda_nvml_dev.lib ,cudaPackages_12_0.cuda_nvml_dev.stubs)
+- cudaPackages_12_0.cuda_nvprof (cudaPackages_12_0.cuda_nvprof.bin ,cudaPackages_12_0.cuda_nvprof.lib)
+- cudaPackages_12_0.cuda_nvprune (cudaPackages_12_0.cuda_nvprune.bin)
+- cudaPackages_12_0.cuda_nvrtc (cudaPackages_12_0.cuda_nvrtc.dev ,cudaPackages_12_0.cuda_nvrtc.lib ,cudaPackages_12_0.cuda_nvrtc.static ,cudaPackages_12_0.cuda_nvrtc.stubs)
+- cudaPackages_12_0.cuda_nvtx (cudaPackages_12_0.cuda_nvtx.dev ,cudaPackages_12_0.cuda_nvtx.lib)
+- cudaPackages_12_0.cuda_nvvp (cudaPackages_12_0.cuda_nvvp.bin)
+- cudaPackages_12_0.cuda_opencl (cudaPackages_12_0.cuda_opencl.dev ,cudaPackages_12_0.cuda_opencl.lib)
+- cudaPackages_12_0.cuda_profiler_api (cudaPackages_12_0.cuda_profiler_api.dev)
+- cudaPackages_12_0.cuda_sanitizer_api (cudaPackages_12_0.cuda_sanitizer_api.bin)
+- cudaPackages_12_0.cudatoolkit
+- cudaPackages_12_0.cudatoolkit-legacy-runfile
+- cudaPackages_12_0.cudatoolkit-legacy-runfile.doc
+- cudaPackages_12_0.cudatoolkit-legacy-runfile.lib
+- cudaPackages_12_0.cudnn (cudaPackages_12_0.cudnn.dev ,cudaPackages_12_0.cudnn.lib ,cudaPackages_12_0.cudnn.static)
+- cudaPackages_12_0.cudnn_8 (cudaPackages_12_0.cudnn_8.dev ,cudaPackages_12_0.cudnn_8.lib ,cudaPackages_12_0.cudnn_8.static)
+- cudaPackages_12_0.cudnn_8_8 (cudaPackages_12_0.cudnn_8_8.dev ,cudaPackages_12_0.cudnn_8_8.lib ,cudaPackages_12_0.cudnn_8_8.static)
+- cudaPackages_12_0.cudnn_9_0 (cudaPackages_12_0.cudnn_9_0.dev ,cudaPackages_12_0.cudnn_9_0.lib ,cudaPackages_12_0.cudnn_9_0.static)
+- cudaPackages_12_0.cuquantum (cudaPackages_12_0.cuquantum.dev ,cudaPackages_12_0.cuquantum.lib ,cudaPackages_12_0.cuquantum.static)
+- cudaPackages_12_0.cuquantum_23 (cudaPackages_12_0.cuquantum_23.dev ,cudaPackages_12_0.cuquantum_23.lib ,cudaPackages_12_0.cuquantum_23.static)
+- cudaPackages_12_0.cuquantum_23_03 (cudaPackages_12_0.cuquantum_23_03.dev ,cudaPackages_12_0.cuquantum_23_03.lib ,cudaPackages_12_0.cuquantum_23_03.static)
+- cudaPackages_12_0.cuquantum_23_06 (cudaPackages_12_0.cuquantum_23_06.dev ,cudaPackages_12_0.cuquantum_23_06.lib ,cudaPackages_12_0.cuquantum_23_06.static)
+- cudaPackages_12_0.fabricmanager (cudaPackages_12_0.fabricmanager.bin ,cudaPackages_12_0.fabricmanager.dev ,cudaPackages_12_0.fabricmanager.lib)
+- cudaPackages_12_0.libcal (cudaPackages_12_0.libcal.dev ,cudaPackages_12_0.libcal.lib)
+- cudaPackages_12_0.libcublas (cudaPackages_12_0.libcublas.dev ,cudaPackages_12_0.libcublas.lib ,cudaPackages_12_0.libcublas.static ,cudaPackages_12_0.libcublas.stubs)
+- cudaPackages_12_0.libcublasmp (cudaPackages_12_0.libcublasmp.dev ,cudaPackages_12_0.libcublasmp.lib)
+- cudaPackages_12_0.libcublasmp_0_1 (cudaPackages_12_0.libcublasmp_0_1.dev ,cudaPackages_12_0.libcublasmp_0_1.lib)
+- cudaPackages_12_0.libcudss (cudaPackages_12_0.libcudss.dev ,cudaPackages_12_0.libcudss.lib ,cudaPackages_12_0.libcudss.static)
+- cudaPackages_12_0.libcudss_0_1 (cudaPackages_12_0.libcudss_0_1.dev ,cudaPackages_12_0.libcudss_0_1.lib ,cudaPackages_12_0.libcudss_0_1.static)
+- cudaPackages_12_0.libcufft (cudaPackages_12_0.libcufft.dev ,cudaPackages_12_0.libcufft.lib ,cudaPackages_12_0.libcufft.static ,cudaPackages_12_0.libcufft.stubs)
+- cudaPackages_12_0.libcufile (cudaPackages_12_0.libcufile.dev ,cudaPackages_12_0.libcufile.lib ,cudaPackages_12_0.libcufile.sample ,cudaPackages_12_0.libcufile.static)
+- cudaPackages_12_0.libcurand (cudaPackages_12_0.libcurand.dev ,cudaPackages_12_0.libcurand.lib ,cudaPackages_12_0.libcurand.static ,cudaPackages_12_0.libcurand.stubs)
+- cudaPackages_12_0.libcusolver (cudaPackages_12_0.libcusolver.dev ,cudaPackages_12_0.libcusolver.lib ,cudaPackages_12_0.libcusolver.static ,cudaPackages_12_0.libcusolver.stubs)
+- cudaPackages_12_0.libcusolvermp (cudaPackages_12_0.libcusolvermp.dev ,cudaPackages_12_0.libcusolvermp.lib)
+- cudaPackages_12_0.libcusolvermp_0_4 (cudaPackages_12_0.libcusolvermp_0_4.dev ,cudaPackages_12_0.libcusolvermp_0_4.lib)
+- cudaPackages_12_0.libcusparse (cudaPackages_12_0.libcusparse.dev ,cudaPackages_12_0.libcusparse.lib ,cudaPackages_12_0.libcusparse.static ,cudaPackages_12_0.libcusparse.stubs)
+- cudaPackages_12_0.libcusparse_lt (cudaPackages_12_0.libcusparse_lt.dev ,cudaPackages_12_0.libcusparse_lt.lib ,cudaPackages_12_0.libcusparse_lt.static)
+- cudaPackages_12_0.libcusparse_lt_0_5 (cudaPackages_12_0.libcusparse_lt_0_5.dev ,cudaPackages_12_0.libcusparse_lt_0_5.lib ,cudaPackages_12_0.libcusparse_lt_0_5.static)
+- cudaPackages_12_0.libcutensor (cudaPackages_12_0.libcutensor.dev ,cudaPackages_12_0.libcutensor.lib ,cudaPackages_12_0.libcutensor.static)
+- cudaPackages_12_0.libcutensor_1 (cudaPackages_12_0.libcutensor_1.dev ,cudaPackages_12_0.libcutensor_1.lib ,cudaPackages_12_0.libcutensor_1.static)
+- cudaPackages_12_0.libcutensor_1_6 (cudaPackages_12_0.libcutensor_1_6.dev ,cudaPackages_12_0.libcutensor_1_6.lib ,cudaPackages_12_0.libcutensor_1_6.static)
+- cudaPackages_12_0.libnpp (cudaPackages_12_0.libnpp.dev ,cudaPackages_12_0.libnpp.lib ,cudaPackages_12_0.libnpp.static ,cudaPackages_12_0.libnpp.stubs)
+- cudaPackages_12_0.libnvidia_nscq (cudaPackages_12_0.libnvidia_nscq.bin ,cudaPackages_12_0.libnvidia_nscq.dev ,cudaPackages_12_0.libnvidia_nscq.lib)
+- cudaPackages_12_0.libnvjitlink (cudaPackages_12_0.libnvjitlink.dev ,cudaPackages_12_0.libnvjitlink.lib ,cudaPackages_12_0.libnvjitlink.static)
+- cudaPackages_12_0.libnvjpeg (cudaPackages_12_0.libnvjpeg.dev ,cudaPackages_12_0.libnvjpeg.lib ,cudaPackages_12_0.libnvjpeg.static ,cudaPackages_12_0.libnvjpeg.stubs)
+- cudaPackages_12_0.libnvjpeg_2k (cudaPackages_12_0.libnvjpeg_2k.dev ,cudaPackages_12_0.libnvjpeg_2k.lib ,cudaPackages_12_0.libnvjpeg_2k.static)
+- cudaPackages_12_0.libnvjpeg_2k_0_7 (cudaPackages_12_0.libnvjpeg_2k_0_7.dev ,cudaPackages_12_0.libnvjpeg_2k_0_7.lib ,cudaPackages_12_0.libnvjpeg_2k_0_7.static)
+- cudaPackages_12_0.libnvtiff (cudaPackages_12_0.libnvtiff.dev ,cudaPackages_12_0.libnvtiff.lib ,cudaPackages_12_0.libnvtiff.static)
+- cudaPackages_12_0.libnvvm_samples
+- cudaPackages_12_0.markForCudatoolkitRootHook
+- cudaPackages_12_0.nccl
+- cudaPackages_12_0.nccl-tests
+- cudaPackages_12_0.nccl.dev
+- cudaPackages_12_0.nccl.static
+- cudaPackages_12_0.nsight_compute (cudaPackages_12_0.nsight_compute.bin)
+- cudaPackages_12_0.nsight_systems (cudaPackages_12_0.nsight_systems.bin)
+- cudaPackages_12_0.nvidia_fs
+- cudaPackages_12_0.saxpy
+- cudaPackages_12_0.setupCudaHook
+- cudaPackages_12_0.tensorrt (cudaPackages_12_0.tensorrt.bin ,cudaPackages_12_0.tensorrt.dev ,cudaPackages_12_0.tensorrt.lib ,cudaPackages_12_0.tensorrt.python ,cudaPackages_12_0.tensorrt.sample ,cudaPackages_12_0.tensorrt.static ,cudaPackages_12_0.tensorrt.stubs)
+- cudaPackages_12_1.cuda_cccl (cudaPackages_12_1.cuda_cccl.dev)
+- cudaPackages_12_1.cuda_cudart (cudaPackages_12_1.cuda_cudart.dev ,cudaPackages_12_1.cuda_cudart.lib ,cudaPackages_12_1.cuda_cudart.static ,cudaPackages_12_1.cuda_cudart.stubs)
+- cudaPackages_12_1.cuda_cuobjdump (cudaPackages_12_1.cuda_cuobjdump.bin)
+- cudaPackages_12_1.cuda_cupti (cudaPackages_12_1.cuda_cupti.dev ,cudaPackages_12_1.cuda_cupti.lib ,cudaPackages_12_1.cuda_cupti.sample ,cudaPackages_12_1.cuda_cupti.static)
+- cudaPackages_12_1.cuda_cuxxfilt (cudaPackages_12_1.cuda_cuxxfilt.bin ,cudaPackages_12_1.cuda_cuxxfilt.dev ,cudaPackages_12_1.cuda_cuxxfilt.static)
+- cudaPackages_12_1.cuda_demo_suite
+- cudaPackages_12_1.cuda_documentation
+- cudaPackages_12_1.cuda_gdb (cudaPackages_12_1.cuda_gdb.bin)
+- cudaPackages_12_1.cuda_nsight (cudaPackages_12_1.cuda_nsight.bin)
+- cudaPackages_12_1.cuda_nvcc (cudaPackages_12_1.cuda_nvcc.bin ,cudaPackages_12_1.cuda_nvcc.dev ,cudaPackages_12_1.cuda_nvcc.static)
+- cudaPackages_12_1.cuda_nvdisasm (cudaPackages_12_1.cuda_nvdisasm.bin)
+- cudaPackages_12_1.cuda_nvml_dev (cudaPackages_12_1.cuda_nvml_dev.dev ,cudaPackages_12_1.cuda_nvml_dev.lib ,cudaPackages_12_1.cuda_nvml_dev.stubs)
+- cudaPackages_12_1.cuda_nvprof (cudaPackages_12_1.cuda_nvprof.bin ,cudaPackages_12_1.cuda_nvprof.lib)
+- cudaPackages_12_1.cuda_nvprune (cudaPackages_12_1.cuda_nvprune.bin)
+- cudaPackages_12_1.cuda_nvrtc (cudaPackages_12_1.cuda_nvrtc.dev ,cudaPackages_12_1.cuda_nvrtc.lib ,cudaPackages_12_1.cuda_nvrtc.static ,cudaPackages_12_1.cuda_nvrtc.stubs)
+- cudaPackages_12_1.cuda_nvtx (cudaPackages_12_1.cuda_nvtx.dev ,cudaPackages_12_1.cuda_nvtx.lib)
+- cudaPackages_12_1.cuda_nvvp (cudaPackages_12_1.cuda_nvvp.bin)
+- cudaPackages_12_1.cuda_opencl (cudaPackages_12_1.cuda_opencl.dev ,cudaPackages_12_1.cuda_opencl.lib)
+- cudaPackages_12_1.cuda_profiler_api (cudaPackages_12_1.cuda_profiler_api.dev)
+- cudaPackages_12_1.cuda_sanitizer_api (cudaPackages_12_1.cuda_sanitizer_api.bin)
+- cudaPackages_12_1.cudatoolkit
+- cudaPackages_12_1.cudatoolkit-legacy-runfile
+- cudaPackages_12_1.cudatoolkit-legacy-runfile.doc
+- cudaPackages_12_1.cudatoolkit-legacy-runfile.lib
+- cudaPackages_12_1.cudnn (cudaPackages_12_1.cudnn.dev ,cudaPackages_12_1.cudnn.lib ,cudaPackages_12_1.cudnn.static)
+- cudaPackages_12_1.cudnn_8 (cudaPackages_12_1.cudnn_8.dev ,cudaPackages_12_1.cudnn_8.lib ,cudaPackages_12_1.cudnn_8.static)
+- cudaPackages_12_1.cudnn_8_8 (cudaPackages_12_1.cudnn_8_8.dev ,cudaPackages_12_1.cudnn_8_8.lib ,cudaPackages_12_1.cudnn_8_8.static)
+- cudaPackages_12_1.cudnn_9_0 (cudaPackages_12_1.cudnn_9_0.dev ,cudaPackages_12_1.cudnn_9_0.lib ,cudaPackages_12_1.cudnn_9_0.static)
+- cudaPackages_12_1.cuquantum (cudaPackages_12_1.cuquantum.dev ,cudaPackages_12_1.cuquantum.lib ,cudaPackages_12_1.cuquantum.static)
+- cudaPackages_12_1.cuquantum_23 (cudaPackages_12_1.cuquantum_23.dev ,cudaPackages_12_1.cuquantum_23.lib ,cudaPackages_12_1.cuquantum_23.static)
+- cudaPackages_12_1.cuquantum_23_03 (cudaPackages_12_1.cuquantum_23_03.dev ,cudaPackages_12_1.cuquantum_23_03.lib ,cudaPackages_12_1.cuquantum_23_03.static)
+- cudaPackages_12_1.cuquantum_23_06 (cudaPackages_12_1.cuquantum_23_06.dev ,cudaPackages_12_1.cuquantum_23_06.lib ,cudaPackages_12_1.cuquantum_23_06.static)
+- cudaPackages_12_1.fabricmanager (cudaPackages_12_1.fabricmanager.bin ,cudaPackages_12_1.fabricmanager.dev ,cudaPackages_12_1.fabricmanager.lib)
+- cudaPackages_12_1.libcal (cudaPackages_12_1.libcal.dev ,cudaPackages_12_1.libcal.lib)
+- cudaPackages_12_1.libcublas (cudaPackages_12_1.libcublas.dev ,cudaPackages_12_1.libcublas.lib ,cudaPackages_12_1.libcublas.static ,cudaPackages_12_1.libcublas.stubs)
+- cudaPackages_12_1.libcublasmp (cudaPackages_12_1.libcublasmp.dev ,cudaPackages_12_1.libcublasmp.lib)
+- cudaPackages_12_1.libcublasmp_0_1 (cudaPackages_12_1.libcublasmp_0_1.dev ,cudaPackages_12_1.libcublasmp_0_1.lib)
+- cudaPackages_12_1.libcudss (cudaPackages_12_1.libcudss.dev ,cudaPackages_12_1.libcudss.lib ,cudaPackages_12_1.libcudss.static)
+- cudaPackages_12_1.libcudss_0_1 (cudaPackages_12_1.libcudss_0_1.dev ,cudaPackages_12_1.libcudss_0_1.lib ,cudaPackages_12_1.libcudss_0_1.static)
+- cudaPackages_12_1.libcufft (cudaPackages_12_1.libcufft.dev ,cudaPackages_12_1.libcufft.lib ,cudaPackages_12_1.libcufft.static ,cudaPackages_12_1.libcufft.stubs)
+- cudaPackages_12_1.libcufile (cudaPackages_12_1.libcufile.dev ,cudaPackages_12_1.libcufile.lib ,cudaPackages_12_1.libcufile.sample ,cudaPackages_12_1.libcufile.static)
+- cudaPackages_12_1.libcurand (cudaPackages_12_1.libcurand.dev ,cudaPackages_12_1.libcurand.lib ,cudaPackages_12_1.libcurand.static ,cudaPackages_12_1.libcurand.stubs)
+- cudaPackages_12_1.libcusolver (cudaPackages_12_1.libcusolver.dev ,cudaPackages_12_1.libcusolver.lib ,cudaPackages_12_1.libcusolver.static ,cudaPackages_12_1.libcusolver.stubs)
+- cudaPackages_12_1.libcusolvermp (cudaPackages_12_1.libcusolvermp.dev ,cudaPackages_12_1.libcusolvermp.lib)
+- cudaPackages_12_1.libcusolvermp_0_4 (cudaPackages_12_1.libcusolvermp_0_4.dev ,cudaPackages_12_1.libcusolvermp_0_4.lib)
+- cudaPackages_12_1.libcusparse (cudaPackages_12_1.libcusparse.dev ,cudaPackages_12_1.libcusparse.lib ,cudaPackages_12_1.libcusparse.static ,cudaPackages_12_1.libcusparse.stubs)
+- cudaPackages_12_1.libcusparse_lt (cudaPackages_12_1.libcusparse_lt.dev ,cudaPackages_12_1.libcusparse_lt.lib ,cudaPackages_12_1.libcusparse_lt.static)
+- cudaPackages_12_1.libcusparse_lt_0_5 (cudaPackages_12_1.libcusparse_lt_0_5.dev ,cudaPackages_12_1.libcusparse_lt_0_5.lib ,cudaPackages_12_1.libcusparse_lt_0_5.static)
+- cudaPackages_12_1.libcutensor (cudaPackages_12_1.libcutensor.dev ,cudaPackages_12_1.libcutensor.lib ,cudaPackages_12_1.libcutensor.static)
+- cudaPackages_12_1.libcutensor_1 (cudaPackages_12_1.libcutensor_1.dev ,cudaPackages_12_1.libcutensor_1.lib ,cudaPackages_12_1.libcutensor_1.static)
+- cudaPackages_12_1.libcutensor_1_6 (cudaPackages_12_1.libcutensor_1_6.dev ,cudaPackages_12_1.libcutensor_1_6.lib ,cudaPackages_12_1.libcutensor_1_6.static)
+- cudaPackages_12_1.libnpp (cudaPackages_12_1.libnpp.dev ,cudaPackages_12_1.libnpp.lib ,cudaPackages_12_1.libnpp.static ,cudaPackages_12_1.libnpp.stubs)
+- cudaPackages_12_1.libnvidia_nscq (cudaPackages_12_1.libnvidia_nscq.bin ,cudaPackages_12_1.libnvidia_nscq.dev ,cudaPackages_12_1.libnvidia_nscq.lib)
+- cudaPackages_12_1.libnvjitlink (cudaPackages_12_1.libnvjitlink.dev ,cudaPackages_12_1.libnvjitlink.lib ,cudaPackages_12_1.libnvjitlink.static)
+- cudaPackages_12_1.libnvjpeg (cudaPackages_12_1.libnvjpeg.dev ,cudaPackages_12_1.libnvjpeg.lib ,cudaPackages_12_1.libnvjpeg.static ,cudaPackages_12_1.libnvjpeg.stubs)
+- cudaPackages_12_1.libnvjpeg_2k (cudaPackages_12_1.libnvjpeg_2k.dev ,cudaPackages_12_1.libnvjpeg_2k.lib ,cudaPackages_12_1.libnvjpeg_2k.static)
+- cudaPackages_12_1.libnvjpeg_2k_0_7 (cudaPackages_12_1.libnvjpeg_2k_0_7.dev ,cudaPackages_12_1.libnvjpeg_2k_0_7.lib ,cudaPackages_12_1.libnvjpeg_2k_0_7.static)
+- cudaPackages_12_1.libnvtiff (cudaPackages_12_1.libnvtiff.dev ,cudaPackages_12_1.libnvtiff.lib ,cudaPackages_12_1.libnvtiff.static)
+- cudaPackages_12_1.libnvvm_samples
+- cudaPackages_12_1.markForCudatoolkitRootHook
+- cudaPackages_12_1.nccl
+- cudaPackages_12_1.nccl-tests
+- cudaPackages_12_1.nccl.dev
+- cudaPackages_12_1.nccl.static
+- cudaPackages_12_1.nsight_compute (cudaPackages_12_1.nsight_compute.bin)
+- cudaPackages_12_1.nsight_systems (cudaPackages_12_1.nsight_systems.bin)
+- cudaPackages_12_1.nvidia_fs
+- cudaPackages_12_1.saxpy
+- cudaPackages_12_1.setupCudaHook
+- cudaPackages_12_1.tensorrt (cudaPackages_12_1.tensorrt.bin ,cudaPackages_12_1.tensorrt.dev ,cudaPackages_12_1.tensorrt.lib ,cudaPackages_12_1.tensorrt.python ,cudaPackages_12_1.tensorrt.sample ,cudaPackages_12_1.tensorrt.static ,cudaPackages_12_1.tensorrt.stubs)
+- cudaPackages_12_2.cuda_cccl (cudaPackages_12_2.cuda_cccl.dev)
+- cudaPackages_12_2.cuda_cudart (cudaPackages_12_2.cuda_cudart.dev ,cudaPackages_12_2.cuda_cudart.lib ,cudaPackages_12_2.cuda_cudart.static ,cudaPackages_12_2.cuda_cudart.stubs)
+- cudaPackages_12_2.cuda_cuobjdump (cudaPackages_12_2.cuda_cuobjdump.bin)
+- cudaPackages_12_2.cuda_cupti (cudaPackages_12_2.cuda_cupti.dev ,cudaPackages_12_2.cuda_cupti.lib ,cudaPackages_12_2.cuda_cupti.sample ,cudaPackages_12_2.cuda_cupti.static)
+- cudaPackages_12_2.cuda_cuxxfilt (cudaPackages_12_2.cuda_cuxxfilt.bin ,cudaPackages_12_2.cuda_cuxxfilt.dev ,cudaPackages_12_2.cuda_cuxxfilt.static)
+- cudaPackages_12_2.cuda_demo_suite
+- cudaPackages_12_2.cuda_documentation
+- cudaPackages_12_2.cuda_gdb (cudaPackages_12_2.cuda_gdb.bin)
+- cudaPackages_12_2.cuda_nsight (cudaPackages_12_2.cuda_nsight.bin)
+- cudaPackages_12_2.cuda_nvcc (cudaPackages_12_2.cuda_nvcc.bin ,cudaPackages_12_2.cuda_nvcc.dev ,cudaPackages_12_2.cuda_nvcc.static)
+- cudaPackages_12_2.cuda_nvdisasm (cudaPackages_12_2.cuda_nvdisasm.bin)
+- cudaPackages_12_2.cuda_nvml_dev (cudaPackages_12_2.cuda_nvml_dev.dev ,cudaPackages_12_2.cuda_nvml_dev.lib ,cudaPackages_12_2.cuda_nvml_dev.stubs)
+- cudaPackages_12_2.cuda_nvprof (cudaPackages_12_2.cuda_nvprof.bin ,cudaPackages_12_2.cuda_nvprof.lib)
+- cudaPackages_12_2.cuda_nvprune (cudaPackages_12_2.cuda_nvprune.bin)
+- cudaPackages_12_2.cuda_nvrtc (cudaPackages_12_2.cuda_nvrtc.dev ,cudaPackages_12_2.cuda_nvrtc.lib ,cudaPackages_12_2.cuda_nvrtc.static ,cudaPackages_12_2.cuda_nvrtc.stubs)
+- cudaPackages_12_2.cuda_nvtx (cudaPackages_12_2.cuda_nvtx.dev ,cudaPackages_12_2.cuda_nvtx.lib)
+- cudaPackages_12_2.cuda_nvvp (cudaPackages_12_2.cuda_nvvp.bin)
+- cudaPackages_12_2.cuda_opencl (cudaPackages_12_2.cuda_opencl.dev ,cudaPackages_12_2.cuda_opencl.lib)
+- cudaPackages_12_2.cuda_profiler_api (cudaPackages_12_2.cuda_profiler_api.dev)
+- cudaPackages_12_2.cuda_sanitizer_api (cudaPackages_12_2.cuda_sanitizer_api.bin)
+- cudaPackages_12_2.cudatoolkit
+- cudaPackages_12_2.cudatoolkit-legacy-runfile
+- cudaPackages_12_2.cudatoolkit-legacy-runfile.doc
+- cudaPackages_12_2.cudatoolkit-legacy-runfile.lib
+- cudaPackages_12_2.cudnn (cudaPackages_12_2.cudnn.dev ,cudaPackages_12_2.cudnn.lib ,cudaPackages_12_2.cudnn.static)
+- cudaPackages_12_2.cudnn_8 (cudaPackages_12_2.cudnn_8.dev ,cudaPackages_12_2.cudnn_8.lib ,cudaPackages_12_2.cudnn_8.static)
+- cudaPackages_12_2.cudnn_8_8 (cudaPackages_12_2.cudnn_8_8.dev ,cudaPackages_12_2.cudnn_8_8.lib ,cudaPackages_12_2.cudnn_8_8.static)
+- cudaPackages_12_2.cudnn_9_0 (cudaPackages_12_2.cudnn_9_0.dev ,cudaPackages_12_2.cudnn_9_0.lib ,cudaPackages_12_2.cudnn_9_0.static)
+- cudaPackages_12_2.cuquantum (cudaPackages_12_2.cuquantum.dev ,cudaPackages_12_2.cuquantum.lib ,cudaPackages_12_2.cuquantum.static)
+- cudaPackages_12_2.cuquantum_23 (cudaPackages_12_2.cuquantum_23.dev ,cudaPackages_12_2.cuquantum_23.lib ,cudaPackages_12_2.cuquantum_23.static)
+- cudaPackages_12_2.cuquantum_23_03 (cudaPackages_12_2.cuquantum_23_03.dev ,cudaPackages_12_2.cuquantum_23_03.lib ,cudaPackages_12_2.cuquantum_23_03.static)
+- cudaPackages_12_2.cuquantum_23_06 (cudaPackages_12_2.cuquantum_23_06.dev ,cudaPackages_12_2.cuquantum_23_06.lib ,cudaPackages_12_2.cuquantum_23_06.static)
+- cudaPackages_12_2.fabricmanager (cudaPackages_12_2.fabricmanager.bin ,cudaPackages_12_2.fabricmanager.dev ,cudaPackages_12_2.fabricmanager.lib)
+- cudaPackages_12_2.libcal (cudaPackages_12_2.libcal.dev ,cudaPackages_12_2.libcal.lib)
+- cudaPackages_12_2.libcublas (cudaPackages_12_2.libcublas.dev ,cudaPackages_12_2.libcublas.lib ,cudaPackages_12_2.libcublas.static ,cudaPackages_12_2.libcublas.stubs)
+- cudaPackages_12_2.libcublasmp (cudaPackages_12_2.libcublasmp.dev ,cudaPackages_12_2.libcublasmp.lib)
+- cudaPackages_12_2.libcublasmp_0_1 (cudaPackages_12_2.libcublasmp_0_1.dev ,cudaPackages_12_2.libcublasmp_0_1.lib)
+- cudaPackages_12_2.libcudss (cudaPackages_12_2.libcudss.dev ,cudaPackages_12_2.libcudss.lib ,cudaPackages_12_2.libcudss.static)
+- cudaPackages_12_2.libcudss_0_1 (cudaPackages_12_2.libcudss_0_1.dev ,cudaPackages_12_2.libcudss_0_1.lib ,cudaPackages_12_2.libcudss_0_1.static)
+- cudaPackages_12_2.libcufft (cudaPackages_12_2.libcufft.dev ,cudaPackages_12_2.libcufft.lib ,cudaPackages_12_2.libcufft.static ,cudaPackages_12_2.libcufft.stubs)
+- cudaPackages_12_2.libcufile (cudaPackages_12_2.libcufile.dev ,cudaPackages_12_2.libcufile.lib ,cudaPackages_12_2.libcufile.sample ,cudaPackages_12_2.libcufile.static)
+- cudaPackages_12_2.libcurand (cudaPackages_12_2.libcurand.dev ,cudaPackages_12_2.libcurand.lib ,cudaPackages_12_2.libcurand.static ,cudaPackages_12_2.libcurand.stubs)
+- cudaPackages_12_2.libcusolver (cudaPackages_12_2.libcusolver.dev ,cudaPackages_12_2.libcusolver.lib ,cudaPackages_12_2.libcusolver.static ,cudaPackages_12_2.libcusolver.stubs)
+- cudaPackages_12_2.libcusolvermp (cudaPackages_12_2.libcusolvermp.dev ,cudaPackages_12_2.libcusolvermp.lib)
+- cudaPackages_12_2.libcusolvermp_0_4 (cudaPackages_12_2.libcusolvermp_0_4.dev ,cudaPackages_12_2.libcusolvermp_0_4.lib)
+- cudaPackages_12_2.libcusparse (cudaPackages_12_2.libcusparse.dev ,cudaPackages_12_2.libcusparse.lib ,cudaPackages_12_2.libcusparse.static ,cudaPackages_12_2.libcusparse.stubs)
+- cudaPackages_12_2.libcusparse_lt (cudaPackages_12_2.libcusparse_lt.dev ,cudaPackages_12_2.libcusparse_lt.lib ,cudaPackages_12_2.libcusparse_lt.static)
+- cudaPackages_12_2.libcusparse_lt_0_5 (cudaPackages_12_2.libcusparse_lt_0_5.dev ,cudaPackages_12_2.libcusparse_lt_0_5.lib ,cudaPackages_12_2.libcusparse_lt_0_5.static)
+- cudaPackages_12_2.libcutensor (cudaPackages_12_2.libcutensor.dev ,cudaPackages_12_2.libcutensor.lib ,cudaPackages_12_2.libcutensor.static)
+- cudaPackages_12_2.libcutensor_1 (cudaPackages_12_2.libcutensor_1.dev ,cudaPackages_12_2.libcutensor_1.lib ,cudaPackages_12_2.libcutensor_1.static)
+- cudaPackages_12_2.libcutensor_1_6 (cudaPackages_12_2.libcutensor_1_6.dev ,cudaPackages_12_2.libcutensor_1_6.lib ,cudaPackages_12_2.libcutensor_1_6.static)
+- cudaPackages_12_2.libnpp (cudaPackages_12_2.libnpp.dev ,cudaPackages_12_2.libnpp.lib ,cudaPackages_12_2.libnpp.static ,cudaPackages_12_2.libnpp.stubs)
+- cudaPackages_12_2.libnvidia_nscq (cudaPackages_12_2.libnvidia_nscq.lib)
+- cudaPackages_12_2.libnvjitlink (cudaPackages_12_2.libnvjitlink.dev ,cudaPackages_12_2.libnvjitlink.lib ,cudaPackages_12_2.libnvjitlink.static ,cudaPackages_12_2.libnvjitlink.stubs)
+- cudaPackages_12_2.libnvjpeg (cudaPackages_12_2.libnvjpeg.dev ,cudaPackages_12_2.libnvjpeg.lib ,cudaPackages_12_2.libnvjpeg.static ,cudaPackages_12_2.libnvjpeg.stubs)
+- cudaPackages_12_2.libnvjpeg_2k (cudaPackages_12_2.libnvjpeg_2k.dev ,cudaPackages_12_2.libnvjpeg_2k.lib ,cudaPackages_12_2.libnvjpeg_2k.static)
+- cudaPackages_12_2.libnvjpeg_2k_0_7 (cudaPackages_12_2.libnvjpeg_2k_0_7.dev ,cudaPackages_12_2.libnvjpeg_2k_0_7.lib ,cudaPackages_12_2.libnvjpeg_2k_0_7.static)
+- cudaPackages_12_2.libnvtiff (cudaPackages_12_2.libnvtiff.dev ,cudaPackages_12_2.libnvtiff.lib ,cudaPackages_12_2.libnvtiff.static)
+- cudaPackages_12_2.markForCudatoolkitRootHook
+- cudaPackages_12_2.nccl
+- cudaPackages_12_2.nccl-tests
+- cudaPackages_12_2.nccl.dev
+- cudaPackages_12_2.nccl.static
+- cudaPackages_12_2.nsight_compute (cudaPackages_12_2.nsight_compute.bin)
+- cudaPackages_12_2.nsight_systems (cudaPackages_12_2.nsight_systems.bin)
+- cudaPackages_12_2.nvidia_fs
+- cudaPackages_12_2.saxpy
+- cudaPackages_12_2.setupCudaHook
+- cudaPackages_12_2.tensorrt (cudaPackages_12_2.tensorrt.bin ,cudaPackages_12_2.tensorrt.dev ,cudaPackages_12_2.tensorrt.lib ,cudaPackages_12_2.tensorrt.python ,cudaPackages_12_2.tensorrt.sample ,cudaPackages_12_2.tensorrt.static ,cudaPackages_12_2.tensorrt.stubs)
+- cudaPackages_12_3.cuda_cccl (cudaPackages_12_3.cuda_cccl.dev)
+- cudaPackages_12_3.cuda_cudart (cudaPackages_12_3.cuda_cudart.dev ,cudaPackages_12_3.cuda_cudart.lib ,cudaPackages_12_3.cuda_cudart.static ,cudaPackages_12_3.cuda_cudart.stubs)
+- cudaPackages_12_3.cuda_cuobjdump (cudaPackages_12_3.cuda_cuobjdump.bin)
+- cudaPackages_12_3.cuda_cupti (cudaPackages_12_3.cuda_cupti.dev ,cudaPackages_12_3.cuda_cupti.lib ,cudaPackages_12_3.cuda_cupti.sample ,cudaPackages_12_3.cuda_cupti.static)
+- cudaPackages_12_3.cuda_cuxxfilt (cudaPackages_12_3.cuda_cuxxfilt.bin ,cudaPackages_12_3.cuda_cuxxfilt.dev ,cudaPackages_12_3.cuda_cuxxfilt.static)
+- cudaPackages_12_3.cuda_demo_suite
+- cudaPackages_12_3.cuda_documentation
+- cudaPackages_12_3.cuda_gdb (cudaPackages_12_3.cuda_gdb.bin)
+- cudaPackages_12_3.cuda_nsight (cudaPackages_12_3.cuda_nsight.bin)
+- cudaPackages_12_3.cuda_nvcc (cudaPackages_12_3.cuda_nvcc.bin ,cudaPackages_12_3.cuda_nvcc.dev ,cudaPackages_12_3.cuda_nvcc.static)
+- cudaPackages_12_3.cuda_nvdisasm (cudaPackages_12_3.cuda_nvdisasm.bin)
+- cudaPackages_12_3.cuda_nvml_dev (cudaPackages_12_3.cuda_nvml_dev.dev ,cudaPackages_12_3.cuda_nvml_dev.lib ,cudaPackages_12_3.cuda_nvml_dev.stubs)
+- cudaPackages_12_3.cuda_nvprof (cudaPackages_12_3.cuda_nvprof.bin ,cudaPackages_12_3.cuda_nvprof.lib)
+- cudaPackages_12_3.cuda_nvprune (cudaPackages_12_3.cuda_nvprune.bin)
+- cudaPackages_12_3.cuda_nvrtc (cudaPackages_12_3.cuda_nvrtc.dev ,cudaPackages_12_3.cuda_nvrtc.lib ,cudaPackages_12_3.cuda_nvrtc.static ,cudaPackages_12_3.cuda_nvrtc.stubs)
+- cudaPackages_12_3.cuda_nvtx (cudaPackages_12_3.cuda_nvtx.dev ,cudaPackages_12_3.cuda_nvtx.lib)
+- cudaPackages_12_3.cuda_nvvp (cudaPackages_12_3.cuda_nvvp.bin)
+- cudaPackages_12_3.cuda_opencl (cudaPackages_12_3.cuda_opencl.dev ,cudaPackages_12_3.cuda_opencl.lib)
+- cudaPackages_12_3.cuda_profiler_api (cudaPackages_12_3.cuda_profiler_api.dev)
+- cudaPackages_12_3.cuda_sanitizer_api (cudaPackages_12_3.cuda_sanitizer_api.bin)
+- cudaPackages_12_3.cudatoolkit
+- cudaPackages_12_3.cudatoolkit-legacy-runfile
+- cudaPackages_12_3.cudatoolkit-legacy-runfile.doc
+- cudaPackages_12_3.cudatoolkit-legacy-runfile.lib
+- cudaPackages_12_3.cudnn (cudaPackages_12_3.cudnn.dev ,cudaPackages_12_3.cudnn.lib ,cudaPackages_12_3.cudnn.static)
+- cudaPackages_12_3.cudnn_8 (cudaPackages_12_3.cudnn_8.dev ,cudaPackages_12_3.cudnn_8.lib ,cudaPackages_12_3.cudnn_8.static)
+- cudaPackages_12_3.cudnn_8_8 (cudaPackages_12_3.cudnn_8_8.dev ,cudaPackages_12_3.cudnn_8_8.lib ,cudaPackages_12_3.cudnn_8_8.static)
+- cudaPackages_12_3.cudnn_9_0 (cudaPackages_12_3.cudnn_9_0.dev ,cudaPackages_12_3.cudnn_9_0.lib ,cudaPackages_12_3.cudnn_9_0.static)
+- cudaPackages_12_3.cuquantum (cudaPackages_12_3.cuquantum.dev ,cudaPackages_12_3.cuquantum.lib ,cudaPackages_12_3.cuquantum.static)
+- cudaPackages_12_3.cuquantum_23 (cudaPackages_12_3.cuquantum_23.dev ,cudaPackages_12_3.cuquantum_23.lib ,cudaPackages_12_3.cuquantum_23.static)
+- cudaPackages_12_3.cuquantum_23_03 (cudaPackages_12_3.cuquantum_23_03.dev ,cudaPackages_12_3.cuquantum_23_03.lib ,cudaPackages_12_3.cuquantum_23_03.static)
+- cudaPackages_12_3.cuquantum_23_06 (cudaPackages_12_3.cuquantum_23_06.dev ,cudaPackages_12_3.cuquantum_23_06.lib ,cudaPackages_12_3.cuquantum_23_06.static)
+- cudaPackages_12_3.fabricmanager (cudaPackages_12_3.fabricmanager.bin ,cudaPackages_12_3.fabricmanager.dev ,cudaPackages_12_3.fabricmanager.lib)
+- cudaPackages_12_3.libcal (cudaPackages_12_3.libcal.dev ,cudaPackages_12_3.libcal.lib)
+- cudaPackages_12_3.libcublas (cudaPackages_12_3.libcublas.dev ,cudaPackages_12_3.libcublas.lib ,cudaPackages_12_3.libcublas.static ,cudaPackages_12_3.libcublas.stubs)
+- cudaPackages_12_3.libcublasmp (cudaPackages_12_3.libcublasmp.dev ,cudaPackages_12_3.libcublasmp.lib)
+- cudaPackages_12_3.libcublasmp_0_1 (cudaPackages_12_3.libcublasmp_0_1.dev ,cudaPackages_12_3.libcublasmp_0_1.lib)
+- cudaPackages_12_3.libcudss (cudaPackages_12_3.libcudss.dev ,cudaPackages_12_3.libcudss.lib ,cudaPackages_12_3.libcudss.static)
+- cudaPackages_12_3.libcudss_0_1 (cudaPackages_12_3.libcudss_0_1.dev ,cudaPackages_12_3.libcudss_0_1.lib ,cudaPackages_12_3.libcudss_0_1.static)
+- cudaPackages_12_3.libcufft (cudaPackages_12_3.libcufft.dev ,cudaPackages_12_3.libcufft.lib ,cudaPackages_12_3.libcufft.static ,cudaPackages_12_3.libcufft.stubs)
+- cudaPackages_12_3.libcufile (cudaPackages_12_3.libcufile.dev ,cudaPackages_12_3.libcufile.lib ,cudaPackages_12_3.libcufile.sample ,cudaPackages_12_3.libcufile.static)
+- cudaPackages_12_3.libcurand (cudaPackages_12_3.libcurand.dev ,cudaPackages_12_3.libcurand.lib ,cudaPackages_12_3.libcurand.static ,cudaPackages_12_3.libcurand.stubs)
+- cudaPackages_12_3.libcusolver (cudaPackages_12_3.libcusolver.dev ,cudaPackages_12_3.libcusolver.lib ,cudaPackages_12_3.libcusolver.static ,cudaPackages_12_3.libcusolver.stubs)
+- cudaPackages_12_3.libcusolvermp (cudaPackages_12_3.libcusolvermp.dev ,cudaPackages_12_3.libcusolvermp.lib)
+- cudaPackages_12_3.libcusolvermp_0_4 (cudaPackages_12_3.libcusolvermp_0_4.dev ,cudaPackages_12_3.libcusolvermp_0_4.lib)
+- cudaPackages_12_3.libcusparse (cudaPackages_12_3.libcusparse.dev ,cudaPackages_12_3.libcusparse.lib ,cudaPackages_12_3.libcusparse.static ,cudaPackages_12_3.libcusparse.stubs)
+- cudaPackages_12_3.libcusparse_lt (cudaPackages_12_3.libcusparse_lt.dev ,cudaPackages_12_3.libcusparse_lt.lib ,cudaPackages_12_3.libcusparse_lt.static)
+- cudaPackages_12_3.libcusparse_lt_0_5 (cudaPackages_12_3.libcusparse_lt_0_5.dev ,cudaPackages_12_3.libcusparse_lt_0_5.lib ,cudaPackages_12_3.libcusparse_lt_0_5.static)
+- cudaPackages_12_3.libcutensor (cudaPackages_12_3.libcutensor.dev ,cudaPackages_12_3.libcutensor.lib ,cudaPackages_12_3.libcutensor.static)
+- cudaPackages_12_3.libcutensor_1 (cudaPackages_12_3.libcutensor_1.dev ,cudaPackages_12_3.libcutensor_1.lib ,cudaPackages_12_3.libcutensor_1.static)
+- cudaPackages_12_3.libcutensor_1_6 (cudaPackages_12_3.libcutensor_1_6.dev ,cudaPackages_12_3.libcutensor_1_6.lib ,cudaPackages_12_3.libcutensor_1_6.static)
+- cudaPackages_12_3.libnpp (cudaPackages_12_3.libnpp.dev ,cudaPackages_12_3.libnpp.lib ,cudaPackages_12_3.libnpp.static ,cudaPackages_12_3.libnpp.stubs)
+- cudaPackages_12_3.libnvidia_nscq (cudaPackages_12_3.libnvidia_nscq.lib)
+- cudaPackages_12_3.libnvjitlink (cudaPackages_12_3.libnvjitlink.dev ,cudaPackages_12_3.libnvjitlink.lib ,cudaPackages_12_3.libnvjitlink.static ,cudaPackages_12_3.libnvjitlink.stubs)
+- cudaPackages_12_3.libnvjpeg (cudaPackages_12_3.libnvjpeg.dev ,cudaPackages_12_3.libnvjpeg.lib ,cudaPackages_12_3.libnvjpeg.static ,cudaPackages_12_3.libnvjpeg.stubs)
+- cudaPackages_12_3.libnvjpeg_2k (cudaPackages_12_3.libnvjpeg_2k.dev ,cudaPackages_12_3.libnvjpeg_2k.lib ,cudaPackages_12_3.libnvjpeg_2k.static)
+- cudaPackages_12_3.libnvjpeg_2k_0_7 (cudaPackages_12_3.libnvjpeg_2k_0_7.dev ,cudaPackages_12_3.libnvjpeg_2k_0_7.lib ,cudaPackages_12_3.libnvjpeg_2k_0_7.static)
+- cudaPackages_12_3.libnvtiff (cudaPackages_12_3.libnvtiff.dev ,cudaPackages_12_3.libnvtiff.lib ,cudaPackages_12_3.libnvtiff.static)
+- cudaPackages_12_3.markForCudatoolkitRootHook
+- cudaPackages_12_3.nccl
+- cudaPackages_12_3.nccl-tests
+- cudaPackages_12_3.nccl.dev
+- cudaPackages_12_3.nccl.static
+- cudaPackages_12_3.nsight_compute (cudaPackages_12_3.nsight_compute.bin)
+- cudaPackages_12_3.nsight_systems (cudaPackages_12_3.nsight_systems.bin)
+- cudaPackages_12_3.nvidia_fs
+- cudaPackages_12_3.saxpy
+- cudaPackages_12_3.setupCudaHook
+- cudaPackages_12_3.tensorrt (cudaPackages_12_3.tensorrt.bin ,cudaPackages_12_3.tensorrt.dev ,cudaPackages_12_3.tensorrt.lib ,cudaPackages_12_3.tensorrt.python ,cudaPackages_12_3.tensorrt.sample ,cudaPackages_12_3.tensorrt.static ,cudaPackages_12_3.tensorrt.stubs)
+- darktable
+- deepin.deepin-ocr-plugin-manager
+- deltatouch
+- dlib
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- escrotum
+- escrotum.dist
+- escrotum.man
+- facedetect
+- faiss (faissWithCuda ,python311Packages.faiss)
+- faiss.demos (faissWithCuda.demos ,python311Packages.faiss.demos)
+- faust2jack
+- ffcast
+- ffmpeg-full (ffmpeg_6-full)
+- ffmpeg-full.bin (ffmpeg_6-full.bin)
+- ffmpeg-full.data (ffmpeg_6-full.data)
+- ffmpeg-full.dev (ffmpeg_6-full.dev)
+- ffmpeg-full.doc (ffmpeg_6-full.doc)
+- ffmpeg-full.lib (ffmpeg_6-full.lib)
+- ffmpeg-full.man (ffmpeg_6-full.man)
+- ffmpeg_4-full
+- ffmpeg_4-full.bin
+- ffmpeg_4-full.data
+- ffmpeg_4-full.dev
+- ffmpeg_4-full.doc
+- ffmpeg_4-full.lib
+- ffmpeg_4-full.man
+- ffmpeg_5-full
+- ffmpeg_5-full.bin
+- ffmpeg_5-full.data
+- ffmpeg_5-full.dev
+- ffmpeg_5-full.doc
+- ffmpeg_5-full.lib
+- ffmpeg_5-full.man
+- ffmpeg_7-full
+- ffmpeg_7-full.bin
+- ffmpeg_7-full.data
+- ffmpeg_7-full.dev
+- ffmpeg_7-full.doc
+- ffmpeg_7-full.lib
+- ffmpeg_7-full.man
+- ffsubsync
+- ffsubsync.dist
+- fgallery
+- focus-stack
+- frei0r
+- glaxnimate
+- gmic
+- gmic-qt
+- gmic.dev
+- gmic.lib
+- gmic.man
+- gpt4all (gpt4all-cuda)
+- gpu-burn
+- gromacs
+- gromacs.dev
+- gromacs.man
+- gromacsPlumed
+- gromacsPlumed.dev
+- gromacsPlumed.man
+- gyroflow
+- handbrake
+- hashcat
+- home-assistant-component-tests.dremel_3d_printer
+- home-assistant-component-tests.environment_canada
+- hpx
+- hwloc
+- hwloc.dev
+- hwloc.doc
+- hwloc.lib
+- hwloc.man
+- hydrus
+- hydrus.doc
+- imagination
+- jellyfin
+- jellyfin-ffmpeg
+- jellyfin-ffmpeg.bin
+- jellyfin-ffmpeg.data
+- jellyfin-ffmpeg.dev
+- jellyfin-ffmpeg.doc
+- jellyfin-ffmpeg.lib
+- jellyfin-ffmpeg.man
+- katago (katagoWithCuda)
+- katagoCPU
+- katagoTensorRT
+- larynx (piper-tts)
+- librealsense
+- librealsense-gui
+- librealsense-gui.dev
+- librealsense.dev
+- librealsenseWithCuda
+- librealsenseWithCuda.dev
+- libsForQt5.soundkonverter
+- libyafaray (yafaray-core)
+- liquidsoap
+- livecaptions
+- magma (magma-cuda ,magma_2_7_2)
+- magma-cuda-static
+- magma-cuda-static.test
+- magma.test (magma-cuda.test ,magma_2_7_2.test)
+- magma-hip
+- magma-hip.test
+- magma_2_6_2
+- magma_2_6_2.test
+- magnetophonDSP.VoiceOfFaust
+- manim (python311Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python311Packages.manim.dist)
+- mavproxy
+- mavproxy.dist
+- mealie
+- mealie.dist
+- meerk40t
+- meerk40t-camera
+- meerk40t-camera.dist
+- meerk40t.dist
+- monero-gui
+- mpich
+- mpich-pmix
+- mpich-pmix.doc
+- mpich-pmix.man
+- mpich.doc
+- mpich.man
+- mprime
+- mvapich
+- mvapich.doc
+- mvapich.man
+- napari (python311Packages.napari)
+- napari.dist (python311Packages.napari.dist)
+- ncnn
+- nomacs
+- nomacs.man
+- nvidia-optical-flow-sdk
+- nvtop (nvtopPackages.full)
+- nvtop-nvidia (nvtopPackages.nvidia)
+- obs-studio
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-ndi
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-rgb-levels-filter
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-webkitgtk
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- ocamlPackages.frei0r
+- ocrmypdf (python311Packages.ocrmypdf)
+- ocrmypdf.dist (python311Packages.ocrmypdf.dist)
+- olive-editor
+- ollama
+- ome_zarr (python311Packages.ome-zarr)
+- ome_zarr.dist (python311Packages.ome-zarr.dist)
+- onnxruntime
+- onnxruntime.dev
+- onnxruntime.dist
+- openai-whisper (python311Packages.openai-whisper)
+- openai-whisper.dist (python311Packages.openai-whisper.dist)
+- opencv
+- opencv.cxxdev
+- opencv.package_tests
+- opencv3
+- opencv4WithoutCuda
+- opencv4WithoutCuda.cxxdev
+- opencv4WithoutCuda.package_tests
+- openimagedenoise
+- openmm
+- opensubdiv
+- opensubdiv.dev
+- opensubdiv.static
+- openusd
+- openvino
+- openvino.python
+- p2pool
+- paperless (paperless-ng ,paperless-ngx)
+- pcl
+- peek
+- photoprism
+- php81Extensions.pdlib
+- php82Extensions.pdlib
+- php83Extensions.pdlib
+- pianotrans
+- pianotrans.dist
+- piper-phonemize
+- pitivi
+- pmix
+- pmix.dev
+- printrun
+- printrun.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.apptools
+- python311Packages.apptools.dist
+- python311Packages.apricot-select
+- python311Packages.apricot-select.dist
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.atomman
+- python311Packages.atomman.dist
+- python311Packages.attacut
+- python311Packages.attacut.dist
+- python311Packages.auditok
+- python311Packages.auditok.dist
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+- python311Packages.ax
+- python311Packages.ax.dist
+- python311Packages.batchgenerators
+- python311Packages.batchgenerators.dist
+- python311Packages.blosc2
+- python311Packages.blosc2.dist
+- python311Packages.botorch
+- python311Packages.botorch.dist
+- python311Packages.camelot
+- python311Packages.camelot.dist
+- python311Packages.catboost
+- python311Packages.catboost.dist
+- python311Packages.clarifai
+- python311Packages.clarifai.dist
+- python311Packages.clean-fid
+- python311Packages.clean-fid.dist
+- python311Packages.clip
+- python311Packages.clip-anytorch
+- python311Packages.clip-anytorch.dist
+- python311Packages.clip.dist
+- python311Packages.compressai
+- python311Packages.compressai.dist
+- python311Packages.cppe
+- python311Packages.cppe.dist
+- python311Packages.cupy
+- python311Packages.cupy.dist
+- python311Packages.dask-glm
+- python311Packages.dask-glm.dist
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python311Packages.dctorch
+- python311Packages.dctorch.dist
+- python311Packages.deepdish
+- python311Packages.deepdish.dist
+- python311Packages.deepwave
+- python311Packages.deepwave.dist
+- python311Packages.detectron2
+- python311Packages.detectron2.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.dlib
+- python311Packages.dlib.dist
+- python311Packages.dremel3dpy
+- python311Packages.dremel3dpy.dist
+- python311Packages.effdet
+- python311Packages.effdet.dist
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
+- python311Packages.envisage
+- python311Packages.envisage.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.ezyrb
+- python311Packages.ezyrb.dist
+- python311Packages.face-recognition (python311Packages.face_recognition)
+- python311Packages.face-recognition.dist (python311Packages.face_recognition.dist)
+- python311Packages.facenet-pytorch
+- python311Packages.facenet-pytorch.dist
+- python311Packages.fairscale
+- python311Packages.fairscale.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.ffcv
+- python311Packages.ffcv.dist
+- python311Packages.flammkuchen
+- python311Packages.flammkuchen.dist
+- python311Packages.flyingsquid
+- python311Packages.flyingsquid.dist
+- python311Packages.fpdf2
+- python311Packages.fpdf2.dist
+- python311Packages.funsor
+- python311Packages.funsor.dist
+- python311Packages.fvcore
+- python311Packages.fvcore.dist
+- python311Packages.galois
+- python311Packages.galois.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.glymur
+- python311Packages.glymur.dist
+- python311Packages.gpuctypes
+- python311Packages.gpuctypes.dist
+- python311Packages.gpytorch
+- python311Packages.gpytorch.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.gumath
+- python311Packages.gumath.dist
+- python311Packages.handout
+- python311Packages.handout.dist
+- python311Packages.hyppo
+- python311Packages.hyppo.dist
+- python311Packages.ignite
+- python311Packages.ignite.dist
+- python311Packages.imagecorruptions
+- python311Packages.imagecorruptions.dist
+- python311Packages.imagededup
+- python311Packages.imagededup.dist
+- python311Packages.imageio
+- python311Packages.imageio.dist
+- python311Packages.imantics
+- python311Packages.imantics.dist
+- python311Packages.imutils
+- python311Packages.imutils.dist
+- python311Packages.invisible-watermark
+- python311Packages.invisible-watermark.dist
+- python311Packages.iopath
+- python311Packages.iopath.dist
+- python311Packages.jaxlib-bin
+- python311Packages.jaxlib-bin.dist
+- python311Packages.julius
+- python311Packages.julius.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.kornia
+- python311Packages.kornia.dist
+- python311Packages.labelbox
+- python311Packages.labelbox.dist
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.libgpuarray
+- python311Packages.libgpuarray.dist
+- python311Packages.librosa
+- python311Packages.librosa.dist
+- python311Packages.lime
+- python311Packages.lime.dist
+- python311Packages.linear-operator (python311Packages.linear_operator)
+- python311Packages.linear-operator.dist (python311Packages.linear_operator.dist)
+- python311Packages.lion-pytorch
+- python311Packages.lion-pytorch.dist
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.manga-ocr
+- python311Packages.manga-ocr.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.manim-slides
+- python311Packages.manim-slides.dist
+- python311Packages.mayavi
+- python311Packages.mayavi.dist
+- python311Packages.mdtraj
+- python311Packages.mdtraj.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python311Packages.moderngl-window
+- python311Packages.moderngl-window.dist
+- python311Packages.monai
+- python311Packages.monai.dist
+- python311Packages.monty
+- python311Packages.monty.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mung
+- python311Packages.mung.dist
+- python311Packages.muscima
+- python311Packages.muscima.dist
+- python311Packages.napari-svg
+- python311Packages.napari-svg.dist
+- python311Packages.nianet
+- python311Packages.nianet.dist
+- python311Packages.niworkflows
+- python311Packages.niworkflows.dist
+- python311Packages.numba (python311Packages.numbaWithCuda)
+- python311Packages.numba-scipy
+- python311Packages.numba-scipy.dist
+- python311Packages.numba.dist (python311Packages.numbaWithCuda.dist)
+- python311Packages.omrdatasettools
+- python311Packages.omrdatasettools.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.openai-triton (python311Packages.openai-triton-cuda)
+- python311Packages.openai-triton-bin
+- python311Packages.openai-triton-bin.dist
+- python311Packages.openai-triton.dist (python311Packages.openai-triton-cuda.dist)
+- python311Packages.opencv4
+- python311Packages.opencv4.cxxdev
+- python311Packages.opencv4.package_tests
+- python311Packages.openmm
+- python311Packages.openusd
+- python311Packages.openvino
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.pandas-stubs
+- python311Packages.pandas-stubs.dist
+- python311Packages.pdbfixer
+- python311Packages.pdbfixer.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.pgmpy
+- python311Packages.pgmpy.dist
+- python311Packages.piano-transcription-inference
+- python311Packages.piano-transcription-inference.dist
+- python311Packages.pillow-heif
+- python311Packages.pillow-heif.dist
+- python311Packages.pims
+- python311Packages.pims.dist
+- python311Packages.piper-phonemize
+- python311Packages.piper-phonemize.dist
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python311Packages.pycuda
+- python311Packages.pycuda.dist
+- python311Packages.pydmd
+- python311Packages.pydmd.dist
+- python311Packages.pydub
+- python311Packages.pydub.dist
+- python311Packages.pyfakewebcam
+- python311Packages.pyfakewebcam.dist
+- python311Packages.pyglet
+- python311Packages.pyglet.dist
+- python311Packages.pygmo
+- python311Packages.pymatgen
+- python311Packages.pymatgen.dist
+- python311Packages.pymatting
+- python311Packages.pymatting.dist
+- python311Packages.pymoo
+- python311Packages.pymoo.dist
+- python311Packages.pynndescent
+- python311Packages.pynndescent.dist
+- python311Packages.pyrealsense2
+- python311Packages.pyrealsense2.dev
+- python311Packages.pyrealsense2WithCuda
+- python311Packages.pyrealsense2WithCuda.dev
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.pyro-ppl
+- python311Packages.pyro-ppl.dist
+- python311Packages.pyscf
+- python311Packages.pyscf.dist
+- python311Packages.pyslurm
+- python311Packages.pyslurm.dist
+- python311Packages.pytmx
+- python311Packages.pytmx.dist
+- python311Packages.torch (python311Packages.pytorch ,python311Packages.torchWithCuda ,python311Packages.torchWithoutRocm)
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.pytorch-msssim
+- python311Packages.pytorch-msssim.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+- python311Packages.torch.cxxdev (python311Packages.pytorch.cxxdev ,python311Packages.torchWithCuda.cxxdev ,python311Packages.torchWithoutRocm.cxxdev)
+- python311Packages.torch.dev (python311Packages.pytorch.dev ,python311Packages.torchWithCuda.dev ,python311Packages.torchWithoutRocm.dev)
+- python311Packages.torch.dist (python311Packages.pytorch.dist ,python311Packages.torchWithCuda.dist ,python311Packages.torchWithoutRocm.dist)
+- python311Packages.torch.lib (python311Packages.pytorch.lib ,python311Packages.torchWithCuda.lib ,python311Packages.torchWithoutRocm.lib)
+- python311Packages.torchWithoutCuda (python311Packages.pytorchWithoutCuda)
+- python311Packages.torchWithoutCuda.cxxdev (python311Packages.pytorchWithoutCuda.cxxdev)
+- python311Packages.torchWithoutCuda.dev (python311Packages.pytorchWithoutCuda.dev)
+- python311Packages.torchWithoutCuda.dist (python311Packages.pytorchWithoutCuda.dist)
+- python311Packages.torchWithoutCuda.lib (python311Packages.pytorchWithoutCuda.lib)
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.quaternion
+- python311Packages.quaternion.dist
+- python311Packages.qudida
+- python311Packages.qudida.dist
+- python311Packages.remi
+- python311Packages.remi.dist
+- python311Packages.rerun-sdk
+- python311Packages.rerun-sdk.dist
+- python311Packages.resampy
+- python311Packages.resampy.dist
+- python311Packages.resize-right
+- python311Packages.resize-right.dist
+- python311Packages.rising
+- python311Packages.rising.dist
+- python311Packages.rlcard
+- python311Packages.rlcard.dist
+- python311Packages.rotary-embedding-torch
+- python311Packages.rotary-embedding-torch.dist
+- python311Packages.safetensors
+- python311Packages.safetensors.dist
+- python311Packages.scikitimage (python311Packages.scikit-image)
+- python311Packages.scikitimage.dist (python311Packages.scikit-image.dist)
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.shap
+- python311Packages.shap.dist
+- python311Packages.simple-dftd3
+- python311Packages.simple-dftd3.dist
+- python311Packages.skorch
+- python311Packages.skorch.dist
+- python311Packages.slicedimage
+- python311Packages.slicedimage.dist
+- python311Packages.slicer
+- python311Packages.slicer.dist
+- python311Packages.snorkel
+- python311Packages.snorkel.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.sparse
+- python311Packages.sparse.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python311Packages.speechrecognition
+- python311Packages.speechrecognition.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.stumpy
+- python311Packages.stumpy.dist
+- python311Packages.sumo
+- python311Packages.sumo.dist
+- python311Packages.tables
+- python311Packages.tables.dist
+- python311Packages.tensorboardx
+- python311Packages.tensorboardx.dist
+- python311Packages.tensordict
+- python311Packages.tensordict.dist
+- python311Packages.test-tube
+- python311Packages.test-tube.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.timezonefinder
+- python311Packages.timezonefinder.dist
+- python311Packages.timm
+- python311Packages.timm.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torch-tb-profiler
+- python311Packages.torch-tb-profiler.dist
+- python311Packages.torchdiffeq
+- python311Packages.torchdiffeq.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.torchlibrosa
+- python311Packages.torchlibrosa.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python311Packages.torchsde
+- python311Packages.torchsde.dist
+- python311Packages.torchsnapshot
+- python311Packages.torchsnapshot.dist
+- python311Packages.torchvision
+- python311Packages.torchvision.dist
+- python311Packages.trackpy
+- python311Packages.trackpy.dist
+- python311Packages.trainer
+- python311Packages.trainer.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.tsfresh
+- python311Packages.tsfresh.dist
+- python311Packages.ttach
+- python311Packages.ttach.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python311Packages.umap-learn
+- python311Packages.umap-learn.dist
+- python311Packages.videocr
+- python311Packages.videocr.dist
+- python311Packages.vidstab
+- python311Packages.vidstab.dist
+- python311Packages.wagtail
+- python311Packages.wagtail-factories
+- python311Packages.wagtail-factories.dist
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-localize.dist
+- python311Packages.wagtail-modeladmin
+- python311Packages.wagtail-modeladmin.dist
+- python311Packages.wagtail.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.webdataset
+- python311Packages.webdataset.dist
+- python311Packages.willow
+- python311Packages.willow.dist
+- python311Packages.xarray-einstats
+- python311Packages.xarray-einstats.dist
+- python311Packages.xgboost
+- python311Packages.xgboost.dist
+- python311Packages.ydata-profiling
+- python311Packages.ydata-profiling.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.aplpy
+- python312Packages.aplpy.dist
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.apricot-select
+- python312Packages.apricot-select.dist
+- python312Packages.asteroid-filterbanks
+- python312Packages.asteroid-filterbanks.dist
+- python312Packages.atomman
+- python312Packages.atomman.dist
+- python312Packages.attacut
+- python312Packages.attacut.dist
+- python312Packages.auditok
+- python312Packages.auditok.dist
+- python312Packages.ax
+- python312Packages.ax.dist
+- python312Packages.batchgenerators
+- python312Packages.batchgenerators.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.camelot
+- python312Packages.camelot.dist
+- python312Packages.catboost
+- python312Packages.catboost.dist
+- python312Packages.clean-fid
+- python312Packages.clean-fid.dist
+- python312Packages.clip
+- python312Packages.clip-anytorch
+- python312Packages.clip-anytorch.dist
+- python312Packages.clip.dist
+- python312Packages.compressai
+- python312Packages.compressai.dist
+- python312Packages.cppe
+- python312Packages.cppe.dist
+- python312Packages.cupy
+- python312Packages.cupy.dist
+- python312Packages.dask-glm
+- python312Packages.dask-glm.dist
+- python312Packages.dask-image
+- python312Packages.dask-image.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+- python312Packages.dctorch
+- python312Packages.dctorch.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.deepwave
+- python312Packages.deepwave.dist
+- python312Packages.detectron2
+- python312Packages.detectron2.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.dlib
+- python312Packages.dlib.dist
+- python312Packages.dremel3dpy
+- python312Packages.dremel3dpy.dist
+- python312Packages.easyocr
+- python312Packages.easyocr.dist
+- python312Packages.effdet
+- python312Packages.effdet.dist
+- python312Packages.env-canada
+- python312Packages.env-canada.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.experiment-utilities
+- python312Packages.experiment-utilities.dist
+- python312Packages.ezyrb
+- python312Packages.ezyrb.dist
+- python312Packages.face-recognition (python312Packages.face_recognition)
+- python312Packages.face-recognition.dist (python312Packages.face_recognition.dist)
+- python312Packages.facenet-pytorch
+- python312Packages.facenet-pytorch.dist
+- python312Packages.fairscale
+- python312Packages.fairscale.dist
+- python312Packages.faiss
+- python312Packages.faiss.demos
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.flyingsquid
+- python312Packages.flyingsquid.dist
+- python312Packages.fpdf2
+- python312Packages.fpdf2.dist
+- python312Packages.funsor
+- python312Packages.funsor.dist
+- python312Packages.fvcore
+- python312Packages.fvcore.dist
+- python312Packages.galois
+- python312Packages.galois.dist
+- python312Packages.glymur
+- python312Packages.glymur.dist
+- python312Packages.gpuctypes
+- python312Packages.gpuctypes.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.handout
+- python312Packages.handout.dist
+- python312Packages.hyppo
+- python312Packages.hyppo.dist
+- python312Packages.ignite
+- python312Packages.ignite.dist
+- python312Packages.imagecorruptions
+- python312Packages.imagecorruptions.dist
+- python312Packages.imagededup
+- python312Packages.imagededup.dist
+- python312Packages.imageio
+- python312Packages.imageio.dist
+- python312Packages.imantics
+- python312Packages.imantics.dist
+- python312Packages.imutils
+- python312Packages.imutils.dist
+- python312Packages.invisible-watermark
+- python312Packages.invisible-watermark.dist
+- python312Packages.iopath
+- python312Packages.iopath.dist
+- python312Packages.jaxlib-bin
+- python312Packages.jaxlib-bin.dist
+- python312Packages.julius
+- python312Packages.julius.dist
+- python312Packages.kornia
+- python312Packages.kornia.dist
+- python312Packages.labelbox
+- python312Packages.labelbox.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.lime
+- python312Packages.lime.dist
+- python312Packages.linear-operator (python312Packages.linear_operator)
+- python312Packages.linear-operator.dist (python312Packages.linear_operator.dist)
+- python312Packages.lion-pytorch
+- python312Packages.lion-pytorch.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.manim
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.manim.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+- python312Packages.monty
+- python312Packages.monty.dist
+- python312Packages.moviepy
+- python312Packages.moviepy.dist
+- python312Packages.mung
+- python312Packages.mung.dist
+- python312Packages.muscima
+- python312Packages.muscima.dist
+- python312Packages.napari-svg
+- python312Packages.napari-svg.dist
+- python312Packages.nianet
+- python312Packages.nianet.dist
+- python312Packages.numba (python312Packages.numbaWithCuda)
+- python312Packages.numba-scipy
+- python312Packages.numba-scipy.dist
+- python312Packages.numba.dist (python312Packages.numbaWithCuda.dist)
+- python312Packages.ocrmypdf
+- python312Packages.ocrmypdf.dist
+- python312Packages.ome-zarr
+- python312Packages.ome-zarr.dist
+- python312Packages.omrdatasettools
+- python312Packages.omrdatasettools.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.openai-triton (python312Packages.openai-triton-cuda)
+- python312Packages.openai-triton.dist (python312Packages.openai-triton-cuda.dist)
+- python312Packages.openai-whisper
+- python312Packages.openai-whisper.dist
+- python312Packages.opencv4
+- python312Packages.opencv4.cxxdev
+- python312Packages.opencv4.package_tests
+- python312Packages.openmm
+- python312Packages.openvino
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pdbfixer
+- python312Packages.pdbfixer.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.pgmpy
+- python312Packages.pgmpy.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pillow-heif
+- python312Packages.pillow-heif.dist
+- python312Packages.pims
+- python312Packages.pims.dist
+- python312Packages.piper-phonemize
+- python312Packages.piper-phonemize.dist
+- python312Packages.psd-tools
+- python312Packages.psd-tools.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.pycuda
+- python312Packages.pycuda.dist
+- python312Packages.pydmd
+- python312Packages.pydmd.dist
+- python312Packages.pydub
+- python312Packages.pydub.dist
+- python312Packages.pyfakewebcam
+- python312Packages.pyfakewebcam.dist
+- python312Packages.pyglet
+- python312Packages.pyglet.dist
+- python312Packages.pygmo
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.pymatting
+- python312Packages.pymatting.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python312Packages.pynndescent
+- python312Packages.pynndescent.dist
+- python312Packages.pyrealsense2
+- python312Packages.pyrealsense2.dev
+- python312Packages.pyrealsense2WithCuda
+- python312Packages.pyrealsense2WithCuda.dev
+- python312Packages.pyrender
+- python312Packages.pyrender.dist
+- python312Packages.pyro-ppl
+- python312Packages.pyro-ppl.dist
+- python312Packages.pyscf
+- python312Packages.pyscf.dist
+- python312Packages.pyslurm
+- python312Packages.pyslurm.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- python312Packages.torch (python312Packages.pytorch ,python312Packages.torchWithCuda ,python312Packages.torchWithoutRocm)
+- python312Packages.pytorch-msssim
+- python312Packages.pytorch-msssim.dist
+- python312Packages.pytorch-pfn-extras
+- python312Packages.pytorch-pfn-extras.dist
+- python312Packages.torch.cxxdev (python312Packages.pytorch.cxxdev ,python312Packages.torchWithCuda.cxxdev ,python312Packages.torchWithoutRocm.cxxdev)
+- python312Packages.torch.dev (python312Packages.pytorch.dev ,python312Packages.torchWithCuda.dev ,python312Packages.torchWithoutRocm.dev)
+- python312Packages.torch.dist (python312Packages.pytorch.dist ,python312Packages.torchWithCuda.dist ,python312Packages.torchWithoutRocm.dist)
+- python312Packages.torch.lib (python312Packages.pytorch.lib ,python312Packages.torchWithCuda.lib ,python312Packages.torchWithoutRocm.lib)
+- python312Packages.torchWithoutCuda (python312Packages.pytorchWithoutCuda)
+- python312Packages.torchWithoutCuda.cxxdev (python312Packages.pytorchWithoutCuda.cxxdev)
+- python312Packages.torchWithoutCuda.dev (python312Packages.pytorchWithoutCuda.dev)
+- python312Packages.torchWithoutCuda.dist (python312Packages.pytorchWithoutCuda.dist)
+- python312Packages.torchWithoutCuda.lib (python312Packages.pytorchWithoutCuda.lib)
+- python312Packages.pyvista
+- python312Packages.pyvista.dist
+- python312Packages.quaternion
+- python312Packages.quaternion.dist
+- python312Packages.qudida
+- python312Packages.qudida.dist
+- python312Packages.remi
+- python312Packages.remi.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- python312Packages.resampy
+- python312Packages.resampy.dist
+- python312Packages.resize-right
+- python312Packages.resize-right.dist
+- python312Packages.safetensors
+- python312Packages.safetensors.dist
+- python312Packages.scikitimage (python312Packages.scikit-image)
+- python312Packages.scikitimage.dist (python312Packages.scikit-image.dist)
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.shap
+- python312Packages.shap.dist
+- python312Packages.simple-dftd3
+- python312Packages.simple-dftd3.dist
+- python312Packages.skorch
+- python312Packages.skorch.dist
+- python312Packages.slicedimage
+- python312Packages.slicedimage.dist
+- python312Packages.slicer
+- python312Packages.slicer.dist
+- python312Packages.snorkel
+- python312Packages.snorkel.dist
+- python312Packages.sparse
+- python312Packages.sparse.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.stumpy
+- python312Packages.stumpy.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python312Packages.tensorboardx
+- python312Packages.tensorboardx.dist
+- python312Packages.test-tube
+- python312Packages.test-tube.dist
+- python312Packages.timezonefinder
+- python312Packages.timezonefinder.dist
+- python312Packages.timm
+- python312Packages.timm.dist
+- python312Packages.torch-tb-profiler
+- python312Packages.torch-tb-profiler.dist
+- python312Packages.torchdiffeq
+- python312Packages.torchdiffeq.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python312Packages.torchsde
+- python312Packages.torchsde.dist
+- python312Packages.torchvision
+- python312Packages.torchvision.dist
+- python312Packages.trackpy
+- python312Packages.trackpy.dist
+- python312Packages.trainer
+- python312Packages.trainer.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.ttach
+- python312Packages.ttach.dist
+- python312Packages.umap-learn
+- python312Packages.umap-learn.dist
+- python312Packages.videocr
+- python312Packages.videocr.dist
+- python312Packages.vidstab
+- python312Packages.vidstab.dist
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist
+- python312Packages.webdataset
+- python312Packages.webdataset.dist
+- python312Packages.willow
+- python312Packages.willow.dist
+- python312Packages.xgboost
+- python312Packages.xgboost.dist
+- python312Packages.ydata-profiling
+- python312Packages.ydata-profiling.dist
+- qimgv
+- quirc
+- rabbit
+- rabbit.dist
+- rclip
+- rclip.dist
+- realesrgan-ncnn-vulkan
+- restream
+- rofi-screenshot
+- run-scaled
+- siril
+- sitespeed-io
+- slurm (slurm-llnl)
+- slurm.dev (slurm-llnl.dev)
+- slurm-spank-stunnel
+- slurm-spank-x11
+- sunshine
+- tartube
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tartube.dist
+- tidal-dl
+- tidal-dl.dist
+- tone
+- tplay
+- trafficserver
+- trafficserver.man
+- ucc
+- ucc.dev
+- ucx
+- ucx.dev
+- ucx.doc
+- video2midi
+- vokoscreen
+- wifite2
+- wifite2.dist
+- wlr-layout-ui
+- wlr-layout-ui.dist
+- xgboost (xgboostWithCuda)
+- xmrig
+- xmrig-mo
+- xpra
+- xpra.dist
+- xpraWithNvenc
+- xpraWithNvenc.dist
+- zfp

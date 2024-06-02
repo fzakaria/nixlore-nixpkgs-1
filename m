@@ -1,27 +1,19 @@
-From: "Golo300" <Golo300@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash: init at 0.25.1
-Date: Sun, 02 Jun 2024 22:59:10 +0000
-Message-ID: <316452.rc1623667091@nixpkgs.nixlore.dev>
-In-Reply-To: <316452.rc1623640174@nixpkgs.nixlore.dev>
-References: <316452@nixpkgs.nixlore.dev> <316452.rc1623640174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (rPackages.buildRPackage): bypass requireX on darwin (macOS) platforms
+Date: Sun, 02 Jun 2024 23:53:59 +0000
+Message-ID: <316086.r2092630383@nixpkgs.nixlore.dev>
+In-Reply-To: <316086@nixpkgs.nixlore.dev>
+References: <316086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316452#discussion_r1623667091
-X-GitHub-Login: Golo300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316086#pullrequestreview-2092630383
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    runHook preInstall
-> +
-> +    install -Dm755 $src $out/bin/stash
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
+Changes requested.
 
-Done
+Thanks for the contribution, however I don't think this is the right solution to the problem. These packages require a graphics device during the installation. This is provided for on linux by xvfb, on other platforms something else has to act as the graphics device, simply removing the dependency will not result in a working package. We'd need to find an alternative to xvfb for darwin and test it.
+
+Also, please don't reformat the code.

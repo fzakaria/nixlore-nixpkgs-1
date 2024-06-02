@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/localsend: init
-Date: Sun, 02 Jun 2024 12:41:47 +0000
-Message-ID: <311189.c2143834458@nixpkgs.nixlore.dev>
-In-Reply-To: <311189@nixpkgs.nixlore.dev>
-References: <311189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond-unstable: 2.25.15 -> 2.25.16
+Date: Sun, 02 Jun 2024 14:37:05 +0000
+Message-ID: <311106.merged.1717339025@nixpkgs.nixlore.dev>
+In-Reply-To: <311106@nixpkgs.nixlore.dev>
+References: <311106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189#issuecomment-2143834458
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311106
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'll need to add your module to `nixos/modules/module-list`
+Merged into master as 0d36eb85bb145cfd0cce579e8ab8be5660c28ba3.

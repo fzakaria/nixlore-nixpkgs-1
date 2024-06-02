@@ -1,60 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.pydantic: 2.6.3 -> 2.7.2
-Date: Sun, 02 Jun 2024 00:25:18 +0000
-Message-ID: <316542.patch.a109fa0a28e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.pydantic-yaml-0: 0.11.2 -> 1.3.0
+Date: Sun, 02 Jun 2024 00:25:19 +0000
+Message-ID: <316542.patch.df2ca8a0e3f7@nixpkgs.nixlore.dev>
 In-Reply-To: <316542@nixpkgs.nixlore.dev>
 References: <316542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316542/commits/a109fa0a28e648333dd888d8a64c5bf51f6583ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316542/commits/df2ca8a0e3f7a42de48811232a3b0917ed3448bb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic/blob/v2.7.2/HISTORY.md
+https://github.com/NowanIlfideme/pydantic-yaml/releases/tag/v1.3.0
 ---
- .../python-modules/pydantic/default.nix            | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/pydantic-yaml-0/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index e9d181b65789..a95f4fe21b7a 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pythonOlder,
- 
-   # build-system
-@@ -29,7 +28,7 @@
- 
+diff --git a/pkgs/development/python-modules/pydantic-yaml-0/default.nix b/pkgs/development/python-modules/pydantic-yaml-0/default.nix
+index 411b56e8ee3c..41c568b0340a 100644
+--- a/pkgs/development/python-modules/pydantic-yaml-0/default.nix
++++ b/pkgs/development/python-modules/pydantic-yaml-0/default.nix
+@@ -17,7 +17,7 @@
  buildPythonPackage rec {
-   pname = "pydantic";
--  version = "2.6.3";
-+  version = "2.7.2";
+   pname = "pydantic_yaml-0";
+   # nixpkgs-update: no auto update
+-  version = "0.11.2";
++  version = "1.3.0";
+ 
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -38,18 +37,9 @@ buildPythonPackage rec {
-     owner = "pydantic";
-     repo = "pydantic";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "NowanIlfideme";
+     repo = "pydantic-yaml";
      rev = "refs/tags/v${version}";
--    hash = "sha256-neTdG/IcXopCmevzFY5/XDlhPHmOb6dhyAnzaobmeG8=";
-+    hash = "sha256-IyVFpe7GaK4T8XDf2iDhtHYJ+8xhp5GSoJRcAnS7iTY=";
+-    hash = "sha256-AeUyVav0/k4Fz69Qizn4hcJKoi/CDR9eUan/nJhWsDY=";
++    hash = "sha256-Kv1nLR91iwShmCgduXA07+a+2EP1nnvaC7fBAn/ufEM=";
    };
  
--  patches = [
--    (fetchpatch {
--      # https://github.com/pydantic/pydantic/pull/8678
--      name = "fix-pytest8-compatibility.patch";
--      url = "https://github.com/pydantic/pydantic/commit/825a6920e177a3b65836c13c7f37d82b810ce482.patch";
--      hash = "sha256-Dap5DtDzHw0jS/QUo5CRI9sLDJ719GRyC4ZNDWEdzus=";
--    })
--  ];
--
-   buildInputs = lib.optionals (pythonOlder "3.9") [ libxcrypt ];
- 
-   build-system = [
+   postPatch = ''

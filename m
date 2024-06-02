@@ -1,37 +1,15 @@
-From: "norpie (Konsta Kuosmanen)" <contact@norpie.dev>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wonderdraft: 1.1.7.3 -> 1.1.8.2b
-Date: Sun, 02 Jun 2024 22:58:19 +0000
-Message-ID: <316760.patch.9ea61d43d4ce@nixpkgs.nixlore.dev>
-In-Reply-To: <316760@nixpkgs.nixlore.dev>
-References: <316760@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pywal16
+Date: Sun, 02 Jun 2024 22:58:35 +0000
+Message-ID: <316746.c2144048511@nixpkgs.nixlore.dev>
+In-Reply-To: <316746@nixpkgs.nixlore.dev>
+References: <316746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316760/commits/9ea61d43d4ce1b676a471a5de17ad62ab98f35f4
-X-GitHub-Login: norpie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316746#issuecomment-2144048511
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wonderdraft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wo/wonderdraft/package.nix b/pkgs/by-name/wo/wonderdraft/package.nix
-index 96bb4afc79d0..c25ac3561b7c 100644
---- a/pkgs/by-name/wo/wonderdraft/package.nix
-+++ b/pkgs/by-name/wo/wonderdraft/package.nix
-@@ -10,12 +10,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wonderdraft";
--  version = "1.1.7.3";
-+  version = "1.1.8.2b";
- 
-   src = requireFile {
-     name = "Wonderdraft-${version}-Linux64.deb";
-     url = "https://wonderdraft.net/";
--    hash = "sha256-i8YZF5w1dIWUyk99SUhHU7eJRjPXJDPbYUzGC1uN8JQ=";
-+    hash = "sha256-3eYnEH6P94z9axFsrkJA4QMcHyg/gNRczqL3h5Sc2Tg=";
-   };
-   sourceRoot = ".";
-   unpackCmd = "${dpkg}/bin/dpkg-deb -x $curSrc .";
+You can also try [stylix](https://github.com/danth/stylix) (declarative) or [wallust](https://codeberg.org/explosion-mental/wallust) (imperative) if you haven't already

@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.plugins: fix plugin discovery
-Date: Sun, 02 Jun 2024 16:42:47 +0000
-Message-ID: <309011.c2143936337@nixpkgs.nixlore.dev>
-In-Reply-To: <309011@nixpkgs.nixlore.dev>
-References: <309011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5: substitute path in all desktop files and dbus service files
+Date: Sun, 02 Jun 2024 21:01:21 +0000
+Message-ID: <308725.merged.1717362081@nixpkgs.nixlore.dev>
+In-Reply-To: <308725@nixpkgs.nixlore.dev>
+References: <308725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309011#issuecomment-2143936337
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308725
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome!
+Merged into master as 23ca552c959a0cd04b0f880884c04e4293c87986.

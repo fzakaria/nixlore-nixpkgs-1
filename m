@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqldef: 0.17.8 -> 0.17.11
-Date: Sun, 02 Jun 2024 15:41:30 +0000
-Message-ID: <312916.merged.1717342890@nixpkgs.nixlore.dev>
-In-Reply-To: <312916@nixpkgs.nixlore.dev>
-References: <312916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: 0.3.26.2526 -> 0.3.27.2538
+Date: Sun, 02 Jun 2024 15:44:29 +0000
+Message-ID: <312819.c2143907137@nixpkgs.nixlore.dev>
+In-Reply-To: <312819@nixpkgs.nixlore.dev>
+References: <312819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312819#issuecomment-2143907137
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53b98b67296ded2ad8810325a7a4036318a773ce.
+Result of `nixpkgs-review pr 312819` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

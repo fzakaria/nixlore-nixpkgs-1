@@ -1,19 +1,15 @@
-From: "nydragon" <nydragon@users.noreply.github.com>
+From: "shuniki" <shuniki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-nova: init at 1.2.0
-Date: Sun, 02 Jun 2024 12:52:38 +0000
-Message-ID: <316457.rc1623408351@nixpkgs.nixlore.dev>
-In-Reply-To: <316457.rc1623260832@nixpkgs.nixlore.dev>
-References: <316457@nixpkgs.nixlore.dev> <316457.rc1623260832@nixpkgs.nixlore.dev>
+Subject: Re: Package request: 2ship2harkinian
+Date: Sun, 02 Jun 2024 12:54:34 +0000
+Message-ID: <316326.c2143842055@nixpkgs.nixlore.dev>
+In-Reply-To: <316326@nixpkgs.nixlore.dev>
+References: <316326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316457#discussion_r1623408351
-X-GitHub-Login: nydragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316326#issuecomment-2143842055
+X-GitHub-Login: shuniki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-
-> Huh I just made an interesting discovery, it looks like it's speciifcally the v1.2.0 version of the plugin that's bugged out. I went back to the 1.1.0 version ([which is what my flake includes](https://github.com/NovaViper/NixConfig/blob/main/pkgs/tmux-plugins/nova/default.nix)), and it executes the settings correctly and displays.
-
-Could you try setting the nova options in [extraConfigBeforePlugins](https://mynixos.com/nixpkgs/option/programs.tmux.extraConfigBeforePlugins) ? Might be the fix
+Weirdly enough, after installing home-manager with it, the appimage-run method sort of breaks it. It asks for the rom to be put in your home directory but then can't find it. Weird.

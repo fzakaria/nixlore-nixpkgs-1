@@ -1,34 +1,17 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.HilbertVisGUI: fix build
-Date: Sun, 02 Jun 2024 21:25:37 +0000
-Message-ID: <316742.patch.987beab599b9@nixpkgs.nixlore.dev>
-In-Reply-To: <316742@nixpkgs.nixlore.dev>
-References: <316742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] nextcloud27: 27.1.9 -> 27.1.10
+Date: Sun, 02 Jun 2024 21:26:17 +0000
+Message-ID: <316740.r2092608648@nixpkgs.nixlore.dev>
+In-Reply-To: <316740@nixpkgs.nixlore.dev>
+References: <316740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316742/commits/987beab599b903924bdf1d4e5b06ba42ea45b8d5
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316740#pullrequestreview-2092608648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Don't treat format warnings as errors
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index eddf60b43c71..5be26714911d 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1237,6 +1237,10 @@ let
-       hardeningDisable = [ "format" ];
-     });
- 
-+    HilbertVisGUI = old.HilbertVisGUI.overrideAttrs (attrs: {
-+      hardeningDisable = [ "format" ];
-+    });
-+
-     MANOR = old.MANOR.overrideAttrs (attrs: {
-       hardeningDisable = [ "format" ];
-     });
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

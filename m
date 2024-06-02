@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gollum: fix systemd tempfile permission
-Date: Sun, 02 Jun 2024 16:53:11 +0000
-Message-ID: <316697.r2092502174@nixpkgs.nixlore.dev>
-In-Reply-To: <316697@nixpkgs.nixlore.dev>
-References: <316697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: make src reproducible
+Date: Sun, 02 Jun 2024 17:01:50 +0000
+Message-ID: <316558.r2092508162@nixpkgs.nixlore.dev>
+In-Reply-To: <316558@nixpkgs.nixlore.dev>
+References: <316558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316697#pullrequestreview-2092502174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316558#pullrequestreview-2092508162
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

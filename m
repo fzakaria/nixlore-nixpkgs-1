@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.pydantic: 2.6.3 -> 2.7.2
-Date: Sun, 02 Jun 2024 19:21:59 +0000
-Message-ID: <316542.rc1623638244@nixpkgs.nixlore.dev>
-In-Reply-To: <316542.patch.df2ca8a0e3f7@nixpkgs.nixlore.dev>
-References: <316542@nixpkgs.nixlore.dev> <316542.patch.df2ca8a0e3f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nyxt: 3.11.6 -> 3.11.7
+Date: Sun, 02 Jun 2024 19:23:41 +0000
+Message-ID: <316427.c2143994299@nixpkgs.nixlore.dev>
+In-Reply-To: <316427@nixpkgs.nixlore.dev>
+References: <316427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316542#discussion_r1623638244
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316427#issuecomment-2143994299
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-yaml-0/default.nix b/pkgs/development/python-modules/pydantic-yaml-0/default.nix
-
-I think that file is supposed to stay on 0. We should put the 1.x update into another file next to it.
+Hmm - here's a refactor idea. Maybe we should move nyxt out of packages.nix. It doesn't fit anymore - it was removed from quicklisp and is now being developed at a faster phase using tip of trunk libraries. But there's no `buildLispApplication` right now. It makes buildScript awkward (also in stumpwm).

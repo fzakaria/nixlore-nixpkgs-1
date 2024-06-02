@@ -1,19 +1,19 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.6.0 -> 11.6.3
-Date: Sun, 02 Jun 2024 00:35:12 +0000
-Message-ID: <316471.c2143646425@nixpkgs.nixlore.dev>
-In-Reply-To: <316471@nixpkgs.nixlore.dev>
-References: <316471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] chromedriver: 125.0.6422.78 -> 125.0.6422.141, {ungoogled-,}chromium: 125.0.6422.112 -> 125.0.6422.141
+Date: Sun, 02 Jun 2024 00:40:06 +0000
+Message-ID: <316313.c2143647610@nixpkgs.nixlore.dev>
+In-Reply-To: <316313@nixpkgs.nixlore.dev>
+References: <316313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316471#issuecomment-2143646425
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316313#issuecomment-2143647610
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I executed it on my 24.05 system (but my pin on that system is ~ 1 week old).
 
-  1 package built:
+I expect to get more build capacity in the upcoming months so hopefully I will become more useful to test this :) 
 
-- cnspec
+Edit: just to be clear I'm completely fine with the merge and thank you for your relentless work on this.

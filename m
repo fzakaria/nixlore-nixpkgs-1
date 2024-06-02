@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: correct update script
-Date: Sun, 02 Jun 2024 19:20:12 +0000
-Message-ID: <314234.rc1623638059@nixpkgs.nixlore.dev>
-In-Reply-To: <314234.patch.559bffb2cb8b@nixpkgs.nixlore.dev>
-References: <314234@nixpkgs.nixlore.dev> <314234.patch.559bffb2cb8b@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 19:26:49 +0000
+Message-ID: <314234.rc1623639032@nixpkgs.nixlore.dev>
+In-Reply-To: <314234.rc1623638059@nixpkgs.nixlore.dev>
+References: <314234@nixpkgs.nixlore.dev> <314234.rc1623638059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314234#discussion_r1623638059
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314234#discussion_r1623639032
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  default_nix="$nixpkgs/pkgs/applications/version-management/git-and-tools/git/default.nix"
 > +  default_nix="$nixpkgs/pkgs/applications/version-management/git/default.nix"
 
-Shouldn't that rather be relative to $0?
+I aimed to make the minimal change to get this working; I have no objection to making more extensive changes, but I'd like to defer to folk with more experience on this!

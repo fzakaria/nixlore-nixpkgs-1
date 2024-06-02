@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 1.6.13 -> 1.6.14
-Date: Sun, 02 Jun 2024 13:56:15 +0000
-Message-ID: <316518.c2143863380@nixpkgs.nixlore.dev>
-In-Reply-To: <316518@nixpkgs.nixlore.dev>
-References: <316518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeipa: 4.11.1 -> 4.12.0
+Date: Sun, 02 Jun 2024 14:02:04 +0000
+Message-ID: <316154.r2092326318@nixpkgs.nixlore.dev>
+In-Reply-To: <316154@nixpkgs.nixlore.dev>
+References: <316154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316518#issuecomment-2143863380
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316154#pullrequestreview-2092326318
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: s1341 <s1341@users.noreply.github.com>

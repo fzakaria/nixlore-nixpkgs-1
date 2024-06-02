@@ -1,40 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.pydantic-extra-types: 2.6.0 -> 2.7.0
-Date: Sun, 02 Jun 2024 00:25:20 +0000
-Message-ID: <316542.patch.22a355477917@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Revert "python312Packages.typing-extensions: 4.11.0 -> 4.12.0"
+Date: Sun, 02 Jun 2024 00:25:21 +0000
+Message-ID: <316542.patch.a79b0e0fe35c@nixpkgs.nixlore.dev>
 In-Reply-To: <316542@nixpkgs.nixlore.dev>
 References: <316542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316542/commits/22a355477917867c37c889464dd9d6f289904772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316542/commits/a79b0e0fe35c07bbbb85b18c3881f5394020f81b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-extra-types/blob/refs/tags/v2.7.0/HISTORY.md
+This reverts commit 29d1407d06c7f40a96b515702a761e0ff7f63774.
+
+Currently breaks the test of mashumaro.
 ---
- .../python-modules/pydantic-extra-types/default.nix           | 4 ++--
+ pkgs/development/python-modules/typing-extensions/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-extra-types/default.nix b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-index 0a9970552c81..4b6ec334d1cd 100644
---- a/pkgs/development/python-modules/pydantic-extra-types/default.nix
-+++ b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
+index 793b26917617..fbe96efda419 100644
+--- a/pkgs/development/python-modules/typing-extensions/default.nix
++++ b/pkgs/development/python-modules/typing-extensions/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "pydantic-extra-types";
--  version = "2.6.0";
-+  version = "2.7.0";
+   pname = "typing-extensions";
+-  version = "4.12.0";
++  version = "4.11.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic-extra-types";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XLVhoZ3+TfVYEuk/5fORaGpCBaB5NcuskWhHgt+llS0=";
-+    hash = "sha256-g4ZRUcc8pDVfwCQKWTGwmNJwfGY85cROR6yT+ppmPZo=";
+   disabled = pythonOlder "3.8";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "typing_extensions";
+     inherit version;
+-    hash = "sha256-jLzchgbryw2VRTrX3FBl5iN7aqIwox6B0PRAww/tX9g=";
++    hash = "sha256-g/CFvVylnIApX8KoKrXaxnnL4CufM/fYOvaOJBvqUbA=";
    };
  
-   nativeBuildInputs = [ hatchling ];
+   nativeBuildInputs = [ flit-core ];

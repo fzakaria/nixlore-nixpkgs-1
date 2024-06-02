@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nushell: 0.93.0 -> 0.94.0
 Date: Sun, 02 Jun 2024 16:59:32 +0000
-Message-ID: <315618.c2143943261@nixpkgs.nixlore.dev>
+Message-ID: <315618.closed.1717347572@nixpkgs.nixlore.dev>
 In-Reply-To: <315618@nixpkgs.nixlore.dev>
 References: <315618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315618#issuecomment-2143943261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315618
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #316690
+Closed without merging.

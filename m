@@ -1,41 +1,49 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add python undetected chromedriver
-Date: Sun, 02 Jun 2024 02:26:55 +0000
-Message-ID: <316536.c2143671805@nixpkgs.nixlore.dev>
-In-Reply-To: <316536@nixpkgs.nixlore.dev>
-References: <316536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] fcitx5: 5.1.9 -> 5.1.10
+Date: Sun, 02 Jun 2024 02:31:16 +0000
+Message-ID: <316403.c2143672455@nixpkgs.nixlore.dev>
+In-Reply-To: <316403@nixpkgs.nixlore.dev>
+References: <316403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316536#issuecomment-2143671805
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403#issuecomment-2143672455
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Error i get when trying to build this:
-```
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: undetected_chromedriver
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "<string>", line 1, in <lambda>
-  File "/nix/store/c7ycrgwv039nqglbif98yggx211sdbcl-python3-3.12.3/lib/python3.12/importlib/__init__.py", line 90, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/nix/store/hylyqz7l10p837mwryw0ib0c98xfqv44-python3.12-undetected-chromedriver-3.5.5/lib/python3.12/site-packages/undetected_chromedriver/__init__.py", line 44, in <module>
-    from .patcher import IS_POSIX
-  File "/nix/store/hylyqz7l10p837mwryw0ib0c98xfqv44-python3.12-undetected-chromedriver-3.5.5/lib/python3.12/site-packages/undetected_chromedriver/patcher.py", line 4, in <module>
-    from distutils.version import LooseVersion
-ModuleNotFoundError: No module named 'distutils'
-```
-Seems like distutils is missing and therefor this cant function. This is is because [Python 3.12 has removed it, after it was deprecated in 3.10](https://docs.python.org/3/whatsnew/3.12.html)
+Result of `nixpkgs-review pr 316403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Of note, the distutils package has been removed from the standard library.
+  31 packages built:
 
-I dont know what exactly requires this, the check or the module or the nix derivation, and i dont really have time rn to get into it. But i can definitely say this doesnt work rn, and distutils missing is the cause
+- fcitx5
+- fcitx5-anthy
+- fcitx5-bamboo
+- fcitx5-chewing
+- fcitx5-gtk
+- fcitx5-gtk.dev
+- fcitx5-hangul
+- fcitx5-lua
+- fcitx5-m17n
+- fcitx5-mozc
+- fcitx5-openbangla-keyboard
+- fcitx5-rime
+- fcitx5-skk
+- fcitx5-table-extra
+- fcitx5-table-other
+- kdePackages.fcitx5-chinese-addons
+- kdePackages.fcitx5-configtool
+- kdePackages.fcitx5-qt
+- kdePackages.fcitx5-skk-qt
+- kdePackages.fcitx5-unikey
+- kdePackages.fcitx5-with-addons
+- libime
+- libsForQt5.fcitx5-chinese-addons
+- libsForQt5.fcitx5-configtool
+- libsForQt5.fcitx5-qt
+- libsForQt5.fcitx5-skk-qt
+- libsForQt5.fcitx5-unikey
+- libsForQt5.fcitx5-with-addons
+- mlterm
+- mlterm-wayland
+- xcb-imdkit

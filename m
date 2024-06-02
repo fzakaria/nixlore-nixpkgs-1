@@ -1,15 +1,21 @@
-From: "khaled" <khaled@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubefwd: init at 1.22.5
-Date: Fri, 31 May 2024 23:13:50 +0000
-Message-ID: <289357.c2143093513@nixpkgs.nixlore.dev>
-In-Reply-To: <289357@nixpkgs.nixlore.dev>
-References: <289357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installShellCompletion: add sanity check
+Date: Sun, 02 Jun 2024 16:51:41 +0000
+Message-ID: <289517.r2092500881@nixpkgs.nixlore.dev>
+In-Reply-To: <289517@nixpkgs.nixlore.dev>
+References: <289517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289357#issuecomment-2143093513
-X-GitHub-Login: khaled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289517#pullrequestreview-2092500881
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything holding this up from being merged?
+Approved.
+
+I've tested this with atuin and it works as expected.
+
+There will be probably a handful of regressions but I think we can just fix them as they happen.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

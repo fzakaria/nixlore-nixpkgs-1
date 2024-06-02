@@ -1,15 +1,27 @@
-From: "IamPyu" <IamPyu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS installer cannot work because rtw89 kernel module for wifi is missing.
-Date: Sun, 02 Jun 2024 22:18:14 +0000
-Message-ID: <311136.closed.1717366694@nixpkgs.nixlore.dev>
-In-Reply-To: <311136@nixpkgs.nixlore.dev>
-References: <311136@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python39Packages.bsddb3,python312Packages.berke?= =?utf-8?q?leydb,_gramps,_exaile:_mark_broken_from_Pyt=E2=80=A6?=
+Date: Sun, 02 Jun 2024 22:24:27 +0000
+Message-ID: <311198.rc1623662664@nixpkgs.nixlore.dev>
+In-Reply-To: <311198.patch.c697f2035617@nixpkgs.nixlore.dev>
+References: <311198@nixpkgs.nixlore.dev> <311198.patch.c697f2035617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311136
-X-GitHub-Login: IamPyu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311198#discussion_r1623662664
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/berkeleydb/default.nix b/pkgs/development/python-modules/berkeleydb/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    BERKELEYDB_LIBDIR = "${lib.getLib pkgs.db}/lib";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Python bindings for Oracle Berkeley DB";
+> +    homepage = "https://www.jcea.es/programacion/pybsddb.htm";
+> +    license = with licenses; [ bsd3 ];
+> +    maintainers = [ ];
+
+We should set this

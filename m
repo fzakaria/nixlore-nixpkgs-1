@@ -1,47 +1,62 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megacmd: 1.6.3 -> 1.7.0
-Date: Sun, 02 Jun 2024 17:13:40 +0000
-Message-ID: <316706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megacmd: 1.6.3 -> 1.7.0
+Date: Sun, 02 Jun 2024 17:13:41 +0000
+Message-ID: <316706.patch.cd31ffccf73c@nixpkgs.nixlore.dev>
+In-Reply-To: <316706@nixpkgs.nixlore.dev>
+References: <316706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316706/commits/cd31ffccf73cf708f0a6059bee63f90213986773
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/megacmd/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316706
-base-commit: a18e90c36a36b9b874981086d84b1609e3de0e48
+diff --git a/pkgs/applications/misc/megacmd/default.nix b/pkgs/applications/misc/megacmd/default.nix
+index 4a4d9a70fdab..07cc3eb0df1a 100644
+--- a/pkgs/applications/misc/megacmd/default.nix
++++ b/pkgs/applications/misc/megacmd/default.nix
+@@ -9,6 +9,7 @@
+   # to be re-enabled when patch available
+   # , ffmpeg
+ , gcc-unwrapped
++, icu
+ , libmediainfo
+ , libraw
+ , libsodium
+@@ -22,13 +23,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "megacmd";
+-  version = "1.6.3";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "meganz";
+     repo = "MEGAcmd";
+     rev = "${version}_Linux";
+-    sha256 = "sha256-JnxfFbM+NyeUrEMok62zlsQIxjrUvLLg4tUTiKPDZFc=";
++    sha256 = "sha256-UlSqwM8GQKeG8/K0t5DbM034NQOeBg+ujNi/MMsVCuM=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -40,6 +41,7 @@ stdenv.mkDerivation rec {
+     cryptopp
+     curl
+     # ffmpeg
++    icu
+     gcc-unwrapped
+     libmediainfo
+     libraw
+@@ -59,6 +61,7 @@ stdenv.mkDerivation rec {
+     "--with-curl"
+     # "--with-ffmpeg"
+     "--without-freeimage" # disabled as freeimage is insecure
++    "--with-icu"
+     "--with-libmediainfo"
+     "--with-libuv"
+     "--with-libzen"

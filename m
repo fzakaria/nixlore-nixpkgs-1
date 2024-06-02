@@ -1,15 +1,44 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darling: fails to operate correctly if installed using nix-shell
-Date: Sun, 02 Jun 2024 07:37:48 +0000
-Message-ID: <316584.c2143735143@nixpkgs.nixlore.dev>
-In-Reply-To: <316584@nixpkgs.nixlore.dev>
-References: <316584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.103 -> 9.2.104
+Date: Sun, 02 Jun 2024 07:42:12 +0000
+Message-ID: <316618.c2143736293@nixpkgs.nixlore.dev>
+In-Reply-To: <316618@nixpkgs.nixlore.dev>
+References: <316618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316584#issuecomment-2143735143
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316618#issuecomment-2143736293
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly this is an upstream limitation that can't be easily fixed on our end. SUID binaries cannot exist in the Nix store so we need to deploy the wrapper during system profile activation.
+Result of `nixpkgs-review pr 316618` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  26 packages built:
+
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist

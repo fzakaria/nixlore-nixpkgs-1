@@ -1,51 +1,32 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] texlivePackages: fix symlimk creation condition
-Date: Sun, 02 Jun 2024 23:41:26 +0000
-Message-ID: <316763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] texlivePackages: fix symlimk creation condition
+Date: Sun, 02 Jun 2024 23:41:27 +0000
+Message-ID: <316763.patch.e57c669d9d15@nixpkgs.nixlore.dev>
+In-Reply-To: <316763@nixpkgs.nixlore.dev>
+References: <316763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316763/commits/e57c669d9d15cdac54df3d7f386f6cb5237c4c24
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Use -n to check that string is not empty, -z checks the opposite.
-
-Seems to be a regression introduced in #311134
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316763
-base-commit: 97ceed0ad9a4b96d479a538de29a08fad8c6c16b
+diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+index e289f9171c15..1356fc325047 100644
+--- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
++++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+@@ -233,7 +233,7 @@ let
+     # if the container is missing (that is, outputs == [ ]), create a file, to prevent passing the package to .withPackages
+     ''
+       for outputName in ''${!outputs[@]} ; do
+-        if [[ -z ''${outputDrvs[$outputName]} ]] ; then
++        if [[ -n ''${outputDrvs[$outputName]} ]] ; then
+           ln -s "''${outputDrvs[$outputName]}" "''${outputs[$outputName]}"
+         else
+           touch "''${outputs[$outputName]}"

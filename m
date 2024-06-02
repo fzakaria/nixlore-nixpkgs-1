@@ -1,40 +1,15 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/labeler.yml: add dotnet label
-Date: Sun, 02 Jun 2024 22:46:02 +0000
-Message-ID: <316757.patch.81f218628bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <316757@nixpkgs.nixlore.dev>
-References: <316757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] python311Packages.keras: 3.2.1 -> 3.3.3
+Date: Sun, 02 Jun 2024 22:46:36 +0000
+Message-ID: <316753.c2144045765@nixpkgs.nixlore.dev>
+In-Reply-To: <316753@nixpkgs.nixlore.dev>
+References: <316753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316757/commits/81f218628bb2fdb0c565ee091c5e20c6ac592d88
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316753#issuecomment-2144045765
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/labeler.yml | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index 57086953f8d0..88c2c6677f29 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -16,6 +16,17 @@
-         - nixos/modules/services/x11/desktop-managers/cinnamon.nix
-         - nixos/tests/cinnamon.nix
- 
-+"6.topic: dotnet":
-+  - any:
-+    - changed-files:
-+      - any-glob-to-any-file:
-+        - doc/languages-frameworks/dotnet.section.md
-+        - maintainers/scripts/update-dotnet-lockfiles.nix
-+        - pkgs/build-support/dotnet/**/*
-+        - pkgs/development/compilers/dotnet/**/*
-+        - pkgs/test/dotnet/**/*
-+        - pkgs/top-level/dotnet-packages.nix
-+
- "6.topic: emacs":
-   - any:
-     - changed-files:
+H'm, I'm not aware of the context, but the first link is https://github.com/NixOS/nixpkgs/pull/312985#pullrequestreview-2067045762

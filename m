@@ -1,37 +1,48 @@
 From: "afermg" <afermg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] grype: unbreak build (#315281)
-Date: Sun, 02 Jun 2024 01:28:31 +0000
-Message-ID: <316551.patch.e0fa66fd9566@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.zconfig: 4.0 -> 4.1 (#315284)
+Date: Sun, 02 Jun 2024 01:28:32 +0000
+Message-ID: <316551.patch.e0d79f2bfb58@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/e0fa66fd9566809a8d7f26c0d6a2cd54f8d44e67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/e0d79f2bfb589b4ec89e1ae3c1d27b0a410c748c
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d97550a5562a5ff714679337e6650f1d0db19d9)
+The pypi artifact has been renamed from ZConfig to zconfig.
 
-Co-authored-by: sveitser <sveitser@gmail.com>
+Unbreaks the build.
+
+(cherry picked from commit cdda685ca98d59074ecdc8b074e34e1967d388e2)
+
+Co-authored-by: Mathis Antony <sveitser@gmail.com>
 ---
- pkgs/by-name/gr/grype/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/zconfig/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
-index 25cf7d472839..2394ba246572 100644
---- a/pkgs/by-name/gr/grype/package.nix
-+++ b/pkgs/by-name/gr/grype/package.nix
-@@ -93,6 +93,11 @@ buildGoModule rec {
-     substituteInPlace grype/presenter/sarif/presenter_test.go \
-       --replace-fail "Test_SarifIsValid" "SkipTest_SarifIsValid"
+diff --git a/pkgs/development/python-modules/zconfig/default.nix b/pkgs/development/python-modules/zconfig/default.nix
+index 3fc0d7946757..ee8eb919c3eb 100644
+--- a/pkgs/development/python-modules/zconfig/default.nix
++++ b/pkgs/development/python-modules/zconfig/default.nix
+@@ -14,15 +14,14 @@
  
-+    # May fail on NixOS, probably due bug in how syft handles tmpfs.
-+    # See https://github.com/anchore/grype/issues/1822
-+    substituteInPlace grype/distro/distro_test.go \
-+      --replace-fail "Test_NewDistroFromRelease_Coverage" "SkipTest_NewDistroFromRelease_Coverage"
-+
-     # segfault
-     rm grype/db/v5/namespace/cpe/namespace_test.go
-   '';
+ buildPythonPackage rec {
+   pname = "zconfig";
+-  version = "4.0";
++  version = "4.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+-    pname = "ZConfig";
+-    inherit version;
+-    hash = "sha256-+NZC+6a6mNCGMb4sH3GtGVfAUf70qj0/ufHgjcYdAVY=";
++    inherit pname version;
++    hash = "sha256-tqed2hV/NpjIdo0s7cJjIW6K8kDTz50JoCpkKREU6yA=";
+   };
+ 
+   patches = lib.optional stdenv.hostPlatform.isMusl ./remove-setlocale-test.patch;

@@ -1,44 +1,31 @@
-From: "Nano Twerpus" <nanotwerp@gmail.com>
+From: "Honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] jellyfin-web: add `assert version == jellyfin.version` to `src`
-Date: Sun, 02 Jun 2024 01:28:19 +0000
-Message-ID: <316551.patch.62f30688dcd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] nixosTests.gnome-extensions: `emoji-selector` has been removed
+Date: Sun, 02 Jun 2024 01:28:20 +0000
+Message-ID: <316551.patch.268c53b55a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/62f30688dcd1c1d99e6162b46b056a5f51e734b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/268c53b55a6ab4d6a1d35893e301398395c9236a
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30dac56dab94c3dfbf50cd18c0003cf2d87839c1)
+(cherry picked from commit d7062ba870086eca86f903774e190ae0aa982ac7)
 ---
- pkgs/servers/jellyfin/web.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ nixos/tests/gnome-extensions.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
-index 16e83e1f6217..f5d65ae05983 100644
---- a/pkgs/servers/jellyfin/web.nix
-+++ b/pkgs/servers/jellyfin/web.nix
-@@ -29,12 +29,14 @@ buildNpmPackage' rec {
-   pname = "jellyfin-web";
-   version = "10.9.3";
- 
--  src = fetchFromGitHub {
--    owner = "jellyfin";
--    repo = "jellyfin-web";
--    rev = "v${version}";
--    hash = "sha256-duq2tilUDEzj7o3Nq3Ku5qVJm4XDqVmqkQQIK/dlTpE=";
--  };
-+  src =
-+    assert version == jellyfin.version;
-+    fetchFromGitHub {
-+      owner = "jellyfin";
-+      repo = "jellyfin-web";
-+      rev = "v${version}";
-+      hash = "sha256-duq2tilUDEzj7o3Nq3Ku5qVJm4XDqVmqkQQIK/dlTpE=";
-+    };
- 
-   npmDepsHash = "sha256-nKA/mR1ug1yq4+jJGhWGtAL9Zsx3KjDPqt5rkCE4LFU=";
- 
+diff --git a/nixos/tests/gnome-extensions.nix b/nixos/tests/gnome-extensions.nix
+index 51ccabd7e6a6..b2b54e4b13a1 100644
+--- a/nixos/tests/gnome-extensions.nix
++++ b/nixos/tests/gnome-extensions.nix
+@@ -84,7 +84,6 @@ import ./make-test-python.nix (
+       "dash-to-dock"
+       "dash-to-panel"
+       "ddterm"
+-      "emoji-selector"
+       "gsconnect"
+       "system-monitor-next"
+       "desktop-icons-ng-ding"

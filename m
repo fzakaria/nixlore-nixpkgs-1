@@ -1,15 +1,20 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glm: 0.9.9.8 -> 1.0.1, opensplat: 1.1.2 -> 1.1.3, fix frogatto's engine's build
-Date: Sun, 02 Jun 2024 23:05:51 +0000
-Message-ID: <316573.c2144050585@nixpkgs.nixlore.dev>
-In-Reply-To: <316573@nixpkgs.nixlore.dev>
-References: <316573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quickemu: decrease windows ram requirements and nixfmt
+Date: Sun, 02 Jun 2024 23:10:05 +0000
+Message-ID: <316758.c2144051790@nixpkgs.nixlore.dev>
+In-Reply-To: <316758@nixpkgs.nixlore.dev>
+References: <316758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316573#issuecomment-2144050585
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316758#issuecomment-2144051790
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can merge this.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- quickemu
+- quickgui

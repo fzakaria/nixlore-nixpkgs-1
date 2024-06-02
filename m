@@ -1,19 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] chromedriver: 125.0.6422.78 -> 125.0.6422.141, {ungoogled-,}chromium: 125.0.6422.112 -> 125.0.6422.141
-Date: Sun, 02 Jun 2024 00:40:06 +0000
-Message-ID: <316313.c2143647610@nixpkgs.nixlore.dev>
-In-Reply-To: <316313@nixpkgs.nixlore.dev>
-References: <316313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-fame: 2.5.2 -> 3.1.1
+Date: Sun, 02 Jun 2024 00:44:35 +0000
+Message-ID: <316543.c2143648641@nixpkgs.nixlore.dev>
+In-Reply-To: <316543@nixpkgs.nixlore.dev>
+References: <316543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316313#issuecomment-2143647610
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316543#issuecomment-2143648641
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I executed it on my 24.05 system (but my pin on that system is ~ 1 week old).
+Result of `nixpkgs-review pr 316543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I expect to get more build capacity in the upcoming months so hopefully I will become more useful to test this :) 
+  1 package built:
 
-Edit: just to be clear I'm completely fine with the merge and thank you for your relentless work on this.
+- git-fame

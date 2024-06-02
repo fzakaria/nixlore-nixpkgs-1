@@ -1,17 +1,15 @@
-From: "shuniki" <shuniki@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: 2ship2harkinian
-Date: Sun, 02 Jun 2024 13:02:39 +0000
-Message-ID: <316326.c2143844691@nixpkgs.nixlore.dev>
-In-Reply-To: <316326@nixpkgs.nixlore.dev>
-References: <316326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centrifugo: 5.3.2 -> 5.4.0
+Date: Sun, 02 Jun 2024 13:11:01 +0000
+Message-ID: <316458.merged.1717333861@nixpkgs.nixlore.dev>
+In-Reply-To: <316458@nixpkgs.nixlore.dev>
+References: <316458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316326#issuecomment-2143844691
-X-GitHub-Login: shuniki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316458
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Weirdly enough, after installing home-manager with it, the appimage-run method sort of breaks it. It asks for the rom to be put in your home directory but then can't find it. Weird.
-
-Using sudo on appimage-run gave a horrendous audio "host is down" error. I had to close kitty to stop it.
+Merged into master as fe6c2d5f8a626afe63491d673b15df05ef8113f7.

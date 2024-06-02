@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oneshot: 2.1.0 -> 2.1.1
-Date: Sun, 02 Jun 2024 12:28:18 +0000
-Message-ID: <316656.patch.fd437761caea@nixpkgs.nixlore.dev>
-In-Reply-To: <316656@nixpkgs.nixlore.dev>
-References: <316656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protege: init at 5.6.4
+Date: Sun, 02 Jun 2024 12:43:17 +0000
+Message-ID: <316647.rc1623403307@nixpkgs.nixlore.dev>
+In-Reply-To: <316647.rc1623394022@nixpkgs.nixlore.dev>
+References: <316647@nixpkgs.nixlore.dev> <316647.rc1623394022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316656/commits/fd437761caea0483dfcba39da2699413309d961b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1623403307
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/oneshot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +
+> +      mv protege-desktop/target/protege-${version}-platform-independent/Protege-${version} $out
+> +
+> +      runHook postInstall
+> +    '';
+> +  };
+> +in
+> +stdenvNoCC.mkDerivation rec {
 
-diff --git a/pkgs/tools/networking/oneshot/default.nix b/pkgs/tools/networking/oneshot/default.nix
-index f350cdf241c8..6bf467e3b3c0 100644
---- a/pkgs/tools/networking/oneshot/default.nix
-+++ b/pkgs/tools/networking/oneshot/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "oneshot";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "forestnode-io";
-     repo = "oneshot";
-     rev = "v${version}";
--    hash = "sha256-zGeXc/dzll5fYURufljVBbTyVhrI9pkqLufOB8ZdV0E=";
-+    hash = "sha256-eEVjdFHZyk2bSVqrMJIsgZvvLoDOira8zTzX9oDNtHM=";
-   };
- 
-   vendorHash = "sha256-TktSQMIHYXF9eyY6jyfE31WLXEq7VZU3qnVIMGjMMcA=";
+I need it to set the description from the `meta` block as a comment for the desktop file.
+
+What is the benefit of `finalAttrs`? So that a user can override the arguments passed to the derivation and have them reflected by the recursively-inherited attributes? I am not an expert in things that involve fixed-point recursions.
+I'll introduce the `finalAttrs` form at the next force-push, as soon as I hear back from you.

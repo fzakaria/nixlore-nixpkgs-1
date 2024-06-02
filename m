@@ -1,42 +1,59 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] phoc: Add missing dependency
-Date: Sun, 02 Jun 2024 01:28:34 +0000
-Message-ID: <316551.patch.bd077e83f329@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_061/100]_evince:_46.1_=E2=86=92_46.3?=
+Date: Sun, 02 Jun 2024 01:28:35 +0000
+Message-ID: <316551.patch.880c51aadc78@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/bd077e83f329f4a395792af16aad06f0f51d99b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/880c51aadc7858457ce95409eb81a3a994e26bbf
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was previously propagated by mutter.
-(e6719289cdd68c290fa076a6409a2d89535ade5e)
-
-(cherry picked from commit b53ea07f5ce927636a1fa5d45aa8e0f5b15cc99c)
+https://gitlab.gnome.org/GNOME/evince/-/compare/46.1...46.3
+(cherry picked from commit 1e5cbf80383f7fa4d4ba423ef942512b1ff04fb9)
 ---
- pkgs/applications/misc/phoc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/desktops/gnome/core/evince/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
-index 534556e231de..7f75f856e7fd 100644
---- a/pkgs/applications/misc/phoc/default.nix
-+++ b/pkgs/applications/misc/phoc/default.nix
-@@ -13,6 +13,7 @@
- , gnome-desktop
- , glib
- , gtk3
-+, json-glib
- , wayland
- , libdrm
- , libxkbcommon
-@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gnome-desktop
-     # For keybindings settings schemas
-     gnome.mutter
-+    json-glib
-     wayland
-     finalAttrs.wlroots
-     xorg.xcbutilwm
+diff --git a/pkgs/desktops/gnome/core/evince/default.nix b/pkgs/desktops/gnome/core/evince/default.nix
+index daf912e2a7c1..a9192f33d000 100644
+--- a/pkgs/desktops/gnome/core/evince/default.nix
++++ b/pkgs/desktops/gnome/core/evince/default.nix
+@@ -40,15 +40,15 @@
+ , withLibsecret ? true
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "evince";
+-  version = "46.1";
++  version = "46.3";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/evince/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-lLtSU2WwYKKML2AX0iy/KvURVQclSqQum/wAC7wYq2I=";
++    url = "mirror://gnome/sources/evince/${lib.versions.major finalAttrs.version}/evince-${finalAttrs.version}.tar.xz";
++    hash = "sha256-vA0dQbnX/8di6Z0qv6+sv3RRgvCzHYbbXuyMZ/XzAGs=";
+   };
+ 
+   depsBuildBuild = [
+@@ -121,7 +121,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "evince";
+     };
+   };
+ 
+@@ -141,4 +141,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "evince";
+     maintainers = teams.gnome.members ++ teams.pantheon.members;
+   };
+-}
++})

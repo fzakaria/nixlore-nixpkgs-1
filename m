@@ -1,96 +1,129 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python312Packages.plum-dispatch: init at 2.4.1
-Date: Sun, 02 Jun 2024 14:24:51 +0000
-Message-ID: <316678.patch.9b13b30afa93@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python312Packages.quartodoc: init at 0.7.2
+Date: Sun, 02 Jun 2024 14:24:52 +0000
+Message-ID: <316678.patch.66a1185aa183@nixpkgs.nixlore.dev>
 In-Reply-To: <316678@nixpkgs.nixlore.dev>
 References: <316678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316678/commits/9b13b30afa93f77e4d2994879901b188efbe8430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316678/commits/66a1185aa18365daab5be4eadab1aa6f50ca56a6
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plum-dispatch/default.nix  | 57 +++++++++++++++++++
+ .../python-modules/quartodoc/default.nix      | 90 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/plum-dispatch/default.nix
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/python-modules/quartodoc/default.nix
 
-diff --git a/pkgs/development/python-modules/plum-dispatch/default.nix b/pkgs/development/python-modules/plum-dispatch/default.nix
+diff --git a/pkgs/development/python-modules/quartodoc/default.nix b/pkgs/development/python-modules/quartodoc/default.nix
 new file mode 100644
-index 000000000000..f221549f08a7
+index 000000000000..fa9828b3c24f
 --- /dev/null
-+++ b/pkgs/development/python-modules/plum-dispatch/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/quartodoc/default.nix
+@@ -0,0 +1,90 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatch-vcs,
-+  sybil,
-+  numpy,
-+  ipython,
-+  hatchling,
-+  beartype,
-+  rich,
++  setuptools,
++  setuptools-scm,
++  syrupy,
++  click,
++  griffe,
++  importlib-metadata,
++  importlib-resources,
++  plum-dispatch,
++  pydantic,
++  pyyaml,
++  sphobjinv,
++  tabulate,
 +  typing-extensions,
++  watchdog,
++  pythonOlder,
 +  pytestCheckHook,
-+  pytest-cov,
++  fetchpatch2,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "plum-dispatch";
-+  version = "2.4.1";
++  pname = "quartodoc";
++  version = "0.7.2";
 +  pyproject = true;
 +
++  # requires when plum-dispatch > 2.00
++  disabled = pythonOlder "3.10";
++
 +  src = fetchFromGitHub {
-+    owner = "beartype";
-+    repo = "plum";
++    owner = "machow";
++    repo = "quartodoc";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-q235pinc9B1YgA2/HUIldEwEO7uIgMg7lcd9Ogfd3LQ=";
++    hash = "sha256-Cmn/eMnirdCT2zRgjzt/t5Cm9BWrbUjKavCj+auMY3w=";
 +  };
 +
++  patches = [
++    # fix: compatibility with griffe 0.39
++    # remove after next release
++    # see https://github.com/machow/quartodoc/commit/7b44cd229cabe90d34acf275e45e08054d0aea67
++    (fetchpatch2 {
++      name = "fix-griffe-0_39.patch";
++      url = "https://github.com/machow/quartodoc/commit/7b44cd229cabe90d34acf275e45e08054d0aea67.patch";
++      hash = "sha256-pxySsGVe9NQZOGX6S2qLZT7QAWkscEfkSMkXfFT6Ygo=";
++    })
++  ];
++
 +  build-system = [
-+    hatch-vcs
-+    hatchling
++    setuptools
++    setuptools-scm
 +  ];
 +
 +  dependencies = [
-+    beartype
-+    rich
++    click
++    griffe
++    importlib-metadata
++    importlib-resources
++    plum-dispatch
++    pydantic
++    pyyaml
++    sphobjinv
++    tabulate
 +    typing-extensions
++    watchdog
 +  ];
 +
 +  nativeCheckInputs = [
-+    sybil
-+    numpy
-+    ipython
 +    pytestCheckHook
-+    pytest-cov
++    syrupy
 +  ];
 +
-+  pythonImportsCheck = [ "plum" ];
++  disabledTests = [
++    # failed when griffe >= 0.45.2
++    # see https://github.com/machow/quartodoc/issues/343
++    "test_func_resolve_alias"
++    "test_preview_warn_alias_no_load"
++  ];
++
++  pythonImportsCheck = [ "quartodoc" ];
 +
 +  meta = {
-+    description = "Multiple dispatch in Python";
-+    homepage = "https://github.com/beartype/plum";
-+    changelog = "https://github.com/beartype/plum/releases/tag/v${version}";
++    description = "Generate API documentation with quarto";
++    homepage = "https://github.com/machow/quartodoc";
 +    license = lib.licenses.mit;
++    mainProgram = "quartodoc";
 +    maintainers = with lib.maintainers; [ moraxyc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78b555c30e98..934469dd136f 100644
+index 934469dd136f..87cac8ce5c30 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10245,6 +10245,8 @@ self: super: with self; {
+@@ -12997,6 +12997,8 @@ self: super: with self; {
  
-   plugwise = callPackage ../development/python-modules/plugwise { };
+   quart = callPackage ../development/python-modules/quart { };
  
-+  plum-dispatch = callPackage ../development/python-modules/plum-dispatch { };
++  quartodoc = callPackage ../development/python-modules/quartodoc { };
 +
-   plum-py = callPackage ../development/python-modules/plum-py { };
+   quart-cors = callPackage ../development/python-modules/quart-cors { };
  
-   plumbum = callPackage ../development/python-modules/plumbum { };
+   quaternion = callPackage ../development/python-modules/quaternion { };

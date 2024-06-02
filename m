@@ -1,31 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protege: init at 5.6.4
-Date: Sun, 02 Jun 2024 11:54:30 +0000
-Message-ID: <316647.rc1623394209@nixpkgs.nixlore.dev>
-In-Reply-To: <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
-References: <316647@nixpkgs.nixlore.dev> <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] jetty: 12.0.8 -> 12.0.9
+Date: Sun, 02 Jun 2024 11:55:10 +0000
+Message-ID: <316650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647#discussion_r1623394209
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316650
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +      icon = pname;
-> +      comment = meta.description;
-> +      categories = [ "Development" ];
-> +      exec = pname;
-> +    })
-> +  ];
-> +
-> +  meta = with lib; {
+Bot-based backport to `release-24.05`, triggered by a label in #310877.
 
-Nested with is bad:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-```suggestion
-  meta = {
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316650
+base-commit: 71f2ba7e9abbba058efe1a264186308ac16a7223

@@ -1,15 +1,15 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccache: update `sha256` to fix hash mismatch
-Date: Sun, 02 Jun 2024 02:05:18 +0000
-Message-ID: <316524.closed.1717293918@nixpkgs.nixlore.dev>
-In-Reply-To: <316524@nixpkgs.nixlore.dev>
-References: <316524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipcat: 0.17.0 -> 0.18.0
+Date: Sun, 02 Jun 2024 02:17:01 +0000
+Message-ID: <316367.c2143669680@nixpkgs.nixlore.dev>
+In-Reply-To: <316367@nixpkgs.nixlore.dev>
+References: <316367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316524
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316367#issuecomment-2143669680
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+clipcat has been updated by https://github.com/NixOS/nixpkgs/pull/316363.

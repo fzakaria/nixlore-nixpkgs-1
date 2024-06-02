@@ -1,67 +1,20 @@
-From: "mimvoid" <mimvoid@proton.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] catppuccin-grub: init at 1.0.0
-Date: Sun, 02 Jun 2024 22:38:17 +0000
-Message-ID: <316752.patch.524cca3578e5@nixpkgs.nixlore.dev>
-In-Reply-To: <316752@nixpkgs.nixlore.dev>
-References: <316752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-24.05] python311Packages.keras: 3.2.1 -> 3.3.3
+Date: Sun, 02 Jun 2024 22:40:01 +0000
+Message-ID: <316753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316752/commits/524cca3578e5b3d9fa3ef7ba80a57eb69e51c8d9
-X-GitHub-Login: mimvoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316753
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maintainers: add mimvoid
+Bot-based backport to `release-24.05`, triggered by a label in #312985.
 
-catppuccin-grub: init at 1.0.0
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-	modified:   pkgs/by-name/ca/catppuccin-grub/package.nix
 ---
- pkgs/by-name/ca/catppuccin-grub/package.nix | 37 +++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ca/catppuccin-grub/package.nix
-
-diff --git a/pkgs/by-name/ca/catppuccin-grub/package.nix b/pkgs/by-name/ca/catppuccin-grub/package.nix
-new file mode 100644
-index 000000000000..7c3a16348e9b
---- /dev/null
-+++ b/pkgs/by-name/ca/catppuccin-grub/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  flavor ? "mocha", # override with your chosen flavor
-+}:
-+let
-+  version = "1.0.0";
-+in
-+stdenvNoCC.mkDerivation {
-+  pname = "catppuccin-grub";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "catppuccin";
-+    repo = "grub";
-+    rev = "v${version}";
-+    hash = "sha256-/bSolCta8GCZ4lP0u5NVqYQ9Y3ZooYCNdTwORNvR7M0=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/
-+    cp -r src/catppuccin-${flavor}-grub-theme/* "$out/"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Soothing pastel theme for GRUB";
-+    homepage = "https://github.com/catppuccin/grub";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [isabelroses mimvoid];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/316753
+base-commit: 4e08cafd686c7b2a191a82e593762c3a095f88eb

@@ -1,18 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccache: update `sha256` to fix hash mismatch
-Date: Sun, 02 Jun 2024 01:51:01 +0000
-Message-ID: <316524.c2143662429@nixpkgs.nixlore.dev>
-In-Reply-To: <316524@nixpkgs.nixlore.dev>
-References: <316524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cpyparsing: 2.4.7.2.3.2 -> 2.4.7.2.3.3
+Date: Sun, 02 Jun 2024 01:52:28 +0000
+Message-ID: <316499.r2092199514@nixpkgs.nixlore.dev>
+In-Reply-To: <316499@nixpkgs.nixlore.dev>
+References: <316499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316524#issuecomment-2143662429
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316499#pullrequestreview-2092199514
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `4.10` release of `ccache` was re-tagged
+Approved.
 
-No, this is due to `git archive` replacing https://github.com/ccache/ccache/blob/v4.10/cmake/CcacheVersion.cmake#L25.
-Fixed by https://github.com/NixOS/nixpkgs/pull/316558.
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

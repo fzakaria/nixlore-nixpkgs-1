@@ -1,15 +1,37 @@
-From: "afermg" <afermg@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] Merge pull request #315123 from NixOS/backport-314738-to-release-24.05
-Date: Sun, 02 Jun 2024 01:28:13 +0000
-Message-ID: <316551.patch.064b8bf531fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] kodi.packages.invidious: add missing infotagger dependency
+Date: Sun, 02 Jun 2024 01:28:14 +0000
+Message-ID: <316551.patch.512a3fd04ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/064b8bf531fbfd5d6a3f46a3b5bcb8e6fd403e45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/512a3fd04ac01d7a64866bfe56931dc16ea4a569
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 064b8bf531fbfd5d6a3f46a3b5bcb8e6fd403e45 is a merge and has no patch of its own.]
+(cherry picked from commit ee947a38e298139386ad6bb86f66d8ba38c93a54)
+---
+ pkgs/applications/video/kodi/addons/invidious/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/kodi/addons/invidious/default.nix b/pkgs/applications/video/kodi/addons/invidious/default.nix
+index 36ae8608837d..b975bf48f9d4 100644
+--- a/pkgs/applications/video/kodi/addons/invidious/default.nix
++++ b/pkgs/applications/video/kodi/addons/invidious/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, rel, buildKodiAddon, fetchzip, addonUpdateScript, requests, inputstream-adaptive, inputstreamhelper }:
++{ lib, rel, buildKodiAddon, fetchzip, addonUpdateScript, infotagger, requests, inputstream-adaptive, inputstreamhelper }:
+ 
+ buildKodiAddon rec {
+   pname = "invidious";
+@@ -11,6 +11,7 @@ buildKodiAddon rec {
+   };
+ 
+   propagatedBuildInputs = [
++    infotagger
+     requests
+     inputstream-adaptive
+     inputstreamhelper

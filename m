@@ -1,26 +1,20 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "BBFifield" <BBFifield@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Sat, 01 Jun 2024 21:51:51 +0000
-Message-ID: <294504.c2143603437@nixpkgs.nixlore.dev>
-In-Reply-To: <294504@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev>
+Subject: Re: applet-window-buttons: update for KDE 6
+Date: Sun, 02 Jun 2024 03:56:19 +0000
+Message-ID: <294478.c2143686544@nixpkgs.nixlore.dev>
+In-Reply-To: <294478@nixpkgs.nixlore.dev>
+References: <294478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2143603437
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294478#issuecomment-2143686544
+X-GitHub-Login: BBFifield
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dbaynard could you give the following a go?
-> 
-> ```
-> caffeinate -i -- time nix build -L 'github:wolfgangwalther/nixpkgs/ld64-postgresql-outputs#postgresql' --keep-going
-> caffeinate -i -- time nix build -L 'github:wolfgangwalther/nixpkgs/ld64-postgresql-outputs#postgresql_jit' --keep-going
-> caffeinate -i -- time nix build -L 'github:wolfgangwalther/nixpkgs/postgresql-outputs#postgresql' --keep-going
-> caffeinate -i -- time nix build -L 'github:wolfgangwalther/nixpkgs/postgresql-outputs#postgresql_jit' --keep-going
-> ```
+> I was able to get it running with:
+>
 
-I might have hit a preexisting issue with `cctools`, and something is causing `llvm` to rebuild, which I was not expecting (I've filled the scrollback so I can't check which is building now). If the builds don't finish soon, it will likely be Monday before I can get back to them.
+> Which can later be included like any other package `(kdePackages.callPackage ./applet-window-buttons.nix { })`. I'm new to nix and not sure if I did everything right (I also had issues using fetchGitHub) but I'll try to upsream this in the coming days.
 
-(The `caffeinate` is there to prevent the system from sleeping; the `time` call is more for my curiousity.)
+Good stuff! I'm also quite new to nix and appreciate the effort you went through to make this module. It works for me with the exception of it always defaulting to "Always Visible" even when "visibility" is set to anything else in Plasma-Manager with overrideConfig enabled. Likely an issue with plasma-manager, but I'm not 100% sure.

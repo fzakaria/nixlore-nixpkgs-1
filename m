@@ -1,19 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sarif-fmt: init at 0.4.2
-Date: Sun, 26 May 2024 01:43:31 +0000
-Message-ID: <266570.c2131919025@nixpkgs.nixlore.dev>
-In-Reply-To: <266570@nixpkgs.nixlore.dev>
-References: <266570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clippy-sarif: init at 0.4.2
+Date: Sun, 02 Jun 2024 17:40:16 +0000
+Message-ID: <266558.rc1623607955@nixpkgs.nixlore.dev>
+In-Reply-To: <266558.patch.16f704595dec@nixpkgs.nixlore.dev>
+References: <266558@nixpkgs.nixlore.dev> <266558.patch.16f704595dec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266570#issuecomment-2131919025
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266558#discussion_r1623607955
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darwin build fails `error[E0463]: can't find crate for `profiler_builtins` 
+> diff --git a/pkgs/by-name/cl/clippy-sarif/package.nix b/pkgs/by-name/cl/clippy-sarif/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "clippy-sarif";
+> +  version = "0.4.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "psastras";
+> +    repo = "sarif-rs";
+> +    rev = "${pname}-v${version}";
 
-https://github.com/NixOS/nixpkgs/blob/c40ee67f05e978a7eaf9c7e24fbca4fdac26f90c/pkgs/development/compilers/rust/rustc.nix#L143
-
-asked in the nix rust matrix room about enabling profiling on darwin
+```suggestion
+    rev = "clippy-sarif-v${version}";
+```

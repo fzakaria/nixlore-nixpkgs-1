@@ -1,15 +1,16 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] centrifugo: 5.3.2 -> 5.4.0
-Date: Sun, 02 Jun 2024 13:11:01 +0000
-Message-ID: <316458.merged.1717333861@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 13:11:27 +0000
+Message-ID: <316458.c2143848616@nixpkgs.nixlore.dev>
 In-Reply-To: <316458@nixpkgs.nixlore.dev>
 References: <316458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316458
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316458#issuecomment-2143848616
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe6c2d5f8a626afe63491d673b15df05ef8113f7.
+Successfully created backport PR for `release-24.05`:
+- #316659

@@ -1,17 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "me00001" <me00001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: make src reproducible
-Date: Sun, 02 Jun 2024 15:16:48 +0000
-Message-ID: <316558.r2092398672@nixpkgs.nixlore.dev>
-In-Reply-To: <316558@nixpkgs.nixlore.dev>
-References: <316558@nixpkgs.nixlore.dev>
+Subject: quickemu 4.9.4 `ERROR! You have insufficient RAM to run windows in a VM`
+Date: Sun, 02 Jun 2024 15:22:00 +0000
+Message-ID: <316689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316558#pullrequestreview-2092398672
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316689
+X-GitHub-Login: me00001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`ERROR! You have insufficient RAM to run windows in a VM`
+Unable to run windows after this update, Using the older version solves the problem.
 
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+_Originally posted by @me00001 in https://github.com/NixOS/nixpkgs/issues/310409#issuecomment-2124147179_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316689

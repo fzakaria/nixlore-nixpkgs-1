@@ -1,27 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdf: init at 0-unstable-2024-05-29
-Date: Sun, 02 Jun 2024 13:48:49 +0000
-Message-ID: <315575.rc1623419139@nixpkgs.nixlore.dev>
-In-Reply-To: <315575.rc1623400390@nixpkgs.nixlore.dev>
-References: <315575@nixpkgs.nixlore.dev> <315575.rc1623400390@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bitwarden-cli (aarch64-darwin)
+Date: Sun, 02 Jun 2024 14:46:29 +0000
+Message-ID: <315667.c2143885921@nixpkgs.nixlore.dev>
+In-Reply-To: <315667@nixpkgs.nixlore.dev>
+References: <315667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315575#discussion_r1623419139
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315667#issuecomment-2143885921
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/td/tdf/package.nix b/pkgs/by-name/td/tdf/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [
-> +    cairo
-> +    glib
-> +    poppler
-> +  ];
-> +
-
-Applied suggestion!
+I tried adding `xcrun` to inputs but then seems to run into https://github.com/NixOS/nixpkgs/issues/261820 when building argon2, which in turn may be fixed by https://github.com/NixOS/nixpkgs/pull/262124.

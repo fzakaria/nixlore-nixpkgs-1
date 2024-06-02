@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions: update the download url
-Date: Sun, 02 Jun 2024 15:46:03 +0000
-Message-ID: <316693.c2143907621@nixpkgs.nixlore.dev>
-In-Reply-To: <316693@nixpkgs.nixlore.dev>
-References: <316693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] microcodeIntel: 20240514 -> 20240531
+Date: Sun, 02 Jun 2024 15:50:07 +0000
+Message-ID: <316681.merged.1717343407@nixpkgs.nixlore.dev>
+In-Reply-To: <316681@nixpkgs.nixlore.dev>
+References: <316681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316693#issuecomment-2143907621
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316681
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://extensions.gnome.org/download-extension/downfall@torculus.github.com.shell-extension.zip?version_tag=52330
-
-Looks like this link redirects to `/api/v1/extensions/downfall@torculus.github.com/versions/37/?format=zip`.
+Merged into release-23.11 as 03fca4cf6dd8838b4cdb8db35766b557e4c0fe00.

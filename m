@@ -1,17 +1,15 @@
-From: "JustinLex" <JustinLex@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lmstudio: build fails with hash-mismatch
-Date: Sun, 02 Jun 2024 12:26:26 +0000
-Message-ID: <315452.c2143828060@nixpkgs.nixlore.dev>
-In-Reply-To: <315452@nixpkgs.nixlore.dev>
-References: <315452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-sdk: Search ONEVPLRT in /run/opengl-driver/lib
+Date: Sun, 02 Jun 2024 14:29:12 +0000
+Message-ID: <315425.merged.1717338552@nixpkgs.nixlore.dev>
+In-Reply-To: <315425@nixpkgs.nixlore.dev>
+References: <315425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315452#issuecomment-2143828060
-X-GitHub-Login: JustinLex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315425
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in #314992. The PR has not reached unstable yet: https://nixpk.gs/pr-tracker.html?pr=314992
-
-See discussion in #310914 on why the hash mismatch happened.
+Merged into master as 5a45b02852d30d8f03208e39a76b906138287bcd.

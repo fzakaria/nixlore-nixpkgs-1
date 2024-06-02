@@ -1,31 +1,30 @@
 From: "Alex" <12470950+alex-nt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] gaphor: 2.8.2 -> 2.26.0 Fix imports
-Date: Sun, 02 Jun 2024 14:59:47 +0000
-Message-ID: <316688.patch.27d7433a0a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] gaphor: 2.8.2 -> 2.26.0 Fix imports
+Date: Sun, 02 Jun 2024 14:59:48 +0000
+Message-ID: <316688.patch.fc48cf73415f@nixpkgs.nixlore.dev>
 In-Reply-To: <316688@nixpkgs.nixlore.dev>
 References: <316688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316688/commits/27d7433a0a0828ee590a0edc86d4e68571e6eef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316688/commits/fc48cf73415f27484c15bb269bf64ad1a65c5696
 X-GitHub-Login: alex-nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/gaphor/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/better-exceptions/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
-index 6e8e07010567..4fd59be7c7db 100644
---- a/pkgs/tools/misc/gaphor/default.nix
-+++ b/pkgs/tools/misc/gaphor/default.nix
-@@ -51,7 +51,7 @@ buildPythonApplication rec {
-     libadwaita
-   ];
+diff --git a/pkgs/development/python-modules/better-exceptions/default.nix b/pkgs/development/python-modules/better-exceptions/default.nix
+index 1f581749b95e..98185b0810e3 100644
+--- a/pkgs/development/python-modules/better-exceptions/default.nix
++++ b/pkgs/development/python-modules/better-exceptions/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+ }:
  
--  build-system = [ python3Packages.poetry-core ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     pycairo
+ buildPythonPackage rec {

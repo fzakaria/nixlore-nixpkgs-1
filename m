@@ -1,57 +1,64 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_065/100]_gnome.gnome-software:_46.1_=E2=86=92_46.2?=
-Date: Sun, 02 Jun 2024 01:28:39 +0000
-Message-ID: <316551.patch.7e3b2c6af2d7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_066/100]_gvfs:_1.54.0_=E2=86=92_1.54.1?=
+Date: Sun, 02 Jun 2024 01:28:40 +0000
+Message-ID: <316551.patch.00e12ebb5ad7@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/7e3b2c6af2d7f623841dc4646f4e24c830834c62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/00e12ebb5ad77b0c4e80967f1877c0c883dfdf23
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-software/-/compare/46.1...46.2
-(cherry picked from commit 15024190f5681e7c9d08d6ddd019dc8e882f07ed)
+https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.54.0...1.54.1
+(cherry picked from commit 1886558b274e70dc1466787439dc3c6d77953481)
 ---
- pkgs/desktops/gnome/core/gnome-software/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/gvfs/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-software/default.nix b/pkgs/desktops/gnome/core/gnome-software/default.nix
-index 43adcd092ffb..bca1ea13b5e3 100644
---- a/pkgs/desktops/gnome/core/gnome-software/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-software/default.nix
-@@ -43,13 +43,13 @@ let
-   withFwupd = stdenv.hostPlatform.isx86;
- in
+diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
+index aba944becf76..6c79fc49c26b 100644
+--- a/pkgs/development/libraries/gvfs/default.nix
++++ b/pkgs/development/libraries/gvfs/default.nix
+@@ -46,13 +46,13 @@
+ , gsettings-desktop-schemas
+ }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-software";
--  version = "46.1";
-+  version = "46.2";
+   pname = "gvfs";
+-  version = "1.54.0";
++  version = "1.54.1";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gnome-software/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-tu63iRAN6UtQ6+Lnfxaya+TC2xVImQXxmNBgxCXhkHY=";
-+    url = "mirror://gnome/sources/gnome-software/${lib.versions.major finalAttrs.version}/gnome-software-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-5wDLood2T14iVVFOMS4WBVD9v3pdP+FjWLtve2cyuXQ=";
+-    url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor version}/gvfs-${version}.tar.xz";
+-    hash = "sha256-9T2B34bC6GzdJRgsLYpmmiI3HoNiPe0bnVQW3Pxt42Y=";
++    url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
++    hash = "sha256-rEo7zLf+FQIVjvD95cl5q0RxJVfQKKjk8wop8PvZ0Z8=";
    };
  
    patches = [
-@@ -110,7 +110,7 @@ stdenv.mkDerivation rec {
+@@ -138,13 +138,13 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   doCheck = false; # fails with "ModuleNotFoundError: No module named 'gi'"
+-  doInstallCheck = doCheck;
++  doInstallCheck = finalAttrs.doCheck;
+ 
+   separateDebugInfo = true;
  
    passthru = {
      updateScript = gnome.updateScript {
 -      packageName = pname;
-+      packageName = "gnome-software";
-       attrPath = "gnome.gnome-software";
++      packageName = "gvfs";
+       versionPolicy = "odd-unstable";
      };
    };
-@@ -123,4 +123,4 @@ stdenv.mkDerivation rec {
+@@ -155,4 +155,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
      maintainers = teams.gnome.members;
-     platforms = platforms.linux;
    };
 -}
 +})

@@ -1,19 +1,26 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Refactor texinfo and update 7.0.3 -> 7.1
-Date: Sun, 02 Jun 2024 17:06:50 +0000
-Message-ID: <289690.rc1623568508@nixpkgs.nixlore.dev>
-In-Reply-To: <289690.rc1623434161@nixpkgs.nixlore.dev>
-References: <289690@nixpkgs.nixlore.dev> <289690.rc1623434161@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 17:09:27 +0000
+Message-ID: <289690.rc1623569633@nixpkgs.nixlore.dev>
+In-Reply-To: <289690.rc1623427698@nixpkgs.nixlore.dev>
+References: <289690@nixpkgs.nixlore.dev> <289690.rc1623427698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690#discussion_r1623568508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289690#discussion_r1623569633
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/texinfo/make-texinfo.nix b/pkgs/development/tools/misc/texinfo/make-texinfo.nix
-> @@ -0,0 +1,132 @@
-> +{
+> diff --git a/pkgs/development/tools/misc/texinfo/4.13a.nix b/pkgs/development/tools/misc/texinfo/4.13a.nix
+> @@ -12,12 +19,14 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ ncurses ];
+>    nativeBuildInputs = [ xz ];
+>  
+> -  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isClang [
+> -    "-Wno-error=implicit-function-declaration"
+> -  ]);
+> +  env.NIX_CFLAGS_COMPILE = toString (
+> +    lib.optionals stdenv.cc.isClang [ "-Wno-error=implicit-function-declaration" ]
 
-[Previously @AndersonTorres requested](https://github.com/NixOS/nixpkgs/pull/289690#discussion_r1494454951) `common.nix` to be renamed to `make-texinfo.nix`. Is there some formalised guidance, e.g. in a README, on this?
+I ran the files through [`nixfmt`](https://github.com/NixOS/nixfmt); a separate commit might have been a better choice…

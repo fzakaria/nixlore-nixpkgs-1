@@ -1,32 +1,56 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] texlivePackages: fix symlimk creation condition
-Date: Sun, 02 Jun 2024 23:41:27 +0000
-Message-ID: <316763.patch.e57c669d9d15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] iwona: fix build failure caused by src being a symlink
+Date: Sun, 02 Jun 2024 23:41:28 +0000
+Message-ID: <316763.patch.8d5563ec253a@nixpkgs.nixlore.dev>
 In-Reply-To: <316763@nixpkgs.nixlore.dev>
 References: <316763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316763/commits/e57c669d9d15cdac54df3d7f386f6cb5237c4c24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316763/commits/8d5563ec253a5efe68246f4fe20c0cbe9d5c3c1b
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use -n to check that string is not empty, -z checks the opposite.
 ---
- pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/languages-frameworks/texlive.section.md | 3 ++-
+ pkgs/data/fonts/iwona/default.nix           | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-index e289f9171c15..1356fc325047 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-@@ -233,7 +233,7 @@ let
-     # if the container is missing (that is, outputs == [ ]), create a file, to prevent passing the package to .withPackages
-     ''
-       for outputName in ''${!outputs[@]} ; do
--        if [[ -z ''${outputDrvs[$outputName]} ]] ; then
-+        if [[ -n ''${outputDrvs[$outputName]} ]] ; then
-           ln -s "''${outputDrvs[$outputName]}" "''${outputs[$outputName]}"
-         else
-           touch "''${outputs[$outputName]}"
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+index b6fb1099a4a4..05ef288141c3 100644
+--- a/doc/languages-frameworks/texlive.section.md
++++ b/doc/languages-frameworks/texlive.section.md
+@@ -83,12 +83,13 @@ Release 23.11 ships with a new interface that will eventually replace `texlive.c
+   ```nix
+   stdenvNoCC.mkDerivation rec {
+     src = texlive.pkgs.iwona;
++    dontUnpack = true;
+ 
+     inherit (src) pname version;
+ 
+     installPhase = ''
+       runHook preInstall
+-      install -Dm644 fonts/opentype/nowacki/iwona/*.otf -t $out/share/fonts/opentype
++      install -Dm644 $src/fonts/opentype/nowacki/iwona/*.otf -t $out/share/fonts/opentype
+       runHook postInstall
+     '';
+   }
+diff --git a/pkgs/data/fonts/iwona/default.nix b/pkgs/data/fonts/iwona/default.nix
+index df5569f53797..3344511a65a1 100644
+--- a/pkgs/data/fonts/iwona/default.nix
++++ b/pkgs/data/fonts/iwona/default.nix
+@@ -4,11 +4,12 @@ stdenvNoCC.mkDerivation rec {
+   inherit (src) pname version;
+ 
+   src = texlive.pkgs.iwona;
++  dontUnpack = true;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm644 fonts/opentype/nowacki/iwona/*.otf -t $out/share/fonts/opentype
++    install -Dm644 $src/fonts/opentype/nowacki/iwona/*.otf -t $out/share/fonts/opentype
+ 
+     runHook postInstall
+   '';

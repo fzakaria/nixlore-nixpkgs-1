@@ -1,19 +1,22 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irust: init at 1.71.23
-Date: Sun, 02 Jun 2024 18:06:35 +0000
-Message-ID: <316607.c2143972969@nixpkgs.nixlore.dev>
-In-Reply-To: <316607@nixpkgs.nixlore.dev>
-References: <316607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin4: 8.6 -> 8.7
+Date: Sun, 02 Jun 2024 18:09:45 +0000
+Message-ID: <316710.c2143974177@nixpkgs.nixlore.dev>
+In-Reply-To: <316710@nixpkgs.nixlore.dev>
+References: <316710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316607#issuecomment-2143972969
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316710#issuecomment-2143974177
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 316710` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  4 packages built:
 
-- irust
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist

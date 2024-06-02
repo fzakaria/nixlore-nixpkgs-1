@@ -1,15 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Golo300" <Golo300@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isl: add isl_0_23
-Date: Sun, 02 Jun 2024 22:53:11 +0000
-Message-ID: <316401.c2144047190@nixpkgs.nixlore.dev>
-In-Reply-To: <316401@nixpkgs.nixlore.dev>
-References: <316401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash: init at 0.25.1
+Date: Sun, 02 Jun 2024 22:55:19 +0000
+Message-ID: <316452.rc1623666616@nixpkgs.nixlore.dev>
+In-Reply-To: <316452.rc1623640111@nixpkgs.nixlore.dev>
+References: <316452@nixpkgs.nixlore.dev> <316452.rc1623640111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316401#issuecomment-2144047190
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316452#discussion_r1623666616
+X-GitHub-Login: Golo300
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that RFC 140 created that conundrum of forcing everyone to put things at pkgs/by-name, I suggest you to look at nv-codec-headers in order to work around this issue.
+> diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, stdenv, fetchurl, }:
+> +
+> +stdenv.mkDerivation rec {
+
+Thanks for the input. The sources helped a lot. I adapted everything according to the given example.

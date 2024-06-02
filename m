@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/{hyprland, wayland-common}: disable wlr portal for hyprland, enable xdg autostart for all wayland compositors
-Date: Sun, 02 Jun 2024 16:21:50 +0000
-Message-ID: <315827.rc1623523527@nixpkgs.nixlore.dev>
-In-Reply-To: <315827.patch.de7771888702@nixpkgs.nixlore.dev>
-References: <315827@nixpkgs.nixlore.dev> <315827.patch.de7771888702@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 16:26:39 +0000
+Message-ID: <315827.rc1623524427@nixpkgs.nixlore.dev>
+In-Reply-To: <315827.rc1623523527@nixpkgs.nixlore.dev>
+References: <315827@nixpkgs.nixlore.dev> <315827.rc1623523527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#discussion_r1623523527
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#discussion_r1623524427
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  xwayland ? true,
 > +  wlr-portal ? true,
 
-Shouldn't those be prefixed with enable?
+Sure.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dorion: 4.2.1 -> 4.3.0
-Date: Sun, 02 Jun 2024 16:21:33 +0000
-Message-ID: <313393.merged.1717345293@nixpkgs.nixlore.dev>
-In-Reply-To: <313393@nixpkgs.nixlore.dev>
-References: <313393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.weasyprint: 61.2 -> 62.1, tinycss2: 1.2.1 -> 1.3.0, pydyf: 0.9.0 -> 0.10.0
+Date: Sun, 02 Jun 2024 16:50:51 +0000
+Message-ID: <313362.merged.1717347051@nixpkgs.nixlore.dev>
+In-Reply-To: <313362@nixpkgs.nixlore.dev>
+References: <313362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313393
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313362
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c3811d6848d070b97a1c6c96e5a61359a677c06.
+Merged into staging as 814ce46d94d7bb171ec171539521767971dbb0ea.

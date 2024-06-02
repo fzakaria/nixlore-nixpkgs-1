@@ -1,39 +1,42 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] alertmanager: Added nixosTests to passthru.tests
-Date: Sun, 02 Jun 2024 20:03:59 +0000
-Message-ID: <316727.patch.0cb65f8e4832@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] pushgateway: Added nixosTests to passthru.tests
+Date: Sun, 02 Jun 2024 20:04:00 +0000
+Message-ID: <316727.patch.5adadf25c6eb@nixpkgs.nixlore.dev>
 In-Reply-To: <316727@nixpkgs.nixlore.dev>
 References: <316727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316727/commits/0cb65f8e4832c4559b661c4de0ff6c1ec5dcd336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316727/commits/5adadf25c6eba445401bd2a270a74a9c3bac73c2
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/alertmanager.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/monitoring/prometheus/pushgateway.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/alertmanager.nix b/pkgs/servers/monitoring/prometheus/alertmanager.nix
-index ba1c35ee294d..1db975f591d9 100644
---- a/pkgs/servers/monitoring/prometheus/alertmanager.nix
-+++ b/pkgs/servers/monitoring/prometheus/alertmanager.nix
-@@ -3,6 +3,7 @@
- , buildGoModule
- , fetchFromGitHub
- , installShellFiles
-+, nixosTests
- }:
+diff --git a/pkgs/servers/monitoring/prometheus/pushgateway.nix b/pkgs/servers/monitoring/prometheus/pushgateway.nix
+index 9fbdd6c0a94d..b87ac4e01d08 100644
+--- a/pkgs/servers/monitoring/prometheus/pushgateway.nix
++++ b/pkgs/servers/monitoring/prometheus/pushgateway.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub, testers, prometheus-pushgateway }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests, testers, prometheus-pushgateway }:
  
  buildGoModule rec {
-@@ -39,6 +40,8 @@ buildGoModule rec {
-     installShellCompletion amtool.zsh
-   '';
+   pname = "pushgateway";
+@@ -23,8 +23,11 @@ buildGoModule rec {
+     "-X github.com/prometheus/common/version.BuildDate=19700101-00:00:00"
+   ];
  
-+  passthru.tests = { inherit (nixosTests.prometheus) alertmanager; };
-+
+-  passthru.tests.version = testers.testVersion {
+-    package = prometheus-pushgateway;
++  passthru.tests = {
++    inherit (nixosTests.prometheus) pushgateway;
++    version = testers.testVersion {
++      package = prometheus-pushgateway;
++    };
+   };
+ 
    meta = with lib; {
-     description = "Alert dispatcher for the Prometheus monitoring system";
-     homepage = "https://github.com/prometheus/alertmanager";

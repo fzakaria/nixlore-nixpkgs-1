@@ -1,40 +1,34 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] testers.lycheeLinkCheck: Clarify test data
-Date: Sun, 02 Jun 2024 01:27:39 +0000
-Message-ID: <316551.patch.6a668b71eec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] Revert "[Backport release-24.05] boehmgc: disable tests on aarch64-linux"
+Date: Sun, 02 Jun 2024 01:27:40 +0000
+Message-ID: <316551.patch.0b5ea0780155@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/6a668b71eec7d2f2dce76975fa316ea81de3b88c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/0b5ea0780155885f858afe3a265c5ab923dc3121
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5acbed79ee55233dfb4e803473783a85bdbb5666)
 ---
- pkgs/tools/networking/lychee/tests/fail.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bo/boehmgc/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/lychee/tests/fail.nix b/pkgs/tools/networking/lychee/tests/fail.nix
-index cd98dd383146..5a83814d3c44 100644
---- a/pkgs/tools/networking/lychee/tests/fail.nix
-+++ b/pkgs/tools/networking/lychee/tests/fail.nix
-@@ -3,7 +3,7 @@ let
-   sitePkg = runCommand "site" { } ''
-     dist=$out/dist
-     mkdir -p $dist
--    echo "<html><body><a href=\"https://example.com/foo.html#butwhere\">foo</a></body></html>" > $dist/index.html
-+    echo "<html><body><a href=\"https://example.com/foo.html#foos-missing-anchor\">foo</a></body></html>" > $dist/index.html
-     echo "<html><body><a href=\".\">index</a></body></html>" > $dist/foo.html
-   '';
+diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
+index 03192ad284f5..213d0ec9e3e3 100644
+--- a/pkgs/by-name/bo/boehmgc/package.nix
++++ b/pkgs/by-name/bo/boehmgc/package.nix
+@@ -50,9 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+       "CFLAGS_EXTRA=-DNO_SOFT_VDB"
+     ];
  
-@@ -16,6 +16,6 @@ let
+-  # `gctest` fails under x86_64 emulation on aarch64-darwin
+-  # and also on aarch64-linux (qemu-user)
+-  doCheck = !((stdenv.isDarwin && stdenv.isx86_64) || (stdenv.isLinux && stdenv.isAarch64));
++  # `gctest` fails under emulation on aarch64-darwin
++  doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
  
- in
-   runCommand "link-check-fail" { inherit failure; } ''
--    grep -F butwhere $failure/testBuildFailure.log >/dev/null
-+    grep -F foos-missing-anchor $failure/testBuildFailure.log >/dev/null
-     touch $out
-   ''
+   enableParallelBuilding = true;
+ 

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd: 3.5.13 -> 3.5.14
-Date: Sun, 02 Jun 2024 12:10:20 +0000
-Message-ID: <316513.merged.1717330220@nixpkgs.nixlore.dev>
-In-Reply-To: <316513@nixpkgs.nixlore.dev>
-References: <316513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-fame: 2.5.2 -> 3.1.1
+Date: Sun, 02 Jun 2024 12:12:50 +0000
+Message-ID: <316543.c2143823771@nixpkgs.nixlore.dev>
+In-Reply-To: <316543@nixpkgs.nixlore.dev>
+References: <316543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316513
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316543#issuecomment-2143823771
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92fab68fd33c194207bbda8a3465790d36ea8650.
+I think this may need to be reversed. Something about the active support gem seems to be broken.

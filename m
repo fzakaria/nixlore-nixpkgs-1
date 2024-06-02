@@ -1,21 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome-keyring: rewrite module and fix unlocking on GDM session login
-Date: Sun, 02 Jun 2024 15:59:23 +0000
-Message-ID: <315874.c2143911827@nixpkgs.nixlore.dev>
-In-Reply-To: <315874@nixpkgs.nixlore.dev>
-References: <315874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-menu: adopt, 0.4.1 -> 0.4.3
+Date: Sun, 02 Jun 2024 16:20:56 +0000
+Message-ID: <315811.rc1623523419@nixpkgs.nixlore.dev>
+In-Reply-To: <315811.patch.ffac7a885210@nixpkgs.nixlore.dev>
+References: <315811@nixpkgs.nixlore.dev> <315811.patch.ffac7a885210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315874#issuecomment-2143911827
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315811#discussion_r1623523419
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wanted to look deeper into PAM this weekend but stuff got in the way. Finding someone who understands PAM and/or GDM for review would make this faster.
+> diff --git a/pkgs/applications/misc/bitwarden-menu/default.nix b/pkgs/applications/misc/bitwarden-menu/default.nix
+> @@ -1,23 +1,30 @@
+> [...]
+>  }:
+>  
+>  buildPythonApplication rec {
+>    pname = "bitwarden-menu";
+> -  version = "0.4.1";
+> -  format = "setuptools";
+> +  version = "0.4.3";
+> +  format = "pyproject";
 
-Sure but I am not sure who to tag, but probably @nbraud and @LeSuisse who were involved with the last PR to `nixos/pam` (#277626),
-
-> Probably would want to run it in unstable for a bit to catch possible issues.
-
-Sure.
+This should be pyproject = true

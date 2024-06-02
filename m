@@ -1,12 +1,12 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/{hyprland, wayland-common}: disable wlr portal for hyprland, enable xdg autostart for all wayland compositors
-Date: Sun, 02 Jun 2024 16:26:39 +0000
-Message-ID: <315827.rc1623524427@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 16:35:44 +0000
+Message-ID: <315827.rc1623535140@nixpkgs.nixlore.dev>
 In-Reply-To: <315827.rc1623523527@nixpkgs.nixlore.dev>
 References: <315827@nixpkgs.nixlore.dev> <315827.rc1623523527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#discussion_r1623524427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#discussion_r1623535140
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  xwayland ? true,
 > +  wlr-portal ? true,
 
-Sure.
+Done in https://github.com/NixOS/nixpkgs/pull/315827/commits/c6c6cc952561936e4abb618ef35302c0bf1c96ad

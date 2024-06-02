@@ -1,57 +1,143 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] release: disallow aliases
-Date: Sun, 02 Jun 2024 14:44:44 +0000
-Message-ID: <316680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] release: disallow aliases
+Date: Sun, 02 Jun 2024 14:44:45 +0000
+Message-ID: <316680.patch.1c87deda6286@nixpkgs.nixlore.dev>
+In-Reply-To: <316680@nixpkgs.nixlore.dev>
+References: <316680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316680/commits/1c87deda6286628e3cb2585a2cc717b2874e8e6d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Having multiple attributes point to the same derivation makes debugging
+harder because you often cannot just grep the canonical attribute name.
+It is even annoying when multiple aliases are chained.
 
-Having multiple attributes point to the same derivation [makes debugging harder](https://discourse.nixos.org/t/rant-finding-errors-in-module-configs-after-incompatible-upgrades-is-dreadful/46375/3) because you often cannot just grep the canonical attribute name. It is even annoying when multiple aliases are chained.
-
-Having Hydra build aliases is [recognized as redundant](https://github.com/NixOS/nixpkgs/commit/2d0a7c4eeecd22f26eb37f6077a0397c32250375) so let’s do the same with their evaluation.
+Having Hydra build aliases is recognized as redundant
+https://github.com/NixOS/nixpkgs/commit/2d0a7c4eeecd22f26eb37f6077a0397c32250375
+so let’s do the same with their evaluation.
 
 This commit will make Hydra ignore aliases when evaluating.
 
-A nice benefit of this is that it will allow us to warn users when an attribute is renamed, to assist them with early migration. Since tracing messages during evaluation are not allowed because of Hydra, we can currently only choose between having a silent alias and throwing.
+A nice benefit of this is that it will allow us to warn users when
+an attribute is renamed, to assist them with early migration. Since
+tracing messages during evaluation are not allowed because of Hydra,
+we can currently only choose between having a silent alias and throwing.
 
-This was last attempted in 2018 but ended up being [reverted](https://github.com/NixOS/nixpkgs/commit/8c025c67d5a151055ef63d2b0d94921604ff0f62) because of widespread use of aliases that was not caught by CI. CI has since been [improved](https://github.com/NixOS/ofborg/pull/645).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was last attempted in 2018 but ended up being reverted
+because of widespread use of aliases that was not caught by CI:
+https://github.com/NixOS/nixpkgs/commit/8c025c67d5a151055ef63d2b0d94921604ff0f62
+CI has since been improved:
+https://github.com/NixOS/ofborg/commit/cda5aa2ac77a70bb5660d8d5614a640aacbe7523
 ---
+ pkgs/top-level/release-cross.nix  | 8 +++++++-
+ pkgs/top-level/release-cuda.nix   | 8 +++++++-
+ pkgs/top-level/release-lib.nix    | 8 +++++++-
+ pkgs/top-level/release-python.nix | 1 +
+ pkgs/top-level/release-small.nix  | 8 +++++++-
+ pkgs/top-level/release.nix        | 1 +
+ 6 files changed, 30 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316680
-base-commit: 8af79605bd1f63aa888af8652a4a0e6b2b3118d2
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index d6896155c920..14188429e850 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -17,7 +17,13 @@
+ , # Strip most of attributes when evaluating to spare memory usage
+   scrubJobs ? true
+ , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+-  nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
++  nixpkgsArgs ? {
++    config = {
++      allowAliases = false;
++      allowUnfree = false;
++      inHydra = true;
++    };
++  }
+ }:
+ 
+ let
+diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+index f9577b9b72c7..e9a014f08b39 100644
+--- a/pkgs/top-level/release-cuda.nix
++++ b/pkgs/top-level/release-cuda.nix
+@@ -15,7 +15,13 @@
+     "x86_64-linux"
+   ]
+ , # Attributes passed to nixpkgs.
+-  nixpkgsArgs ? { config = { allowUnfree = true; inHydra = true; }; }
++  nixpkgsArgs ? {
++    config = {
++      allowAliases = false;
++      allowUnfree = true;
++      inHydra = true;
++    };
++  }
+ }:
+ 
+ let
+diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+index 9f2886895689..fb70fe7788a5 100644
+--- a/pkgs/top-level/release-lib.nix
++++ b/pkgs/top-level/release-lib.nix
+@@ -2,7 +2,13 @@
+ , packageSet ? (import ../..)
+ , scrubJobs ? true
+ , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+-  nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
++  nixpkgsArgs ? {
++    config = {
++      allowAliases = false;
++      allowUnfree = false;
++      inHydra = true;
++    };
++  }
+ }:
+ 
+ let
+diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
+index 81ea4d3403a7..38f30693fe49 100644
+--- a/pkgs/top-level/release-python.nix
++++ b/pkgs/top-level/release-python.nix
+@@ -10,6 +10,7 @@
+   ]
+ , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+   nixpkgsArgs ? { config = {
++    allowAliases = false;
+     allowUnfree = false;
+     inHydra = true;
+     permittedInsecurePackages = [
+diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+index 0212464acb62..f414c4441fb1 100644
+--- a/pkgs/top-level/release-small.nix
++++ b/pkgs/top-level/release-small.nix
+@@ -4,7 +4,13 @@
+ { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; }
+ , supportedSystems ? [ "x86_64-linux" "x86_64-darwin" ]
+ , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+-  nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
++  nixpkgsArgs ? {
++    config = {
++      allowAliases = false;
++      allowUnfree = false;
++      inHydra = true;
++    };
++  }
+ }:
+ 
+ let
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index d11d1d1dbd43..5aa058c8d1f3 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -26,6 +26,7 @@
+ , scrubJobs ? true
+   # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+ , nixpkgsArgs ? { config = {
++    allowAliases = false;
+     allowUnfree = false;
+     inHydra = true;
+     permittedInsecurePackages = [

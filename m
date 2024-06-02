@@ -1,201 +1,49 @@
-From: "Tomas Antonio Lopez" <entropy.overseer@entropic.network>
+From: "jaki161" <jaki161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protege: init at 5.6.4
-Date: Sun, 02 Jun 2024 11:35:46 +0000
-Message-ID: <316647.patch.d5e6d0c0fb7f@nixpkgs.nixlore.dev>
-In-Reply-To: <316647@nixpkgs.nixlore.dev>
-References: <316647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/invidious-router: remove redundant "Enables" in description
+Date: Sun, 02 Jun 2024 11:36:27 +0000
+Message-ID: <316648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316647/commits/d5e6d0c0fb7fe765b7727fda23ca6f65e8003cb7
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316648
+X-GitHub-Login: jaki161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pr/protege/enforce-plugin-versions.patch  | 43 +++++++++
- pkgs/by-name/pr/protege/package.nix           | 93 +++++++++++++++++++
- .../protege/platform-independent-only.patch   | 24 +++++
- 3 files changed, 160 insertions(+)
- create mode 100644 pkgs/by-name/pr/protege/enforce-plugin-versions.patch
- create mode 100644 pkgs/by-name/pr/protege/package.nix
- create mode 100644 pkgs/by-name/pr/protege/platform-independent-only.patch
+## Description of changes
 
-diff --git a/pkgs/by-name/pr/protege/enforce-plugin-versions.patch b/pkgs/by-name/pr/protege/enforce-plugin-versions.patch
-new file mode 100644
-index 000000000000..1df4594f2c99
---- /dev/null
-+++ b/pkgs/by-name/pr/protege/enforce-plugin-versions.patch
-@@ -0,0 +1,43 @@
-+diff --git a/pom.xml b/pom.xml
-+index 839bed04..4cb5f392 100644
-+--- a/pom.xml
-++++ b/pom.xml
-+@@ -358,6 +358,30 @@
-+ 						<release>11</release>
-+ 					</configuration>
-+ 				</plugin>
-++
-++                                <plugin>
-++					<groupId>org.apache.maven.plugins</groupId>
-++					<artifactId>maven-install-plugin</artifactId>
-++					<version>3.1.1</version>
-++                                </plugin>
-++
-++                                <plugin>
-++					<groupId>org.apache.maven.plugins</groupId>
-++					<artifactId>maven-site-plugin</artifactId>
-++					<version>3.12.1</version>
-++                                </plugin>
-++
-++                                <plugin>
-++					<groupId>org.apache.maven.plugins</groupId>
-++					<artifactId>maven-deploy-plugin</artifactId>
-++					<version>3.1.1</version>
-++                                </plugin>
-++
-++                                <plugin>
-++					<groupId>org.apache.maven.plugins</groupId>
-++					<artifactId>maven-jar-plugin</artifactId>
-++					<version>3.3.0</version>
-++                                </plugin>
-+ 							
-+ 				<plugin>
-+ 					<groupId>org.apache.maven.plugins</groupId>
-+@@ -476,6 +494,7 @@
-+ 								<requireMavenVersion>
-+ 									<version>3.6.3</version>
-+ 								</requireMavenVersion>
-++                                                                <requirePluginVersions/>
-+ 							</rules>
-+ 						</configuration>
-+ 					</execution>
-diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
-new file mode 100644
-index 000000000000..f6d22a08e2f5
---- /dev/null
-+++ b/pkgs/by-name/pr/protege/package.nix
-@@ -0,0 +1,93 @@
-+{ lib
-+, fetchFromGitHub
-+, copyDesktopItems
-+, iconConvTools
-+, makeDesktopItem
-+, makeWrapper
-+, jdk11
-+, maven
-+}:
-+
-+let
-+  mvn = maven.override { jdk = jdk11; };
-+in
-+mvn.buildMavenPackage rec {
-+  pname = "protege";
-+  version = "5.6.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "protegeproject";
-+    repo = "protege";
-+    rev = version;
-+    hash = "sha256-Q3MHa7nCeF31n7JPltcemFBc/sJwGA9Ev0ymjQhY/U0=";
-+  };
-+
-+  mvnHash = "sha256-kemP2gDv1CYuaoK0fwzBxdLTusarPasf2jCDQj/HPYE=";
-+
-+  patches = [
-+    # Pin built-in Maven plugins to avoid checksum variations on Maven updates
-+    ./enforce-plugin-versions.patch
-+    # Avoid building platform-dependent builds which embed their own JREs
-+    ./platform-independent-only.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    iconConvTools
-+    jdk11
-+    makeWrapper
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/protege
-+
-+    # Copy the application directory whole into the output, as it is used by the
-+    # launcher script as a reference point to look for default configuration
-+    mv protege-desktop/target/protege-${version}-platform-independent/Protege-${version} $out/Protege
-+
-+    # Place a wrapper for the launcher script into a default /bin location
-+    makeWrapper $out/Protege/run.sh $out/bin/protege \
-+      --set JAVA_HOME ${jdk11.home}
-+
-+    # Link all jars from within the standard /share/protege directory
-+    ln -s -t $out/share/protege $out/Protege/bundles/*
-+
-+    # Generate and copy icons to where they can be found
-+    icoFileToHiColorTheme $out/Protege/app/Protege.ico protege $out
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      desktopName = "Protege Desktop";
-+      genericName = "Ontology Editor";
-+      icon = "protege";
-+      comment = meta.description;
-+      categories = [ "Development" ];
-+      exec = "protege";
-+    })
-+  ];
-+
-+  meta = {
-+    homepage = "https://protege.stanford.edu/";
-+    downloadPage = "https://protege.stanford.edu/software.php#desktop-protege";
-+    description = "A free and open-source OWL 2 ontology editor";
-+    longDescription = ''
-+      Protégé Desktop is a feature rich ontology editing environment with full
-+      support for the OWL 2 Web Ontology Language, and direct in-memory
-+      connections to description logic reasoners.
-+    '';
-+    maintainers = with lib.maintainers; [ nessdoor ];
-+    license = with lib.licenses; [ bsd2 ];
-+    # TODO Protege is able to run on Darwin as well, but I (@nessdoor) had no
-+    #      way of testing it nor any experience in packaging Darwin apps, so I
-+    #      will leave the task to someone who has the right tools and knowledge.
-+    platforms = lib.platforms.unix;
-+    mainProgram = "protege";
-+    sourceProvenance = with lib.sourceTypes; [ fromSource binaryBytecode ];
-+  };
-+}
-diff --git a/pkgs/by-name/pr/protege/platform-independent-only.patch b/pkgs/by-name/pr/protege/platform-independent-only.patch
-new file mode 100644
-index 000000000000..d0f489372f2e
---- /dev/null
-+++ b/pkgs/by-name/pr/protege/platform-independent-only.patch
-@@ -0,0 +1,24 @@
-+diff --git a/protege-desktop/pom.xml b/protege-desktop/pom.xml
-+index 2f599708..60059308 100644
-+--- a/protege-desktop/pom.xml
-++++ b/protege-desktop/pom.xml
-+@@ -110,9 +110,6 @@
-+ 							</archiverConfig>
-+ 							<descriptors>
-+ 								<descriptor>src/main/assembly/protege-platform-independent.xml</descriptor>
-+-								<descriptor>src/main/assembly/protege-os-x.xml</descriptor>
-+-								<descriptor>src/main/assembly/protege-win.xml</descriptor>
-+-								<descriptor>src/main/assembly/protege-linux.xml</descriptor>
-+ 							</descriptors>
-+ 						</configuration>
-+ 					</execution>
-+@@ -165,9 +162,6 @@
-+ 									</archiverConfig>
-+ 									<descriptors>
-+ 										<descriptor>src/main/assembly/protege-platform-independent.xml</descriptor>
-+-										<descriptor>src/main/assembly/protege-os-x.xml</descriptor>
-+-										<descriptor>src/main/assembly/protege-win.xml</descriptor>
-+-										<descriptor>src/main/assembly/protege-linux.xml</descriptor>
-+ 									</descriptors>
-+ 								</configuration>
-+ 							</execution>
+The previous description was "Enables the invidious-router service." which renders to "Whether to enable Enables the invidious-router service.". I removed "Enables".
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316648
+base-commit: e12faccb31133c5ada96a5e38977ed5e0e20740e

@@ -1,44 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash: init at 0.25.1
-Date: Sun, 02 Jun 2024 19:34:43 +0000
-Message-ID: <316452.rc1623640111@nixpkgs.nixlore.dev>
-In-Reply-To: <316452.patch.cc5a80f5cddf@nixpkgs.nixlore.dev>
-References: <316452@nixpkgs.nixlore.dev> <316452.patch.cc5a80f5cddf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] session-desktop: file desktop exec path
+Date: Sun, 02 Jun 2024 19:34:46 +0000
+Message-ID: <316498.rc1623640113@nixpkgs.nixlore.dev>
+In-Reply-To: <316498.rc1623639840@nixpkgs.nixlore.dev>
+References: <316498@nixpkgs.nixlore.dev> <316498.rc1623639840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316452#discussion_r1623640111
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316498#discussion_r1623640113
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
-> @@ -0,0 +1,30 @@
-> +{ lib, stdenv, fetchurl, }:
-> +
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
+> @@ -33,7 +33,7 @@ stdenvNoCC.mkDerivation {
+>        name = "Session";
+>        desktopName = "Session";
+>        comment = "Onion routing based messenger";
+> -      exec = "${appimage}/bin/session-desktop-${version}";
+> +      exec = "session-desktop";
 
-I think we should use the `finalAttrs` pattern here.
-
-The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
-
-Why is this pattern preferred to `rec` ?
-
-Let's take this simple code example:
-
-```nix
-mkDerivation rec {
-   foo = 1;
-   bar = foo + 1;
-}
-```
-
-and then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
-
-Let me share a couple of useful links regarding the `finalAttrs` pattern:
-
-1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
-2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-3. Recent example of implementation: https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe
-
-Feel free to reach out if you need some assistance.
+I requested this change above

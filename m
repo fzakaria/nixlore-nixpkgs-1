@@ -1,30 +1,41 @@
 From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cudaPackages: fix an alias typo
-Date: Sun, 02 Jun 2024 04:01:53 +0000
-Message-ID: <316594.patch.9981e5be6064@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cudaPackages: fix an annoying warning caused by alias
+Date: Sun, 02 Jun 2024 04:01:54 +0000
+Message-ID: <316594.patch.ae5074ef871e@nixpkgs.nixlore.dev>
 In-Reply-To: <316594@nixpkgs.nixlore.dev>
 References: <316594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316594/commits/9981e5be60640ede89f7a0999f6d59b5eacc8809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316594/commits/ae5074ef871e2c249b2421272d7959d59c8a5e6d
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/cuda-modules/cuda/extension.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
-index 36dd07d773bd..7f28f2c76d47 100644
---- a/pkgs/development/cuda-modules/aliases.nix
-+++ b/pkgs/development/cuda-modules/aliases.nix
-@@ -13,6 +13,6 @@ in
-     mkRenamed "autoAddDriverRunpath" "pkgs.autoAddDriverRunpath"
-       final.pkgs.autoAddDriverRunpath; # Added 2024-03-30
-   autoAddOpenGLRunpathHook =
--    mkRenamed "autoAddOpenGLRunpathHook" "pkgs.autoAddDriverRunpath"
-+    mkRenamed "autoAddOpenGLRunpathHook" "pkgs.autoAddDriverRunpathHook"
-       final.pkgs.autoAddDriverRunpath; # Added 2024-03-30
- }
+diff --git a/pkgs/development/cuda-modules/cuda/extension.nix b/pkgs/development/cuda-modules/cuda/extension.nix
+index 5b87a3df0959..f39171e88874 100644
+--- a/pkgs/development/cuda-modules/cuda/extension.nix
++++ b/pkgs/development/cuda-modules/cuda/extension.nix
+@@ -53,6 +53,10 @@ let
+       redistribRelease = redistribManifest.${pname};
+       featureRelease = featureManifest.${pname};
+       drv =
++        let
++          # get `autoAddDriverRunpath` from pkgs instead of cudaPackages' alias to avoid warning
++          inherit (callPackage ({ pkgs }: pkgs) { }) autoAddDriverRunpath;
++        in
+         (callPackage ../generic-builders/manifest.nix {
+           # We pass the whole release to the builder because it has logic to handle
+           # the case we're trying to build on an unsupported platform.
+@@ -61,6 +65,7 @@ let
+             redistName
+             redistribRelease
+             featureRelease
++            autoAddDriverRunpath
+             ;
+         }).overrideAttrs
+           (prevAttrs: {

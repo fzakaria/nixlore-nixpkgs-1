@@ -1,30 +1,44 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.PEPBVS: fixed build
-Date: Sun, 02 Jun 2024 10:30:14 +0000
-Message-ID: <316637.patch.741dabd6cc5d@nixpkgs.nixlore.dev>
-In-Reply-To: <316637@nixpkgs.nixlore.dev>
-References: <316637@nixpkgs.nixlore.dev>
+Subject: Build failure: archivy
+Date: Sun, 02 Jun 2024 10:33:35 +0000
+Message-ID: <316638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316637/commits/741dabd6cc5db7cc05b341374fefbfb368c651e3
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316638
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2b2d0ce17d26..85f1522149e6 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -411,6 +411,7 @@ let
-     pbdZMQ = [ pkgs.pkg-config ] ++ lib.optionals stdenv.isDarwin [ pkgs.which ];
-     pcaL1 = [ pkgs.pkg-config pkgs.clp ];
-     pdftools = [ pkgs.poppler.dev ];
-+    PEPBVS = [ pkgs.gsl ];
-     phytools = [ pkgs.which ];
-     PKI = [ pkgs.openssl.dev ];
-     png = [ pkgs.libpng.dev ];
+Steps to reproduce the behavior:
+1. build archivy
+
+### Build log
+
+```
+error: multiple hashes passed to fetchurl
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@siraben 
+
+### Metadata
+
+nixos 24.05, nixos-unstable at 9ca3f649614213b2aaf5f1e16ec06952fe4c2632
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316638

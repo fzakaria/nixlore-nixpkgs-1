@@ -1,47 +1,134 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metasploit: 6.4.10 -> 6.4.11
-Date: Sun, 02 Jun 2024 06:55:18 +0000
-Message-ID: <316613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metasploit: 6.4.10 -> 6.4.11
+Date: Sun, 02 Jun 2024 06:55:19 +0000
+Message-ID: <316613.patch.38fc87bbdccd@nixpkgs.nixlore.dev>
+In-Reply-To: <316613@nixpkgs.nixlore.dev>
+References: <316613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316613/commits/38fc87bbdccdc052edf97ec7c016389ccf3be020
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/metasploit/Gemfile      |  2 +-
+ pkgs/tools/security/metasploit/Gemfile.lock | 14 +++++++-------
+ pkgs/tools/security/metasploit/default.nix  |  4 ++--
+ pkgs/tools/security/metasploit/gemset.nix   | 10 +++++-----
+ 4 files changed, 15 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316613
-base-commit: efc32e7a1c0f7af6846e0766bd103e2a6d546c0f
+diff --git a/pkgs/tools/security/metasploit/Gemfile b/pkgs/tools/security/metasploit/Gemfile
+index e583a22e6a06..19d38a8d3538 100644
+--- a/pkgs/tools/security/metasploit/Gemfile
++++ b/pkgs/tools/security/metasploit/Gemfile
+@@ -1,4 +1,4 @@
+ # frozen_string_literal: true
+ source "https://rubygems.org"
+ 
+-gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.4.10"
++gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.4.11"
+diff --git a/pkgs/tools/security/metasploit/Gemfile.lock b/pkgs/tools/security/metasploit/Gemfile.lock
+index 4ea9806710a4..81b036b5fd22 100644
+--- a/pkgs/tools/security/metasploit/Gemfile.lock
++++ b/pkgs/tools/security/metasploit/Gemfile.lock
+@@ -1,9 +1,9 @@
+ GIT
+   remote: https://github.com/rapid7/metasploit-framework
+-  revision: 19234871c7edcc534f2bd34505ec08a1f33319b0
+-  ref: refs/tags/6.4.10
++  revision: 5dfb48d9f70d811d52e0633998108f22b4959b1a
++  ref: refs/tags/6.4.11
+   specs:
+-    metasploit-framework (6.4.10)
++    metasploit-framework (6.4.11)
+       actionpack (~> 7.0.0)
+       activerecord (~> 7.0.0)
+       activesupport (~> 7.0.0)
+@@ -47,7 +47,7 @@ GIT
+       net-ssh
+       network_interface
+       nexpose
+-      nokogiri (~> 1.14.0)
++      nokogiri
+       octokit (~> 4.0)
+       openssl-ccm
+       openvas-omp
+@@ -87,7 +87,7 @@ GIT
+       rubyntlm
+       rubyzip
+       sinatra
+-      sqlite3 (= 1.6.6)
++      sqlite3 (= 1.7.3)
+       sshkey
+       swagger-blocks
+       thin
+@@ -415,7 +415,7 @@ GEM
+       rack (~> 2.2, >= 2.2.4)
+       rack-protection (= 3.2.0)
+       tilt (~> 2.0)
+-    sqlite3 (1.6.6)
++    sqlite3 (1.7.3)
+       mini_portile2 (~> 2.8.0)
+     sshkey (3.0.0)
+     strptime (0.2.5)
+@@ -466,4 +466,4 @@ DEPENDENCIES
+   metasploit-framework!
+ 
+ BUNDLED WITH
+-   2.4.13
++   2.5.9
+diff --git a/pkgs/tools/security/metasploit/default.nix b/pkgs/tools/security/metasploit/default.nix
+index 76be725c6362..867b4de7ecfc 100644
+--- a/pkgs/tools/security/metasploit/default.nix
++++ b/pkgs/tools/security/metasploit/default.nix
+@@ -15,13 +15,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "metasploit-framework";
+-  version = "6.4.10";
++  version = "6.4.11";
+ 
+   src = fetchFromGitHub {
+     owner = "rapid7";
+     repo = "metasploit-framework";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-RocCo0InffP2Dn0kZB4vEgct95dJbdDSxBND8UyuUGU=";
++    hash = "sha256-//z4UmgREH5vQh1rzv5YpAfmjcWR+9NbitdJwjN+9jo=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/tools/security/metasploit/gemset.nix b/pkgs/tools/security/metasploit/gemset.nix
+index a60daf4c5e82..b8d408cbda48 100644
+--- a/pkgs/tools/security/metasploit/gemset.nix
++++ b/pkgs/tools/security/metasploit/gemset.nix
+@@ -674,12 +674,12 @@
+     platforms = [];
+     source = {
+       fetchSubmodules = false;
+-      rev = "19234871c7edcc534f2bd34505ec08a1f33319b0";
+-      sha256 = "0rahmr6g2hqkqk9d0va9jzvjs1qj5wg6893x1vvg6z978aih51s6";
++      rev = "5dfb48d9f70d811d52e0633998108f22b4959b1a";
++      sha256 = "0fpngqrw4jfpi9dx7ywiqn6yc1x4b3zcwsqx89ppw40id19giz7z";
+       type = "git";
+       url = "https://github.com/rapid7/metasploit-framework";
+     };
+-    version = "6.4.10";
++    version = "6.4.11";
+   };
+   metasploit-model = {
+     groups = ["default"];
+@@ -1447,10 +1447,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "15415lmz69jbzl6nch4q5l2jxv054676nk6y0vgy0g3iklmjrxvc";
++      sha256 = "073hd24qwx9j26cqbk0jma0kiajjv9fb8swv9rnz8j4mf0ygcxzs";
+       type = "gem";
+     };
+-    version = "1.6.6";
++    version = "1.7.3";
+   };
+   sshkey = {
+     groups = ["default"];

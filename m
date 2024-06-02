@@ -1,21 +1,15 @@
-From: "shuniki" <shuniki@users.noreply.github.com>
+From: "fin444" <fin444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: 2ship2harkinian
-Date: Sun, 02 Jun 2024 13:35:08 +0000
-Message-ID: <316326.c2143856825@nixpkgs.nixlore.dev>
-In-Reply-To: <316326@nixpkgs.nixlore.dev>
-References: <316326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: 2.7.6 -> 2.8.4
+Date: Sun, 02 Jun 2024 13:40:42 +0000
+Message-ID: <316076.c2143858567@nixpkgs.nixlore.dev>
+In-Reply-To: <316076@nixpkgs.nixlore.dev>
+References: <316076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316326#issuecomment-2143856825
-X-GitHub-Login: shuniki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316076#issuecomment-2143858567
+X-GitHub-Login: fin444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Weirdly enough, after installing home-manager with it, the appimage-run method sort of breaks it. It asks for the rom to be put in your home directory but then can't find it. Weird.
-> > 
-> > Using sudo on appimage-run gave a horrendous audio "host is down" error. I had to close kitty to stop it.
-> 
-> My bad, ALSA gave that error. It can't launch sdl_openaudio.
-
-Doing it without sudo simply crashes it with an error message to send it to the discord.
+https://github.com/caddyserver/caddy/releases/tag/v2.8.4

@@ -1,34 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.5.42 -> 1.5.43
-Date: Sun, 02 Jun 2024 11:48:15 +0000
-Message-ID: <316620.c2143816367@nixpkgs.nixlore.dev>
-In-Reply-To: <316620@nixpkgs.nixlore.dev>
-References: <316620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] catppuccin-plymouth: unstable-2022-12-10 -> 0-unstable-2024-05-28
+Date: Sun, 02 Jun 2024 11:50:50 +0000
+Message-ID: <316641.merged.1717329050@nixpkgs.nixlore.dev>
+In-Reply-To: <316641@nixpkgs.nixlore.dev>
+References: <316641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316620#issuecomment-2143816367
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316641
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316620` at aa2756cb run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- python311Packages.openllm
-
-  12 packages built successfully:
-
-- ghdorker
-- python311Packages.execnb
-- python311Packages.fastai
-- python311Packages.fastcore
-- python311Packages.fastdownload
-- python311Packages.ghapi
-- python311Packages.nbdev
-- python312Packages.execnb
-- python312Packages.fastcore
-- python312Packages.fastdownload
-- python312Packages.ghapi
-- python312Packages.nbdev
+Merged into release-24.05 as 71f2ba7e9abbba058efe1a264186308ac16a7223.

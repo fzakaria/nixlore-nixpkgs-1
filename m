@@ -1,51 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] greetd.tuigreet: 0.9.0 -> 0.9.1
-Date: Sun, 02 Jun 2024 16:40:13 +0000
-Message-ID: <316702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] greetd.tuigreet: 0.9.0 -> 0.9.1
+Date: Sun, 02 Jun 2024 16:40:14 +0000
+Message-ID: <316702.patch.61ed9b4594ac@nixpkgs.nixlore.dev>
+In-Reply-To: <316702@nixpkgs.nixlore.dev>
+References: <316702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316702/commits/61ed9b4594accbff69f6f25e0888aa381856300e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/apognu/tuigreet/releases/tag/0.9.1
-
-cc @luc65r @IvarWithoutBones
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../display-managers/greetd/tuigreet.nix      | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316702
-base-commit: 7cbf19a6d81084d617044b4fca7c2e7bb3f68e38
+diff --git a/pkgs/applications/display-managers/greetd/tuigreet.nix b/pkgs/applications/display-managers/greetd/tuigreet.nix
+index d0aebc5921b9..40b52ecf7592 100644
+--- a/pkgs/applications/display-managers/greetd/tuigreet.nix
++++ b/pkgs/applications/display-managers/greetd/tuigreet.nix
+@@ -5,23 +5,24 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tuigreet";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "apognu";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-o1NPwZ2gvFxq988RhLz/6ucL4qb2dGtMdhNvAbQzIvg=";
++    repo = "tuigreet";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-e0YtpakEaaWdgu+bMr2VFoUc6+SUMFk4hYtSyk5aApY=";
+   };
+ 
+-  cargoSha256 = "sha256-dfzNRs3NOtHoWBq6tx3DjL2knNwsdxBmjqJbPzQJifQ=";
++  cargoSha256 = "sha256-RkJjAmZ++4nc/lLh8g0LxGq2DjZGxQEjFOl8Yzx116A=";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Graphical console greeter for greetd";
+     homepage = "https://github.com/apognu/tuigreet";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ luc65r ivar ];
+-    platforms = platforms.linux;
++    changelog = "https://github.com/apognu/tuigreet/releases/tag/${version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ luc65r ivar ];
++    platforms = lib.platforms.linux;
+     mainProgram = "tuigreet";
+   };
+ }

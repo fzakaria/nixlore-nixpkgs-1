@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pytensor: 2.20.0 -> 2.22.1, python311Packages.pymc: 5.15.0 -> 5.15.1
-Date: Sun, 02 Jun 2024 17:59:23 +0000
-Message-ID: <311646.merged.1717351163@nixpkgs.nixlore.dev>
-In-Reply-To: <311646@nixpkgs.nixlore.dev>
-References: <311646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: fix mime module
+Date: Sun, 02 Jun 2024 21:48:55 +0000
+Message-ID: <311688.r2092611158@nixpkgs.nixlore.dev>
+In-Reply-To: <311688@nixpkgs.nixlore.dev>
+References: <311688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311646
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311688#pullrequestreview-2092611158
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54bf4834cf2b6ff9e1e0f0ee8a14c176469b7c7e.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

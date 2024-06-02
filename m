@@ -1,94 +1,85 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Nano Twerpus" <nanotwerp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] nixos/hypridle: init
-Date: Sun, 02 Jun 2024 01:28:16 +0000
-Message-ID: <316551.patch.d318a15bcadf@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] jellyfin: 10.9.1 -> 10.9.3
+Date: Sun, 02 Jun 2024 01:28:17 +0000
+Message-ID: <316551.patch.e5c147151a12@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/d318a15bcadf732a9ddeda0fff5bebeda3c0522d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/e5c147151a127f20a88d8277373660c70289a091
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 353aa124467c324bb7f8293544683fae0770222f)
----
- nixos/modules/module-list.nix               |  1 +
- nixos/modules/programs/wayland/hyprlock.nix |  9 +------
- nixos/modules/services/wayland/hypridle.nix | 26 +++++++++++++++++++++
- 3 files changed, 28 insertions(+), 8 deletions(-)
- create mode 100644 nixos/modules/services/wayland/hypridle.nix
+The `default.nix` was also formatted with `nixfmt-rfc-style` to be `RFC 166`-compliant.
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a8edc16bcb69..3a59e1245505 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1326,6 +1326,7 @@
-   ./services/video/unifi-video.nix
-   ./services/video/v4l2-relayd.nix
-   ./services/wayland/cage.nix
-+  ./services/wayland/hypridle.nix
-   ./services/web-apps/akkoma.nix
-   ./services/web-apps/alps.nix
-   ./services/web-apps/anuko-time-tracker.nix
-diff --git a/nixos/modules/programs/wayland/hyprlock.nix b/nixos/modules/programs/wayland/hyprlock.nix
-index 9eecb6b9bb8e..6c60765e80cc 100644
---- a/nixos/modules/programs/wayland/hyprlock.nix
-+++ b/nixos/modules/programs/wayland/hyprlock.nix
-@@ -7,22 +7,15 @@ in
-   options.programs.hyprlock = {
-     enable = lib.mkEnableOption "hyprlock, Hyprland's GPU-accelerated screen locking utility";
-     package = lib.mkPackageOption pkgs "hyprlock" { };
--    hypridlePackage = lib.mkPackageOption pkgs "hypridle" { };
+(cherry picked from commit a7441feb23f2ba370fb3ae130f51113c5c72b8f2)
+---
+ pkgs/servers/jellyfin/default.nix | 38 +++++++++++++++++--------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index ce59d31ce303..b122231c1f28 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -1,30 +1,29 @@
+-{ lib
+-, fetchFromGitHub
+-, nixosTests
+-, stdenv
+-, dotnetCorePackages
+-, buildDotnetModule
+-, ffmpeg
+-, fontconfig
+-, freetype
+-, jellyfin-web
+-, sqlite
++{
++  lib,
++  fetchFromGitHub,
++  nixosTests,
++  stdenv,
++  dotnetCorePackages,
++  buildDotnetModule,
++  ffmpeg,
++  fontconfig,
++  freetype,
++  jellyfin-web,
++  sqlite,
+ }:
+ 
+ buildDotnetModule rec {
+   pname = "jellyfin";
+-  version = "10.9.1"; # ensure that jellyfin-web has matching version
++  version = "10.9.3"; # ensure that jellyfin-web has matching version
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin";
+     rev = "v${version}";
+-    sha256 = "sha256-ZvXz4gnpYE9bMvOHbmLhqJLUomPmk1K9ysw+Wlsyhr4=";
++    sha256 = "sha256-gJMz2LfxC0JXqGYNKNz1zRbWZOH1UxbcoGtmdymZ/Oo=";
    };
  
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [
-       cfg.package
--      cfg.hypridlePackage
-     ];
+-  propagatedBuildInputs = [
+-    sqlite
+-  ];
++  propagatedBuildInputs = [ sqlite ];
  
-     # Hyprlock needs Hypridle systemd service to be running to detect idle time
--    systemd.user.services.hypridle = {
--      description = "Hypridle idle daemon";
--      wantedBy = [ "graphical-session.target" ];
--      partOf = [ "graphical-session.target" ];
--      script = lib.getExe cfg.hypridlePackage;
--    };
-+    services.hypridle.enable = true;
- 
-     # Hyprlock needs PAM access to authenticate, else it fallbacks to su
-     security.pam.services.hyprlock = {};
-diff --git a/nixos/modules/services/wayland/hypridle.nix b/nixos/modules/services/wayland/hypridle.nix
-new file mode 100644
-index 000000000000..5442802df987
---- /dev/null
-+++ b/nixos/modules/services/wayland/hypridle.nix
-@@ -0,0 +1,26 @@
-+{ lib, pkgs, config, ... }:
-+
-+let
-+  cfg = config.services.hypridle;
-+in
-+{
-+  options.services.hypridle = {
-+    enable = lib.mkEnableOption "hypridle, Hyprland's idle daemon";
-+    package = lib.mkPackageOption pkgs "hypridle" { };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [
-+      cfg.package
+   projectFile = "Jellyfin.Server/Jellyfin.Server.csproj";
+   executables = [ "jellyfin" ];
+@@ -56,7 +55,12 @@ buildDotnetModule rec {
+     homepage = "https://jellyfin.org/";
+     # https://github.com/jellyfin/jellyfin/issues/610#issuecomment-537625510
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ nyanloutre minijackson purcell jojosch ];
++    maintainers = with maintainers; [
++      nyanloutre
++      minijackson
++      purcell
++      jojosch
 +    ];
-+
-+    systemd.user.services.hypridle = {
-+      description = "Hypridle idle daemon";
-+      wantedBy = [ "graphical-session.target" ];
-+      partOf = [ "graphical-session.target" ];
-+      script = lib.getExe cfg.package;
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ johnrtitor ];
-+}
+     mainProgram = "jellyfin";
+     platforms = dotnet-runtime.meta.platforms;
+   };

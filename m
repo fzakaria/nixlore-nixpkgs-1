@@ -1,23 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.hishel: 0.0.26 -> 0.0.27, python312Packages.githubkit: 0.11.4 -> 0.11.5
-Date: Sun, 02 Jun 2024 11:41:58 +0000
-Message-ID: <316481.c2143814681@nixpkgs.nixlore.dev>
-In-Reply-To: <316481@nixpkgs.nixlore.dev>
-References: <316481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.graph-tool: 2.65 -> 2.68
+Date: Sun, 02 Jun 2024 11:46:52 +0000
+Message-ID: <316424.c2143815950@nixpkgs.nixlore.dev>
+In-Reply-To: <316424@nixpkgs.nixlore.dev>
+References: <316424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316481#issuecomment-2143814681
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316424#issuecomment-2143815950
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316481` at be7d2eba run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 316424` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built successfully:
+  2 packages built:
 
-- pdm
-- python311Packages.githubkit
-- python311Packages.hishel
-- python312Packages.githubkit
-- python312Packages.hishel
+- python311Packages.graph-tool
+- python312Packages.graph-tool

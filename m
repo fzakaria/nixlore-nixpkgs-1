@@ -1,27 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-menu: adopt, 0.4.1 -> 0.4.3
-Date: Sun, 02 Jun 2024 16:20:56 +0000
-Message-ID: <315811.rc1623523419@nixpkgs.nixlore.dev>
-In-Reply-To: <315811.patch.ffac7a885210@nixpkgs.nixlore.dev>
-References: <315811@nixpkgs.nixlore.dev> <315811.patch.ffac7a885210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/{hyprland, wayland-common}: disable wlr portal for hyprland, enable xdg autostart for all wayland compositors
+Date: Sun, 02 Jun 2024 16:21:50 +0000
+Message-ID: <315827.rc1623523527@nixpkgs.nixlore.dev>
+In-Reply-To: <315827.patch.de7771888702@nixpkgs.nixlore.dev>
+References: <315827@nixpkgs.nixlore.dev> <315827.patch.de7771888702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315811#discussion_r1623523419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315827#discussion_r1623523527
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bitwarden-menu/default.nix b/pkgs/applications/misc/bitwarden-menu/default.nix
-> @@ -1,23 +1,30 @@
-> [...]
->  }:
->  
->  buildPythonApplication rec {
->    pname = "bitwarden-menu";
-> -  version = "0.4.1";
-> -  format = "setuptools";
-> +  version = "0.4.3";
-> +  format = "pyproject";
+> diff --git a/nixos/modules/programs/wayland/wayland-session.nix b/nixos/modules/programs/wayland/wayland-session.nix
+> @@ -1,4 +1,9 @@
+> -{ lib, pkgs, xwayland ? true }:
+> +{
+> +  lib,
+> +  pkgs,
+> +  xwayland ? true,
+> +  wlr-portal ? true,
 
-This should be pyproject = true
+Shouldn't those be prefixed with enable?

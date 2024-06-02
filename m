@@ -1,31 +1,23 @@
-From: "w" <105697122+wjjunyor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update Removed trailspaces in invoiceplane.nix
-Date: Sun, 02 Jun 2024 16:14:22 +0000
-Message-ID: <316699.patch.2ec0eace5818@nixpkgs.nixlore.dev>
-In-Reply-To: <316699@nixpkgs.nixlore.dev>
-References: <316699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: update the download url
+Date: Sun, 02 Jun 2024 16:15:51 +0000
+Message-ID: <316693.rc1623521924@nixpkgs.nixlore.dev>
+In-Reply-To: <316693.patch.6cc9994a574b@nixpkgs.nixlore.dev>
+References: <316693@nixpkgs.nixlore.dev> <316693.patch.6cc9994a574b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316699/commits/2ec0eace5818febd4e53daa95d02d568cf851ee0
-X-GitHub-Login: wjjunyor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316693#discussion_r1623521924
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/invoiceplane.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
+> @@ -82,39 +83,43 @@ def generate_extension_versions(
+>      """
+>  
+>      # Determine extension version per shell version
+> -    extension_versions: Dict[ShellVersion, ExtensionVersion] = {}
+> +    # type: { ShellVersion: { 'version': int, 'pk': int } }
 
-diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
-index 83332fdac104..307d8a7042ad 100644
---- a/nixos/modules/services/web-apps/invoiceplane.nix
-+++ b/nixos/modules/services/web-apps/invoiceplane.nix
-@@ -225,7 +225,7 @@ in
- 
-         options.sites = mkOption {
-           type = types.attrsOf (types.submodule siteOpts);
--          default = {};  
-+          default = {};
-           description = "Specification of one or more InvoicePlane sites to serve";
-         };
- 
+You can use https://docs.python.org/3.8/library/typing.html#typing.TypedDict

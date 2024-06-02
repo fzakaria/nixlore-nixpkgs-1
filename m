@@ -1,27 +1,23 @@
 From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
-Date: Sun, 02 Jun 2024 13:58:10 +0000
-Message-ID: <302759.rc1623426489@nixpkgs.nixlore.dev>
-In-Reply-To: <302759.rc1584703688@nixpkgs.nixlore.dev>
-References: <302759@nixpkgs.nixlore.dev> <302759.rc1584703688@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 14:03:36 +0000
+Message-ID: <302759.rc1623430180@nixpkgs.nixlore.dev>
+In-Reply-To: <302759.rc1584700163@nixpkgs.nixlore.dev>
+References: <302759@nixpkgs.nixlore.dev> <302759.rc1584700163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#discussion_r1623426489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#discussion_r1623430180
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
-> @@ -1,76 +1,149 @@
-> [...]
-> +      chmod +w packages/playwright/bundles/expect
-> +      ln -s ${expect-bundle}/node_modules packages/playwright/bundles/expect/node_modules
-> +      chmod +w packages/playwright/bundles/utils
-> +      ln -s ${utils-bundle}/node_modules packages/playwright/bundles/utils/node_modules
-> +      chmod +w packages/playwright-core/bundles/utils
-> +      ln -s ${utils-bundle-core}/node_modules packages/playwright-core/bundles/utils/node_modules
-> +      chmod +w packages/playwright-core/bundles/zip
-> +      ln -s ${zip-bundle}/node_modules packages/playwright-core/bundles/zip/node_modules
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11943,10 +11943,9 @@ with pkgs;
+>  
+>    playbar2 = libsForQt5.callPackage ../applications/audio/playbar2 { };
+>  
+> -  playwright = with python3Packages; toPythonApplication playwright;
+> +  playwright = (callPackage ../development/web/playwright/driver.nix { }).playwright;
 
-Build scripts builds multiple packages in the repository, we need to build each of them using `buildNpmPackage`.
+Reverted the change. I think playwright-driver should be renamed into `playwright-core` and `playwright` should point at `@playwright/test`. Better to do in next PR.

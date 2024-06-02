@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcodeIntel: 20240514 -> 20240531
-Date: Sun, 02 Jun 2024 14:05:12 +0000
-Message-ID: <316343.c2143867316@nixpkgs.nixlore.dev>
-In-Reply-To: <316343@nixpkgs.nixlore.dev>
-References: <316343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] fcitx5: 5.1.9 -> 5.1.10
+Date: Sun, 02 Jun 2024 14:06:07 +0000
+Message-ID: <316403.r2092330012@nixpkgs.nixlore.dev>
+In-Reply-To: <316403@nixpkgs.nixlore.dev>
+References: <316403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316343#issuecomment-2143867316
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316403#pullrequestreview-2092330012
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My home server has a CPU that is allegedly affected by this; let me test this.
+Approved.
+
+Upstream changes reviewed, tested basic functionality.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

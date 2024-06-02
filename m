@@ -1,52 +1,48 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: add bash shell completion
-Date: Sun, 02 Jun 2024 15:30:09 +0000
-Message-ID: <316691.patch.f8d01a8da313@nixpkgs.nixlore.dev>
-In-Reply-To: <316691@nixpkgs.nixlore.dev>
-References: <316691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release: disallow aliases
+Date: Sun, 02 Jun 2024 15:36:55 +0000
+Message-ID: <316680.rc1623490968@nixpkgs.nixlore.dev>
+In-Reply-To: <316680.patch.954c59fff976@nixpkgs.nixlore.dev>
+References: <316680@nixpkgs.nixlore.dev> <316680.patch.954c59fff976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316691/commits/f8d01a8da313ac470d3871f158f0c9efd29b17df
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316680#discussion_r1623490968
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #316507
----
- pkgs/development/web/nodejs/nodejs.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -27,13 +27,6 @@ let
+>      then removeAttrs alias [ "recurseForDerivations" ]
+>      else alias;
+>  
+> -  # Disabling distribution prevents top-level aliases for non-recursed package
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 7fef97677b82..106eaabd1e62 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -7,6 +7,7 @@
- , gnupg
- , darwin, xcbuild
- , procps, icu
-+, installShellFiles
- }:
- 
- { enableNpm ? true, version, sha256, patches ? [] } @args:
-@@ -69,7 +70,7 @@ let
-     buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
-       ++ [ zlib libuv openssl http-parser icu bash ];
- 
--    nativeBuildInputs = [ which pkg-config python ]
-+    nativeBuildInputs = [ installShellFiles pkg-config python which ]
-       ++ lib.optionals stdenv.isDarwin [ xcbuild ];
- 
-     outputs = [ "out" "libv8" ];
-@@ -151,6 +152,11 @@ let
-     postInstall = ''
-       HOST_PATH=$out/bin patchShebangs --host $out
- 
-+      ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+        $out/bin/${self.meta.mainProgram} --completion-bash > ${self.meta.mainProgram}.bash
-+        installShellCompletion ${self.meta.mainProgram}.bash
-+      ''}
-+
-       ${lib.optionalString (enableNpm) ''
-         mkdir -p $out/share/bash-completion/completions
-         ln -s $out/lib/node_modules/npm/lib/utils/completion.sh \
+I tried to [remove the `mapAttrs`](https://github.com/jtojnar/nixpkgs/commit/08daaaf2b3d118880165e9ca6336e46420b81322) to avoid having Nix forget the alias values containing `throw` come from the attribute set but it still does not remember:
+
+```ShellSession
+$ nix-build -A nixUnstable --show-trace
+error:
+       … while evaluating the attribute 'unstable'
+
+         at /home/jtojnar/Projects/nixpkgs/pkgs/tools/package-management/nix/default.nix:220:5:
+
+          219|   // {
+          220|     unstable = throw "nixVersions.unstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest.";
+             |     ^
+          221|   }
+
+       … while calling the 'throw' builtin
+
+         at /home/jtojnar/Projects/nixpkgs/pkgs/tools/package-management/nix/default.nix:220:16:
+
+          219|   // {
+          220|     unstable = throw "nixVersions.unstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest.";
+             |                ^
+          221|   }
+
+       error: nixVersions.unstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest.
+```
+
+So this will not help with https://discourse.nixos.org/t/rant-finding-errors-in-module-configs-after-incompatible-upgrades-is-dreadful/46375. But shorter stack traces are probably still better.

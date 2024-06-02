@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opera: 110.0.5130.23 -> 110.0.5130.49
-Date: Sun, 02 Jun 2024 07:28:30 +0000
-Message-ID: <316619.patch.bbe5fc70c70f@nixpkgs.nixlore.dev>
-In-Reply-To: <316619@nixpkgs.nixlore.dev>
-References: <316619@nixpkgs.nixlore.dev>
+Subject: Re: alacritty too many open files error
+Date: Sun, 02 Jun 2024 07:31:53 +0000
+Message-ID: <316601.c2143733594@nixpkgs.nixlore.dev>
+In-Reply-To: <316601@nixpkgs.nixlore.dev>
+References: <316601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316619/commits/bbe5fc70c70f50474139d13d1c4ae9696b277c21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316601#issuecomment-2143733594
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-index 7c8ebe80a27a..d5bd6a3e34b9 100644
---- a/pkgs/applications/networking/browsers/opera/default.nix
-+++ b/pkgs/applications/networking/browsers/opera/default.nix
-@@ -51,11 +51,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "opera";
--  version = "110.0.5130.23";
-+  version = "110.0.5130.49";
- 
-   src = fetchurl {
-     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
--    hash = "sha256-Y1YmTUvXHOXBB5Mei8lX0DCoEkOmgVCPtT1GnTqNTtA=";
-+    hash = "sha256-ge2ne11BrODlvbu17G6xaLd4w2mIEsErtIaqlLY4os8=";
-   };
- 
-   unpackPhase = "dpkg-deb -x $src .";
+After a reboot this come good, something else screwy was going on with my system. Closing for now.

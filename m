@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] muffon: init at 2.0.3
-Date: Sun, 02 Jun 2024 19:35:13 +0000
-Message-ID: <279560.rc1623640164@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 19:40:32 +0000
+Message-ID: <279560.rc1623640856@nixpkgs.nixlore.dev>
 In-Reply-To: <279560.rc1623627097@nixpkgs.nixlore.dev>
 References: <279560@nixpkgs.nixlore.dev> <279560.rc1623627097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279560#discussion_r1623640164
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279560#discussion_r1623640856
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "https://github.com/staniel359/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
 
-Yes, true. I forgot src should stay independent from package name, that'll work
+If you really want me to check what you have changed in the file, please just copy the changed files only, it will be easier and faster for me to check.

@@ -1,52 +1,69 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.docker: 7.0.0 -> 7.1.0
-Date: Sun, 02 Jun 2024 01:31:48 +0000
-Message-ID: <316552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.docker: 7.0.0 -> 7.1.0
+Date: Sun, 02 Jun 2024 01:31:49 +0000
+Message-ID: <316552.patch.83c957a4ac37@nixpkgs.nixlore.dev>
+In-Reply-To: <316552@nixpkgs.nixlore.dev>
+References: <316552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316552/commits/83c957a4ac37a426f3b03deff0df4fd055e298e4
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/docker/docker-py/releases/tag/7.1.0)
-
-Upstream has switched from `setuptools` to `hatch`; are there any considerations about bumping `pythonOlder` given the move to `hatch`?
-Also, tests are no longer included in the Pypi release, so source is now fetched from GitHub.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream has switched from setuptools to hatch; additionally, tests
+are no longer included in the Pypi release, so source is now fetched
+from GitHub.
 ---
+ .../python-modules/docker/default.nix         | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316552
-base-commit: 9d73dc1ae54108f35194200ed27206710b2c0319
+diff --git a/pkgs/development/python-modules/docker/default.nix b/pkgs/development/python-modules/docker/default.nix
+index 38b3ab00e068..61ba99333f77 100644
+--- a/pkgs/development/python-modules/docker/default.nix
++++ b/pkgs/development/python-modules/docker/default.nix
+@@ -2,12 +2,12 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   pythonOlder,
+ 
+   # build-system
+-  setuptools,
+-  setuptools-scm,
++  hatchling,
++  hatch-vcs,
+ 
+   # dependencies
+   packaging,
+@@ -24,19 +24,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "docker";
+-  version = "7.0.0";
++  version = "7.1.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-Mjc2+5LNlBj8XnEzvJU+EanaBPRIP4KLUn21U/Hn5aM=";
++  src = fetchFromGitHub {
++    owner = "docker";
++    repo = "docker-py";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-sk6TZLek+fRkKq7kG9g6cR9lvfPC8v8qUXKb7Tq4pLU=";
+   };
+ 
+   nativeBuildInputs = [
+-    setuptools
+-    setuptools-scm
++    hatchling
++    hatch-vcs
+   ];
+ 
+   propagatedBuildInputs = [

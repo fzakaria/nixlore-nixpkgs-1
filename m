@@ -1,15 +1,17 @@
-From: "martinholters" <martinholters@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Service network-addresses-<iface>.service fails if an address is already assigned to an interface.
-Date: Sun, 02 Jun 2024 19:21:47 +0000
-Message-ID: <306841.c2143993817@nixpkgs.nixlore.dev>
+Date: Sun, 02 Jun 2024 20:00:53 +0000
+Message-ID: <306841.c2144004043@nixpkgs.nixlore.dev>
 In-Reply-To: <306841@nixpkgs.nixlore.dev>
 References: <306841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306841#issuecomment-2143993817
-X-GitHub-Login: martinholters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306841#issuecomment-2144004043
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has this regressed in some way in 24.05? I have extra addresses configured on `lo` and it now fails due this issue because 127.0.0.1 seems to be configured before `network-addresses-lo.service` runs. But it did work before I updated to 24.05.
+I'm also experiencing this after updating to 24.05.
+
+On some of my systems I'm setting kernel `ip=` options to setup an interface initially (for remote unlocking of zfs datasets) and since updating to 24.05 the interface service fails to start because this address is already there.

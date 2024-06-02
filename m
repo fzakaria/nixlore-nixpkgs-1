@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2024-05-03 -> 2024-05-31
-Date: Sun, 02 Jun 2024 15:24:34 +0000
-Message-ID: <311705.merged.1717341874@nixpkgs.nixlore.dev>
-In-Reply-To: <311705@nixpkgs.nixlore.dev>
-References: <311705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ecr-credential-helper: 0.7.1 -> 0.8.0
+Date: Sun, 02 Jun 2024 15:25:36 +0000
+Message-ID: <311805.merged.1717341936@nixpkgs.nixlore.dev>
+In-Reply-To: <311805@nixpkgs.nixlore.dev>
+References: <311805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311805
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1be798d6a263f454df0c306dda84d26ba42fa2f.
+Merged into master as cb19b9bf485a06107d808bc6e3dc47dfb883c4d9.

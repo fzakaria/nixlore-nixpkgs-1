@@ -1,38 +1,42 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libratbag: fix `ratbagctl` typelib error
-Date: Sun, 02 Jun 2024 18:13:44 +0000
-Message-ID: <316717.patch.e8f703ab9bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] openrazer-daemon: Fix typelib error
+Date: Sun, 02 Jun 2024 18:13:45 +0000
+Message-ID: <316717.patch.43cdb75ca3f0@nixpkgs.nixlore.dev>
 In-Reply-To: <316717@nixpkgs.nixlore.dev>
 References: <316717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316717/commits/e8f703ab9bfa90dd0e16b246463f103579c00aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316717/commits/43cdb75ca3f0bac2ce1485c9936cb13e193efd01
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ImportError: cannot import name Gio, introspection typelib not found`
+`ImportError: cannot import name GLib, introspection typelib not found`
 ---
- pkgs/os-specific/linux/libratbag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/openrazer/daemon.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/libratbag/default.nix b/pkgs/os-specific/linux/libratbag/default.nix
-index a35ab1dcc01c..3a13c53cf586 100644
---- a/pkgs/os-specific/linux/libratbag/default.nix
-+++ b/pkgs/os-specific/linux/libratbag/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config
-+{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, wrapGAppsNoGuiHook, gobject-introspection
- , glib, systemd, udev, libevdev, gitMinimal, check, valgrind, swig, python3
- , json-glib, libunistring }:
+diff --git a/pkgs/development/python-modules/openrazer/daemon.nix b/pkgs/development/python-modules/openrazer/daemon.nix
+index 6fafcec4a38b..05f7ee5ed48d 100644
+--- a/pkgs/development/python-modules/openrazer/daemon.nix
++++ b/pkgs/development/python-modules/openrazer/daemon.nix
+@@ -12,6 +12,7 @@
+   setuptools,
+   wrapGAppsNoGuiHook,
+   notify2,
++  glib
+ }:
  
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   };
+ let
+@@ -34,6 +35,10 @@ buildPythonPackage (common // {
  
-   nativeBuildInputs = [
--    meson ninja pkg-config gitMinimal swig check valgrind
-+    meson ninja pkg-config gitMinimal swig check valgrind wrapGAppsNoGuiHook gobject-introspection
-   ];
+   nativeBuildInputs = [ setuptools wrapGAppsNoGuiHook ];
  
-   buildInputs = [
++  buildInputs = [
++    glib
++  ];
++
+   propagatedBuildInputs = [
+     daemonize
+     dbus-python

@@ -1,19 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: make localization resources deterministic
-Date: Sun, 02 Jun 2024 17:20:20 +0000
-Message-ID: <316655.c2143950820@nixpkgs.nixlore.dev>
-In-Reply-To: <316655@nixpkgs.nixlore.dev>
-References: <316655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: 7.10.0-beta.1 -> 7.12.0-beta.2
+Date: Sun, 02 Jun 2024 17:24:28 +0000
+Message-ID: <316627.r2092526449@nixpkgs.nixlore.dev>
+In-Reply-To: <316627@nixpkgs.nixlore.dev>
+References: <316627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316655#issuecomment-2143950820
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316627#pullrequestreview-2092526449
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe we should just build the whole thing from the tarball then?
+Approved.
 
-I personally like building from VCS source, makes it much easier to apply patches etc..
-
-A bit more far-fetched, it might also leave fewer opportunities for an attacker to hide anything in generated artifacts (like the configure script, I suppose?)
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

@@ -1,29 +1,30 @@
-From: "obreitwi" <obreitwi@users.noreply.github.com>
+From: "vavakado" <vavakado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asfa: init at 0.10.0
-Date: Sun, 02 Jun 2024 22:00:46 +0000
-Message-ID: <316730.rc1623659605@nixpkgs.nixlore.dev>
-In-Reply-To: <316730.rc1623655908@nixpkgs.nixlore.dev>
-References: <316730@nixpkgs.nixlore.dev> <316730.rc1623655908@nixpkgs.nixlore.dev>
+Subject: Package request: pywal16
+Date: Sun, 02 Jun 2024 22:19:29 +0000
+Message-ID: <316746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316730#discussion_r1623659605
-X-GitHub-Login: obreitwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316746
+X-GitHub-Login: vavakado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asfa/package.nix b/pkgs/by-name/as/asfa/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      rev = "v${version}";
-> +      hash = "sha256-MnhnwtZmPFhOuiqNiaxJnPu88JOdlpvyVy0YGphblBc=";
-> +    };
-> +
-> +    cargoHash = "sha256-/bRBP/NzcNOXl/nANeOYouUAo3NNbtbV9fxIJrNajYQ=";
-> +
-> +    buildInputs = [
-> +      pkgs.libssh2
+**Project description**
+Fork of now deprecated dylanaraps/pywal that adds support for generating 16 colors
+**Metadata**
 
-Same as above, it was needed to get [crane](https://github.com/ipetkov/crane)-integration working. But I will have to recheck.
+* homepage URL: https://github.com/eylles/pywal16
+* source URL: https://github.com/eylles/pywal16
+* license: mit
+* platforms: linux
 
-After manual verification, it's definitely not needed for this PR… :+1:
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316746

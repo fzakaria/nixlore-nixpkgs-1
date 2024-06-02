@@ -1,48 +1,78 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "CaptainLexington" <CaptainLexington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release: disallow aliases
-Date: Sun, 02 Jun 2024 15:36:55 +0000
-Message-ID: <316680.rc1623490968@nixpkgs.nixlore.dev>
-In-Reply-To: <316680.patch.954c59fff976@nixpkgs.nixlore.dev>
-References: <316680@nixpkgs.nixlore.dev> <316680.patch.954c59fff976@nixpkgs.nixlore.dev>
+Subject: Build failure: gollum
+Date: Sun, 02 Jun 2024 15:39:01 +0000
+Message-ID: <316692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316680#discussion_r1623490968
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316692
+X-GitHub-Login: CaptainLexington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -27,13 +27,6 @@ let
->      then removeAttrs alias [ "recurseForDerivations" ]
->      else alias;
->  
-> -  # Disabling distribution prevents top-level aliases for non-recursed package
+### Steps To Reproduce
 
-I tried to [remove the `mapAttrs`](https://github.com/jtojnar/nixpkgs/commit/08daaaf2b3d118880165e9ca6336e46420b81322) to avoid having Nix forget the alias values containing `throw` come from the attribute set but it still does not remember:
+Steps to reproduce the behavior:
+1. set `gollum.user` or `gollum.group` to anything.
+2. Attempt to build.
 
-```ShellSession
-$ nix-build -A nixUnstable --show-trace
+### Build log
+
+```
 error:
-       … while evaluating the attribute 'unstable'
+       … while calling the 'head' builtin
 
-         at /home/jtojnar/Projects/nixpkgs/pkgs/tools/package-management/nix/default.nix:220:5:
+         at /nix/store/f6lbic2a83c51ygb2czksw9gv8x6w5wg-source/lib/attrsets.nix:922:11:
 
-          219|   // {
-          220|     unstable = throw "nixVersions.unstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest.";
-             |     ^
-          221|   }
+          921|         || pred here (elemAt values 1) (head values) then
+          922|           head values
+             |           ^
+          923|         else
 
-       … while calling the 'throw' builtin
+       … while evaluating the attribute 'value'
 
-         at /home/jtojnar/Projects/nixpkgs/pkgs/tools/package-management/nix/default.nix:220:16:
+         at /nix/store/f6lbic2a83c51ygb2czksw9gv8x6w5wg-source/lib/modules.nix:807:9:
 
-          219|   // {
-          220|     unstable = throw "nixVersions.unstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest.";
-             |                ^
-          221|   }
+          806|     in warnDeprecation opt //
+          807|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |         ^
+          808|         inherit (res.defsFinal') highestPrio;
 
-       error: nixVersions.unstable has been removed. For bleeding edge (Nix master, roughly weekly updated) use nixVersions.git, otherwise use nixVersions.latest.
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: attribute 'gollum' missing
+
+       at /nix/store/f6lbic2a83c51ygb2czksw9gv8x6w5wg-source/nixos/modules/services/misc/gollum.nix:120:32:
+
+          119|     systemd.tmpfiles.rules = [
+          120|       "d '${cfg.stateDir}' - ${config.users.users.gollum.name} ${config.users.groups.gollum.name} - -"
+             |                                ^
+          121|     ];
+
+```
+### Notify maintainers
+
+@erictapen  
+@bbenno  
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.91, NixOS, 23.11 (Tapir), 23.11.20240525.9d29cd2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ```
 
-So this will not help with https://discourse.nixos.org/t/rant-finding-errors-in-module-configs-after-incompatible-upgrades-is-dreadful/46375. But shorter stack traces are probably still better.
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/316692

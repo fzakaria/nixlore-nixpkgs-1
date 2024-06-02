@@ -1,79 +1,115 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python312Packages.sphinx-removed-in: init at 0.2.2
-Date: Sun, 02 Jun 2024 14:24:48 +0000
-Message-ID: <316678.patch.954d2603cdab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python312Packages.sphobjinv: init at 2.3.1.1
+Date: Sun, 02 Jun 2024 14:24:49 +0000
+Message-ID: <316678.patch.ff3f01f724f9@nixpkgs.nixlore.dev>
 In-Reply-To: <316678@nixpkgs.nixlore.dev>
 References: <316678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316678/commits/954d2603cdab588cedcddea9ef303f9271b5a4d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316678/commits/ff3f01f724f97079c25d8ffa28bbc07f8c783026
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-removed-in/default.nix             | 40 +++++++++++++++++++
+ .../python-modules/sphobjinv/default.nix      | 76 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-removed-in/default.nix
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphobjinv/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-removed-in/default.nix b/pkgs/development/python-modules/sphinx-removed-in/default.nix
+diff --git a/pkgs/development/python-modules/sphobjinv/default.nix b/pkgs/development/python-modules/sphobjinv/default.nix
 new file mode 100644
-index 000000000000..58d6e952ffd4
+index 000000000000..72d62893eab6
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-removed-in/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/sphobjinv/default.nix
+@@ -0,0 +1,76 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  attrs,
++  certifi,
++  codecov,
++  coverage,
++  dictdiffer,
 +  fetchFromGitHub,
++  jsonschema,
++  md-toc,
++  pytest-check,
++  pytest-cov,
++  pytest-timeout,
 +  pytestCheckHook,
 +  setuptools,
 +  sphinx,
-+  defusedxml,
++  sphinx-issues,
++  sphinx-removed-in,
++  sphinx-rtd-theme,
++  sphinxcontrib-programoutput,
++  stdio-mgr,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-removed-in";
-+  version = "0.2.2";
++  pname = "sphobjinv";
++  version = "2.3.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "MrSenko";
-+    repo = "sphinx-removed-in";
++    owner = "bskinn";
++    repo = "sphobjinv";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-ygcKDWf7DDoOjTEio633/9O8RdKZo9CkU3yJPKWsVu8=";
++    hash = "sha256-gz28WMVTL4mLeGJJdJAkByyeCONMf+VNLPZef7TrFg8=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    sphinx
-+    defusedxml
++    attrs
++    certifi
++    jsonschema
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    codecov
++    coverage
++    dictdiffer
++    md-toc
++    pytest-check
++    pytest-cov
++    pytest-timeout
++    pytestCheckHook
++    sphinx
++    sphinx-issues
++    sphinx-removed-in
++    sphinx-rtd-theme
++    sphinxcontrib-programoutput
++    stdio-mgr
++  ];
 +
-+  pythonImportsCheck = [ "sphinx_removed_in" ];
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
++
++  pythonImportsCheck = [ "sphobjinv" ];
 +
 +  meta = {
-+    description = "versionremoved and removed-in directives for Sphinx";
-+    homepage = "https://github.com/MrSenko/sphinx-removed-in";
-+    license = lib.licenses.bsd3;
++    description = "Toolkit for manipulation and inspection of Sphinx objects.inv files";
++    homepage = "https://github.com/bskinn/sphobjinv";
++    changelog = "https://github.com/bskinn/sphobjinv/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    mainProgram = "sphobjinv";
 +    maintainers = with lib.maintainers; [ moraxyc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1da0f3d9e2a6..0142781af454 100644
+index 0142781af454..4d3cf17bddb5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14450,6 +14450,8 @@ self: super: with self; {
+@@ -14306,6 +14306,8 @@ self: super: with self; {
  
-   sphinx-mdinclude = callPackage ../development/python-modules/sphinx-mdinclude { };
+   sphfile = callPackage ../development/python-modules/sphfile { };
  
-+  sphinx-removed-in = callPackage ../development/python-modules/sphinx-removed-in { };
++  sphobjinv = callPackage ../development/python-modules/sphobjinv { };
 +
-   sphinx-rtd-dark-mode = callPackage ../development/python-modules/sphinx-rtd-dark-mode { };
+   spiderpy = callPackage ../development/python-modules/spiderpy { };
  
-   sphinx-rtd-theme = callPackage ../development/python-modules/sphinx-rtd-theme { };
+   spinners = callPackage ../development/python-modules/spinners { };

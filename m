@@ -1,15 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: manual structure should be configured through single source of truth
-Date: Sun, 02 Jun 2024 12:18:18 +0000
-Message-ID: <316651.c2143825587@nixpkgs.nixlore.dev>
-In-Reply-To: <316651@nixpkgs.nixlore.dev>
-References: <316651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.5.42 -> 1.5.43
+Date: Sun, 02 Jun 2024 12:20:12 +0000
+Message-ID: <316620.r2092288652@nixpkgs.nixlore.dev>
+In-Reply-To: <316620@nixpkgs.nixlore.dev>
+References: <316620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316651#issuecomment-2143825587
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316620#pullrequestreview-2092288652
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fricklerhandwerk @DanielSidhion opinions? Would you support the idea?
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

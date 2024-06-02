@@ -1,31 +1,41 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] doc/languages-frameworks/python: fix typo
-Date: Sun, 02 Jun 2024 03:57:37 +0000
-Message-ID: <316591.patch.a4d5b5644888@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] doc/languages-frameworks/python: normalize pname and add description
+Date: Sun, 02 Jun 2024 03:57:38 +0000
+Message-ID: <316591.patch.ef61a6339c7e@nixpkgs.nixlore.dev>
 In-Reply-To: <316591@nixpkgs.nixlore.dev>
 References: <316591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316591/commits/a4d5b5644888cc94403e332934458b321db2ffbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316591/commits/ef61a6339c7ea3e84e58f3a48fc76a6d02556e0f
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/python.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/languages-frameworks/python.section.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 02fcd29745c4..09c42a942844 100644
+index 09c42a942844..4d35c2071e55 100644
 --- a/doc/languages-frameworks/python.section.md
 +++ b/doc/languages-frameworks/python.section.md
-@@ -869,7 +869,7 @@ buildPythonPackage rec {
- What happens here? The function [`buildPythonPackage`](#buildpythonpackage-function) is called and as argument
- it accepts a set. In this case the set is a recursive set, `rec`. One of the
- arguments is the name of the package, which consists of a basename (generally
--following the name on PyPi) and a version. Another argument, `src` specifies the
-+following the name on PyPI) and a version. Another argument, `src` specifies the
- source, which in this case is fetched from PyPI using the helper function
- `fetchPypi`. The argument `doCheck` is used to set whether tests should be run
- when building the package. Since there are no tests, we rely on [`pythonImportsCheck`](#using-pythonimportscheck)
+@@ -604,7 +604,8 @@ that sets up an interpreter pointing to them. This matters much more for "big"
+ modules like `pytorch` or `tensorflow`.
+ 
+ Module names usually match their names on [pypi.org](https://pypi.org/), but
+-you can use the [Nixpkgs search website](https://nixos.org/nixos/packages.html)
++normalized according to PEP 503/508. (e.g. Foo__Bar.baz -> foo-bar-baz)
++You can use the [Nixpkgs search website](https://nixos.org/nixos/packages.html)
+ to find them as well (along with non-python packages).
+ 
+ At this point we can create throwaway experimental Python environments with
+@@ -1081,7 +1082,7 @@ therefore we have to set `LDFLAGS` and `CFLAGS`.
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "pyFFTW";
++  pname = "pyfftw";
+   version = "0.9.2";
+   pyproject = true;
+ 

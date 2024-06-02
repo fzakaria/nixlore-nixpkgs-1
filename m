@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: manual structure should be configured through single source of truth
-Date: Sun, 02 Jun 2024 19:22:36 +0000
-Message-ID: <316651.c2143994043@nixpkgs.nixlore.dev>
-In-Reply-To: <316651@nixpkgs.nixlore.dev>
-References: <316651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: 1.32 -> 1.33
+Date: Sun, 02 Jun 2024 19:29:46 +0000
+Message-ID: <316686.merged.1717356586@nixpkgs.nixlore.dev>
+In-Reply-To: <316686@nixpkgs.nixlore.dev>
+References: <316686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316651#issuecomment-2143994043
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316686
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * No support for multipage rendering. All includes are joined into a single document.
-
-this alone show us that you all keep on not fucking listening when we speak, so we will not engage with this any further. do whatever the fuck you damn well want. but if you find yourself stuck and come to us to save you, we'll say "no".
+Merged into master as e30331f6a423c6f5eedcfa0f36fd590203c34cba.

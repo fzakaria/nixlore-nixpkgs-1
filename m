@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frr: adapt to frr-9
-Date: Thu, 30 May 2024 00:34:07 +0000
-Message-ID: <274425.c2138462935@nixpkgs.nixlore.dev>
-In-Reply-To: <274425@nixpkgs.nixlore.dev>
-References: <274425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnulib: Fix path to perl in prefix-gnulib-mk
+Date: Sun, 02 Jun 2024 04:30:23 +0000
+Message-ID: <274161.c2143692967@nixpkgs.nixlore.dev>
+In-Reply-To: <274161@nixpkgs.nixlore.dev>
+References: <274161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274425#issuecomment-2138462935
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274161#issuecomment-2143692967
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #315751
+Friendly ping to @anthonyroussel, @SuperSandro2000, and @pbsds on this to have another look at the changes proposed in this PR 🙂

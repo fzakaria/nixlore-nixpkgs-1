@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] volatility3: 2.5.2 -> 2.7.0
-Date: Sun, 02 Jun 2024 22:41:29 +0000
-Message-ID: <316755.patch.2f1f6c3b509d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] volatility3: refactor
+Date: Sun, 02 Jun 2024 22:41:30 +0000
+Message-ID: <316755.patch.d768cbfa4c31@nixpkgs.nixlore.dev>
 In-Reply-To: <316755@nixpkgs.nixlore.dev>
 References: <316755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316755/commits/2f1f6c3b509d920a0af987ce8dc68cc64238cd91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316755/commits/d768cbfa4c31f0d5fcd31263dca2e7e70453e5c2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/volatility3/default.nix b/pkgs/tools/security/volatility3/default.nix
-index 7f6307687323..2d16c03e8956 100644
+index 2d16c03e8956..ffc0a0c93280 100644
 --- a/pkgs/tools/security/volatility3/default.nix
 +++ b/pkgs/tools/security/volatility3/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "volatility3";
--  version = "2.5.2";
-+  version = "2.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "volatilityfoundation";
-     repo = "volatility3";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tghwDDfy8TohqTn9WQvmEal3qK0OKKq7GvGnPGTble0=";
-+    hash = "sha256-elTUAvSe91TqpsTXg08SPKaVr6iM7FKcBaVNunv+HfU=";
+@@ -15,11 +15,11 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-elTUAvSe91TqpsTXg08SPKaVr6iM7FKcBaVNunv+HfU=";
    };
  
-   nativeBuildInputs = with python3.pkgs; [
+-  nativeBuildInputs = with python3.pkgs; [
++  build-system = with python3.pkgs; [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3.pkgs; [
+     capstone
+     jsonschema
+     pefile

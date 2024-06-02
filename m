@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.31.0 -> 1.32.2
-Date: Sun, 02 Jun 2024 12:04:26 +0000
-Message-ID: <313092.merged.1717329866@nixpkgs.nixlore.dev>
-In-Reply-To: <313092@nixpkgs.nixlore.dev>
-References: <313092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.15.0+20240515gita6b1d773d -> 1.15.0+20240517gitf683c4f59
+Date: Sun, 02 Jun 2024 13:14:48 +0000
+Message-ID: <313356.merged.1717334088@nixpkgs.nixlore.dev>
+In-Reply-To: <313356@nixpkgs.nixlore.dev>
+References: <313356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313092
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313356
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2b91d9adfa06a2626a8b9d63e41f4859a4d9ff6.
+Merged into master as 3277d20ea4e5d9f1bf4fa06620b0e8729282e3d7.

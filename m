@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pytorch-lightning: 2.2.4 -> 2.2.5
-Date: Sun, 02 Jun 2024 17:55:50 +0000
-Message-ID: <314032.merged.1717350950@nixpkgs.nixlore.dev>
-In-Reply-To: <314032@nixpkgs.nixlore.dev>
-References: <314032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [Backport release-23.11] tailscale: 1.58.2 -> 1.66.4
+Date: Sun, 02 Jun 2024 20:50:34 +0000
+Message-ID: <313691.r2092605005@nixpkgs.nixlore.dev>
+In-Reply-To: <313691@nixpkgs.nixlore.dev>
+References: <313691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314032
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313691#pullrequestreview-2092605005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74bbe63735740dad2791cc1b28eafa6fb3e538e4.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

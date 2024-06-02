@@ -1,59 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_083/100]_libgtop:_2.41.2_=E2=86=92_2.41.3?=
-Date: Sun, 02 Jun 2024 01:28:57 +0000
-Message-ID: <316551.patch.9365420af603@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_084/100]_gnome.geary:_44.1_=E2=86=92_46.0?=
+Date: Sun, 02 Jun 2024 01:28:58 +0000
+Message-ID: <316551.patch.32344320da8e@nixpkgs.nixlore.dev>
 In-Reply-To: <316551@nixpkgs.nixlore.dev>
 References: <316551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/9365420af60351abcabe4071cd9e28a21293892a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316551/commits/32344320da8eb5047027c7e98d0728ab5536ca50
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libgtop/-/compare/2.41.2...2.41.3
-(cherry picked from commit f4df7f0e7e98452f3dd83669fe8f8839fdd8f8ca)
+https://gitlab.gnome.org/GNOME/geary/-/compare/44.1...46.0
+(cherry picked from commit 07ae3d806bd308b1d9ac46dbbd24a88518e615d7)
 ---
- pkgs/development/libraries/libgtop/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/desktops/gnome/misc/geary/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgtop/default.nix b/pkgs/development/libraries/libgtop/default.nix
-index ae4938483590..b7ad5c8bd241 100644
---- a/pkgs/development/libraries/libgtop/default.nix
-+++ b/pkgs/development/libraries/libgtop/default.nix
-@@ -10,15 +10,15 @@
- , deterministic-uname
- }:
+diff --git a/pkgs/desktops/gnome/misc/geary/default.nix b/pkgs/desktops/gnome/misc/geary/default.nix
+index e2cbaaa6da89..461402dda8b3 100644
+--- a/pkgs/desktops/gnome/misc/geary/default.nix
++++ b/pkgs/desktops/gnome/misc/geary/default.nix
+@@ -47,11 +47,11 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libgtop";
--  version = "2.41.2";
-+  version = "2.41.3";
- 
-   outputs = [ "out" "dev" ];
+ stdenv.mkDerivation rec {
+   pname = "geary";
+-  version = "44.1";
++  version = "46.0";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-2QJs2KSNJ83/0zL41gqSdktWQk5SLEIM0ToB9A2vksM=";
-+    url = "mirror://gnome/sources/libgtop/${lib.versions.majorMinor finalAttrs.version}/libgtop-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-d1Z235WOLqJFL3Vo8osupYEGPTEnc91cC3Ykwbmy2ow=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "fRHLbhxQThCMLckaoiVqRATcq+fRyHPY1glOLfM1onc=";
++    sha256 = "r60VEwKBfd8Ji15BbnrH8tXupWejuAu5C9PGKv0TuaE=";
    };
  
    nativeBuildInputs = [
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = "libgtop";
-       versionPolicy = "odd-unstable";
-     };
-   };
-@@ -48,4 +48,4 @@ stdenv.mkDerivation rec {
-     maintainers = teams.gnome.members;
-     platforms = platforms.unix;
-   };
--}
-+})

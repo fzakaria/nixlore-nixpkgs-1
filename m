@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 7.10.0 -> 7.11.0
-Date: Sun, 02 Jun 2024 11:52:30 +0000
-Message-ID: <314267.merged.1717329150@nixpkgs.nixlore.dev>
-In-Reply-To: <314267@nixpkgs.nixlore.dev>
-References: <314267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: vendor subprojects locally
+Date: Sun, 02 Jun 2024 13:20:59 +0000
+Message-ID: <314270.closed.1717334459@nixpkgs.nixlore.dev>
+In-Reply-To: <314270@nixpkgs.nixlore.dev>
+References: <314270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314267
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314270
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7888ede17317edf4b26d5e493333297311619fb8.
+Closed without merging.

@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] abduco: add bug/feature patches, add mirror
-Date: Sun, 02 Jun 2024 17:55:07 +0000
-Message-ID: <286124.rc1623624653@nixpkgs.nixlore.dev>
-In-Reply-To: <286124.rc1485110899@nixpkgs.nixlore.dev>
-References: <286124@nixpkgs.nixlore.dev> <286124.rc1485110899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mqtt2influxdb: add missing package option
+Date: Sun, 02 Jun 2024 21:51:16 +0000
+Message-ID: <286099.r2092611415@nixpkgs.nixlore.dev>
+In-Reply-To: <286099@nixpkgs.nixlore.dev>
+References: <286099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286124#discussion_r1623624653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286099#pullrequestreview-2092611415
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/abduco/default.nix b/pkgs/tools/misc/abduco/default.nix
-> @@ -1,14 +1,20 @@
-> [...]
-> -    owner = "martanne";
-> -    repo = "abduco";
-> -    rev = "8c32909a159aaa9484c82b71f05b7a73321eb491";
-> -    sha256 = "0a3p8xljhpk7zh203s75248blfir15smgw5jmszwbmdpy4mqzd53";
-> +  src = fetchzip {
-> +    urls = [
-> +      "https://github.com/${owner}/${name}/archive/${rev}.tar.gz"
-> +      "https://git.sr.ht/~${owner}/${name}/archive/${rev}.tar.gz"
-
-Well, no. Those are not straight up mirrors and the exact hash can depend on the git version used.
+Can you use lib.getExe here https://github.com/Cynerd/nixpkgs/blob/mqtt2influxdb-package-fix/nixos/modules/services/misc/mqtt2influxdb.nix#L249

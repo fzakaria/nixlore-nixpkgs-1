@@ -1,50 +1,104 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.iterfzf: init at 1.4.0.51.0, python312Packages.typer-shell: init at 0.1.9
-Date: Mon, 03 Jun 2024 09:34:31 +0000
-Message-ID: <316853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.iterfzf: init at 1.4.0.51.0
+Date: Mon, 03 Jun 2024 09:34:32 +0000
+Message-ID: <316853.patch.97904031e20e@nixpkgs.nixlore.dev>
+In-Reply-To: <316853@nixpkgs.nixlore.dev>
+References: <316853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316853/commits/97904031e20e659d946a30be7c30d4bf5020737d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Library for making beautiful shells/REPLs with Typer
+Pythonic interface to fzf, a CLI fuzzy finder
 
-https://github.com/FergusFettes/typer-shell
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/dahlia/iterfzf
 ---
+ .../python-modules/iterfzf/default.nix        | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iterfzf/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/316853
-base-commit: d96b321bccbb043cfedffc8898899f1fcb1f6437
+diff --git a/pkgs/development/python-modules/iterfzf/default.nix b/pkgs/development/python-modules/iterfzf/default.nix
+new file mode 100644
+index 000000000000..099fad45d53e
+--- /dev/null
++++ b/pkgs/development/python-modules/iterfzf/default.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  flit-core,
++  fzf,
++  packaging,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "iterfzf";
++  version = "1.4.0.51.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "dahlia";
++    repo = "iterfzf";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Xjk+r2PdIg+oULA5gfI129p1fNOO8RINNxP+pveiocM=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'dynamic = ["version"]' 'version = "${version}"' \
++      --replace-fail 'backend-path = ["."]' '# backend-path = ["."]' \
++      --replace-fail 'build-backend = "build_dist"' '# build-backend = "build_dist"'
++
++    substituteInPlace iterfzf/test_iterfzf.py \
++      --replace-fail 'executable="fzf"' 'executable="${fzf}/bin/fzf"'
++  '';
++
++  build-system = [
++    flit-core
++    setuptools
++    packaging
++  ];
++
++  dependencies = [ fzf ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    # AttributeError
++    "test_no_query"
++    "test_select_one_ambiguous"
++  ];
++
++  pythonImportsCheck = [ "iterfzf" ];
++
++  meta = with lib; {
++    description = "Pythonic interface to fzf, a CLI fuzzy finder";
++    homepage = "https://github.com/dahlia/iterfzf";
++    changelog = "https://github.com/dahlia/iterfzf/releases/tag/${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 061b75dfcffe..d1a65a2e9c53 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5971,6 +5971,8 @@ self: super: with self; {
+ 
+   iterative-telemetry = callPackage ../development/python-modules/iterative-telemetry { };
+ 
++  iterfzf = callPackage ../development/python-modules/iterfzf { };
++
+   iterm2 = callPackage ../development/python-modules/iterm2 { };
+ 
+   itsdangerous = callPackage ../development/python-modules/itsdangerous { };

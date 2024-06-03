@@ -1,123 +1,60 @@
-From: "Sergei Zimmerman" <serjtsimmerman@gmail.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencl-info: drop
-Date: Mon, 03 Jun 2024 18:56:39 +0000
-Message-ID: <316996.patch.16999590ce0c@nixpkgs.nixlore.dev>
-In-Reply-To: <316996@nixpkgs.nixlore.dev>
-References: <316996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: add metal support
+Date: Mon, 03 Jun 2024 18:58:56 +0000
+Message-ID: <316997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316996/commits/16999590ce0cb09df693fe0d2470153c86d27d5f
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316997
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has been abandoned and unmaintained for 11 years.
-opencl-clhpp updates are causing build failures which need
-vendored patches.
----
- pkgs/tools/system/opencl-info/default.nix     | 38 -------------------
- .../opencl-info/opencl-info-clhpp2.diff       | 22 -----------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 1 insertion(+), 62 deletions(-)
- delete mode 100644 pkgs/tools/system/opencl-info/default.nix
- delete mode 100644 pkgs/tools/system/opencl-info/opencl-info-clhpp2.diff
+## Description of changes
+This adds support for metal in ffmpeg this support can be tested with:
+```bash
+ffmpeg \
+    -init_hw_device videotoolbox \
+    -i interlaced_letterman_sample.mp4 \
+    -c:v h264_videotoolbox -b:v 2000k \
+    -vf "hwupload,yadif_videotoolbox=mode=send_field:deint=interlaced" \
+    -an test.mp4
 
-diff --git a/pkgs/tools/system/opencl-info/default.nix b/pkgs/tools/system/opencl-info/default.nix
-deleted file mode 100644
-index 7396e67087b1..000000000000
---- a/pkgs/tools/system/opencl-info/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, opencl-clhpp, ocl-icd }:
--
--stdenv.mkDerivation {
--  pname = "opencl-info";
--  version = "unstable-2014-02-21";
--
--  src = fetchFromGitHub {
--    owner = "marchv";
--    repo = "opencl-info";
--    rev = "3e53d001a98978feb865650cf0e93b045400c0d7";
--    sha256 = "114lxgnjg40ivjjszkv4n3f3yq2lbrvywryvbazf20kqmdz7315l";
--  };
--
--  patches = [
--    # The cl.hpp header was removed from opencl-clhpp. This patch
--    # updates opencl-info to use the new cp2.hpp header.
--    #
--    # Submitted upstream: https://github.com/marchv/opencl-info/pull/2
--    ./opencl-info-clhpp2.diff
--  ];
--
--  buildInputs = [ opencl-clhpp ocl-icd ];
--
--  NIX_LDFLAGS = "-lOpenCL";
--
--  installPhase = ''
--    install -Dm755 opencl-info $out/bin/opencl-info
--  '';
--
--  meta = with lib; {
--    description = "Tool to dump OpenCL platform/device information";
--    homepage = "https://github.com/marchv/opencl-info";
--    license = licenses.mit;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ abbradar ];
--    mainProgram = "opencl-info";
--  };
--}
-diff --git a/pkgs/tools/system/opencl-info/opencl-info-clhpp2.diff b/pkgs/tools/system/opencl-info/opencl-info-clhpp2.diff
-deleted file mode 100644
-index 013222beebf7..000000000000
---- a/pkgs/tools/system/opencl-info/opencl-info-clhpp2.diff
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/opencl-info.cpp b/opencl-info.cpp
--index a23015d..a6de0c1 100644
----- a/opencl-info.cpp
--+++ b/opencl-info.cpp
--@@ -7,7 +7,7 @@
-- #if defined(__APPLE__) || defined(__MACOSX)
-- #  include <OpenCL/cl.hpp>
-- #else
---#  include <CL/cl.hpp>
--+#  include <CL/cl2.hpp>
-- #endif
-- 
-- #include <iostream>
--@@ -130,7 +130,7 @@ int main() {
--                 PconstEnd;
--                 P(device, CL_DEVICE_LOCAL_MEM_SIZE);
--                 Pbool(device, CL_DEVICE_ERROR_CORRECTION_SUPPORT);
---                Pbool(device, CL_DEVICE_HOST_UNIFIED_MEMORY);
--+                // Pbool(device, CL_DEVICE_HOST_UNIFIED_MEMORY); /* Deprecated in 2.0 */
--                 P(device, CL_DEVICE_PROFILING_TIMER_RESOLUTION);
--                 Pbool(device, CL_DEVICE_ENDIAN_LITTLE);
--                 Pbool(device, CL_DEVICE_AVAILABLE);
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 58afce07bdcc..bba9374aec5e 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -958,6 +958,7 @@ mapAliases ({
-   openapi-generator-cli-unstable = throw "openapi-generator-cli-unstable was removed as it was not being updated; consider openapi-generator-cli instead"; # Added 2024-01-02
-   openbangla-keyboard = throw "openbangla-keyboard has been replaced by ibus-engines.openbangla-keyboard and fcitx5-openbangla-keyboard"; # added 2023-10-10
-   opencascade = throw "'opencascade' has been removed as it is unmaintained; consider opencascade-occt instead'"; # Added 2023-09-18
-+  opencl-info = throw "opencl-info has been removed, as the upstream is unmaintained; consider using 'clinfo' instead"; # Added 2024-06-12
-   openconnect_head = openconnect_unstable; # Added 2022-03-29
-   openconnect_gnutls = openconnect; # Added 2022-03-29
-   openconnect_unstable = throw "openconnect_unstable was removed from nixpkgs as it was not being updated"; # Added 2023-06-01
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0def6bf6c19..c4072d608272 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11241,8 +11241,6 @@ with pkgs;
- 
-   opencc = callPackage ../tools/text/opencc { };
- 
--  opencl-info = callPackage ../tools/system/opencl-info { };
--
-   opencryptoki = callPackage ../tools/security/opencryptoki { };
- 
-   opendbx = callPackage ../development/libraries/opendbx { };
+```
+ Thanks, @niklaskorz for testing.
+
+I could only find metalcc and metallib in xcode if anyone knows of another package that contains them that would be nice.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/316997
+base-commit: eed45499c852e0586517f1d33891423c77cb5b25

@@ -1,19 +1,15 @@
-From: "aib" <aib@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ociTools.buildContainer erroring with "path [foo] is not in the Nix store"
-Date: Mon, 03 Jun 2024 12:07:33 +0000
-Message-ID: <316652.c2145027881@nixpkgs.nixlore.dev>
-In-Reply-To: <316652@nixpkgs.nixlore.dev>
-References: <316652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdr-j-fm: init at 3.16-unstable-2023-12-07
+Date: Mon, 03 Jun 2024 12:08:13 +0000
+Message-ID: <316852.c2145029241@nixpkgs.nixlore.dev>
+In-Reply-To: <316852@nixpkgs.nixlore.dev>
+References: <316852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316652#issuecomment-2145027881
-X-GitHub-Login: aib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316852#issuecomment-2145029241
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I don't understand is why we get the "x is not in the Nix store" error when x is an actual file under /nix/store.
-
-As for buildContainer, are we sure we want to be parsing `args` as a list of dependencies? The first element is a command, for sure, but how do we know the rest are filenames, let alone files that need to exist and be copied into the rootfs?
-
-I think we need a separate "dependencies" parameter where `pkgs.bash` can go. The [Docker builder](https://ryantm.github.io/nixpkgs/builders/images/dockertools/#ssec-pkgs-dockerTools-buildImage) seems to have... `copyToRoot`? Is that what a derivation means?
+I think that in this case not using `libsForQt5` is preferred, as it makes it possible to cross compile it. What do you think?

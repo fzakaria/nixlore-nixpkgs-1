@@ -1,15 +1,18 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "51k34" <51k34@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proj: 9.4.0 -> 9.4.1
-Date: Mon, 03 Jun 2024 11:56:13 +0000
-Message-ID: <316828.c2145006761@nixpkgs.nixlore.dev>
-In-Reply-To: <316828@nixpkgs.nixlore.dev>
-References: <316828@nixpkgs.nixlore.dev>
+Subject: Re: Package request: jdMacroPlayer
+Date: Mon, 03 Jun 2024 11:58:07 +0000
+Message-ID: <316709.c2145010147@nixpkgs.nixlore.dev>
+In-Reply-To: <316709@nixpkgs.nixlore.dev>
+References: <316709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316828#issuecomment-2145006761
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316709#issuecomment-2145010147
+X-GitHub-Login: 51k34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol , PR is ready for review now.
+I do not know for sure, for a safe bet then 0,1. As I am using the flatpak, which isn't updated to 0.2 yet. 
+or the latest and hope? 
+
+I have made a bug report to ask what he(the developer) thinks.
